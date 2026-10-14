@@ -18,6 +18,7 @@ from app.models.couple import Couple
 from app.models.decision import Decision
 from app.models.compromise_record import CompromiseRecord
 from app.models.notification import Notification
+from app.models.couple_invite import CoupleInvite
 
 
 class TestUUIDModels(unittest.TestCase):
@@ -39,6 +40,11 @@ class TestUUIDModels(unittest.TestCase):
             'decisions': ['case_id', 'created_by', 'couple_id'],
             'compromise_records': ['compromise_id', 'case_id', 'compromising_user_id', 'supported_user_id'],
             'notifications': ['notification_id', 'user_id'],
+            'couple_invites': ['invite_id', 'inviter_user_id', 'accepted_by_user_id'],
+            'outcome_reviews': ['case_id', 'user_id'],
+            'outcome_revisions': ['case_id', 'revised_by', 'old_reported_by'],
+            'outcome_review_archives': ['case_id', 'user_id'],
+            'decision_constraints': ['constraint_id', 'case_id', 'submitted_by'],
         }
         for table, cols in refs.items():
             for col in cols:

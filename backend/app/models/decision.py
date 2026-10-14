@@ -75,8 +75,23 @@ class Decision(Base):
         Text
     )
 
-    final_decision: Mapped[str | None] = mapped_column(
-        Text
+    # Persist metadata so later reads never recompute an old recommendation.
+    recommendation_rule_version: Mapped[str | None] = mapped_column(String(20))
+    recommendation_strategy: Mapped[str | None] = mapped_column(String(40))
+    recommendation_category: Mapped[str | None] = mapped_column(String(40))
+
+    # Starts at version 1; only a disputed outcome may be revised.
+    outcome_revision: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
+
+    # Version 0002: distinguish A / B / other / undecided reliably.
+    final_choice: Mapped[str | None] = mapped_column(String(20))
+
+    # Human-readable snapshot of the final agreed option, or text for "other".
+    final_decision: Mapped[str | None] = mapped_column(Text)
+
+    # Reporting actor is the authenticated member, not a client-controlled ID.
+    outcome_reported_by: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.user_id"), nullable=True
     )
 
     outcome_submitted: Mapped[bool] = mapped_column(
@@ -110,6 +125,10 @@ class Decision(Base):
     )
 
     __table_args__ = (
+        CheckConstraint(
+            "final_choice IN ('option_a','option_b','other','undecided')",
+            name="ck_final_choice"
+        ),
         CheckConstraint(
             "status IN ('created','recommended','awaiting_outcome','completed')",
             name="ck_decision_status"

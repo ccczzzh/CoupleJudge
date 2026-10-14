@@ -1,56 +1,121 @@
-# CoupleJudge 数据字典 v0.2（第 7 步纠正）
 
-> 本文档以第 6 步可运行模型为基础，按用户确认的产品规则纠正第 7 步的 Option 归属。尚未连接线上数据库。
+## 7. 第 12 步补充：结果追踪（v0.4）
 
-## 1. 必须遵守的规则
+> 第 11 步后本地数据库版本为 `0001_initial`；运行第 12 步迁移后为 `0002_outcomes`。不新增独立数据表，仍为六张业务表。
 
-- `couples.partner_a_id` 对应的用户 **亲自提出** `decisions.option_a`，理由写入 `decisions.reason_a`。
-- `couples.partner_b_id` 对应的用户 **亲自提出** `decisions.option_b`，理由写入 `decisions.reason_b`。
-- **不允许 Partner A 给 Option B 填内容，也不允许 Partner B 给 Option A 填内容。**
-- 两人可以先后异步提交各自方案；一方尚未提交时，其对应方案字段可为空。
-- `created_by` 代表谁创建了这次决策，**不改变**上述 A/B 归属。
-- `recommendation` 是系统建议；`final_decision` 是真实最终选择；两者必须分开。
-- 最终选择 A/B/折中或未决定，以及谁支持了谁，属于**结果回访环节**，不等于任何人事先又选择了一次 A/B。
-- 历史支持/让步记录不影响本次推荐；对关系贡献的展示应避免简单地将不同意见解释为输赢。
+`decisions` 新增字段：
 
-## 2. 现有数据表（不增加第六张表）
+| 字段 | 类型 | 含义 |
+|---|---|---|
+| `final_choice` | `String(20)` / NULL | `option_a`、`option_b`、`other`、`undecided` 之一 |
+| `outcome_reported_by` | 可空 UUID 外键 → `users.user_id` | 由哪个**已验证的情侣成员**报告结果 |
 
-| 表 | 模型 | 关键数据 | 当前状态 |
-|---|---|---|---|
-| `users` | `user.py` | 用户信息、微信 OpenID、邀请码字段 | 已建模型；登录服务尚未实现 |
-| `couples` | `couple.py` | `partner_a_id`, `partner_b_id`, `status` | 已建模型；绑定服务尚未实现 |
-| `decisions` | `decision.py` | `option_a`, `reason_a`, `option_b`, `reason_b`, `recommendation`, `final_decision`, `status` | 已建模型；本步骤新增身份校验型提交服务 |
-| `compromise_records` | `compromise_record.py` | `case_id`, `compromising_user_id`, `supported_user_id` | 已建模型；自动识别尚未实现 |
-| `notifications` | `notification.py` | `user_id`, `type`, `is_read` | 已建模型；通知业务尚未实现 |
+继续复用已有的 `decisions` 字段：
 
-`base.py` 为 ORM 基类，不单独创建表。各主键及外键 UUID 类型沿用第 6 步统一方案。
+- `final_decision`：实际最终选择的文字快照。如果是 A 或 B，保存该方案的文字；如果选其他，保存自填文字；未决定时为 NULL。
+- `outcome_submitted`：是否存在结果报告；一旦报告成功即为 True。
+- `satisfaction_score`：本次**报告者提交的** 1–5 分评分（可选）；不代表双方共同评价。
+- `would_repeat`：报告者填写的 `yes/no/maybe`（可选）。
+- `resolved`：报告者认为争议是否解决（可选）。
+- `completed_at`：提交时间（现有 SQLite 模型沿用无时区 UTC 约定）。
+- `status`：成功提交后为 `completed`；同一决策只允许提交一次。修改/双方确认流程未来再设计。
 
-## 3. A/B 提案写入服务（本步骤新增）
+API：
 
-文件：`backend/app/services/decision_proposals.py`。
+- `POST /api/v1/decisions/{case_id}/outcome`：创建最终结果，HTTP 201。
+- `GET /api/v1/decisions/{case_id}/outcome`：查询现有最终结果，HTTP 200。尚无结果返回 404。
+- 所有业务 API 在微信登录尚未接入时默认 HTTP 401；测试仅通过依赖注入模拟已验证用户。
+- 非情侣成员无权提交或查看，返回 404；提交重复结果返回 409。
+- A/B 始终是**提出**各自方案的人，不是投票给 A 或 B 的另一个身份。
 
-调用 `submit_partner_proposal(session, case_id, actor_user_id, option, reason)`：
+**重要边界：** 第 12 步的结果由情侣**其中一人上报**，并不等于另一人认可。接口返回 `mutually_confirmed: false`，不会在此时自动新增 `compromise_records` 或计算“让步/爱情银行”。历史结果不会参与推荐。真实微信登录、双方确认与每人分别反馈仍待开发。
 
-- 根据已有 `Decision.couple_id` 查出 `Couple`；只允许关系内两位用户提交。
-- 根据 `partner_a_id` / `partner_b_id` 自动确定要写入 A 还是 B。前端**不能指定数据库字段**。
-- 当前仅在 `couple.status == 'active'` 且 `decision.status == 'created'` 时可编辑。
-- 同一方可以在进入推荐阶段前更新自己的一侧；不能修改另一方。
-- 函数 `flush` 但不 `commit`；上层交易负责最终提交或回滚。
-- 此处 `actor_user_id` 必须由未来后端的微信登录会话验证后提供，**不能直接相信前端声称的 user_id**。
+## 8. 第 13 步补充：双方独立确认与反馈（v0.5）
 
-本步骤验证的是服务层对字段归属的处理，不包含 API、登录鉴权或真正线上访问安全。
+本地 Alembic 版本由 `0002_outcomes` 升级至 `0003_outcome_reviews`。新增第七张表：`outcome_reviews`（原六张业务表及历史记录均保留）。
 
-## 4. 已纠正的旧设计
+| 字段 | 类型 | 用途 |
+|---|---|---|
+| `case_id` | UUID FK → `decisions.case_id` | 对应某次决策；与 user_id 联合作主键 |
+| `user_id` | UUID FK → `users.user_id` | 属于哪一位情侣成员；与 case_id 联合作主键 |
+| `confirmation` | `confirmed` / `disputed` / NULL | 用户是否明确认同当前上报结果 |
+| `confirmation_at` | DateTime / NULL | 提交确认时间，当前 SQLite 按无时区 UTC 保存 |
+| `satisfaction_score` | 1–5 / NULL | 此用户自己的满意度 |
+| `would_repeat` | `yes/no/maybe` / NULL | 此用户自己的再次选择意愿 |
+| `resolved` | bool / NULL | 此用户认为是否已解决 |
+| `feedback_at` | DateTime / NULL | 此用户是否提交过独立反馈 |
 
-此前误加的 `decision_positions` **不符合本项目既定规则**，因此删除 `backend/app/models/decision_position.py` 和 `backend/tests/test_decision_positions.py`。
-当前 `decisions` 已有对应字段，因此**不需要**额外的 `decision_positions` 表。
+本版本约束：必须先存在上报结果且情侣关系 active，才能提交确认或反馈；每个成员的确认/反馈分别只能提交一次（后续纠错机制另设），且身份由已验证的服务端会话提供，不能由请求体指定。两个成员均确认才算双方已确认。
 
-## 5. 下一步（未实现）
+`GET /outcome/reviews` 只返回当前访问者本人的原始反馈，以及双方确认/异议/反馈人数；不返回伴侣的私密原始评分。`decisions.satisfaction_score` 属于历史结果上报者评分，不迁移成自动双人反馈。**本阶段不会产生爱情银行记录。**
 
-- [ ] 微信认证、绑定邀请和情侣身份权限，确认 A/B 分配时机。
-- [ ] 决策创建及提案提交 API；何时对双方展示理由；如何触发推荐。
-- [ ] 保存结果选项的规范枚举（A / B / OTHER / NO_DECISION），结果提交方及双方确认规则。
-- [ ] 双方分别填写满意度/反馈，而不是只保存单个总评分。
-- [ ] 结果回访后再识别支持/让步，不要直接推断自愿程度。
-- [ ] PostgreSQL 真实建表/迁移与访问控制测试。
-- [ ] 检查 `IDTable.xlsx` 中邀请码归属冲突，后续统一。
+## 9. 第 14 步结果纠错与历史快照（v0.6）
+
+从 `0003_outcome_reviews` 迁移到 `0004_outcome_revisions`（增量，不清空原有七张业务表）。
+
+- `decisions.outcome_revision`：int，不允许为空，首次结果上报默认 1，每次成功更正递增 1。
+- `outcome_revisions`：复合主键 `(case_id, revision)`；revision 是**更正后的版本号**。保存原结果、新结果、原上报人、修订人、修订理由、修订时间及原报告者旧版反馈快照；只在后端使用。
+- `outcome_review_archives`：复合主键 `(case_id, revision, user_id)`；revision 是**被替换的旧版本号**。保存每位伴侣的旧版确认和旧版私密反馈；当前版本的 `outcome_reviews` 必须重置供双方重新确认。
+- 更正权限：只有原上报人可以更正，必须存在**另一位伴侣**对当前版本的 `disputed`，且情侣关系 active。请求要求 `expected_revision` 匹配当前版本，防止通常情况下的重复及过期修订请求。
+- 没有双方明确重新确认之前不能把更正后的结果视作双方共同同意。历史让步记录不影响结果推荐；**本版本不会新建爱情银行记录**。
+- 历史私密反馈没有对外查询 API；上线前需制定用户访问、导出及删除要求。
+
+---
+
+## Step 15 — 0005_love_bank：有验证来源的支持记录
+
+在 `compromise_records` 表中新增：
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `confirmed_revision` | INTEGER NULL | 双方明确确认的最终结果版本；NULL 表示旧数据，**不计入新统计** |
+
+新增 `UNIQUE(case_id)`，保证一条决策最多有一条自动支持记录。升级前检查历史重复行，如发现重复即拒绝自动修改。
+
+记录生成条件：活跃情侣；本次结果已经上报；两个真实伴侣都对同一结果版本 `confirmed`；最终结果为 `option_a` 或 `option_b`。记录是在第二位伴侣确认时生成的。
+
+| 结果 | `compromising_user_id`（本项目用作“支持方”） | `supported_user_id` |
+| --- | --- | --- |
+| Option A | Partner B | Partner A |
+| Option B | Partner A | Partner B |
+| Other / Undecided / Disputed | 不生成 | 不生成 |
+
+**名称历史遗留说明**：`compromising_user_id` 沿用早期模型字段名，但在产品上应该表述为“支持另一方方案”，不能未经事实核实宣称“对方被迫妥协”。私密满意度保留在 `outcome_reviews` 中，爱情银行不对另一方公开这些分数。
+
+新 API `GET /api/v1/couples/{couple_id}/love-bank` 返回两个成员各自支持对方方案的次数、总计有效记录和最近相同支持方的连续次数（该“连续”仅按已验证、选定 A/B 的支持事件计算，不包括 other/undecided）。
+
+未来所有规则引擎/生成式 AI 推荐**不得**以 Love Bank 历史记录决定本次选谁。
+
+## Step 16 — 爱情银行只读统计（不改变数据库）
+
+此阶段**没有新建数据表或新增列**，沿用 `0005_love_bank`。基于现有
+`compromise_records`、`decisions`、`outcome_reviews` 读取：
+
+- 只纳入双方都明确确认、`confirmed_revision` 匹配当前决策版本、A/B支持方向一致的记录。
+- 历史未验证的支持记录（`confirmed_revision IS NULL`）与有异议/已修订失效的记录均不计入。
+- 读取最近 N 天（7–90 天）的合计；默认最近 30 天，采用记录确认时的 UTC 时间。
+- 近 N 天“连续支持”是指**连续有明确支持方向且已双方确认的记录**，不是连续日历天，也不是所有发起过的决策。
+- 新增只读 `insights` 和 `history` API，不保存提醒、不会推送通知。
+- 两人都可看到共同决策的支持方向，**个人满意度、再次选择意愿和私密反馈不随统计返回**。
+- 任何当前爱情银行指标都不得成为推荐引擎的输入变量或“关系质量得分”。
+
+
+## Step 17 — 规则推荐引擎 V1（无数据库迁移）
+
+- 继续使用 `decisions.recommendation`（推荐/折中方案文本）和 `decisions.recommendation_reason`（推荐依据与局限）两个既有字段，成功生成后 `decisions.status = 'recommended'`。
+- `decision_type` 作为类别输入，必要时从题目里的明确词语进行有限规则识别；不使用爱情银行、个人满意度或历史结果来决定推荐。
+- 条件未齐全、已推荐或已完成的决策不允许重复生成。
+- 第17步没有修改表、列、主键、外键、约束，也没有新增 Alembic 版本：当前仍是 `0005_love_bank`。
+- **当前 V1 是规则和模板，不是外部 AI 分析。** 推荐结果不同于最终实际结果，仍通过第12–14步的结果与双方确认流程记录。
+
+## Step18：决策结构化条件（`0006_decision_constraints`）
+
+`decision_constraints`：按 `(case_id, side)` 唯一存储 Partner A/B 各自提交的条件及自己方案的估计。
+
+- `constraint_id` UUID PK；`case_id` UUID FK → `decisions.case_id`；`submitted_by` UUID FK → `users.user_id`；`side` A/B。
+- `budget_max_minor` 可空非负整数（预算最高可承担金额，货币最小单位）；`available_minutes` 可空正整数（可用分钟）。
+- `required_features` JSON 数组（必需标签，空数组代表本次没有声明）；`offered_features` JSON 数组（本人提交的方案具有的标签）。
+- `option_cost_minor` 可空非负整数（本人方案费用估计）；`option_minutes` 可空正整数（本人方案时长估计）；`currency` 可空 CNY/GBP/USD/EUR 代码。
+- `decisions` 新增 `recommendation_rule_version`、`recommendation_strategy`、`recommendation_category` 三个可空列，保存未来推荐的规则元数据。历史记录保留原值，不补写未经核实的数据。
+
+仅该情侣双方可以查看两份条件；仅所属伴侣可以修改自己的记录，生成推荐后全部冻结。爱情银行记录不会参与此表的推荐计算。

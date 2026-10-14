@@ -18,6 +18,7 @@ from app.models.couple import Couple  # noqa: F401
 from app.models.decision import Decision  # noqa: F401
 from app.models.compromise_record import CompromiseRecord  # noqa: F401
 from app.models.notification import Notification  # noqa: F401
+from app.models.couple_invite import CoupleInvite  # noqa: F401
 
 
 class TestModels(unittest.TestCase):
@@ -27,7 +28,7 @@ class TestModels(unittest.TestCase):
         try:
             Base.metadata.create_all(engine)
             actual = set(inspect(engine).get_table_names())
-            expected = {"users", "couples", "decisions", "compromise_records", "notifications"}
+            expected = {"users", "couples", "decisions", "compromise_records", "notifications", "couple_invites", "outcome_reviews", "outcome_revisions", "outcome_review_archives", "decision_constraints"}
             self.assertEqual(expected, actual)
         finally:
             engine.dispose()

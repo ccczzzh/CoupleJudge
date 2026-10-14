@@ -3,7 +3,9 @@ from uuid import UUID, uuid4
 
 from sqlalchemy import (
     DateTime,
-    ForeignKey
+    ForeignKey,
+    Integer,
+    UniqueConstraint
 )
 
 from sqlalchemy.orm import (
@@ -35,6 +37,11 @@ class CompromiseRecord(Base):
     supported_user_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("users.user_id")
     )
+
+    # NULL for records created before Step 15: legacy rows are never used in Love Bank.
+    confirmed_revision: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+    __table_args__ = (UniqueConstraint("case_id", name="uq_compromise_records_case_id"),)
 
     created_at: Mapped[datetime | None] = mapped_column(
         DateTime
