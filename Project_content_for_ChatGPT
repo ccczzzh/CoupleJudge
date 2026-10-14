@@ -1,0 +1,376 @@
+# Technical Architecture
+
+## MVP Technology Stack
+
+Frontend:
+Taro + React + TypeScript
+
+Backend:
+Python FastAPI
+
+Database:
+PostgreSQL
+
+Deployment:
+Tencent Cloud Light Server
+
+Future Extensions:
+
+- Redis
+- Tencent COS
+- ElasticSearch
+- ClickHouse
+- AI Service Layer
+
+--------------------------------------------------
+
+# System Architecture
+
+Wechat Mini Program
+
+↓
+
+Frontend (Taro + React)
+
+↓
+
+FastAPI Backend
+
+↓
+
+PostgreSQL Database
+
+--------------------------------------------------
+
+# Scalability Plan
+
+Stage 1
+
+0 - 1000 Users
+
+Mini Program
+    ↓
+FastAPI
+    ↓
+PostgreSQL
+
+--------------------------------------------------
+
+Stage 2
+
+1000 - 10000 Users
+
+Mini Program
+    ↓
+FastAPI
+    ↓
+Redis
+    ↓
+PostgreSQL
+
+--------------------------------------------------
+
+Stage 3
+
+10000 - 50000 Users
+
+Add:
+
+- Tencent COS
+- ElasticSearch
+
+--------------------------------------------------
+
+Stage 4
+
+50000+ Users
+
+Add:
+
+- ClickHouse
+- Recommendation Engine
+- AI Layer
+
+--------------------------------------------------
+
+# Project Folder Structure
+
+couple-decision-platform/
+
+├── README.md
+├── PROJECT_CONTEXT.md
+├── PRD.md
+
+├── frontend/
+
+│   ├── src/
+
+│   │   ├── pages/
+
+│   │   │
+│   │   ├── login/
+│   │   ├── onboarding/
+│   │   ├── couple-link/
+│   │   ├── home/
+│   │   ├── decision/
+│   │   ├── decision-result/
+│   │   ├── outcome-tracking/
+│   │   ├── love-bank/
+│   │   ├── advisor/
+│   │   ├── profile/
+│   │   ├── statistics/
+│   │   ├── relationship-insights/
+│   │   ├── pending-decisions/
+│   │   ├── settings/
+│   │   │
+│   │   └── community/
+│   │
+│   ├── components/
+│   │
+│   │   ├── DecisionCard/
+│   │   ├── OutcomeCard/
+│   │   ├── ReminderCard/
+│   │   ├── CaseCard/
+│   │   ├── ProfileCard/
+│   │   ├── RatingCard/
+│   │   ├── StatisticsCard/
+│   │   └── CoupleCard/
+│   │
+│   ├── services/
+│   │
+│   │   ├── auth.ts
+│   │   ├── user.ts
+│   │   ├── couple.ts
+│   │   ├── decision.ts
+│   │   ├── outcome.ts
+│   │   ├── advisor.ts
+│   │   ├── reminder.ts
+│   │   └── analytics.ts
+│   │
+│   ├── store/
+│   ├── hooks/
+│   ├── types/
+│   ├── utils/
+│   └── assets/
+│
+└── package.json
+
+--------------------------------------------------
+
+backend/
+
+├── app/
+
+│   ├── main.py
+
+│   ├── api/
+
+│   │   ├── users.py
+│   │   ├── couples.py
+│   │   ├── decisions.py
+│   │   ├── outcomes.py
+│   │   ├── advisors.py
+│   │   ├── reminders.py
+│   │   ├── analytics.py
+│   │   └── community.py
+
+│   ├── models/
+
+│   │   ├── user.py
+│   │   ├── couple.py
+│   │   ├── decision.py
+│   │   ├── outcome.py
+│   │   ├── compromise.py
+│   │   ├── advice.py
+│   │   └── reminder.py
+
+│   ├── schemas/
+
+│   ├── database/
+
+│   │   ├── connection.py
+│   │   └── migrations/
+
+│   ├── services/
+
+│   │   ├── decision_engine.py
+│   │   ├── advisor_engine.py
+│   │   ├── reminder_engine.py
+│   │   ├── compromise_detector.py
+│   │   ├── analytics_engine.py
+│   │   └── recommendation_engine.py
+
+│   └── config/
+
+├── requirements.txt
+
+└── .env
+
+--------------------------------------------------
+
+database/
+
+├── schema.sql
+├── seed.sql
+├── sample_data.sql
+└── erd.drawio
+
+--------------------------------------------------
+
+docs/
+
+├── product/
+├── technical/
+├── database/
+├── api/
+└── ux/
+
+--------------------------------------------------
+
+deployment/
+
+├── docker-compose.yml
+├── nginx.conf
+├── deployment-guide.md
+└── backup-strategy.md
+
+--------------------------------------------------
+
+# MVP Pages
+
+Must Build First
+
+1 Login
+
+2 User Onboarding
+
+3 Couple Linking
+
+4 Home Dashboard
+
+5 Create Decision
+
+6 Decision Result
+
+7 Pending Outcome Page
+
+8 Decision History
+
+9 Love Bank
+
+10 Couple Advisor
+
+11 Profile
+
+--------------------------------------------------
+
+# MVP Database Tables
+
+user
+
+couple
+
+decision
+
+decision_option
+
+decision_result
+
+decision_outcome
+
+compromise_record
+
+advice_template
+
+feedback
+
+reminder
+
+relationship_statistics
+
+--------------------------------------------------
+
+# MVP Success Loop
+
+User Creates Decision
+
+↓
+
+System Generates Recommendation
+
+↓
+
+Users Make Real World Decision
+
+↓
+
+System Tracks Final Outcome
+
+↓
+
+System Detects Compromise Automatically
+
+↓
+
+Users Submit Satisfaction
+
+↓
+
+Case Database Grows
+
+↓
+
+Future Recommendations Improve
+
+--------------------------------------------------
+
+# Explicitly NOT In MVP
+
+Do NOT Build:
+
+❌ AI Chatbot
+
+❌ GPT Integration
+
+❌ Community Square
+
+❌ Public Voting
+
+❌ Judge Ranking
+
+❌ Location Recommendation
+
+❌ Weather Recommendation
+
+❌ Advertisement System
+
+❌ Merchant Partnerships
+
+❌ ElasticSearch
+
+❌ ClickHouse
+
+❌ Redis
+
+Focus only on:
+
+Decision
+→ Outcome
+→ Learning
+
+--------------------------------------------------
+
+# Critical Principle
+
+Never ask:
+
+"Who is right?"
+
+Always ask:
+
+"How can both people better understand each other?"
+
+Every feature must satisfy this principle.
+
+
+Read PROJECT_CONTEXT.md completely and follow all business rules before generating any code.
