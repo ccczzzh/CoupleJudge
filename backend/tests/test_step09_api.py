@@ -96,6 +96,12 @@ class TestStep09API(unittest.TestCase):
         self.assertEqual(created.status_code, 201, created.text)
         case_id = created.json()["case_id"]
         self.assertEqual(created.json()["option_a"], None)
+        self.assertEqual(created.json()["invitation_status"], "pending")
+        self.assertEqual(self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"option": "火锅", "reason": "想吃辣"}).status_code, 409)
+        self.actor = self.b
+        accepted = self.client.post(f"/api/v1/decisions/{case_id}/invitation/respond", json={"action":"accept"})
+        self.assertEqual(accepted.status_code, 200, accepted.text)
+        self.actor = self.a
         a = self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"option": "火锅", "reason": "想吃辣"})
         self.assertEqual(a.status_code, 200, a.text)
         self.assertEqual(a.json()["side"], "A")

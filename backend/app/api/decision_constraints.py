@@ -46,7 +46,9 @@ def get_constraints(case_id: UUID, actor: UUID = Depends(get_current_user_id),
             case_id=case_id,
             partner_a=_result(rows["A"]) if "A" in rows else None,
             partner_b=_result(rows["B"]) if "B" in rows else None,
-            editable=decision.status == "created" and not decision.outcome_submitted,
+            editable=(decision.invitation_status not in ("pending", "declined")
+                      and decision.status == "created" and not decision.outcome_submitted
+                      and decision.recommendation is None),
         )
     except LookupError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc

@@ -58,7 +58,8 @@ def check_current_schema(connection) -> list[str]:
     # Freeze the comparison to the Step 11 v1 schema. The current ORM now
     # contains the Step 12 additions, which are NOT part of revision 0001.
     added_later_columns = {"final_choice", "outcome_reported_by", "outcome_revision",
-                           "recommendation_rule_version", "recommendation_strategy", "recommendation_category"}
+                           "recommendation_rule_version", "recommendation_strategy", "recommendation_category",
+                           "invitation_status", "invitation_responded_at"}
     if "alembic_version" in existing:
         raise ValueError("已存在 alembic_version；请使用 alembic current 检查，不要重复 baseline")
     if existing != required:

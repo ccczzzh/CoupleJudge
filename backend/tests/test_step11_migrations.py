@@ -51,7 +51,7 @@ class TestStep11Migrations(unittest.TestCase):
             with engine.connect() as conn:
                 self.assertEqual(set(inspect(conn).get_table_names()), set(Base.metadata.tables) | {"alembic_version"})
                 rev = conn.exec_driver_sql("SELECT version_num FROM alembic_version").scalar()
-                self.assertEqual(rev, "0006_decision_constraints")
+                self.assertEqual(rev, "0007_decision_invitations")
         finally:
             engine.dispose()
         result = self._run("-m", "alembic", "-c", "alembic.ini", "check")
@@ -119,9 +119,9 @@ class TestStep11Migrations(unittest.TestCase):
         self.assertEqual(self._run("-m", "alembic", "-c", "alembic.ini", "upgrade", "head").returncode, 0)
         result = self._run("-m", "alembic", "-c", "alembic.ini", "downgrade", "base")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("禁止自动移除结构化条件", result.stderr)
+        self.assertIn("禁止自动丢弃邀请回应记录", result.stderr)
         with closing(sqlite3.connect(self.sqlite_file)) as conn:
-            self.assertEqual(conn.execute("SELECT version_num FROM alembic_version").fetchone()[0], "0006_decision_constraints")
+            self.assertEqual(conn.execute("SELECT version_num FROM alembic_version").fetchone()[0], "0007_decision_invitations")
 
 
 if __name__ == "__main__":

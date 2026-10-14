@@ -80,6 +80,11 @@ class Decision(Base):
     recommendation_strategy: Mapped[str | None] = mapped_column(String(40))
     recommendation_category: Mapped[str | None] = mapped_column(String(40))
 
+    # New API-created decisions are pending. NULL belongs only to pre-0007
+    # historical records; it must NOT be displayed as accepted.
+    invitation_status: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    invitation_responded_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
     # Starts at version 1; only a disputed outcome may be revised.
     outcome_revision: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
 

@@ -146,6 +146,14 @@ def require_recommendable_decision(db: Session, *, case_id: UUID, actor: UUID) -
 def generate_recommendation(db: Session, *, case_id: UUID, actor: UUID) -> RecommendationDraft:
     """Store recommendation once; repeated POST must not silently overwrite."""
     decision = require_recommendable_decision(db, case_id=case_id, actor=actor)
+    if decision.invitation_status in ("pending", "declined"):
+        raise ValueError("另一半尚未接受邀请，不能生成建议")
+    # Validate BOTH proposals independently of V1/V2 choice; previously V2
+    # could generate a numeric recommendation with missing explanation text.
+    if not all(isinstance(x, str) and x.strip() for x in (
+        decision.option_a, decision.reason_a, decision.option_b, decision.reason_b
+    )):
+        raise ValueError("双方必须先分别提交完整的方案和理由，才能生成建议")
     if decision.status != "created" or decision.outcome_submitted:
         raise ValueError("当前决策已生成建议或已经提交结果，不允许重复推荐")
     # Read only this decision's two fresh constraint rows, NEVER relationship history.

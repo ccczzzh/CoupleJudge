@@ -31,6 +31,7 @@ def _result(decision: Decision) -> DecisionResult:
         case_id=decision.case_id, couple_id=decision.couple_id,
         created_by=decision.created_by, title=decision.title,
         description=decision.description, status=decision.status,
+        invitation_status=decision.invitation_status,
         option_a=decision.option_a, reason_a=decision.reason_a,
         option_b=decision.option_b, reason_b=decision.reason_b,
     )
@@ -54,7 +55,7 @@ def create_decision(
         decision = Decision(
             couple_id=couple.couple_id, created_by=actor, title=title,
             description=payload.description, decision_type=payload.decision_type,
-            status="created",
+            status="created", invitation_status="pending",
         )
         db.add(decision)
         db.flush()

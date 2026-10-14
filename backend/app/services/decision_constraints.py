@@ -29,6 +29,8 @@ def rows_for_case(db: Session, case_id: UUID) -> dict[str, DecisionConstraint]:
 def submit_constraints(db: Session, *, case_id: UUID, actor: UUID,
                        payload: ConstraintInput) -> DecisionConstraint:
     decision, side = require_case(db, case_id=case_id, actor=actor)
+    if decision.invitation_status in ("pending", "declined"):
+        raise ValueError("另一半尚未接受邀请，不能提交条件")
     if decision.status != "created" or decision.outcome_submitted or decision.recommendation is not None:
         raise ValueError("仅允许在生成建议之前修改自己的条件")
     my_option, my_reason = ((decision.option_a, decision.reason_a) if side == "A"

@@ -46,6 +46,14 @@ def submit_partner_proposal(
 
     if couple.status != "active":
         raise ValueError("情侣关系当前不可提交方案")
+    if decision.invitation_status in ("pending", "declined"):
+        raise ValueError("另一半尚未接受邀请，不能提交方案")
+    # None is reserved for decisions created before the invitation workflow.
+    # New decisions always start as pending and must explicitly be accepted.
+    if decision.invitation_status == "accepted" and (
+        not isinstance(reason, str) or not reason.strip()
+    ):
+        raise ValueError("请填写完整的方案和理由")
     if decision.status != "created":
         raise ValueError("只有尚未进入推荐阶段的决策可以修改方案")
 

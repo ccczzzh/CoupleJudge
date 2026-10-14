@@ -22,6 +22,8 @@ def report_outcome(db: Session, *, case_id: UUID, actor: UUID, data: OutcomeInpu
         raise LookupError("决策不存在")
     if couple.status != "active":
         raise ValueError("当前情侣关系不可提交决策结果")
+    if decision.invitation_status in ("pending", "declined"):
+        raise ValueError("另一半尚未接受邀请，不能提交决策结果")
     if decision.outcome_submitted or decision.status == "completed":
         raise ValueError("本次决策结果已提交，不允许重复覆盖")
     if not (decision.option_a and decision.option_a.strip() and decision.option_b and decision.option_b.strip()):

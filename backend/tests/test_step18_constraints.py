@@ -243,6 +243,9 @@ class Step18MigrationTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT user_name FROM users").fetchone()[0],"old-user")
             tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             self.assertIn("decision_constraints",tables)
+        # Step18 stays at its historical 0006 revision; current metadata has
+        # new invitation columns added by Step22.8, so advance a TEST db to head.
+        self.assertEqual(self.cmd("-m","alembic","-c","alembic.ini","upgrade","head").returncode,0)
         self.assertEqual(self.cmd("-m","alembic","-c","alembic.ini","check").returncode,0)
         self.assertEqual(self.cmd("-m","scripts.upgrade_step18").returncode,1)
         self.assertTrue(list((self.path.parent/"backups").glob("*_before_step18_*.sqlite3")))
