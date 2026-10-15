@@ -1,0 +1,136 @@
+
+import Taro from '@tarojs/taro'
+
+import {
+  getAuthSession,
+  clearAuthSession
+} from './auth-session'
+
+import { loginWithWechat } from './wechat-login'
+
+// 仅用于微信开发者工具本地调试
+const API_BASE_URL = 'http://127.0.0.1:8000'
+
+type ApiMethod = 'GET' | 'POST'
+type ApiData = Record<string, string | number>
+
+// 发送一次带有身份验证的请求
+async function sendRequest<T>(
+  path: string,
+  method: ApiMethod,
+  token: string,
+  data?: ApiData
+): Promise<{ statusCode: number; data: T }> {
+  try {
+    return await Taro.request<T>({
+      url: `${API_BASE_URL}${path}`,
+      method,
+      header: {
+        'content-type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
+      ...(data ? { data } : {})
+    })
+  } catch {
+    throw new Error('无法连接服务器，请检查网络')
+  }
+}
+
+// 统一处理非成功 HTTP 状态
+function checkResponse<T>(
+  response: { statusCode: number; data: T }
+): T {
+  if (
+    response.statusCode < 200 ||
+    response.statusCode >= 300
+  ) {
+    const body = response.data as {
+      detail?: unknown
+    } | null
+
+    const message =
+      typeof body?.detail === 'string'
+        ? body.detail
+        : `请求失败（${response.statusCode}）`
+
+    throw new Error(message)
+  }
+
+  return response.data
+}
+
+// 统一认证请求入口
+export async function authenticatedRequest<T>(
+  path: string,
+  method: ApiMethod,
+  data?: ApiData
+): Promise<T> {
+  let session = getAuthSession()
+
+  // 没有会话时，尝试完成微信登录
+  if (!session) {
+    await loginWithWechat()
+    session = getAuthSession()
+  }
+
+  if (!session) {
+    throw new Error('登录尚未完成，请稍后重试')
+  }
+
+  const response = await sendRequest<T>(
+    path,
+    method,
+    session.accessToken,
+    data
+  )
+
+  // 正常响应或其他业务错误
+  if (response.statusCode !== 401) {
+    return checkResponse(response)
+  }
+
+  // 401：当前请求的令牌已失效
+  // 仅清除对应的旧令牌，避免误删同时产生的新会话
+  const currentSession = getAuthSession()
+
+  if (currentSession?.accessToken === session.accessToken) {
+    clearAuthSession()
+  }
+
+  // 必要时重新微信登录
+  if (!getAuthSession()) {
+    await loginWithWechat()
+  }
+
+  // 写入请求不自动重发，避免重复执行
+  if (method === 'POST') {
+    throw new Error('登录已恢复，请再次点击确认')
+  }
+
+  // GET 请求允许安全重试一次
+  const renewedSession = getAuthSession()
+
+  if (!renewedSession) {
+    throw new Error('重新登录失败，请稍后重试')
+  }
+
+  const retryResponse = await sendRequest<T>(
+    path,
+    method,
+    renewedSession.accessToken,
+    data
+  )
+
+  if (retryResponse.statusCode === 401) {
+    if (
+      getAuthSession()?.accessToken ===
+      renewedSession.accessToken
+    ) {
+      clearAuthSession()
+    }
+
+    throw new Error('登录验证失败，请稍后重试')
+  }
+
+  return checkResponse(retryResponse)
+}

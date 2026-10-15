@@ -45,6 +45,7 @@ class TestUUIDModels(unittest.TestCase):
             'outcome_revisions': ['case_id', 'revised_by', 'old_reported_by'],
             'outcome_review_archives': ['case_id', 'user_id'],
             'decision_constraints': ['constraint_id', 'case_id', 'submitted_by'],
+            'auth_sessions': ['session_id', 'user_id'],
         }
         for table, cols in refs.items():
             for col in cols:

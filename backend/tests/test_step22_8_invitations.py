@@ -194,6 +194,7 @@ class InvitationMigrationTest(unittest.TestCase):
             self.assertEqual(db.execute('SELECT invitation_status FROM decisions').fetchone()[0],None)
             self.assertEqual(db.execute('SELECT title FROM decisions').fetchone()[0],'历史主题')
         self.assertTrue(list((self.path.parent/'backups').glob('*_before_step22_8_*.sqlite3')))
+        self.assertEqual(self.cmd('-m','alembic','-c','alembic.ini','upgrade','head').returncode,0)
         self.assertEqual(self.cmd('-m','alembic','-c','alembic.ini','check').returncode,0)
 
     def test_wrong_version_rejected_without_backup(self):

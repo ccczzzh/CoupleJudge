@@ -28,7 +28,7 @@ class TestModels(unittest.TestCase):
         try:
             Base.metadata.create_all(engine)
             actual = set(inspect(engine).get_table_names())
-            expected = {"users", "couples", "decisions", "compromise_records", "notifications", "couple_invites", "outcome_reviews", "outcome_revisions", "outcome_review_archives", "decision_constraints"}
+            expected = {"users", "couples", "decisions", "compromise_records", "notifications", "couple_invites", "outcome_reviews", "outcome_revisions", "outcome_review_archives", "decision_constraints", "auth_sessions"}
             self.assertEqual(expected, actual)
         finally:
             engine.dispose()

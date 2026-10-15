@@ -17,3 +17,6 @@ __all__ += ["OutcomeRevision", "OutcomeReviewArchive"]
 
 from .decision_constraints import DecisionConstraint
 __all__.append("DecisionConstraint")
+
+from .auth_session import AuthSession
+__all__.append("AuthSession")

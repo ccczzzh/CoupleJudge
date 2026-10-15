@@ -54,7 +54,7 @@ def check_current_schema(connection) -> list[str]:
     """Refuse to stamp a schema that differs from our six-table v1 baseline."""
     inspector = inspect(connection)
     existing = set(inspector.get_table_names())
-    required = set(Base.metadata.tables) - {"outcome_reviews", "outcome_revisions", "outcome_review_archives", "decision_constraints"}
+    required = set(Base.metadata.tables) - {"outcome_reviews", "outcome_revisions", "outcome_review_archives", "decision_constraints", "auth_sessions"}
     # Freeze the comparison to the Step 11 v1 schema. The current ORM now
     # contains the Step 12 additions, which are NOT part of revision 0001.
     added_later_columns = {"final_choice", "outcome_reported_by", "outcome_revision",

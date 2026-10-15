@@ -73,6 +73,17 @@ class TestStep09API(unittest.TestCase):
         self.assertEqual(couple.json()["partner_a_id"], str(self.a))
         self.assertEqual(couple.json()["partner_b_id"], str(self.b))
         self.assertEqual(self.client.get("/api/v1/couples/me").json()["couple_id"], couple.json()["couple_id"])
+                # 验证邀请人 A 也能查询到同一个情侣关系
+        self.actor = self.a
+        a_view = self.client.get("/api/v1/couples/me")
+        self.assertEqual(a_view.status_code, 200, a_view.text)
+        self.assertEqual(
+            a_view.json()["couple_id"],
+            couple.json()["couple_id"]
+        )
+
+        # 恢复 B 身份，继续原有测试
+        self.actor = self.b
         self.assertEqual(self.client.post("/api/v1/couples/invites/accept", json={"code": code}).status_code, 400)
         self.actor = self.outsider
         self.assertEqual(self.client.get("/api/v1/couples/me").status_code, 404)
