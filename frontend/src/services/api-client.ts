@@ -11,7 +11,7 @@ import { loginWithWechat } from './wechat-login'
 // 仅用于微信开发者工具本地调试
 const API_BASE_URL = 'http://127.0.0.1:8000'
 
-type ApiMethod = 'GET' | 'POST'
+type ApiMethod = 'GET' | 'POST' | 'PATCH'
 type ApiData = Record<string, string | number>
 
 // 发送一次带有身份验证的请求
@@ -103,7 +103,7 @@ export async function authenticatedRequest<T>(
   }
 
   // 写入请求不自动重发，避免重复执行
-  if (method === 'POST') {
+  if (method === 'GET') {
     throw new Error('登录已恢复，请再次点击确认')
   }
 

@@ -1,7 +1,10 @@
 """Authenticated decision endpoints. Partner A owns option A; B owns B."""
+from datetime import datetime
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -61,6 +64,77 @@ def create_decision(
         db.flush()
         result = _result(decision)
     return result
+
+
+# The list endpoint returns submission flags, never private proposal text.
+class DecisionListItem(BaseModel):
+    case_id: UUID
+    title: str
+    created_at: datetime | None
+    status: str
+    invitation_status: str | None
+    created_by_me: bool
+    my_proposal_submitted: bool
+    partner_proposal_submitted: bool
+
+
+class DecisionListResult(BaseModel):
+    decisions: list[DecisionListItem]
+    has_more: bool
+    next_offset: int | None
+
+
+def _has_complete_proposal(option: str | None, reason: str | None) -> bool:
+    return bool(option and option.strip() and reason and reason.strip())
+
+
+@router.get("", response_model=DecisionListResult)
+def list_my_decisions(
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+    actor: UUID = Depends(get_current_user_id),
+    db: Session = Depends(get_db),
+):
+    # Always use the authenticated user ID; never trust a client-supplied couple ID.
+    query = (
+        select(Decision, Couple)
+        .join(Couple, Decision.couple_id == Couple.couple_id)
+        .where(
+            Couple.status == "active",
+            or_(Couple.partner_a_id == actor, Couple.partner_b_id == actor),
+        )
+        .order_by(Decision.created_at.desc(), Decision.case_id.desc())
+        .offset(offset)
+        .limit(limit + 1)
+    )
+    rows = db.execute(query).all()
+    has_more = len(rows) > limit
+    items = []
+    for decision, couple in rows[:limit]:
+        mine_is_a = couple.partner_a_id == actor
+        items.append(
+            DecisionListItem(
+                case_id=decision.case_id,
+                title=decision.title,
+                created_at=decision.created_at,
+                status=decision.status,
+                invitation_status=decision.invitation_status,
+                created_by_me=decision.created_by == actor,
+                my_proposal_submitted=_has_complete_proposal(
+                    decision.option_a if mine_is_a else decision.option_b,
+                    decision.reason_a if mine_is_a else decision.reason_b,
+                ),
+                partner_proposal_submitted=_has_complete_proposal(
+                    decision.option_b if mine_is_a else decision.option_a,
+                    decision.reason_b if mine_is_a else decision.reason_a,
+                ),
+            )
+        )
+    return DecisionListResult(
+        decisions=items,
+        has_more=has_more,
+        next_offset=offset + len(items) if has_more else None,
+    )
 
 
 @router.get("/{case_id}", response_model=DecisionResult)
