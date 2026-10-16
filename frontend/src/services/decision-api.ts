@@ -174,3 +174,147 @@ export async function getMyDecisions(
     'GET'
   )
 }
+
+// 7. 共同决策建议：对应后端 recommendations.py
+// 仅在双方已分别提交完整方案和理由后才能生成
+export interface DecisionRecommendationResult {
+  case_id: string
+  status: string
+  category: string
+  strategy: string
+  recommendation: string
+  recommendation_reason: string
+  rule_version: string
+}
+
+// 首次生成并保存建议；后端拒绝重复生成，不要自动重发 POST
+export async function createDecisionRecommendation(
+  caseId: string
+): Promise<DecisionRecommendationResult> {
+  validateCaseId(caseId)
+
+  return authenticatedRequest<DecisionRecommendationResult>(
+    `/api/v1/decisions/${caseId}/recommendation`,
+    'POST'
+  )
+}
+
+// 读取已保存的建议；尚未生成时后端返回 404
+export async function getDecisionRecommendation(
+  caseId: string
+): Promise<DecisionRecommendationResult> {
+  validateCaseId(caseId)
+
+  return authenticatedRequest<DecisionRecommendationResult>(
+    `/api/v1/decisions/${caseId}/recommendation`,
+    'GET'
+  )
+}
+
+// 8. 最终决定：由情侣中的一方先提出，不代表双方已经认可。
+export type FinalChoice = 'option_a' | 'option_b' | 'other' | 'undecided'
+export type RepeatIntent = 'yes' | 'no' | 'maybe'
+
+export interface DecisionOutcomeResult {
+  outcome_revision: number
+  case_id: string
+  final_choice: FinalChoice
+  final_decision: string | null
+  reported_by: string
+  completed_at: string
+  satisfaction_score: number | null
+  would_repeat: RepeatIntent | null
+  resolved: boolean | null
+  mutually_confirmed: boolean
+}
+
+// 只提交结果选择；个人满意度在之后的独立反馈步骤处理。
+// 后端虽将状态置为 completed，但这不等于双方已同意。
+export async function submitDecisionOutcome(
+  caseId: string,
+  choice: FinalChoice,
+  otherDetail = ''
+): Promise<DecisionOutcomeResult> {
+  validateCaseId(caseId)
+  const detail = otherDetail.trim()
+  if (choice === 'other' && !detail) {
+    throw new Error('请填写共同提出的新方案')
+  }
+  if (choice === 'other' && detail.length > 2000) {
+    throw new Error('新方案不能超过 2000 字')
+  }
+  if (choice !== 'other' && detail) {
+    throw new Error('只有选择新方案时才能填写方案内容')
+  }
+
+  const payload: Record<string, string> = { final_choice: choice }
+  if (choice === 'other') {
+    payload.other_detail = detail
+  }
+
+  // POST 只执行一次，禁止在网络超时后无提示地自动重试。
+  return authenticatedRequest<DecisionOutcomeResult>(
+    `/api/v1/decisions/${caseId}/outcome`,
+    'POST',
+    payload
+  )
+}
+
+// 未有人提交结果时，后端返回 404「尚未提交结果」。
+export async function getDecisionOutcome(
+  caseId: string
+): Promise<DecisionOutcomeResult> {
+  validateCaseId(caseId)
+  return authenticatedRequest<DecisionOutcomeResult>(
+    `/api/v1/decisions/${caseId}/outcome`,
+    'GET'
+  )
+}
+
+// 9. 双方独立确认：每个账号只能确认自己的意见。
+export type OutcomeConfirmation = 'confirmed' | 'disputed'
+
+export interface MyOutcomeFeedback {
+  satisfaction_score: number
+  would_repeat: RepeatIntent | null
+  resolved: boolean | null
+  submitted_at: string
+}
+
+export interface OutcomeReviewSummary {
+  outcome_revision: number
+  case_id: string
+  final_choice: FinalChoice
+  reported_by: string
+  my_confirmation: OutcomeConfirmation | null
+  my_feedback: MyOutcomeFeedback | null
+  confirmation_count: number
+  disputed_count: number
+  feedback_count: number
+  mutually_confirmed: boolean
+}
+
+// 只返回本人确认状态和聚合人数，不泄露另一半的私人反馈。
+export async function getOutcomeReviewSummary(
+  caseId: string
+): Promise<OutcomeReviewSummary> {
+  validateCaseId(caseId)
+  return authenticatedRequest<OutcomeReviewSummary>(
+    `/api/v1/decisions/${caseId}/outcome/reviews`,
+    'GET'
+  )
+}
+
+// 不传 user_id；后端根据当前微信会话识别是谁确认。
+// 每人每个结果版本仅能提交一次，选择前应在界面二次确认。
+export async function submitMyOutcomeConfirmation(
+  caseId: string,
+  confirmation: OutcomeConfirmation
+): Promise<OutcomeReviewSummary> {
+  validateCaseId(caseId)
+  return authenticatedRequest<OutcomeReviewSummary>(
+    `/api/v1/decisions/${caseId}/outcome/confirmation`,
+    'POST',
+    { confirmation }
+  )
+}

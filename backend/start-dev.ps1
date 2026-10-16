@@ -61,4 +61,4 @@ Write-Host "出于安全考虑，不显示 AppSecret 或数据库地址。"
 Write-Host "正在启动 FastAPI..."
 
 # 启动 FastAPI
-& $python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+& $python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000

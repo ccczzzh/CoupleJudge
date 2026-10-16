@@ -7,9 +7,7 @@ import {
 } from './auth-session'
 
 import { loginWithWechat } from './wechat-login'
-
-// 仅用于微信开发者工具本地调试
-const API_BASE_URL = 'http://127.0.0.1:8000'
+import { API_BASE_URL } from './api-config'
 
 type ApiMethod = 'GET' | 'POST' | 'PATCH'
 type ApiData = Record<string, string | number>
@@ -49,7 +47,7 @@ function checkResponse<T>(
     } | null
 
     const message =
-      typeof body?.detail === 'string'
+      body !== null && typeof body.detail === 'string'
         ? body.detail
         : `请求失败（${response.statusCode}）`
 
@@ -93,7 +91,7 @@ export async function authenticatedRequest<T>(
   // 仅清除对应的旧令牌，避免误删同时产生的新会话
   const currentSession = getAuthSession()
 
-  if (currentSession?.accessToken === session.accessToken) {
+  if (currentSession && currentSession.accessToken === session.accessToken) {
     clearAuthSession()
   }
 
@@ -102,8 +100,8 @@ export async function authenticatedRequest<T>(
     await loginWithWechat()
   }
 
-  // 写入请求不自动重发，避免重复执行
-  if (method === 'GET') {
+  // POST/PATCH 写入请求不自动重发，避免重复执行
+  if (method !== 'GET') {
     throw new Error('登录已恢复，请再次点击确认')
   }
 
@@ -122,12 +120,14 @@ export async function authenticatedRequest<T>(
   )
 
   if (retryResponse.statusCode === 401) {
-    if (
-      getAuthSession()?.accessToken ===
-      renewedSession.accessToken
-    ) {
-      clearAuthSession()
-    }
+    const latestSession = getAuthSession()
+
+	if (
+	  latestSession &&
+	  latestSession.accessToken === renewedSession.accessToken
+	) {
+	  clearAuthSession()
+	}
 
     throw new Error('登录验证失败，请稍后重试')
   }

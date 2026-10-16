@@ -1,9 +1,7 @@
 
 import Taro from '@tarojs/taro'
 import { saveAuthSession } from './auth-session'
-
-// 仅供微信开发者工具本地调试
-const API_BASE_URL = 'http://127.0.0.1:8000'
+import { API_BASE_URL } from './api-config'
 
 interface LoginResponse {
   access_token?: string
@@ -34,18 +32,19 @@ async function performWechatLogin(): Promise<void> {
 
   const data = response.data
 
-  if (
-    response.statusCode !== 200 ||
-    typeof data?.access_token !== 'string' ||
-    !data.access_token ||
-    typeof data.user_id !== 'string' ||
-    !data.user_id ||
-    typeof data.expires_in !== 'number' ||
-    !Number.isFinite(data.expires_in) ||
-    data.expires_in <= 0
-  ) {
-    throw new Error(`微信登录失败（HTTP ${response.statusCode}）`)
-  }
+if (
+  response.statusCode !== 200 ||
+  !data ||
+  typeof data.access_token !== 'string' ||
+  !data.access_token ||
+  typeof data.user_id !== 'string' ||
+  !data.user_id ||
+  typeof data.expires_in !== 'number' ||
+  !Number.isFinite(data.expires_in) ||
+  data.expires_in <= 0
+) {
+  throw new Error(`微信登录失败（HTTP ${response.statusCode}）`)
+}
 
   saveAuthSession({
     access_token: data.access_token,

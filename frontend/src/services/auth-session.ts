@@ -1,7 +1,7 @@
 import Taro from '@tarojs/taro'
 
 const STORAGE_KEY = 'couplejudge_auth_session_v1'
-const EXPIRY_MARGIN_MS = 60_000
+const EXPIRY_MARGIN_MS = 60000
 
 export interface AuthSession {
   accessToken: string

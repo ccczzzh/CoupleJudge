@@ -441,6 +441,20 @@ export default function Decisions() {
                         填写我的方案和理由
                       </Button>
                     )}
+                    {item.invitation_status === 'accepted' &&
+                      item.my_proposal_submitted &&
+                      item.partner_proposal_submitted && (
+                        <Button
+                          className='decision-button'
+                          onClick={() => {
+                            void Taro.navigateTo({
+                              url: `/pages/decision-recommendation/index?caseId=${encodeURIComponent(item.case_id)}`
+                            })
+                          }}
+                        >
+                          查看 / 生成共同决策建议
+                        </Button>
+                      )}
                   </View>
                 )
               })}

@@ -7,7 +7,8 @@ export default defineAppConfig({
     'pages/profile/index',
     'pages/couple-link/index',
     'pages/decision-invite/index',
-    'pages/my-proposal/index'
+	'pages/my-proposal/index',
+	'pages/decision-recommendation/index'
   ],
 
   window: {
