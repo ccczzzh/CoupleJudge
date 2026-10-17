@@ -12,12 +12,28 @@
 </p>
 
 <p align="center">
+  <strong>🌐 语言 / Language：</strong>
+  <a href="./README.md"><strong>简体中文（默认）</strong></a> ·
+  <a href="./README.en.md">English</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/ccczzzh/CoupleJudge">项目仓库</a> ·
-  <a href="https://github.com/ccczzzh/CoupleJudge/blob/main/frontend/src/assets/couplejudge-logo.png">查看 App 图标</a>
+  <a href="https://github.com/ccczzzh/CoupleJudge/blob/main/frontend/src/assets/couplejudge-logo.png">查看 App 图标</a> ·
+  <a href="./README.en.md">English README</a>
 </p>
 
 > **开发中 / Development Preview**  
 > **进度快照：2026-10-16，Step 6.70。** 当前是本地开发与真机调试阶段，**尚未公开发布**。本 README 区分了「后端已实现」「前端已编译」「真实双机已验证」三个层级；不应将它们视为同一回事。
+
+## 阅读导航
+
+- [项目简介](#overview) · [开发状态](#status) · [产品原则](#principles) · [技术架构](#architecture)
+- [Windows 本地启动](#quick-start) · [API 接口](#api) · [V1/V2 推荐规则](#recommendations)
+- [测试与验证](#testing) · [后续路线图](#roadmap) · [发布前检查](#release) · [协作说明](#contributing)
+- [English documentation / 英文版](./README.en.md)
+
+<a id="overview"></a>
 
 ## 项目简介
 
@@ -49,6 +65,8 @@
 
 其中前五个阶段已经完成真实双账号、跨 Android / iOS 的主要流程验证；**最终决定前端闭环及双方确认仍在开发和测试中**。
 
+<a id="status"></a>
+
 ## 目前开发状态
 
 更新至 **2026-10-16 · Step 6.70**：
@@ -71,6 +89,8 @@
 
 > **非精确里程碑估算**：以「本地双人决策 MVP 原型」为口径，约 **75%**；以「可稳定公开发布版本」为口径，约 **45%**。这是开发规划估计，不是测试覆盖率或代码量百分比。
 
+<a id="principles"></a>
+
 ## 产品原则与隐私边界
 
 1. **双方独立表达。** A/B 仅表示情侣中的两个角色，不代表性别或对错；用户不能替另一半填写内容，具体身份由后端登录会话验证。
@@ -80,6 +100,8 @@
 5. **风险优先。** 涉及威胁、暴力或胁迫的情况，不机械建议折中；现有关键词安全规则并非专业风险鉴定。
 6. **不夸大 AI 能力。** 当前 V1/V2 为可解释的规则系统，**尚未接入能够理解双方自然语言理由的大语言模型**。
 7. **默认保护私人信息。** 双方方案、理由与个人反馈不应公开展示给无关用户；真实上线前仍需完成权限、数据删除与隐私合规审查。
+
+<a id="architecture"></a>
 
 ## 技术架构
 
@@ -143,6 +165,8 @@ CoupleJudge/
 ```
 
 > 上述结构为当前已确认的主要文件与模块，并非仓库文件的穷举清单。
+
+<a id="quick-start"></a>
 
 ## Windows 本地开发快速启动
 
@@ -226,6 +250,8 @@ npm.cmd run dev:weapp
 
 **停止开发服务：** 在 Taro 的终端按 `Ctrl + C`（CMD 如询问是否终止批处理则输入 `Y`），再在 FastAPI 的 PowerShell 按 `Ctrl + C`。已保存的代码和 SQLite 数据不会因正常停止服务而自动删除。
 
+<a id="api"></a>
+
 ## 核心 API（`/api/v1`）
 
 所有涉及情侣私密数据的业务请求都需要后端身份验证和相应授权。下面列出已检查过的主要接口；字段细节以当前 `backend/app/schemas/` 和本地 `/docs` 为准。
@@ -258,6 +284,8 @@ npm.cmd run dev:weapp
 - 发生争议时，仅允许符合规则的上报人修订；新版本需要双方重新确认。**不允许前端自行冒充 A/B 用户或直接绕过确认。**
 - 各人的主观评分属于个人反馈，不应将另一半的私人原始评分暴露到公开界面。
 
+<a id="recommendations"></a>
+
 ## 规则建议系统：V1 / V2
 
 ### V1 — 可解释的规则模板（已真机验证）
@@ -273,6 +301,8 @@ V2 不使用性别、历史让步次数或爱情银行数据作为判断依据�
 ### 未来方向（未实现）
 
 真正理解双方理由和偏好的 AI 语义建议可作为后续独立版本研究；接入外部模型前需要单独评估隐私、费用、错误处理和安全边界，不应把规划功能写成现有能力。
+
+<a id="testing"></a>
 
 ## 测试和验证
 
@@ -304,15 +334,19 @@ cd "E:\Code\Unity Hub\Code\CoupleJudge\backend"
 
 尚未验证：最终结果提交、双方独立确认、异议修订前端全流程、私人反馈回访、公开环境部署。
 
+<a id="roadmap"></a>
+
 ## 下一步开发计划（从 Step 6.71 继续）
 
-1. **Step 6.71：注册最终决定页面。** 在 `frontend/src/app.config.ts` 的 `pages` 数组中增加 `'pages/decision-outcome/index'`，不改变现有四个 TabBar。
-2. **Step 6.72：连接页面。** 从已验证的 `decision-recommendation/index.tsx` 建立到 `decision-outcome/index.tsx` 的入口，仅对已有建议的决策开放。
+1. **Step 6.71：注册最终决定页面。** 在 [`frontend/src/app.config.ts`](./frontend/src/app.config.ts) 的 `pages` 数组中增加 `'pages/decision-outcome/index'`，不改变现有四个 TabBar。
+2. **Step 6.72：连接页面。** 从已验证的 [`decision-recommendation/index.tsx`](./frontend/src/pages/decision-recommendation/index.tsx) 建立到 [`decision-outcome/index.tsx`](./frontend/src/pages/decision-outcome/index.tsx) 的入口，仅对已有建议的决策开放。
 3. **Step 6.73：编译和页面验证。** 确认 Taro 成功编译、`dist/app.json` 包含新路由，并在模拟器打开页面。
 4. **Step 6.74～6.75：双账号验证最终决定。** 由一方明确提出测试结果，两位用户分别确认；`1/2` → `2/2`，最后仅当 `mutually_confirmed=true` 才显示共同认可。
 5. **后续：** 争议修订 UI、个人反馈、爱情银行完整体验、历史记录状态、异常与隐私测试；之后再考虑生产 HTTPS 部署和公开内测。
 
 > **重要：最终结果目前可能不可直接覆盖。** 测试前必须确保双方知道这是开发案例，避免无意把已经保存的决策提前标记为完成。
+
+<a id="release"></a>
 
 ## 发布前检查（尚未完成）
 
@@ -322,6 +356,8 @@ cd "E:\Code\Unity Hub\Code\CoupleJudge\backend"
 - Android / iOS 真机兼容、慢网络、错误提示、断线恢复及小程序包体积。
 - 决策结果与双方确认状态的一致性、争议修订的版本校验。
 - 适当的产品内测与用户体验评估；根据实际使用再决定是否扩展 AI 能力。
+
+<a id="contributing"></a>
 
 ## 开发与协作提醒
 
