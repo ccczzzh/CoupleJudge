@@ -318,3 +318,52 @@ export async function submitMyOutcomeConfirmation(
     { confirmation }
   )
 }
+
+// 10. 结果修订：仅原结果提出者，在另一半明确提出异议后可以更正。
+// 后端验证发起人、异议来源与版本号，并归档上一版结果/评价。
+export async function reviseDecisionOutcome(
+  caseId: string,
+  expectedRevision: number,
+  choice: FinalChoice,
+  reason: string,
+  otherDetail = ''
+): Promise<DecisionOutcomeResult> {
+  validateCaseId(caseId)
+
+  if (!Number.isInteger(expectedRevision) || expectedRevision < 1) {
+    throw new Error('结果版本无效，请刷新后重试')
+  }
+
+  const cleanReason = reason.trim()
+  if (!cleanReason || cleanReason.length > 1000) {
+    throw new Error('请填写 1 至 1000 字的修订原因')
+  }
+
+  const cleanDetail = otherDetail.trim()
+  if (choice === 'other' && !cleanDetail) {
+    throw new Error('请填写共同提出的新方案')
+  }
+  if (cleanDetail.length > 2000) {
+    throw new Error('新方案不能超过 2000 字')
+  }
+  if (choice !== 'other' && cleanDetail) {
+    throw new Error('只有选择新方案时才能填写方案内容')
+  }
+
+  const payload: Record<string, string | number> = {
+    expected_revision: expectedRevision,
+    final_choice: choice,
+    reason: cleanReason
+  }
+  if (choice === 'other') {
+    payload.other_detail = cleanDetail
+  }
+
+  // 此 POST 会产生新结果版本，不可在网络超时后盲目重发；先 GET 核查。
+  // 修订完成后两个用户的确认需要重新计算，不能沿用旧版 1/2。
+  return authenticatedRequest<DecisionOutcomeResult>(
+    `/api/v1/decisions/${caseId}/outcome/revision`,
+    'POST',
+    payload
+  )
+}

@@ -1,13 +1,15 @@
 import { useRef, useState } from 'react'
 import Taro, { useDidShow, useRouter } from '@tarojs/taro'
 import { View, Text, Button, Textarea } from '@tarojs/components'
+import { getAuthSession } from '../../services/auth-session'
 
 import {
   getDecisionDetail,
   getDecisionOutcome,
   getOutcomeReviewSummary,
   submitDecisionOutcome,
-  submitMyOutcomeConfirmation
+  submitMyOutcomeConfirmation,
+  reviseDecisionOutcome
 } from '../../services/decision-api'
 
 import type {
@@ -53,6 +55,11 @@ export default function DecisionOutcomePage() {
   const [otherDetail, setOtherDetail] = useState('')
   const [submittingOutcome, setSubmittingOutcome] = useState(false)
   const [submittingConfirmation, setSubmittingConfirmation] = useState(false)
+  const [showRevisionForm, setShowRevisionForm] = useState(false)
+  const [revisionChoice, setRevisionChoice] = useState<FinalChoice | null>(null)
+  const [revisionDetail, setRevisionDetail] = useState('')
+  const [revisionReason, setRevisionReason] = useState('')
+  const [revising, setRevising] = useState(false)
   const writeLock = useRef(false)
   const requestVersion = useRef(0)
 
@@ -113,26 +120,38 @@ export default function DecisionOutcomePage() {
       return
     }
 
-    const selected = choices.find(item => item.value === choice)
-    const dialog = await Taro.showModal({
-      title: '提出这一份最终决定？',
-      content: `当前选择：${selected ? selected.label : ''}。提交后不能直接覆盖，但这不代表另一半已经同意；两个人仍需分别确认。`,
-      confirmText: '确认提出',
-      cancelText: '再讨论'
-    })
-    if (!dialog.confirm || writeLock.current) return
-
+    // 一次明确的「提交」点击 = 保存结果 + 记录提交者本人认可。
+    // 后端仍分别鉴权两次请求，不会代替另一半表达意见。
     writeLock.current = true
     setSubmittingOutcome(true)
+    let outcomeSaved = false
     try {
-      // POST 严格只执行一次；请求失败时不自动重发，先刷新查询真实状态。
+      // 第一步：只保存一次结果，失败时绝不自动重复 POST。
       await submitDecisionOutcome(caseId, choice, choice === 'other' ? cleanDetail : '')
-      Taro.showToast({ title: '已提出，等待双方确认', icon: 'none' })
+      outcomeSaved = true
+
+      // 第二步：自动记录此次明确提交者的确认，无需再次点击「我认可」。
+      // 两次请求不是同一个数据库事务；若确认失败，页面提供单独补记入口。
+      await submitMyOutcomeConfirmation(caseId, 'confirmed')
+      Taro.showToast({ title: '已记录你的选择（1/2）', icon: 'none' })
       await readPage()
     } catch (error) {
-      const message = error instanceof Error ? error.message : '提交失败，请先刷新检查'
-      await Taro.showModal({ title: '请检查结果状态', content: message, showCancel: false })
+      // 先 GET 对照实际状态，避免超时但服务端已写入导致重复提交。
       await readPage()
+      const message = error instanceof Error ? error.message : '网络异常，请检查当前状态'
+      if (outcomeSaved) {
+        await Taro.showModal({
+          title: '结果已保存，请检查确认进度',
+          content: `结果已提交，但你的认可是否成功保存尚不确定。请查看刷新后的「我的状态」；如显示「尚未回应」，点击「补记我的认可」即可，不要再次提交结果。详情：${message}`,
+          showCancel: false
+        })
+      } else {
+        await Taro.showModal({
+          title: '请检查结果状态',
+          content: `本次提交未获得成功响应，已尝试刷新确认服务端状态；不要连续重试。详情：${message}`,
+          showCancel: false
+        })
+      }
     } finally {
       writeLock.current = false
       setSubmittingOutcome(false)
@@ -143,17 +162,8 @@ export default function DecisionOutcomePage() {
     if (!caseId || !outcome || !review || review.my_confirmation !== null ||
       review.mutually_confirmed || writeLock.current) return
 
+    // 用户点击本人「认可」或「有异议」即视为明确表态，不再弹出第二次确认。
     const agreeing = answer === 'confirmed'
-    const dialog = await Taro.showModal({
-      title: agreeing ? '确认你认可这份结果？' : '确认你有不同意见？',
-      content: agreeing
-        ? '这是你本人对当前版本的独立确认，另一半也必须用自己的微信账号确认。提交后暂不能直接修改。'
-        : '系统将记录你希望继续讨论。本次结果不会被视作双方共同认可。提交后需要通过结果修订流程继续协商。',
-      confirmText: agreeing ? '我确认' : '提出异议',
-      cancelText: '返回'
-    })
-    if (!dialog.confirm || writeLock.current) return
-
     writeLock.current = true
     setSubmittingConfirmation(true)
     try {
@@ -169,6 +179,80 @@ export default function DecisionOutcomePage() {
       setSubmittingConfirmation(false)
     }
   }
+
+  // 异议修订仅允许原结果提出者操作：必须选一个不同的新结果并填写原因。
+  // 修订与本人确认是两个独立请求，网络失败后不得盲目重发写入。
+  const submitRevision = async () => {
+    if (!caseId || !outcome || !review || !isReporter ||
+      review.disputed_count === 0 || review.mutually_confirmed ||
+      !revisionChoice || writeLock.current) return
+
+    const reason = revisionReason.trim()
+    const detail = revisionDetail.trim()
+    if (!reason || reason.length > 1000) {
+      Taro.showToast({ title: '请填写1至1000字的修改原因', icon: 'none' })
+      return
+    }
+    if (revisionChoice === 'other' && !detail) {
+      Taro.showToast({ title: '请填写新的共同方案', icon: 'none' })
+      return
+    }
+    if (revisionChoice === 'other' && detail.length > 2000) {
+      Taro.showToast({ title: '新方案不能超过2000字', icon: 'none' })
+      return
+    }
+
+    const candidate = revisionChoice === 'option_a' ? (decision ? decision.option_a : null)
+      : revisionChoice === 'option_b' ? (decision ? decision.option_b : null)
+        : revisionChoice === 'other' ? detail : null
+    if (revisionChoice === outcome.final_choice &&
+      candidate === outcome.final_decision) {
+      Taro.showToast({ title: '新结果必须与上一版不同', icon: 'none' })
+      return
+    }
+
+    writeLock.current = true
+    setRevising(true)
+    let revisionSaved = false
+    try {
+      // 后端依据 expected_revision 阻止旧页面覆盖更新后的结果。
+      await reviseDecisionOutcome(
+        caseId, outcome.outcome_revision, revisionChoice, reason,
+        revisionChoice === 'other' ? detail : ''
+      )
+      revisionSaved = true
+
+      // 与原先的简化版一致：本人明确提交修订，也计入本人对新版本的确认。
+      // 但另一半的意见绝不能沿用旧版本，两人都需要对新版本表态。
+      await submitMyOutcomeConfirmation(caseId, 'confirmed')
+      setShowRevisionForm(false)
+      setRevisionChoice(null)
+      setRevisionReason('')
+      setRevisionDetail('')
+      await readPage()
+      Taro.showToast({ title: '新版本已保存，等待另一半回应', icon: 'none' })
+    } catch (error) {
+      // 不自动重试 POST：先 GET 以避免版本已更新而重复修订。
+      await readPage()
+      setShowRevisionForm(false)
+      const message = error instanceof Error ? error.message : '网络异常，请刷新状态'
+      await Taro.showModal({
+        title: revisionSaved ? '修订已保存，请核对确认状态' : '请先核对当前结果版本',
+        content: revisionSaved
+          ? `结果已产生新版本，但你的认可是否成功保存仍需确认。刷新后如显示「尚未回应」，点击「补记我的认可」。详情：${message}`
+          : `未收到修订成功响应，已尝试刷新服务器数据，请不要连续重试。详情：${message}`,
+        showCancel: false
+      })
+    } finally {
+      writeLock.current = false
+      setRevising(false)
+    }
+  }
+
+  // 老案例或短暂断网的情况：提交者的结果已保存但本人还未计入确认。
+  const session = getAuthSession()
+  const isReporter = outcome !== null && session !== null &&
+    session.userId === outcome.reported_by
 
   const card = {
     backgroundColor: '#ffffff', borderRadius: '18px', padding: '22px 18px', marginBottom: '18px'
@@ -201,13 +285,13 @@ export default function DecisionOutcomePage() {
           <View style={card}>
             <Text style={{ ...muted, marginBottom: '6px' }}>本次共同决策</Text>
             <Text style={{ ...title, fontSize: '20px' }}>{decision.title}</Text>
-            <Text style={muted}>提出结果和双方确认是两个独立步骤。</Text>
+            <Text style={muted}>提交一次最终选择，就计入你本人的确认；另一半需要独立表态。</Text>
           </View>
 
           {canPropose ? (
             <View style={card}>
-              <Text style={title}>第一步 · 提出最终决定</Text>
-              <Text style={{ ...muted, marginBottom: '12px' }}>请先与另一半讨论，再选择想要记录的结果。</Text>
+              <Text style={title}>记录我们的最终选择</Text>
+              <Text style={{ ...muted, marginBottom: '12px' }}>请先与另一半讨论好，再选择并提交。提交后直接计入你的确认（1/2）。</Text>
               {choices.map(item => (
                 <Button
                   key={item.value}
@@ -240,7 +324,7 @@ export default function DecisionOutcomePage() {
                 />
               )}
               <Text style={{ ...muted, marginTop: '12px' }}>
-                提交后系统会记录一份结果，但仍须两个人分别明确确认。
+                点击下方按钮会保存你选定的结果，并自动记录你本人认可；不能直接撤回。另一半仍需自行认可或提出异议。
               </Text>
               <Button
                 loading={submittingOutcome}
@@ -248,13 +332,13 @@ export default function DecisionOutcomePage() {
                 onClick={() => void proposeOutcome()}
                 style={primaryButton}
               >
-                {submittingOutcome ? '正在提交…' : '提交最终决定提议'}
+                {submittingOutcome ? '正在保存我的选择…' : '提交选择并计入我的确认'}
               </Button>
             </View>
           ) : outcome && review ? (
             <>
               <View style={card}>
-                <Text style={title}>第一步 · 已提出的结果</Text>
+                <Text style={title}>已记录的最终选择</Text>
                 <Text style={{ ...muted, marginBottom: '8px' }}>
                   {choices.find(item => item.value === outcome.final_choice)?.label || '当前结果'}
                 </Text>
@@ -267,7 +351,7 @@ export default function DecisionOutcomePage() {
               </View>
 
               <View style={{ ...card, backgroundColor: '#f2eafa' }}>
-                <Text style={title}>第二步 · 双方独立确认</Text>
+                <Text style={title}>双方确认进度</Text>
                 <Text style={{ ...muted, marginBottom: '10px' }}>{statusText(review)}</Text>
                 <Text style={muted}>
                   我的状态：{review.my_confirmation === 'confirmed'
@@ -281,7 +365,9 @@ export default function DecisionOutcomePage() {
                 </Text>
                 {review.disputed_count > 0 && (
                   <Text style={{ ...muted, color: '#a45373', marginTop: '10px' }}>
-                    有人希望继续讨论。原结果提出者可以在后续的「结果修订」功能中提出新版本；本页面暂不支持修改。
+                    {isReporter
+                      ? '另一半提出了不同意见。你可以在下方修改最终选择，说明原因，再次邀请双方确认。'
+                      : '你提出的不同意见已记录，请等待原结果提出者修改选择。新版本发布后你可以重新回应。'}
                   </Text>
                 )}
                 {review.mutually_confirmed ? (
@@ -290,29 +376,125 @@ export default function DecisionOutcomePage() {
                   </Text>
                 ) : review.my_confirmation === null ? (
                   <>
-                    <Text style={{ ...muted, marginTop: '14px' }}>请只代表自己回应。另一半需要使用自己的微信账号确认。</Text>
+                    <Text style={{ ...muted, marginTop: '14px' }}>
+                      {isReporter
+                        ? '你的选择已保存，但你本人的确认尚未记录。点击补记即可，不需要重新提交结果。'
+                        : '这是另一半提交的选择。请只代表自己表态，点击后会直接保存，无需重复确认。'}
+                    </Text>
                     <Button
                       disabled={submittingConfirmation}
                       loading={submittingConfirmation}
                       onClick={() => void confirmForMyself('confirmed')}
                       style={primaryButton}
                     >
-                      我认可这个结果
+                      {isReporter ? '补记我的认可' : '我认可这个结果'}
                     </Button>
                     <Button
                       disabled={submittingConfirmation}
                       onClick={() => void confirmForMyself('disputed')}
                       style={{ backgroundColor: '#edf0f8', color: '#59647f', borderRadius: '14px', marginTop: '12px' }}
                     >
-                      我有不同意见
+                      我有不同意见（直接提交）
                     </Button>
                   </>
                 ) : (
                   <Text style={{ ...muted, marginTop: '14px' }}>
-                    你的回应已经保存，等待另一半回应。当前版本不能重复确认。
+                    你的回应已经保存，当前版本不能重复表态。
                   </Text>
                 )}
               </View>
+
+              {review.disputed_count > 0 && isReporter && !review.mutually_confirmed && (
+                <View style={card}>
+                  <Text style={title}>根据不同意见，修订最终选择</Text>
+                  <Text style={{ ...muted, marginBottom: '12px' }}>
+                    当前是第 {outcome.outcome_revision} 版。只有最初提交结果的人可以修改。
+                    修改成功后，旧版确认会归档；你提交新方案会直接计入本人确认，另一半需重新回应。
+                  </Text>
+
+                  {!showRevisionForm ? (
+                    <Button
+                      disabled={revising || submittingConfirmation}
+                      onClick={() => {
+                        setShowRevisionForm(true)
+                        setRevisionChoice(null)
+                        setRevisionDetail('')
+                        setRevisionReason('')
+                      }}
+                      style={primaryButton}
+                    >
+                      修改最终选择
+                    </Button>
+                  ) : (
+                    <View>
+                      <Text style={{ ...muted, marginBottom: '10px' }}>选择修改后的结果：</Text>
+                      {choices.map(item => (
+                        <Button
+                          key={item.value}
+                          disabled={revising}
+                          onClick={() => setRevisionChoice(item.value)}
+                          style={{
+                            textAlign: 'left', margin: '0 0 10px', padding: '10px 14px',
+                            backgroundColor: revisionChoice === item.value ? '#e5eafb' : '#f7f8fc',
+                            color: '#34415e', borderRadius: '12px', fontSize: '14px',
+                            border: revisionChoice === item.value ? '1px solid #7e9de7' : '1px solid #edf0f6',
+                            lineHeight: '25px'
+                          }}
+                        >
+                          {revisionChoice === item.value ? '● ' : '○ '}{item.label}
+                        </Button>
+                      ))}
+                      {revisionChoice === 'option_a' && (
+                        <Text style={{ ...muted, marginBottom: '12px' }}>
+                          方案 A：{decision.option_a || '暂无内容'}
+                        </Text>
+                      )}
+                      {revisionChoice === 'option_b' && (
+                        <Text style={{ ...muted, marginBottom: '12px' }}>
+                          方案 B：{decision.option_b || '暂无内容'}
+                        </Text>
+                      )}
+                      {revisionChoice === 'other' && (
+                        <Textarea
+                          value={revisionDetail}
+                          maxlength={2000}
+                          onInput={event => setRevisionDetail(event.detail.value)}
+                          placeholder='写下你们商量出的新方案'
+                          style={{ width: '100%', height: '110px', backgroundColor: '#f7f8fc', borderRadius: '12px', padding: '12px', boxSizing: 'border-box', fontSize: '14px', color: '#34415e', marginBottom: '12px' }}
+                        />
+                      )}
+                      <Text style={{ ...muted, marginTop: '12px', marginBottom: '8px' }}>
+                        本次修改的原因（必填）：
+                      </Text>
+                      <Textarea
+                        value={revisionReason}
+                        maxlength={1000}
+                        onInput={event => setRevisionReason(event.detail.value)}
+                        placeholder='例如：听取另一半的意见后，我们决定调整原方案。'
+                        style={{ width: '100%', height: '110px', backgroundColor: '#f7f8fc', borderRadius: '12px', padding: '12px', boxSizing: 'border-box', fontSize: '14px', color: '#34415e' }}
+                      />
+                      <Text style={{ ...muted, marginTop: '12px' }}>
+                        提交会生成下一版结果并自动记录你的认可，不会替另一半确认，提交后不能直接撤回。
+                      </Text>
+                      <Button
+                        loading={revising}
+                        disabled={revising || revisionChoice === null || !revisionReason.trim()}
+                        onClick={() => void submitRevision()}
+                        style={primaryButton}
+                      >
+                        {revising ? '正在保存新版本…' : '提交修订并计入我的确认'}
+                      </Button>
+                      <Button
+                        disabled={revising}
+                        onClick={() => setShowRevisionForm(false)}
+                        style={{ backgroundColor: '#edf0f8', color: '#59647f', borderRadius: '14px', marginTop: '12px' }}
+                      >
+                        暂不修改
+                      </Button>
+                    </View>
+                  )}
+                </View>
+              )}
             </>
           ) : (
             <View style={card}>

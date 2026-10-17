@@ -180,6 +180,15 @@ export default function DecisionRecommendation() {
               <Text style={{ display: 'block', fontSize: '11px', color: '#929bb0', marginTop: '18px' }}>
                 规则版本：{recommendation.rule_version} · 最终决定由双方共同作出
               </Text>
+              {/* 已有服务器保存的建议后，才能前往最终决定页面。 */}
+              <Button
+                onClick={() => void Taro.navigateTo({
+                  url: `/pages/decision-outcome/index?caseId=${encodeURIComponent(caseId)}`
+                })}
+                style={{ backgroundColor: '#7e9de7', color: '#ffffff', borderRadius: '14px', marginTop: '18px' }}
+              >
+                继续：记录我们的最终决定
+              </Button>
             </View>
           ) : canGenerate ? (
             <View>
