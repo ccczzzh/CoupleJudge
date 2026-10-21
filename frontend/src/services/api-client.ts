@@ -10,7 +10,7 @@ import { loginWithWechat } from './wechat-login'
 import { API_BASE_URL } from './api-config'
 
 type ApiMethod = 'GET' | 'POST' | 'PATCH'
-type ApiData = Record<string, string | number>
+type ApiData = Record<string, string | number | boolean | null>
 
 // 发送一次带有身份验证的请求
 async function sendRequest<T>(

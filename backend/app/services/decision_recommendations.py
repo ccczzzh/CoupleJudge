@@ -1,8 +1,9 @@
-"""CoupleJudge v1 *rules*, not LLM counselling or a truth/fault assessor.
+"""CoupleJudge explainable recommendation strategies (templates + keyword lottery).
 
 Partner A proposes Option A and Partner B proposes Option B.
-No relationship history, compromise record, scoring, or arbitrary client-supplied
-identity enters the recommendation decision.
+No relationship history, compromise record, private feedback, or arbitrary
+client-supplied identity influences the recommendation. Scoring uses only the
+current case proposals and reasons, not objective correctness.
 
 Callers own the database transaction. Never make outbound API calls here.
 """
@@ -13,6 +14,10 @@ from sqlalchemy.orm import Session
 
 from app.models import Couple, Decision
 from app.services.decision_constraints import rows_for_case
+from app.services.keyword_weighted_random import (
+    RULE_VERSION as KEYWORD_RULE_VERSION,
+    score_proposal, probabilities, draw_recommendation,
+)
 
 RULE_VERSION = "rules-v1"
 
@@ -131,6 +136,50 @@ def formulate_recommendation(decision: Decision) -> RecommendationDraft:
     )
 
 
+
+def formulate_keyword_weighted_recommendation(decision: Decision) -> RecommendationDraft:
+    """Draw a discussion *suggestion* once from each partner's independent score.
+
+    Call only for a new, non-safety, non-identical case without structured V2
+    constraints. The caller persists the drawn result in the existing fields.
+    This never records a final decision or any user's confirmation.
+    """
+    fields = (decision.option_a, decision.reason_a, decision.option_b, decision.reason_b)
+    if not all(isinstance(x, str) and x.strip() for x in fields):
+        raise ValueError("双方必须先分别提交完整的方案和理由，才能生成建议")
+
+    # Defense in depth: preserve existing safety and identical-choice pathways.
+    if safety_signal(decision) or _normalised(decision.option_a) == _normalised(decision.option_b):
+        return formulate_recommendation(decision)
+
+    score_a = score_proposal(decision.option_a, decision.reason_a)
+    score_b = score_proposal(decision.option_b, decision.reason_b)
+    p_a, p_b = probabilities(score_a, score_b)
+    selected = draw_recommendation(score_a, score_b)
+    selected_text = (decision.option_a if selected == "A" else decision.option_b).strip()
+    category = detect_category(decision.decision_type, decision.title)
+
+    def explanation(label: str, scored) -> str:
+        matched = "、".join(scored.matched_keywords) if scored.matched_keywords else "无有效关键词"
+        return f"{label}：权重 {scored.score:.2f} 分，匹配词：{matched}"
+
+    return RecommendationDraft(
+        category=category,
+        strategy="keyword_weighted_random",
+        recommendation=(
+            f"本次通过关键词加权随机抽中了方案 {selected}：{selected_text}。"
+            "这只是一份讨论建议，不代表该方案更正确；最后仍由双方自行决定并分别确认。"
+        ),
+        recommendation_reason=(
+            f"A 的抽中概率 {p_a:.2%}；B 的抽中概率 {p_b:.2%}。"
+            f"{explanation('A', score_a)}；{explanation('B', score_b)}。"
+            "规则为基础 10 分、每个不同关键词 +0.1、每个不同类别 +0.5、"
+            "没有有效匹配则 +0.01，关键词总奖励封顶 +5 分。"
+            "这是简单的词典匹配和随机抽取，不是语义理解、优劣评判或双方同意。"
+        ),
+        rule_version=KEYWORD_RULE_VERSION,
+    )
+
 def require_recommendable_decision(db: Session, *, case_id: UUID, actor: UUID) -> Decision:
     decision = db.get(Decision, case_id)
     if decision is None:
@@ -166,8 +215,13 @@ def generate_recommendation(db: Session, *, case_id: UUID, actor: UUID) -> Recom
             from app.services.decision_recommendations_v2 import formulate_structured_recommendation
             draft = formulate_structured_recommendation(decision, rows)
         else:
-            # Backwards-compatible V1 template when neither side opted into V2.
-            draft = formulate_recommendation(decision)
+            # Identical proposals stay a shared choice; otherwise use keyword
+            # weighted lottery only for NEW cases without V2 constraint rows.
+            # Existing persisted recommendations are never regenerated.
+            if _normalised(decision.option_a) == _normalised(decision.option_b):
+                draft = formulate_recommendation(decision)
+            else:
+                draft = formulate_keyword_weighted_recommendation(decision)
     decision.recommendation_rule_version = draft.rule_version
     decision.recommendation_strategy = draft.strategy
     decision.recommendation_category = draft.category

@@ -9,6 +9,7 @@ import {
   getOutcomeReviewSummary,
   submitDecisionOutcome,
   submitMyOutcomeConfirmation,
+  submitMyOutcomeFeedback,
   reviseDecisionOutcome
 } from '../../services/decision-api'
 
@@ -17,7 +18,8 @@ import type {
   DecisionOutcomeResult,
   FinalChoice,
   OutcomeConfirmation,
-  OutcomeReviewSummary
+  OutcomeReviewSummary,
+  RepeatIntent
 } from '../../services/decision-api'
 
 // 注意：后端的 completed 仅表示“结果已上报”，不代表双方已经同意。
@@ -60,6 +62,10 @@ export default function DecisionOutcomePage() {
   const [revisionDetail, setRevisionDetail] = useState('')
   const [revisionReason, setRevisionReason] = useState('')
   const [revising, setRevising] = useState(false)
+  const [feedbackScore, setFeedbackScore] = useState<number | null>(null)
+  const [feedbackRepeat, setFeedbackRepeat] = useState<RepeatIntent | null>(null)
+  const [feedbackResolved, setFeedbackResolved] = useState<boolean | null>(null)
+  const [submittingFeedback, setSubmittingFeedback] = useState(false)
   const writeLock = useRef(false)
   const requestVersion = useRef(0)
 
@@ -246,6 +252,34 @@ export default function DecisionOutcomePage() {
     } finally {
       writeLock.current = false
       setRevising(false)
+    }
+  }
+
+  // 本人的主观反馈只在双方已共同认可后提交。
+  // 发送失败时先读服务器状态，防止响应丢失而重复写入。
+  const saveMyFeedback = async () => {
+    if (!caseId || !outcome || !review || !review.mutually_confirmed ||
+      review.my_feedback !== null || feedbackScore === null || writeLock.current) return
+
+    writeLock.current = true
+    setSubmittingFeedback(true)
+    try {
+      const updated = await submitMyOutcomeFeedback(
+        caseId, feedbackScore, feedbackRepeat, feedbackResolved
+      )
+      setReview(updated)
+      Taro.showToast({ title: '个人反馈已保存', icon: 'success' })
+    } catch (error) {
+      await readPage()
+      const message = error instanceof Error ? error.message : '请检查反馈是否已保存'
+      await Taro.showModal({
+        title: '请检查反馈状态',
+        content: `已重新读取服务器状态。若显示「我的反馈已保存」，请勿重复提交。详情：${message}`,
+        showCancel: false
+      })
+    } finally {
+      writeLock.current = false
+      setSubmittingFeedback(false)
     }
   }
 
@@ -491,6 +525,107 @@ export default function DecisionOutcomePage() {
                       >
                         暂不修改
                       </Button>
+                    </View>
+                  )}
+                </View>
+              )}
+
+              {review.mutually_confirmed && (
+                <View style={card}>
+                  <Text style={title}>♡ 我的决策感受</Text>
+                  <Text style={{ ...muted, marginBottom: '12px' }}>
+                    双方已经共同认可这份选择。可以记录你自己的真实感受；另一半看不到你的个人评分。
+                    反馈不会改变双方确认结果，也不会改变爱情银行统计。
+                  </Text>
+
+                  {review.my_feedback !== null ? (
+                    <View>
+                      <Text style={{ ...muted, color: '#348875', fontWeight: 'bold', marginBottom: '8px' }}>
+                        我的反馈已保存（当前版本不能重复提交）
+                      </Text>
+                      <Text style={muted}>满意度：{review.my_feedback.satisfaction_score} / 5 分</Text>
+                      <Text style={muted}>
+                        下次还愿意这样决定：{review.my_feedback.would_repeat === 'yes'
+                          ? '愿意' : review.my_feedback.would_repeat === 'no'
+                            ? '不愿意' : review.my_feedback.would_repeat === 'maybe'
+                              ? '不确定' : '未填写'}
+                      </Text>
+                      <Text style={muted}>
+                        这件事解决了吗：{review.my_feedback.resolved === true
+                          ? '是' : review.my_feedback.resolved === false ? '否' : '未填写'}
+                      </Text>
+                    </View>
+                  ) : (
+                    <View>
+                      <Text style={{ ...muted, marginBottom: '8px' }}>这次决定，你有多满意？（必选）</Text>
+                      <View style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', marginBottom: '14px' }}>
+                        {[1, 2, 3, 4, 5].map(score => (
+                          <Button
+                            key={score}
+                            disabled={submittingFeedback}
+                            onClick={() => setFeedbackScore(score)}
+                            style={{
+                              flex: '1', minWidth: '40px', margin: '0 5px 7px 0', padding: '4px 0',
+                              borderRadius: '10px', fontSize: '14px',
+                              color: '#34415e',
+                              backgroundColor: feedbackScore === score ? '#dce7ff' : '#f5f6fa',
+                              border: feedbackScore === score ? '1px solid #7e9de7' : '1px solid #edf0f6'
+                            }}
+                          >{score} 分</Button>
+                        ))}
+                      </View>
+
+                      <Text style={{ ...muted, marginBottom: '8px' }}>
+                        下次还愿意采用类似的决定方式吗？（可选）
+                      </Text>
+                      <View style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', marginBottom: '14px' }}>
+                        {([
+                          { value: 'yes' as const, label: '愿意' },
+                          { value: 'no' as const, label: '不愿意' },
+                          { value: 'maybe' as const, label: '不确定' }
+                        ]).map(item => (
+                          <Button
+                            key={item.value}
+                            disabled={submittingFeedback}
+                            onClick={() => setFeedbackRepeat(feedbackRepeat === item.value ? null : item.value)}
+                            style={{
+                              flex: '1', minWidth: '64px', margin: '0 6px 7px 0',
+                              borderRadius: '10px', fontSize: '13px',
+                              color: '#34415e',
+                              backgroundColor: feedbackRepeat === item.value ? '#dce7ff' : '#f5f6fa'
+                            }}
+                          >{item.label}</Button>
+                        ))}
+                      </View>
+
+                      <Text style={{ ...muted, marginBottom: '8px' }}>这件事情现在解决了吗？（可选）</Text>
+                      <View style={{ display: 'flex', flexDirection: 'row', marginBottom: '12px' }}>
+                        {([
+                          { value: true, label: '解决了' },
+                          { value: false, label: '还没有' }
+                        ]).map(item => (
+                          <Button
+                            key={item.label}
+                            disabled={submittingFeedback}
+                            onClick={() => setFeedbackResolved(feedbackResolved === item.value ? null : item.value)}
+                            style={{
+                              flex: '1', margin: '0 8px 0 0', borderRadius: '10px', fontSize: '14px',
+                              color: '#34415e',
+                              backgroundColor: feedbackResolved === item.value ? '#dce7ff' : '#f5f6fa'
+                            }}
+                          >{item.label}</Button>
+                        ))}
+                      </View>
+
+                      <Text style={{ ...muted, marginTop: '10px' }}>
+                        反馈只代表你的感受，不会替另一半填写。提交后当前版本不能修改。
+                      </Text>
+                      <Button
+                        disabled={submittingFeedback || feedbackScore === null}
+                        loading={submittingFeedback}
+                        onClick={() => void saveMyFeedback()}
+                        style={primaryButton}
+                      >{submittingFeedback ? '正在保存反馈…' : '保存我的反馈'}</Button>
                     </View>
                   )}
                 </View>

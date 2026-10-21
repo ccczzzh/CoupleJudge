@@ -367,3 +367,33 @@ export async function reviseDecisionOutcome(
     payload
   )
 }
+
+ // 11. 提交本人对最终结果的个人反馈。
+ // 每人每个当前结果版本只能提交一次。
+ // 不公开另一半的个人评分。
+ export async function submitMyOutcomeFeedback(
+   caseId: string,
+   satisfactionScore: number,
+   wouldRepeat: RepeatIntent | null,
+   resolved: boolean | null
+ ): Promise<OutcomeReviewSummary> {
+   validateCaseId(caseId)
+
+   if (
+     !Number.isInteger(satisfactionScore) ||
+     satisfactionScore < 1 ||
+     satisfactionScore > 5
+   ) {
+     throw new Error('满意度必须为 1 到 5 分')
+   }
+
+   return authenticatedRequest<OutcomeReviewSummary>(
+     `/api/v1/decisions/${caseId}/outcome/feedback`,
+     'POST',
+     {
+       satisfaction_score: satisfactionScore,
+       would_repeat: wouldRepeat,
+       resolved
+     }
+   )
+ }
