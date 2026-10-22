@@ -1,5 +1,6 @@
-"""Step17: rule V1, privacy, idempotence, and zero influence from Love Bank."""
+"""Step17: recommendation routing, privacy, idempotence, and Love Bank independence."""
 import unittest
+from unittest.mock import patch
 from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
@@ -11,7 +12,10 @@ from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.main import app
 from app.models import Base, Couple, Decision, User, CompromiseRecord
-from app.services.decision_recommendations import detect_category, formulate_recommendation
+from app.services.decision_recommendations import (
+    detect_category, formulate_keyword_weighted_recommendation,
+)
+from app.services.keyword_weighted_random import RULE_VERSION as KEYWORD_RULE_VERSION
 
 
 class TestStep17Recommendations(unittest.TestCase):
@@ -52,13 +56,20 @@ class TestStep17Recommendations(unittest.TestCase):
         app.dependency_overrides.clear()
         self.engine.dispose()
 
-    def test_food_category_neutral_template_and_saved_state(self):
+    def test_food_category_weighted_suggestion_and_saved_state(self):
         result = self.client.post(self.url)
         self.assertEqual(result.status_code, 201, result.text)
         payload = result.json()
         self.assertEqual(payload["category"], "food")
-        self.assertEqual(payload["strategy"], "guided_compromise")
-        self.assertIn("预算", payload["recommendation"])
+        self.assertEqual(payload["strategy"], "keyword_weighted_random")
+        self.assertEqual(payload["rule_version"], KEYWORD_RULE_VERSION)
+        self.assertTrue(any(
+            f"方案 {side}：{option}" in payload["recommendation"]
+            for side, option in (("A", "火锅"), ("B", "烧烤"))
+        ))
+        self.assertIn("这只是一份讨论建议", payload["recommendation"])
+        self.assertIn("A 的抽中概率", payload["recommendation_reason"])
+        self.assertIn("B 的抽中概率", payload["recommendation_reason"])
         self.assertNotIn("必须选择火锅", payload["recommendation"])
         self.assertEqual(payload["status"], "recommended")
         self.assertEqual(self.client.get(self.url).json()["recommendation"], payload["recommendation"])
@@ -142,20 +153,30 @@ class TestStep17Recommendations(unittest.TestCase):
         self.assertEqual(self.client.post(self.url).json()["category"],"general")
 
     def test_love_bank_history_does_not_change_engine_decision(self):
-        with Session(self.engine) as db:
-            d=db.get(Decision,self.case_id)
-            before=formulate_recommendation(d)
-            # A legacy support row must not affect the current rule engine.
-            record=CompromiseRecord(case_id=d.case_id, compromising_user_id=self.a,
-                                    supported_user_id=self.b, confirmed_revision=None)
-            db.add(record)
-            db.commit()
-        with Session(self.engine) as db:
-            d=db.get(Decision,self.case_id)
-            after=formulate_recommendation(d)
-        self.assertEqual(before,after)
-        payload=self.client.post(self.url).json()
+        # Fix the lottery draw, so this tests input independence rather than
+        # accidentally comparing different random draws.
+        with patch("app.services.decision_recommendations.draw_recommendation", return_value="A"):
+            with Session(self.engine) as db:
+                d = db.get(Decision, self.case_id)
+                before = formulate_keyword_weighted_recommendation(d)
+                # A legacy support row must not affect the current rule engine.
+                record = CompromiseRecord(case_id=d.case_id,
+                                          compromising_user_id=self.a,
+                                          supported_user_id=self.b,
+                                          confirmed_revision=None)
+                db.add(record)
+                db.commit()
+            with Session(self.engine) as db:
+                d = db.get(Decision, self.case_id)
+                after = formulate_keyword_weighted_recommendation(d)
+            response = self.client.post(self.url)
+        self.assertEqual(before, after)
+        self.assertEqual(response.status_code, 201, response.text)
+        payload = response.json()
+        self.assertEqual(payload["strategy"], "keyword_weighted_random")
+        self.assertEqual(payload["rule_version"], KEYWORD_RULE_VERSION)
         self.assertEqual(payload["recommendation"], before.recommendation)
+        self.assertEqual(payload["recommendation_reason"], before.recommendation_reason)
 
     def test_no_extra_identity_fields_and_no_post_body(self):
         res=self.client.post(self.url, json={"actor_user_id":str(self.outsider)})

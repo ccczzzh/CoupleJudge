@@ -18,6 +18,7 @@ from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.main import app
 from app.models import Base, Couple, Decision, User
+from app.services.keyword_weighted_random import RULE_VERSION as KEYWORD_RULE_VERSION
 
 BACKEND = Path(__file__).resolve().parents[1]
 
@@ -126,7 +127,8 @@ class InvitationAPITest(unittest.TestCase):
         self.assertEqual(b.status_code,200,b.text)
         rec=self.client.post(f'/api/v1/decisions/{case}/recommendation')
         self.assertEqual(rec.status_code,201,rec.text)
-        self.assertEqual(rec.json()['rule_version'],'rules-v1')
+        self.assertEqual(rec.json()['strategy'],'keyword_weighted_random')
+        self.assertEqual(rec.json()['rule_version'],KEYWORD_RULE_VERSION)
 
     def test_v2_cannot_omit_one_partners_reason(self):
         case=self.create()

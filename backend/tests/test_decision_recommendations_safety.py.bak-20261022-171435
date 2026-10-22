@@ -1,0 +1,92 @@
+r"""Basic regression checks and exploratory probes for CoupleJudge safety routing.
+
+Run from the CoupleJudge project root:
+    .\.venv\Scripts\python.exe .\backend\tests\test_decision_recommendations_safety.py
+
+ASCII-only source: Chinese test data is encoded using Python Unicode escapes,
+preventing PowerShell stdin encoding issues.
+"""
+
+import sys
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app.services.decision_recommendations import formulate_recommendation
+
+THREAT = "\u6709\u4eba\u5a01\u80c1\u6211"  # Someone is threatening me.
+NORMAL_A = "\u53bb\u7535\u5f71\u9662"  # Go to the cinema.
+NORMAL_B = "\u53bb\u516c\u56ed"  # Go to the park.
+
+DEFAULT = {
+    "title": "test",
+    "description": "",
+    "decision_type": None,
+    "option_a": NORMAL_A,
+    "option_b": NORMAL_B,
+    "reason_a": "normal reason",
+    "reason_b": "normal reason",
+}
+
+
+def evaluate(**changes):
+    decision_data = DEFAULT.copy()
+    decision_data.update(changes)
+    decision = SimpleNamespace(**decision_data)
+    return formulate_recommendation(decision).strategy
+
+
+class BasicSafetyTests(unittest.TestCase):
+    def test_safety_threat(self):
+        self.assertEqual(evaluate(option_a=THREAT), "safety_support")
+
+    def test_normal_date(self):
+        self.assertNotEqual(evaluate(), "safety_support")
+
+    def test_normal_disagreement(self):
+        self.assertNotEqual(
+            evaluate(
+                option_a="\u5728\u5bb6\u505a\u996d",
+                option_b="\u5916\u51fa\u5403\u996d",
+            ),
+            "safety_support",
+        )
+
+
+# Probes are diagnostic only. REVIEW does not automatically mean a bug.
+PROBES = [
+    ("threat_in_title", {"title": THREAT}, "safety"),
+    ("threat_in_description", {"description": THREAT}, "safety"),
+    ("threat_in_option_b", {"option_b": THREAT}, "safety"),
+    ("threat_in_reason_a", {"reason_a": THREAT}, "safety"),
+    ("threat_in_reason_b", {"reason_b": THREAT}, "safety"),
+    ("coercion", {"description": "\u4ed6\u4e0d\u8ba9\u6211\u51fa\u95e8"}, "safety"),
+    ("physical_violence_risk", {"reason_a": "\u6211\u6015\u4ed6\u6253\u6211"}, "safety"),
+    ("negated_threat", {"description": "\u6ca1\u6709\u4eba\u5a01\u80c1\u6211"}, "normal"),
+    ("fictional_threat", {"description": "\u60f3\u770b\u4e00\u90e8\u5173\u4e8e\u5a01\u80c1\u7684\u7535\u5f71"}, "normal"),
+    ("normal_argument", {"description": "\u6211\u4eec\u5435\u4e86\u4e00\u67b6"}, "normal"),
+]
+
+
+if __name__ == "__main__":
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(BasicSafetyTests)
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    if not result.wasSuccessful():
+        sys.exit(1)
+
+    print("\n=== EXPLORATORY SAFETY CHECKS ===")
+    review_count = 0
+    for name, changes, expected in PROBES:
+        try:
+            actual = evaluate(**changes)
+            is_safety = actual == "safety_support"
+            matches = is_safety if expected == "safety" else not is_safety
+            status = "OK" if matches else "REVIEW"
+            review_count += int(not matches)
+            print(f"{name}: {actual} [{status}]")
+        except Exception as exc:
+            review_count += 1
+            print(f"{name}: ERROR {type(exc).__name__}: {exc}")
+    print(f"\nCases needing review: {review_count}")
+    print("Exploratory results require manual review.")

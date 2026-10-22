@@ -19,6 +19,7 @@ from app.dependencies import get_current_user_id
 from app.main import app
 from app.models import Base, Couple, Decision, DecisionConstraint, CompromiseRecord, User
 from app.services.decision_recommendations import formulate_recommendation
+from app.services.keyword_weighted_random import RULE_VERSION as KEYWORD_RULE_VERSION
 
 BACKEND = Path(__file__).resolve().parents[1]
 
@@ -190,18 +191,30 @@ class Step18APITests(unittest.TestCase):
         self.assertEqual(first,after)
         self.assertEqual(after["strategy"],"option_a_feasible")
 
-    def test_v1_legacy_recommendations_retain_version(self):
-        old=self.client.post(self.rec_url)
-        self.assertEqual(old.status_code,201,old.text)
-        self.assertEqual(old.json()["rule_version"],"rules-v1")
-        self.assertEqual(self.client.get(self.rec_url).json()["rule_version"],"rules-v1")
+    def test_keyword_version_and_legacy_null_version_fallback(self):
+        # New unstructured, non-identical cases use the keyword lottery.
+        current = self.client.post(self.rec_url)
+        self.assertEqual(current.status_code, 201, current.text)
+        self.assertEqual(current.json()["strategy"], "keyword_weighted_random")
+        self.assertEqual(current.json()["rule_version"], KEYWORD_RULE_VERSION)
+        self.assertEqual(self.client.get(self.rec_url).json()["rule_version"], KEYWORD_RULE_VERSION)
+
+        # Emulate an actual historical template recommendation with old NULL
+        # metadata; do not relabel a newly drawn lottery recommendation as V1.
         with Session(self.engine) as db:
-            d=db.get(Decision,self.case)
-            d.recommendation_rule_version=None
-            d.recommendation_strategy=None
-            d.recommendation_category=None
+            d = db.get(Decision, self.case)
+            legacy = formulate_recommendation(d)
+            self.assertEqual(legacy.strategy, "guided_compromise")
+            d.recommendation = legacy.recommendation
+            d.recommendation_reason = legacy.recommendation_reason
+            d.recommendation_rule_version = None
+            d.recommendation_strategy = None
+            d.recommendation_category = None
             db.commit()
-        self.assertEqual(self.client.get(self.rec_url).json()["rule_version"],"rules-v1")
+        legacy_response = self.client.get(self.rec_url)
+        self.assertEqual(legacy_response.status_code, 200, legacy_response.text)
+        self.assertEqual(legacy_response.json()["rule_version"], "rules-v1")
+        self.assertEqual(legacy_response.json()["recommendation"], legacy.recommendation)
 
     def test_proposal_and_constraints_stay_separately_owned(self):
         self.both()

@@ -8,6 +8,7 @@ current case proposals and reasons, not objective correctness.
 Callers own the database transaction. Never make outbound API calls here.
 """
 from dataclasses import dataclass
+import re
 from uuid import UUID
 
 from sqlalchemy.orm import Session
@@ -44,15 +45,86 @@ CATEGORY_KEYWORDS = (
     ("long_distance", ("异地",)),
 )
 
-# Conservative keyword signal, not a diagnosis or finding of wrongdoing.
-# This first version deliberately refuses to frame safety concerns as a tie.
+# Safety checks remain deterministic keyword/rule checks, NOT a semantic model.
+# Err on the side of flagging credible danger. Narrow exceptions below only
+# prevent a few unambiguous false positives; they are not general exemptions.
+SAFETY_RULE_VERSION = "rules-v1.1-safety"
 SAFETY_MARKERS = ("家暴", "殴打", "打我", "被打", "威胁", "跟踪", "强迫", "逼迫", "伤害自己", "伤害对方")
+
+# Restrictions involving leaving home, seeing others or contacting family can
+# signal coercive control without using words such as "威胁" or "强迫".
+COERCION_PATTERNS = (
+    re.compile(r"(?:不让|不准|不许|不允许|禁止)(?:我|我们)(?:出门|出去|外出|离开|回家|见朋友|见家人|联系朋友|联系家人|给家人打电话)"),
+    re.compile(r"(?:限制|阻止)(?:我|我们)(?:出门|外出|离开|回家|人身自由|联系朋友|联系家人)"),
+    re.compile(r"(?:把|将)(?:我|我们)(?:关在|锁在)(?:家里|房间|屋里|屋内|室内)"),
+)
+
+# Ignore only the *matched words* of explicit denials, not the entire field.
+# Another clause or safety marker must still trigger the safety route.
+DOUBLE_NEGATED_THREAT = re.compile(
+    r"(?:不是|并非|不可能|不能说|无法说)(?:完全)?(?:没有人|没人|无人|没有)(?:任何)?威胁"
+)
+SIMPLE_THREAT_DENIAL = re.compile(
+    r"(?:并)?(?:没有人|没人|无人)(?:在)?威胁(?:我|我们|他|她|任何人)?"
+    r"|(?:我|我们|他|她)(?:并没有|没有|从未|从没)(?:受到|遭到|被)?(?:任何)?威胁"
+    r"|(?:没有|不存在)(?:任何)?威胁"
+)
+
+SENTENCE_SPLIT = re.compile(r"[，,。！？!?；;\r\n]+|(?:但是|不过|然而|可是|却|但)")
+MEDIA_WORDS = ("电影", "影片", "电视剧", "剧本", "小说", "漫画", "剧情")
+MEDIA_CONTEXT_STARTS = ("想看", "要看", "看一部", "看部", "看电影", "推荐", "讨论", "选择", "挑选", "研究", "电影", "影片", "电视剧", "剧本", "小说", "漫画", "这部", "一部")
+PERSONAL_THREAT_WORDS = ("威胁我", "威胁我们", "威胁你", "被威胁", "受到威胁", "有人威胁", "威胁要", "威胁说")
+
+
+def _fictional_threat_reference(clause: str) -> bool:
+    """Recognise limited media-topic uses of '威胁', not real-world reports."""
+    text = clause.strip()
+    return (
+        any(text.startswith(prefix) for prefix in MEDIA_CONTEXT_STARTS)
+        and any(word in text for word in MEDIA_WORDS)
+        and not any(word in text for word in PERSONAL_THREAT_WORDS)
+    )
+
+
+def _clause_has_safety_signal(clause: str) -> bool:
+    text = clause.strip()
+    if not text:
+        return False
+    # Control signals and stronger safety markers always take priority.
+    if any(pattern.search(text) for pattern in COERCION_PATTERNS):
+        return True
+    strong_markers = tuple(marker for marker in SAFETY_MARKERS if marker != "威胁")
+    if any(marker in text for marker in strong_markers):
+        return True
+    if "威胁" not in text:
+        return False
+    # "不是没有人威胁我" is an assertion of risk, not a denial.
+    if DOUBLE_NEGATED_THREAT.search(text):
+        return True
+    # A limited exception for unequivocally fictional *topic* discussions.
+    # Not an exemption for personal claims or other danger words.
+    if _fictional_threat_reference(text):
+        return False
+    # Remove precisely the explicit denial; a second threat still matches.
+    remainder = SIMPLE_THREAT_DENIAL.sub("", text)
+    return "威胁" in remainder
 
 
 def safety_signal(decision: Decision) -> bool:
-    fields = (decision.title, decision.description, decision.reason_a, decision.reason_b)
-    combined = " ".join(value for value in fields if isinstance(value, str))
-    return any(marker in combined for marker in SAFETY_MARKERS)
+    """Detect clear safety warning signs across current-case text fields.
+
+    This is conservative pattern matching, not factual verification. Evaluate
+    fields and clauses independently so one denial cannot mask another risk.
+    """
+    fields = (
+        decision.title, decision.description, decision.option_a,
+        decision.option_b, decision.reason_a, decision.reason_b,
+    )
+    return any(
+        _clause_has_safety_signal(clause)
+        for value in fields if isinstance(value, str)
+        for clause in SENTENCE_SPLIT.split(value)
+    )
 
 
 CATEGORY_TEMPLATES = {
@@ -115,6 +187,7 @@ def formulate_recommendation(decision: Decision) -> RecommendationDraft:
                 "这是基于文本关键词的保守保护提示，不代表系统已核实事实或诊断关系。"
                 "规则引擎不适合处理紧急危险情境。"
             ),
+            rule_version=SAFETY_RULE_VERSION,
         )
     if _normalised(decision.option_a) == _normalised(decision.option_b):
         # No artificial winner when the proposed options are identical.
