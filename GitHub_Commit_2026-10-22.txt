@@ -1,0 +1,28 @@
+GitHub Desktop — Suggested commit for CoupleJudge (2026-10-22)
+
+Summary:
+feat: complete profile page and navigation; sync project docs
+
+Description:
+- Verify iPhone Love Bank parity with Android: 2 confirmed decisions, A=0, B=2, and 2 history entries (Step 6.80.16).
+- Connect home quick links to the existing Love Bank and Decisions tabs (Step 6.80.17).
+- Replace the Profile placeholder with account/couple status, navigation, privacy/about information, and session logout UX (Step 6.80.18).
+- Validate Profile navigation, logout feedback, automatic WeChat session recovery, and restored couple status in WeChat DevTools.
+- Recover the FastAPI development environment using backend/start-dev.ps1; confirm authenticated couples/me returns HTTP 200.
+- Restore the LAN API configuration for local iPhone preview (local .env file must remain uncommitted).
+- Refresh README.md, TODOLIST.md, and docs/CoupleJudge_DEV_HANDOFF.md through Step 6.80.18.
+- Track the next P0 work item: safety-support recommendation UI and regression coverage (Step 6.80.19).
+
+Validation:
+- Taro Webpack compiled successfully; UI navigation and Profile flows manually checked in WeChat DevTools.
+- iPhone Love Bank: 2 total, A=0, B=2, 2 history items.
+- Backend unittest: 178/178 previously passed (including 23 safety tests); not rerun after today's frontend-only changes.
+
+Limitations:
+- Actual server-side invalidation of the old logout token still needs a dedicated 401 regression test.
+- Production HTTPS, DB migration/backup/recovery, privacy/data deletion and broader security tests remain outstanding.
+
+IMPORTANT:
+- Include only files actually shown as modified in GitHub Desktop. If the two TSX files were previously committed, adjust the Summary/Description accordingly.
+- Never commit backend/.env, frontend/.env.development, SQLite DBs, tokens, AppSecret, or private user data.
+- Commit to main, then Push origin. This document does not itself change the remote repository.

@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import Taro, { useDidShow } from '@tarojs/taro'
 import { View, Text, Image } from '@tarojs/components'
@@ -20,14 +19,6 @@ export default function Index() {
     useState<CoupleStatus>('loading')
 
   const [statusError, setStatusError] = useState('')
-
-  // 尚未开放的功能
-  const comingSoon = () => {
-    Taro.showToast({
-      title: '功能将在后续步骤接入',
-      icon: 'none'
-    })
-  }
 
   // 查询当前用户的真实情侣关系
   const loadCoupleStatus = async () => {
@@ -91,10 +82,17 @@ export default function Index() {
     })
   }
 
-  // 进入共同决策页面
+  // 进入共同决策页面及其历史记录列表
   const openDecisions = () => {
     Taro.switchTab({
       url: '/pages/decisions/index'
+    })
+  }
+
+  // 进入已经实现的爱情银行 Tab
+  const openLoveBank = () => {
+    Taro.switchTab({
+      url: '/pages/love-bank/index'
     })
   }
 
@@ -244,10 +242,10 @@ export default function Index() {
         {/* 下方功能卡片 */}
         <View className='feature-row'>
 
-          {/* 爱情银行 */}
+          {/* 爱情银行：跳转到已实现的统计和历史页面 */}
           <View
             className='feature-card love-card'
-            onClick={comingSoon}
+            onClick={openLoveBank}
           >
             <Text className='feature-icon'>
               ♡
@@ -262,10 +260,10 @@ export default function Index() {
             </Text>
           </View>
 
-          {/* 决策记录 */}
+          {/* 决策记录：进入包含历史列表的决策 Tab */}
           <View
             className='feature-card history-card'
-            onClick={comingSoon}
+            onClick={openDecisions}
           >
             <Text className='feature-icon'>
               ◷
