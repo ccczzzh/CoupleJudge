@@ -14,7 +14,47 @@ import type {
 } from '../../services/decision-api'
 
 // 真实共同决策建议页：不在前端判断谁赢谁输。
-// 用户身份、是否允许生成建议、是否重复生成，最终由 FastAPI 验证。
+// 所有风险识别、推荐类型、身份授权和重复生成保护均以 FastAPI 为准。
+// 安全建议必须与普通共同决策分流，不能引导用户继续随机裁决或强制折中。
+const ORDINARY_STRATEGIES = [
+  'shared_choice',
+  'guided_compromise',
+  'option_a_feasible',
+  'option_b_feasible',
+  'both_feasible',
+  'neither_feasible',
+  'keyword_weighted_random'
+]
+
+
+// 只整理服务端已经保存的建议文案，不在前端重新抽签或判断谁更合理。
+// 无法准确识别旧版本格式时，原样显示服务端建议，避免截断真实内容。
+type RandomDisplay = {
+  side: 'A' | 'B'
+  optionText: string
+  reminder: string | null
+}
+
+function readSavedRandomDisplay(
+  saved: DecisionRecommendationResult,
+  detail: DecisionResult
+): RandomDisplay | null {
+  const content = saved.recommendation.trim()
+  const matched = /^本次(?:通过关键词加权)?随机抽中了方案\s*([AB])\s*[：:]\s*/.exec(content)
+  if (!matched) return null
+
+  const side = matched[1] as 'A' | 'B'
+  const optionText = (side === 'A' ? detail.option_a : detail.option_b)?.trim()
+  if (!optionText) return null
+  // 对照服务器的方案正文，防止因文案格式变化而错误展示抽签结果。
+  if (!content.slice(matched[0].length).startsWith(optionText)) return null
+
+  const remainder = content.slice(matched[0].length + optionText.length)
+  const reminder = /^。提醒：([^。]+。)/.exec(remainder)?.[1] ?? null
+
+  return { side, optionText, reminder }
+}
+
 export default function DecisionRecommendation() {
   const router = useRouter()
   const caseId = typeof router.params.caseId === 'string'
@@ -48,7 +88,7 @@ export default function DecisionRecommendation() {
       if (version !== requestVersion.current) return
       setDecision(detail)
 
-      // 已生成的建议必须从服务器读取，不能再次 POST。
+      // 已生成的建议必须从服务器读取，不得重复 POST 或在前端重新推断策略。
       if (
         detail.status === 'recommended' ||
         detail.status === 'awaiting_outcome' ||
@@ -85,12 +125,26 @@ export default function DecisionRecommendation() {
     bothSubmitted &&
     !recommendation
 
+  // 只使用后端持久化的 strategy，而不是在前端另写一套不一致的风险词典。
+  const isSafetyRecommendation = recommendation?.strategy === 'safety_support'
+  const isOrdinaryRecommendation = Boolean(
+    recommendation && ORDINARY_STRATEGIES.includes(recommendation.strategy)
+  )
+  const isUnsupportedRecommendation = Boolean(
+    recommendation && !isSafetyRecommendation && !isOrdinaryRecommendation
+  )
+
+  // 只对真正抽出 A/B 的普通推荐做友好排版；旧版、共同选择和安全策略不冒充随机结果。
+  const randomDisplay = recommendation && isOrdinaryRecommendation && decision
+    ? readSavedRandomDisplay(recommendation, decision)
+    : null
+
   const generate = async () => {
     if (!canGenerate || generating || generationLock.current || !caseId) return
 
     const confirmation = await Taro.showModal({
       title: '生成共同决策建议？',
-      content: '会根据双方提交的方案和理由生成并保存一份规则建议。每份决策只生成一次，建议不代表任何一方获胜。',
+      content: '将根据双方的方案和理由生成一次讨论建议。遇到可能的安全风险会改为安全提示。每份决策只生成一次。',
       confirmText: '生成建议',
       cancelText: '再想想'
     })
@@ -104,10 +158,10 @@ export default function DecisionRecommendation() {
       setDecision(previous => previous
         ? { ...previous, status: result.status }
         : previous)
-      Taro.showToast({ title: '建议已生成', icon: 'success' })
+      Taro.showToast({ title: '结果已生成', icon: 'success' })
     } catch (error) {
       const message = error instanceof Error ? error.message : '生成建议失败'
-      // 第二部手机可能已经生成过。只尝试 GET，不会重复 POST。
+      // 另一部手机可能已经生成过。只尝试 GET，不会重复 POST。
       if (message.includes('已生成建议') || message.includes('重复推荐')) {
         try {
           const saved = await getDecisionRecommendation(caseId)
@@ -134,13 +188,15 @@ export default function DecisionRecommendation() {
   return (
     <View style={{ minHeight: '100vh', backgroundColor: '#f7f8fc', padding: '28px 20px', boxSizing: 'border-box' }}>
       <Text style={{ display: 'block', color: '#8da0c0', letterSpacing: '2px', fontSize: '11px', marginBottom: '8px' }}>
-        OUR RECOMMENDATION
+        {isSafetyRecommendation ? 'SAFETY FIRST' : 'OUR RECOMMENDATION'}
       </Text>
       <Text style={{ display: 'block', color: '#34415e', fontWeight: 'bold', fontSize: '24px', marginBottom: '8px' }}>
-        一起寻找答案 ♡
+        {isSafetyRecommendation ? '先照顾好自己的安全' : '一起寻找答案 ♡'}
       </Text>
       <Text style={{ display: 'block', color: '#78849c', fontSize: '13px', lineHeight: '22px', marginBottom: '24px' }}>
-        尊重双方的想法，寻找可行的共同选择，而不是评判谁对谁错。
+        {isSafetyRecommendation
+          ? '当描述中可能涉及人身安全、威胁或胁迫时，安全比作出共同选择更重要。'
+          : '尊重双方的想法，寻找可行的共同选择，而不是评判谁对谁错。'}
       </Text>
 
       <View style={{ borderRadius: '18px', backgroundColor: '#fff', padding: '24px 18px', marginBottom: '18px' }}>
@@ -163,37 +219,103 @@ export default function DecisionRecommendation() {
       </View>
 
       {!loading && !loadingError && decision && (
-        <View style={{ borderRadius: '18px', padding: '24px 18px', backgroundColor: '#f2eafa', marginBottom: '18px' }}>
-          <Text style={{ display: 'block', fontWeight: 'bold', color: '#434566', fontSize: '17px', marginBottom: '14px' }}>
-            ♡ 共同决策建议
+        <View style={{
+          borderRadius: '18px',
+          padding: '24px 18px',
+          backgroundColor: isSafetyRecommendation ? '#fff0f1' : '#f2eafa',
+          marginBottom: '18px'
+        }}>
+          <Text style={{
+            display: 'block',
+            fontWeight: 'bold',
+            color: isSafetyRecommendation ? '#854859' : '#434566',
+            fontSize: '17px',
+            marginBottom: '14px'
+          }}>
+            {isSafetyRecommendation ? '安全支持提示' : '♡ 共同决策建议'}
           </Text>
 
           {recommendation ? (
             <View>
-              <Text style={{ display: 'block', fontSize: '15px', color: '#384360', lineHeight: '25px', marginBottom: '16px' }}>
-                {recommendation.recommendation}
-              </Text>
-              <Text style={{ display: 'block', fontWeight: 'bold', color: '#434566', marginBottom: '8px' }}>为什么这样建议？</Text>
-              <Text style={{ display: 'block', fontSize: '13px', color: '#67738b', lineHeight: '23px' }}>
-                {recommendation.recommendation_reason}
-              </Text>
-              <Text style={{ display: 'block', fontSize: '11px', color: '#929bb0', marginTop: '18px' }}>
-                规则版本：{recommendation.rule_version} · 最终决定由双方共同作出
-              </Text>
-              {/* 已有服务器保存的建议后，才能前往最终决定页面。 */}
-              <Button
-                onClick={() => void Taro.navigateTo({
-                  url: `/pages/decision-outcome/index?caseId=${encodeURIComponent(caseId)}`
-                })}
-                style={{ backgroundColor: '#7e9de7', color: '#ffffff', borderRadius: '14px', marginTop: '18px' }}
-              >
-                继续：记录我们的最终决定
-              </Button>
+              {randomDisplay ? (
+                <View>
+                  <Text style={{ display: 'block', color: '#34415e', fontSize: '18px', fontWeight: 'bold', lineHeight: '28px', marginBottom: '12px' }}>
+                    这次，我们试试方案 {randomDisplay.side} ♡
+                  </Text>
+                  <Text style={{ display: 'block', color: '#384360', fontSize: '16px', lineHeight: '26px', marginBottom: '12px' }}>
+                    {randomDisplay.optionText}
+                  </Text>
+                  <Text style={{ display: 'block', color: '#67738b', fontSize: '13px', lineHeight: '23px', marginBottom: randomDisplay.reminder ? '16px' : '4px' }}>
+                    这是一次加权随机选出的讨论建议，不代表谁的想法更正确。最后仍由你们一起决定。
+                  </Text>
+                  {randomDisplay.reminder && (
+                    <View style={{ padding: '14px', backgroundColor: '#ffffff', borderRadius: '12px', marginTop: '12px' }}>
+                      <Text style={{ display: 'block', color: '#596c89', fontWeight: 'bold', fontSize: '13px', marginBottom: '6px' }}>
+                        ♡ 小提醒
+                      </Text>
+                      <Text style={{ display: 'block', color: '#67738b', fontSize: '13px', lineHeight: '22px' }}>
+                        {randomDisplay.reminder}
+                      </Text>
+                    </View>
+                  )}
+                </View>
+              ) : (
+                <Text style={{ display: 'block', fontSize: '15px', color: '#384360', lineHeight: '25px', marginBottom: '16px' }}>
+                  {recommendation.recommendation}
+                </Text>
+              )}
+
+              {/* 风险提醒需要保留解释，但普通用户不展示算法的概率、权重和规则版本。 */}
+              {isSafetyRecommendation && (
+                <View>
+                  <Text style={{ display: 'block', fontWeight: 'bold', color: '#854859', marginBottom: '8px' }}>
+                    为什么出现安全提醒？
+                  </Text>
+                  <Text style={{ display: 'block', fontSize: '13px', color: '#67738b', lineHeight: '23px' }}>
+                    {recommendation.recommendation_reason}
+                  </Text>
+                </View>
+              )}
+
+              {isSafetyRecommendation && (
+                <View style={{ backgroundColor: '#fff', borderRadius: '12px', padding: '16px 14px', marginTop: '18px' }}>
+                  <Text style={{ display: 'block', color: '#854859', fontWeight: 'bold', fontSize: '14px', marginBottom: '8px' }}>
+                    你不需要为了达成一致而忽略自己的安全
+                  </Text>
+                  <Text style={{ display: 'block', color: '#67738b', fontSize: '13px', lineHeight: '22px' }}>
+                    你可以停止这次讨论，不必继续提交共同决定或要求对方同意。如有现实危险，请优先前往安全地点，并联系当地紧急服务或可信赖的专业支持。
+                  </Text>
+                  <Text style={{ display: 'block', color: '#9099aa', fontSize: '12px', lineHeight: '20px', marginTop: '10px' }}>
+                    提醒：当前仅使用有限的文字规则识别风险，可能误报或漏报，不能作为事实判断，也不能替代专业援助。
+                  </Text>
+                </View>
+              )}
+
+              {isUnsupportedRecommendation && (
+                <View style={{ backgroundColor: '#fff', borderRadius: '12px', padding: '14px', marginTop: '18px' }}>
+                  <Text style={{ display: 'block', color: '#854859', fontSize: '13px', lineHeight: '22px' }}>
+                    当前建议类型暂不受此版本页面支持，为避免错误跳转，请先刷新页面或联系维护人员。
+                  </Text>
+                </View>
+              )}
+
+              {/* 只有服务端明确标记为普通策略才可以进入最终决定页。
+                  安全提示不是双方应当折中或继续确认的建议。 */}
+              {isOrdinaryRecommendation && (
+                <Button
+                  onClick={() => void Taro.navigateTo({
+                    url: `/pages/decision-outcome/index?caseId=${encodeURIComponent(caseId)}`
+                  })}
+                  style={{ backgroundColor: '#7e9de7', color: '#ffffff', borderRadius: '14px', marginTop: '18px' }}
+                >
+                  继续：记录我们的最终决定
+                </Button>
+              )}
             </View>
           ) : canGenerate ? (
             <View>
               <Text style={{ display: 'block', fontSize: '13px', color: '#67738b', lineHeight: '23px', marginBottom: '16px' }}>
-                双方已填写，可以生成第一版规则建议。该功能不会读取你们的历史让步记录，也不会根据理由长短判断对错。
+                双方已填写，可以生成一份供你们讨论的建议。系统不会根据历史让步评判谁对谁错，遇到可能的安全风险时会显示安全提示。
               </Text>
               <Button
                 loading={generating}

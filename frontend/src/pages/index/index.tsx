@@ -110,13 +110,23 @@ export default function Index() {
             />
           </View>
 
-          <View>
+          {/* 中英文品牌字统一左对齐，不改变 Logo 和页面布局 */}
+          <View style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            justifyContent: 'center',
+            textAlign: 'left',
+            padding: 0,
+            margin: 0
+          }}>
+            {/* 恢复原版首页字体和字重；样式继承 index.scss */}
             <Text className='brand-name'>
-              更连接
+              之间
             </Text>
 
             <Text className='brand-en'>
-              CoupleJudge
+              BTWN
             </Text>
           </View>
         </View>
@@ -128,8 +138,8 @@ export default function Index() {
           </Text>
 
           <Text className='hero-title'>
-            每一次选择，{'\n'}
-            都让我们更靠近。
+            让理解比输赢{'\n'}
+            更重要
           </Text>
 
           <Text className='hero-desc'>
@@ -282,7 +292,7 @@ export default function Index() {
 
         {/* 底部标语 */}
         <Text className='footer'>
-          更连接 · 让理解比输赢更重要
+          之间 BTWN · 让理解比输赢更重要
         </Text>
 
       </View>

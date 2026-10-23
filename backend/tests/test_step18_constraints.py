@@ -96,7 +96,7 @@ class Step18APITests(unittest.TestCase):
         response=self.client.post(self.rec_url)
         self.assertEqual(response.status_code,201,response.text)
         self.assertEqual(response.json()["strategy"],"option_a_feasible")
-        self.assertEqual(response.json()["rule_version"],"rules-v2")
+        self.assertEqual(response.json()["rule_version"],"rules-v2.1-random")
         self.assertIn("预算",response.json()["recommendation_reason"])
         self.assertEqual(self.client.get(self.rec_url).json(),response.json())
 
@@ -105,7 +105,7 @@ class Step18APITests(unittest.TestCase):
         res=self.client.post(self.rec_url)
         self.assertEqual(res.status_code,201,res.text)
         self.assertEqual(res.json()["strategy"],"option_b_feasible")
-        self.assertIn("时长",res.json()["recommendation_reason"])
+        self.assertIn("预计耗时",res.json()["recommendation_reason"])
 
     def test_both_feasible_no_forced_winner(self):
         self.both(b={"cost":2000})

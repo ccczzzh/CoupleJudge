@@ -1,4 +1,4 @@
-
+// 之间 BTWN：沿用原有页面路径、路由和 TabBar 图标，仅更新导航标题。
 export default defineAppConfig({
   pages: [
     'pages/index/index',
@@ -7,15 +7,15 @@ export default defineAppConfig({
     'pages/profile/index',
     'pages/couple-link/index',
     'pages/decision-invite/index',
-	'pages/my-proposal/index',
-	'pages/decision-recommendation/index',
-	'pages/decision-outcome/index'
+    'pages/my-proposal/index',
+    'pages/decision-recommendation/index',
+    'pages/decision-outcome/index'
   ],
 
   window: {
     backgroundTextStyle: 'light',
     navigationBarBackgroundColor: '#FFFFFF',
-    navigationBarTitleText: '更连接',
+    navigationBarTitleText: '之间',
     navigationBarTextStyle: 'black'
   },
 

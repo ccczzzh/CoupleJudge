@@ -3,6 +3,10 @@
 A report is submitted by a verified partner. It is NOT a joint confirmation.
 No compromise records or "love bank" statistics are created here.
 Transaction/commit is managed by the caller.
+
+Safety-support cases must not enter the normal A/B outcome workflow, even if
+an authenticated client bypasses the recommendation page or calls the API
+before generating a recommendation.
 """
 from datetime import datetime, timezone
 from uuid import UUID
@@ -11,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Couple, Decision
 from app.schemas.outcomes import OutcomeInput
+from app.services.decision_recommendations import safety_signal
 
 
 def report_outcome(db: Session, *, case_id: UUID, actor: UUID, data: OutcomeInput) -> Decision:
@@ -30,6 +35,19 @@ def report_outcome(db: Session, *, case_id: UUID, actor: UUID, data: OutcomeInpu
         raise ValueError("双方必须先分别提交 Option A 与 Option B")
     if decision.status not in {"created", "recommended", "awaiting_outcome"}:
         raise ValueError("当前决策状态不能提交结果")
+
+    # Step 6.80.21: server-side safety guard, independent of the client UI.
+    # 1. Honour the saved safety route, including previously generated results.
+    # 2. Recheck current case text so an API caller cannot skip recommendation
+    #    generation and submit a normal outcome for a risky case.
+    # No database fields are changed when this validation fails.
+    if (
+        decision.recommendation_strategy == "safety_support"
+        or safety_signal(decision)
+    ):
+        raise ValueError(
+            "当前决策可能涉及人身安全、威胁或胁迫风险，不适合通过共同决策流程提交最终结果；请优先考虑自身安全。"
+        )
 
     choice = data.final_choice
     details = {
