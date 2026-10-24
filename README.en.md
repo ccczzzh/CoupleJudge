@@ -1,375 +1,215 @@
 <p align="center">
-  <a href="https://github.com/ccczzzh/CoupleJudge/blob/main/frontend/src/assets/couplejudge-logo.png">
-    <img src="frontend/src/assets/couplejudge-logo.png" alt="CoupleJudge / 更连接 app icon" width="148" />
-  </a>
+  <img src="./frontend/src/assets/couplejudge-logo.png" alt="BTWN multicolor heart logo" width="132" />
 </p>
 
-<h1 align="center">CoupleJudge · 更连接</h1>
+<h1 align="center">BTWN · 之间</h1>
+<p align="center"><strong>Understanding matters more than winning.</strong><br/>A WeChat Mini Program that helps partners express themselves independently, make shared choices, and remember what they both agreed to.</p>
+<p align="center"><a href="./README.md">简体中文</a> · <a href="./README.en.md">English</a></p>
 
-<p align="center">
-  <strong>Every choice brings us a little closer.</strong><br />
-  A WeChat Mini Program that helps couples listen, express their needs, and make decisions together.
-</p>
-
-<p align="center">
-  <strong>🌐 Language / 语言：</strong>
-  <a href="./README.md">简体中文（默认）</a> ·
-  <a href="./README.en.md"><strong>English</strong></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/ccczzzh/CoupleJudge">GitHub repository</a> ·
-  <a href="https://github.com/ccczzzh/CoupleJudge/blob/main/frontend/src/assets/couplejudge-logo.png">View app icon</a> ·
-  <a href="./README.md">中文版 README</a>
-</p>
-
-> **Under development / Development preview**  
-> **Status snapshot: October 16, 2026 · Step 6.70.** This project is in local development and on-device debugging; it has **not been publicly released**. This README distinguishes between implemented backend features, successfully compiled frontend components, and functionality verified using two real devices. These are different levels of readiness.
+> **Development snapshot: October 24, 2026 (Europe/London). Last completed: Step 6.80.38 (scoped verification). Next: Step 6.80.39.**  
+> **Status: development preview. Not publicly released and not production ready.**  
+> **Test evidence:** Latest **full backend suite: 195/195 OK (47.662 s)**. The newly added logout-revocation API tests passed **3/3 (0.142 s)** separately afterward. The expected **198-test combined suite has NOT yet been run**; do not claim 198/198 passed.  
+> This document reflects user-confirmed local builds, screenshots, uploaded source files, and PowerShell output. It does **not** establish that the newest local code has been committed or pushed to GitHub.
 
 ## Contents
 
-- [Overview](#overview) · [Development status](#status) · [Product principles](#principles) · [Architecture](#architecture)
-- [Windows quick start](#quick-start) · [API reference](#api) · [V1/V2 recommendation rules](#recommendations)
-- [Testing and verification](#testing) · [Roadmap](#roadmap) · [Pre-release checklist](#release) · [Development notes](#contributing)
-- [中文版 / Read in Simplified Chinese](./README.md)
+[Overview](#overview) · [Feature status](#features) · [End-to-end flow](#flow) · [Rules and ordering](#rules) · [Architecture](#tech) · [Windows setup](#run) · [Verification](#tests) · [API](#api) · [Roadmap](#roadmap) · [Security / GitHub](#security)
 
 <a id="overview"></a>
+## 1. Product, identity, and design principles
 
-## Overview
+- **Customer-facing brand:** **BTWN / 之间**. The approved original Chinese slogan is **「让理解比输赢更重要」** (*Understanding matters more than winning*). The English rendering is explanatory, not a separately approved replacement slogan.
+- **Internal names remain unchanged:** Private repository `ccczzzh/CoupleJudge`, source paths, backend modules, and database identifiers retain the legacy `CoupleJudge` name. Some older package descriptions and technical strings may still say “更连接”; any user-visible rebrand should be handled deliberately, without renaming runtime identifiers.
+- **Visual identity:** Existing multicolor heart logo, soft blue/lavender/pink palette, original UI font, and left-aligned “之间 / BTWN” home header. The optimized PNG is approximately **28.8 KB**, helping resolve a previous WeChat debug-package size error.
+- **Use case:** Everyday, **low-risk** decisions between partners. Each person submits their own proposal and reasons. The app draws **one saved discussion suggestion**; the partners decide and confirm independently. Only `mutually_confirmed=true` belongs in Love Bank.
+- **A/B means membership, not authorship:** A/B are the identities established when the couple is linked. The person who starts a decision is **not necessarily Partner A**. The UI therefore says “my proposal / my partner's proposal” where possible.
+- **Not a judge or therapy product:** The app cannot establish who is correct, who has “won,” whether allegations are true, or what anyone must do. It does not use relationship history, gender, satisfaction ratings, or past concessions to manipulate the random weights.
+- **Safety first:** Potential coercion, threats, or violence route to `safety_support`, not an entertainment-style lottery. Text rules can produce false positives or false negatives; they are not professional safety assessment.
 
-**CoupleJudge (更连接)** is a WeChat Mini Program for partners making everyday decisions together—from dates and schedules to spending and shared plans. When partners have different preferences, the app gives each person space to express their own proposal and reasoning before offering a shared, explainable starting point for discussion.
+<a id="features"></a>
+## 2. Implemented features and verified scope
 
-**The fundamental principle: do not decide who is right or wrong, and do not declare a winner. Help two people understand one another.**
+| Area | What has been verified locally | Remaining work |
+|---|---|---|
+| Sign-in and couple linking | Two separate WeChat accounts on Android/iPhone; couple linking and session recovery | Production identity security, account deletion and unlinking |
+| Logout revocation | **Step 6.80.38:** 3/3 isolated real FastAPI `TestClient` checks: old token returns 401, another session stays valid, repeated logout returns 401 | Run 198-test integrated suite and broader production session lifecycle review |
+| Invitations | App-level foreground invitation popup, accept/decline, decline confirmation, jump to own proposal page | Network handling, duplicate/concurrent invites, polling efficiency; **not** background system push |
+| Independent proposals | Quick form (proposal + reason) and optional expanded advanced conditions | Draft retention, keyboard/long-text UX |
+| Structured constraints | Budget/currency/cost, time/duration and features; both devices confirmed random selection with constraint warnings | One-sided constraints, withdrawal, invalid input boundaries |
+| Saved recommendations | Keyword-weighted random and structured random; both clients read the **same server-persisted** result | Concurrency, weak connections, duplicate POST |
+| Recommendation and safety UI | Prominent proposal body, “mine/partner's” source, simplified explanation; separate safety display | HTTP-layer safety bypass and unauthorized-case checks |
+| Outcome and joint confirmation | Submission, partner confirmation/dispute, revision, independent private feedback | Concurrent revisions/confirmations and real-world weak-network tests |
+| Accidental-submit guards | No preselected outcome; submit confirmation and cancel tested in the app; revision confirmation mock checks 3/3 | Real two-user test of revision confirmation modal not yet completed |
+| Love Bank | Historical snapshot: **2 jointly confirmed decisions**, A=0 / B=2, same on both devices | Retention, deletion, backups, privacy policy |
+| Decision history | Compact three-column list, “Details” expansion, backend-derived confirmation labels, newest first | Large histories, long names, accessibility |
+| Creation dates & legacy ordering | New decisions store UTC timestamps; 8 existing local SQLite rows had NULL dates and are ordered by SQLite `rowid DESC`; 3/3 isolated date tests | No invented historical dates; portable migration ordering before production DB switch |
 
-### Typical decision journey
+### October 24 milestone log
+
+| Step | Change | Evidence / status |
+|---|---|---|
+| **6.80.28** | Prominent proposal text + “my/partner's option” in recommendation/outcome UI | Dual-device identity views correctly inverted and verified |
+| **6.80.29** | Explicit selection required; pre-submit confirmation modal | Manual UI test: disabled by default; “check again” cancels without submission |
+| **6.80.30** | Revision confirmation modal with submission lock | Taro build passed; **real dispute flow not yet tested** |
+| **6.80.31** | Decision status labels reflect server-side review summary | Correctly displays mutual confirmation, waiting, etc. |
+| **6.80.32** | Compact newest-first list + detail expansion; backend UTC timestamps and legacy SQLite ordering | Eight history rows visibly ordered; isolated date tests passed |
+| **6.80.33** | Details to saved recommendation/outcome and historical state views | Read-only verification includes V2 outcome, 2/2 confirmation, private feedback, declined invitation |
+| **6.80.34** | Full backend run | **192/192 OK (49.289 s)** |
+| **6.80.35** | Date/order/pagination isolation checks | **3/3 OK (0.059 s)** |
+| **6.80.36** | Full suite including date tests | **195/195 OK (47.662 s)** |
+| **6.80.37** | Mocked JS revision modal test | **3/3 PASS**, not real WeChat end-to-end acceptance |
+| **6.80.38** | FastAPI logout token-revocation isolated integration tests | **3/3 OK (0.142 s)**, most recent completed step |
+
+Earlier accepted milestones include safety routing and server-side protection (6.80.19/21), foreground invitation popups (6.80.20), advanced and quick decision entry (6.80.22–25), two-device persisted random recommendations (6.80.26), and read-only A/B mapping verification (6.80.27).
+
+<a id="flow"></a>
+## 3. End-to-end partner journey
 
 ```text
-WeChat sign-in (two separate accounts)
-          ↓
-Create and accept an invitation to link the couple
-          ↓
-One partner starts a decision; the other accepts
-          ↓
-Each partner independently writes a proposal and a reason
-          ↓
-Generate and share an explainable recommendation
-          ↓
-One partner records a proposed outcome:
-Option A / Option B / Another option / Undecided
-          ↓
-Each partner independently confirms or disputes that outcome
-          ↓
-Mutually confirmed history, reviews, and Love Bank
+Two independent WeChat accounts → active couple relationship
+   ↓
+A partner starts a decision; the other accepts or declines
+   ↓
+Both independently submit a proposal + reason (constraints optional)
+   ↓
+Backend persists exactly one recommendation
+   ├── Potential coercion/violence → safety support, no regular lottery
+   ├── Identical proposals → shared choice, no artificial winner
+   └── Normal/structured disagreement → keyword-weighted draw + optional warnings
+   ↓
+Discuss → one partner deliberately proposes an outcome
+   ↓
+Other partner confirms or disputes
+   ├── Dispute → reporting partner revises; confirmation resets for new revision
+   └── Two confirmations → mutually_confirmed=true
+   ↓
+Love Bank history + independent private feedback
 ```
 
-The first five stages of the main journey have been verified with two real accounts on Android and iOS. **The final-outcome frontend flow and mutual confirmation still need integration and end-to-end verification.**
+`decision.status == 'completed'` means that an outcome has been reported; it **does not** mean both partners approved it. Use `mutually_confirmed` for that. The user's “my/partner's” labels must be resolved through authenticated membership (`couple.partner_a_id` and `partner_b_id`), never inferred from `created_by`. Reopening a suggestion uses GET; no rerolling an existing recommendation.
 
-<a id="status"></a>
+<a id="rules"></a>
+## 4. Recommendation rules and chronological order
 
-## Development status
+**Keyword lottery:** Each option starts at weight 10, with +0.1 per distinct matched term and +0.5 per matched category; keyword rewards are capped at +5. If none match, weight is 10.01. `P(A)=S_A/(S_A+S_B)` describes the lottery, **not** merit, fairness, or relationship success. The end-user recommendation UI hides detailed weights but the backend retains explanatory metadata.
 
-Snapshot: **October 16, 2026 · Step 6.70**.
+**Structured random guidance:** Constraint violations produce warnings rather than automatically excluding either option. `safety_support` takes precedence. Identical choices should never be presented as a forced A/B winner.
 
-| Area | Readiness | Verified scope |
-| --- | --- | --- |
-| WeChat sign-in | ✅ Verified on devices | Two real accounts can authenticate and access authorized backend endpoints |
-| Couple linking | ✅ Verified on devices | A OnePlus Android phone created an invite; an iPhone accepted and joined the couple |
-| Decision invitations | ✅ Main flow verified | Invite creation and acceptance; decline is implemented but the full branch is not yet device-verified |
-| Independent proposals | ✅ Verified on both devices | Each partner submitted their own proposal and reason |
-| My Decisions list | ✅ Verified on devices | Reads persisted decision summaries from the server and supports refresh |
-| Rule recommendation V1 | ✅ Verified on both devices | Android generated a `rules-v1` recommendation; iPhone retrieved the exact saved recommendation |
-| Structured constraints V2 | 🟡 Implemented in backend | Budget, duration, and required-condition checks; complete frontend input flow still pending |
-| Outcome reporting API | 🟡 Backend exists; frontend API compiles | Submitting a final outcome has not yet been tested on devices |
-| Independent confirmation / dispute | 🟡 Backend exists | Frontend integration and two-device end-to-end test are pending |
-| Final-outcome screen | 🟠 File created | `decision-outcome/index.tsx` exists but is **not yet registered in the Mini Program route list** |
-| Revision after dispute | 🟡 Backend exists | Needs frontend integration and reconfirmation testing |
-| Love Bank / personal feedback | 🟡 Related backend logic exists | Complete user experience and full flow still need verification |
-| Production deployment | ⬜ Not complete | HTTPS, approved WeChat domains, production storage, security and privacy work remain |
+**Time/order semantics:** Newly created records now receive a UTC timestamp in the existing timezone-naive `created_at` field (interpreted by application convention as UTC). Eight legacy development records have `created_at=NULL`. Their actual historical creation dates are unknown and are **not backfilled**; in local SQLite they are ordered by `decisions.rowid DESC`. The backend orders before pagination; the frontend preserves API order rather than sorting random UUIDs. SQLite rowid cannot be assumed portable to PostgreSQL.
 
-> **Subjective milestone estimates, not test coverage:** Approximately **75%** toward a local, two-person MVP prototype; approximately **45%** toward a stable public release. These are planning estimates rather than percentages calculated from code or tests.
+<a id="tech"></a>
+## 5. Stack and repository layout
 
-<a id="principles"></a>
-
-## Product principles and privacy boundaries
-
-1. **Independent participation.** A and B identify the two partners, not gender or who is right. The backend determines each user's identity from their authenticated session; a user cannot submit on behalf of the other partner.
-2. **Understanding over judging.** Recommendations facilitate discussion. They are not votes, verdicts, or rankings of whose reasons are more persuasive.
-3. **Reported outcome is not mutual consent.** `mutually_confirmed = true` only when both distinct members explicitly submit `confirmed` and neither submits `disputed`.
-4. **No score-based pressure.** Love Bank and past compromises must not decide which partner should give way in the current decision.
-5. **Prioritize safety.** Rules avoid prescribing compromise for text mentioning threats, violence, or coercion. Keyword detection is not a professional safety assessment.
-6. **Be precise about AI capabilities.** V1 and V2 are **explainable rule-based systems**. They do not yet use an LLM to understand the meaning of both partners' free-text reasons.
-7. **Protect private data.** Proposals, reasons, and personal feedback should be available only to authorized parties. Account deletion, retention, authorization and privacy compliance require additional review before release.
-
-<a id="architecture"></a>
-
-## Technology and architecture
-
-| Layer | Technology |
-| --- | --- |
-| Mini Program frontend | Taro, React, TypeScript, SCSS, WeChat Developer Tools |
-| Backend API | Python, FastAPI, Pydantic, SQLAlchemy |
-| Development database | SQLite persisted under `backend/instance/` |
-| Database migrations | Alembic |
-| Authentication | WeChat login code verified by backend; app-level authenticated sessions for protected requests |
-| Local tooling | Windows, PowerShell / CMD, Node.js/npm, Python virtual environment |
-| Testing | Python `unittest`, FastAPI tests and manual Android / iOS end-to-end checks |
-
-### Main repository layout
+| Layer | Implementation |
+|---|---|
+| Frontend | Taro 4, React 18, TypeScript, SCSS, WeChat DevTools; compiled to `frontend/dist/` |
+| Backend | FastAPI, Pydantic, SQLAlchemy; server-side opaque bearer sessions |
+| Local data | SQLite, `backend/instance/couplejudge_dev.sqlite3` (real local data; never reset casually) |
+| Development | Windows/PowerShell, Python virtualenv, `unittest`, Node.js isolated checks |
+| Source control | Private GitHub repository `ccczzzh/CoupleJudge` |
 
 ```text
 CoupleJudge/
-├── README.md                       # Chinese — default GitHub landing page
-├── README.en.md                    # English translation
-├── frontend/
-│   ├── package.json
-│   ├── project.config.json         # AppID and dist/ configuration
-│   ├── .env.development            # Local API URL; never put secrets here
-│   ├── babel.config.js
-│   ├── src/
-│   │   ├── app.config.ts           # Page routes and four tab bar items
-│   │   ├── assets/
-│   │   │   └── couplejudge-logo.png
-│   │   ├── services/
-│   │   │   ├── api-config.ts
-│   │   │   ├── api-client.ts
-│   │   │   ├── wechat-login.ts
-│   │   │   ├── couple-api.ts
-│   │   │   └── decision-api.ts
-│   │   └── pages/
-│   │       ├── index/                # Home
-│   │       ├── decisions/            # Invitations and decision list
-│   │       ├── love-bank/
-│   │       ├── profile/
-│   │       ├── couple-link/
-│   │       ├── decision-invite/      # Demo
-│   │       ├── my-proposal/
-│   │       ├── decision-recommendation/
-│   │       └── decision-outcome/     # Created; route registration pending
-│   └── dist/                       # Generated by Taro: do not edit
-├── backend/
-│   ├── start-dev.ps1
-│   ├── requirements.txt
-│   ├── alembic.ini
-│   ├── .env                         # Local secrets: do not commit
-│   ├── instance/                    # SQLite DB and backups: do not commit
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── api/
-│   │   ├── services/
-│   │   ├── schemas/
-│   │   ├── models/
-│   │   └── dependencies.py
-│   ├── migrations/
-│   └── tests/
-└── docs/                           # If maintained in this repo
+├── README.md                       # Chinese primary README
+├── README.en.md                    # This English README
+├── TODOLIST.md                     # Priority backlog
+├── docs/CoupleJudge_DEV_HANDOFF.md # Detailed continuation notes
+├── frontend/src/
+│   ├── app.ts                      # Foreground invitation checks
+│   ├── app.config.ts               # Routing and tabs
+│   ├── pages/index/                # BTWN home
+│   ├── pages/decisions/            # Compact history list
+│   ├── pages/my-proposal/          # Quick / structured form
+│   ├── pages/decision-recommendation/
+│   ├── pages/decision-outcome/
+│   └── services/
+├── backend/app/
+│   ├── api/auth.py                 # Logout
+│   ├── api/decisions.py            # Create timestamps and history ordering
+│   ├── dependencies.py            # Bearer authentication
+│   └── services/                   # Random, constraint and safety logic
+└── backend/tests/
+    ├── test_decisions_dates.py
+    └── test_logout_revocation.py
 ```
 
-This is a practical overview of identified modules, **not** a complete or remotely verified listing of every file.
+<a id="run"></a>
+## 6. Windows local setup
 
-Useful source links: [App icon](https://github.com/ccczzzh/CoupleJudge/blob/main/frontend/src/assets/couplejudge-logo.png) · [Frontend configuration](./frontend/src/app.config.ts) · [Decision API client](./frontend/src/services/decision-api.ts) · [Recommendation page](./frontend/src/pages/decision-recommendation/index.tsx) · [Final-outcome page](./frontend/src/pages/decision-outcome/index.tsx) · [Backend entry point](./backend/app/main.py).
-
-<a id="quick-start"></a>
-
-## Windows development quick start
-
-For existing developers resuming this project. On first setup, install compatible Python, Node.js/npm, and WeChat Developer Tools, then install dependencies from the repository's lock files and requirements.
-
-### 1. Clone and install dependencies
+The local project root is `E:\Code\Unity Hub\Code\CoupleJudge`. Verify that port 8000 is not already occupied by a duplicate Uvicorn instance (a previous dual-server issue produced misleading 503 responses):
 
 ```powershell
-# Clone into your preferred coding folder (if you do not have the repo yet)
-git clone https://github.com/ccczzzh/CoupleJudge.git
-cd CoupleJudge
-
-# Frontend dependencies
-cd frontend
-npm.cmd install
-cd ..
-
-# Backend virtual environment (first setup only)
-py -m venv .venv
-& ".\.venv\Scripts\python.exe" -m pip install -r ".\backend\requirements.txt"
+Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue |
+  Select-Object LocalAddress, LocalPort, OwningProcess
 ```
 
-If `.venv`, `node_modules`, and a local development SQLite database already exist, do not recreate them at every startup. Private repositories require authorization to clone.
-
-### 2. Configure local development
-
-The backend startup script [`backend/start-dev.ps1`](./backend/start-dev.ps1) reads `backend/.env`. Configure the actual WeChat Mini Program AppID and AppSecret and the local database connection. **Never commit AppSecret, tokens, or database credentials.**
-
-```dotenv
-# Variable names only; not real credentials
-COUPLEJUDGE_WECHAT_APP_ID=your_wechat_mini_program_appid
-COUPLEJUDGE_WECHAT_APP_SECRET=your_local_secret
-COUPLEJUDGE_DATABASE_URL=sqlite:///YOUR_LOCAL_DATABASE_PATH
-```
-
-Frontend environment settings (`frontend/.env.development`):
-
-```dotenv
-# 127.0.0.1 can work for the desktop simulator.
-# On-device LAN debugging requires your computer's local IPv4 address.
-TARO_APP_API_BASE_URL=http://YOUR_COMPUTER_LAN_IP:8000
-```
-
-Use `ipconfig` to find the current computer IPv4 address. If the address changes, update the file and **restart Taro** so its build-time environment settings are reloaded. `0.0.0.0` is a bind address for the backend; it is not the address a client should request.
-
-> ⚠️ **Plain HTTP on a local LAN is for controlled development debugging only.** A real WeChat experience/production release needs an HTTPS API, approved request domains, and a securely accessible backend. Do not expose your home router's port 8000 to the public internet or treat disabling domain checks as a production solution.
-
-### 3. Start FastAPI — PowerShell window A
+**Terminal A — FastAPI:**
 
 ```powershell
 cd "E:\Code\Unity Hub\Code\CoupleJudge"
 & ".\backend\start-dev.ps1"
 ```
 
-Expected: `Uvicorn running on http://0.0.0.0:8000` and `Application startup complete.` Change the `cd` command if your project is located elsewhere.
-
-Quick checks:
-
-- Desktop health check: `http://127.0.0.1:8000/health`
-- Same-LAN device health check: `http://<computer-LAN-IPv4>:8000/health`
-- Local API schema and interactive docs: `http://127.0.0.1:8000/docs`
-
-`401` from protected endpoints without credentials is expected. `404` from `/api/v1/couples/me` may simply mean the user has not linked a partner yet.
-
-### 4. Start Taro — separate terminal window B
+**Terminal B — Taro:**
 
 ```powershell
 cd "E:\Code\Unity Hub\Code\CoupleJudge\frontend"
 npm.cmd run dev:weapp
 ```
 
-Wait for `Webpack Compiled successfully` followed by `Watching...`; keep this terminal open. Changes to `.env.development` require restarting the Taro process.
+Expected: `Application startup complete.` and `Webpack Compiled successfully` / `Watching...`. In WeChat DevTools, use the existing frontend project and `miniprogramRoot = dist/`. Edit `frontend/src`, **never** generated `dist/`. Stop each process with `Ctrl+C`.
 
-### 5. WeChat Developer Tools and physical devices
+For physical devices, `frontend/.env.development` should point `TARO_APP_API_BASE_URL` to the Windows host's **current** LAN IP on port 8000. A previous example was `http://192.168.1.126:8000`; this is **not** a fixed address. A production WeChat release needs HTTPS and a registered allowed request domain.
 
-1. Open the existing `frontend/` project in WeChat Developer Tools with a valid **Mini Program** AppID.
-2. Ensure `project.config.json` uses `miniprogramRoot: "dist/"`. Do **not** edit generated files in `frontend/dist/`.
-3. Click **Compile** and inspect the simulator. For physical devices use **Real Device Debugging**, selecting Android or iOS as appropriate.
-4. The observed workflow supports one debug-connected phone at a time. Complete an operation on **OnePlus Android**, switch to **iPhone**, then verify the shared, persisted record. Switching devices does not delete database-backed links or recommendations.
-5. The debugging overlay's “Connected” status indicates a **debug connection**, not that the couple accounts are linked. Validate API connectivity in the FastAPI log and in application state.
+<a id="tests"></a>
+## 7. Verification and regression commands
 
-To stop: press `Ctrl + C` in Taro's terminal (confirm `Y` if CMD asks to terminate the batch job), then `Ctrl + C` in the FastAPI terminal. Normally stopping services does not erase saved code or SQLite data.
+**Next Step 6.80.39 — full backend suite with all 198 currently expected tests:**
+
+```powershell
+cd "E:\Code\Unity Hub\Code\CoupleJudge"
+$env:PYTHONPATH = (Resolve-Path ".\backend").Path
+& ".\.venv\Scripts\python.exe" -m unittest discover -s ".\backend\tests" -p "test_*.py" -v
+```
+
+Verified results, in order: full suite **192/192 OK (49.289 s)**; isolated dates **3/3 OK (0.059 s)**; updated full suite **195/195 OK (47.662 s)**; revision-modal mock **3/3 PASS** (Node); logout-revocation isolated integration **3/3 OK (0.142 s)**. The combined **198-test full suite has not been executed**. A `httpx` / Starlette deprecation warning appeared but did not fail the isolated tests; review dependencies separately rather than forcing unsafe upgrades.
 
 <a id="api"></a>
+## 8. API reference (prefix `/api/v1`)
 
-## Core API overview (`/api/v1`)
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/auth/wechat/login` | Exchange WeChat code and issue new app session |
+| POST | `/auth/logout` | Revoke presented bearer token |
+| GET | `/couples/me` | Resolve active couple membership and A/B mapping |
+| POST | `/decisions` | Create decision invitation and UTC timestamp |
+| GET | `/decisions` | Newest-first authorized list, paginated |
+| GET | `/decisions/{case_id}` | Authorized details |
+| PATCH | `/decisions/{case_id}/proposal` | Submit own proposal and reason |
+| GET/POST | `/decisions/{case_id}/recommendation` | Read persisted suggestion / create once |
+| GET/POST | `/decisions/{case_id}/outcome` | Read / submit outcome |
+| POST | `/decisions/{case_id}/outcome/confirmation` | Independently confirm or dispute |
+| POST | `/decisions/{case_id}/outcome/revision` | Revise with version check |
+| GET | `/decisions/{case_id}/outcome/reviews` | Own review status and aggregate counts |
+| POST | `/decisions/{case_id}/outcome/feedback` | Private feedback |
+| GET | `/couples/{couple_id}/love-bank` | Mutually agreed history/stats |
 
-Endpoints that expose couple data require an authenticated and authorized user. Exact payloads and schemas are defined under [`backend/app/schemas/`](./backend/app/schemas/) and available through the local `/docs` endpoint when the backend is running.
-
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `POST` | `/auth/wechat/login` | Exchange a WeChat login code for an app session |
-| `GET` | `/couples/me` | Read the current couple membership |
-| `POST` | `/couples/invites` | Create a couple invitation code |
-| `POST` | `/couples/invites/accept` | Accept a couple invitation |
-| `POST` | `/decisions` | Create a shared decision invitation |
-| `GET` | `/decisions?limit=20&offset=0` | Paginated My Decisions summary |
-| `GET` | `/decisions/{case_id}` | Read decision details |
-| `GET` | `/decisions/invitations/pending` | Read pending decision invitations |
-| `POST` | `/decisions/{case_id}/invitation/respond` | Accept or decline an invitation |
-| `PATCH` | `/decisions/{case_id}/proposal` | Submit the current user's own proposal and reason |
-| `GET / POST` | `/decisions/{case_id}/recommendation` | Read or generate and persist the recommendation |
-| `GET / PATCH` | `/decisions/{case_id}/constraints` | Read or submit V2 structured constraints |
-| `GET / POST` | `/decisions/{case_id}/outcome` | Read or report an outcome |
-| `GET` | `/decisions/{case_id}/outcome/reviews` | Read user's confirmation and aggregate review counts |
-| `POST` | `/decisions/{case_id}/outcome/confirmation` | Confirm or dispute on behalf of the logged-in user only |
-| `POST` | `/decisions/{case_id}/outcome/feedback` | Submit individual feedback |
-| `POST` | `/decisions/{case_id}/outcome/revision` | Revise a disputed outcome subject to backend rules |
-
-### Outcome versus mutual confirmation
-
-- `final_choice` accepts `option_a`, `option_b`, `other`, or `undecided`. Only `other` requires nonempty `other_detail`.
-- In the current backend, reporting an outcome can immediately set `decision.status = "completed"`. **This is not proof that both partners approved it.**
-- The UI must use `mutually_confirmed` from the review summary. It becomes true only when two distinct accounts explicitly confirm and nobody disputes.
-- When a dispute occurs, only an authorized reporter can revise the outcome under the documented conditions. A new revision requires fresh confirmations.
-- Subjective individual ratings are private feedback; the other partner's raw score should not be disclosed in the shared summary.
-
-<a id="recommendations"></a>
-
-## Explainable recommendations: V1 and V2
-
-### V1 — Rule templates (tested on Android and iOS)
-
-V1 selects a discussion template using the topic/category, whether both proposed options match, and certain safety markers. Both partners must provide a nonempty proposal **and** reason before a recommendation can be generated. **V1 does not semantically interpret the deeper meaning of the partners' written reasons.**
-
-### V2 — Structured two-sided constraints (backend implemented)
-
-When both people provide complete structured conditions, V2 checks each option against **both** partners' budget, available time, estimated cost/duration and required features. Missing information or inconsistent currencies cause validation failures rather than fabricated conclusions. Supported feature labels include indoor/outdoor, quiet, vegetarian options, wheelchair accessibility, public transport and pet friendliness.
-
-The V2 rules do not consult gender, previous sacrifices, Love Bank history, or personal ratings to assign a winner.
-
-### Potential future AI capability — not implemented
-
-Deeper natural-language analysis of each partner's needs could be researched as a separate version. Using an external AI service would require deliberate privacy, billing, safety and error-handling decisions. **Do not describe the current implementation as an LLM-powered relationship counselor.**
-
-<a id="testing"></a>
-
-## Testing and verification
-
-### Backend automated tests
-
-```powershell
-cd "E:\Code\Unity Hub\Code\CoupleJudge\backend"
-& "..\.venv\Scripts\python.exe" -m unittest discover -s tests -v
-```
-
-An earlier development note (October 14, 2026) reported **129 passing tests**. Since work has continued, this number **must not be presented as the latest verified test count** without rerunning the suite.
-
-To inspect the active migration version without altering data:
-
-```powershell
-& "..\.venv\Scripts\python.exe" -m alembic -c alembic.ini current
-```
-
-Do **not** reset the real development SQLite database merely to follow the README or run exploratory scripts.
-
-### Two real phones: main scenario already verified
-
-The following steps were completed using **OnePlus Android and iPhone**, each signed into a different real WeChat account:
-
-- Create and accept a couple invite; query the linked account's authorized backend resources.
-- Invite and accept a decision, then independently submit both proposals and reasons.
-- Receive two separate, successful authenticated proposal requests; see both submissions reflected in the decision list.
-- Generate one `rules-v1` recommendation on Android and retrieve **the same persisted recommendation** on iPhone.
-
-Still unverified end to end: final outcome reporting, two independent confirmations, UI for disputes/revisions, individual feedback, and production deployment.
+Refer to the **current local** OpenAPI schema and source for complete request bodies and errors. Never accept a client-supplied arbitrary `user_id` as authority to act on behalf of another person.
 
 <a id="roadmap"></a>
+## 9. Next priorities and release blockers
 
-## Next steps — resume from Step 6.71
+**Next: Step 6.80.39 (P0) — run the combined full backend regression with the three new logout tests; expect 198 cases, verify the real output.** Then prioritize an isolated HTTP-layer `safety_support` test (409 and no persisted outcome), cross-couple authorization/IDOR, concurrency and weak connections, and real dual-device revision-modal acceptance. One-sided advanced constraints and input edge cases remain open.
 
-1. **Step 6.71 — Register the final-outcome page.** Add `'pages/decision-outcome/index'` to the `pages` array in [`frontend/src/app.config.ts`](./frontend/src/app.config.ts). Keep the existing four tab bar items unchanged.
-2. **Step 6.72 — Link the pages.** Add an entry from the verified [recommendation page](./frontend/src/pages/decision-recommendation/index.tsx) to the [final-outcome page](./frontend/src/pages/decision-outcome/index.tsx), available only for a decision with a saved recommendation.
-3. **Step 6.73 — Compile and check navigation.** Verify Taro succeeds, the generated `dist/app.json` includes the route, and the screen opens in the emulator.
-4. **Steps 6.74–6.75 — Test mutual outcome confirmation.** Have one partner submit a clearly understood test outcome; the two accounts confirm independently. Verify the progression from `1/2` to `2/2` and show mutual approval **only** when `mutually_confirmed = true`.
-5. **Afterwards —** Dispute/revision UI, personal feedback, full Love Bank and historical-record experience, error handling and privacy testing, then secure HTTPS hosting and real-world testing.
+**Production blockers:** HTTPS and approved WeChat domains; production DB/migrations/backups/restore drill; account deletion/unlinking and data erasure/export; privacy policy and user consents; API rate limits and monitoring; security review and release audit; beta/device testing and WeChat approval. No public launch readiness is claimed.
 
-> **Important:** Reporting an outcome may be irreversible through the ordinary submission endpoint. Confirm both test participants understand the proposed choice before submitting it; do not accidentally mark an existing shared decision as reported just to test navigation.
+See [`TODOLIST.md`](./TODOLIST.md) and [`docs/CoupleJudge_DEV_HANDOFF.md`](./docs/CoupleJudge_DEV_HANDOFF.md) for an actionable continuation plan.
 
-<a id="release"></a>
+<a id="security"></a>
+## 10. Security and GitHub workflow
 
-## Pre-release checklist — not complete
+Never commit secrets, `backend/.env`, `frontend/.env.development`, access tokens, real partner text, `backend/instance/` SQLite files or backups, `.venv`, oversized logo source backups, unreviewed logs or generated `frontend/dist` artifacts.
 
-- HTTPS API hosting, approved WeChat request domain, production database, backup and restoration procedures.
-- Secure session lifecycle; tests against unauthorized cross-couple access, accidental double submission and request retries.
-- Privacy policy and user controls for stored data, retention, unlinking, account closure and deletion.
-- Android and iOS interoperability, slow connections, network recovery, helpful failure messages, and app package size.
-- Correct handling of reported outcomes versus truly mutual consent, and revision/version conflicts.
-- Real beta feedback and usability assessment before deciding whether deeper AI features are justified.
+Use the **locally verified source code** when preparing a commit. Do not overwrite newer local code with an old `main` branch copy. A Git **commit** is not the same as a remote **push**. These documentation files have been generated locally for the user; they have not been committed or pushed by this action.
 
-<a id="contributing"></a>
-
-## Development and collaboration notes
-
-- Edit source under `frontend/src/` and `backend/app/`; **do not edit `frontend/dist/` manually**.
-- `backend/app/models/decision.py` is the **SQLAlchemy model**; `backend/app/api/decisions.py` is the **API routes module**. They are not interchangeable files.
-- Never commit `.env` files, databases, secrets, access tokens or real private couple data. Review `.gitignore` before pushing.
-- If GitHub Desktop reports newer commits on the remote, **Fetch** first, inspect differences, and merge/pull safely. Avoid force-pushes and overwriting remote history.
-- The project is a development preview, not a promise of a production-ready, legally compliant, or professionally therapeutic service.
-- Licensing and contribution policy depend on what is **actually** in the repository. In the absence of a `LICENSE` file, do not assume unrestricted reuse rights.
-
----
-
-**Maintainer note:** This English README describes the **October 16, 2026 / Step 6.70 development snapshot**. The default repository README is [Simplified Chinese](./README.md). Both versions should be updated together when project milestones change.
+The suggested GitHub summary/description is in [`GITHUB_COMMIT_MESSAGE_2026-10-24.md`](./GITHUB_COMMIT_MESSAGE_2026-10-24.md).

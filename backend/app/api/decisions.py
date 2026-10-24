@@ -1,10 +1,10 @@
 """Authenticated decision endpoints. Partner A owns option A; B owns B."""
-from datetime import datetime
+from datetime import datetime, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
-from sqlalchemy import or_, select
+from sqlalchemy import literal_column, or_, select
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -59,6 +59,9 @@ def create_decision(
             couple_id=couple.couple_id, created_by=actor, title=title,
             description=payload.description, decision_type=payload.decision_type,
             status="created", invitation_status="pending",
+            # Existing DateTime column is timezone-naive; persist UTC consistently.
+            # Never infer or backfill timestamps for historical decisions.
+            created_at=datetime.now(timezone.utc).replace(tzinfo=None),
         )
         db.add(decision)
         db.flush()
@@ -96,6 +99,18 @@ def list_my_decisions(
     db: Session = Depends(get_db),
 ):
     # Always use the authenticated user ID; never trust a client-supplied couple ID.
+    # New decisions have a real UTC created_at; all historical rows on this
+    # development SQLite database have NULL timestamps. Their SQLite rowid is
+    # the verified insertion order, whereas UUIDs are random and not sortable
+    # by creation date. Apply ordering BEFORE offset/limit for stable pages.
+    order_columns = [Decision.created_at.desc().nulls_last()]
+    if db.get_bind().dialect.name == "sqlite":
+        order_columns.append(literal_column("decisions.rowid").desc())
+    # Other databases have no SQLite rowid; UUID is only a deterministic
+    # pagination tie-breaker, NOT a substitute for a real timestamp.
+    else:
+        order_columns.append(Decision.case_id.desc())
+
     query = (
         select(Decision, Couple)
         .join(Couple, Decision.couple_id == Couple.couple_id)
@@ -103,7 +118,7 @@ def list_my_decisions(
             Couple.status == "active",
             or_(Couple.partner_a_id == actor, Couple.partner_b_id == actor),
         )
-        .order_by(Decision.created_at.desc(), Decision.case_id.desc())
+        .order_by(*order_columns)
         .offset(offset)
         .limit(limit + 1)
     )

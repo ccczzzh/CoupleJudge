@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import Taro, { useDidShow, useRouter } from '@tarojs/taro'
 import { View, Text, Button, Textarea } from '@tarojs/components'
 import { getAuthSession } from '../../services/auth-session'
+import { getMyCouple } from '../../services/couple-api'
 
 import {
   getDecisionDetail,
@@ -24,12 +25,34 @@ import type {
 
 // 注意：后端的 completed 仅表示“结果已上报”，不代表双方已经同意。
 // 只有 ReviewSummary.mutually_confirmed 才能表示双方共同认可。
-const choices: { value: FinalChoice; label: string; hint: string }[] = [
-  { value: 'option_a', label: '采用方案 A', hint: '共同采用 A 提出的方案' },
-  { value: 'option_b', label: '采用方案 B', hint: '共同采用 B 提出的方案' },
-  { value: 'other', label: '我们有一个新方案', hint: '记录两个人商量出的其他选择' },
-  { value: 'undecided', label: '暂时不决定', hint: '保留讨论空间，不强行作出选择' }
+// option_a / option_b 是数据库中固定的情侣角色，不一定是邀请发起人。
+// 界面标签基于当前微信登录用户和真实情侣关系计算，不改变提交给后端的值。
+const choices: { value: FinalChoice; label: string }[] = [
+  { value: 'option_a', label: '采用方案 A' },
+  { value: 'option_b', label: '采用方案 B' },
+  { value: 'other', label: '我们有一个新方案' },
+  { value: 'undecided', label: '暂时不决定' }
 ]
+
+type ViewerSide = 'A' | 'B' | null
+
+function displayChoiceLabel(value: FinalChoice, viewerSide: ViewerSide): string {
+  if (value === 'option_a') {
+    return viewerSide === 'A' ? '采用我的方案'
+      : viewerSide === 'B' ? '采用另一半的方案' : '采用方案 A'
+  }
+  if (value === 'option_b') {
+    return viewerSide === 'B' ? '采用我的方案'
+      : viewerSide === 'A' ? '采用另一半的方案' : '采用方案 B'
+  }
+  return choices.find(item => item.value === value)?.label || '当前结果'
+}
+
+function optionText(value: FinalChoice, decision: DecisionResult): string | null {
+  if (value === 'option_a') return decision.option_a?.trim() || '方案内容暂不可用'
+  if (value === 'option_b') return decision.option_b?.trim() || '方案内容暂不可用'
+  return null
+}
 
 function outcomeText(outcome: DecisionOutcomeResult): string {
   if (outcome.final_choice === 'undecided') {
@@ -49,11 +72,13 @@ export default function DecisionOutcomePage() {
   const caseId = typeof router.params.caseId === 'string' ? router.params.caseId : ''
 
   const [decision, setDecision] = useState<DecisionResult | null>(null)
+  const [viewerSide, setViewerSide] = useState<ViewerSide>(null)
   const [outcome, setOutcome] = useState<DecisionOutcomeResult | null>(null)
   const [review, setReview] = useState<OutcomeReviewSummary | null>(null)
   const [loading, setLoading] = useState(true)
   const [loadingError, setLoadingError] = useState('')
-  const [choice, setChoice] = useState<FinalChoice>('undecided')
+  // 不预选任何正式结果，尤其不能默认提交「暂时不决定」。
+  const [choice, setChoice] = useState<FinalChoice | null>(null)
   const [otherDetail, setOtherDetail] = useState('')
   const [submittingOutcome, setSubmittingOutcome] = useState(false)
   const [submittingConfirmation, setSubmittingConfirmation] = useState(false)
@@ -69,6 +94,21 @@ export default function DecisionOutcomePage() {
   const writeLock = useRef(false)
   const requestVersion = useRef(0)
 
+  // 身份只能来自当前微信会话及服务器情侣记录，不能根据决策创建人推断。
+  // 辅助标签加载失败时保留中性的 A/B 名称，绝不猜测谁是“我”。
+  const loadViewerSide = async (version: number, expectedCoupleId: string) => {
+    try {
+      const couple = await getMyCouple()
+      if (version !== requestVersion.current) return
+      const userId = getAuthSession()?.userId.toLowerCase()
+      if (!userId || couple.couple_id !== expectedCoupleId || couple.status !== 'active') return
+      if (userId === couple.partner_a_id.toLowerCase()) setViewerSide('A')
+      else if (userId === couple.partner_b_id.toLowerCase()) setViewerSide('B')
+    } catch {
+      // 仅影响辅助文案，不影响结果查询、确认或反馈功能。
+    }
+  }
+
   const readPage = async () => {
     const version = ++requestVersion.current
     setLoading(true)
@@ -76,6 +116,10 @@ export default function DecisionOutcomePage() {
     setDecision(null)
     setOutcome(null)
     setReview(null)
+    setViewerSide(null)
+    // 每次重新进入/刷新，要求用户重新主动选择；避免沿用上一次未提交的选项。
+    setChoice(null)
+    setOtherDetail('')
 
     if (!caseId) {
       setLoadingError('缺少决策编号，请从「我的决策」重新进入')
@@ -87,6 +131,8 @@ export default function DecisionOutcomePage() {
       const detail = await getDecisionDetail(caseId)
       if (version !== requestVersion.current) return
       setDecision(detail)
+      // 不阻塞主要页面的读取；已登录的双方会得到各自正确的身份标签。
+      void loadViewerSide(version, detail.couple_id)
 
       // 避免把“还没有上报结果”的 404 误当作网络错误。
       if (detail.status === 'completed') {
@@ -114,34 +160,71 @@ export default function DecisionOutcomePage() {
     decision.invitation_status === 'accepted' &&
     !outcome
 
+  // 两种已有方案按当前用户视角排序：本人优先；未知身份时保留中性 A/B 顺序。
+  // 只调整渲染顺序，不调整提交给 API 的 option_a / option_b 值。
+  const displayedChoices = viewerSide === 'B'
+    ? [choices[1], choices[0], choices[2], choices[3]]
+    : choices
+
   const proposeOutcome = async () => {
     if (!canPropose || !caseId || writeLock.current) return
+    if (choice === null) {
+      Taro.showToast({ title: '请先主动选择一个结果', icon: 'none' })
+      return
+    }
+
+    // 把这次选择冻结为快照；弹窗前后均使用相同的结果，避免提交到其他选项。
+    const selectedChoice = choice
     const cleanDetail = otherDetail.trim()
-    if (choice === 'other' && !cleanDetail) {
+    if (selectedChoice === 'other' && !cleanDetail) {
       Taro.showToast({ title: '请填写共同提出的新方案', icon: 'none' })
       return
     }
-    if (choice === 'other' && cleanDetail.length > 2000) {
+    if (selectedChoice === 'other' && cleanDetail.length > 2000) {
       Taro.showToast({ title: '新方案不能超过2000字', icon: 'none' })
       return
     }
 
-    // 一次明确的「提交」点击 = 保存结果 + 记录提交者本人认可。
-    // 后端仍分别鉴权两次请求，不会代替另一半表达意见。
+    const selectedLabel = displayChoiceLabel(selectedChoice, viewerSide)
+    const selectedText = selectedChoice === 'other'
+      ? cleanDetail
+      : decision ? optionText(selectedChoice, decision) : null
+    const preview = selectedText
+      ? `\n方案内容：${selectedText.length > 80 ? `${selectedText.slice(0, 80)}…` : selectedText}`
+      : ''
+    const consequence = selectedChoice === 'undecided'
+      ? '这会把「暂时不决定」作为本次正式记录，并计入你本人对该记录的确认。'
+      : '确认后将正式保存这次选择，并计入你本人的确认。'
+
+    // 弹窗显示期间也锁住操作；取消时绝不发送任何写请求。
     writeLock.current = true
-    setSubmittingOutcome(true)
     let outcomeSaved = false
+    let startedWrite = false
     try {
+      const confirmation = await Taro.showModal({
+        title: '确认提交最终选择？',
+        content: `你选择了「${selectedLabel}」。${preview}\n${consequence}另一半仍需独立确认。提交后不能直接撤回。`,
+        confirmText: '确认提交',
+        cancelText: '再检查'
+      })
+      if (!confirmation.confirm) return
+
+      startedWrite = true
+      setSubmittingOutcome(true)
       // 第一步：只保存一次结果，失败时绝不自动重复 POST。
-      await submitDecisionOutcome(caseId, choice, choice === 'other' ? cleanDetail : '')
+      await submitDecisionOutcome(caseId, selectedChoice, selectedChoice === 'other' ? cleanDetail : '')
       outcomeSaved = true
 
-      // 第二步：自动记录此次明确提交者的确认，无需再次点击「我认可」。
-      // 两次请求不是同一个数据库事务；若确认失败，页面提供单独补记入口。
+      // 第二步：自动记录此次明确提交者的确认；不能代另一半表态。
+      // 两次请求非同一事务；若第二步失败，使用已有的单独补记入口。
       await submitMyOutcomeConfirmation(caseId, 'confirmed')
       Taro.showToast({ title: '已记录你的选择（1/2）', icon: 'none' })
       await readPage()
     } catch (error) {
+      if (!startedWrite) {
+        Taro.showToast({ title: '确认窗口暂时无法打开', icon: 'none' })
+        return
+      }
       // 先 GET 对照实际状态，避免超时但服务端已写入导致重复提交。
       await readPage()
       const message = error instanceof Error ? error.message : '网络异常，请检查当前状态'
@@ -186,50 +269,73 @@ export default function DecisionOutcomePage() {
     }
   }
 
-  // 异议修订仅允许原结果提出者操作：必须选一个不同的新结果并填写原因。
-  // 修订与本人确认是两个独立请求，网络失败后不得盲目重发写入。
+  // 异议修订仅允许原结果提出者操作。提交前先展示完整影响，取消则不写入。
+  // 修订与本人确认是两个独立请求；失败时先读取服务器，不盲目重试。
   const submitRevision = async () => {
     if (!caseId || !outcome || !review || !isReporter ||
       review.disputed_count === 0 || review.mutually_confirmed ||
       !revisionChoice || writeLock.current) return
 
+    // 保存用户当前选择的快照，防止在确认期间意外改变实际提交内容。
+    const selectedChoice = revisionChoice
+    const expectedRevision = outcome.outcome_revision
     const reason = revisionReason.trim()
     const detail = revisionDetail.trim()
     if (!reason || reason.length > 1000) {
       Taro.showToast({ title: '请填写1至1000字的修改原因', icon: 'none' })
       return
     }
-    if (revisionChoice === 'other' && !detail) {
+    if (selectedChoice === 'other' && !detail) {
       Taro.showToast({ title: '请填写新的共同方案', icon: 'none' })
       return
     }
-    if (revisionChoice === 'other' && detail.length > 2000) {
+    if (selectedChoice === 'other' && detail.length > 2000) {
       Taro.showToast({ title: '新方案不能超过2000字', icon: 'none' })
       return
     }
 
-    const candidate = revisionChoice === 'option_a' ? (decision ? decision.option_a : null)
-      : revisionChoice === 'option_b' ? (decision ? decision.option_b : null)
-        : revisionChoice === 'other' ? detail : null
-    if (revisionChoice === outcome.final_choice &&
+    const candidate = selectedChoice === 'option_a' ? (decision ? decision.option_a : null)
+      : selectedChoice === 'option_b' ? (decision ? decision.option_b : null)
+        : selectedChoice === 'other' ? detail : null
+    if (selectedChoice === outcome.final_choice &&
       candidate === outcome.final_decision) {
       Taro.showToast({ title: '新结果必须与上一版不同', icon: 'none' })
       return
     }
 
+    const selectedLabel = displayChoiceLabel(selectedChoice, viewerSide)
+    const contentPreview = selectedChoice === 'other' ? detail
+      : selectedChoice === 'undecided' ? '暂时不决定'
+        : (decision ? optionText(selectedChoice, decision) : null)
+    const shortPreview = contentPreview
+      ? `${contentPreview.slice(0, 80)}${contentPreview.length > 80 ? '…' : ''}`
+      : '无'
+    const shortReason = `${reason.slice(0, 80)}${reason.length > 80 ? '…' : ''}`
+
+    // 用户点击确认之前不调用任何写入接口，也不改变现有结果。
+    // writeLock 在弹窗出现前锁定，避免连续点击打开多个确认框。
     writeLock.current = true
-    setRevising(true)
+    let startedWrite = false
     let revisionSaved = false
     try {
+      const confirmation = await Taro.showModal({
+        title: '确认提交修订？',
+        content: `当前结果版本：V${expectedRevision} → V${expectedRevision + 1}\n新选择：${selectedLabel}\n方案：${shortPreview}\n修改原因：${shortReason}\n\n确认后将保存新版本、归档旧版确认，并记录你对新版本的认可；另一半仍需重新确认。提交后不能直接撤回。`,
+        confirmText: '确认修订',
+        cancelText: '再检查'
+      })
+      if (!confirmation.confirm) return
+
+      startedWrite = true
+      setRevising(true)
       // 后端依据 expected_revision 阻止旧页面覆盖更新后的结果。
       await reviseDecisionOutcome(
-        caseId, outcome.outcome_revision, revisionChoice, reason,
-        revisionChoice === 'other' ? detail : ''
+        caseId, expectedRevision, selectedChoice, reason,
+        selectedChoice === 'other' ? detail : ''
       )
       revisionSaved = true
 
-      // 与原先的简化版一致：本人明确提交修订，也计入本人对新版本的确认。
-      // 但另一半的意见绝不能沿用旧版本，两人都需要对新版本表态。
+      // 本人提交修订后，单独记录对新版本的确认；不能代替另一半确认。
       await submitMyOutcomeConfirmation(caseId, 'confirmed')
       setShowRevisionForm(false)
       setRevisionChoice(null)
@@ -238,7 +344,11 @@ export default function DecisionOutcomePage() {
       await readPage()
       Taro.showToast({ title: '新版本已保存，等待另一半回应', icon: 'none' })
     } catch (error) {
-      // 不自动重试 POST：先 GET 以避免版本已更新而重复修订。
+      if (!startedWrite) {
+        Taro.showToast({ title: '确认窗口暂时无法打开', icon: 'none' })
+        return
+      }
+      // 不自动重试 POST：先 GET 核查实际版本和个人确认状态。
       await readPage()
       setShowRevisionForm(false)
       const message = error instanceof Error ? error.message : '网络异常，请刷新状态'
@@ -325,8 +435,8 @@ export default function DecisionOutcomePage() {
           {canPropose ? (
             <View style={card}>
               <Text style={title}>记录我们的最终选择</Text>
-              <Text style={{ ...muted, marginBottom: '12px' }}>请先与另一半讨论好，再选择并提交。提交后直接计入你的确认（1/2）。</Text>
-              {choices.map(item => (
+              <Text style={{ ...muted, marginBottom: '12px' }}>请先与另一半讨论好，再主动选择一项。默认不选择任何结果；确认提交后才会计入你的确认（1/2）。</Text>
+              {displayedChoices.map(item => (
                 <Button
                   key={item.value}
                   disabled={submittingOutcome}
@@ -339,15 +449,18 @@ export default function DecisionOutcomePage() {
                     lineHeight: '25px'
                   }}
                 >
-                  {choice === item.value ? '● ' : '○ '}{item.label}
+                  <View style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+                    <Text style={{ display: 'block', fontWeight: 'bold' }}>
+                      {choice === item.value ? '● ' : '○ '}{displayChoiceLabel(item.value, viewerSide)}
+                    </Text>
+                    {optionText(item.value, decision) !== null && (
+                      <Text style={{ display: 'block', fontSize: '12px', color: '#687792', lineHeight: '20px', marginTop: '4px', whiteSpace: 'normal', wordBreak: 'break-word' }}>
+                        {optionText(item.value, decision)}
+                      </Text>
+                    )}
+                  </View>
                 </Button>
               ))}
-              {choice === 'option_a' && (
-                <Text style={{ ...muted, marginBottom: '12px' }}>方案 A：{decision.option_a || '暂无内容'}</Text>
-              )}
-              {choice === 'option_b' && (
-                <Text style={{ ...muted, marginBottom: '12px' }}>方案 B：{decision.option_b || '暂无内容'}</Text>
-              )}
               {choice === 'other' && (
                 <Textarea
                   value={otherDetail}
@@ -358,15 +471,17 @@ export default function DecisionOutcomePage() {
                 />
               )}
               <Text style={{ ...muted, marginTop: '12px' }}>
-                点击下方按钮会保存你选定的结果，并自动记录你本人认可；不能直接撤回。另一半仍需自行认可或提出异议。
+                {choice === null
+                  ? '请先主动选择一个结果。包括「暂时不决定」在内，任何选项都不会被自动提交。'
+                  : '点击提交后会再次展示确认弹窗；只有选择「确认提交」才会保存，并计入你的认可。另一半仍需独立表态。'}
               </Text>
               <Button
                 loading={submittingOutcome}
-                disabled={submittingOutcome}
+                disabled={submittingOutcome || choice === null}
                 onClick={() => void proposeOutcome()}
-                style={primaryButton}
+                style={{ ...primaryButton, backgroundColor: choice === null ? '#c4cde0' : '#7e9de7' }}
               >
-                {submittingOutcome ? '正在保存我的选择…' : '提交选择并计入我的确认'}
+                {submittingOutcome ? '正在保存我的选择…' : choice === null ? '请先选择一个结果' : '提交选择并计入我的确认'}
               </Button>
             </View>
           ) : outcome && review ? (
@@ -374,7 +489,7 @@ export default function DecisionOutcomePage() {
               <View style={card}>
                 <Text style={title}>已记录的最终选择</Text>
                 <Text style={{ ...muted, marginBottom: '8px' }}>
-                  {choices.find(item => item.value === outcome.final_choice)?.label || '当前结果'}
+                  {displayChoiceLabel(outcome.final_choice, viewerSide)}
                 </Text>
                 <Text style={{ display: 'block', fontSize: '15px', color: '#34415e', lineHeight: '26px' }}>
                   {outcomeText(outcome)}
@@ -462,7 +577,7 @@ export default function DecisionOutcomePage() {
                   ) : (
                     <View>
                       <Text style={{ ...muted, marginBottom: '10px' }}>选择修改后的结果：</Text>
-                      {choices.map(item => (
+                      {displayedChoices.map(item => (
                         <Button
                           key={item.value}
                           disabled={revising}
@@ -475,19 +590,18 @@ export default function DecisionOutcomePage() {
                             lineHeight: '25px'
                           }}
                         >
-                          {revisionChoice === item.value ? '● ' : '○ '}{item.label}
+                          <View style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+                            <Text style={{ display: 'block', fontWeight: 'bold' }}>
+                              {revisionChoice === item.value ? '● ' : '○ '}{displayChoiceLabel(item.value, viewerSide)}
+                            </Text>
+                            {optionText(item.value, decision) !== null && (
+                              <Text style={{ display: 'block', fontSize: '12px', color: '#687792', lineHeight: '20px', marginTop: '4px', whiteSpace: 'normal', wordBreak: 'break-word' }}>
+                                {optionText(item.value, decision)}
+                              </Text>
+                            )}
+                          </View>
                         </Button>
                       ))}
-                      {revisionChoice === 'option_a' && (
-                        <Text style={{ ...muted, marginBottom: '12px' }}>
-                          方案 A：{decision.option_a || '暂无内容'}
-                        </Text>
-                      )}
-                      {revisionChoice === 'option_b' && (
-                        <Text style={{ ...muted, marginBottom: '12px' }}>
-                          方案 B：{decision.option_b || '暂无内容'}
-                        </Text>
-                      )}
                       {revisionChoice === 'other' && (
                         <Textarea
                           value={revisionDetail}

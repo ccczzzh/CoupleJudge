@@ -13,6 +13,9 @@ import type {
   DecisionRecommendationResult
 } from '../../services/decision-api'
 
+import { getMyCouple } from '../../services/couple-api'
+import { getAuthSession } from '../../services/auth-session'
+
 // 真实共同决策建议页：不在前端判断谁赢谁输。
 // 所有风险识别、推荐类型、身份授权和重复生成保护均以 FastAPI 为准。
 // 安全建议必须与普通共同决策分流，不能引导用户继续随机裁决或强制折中。
@@ -67,8 +70,28 @@ export default function DecisionRecommendation() {
   const [loading, setLoading] = useState(true)
   const [loadingError, setLoadingError] = useState('')
   const [generating, setGenerating] = useState(false)
+  // A/B 是情侣绑定角色，不是决策的邀请发起人。
+  // 仅在已核实当前微信会话与情侣关系时，展示‘我的/另一半的方案’。
+  const [viewerSide, setViewerSide] = useState<'A' | 'B' | null>(null)
   const generationLock = useRef(false)
   const requestVersion = useRef(0)
+
+  const loadViewerSide = async (version: number, expectedCoupleId: string) => {
+    try {
+      const couple = await getMyCouple()
+      if (version !== requestVersion.current) return
+      const session = getAuthSession()
+      const userId = session?.userId.toLowerCase()
+      if (!userId || couple.couple_id !== expectedCoupleId || couple.status !== 'active') return
+      if (userId === couple.partner_a_id.toLowerCase()) {
+        setViewerSide('A')
+      } else if (userId === couple.partner_b_id.toLowerCase()) {
+        setViewerSide('B')
+      }
+    } catch {
+      // 身份辅助标签查询失败不能阻断推荐数据读取。
+    }
+  }
 
   const readPage = async () => {
     const version = ++requestVersion.current
@@ -76,6 +99,7 @@ export default function DecisionRecommendation() {
     setLoadingError('')
     setRecommendation(null)
     setDecision(null)
+    setViewerSide(null)
 
     if (!caseId) {
       setLoadingError('没有收到决策编号，请从「我的决策」重新进入')
@@ -87,6 +111,10 @@ export default function DecisionRecommendation() {
       const detail = await getDecisionDetail(caseId)
       if (version !== requestVersion.current) return
       setDecision(detail)
+
+      // 独立读取真实登录账号身份，不延迟推荐内容加载。
+      // 如果无法确认身份，就只显示方案正文，不推断它属于谁。
+      void loadViewerSide(version, detail.couple_id)
 
       // 已生成的建议必须从服务器读取，不得重复 POST 或在前端重新推断策略。
       if (
@@ -137,6 +165,11 @@ export default function DecisionRecommendation() {
   // 只对真正抽出 A/B 的普通推荐做友好排版；旧版、共同选择和安全策略不冒充随机结果。
   const randomDisplay = recommendation && isOrdinaryRecommendation && decision
     ? readSavedRandomDisplay(recommendation, decision)
+    : null
+
+  // 这里的‘我’指当前登录用户，不根据谁创建了本次邀请推断 A/B。
+  const selectedSource = randomDisplay && viewerSide
+    ? (randomDisplay.side === viewerSide ? '我的方案' : '另一半的方案')
     : null
 
   const generate = async () => {
@@ -239,12 +272,22 @@ export default function DecisionRecommendation() {
             <View>
               {randomDisplay ? (
                 <View>
-                  <Text style={{ display: 'block', color: '#34415e', fontSize: '18px', fontWeight: 'bold', lineHeight: '28px', marginBottom: '12px' }}>
-                    这次，我们试试方案 {randomDisplay.side} ♡
+                  <Text style={{ display: 'block', color: '#34415e', fontSize: '18px', fontWeight: 'bold', lineHeight: '28px', marginBottom: '14px' }}>
+                    这次，我们试试这个选择 ♡
                   </Text>
-                  <Text style={{ display: 'block', color: '#384360', fontSize: '16px', lineHeight: '26px', marginBottom: '12px' }}>
-                    {randomDisplay.optionText}
-                  </Text>
+                  <View style={{ backgroundColor: '#ffffff', borderRadius: '14px', padding: '18px 16px', marginBottom: '14px' }}>
+                    <Text style={{ display: 'block', color: '#8d97aa', fontSize: '12px', marginBottom: '8px' }}>
+                      本次选中的方案
+                    </Text>
+                    <Text style={{ display: 'block', color: '#34415e', fontSize: '21px', fontWeight: 'bold', lineHeight: '31px', marginBottom: selectedSource ? '10px' : '0' }}>
+                      {randomDisplay.optionText}
+                    </Text>
+                    {selectedSource && (
+                      <Text style={{ display: 'block', color: '#8794ad', fontSize: '12px' }}>
+                        来自{selectedSource}
+                      </Text>
+                    )}
+                  </View>
                   <Text style={{ display: 'block', color: '#67738b', fontSize: '13px', lineHeight: '23px', marginBottom: randomDisplay.reminder ? '16px' : '4px' }}>
                     这是一次加权随机选出的讨论建议，不代表谁的想法更正确。最后仍由你们一起决定。
                   </Text>

@@ -1,334 +1,295 @@
 <p align="center">
   <a href="./frontend/src/assets/couplejudge-logo.png">
-    <img src="./frontend/src/assets/couplejudge-logo.png" alt="CoupleJudge 更连接 App Icon" width="148" />
+    <img src="./frontend/src/assets/couplejudge-logo.png" alt="之间 BTWN — 双色爱心 Logo" width="132" />
   </a>
 </p>
 
-<h1 align="center">更连接 · CoupleJudge</h1>
+<h1 align="center">之间 · BTWN</h1>
+<p align="center"><strong>让理解比输赢更重要</strong><br/>帮助情侣独立表达、共同讨论并记录共同认可的选择的微信小程序。</p>
+<p align="center"><strong>状态：</strong>Development Preview / 本地开发与双真机内测，未正式公开发布</p>
 
-<p align="center">
-  <strong>每一次选择，都让我们更靠近。</strong><br />
-  一款帮助情侣独立表达、相互理解、共同决定的微信小程序。
-</p>
+> **最新文档：2026-10-23（Europe/London）｜已验收至 Step 6.80.27｜下一步 Step 6.80.28。**  
+> **最近后端完整回归：192/192 `unittest` 通过，47.969 秒。** 最近的纯前端排版修改之后未声称重新运行该套后端测试。  
+> **来源与边界：** 以用户今日 PowerShell 日志、Android/iPhone/微信开发者工具截图及实际操作反馈为准，并参考 GitHub `main` 上的现有代码/文档。**本地已覆盖和验收 ≠ 已提交或推送 GitHub**；GitHub `main` 的 README 截至本文整理时仍为 2026-10-22 / Step 6.80.18。远程旧代码可能滞后；涉及源码要以本机已验证版本为准。
 
-<p align="center">
-  <strong>🌐 语言 / Language：</strong>
-  <a href="./README.md"><strong>简体中文（默认）</strong></a> ·
-  <a href="./README.en.md">English</a>
-</p>
+## 目录
 
-> **开发预览 / Development Preview — 尚未公开发布**  
-> **更新：2026-10-22｜最新实测截至 2026-10-21 夜间｜Step 6.80.15**  
-> 本文以双手机实际测试和开发记录为依据；今日未推送的修改还需要从本地 E 盘 Commit & Push。本文不宣称已完成正式部署、安全审计或全面自动化回归。
+1. [项目定位与命名](#brand)
+2. [今日进展总览](#milestones)
+3. [核心功能与状态](#features)
+4. [决策流程与规则](#rules)
+5. [技术架构与目录](#architecture)
+6. [Windows 本地启动](#run)
+7. [测试与设备验证](#tests)
+8. [API 概览](#api)
+9. [待完成与发布门槛](#pending)
+10. [安全与仓库同步](#security)
 
-## 阅读导航
+<a id="brand"></a>
+## 1. 项目定位与命名
 
-[进度仪表盘](#progress) · [项目介绍](#overview) · [已验证功能](#status) · [决策流程](#workflow) · [技术结构](#architecture) · [Windows 启动](#quick-start) · [推荐算法](#recommendation) · [API 与数据](#api) · [测试记录](#testing) · [下一步](#roadmap) · [安全与发布](#release) · [开发交接](./docs/CoupleJudge_DEV_HANDOFF.md)
+**中文品牌：之间｜英文品牌：BTWN｜品牌口号：让理解比输赢更重要。**；旧名称「更连接 / CoupleJudge」属于历史代码名、仓库名或部分仍待替换的技术字符串，不再是正式的用户可见品牌。**仓库、文件目录、API 路由及数据库名暂不重命名**，以免破坏既有引用。首页中文在上、英文在下并左对齐；字体恢复原有协调的 UI 字体；保留原有双色爱心 Logo、浅蓝/柔粉、简洁温和的视觉风格。
 
-<a id="progress"></a>
+产品边界：主要服务情侣间的**日常、低风险共同决策**。两个真实微信账号独立填写方案及理由，系统提供一次规则建议，最终由双方自主选择并分别确认；只有 `mutually_confirmed=true` 的结果才能计入「爱情银行」。**推荐 ≠ 裁决；A/B ≠ 输赢、性别或“谁发起”。**
 
-## 📊 开发进度仪表盘（每轮收工更新）
+- 普通规则是关键词词典匹配、加权随机与可选条件提示，**不是**已实现完整语义理解的大模型。
+- 性别、爱情银行历史、过去的让步次数、私人满意度**不参与**权重计算。
+- 安全风险（暴力、威胁、胁迫等）优先触发 `safety_support`，不走娱乐化随机分支。仅凭关键词不能确诊或核实真实危险；用户安全始终优先。
+- 已保存的推荐只生成一次；重复打开页面读取同一结果，不应重新抽签。
 
-> **最后验证：2026-10-21｜进度节点：Step 6.80.15｜下次起点：Step 6.80.16。**  
-> **百分比为人工按里程碑估算**，用于管理开发范围，并非自动化测试通过率、代码完成比例、产品质量分数或 GitHub 提交量。进度计算要区分「在本地真机跑通」和「满足公开发布条件」。
+<a id="milestones"></a>
+## 2. 最新进展（2026-10-23 收工）
 
-| 进度维度 | 可视化 | 估计 | 口径说明 |
-| --- | --- | ---: | --- |
-| **本地核心双人决策流程** | `█████████░` | **90%** | 登录、双方案、随机推荐、确认/异议/修订、爱情银行、个人反馈已跑通主要正常场景；仍需边界回归 |
-| **1.0 整体功能完善度** | `███████▌░░` | **75%** | 结构化条件 UI / 全流程、异常及并发处理、细节体验和测试还需补齐 |
-| **可公开发布准备度** | `████░░░░░░` | **40%** | 生产 HTTPS/域名、部署、数据库备份、隐私政策、安全合规、稳定性和审核尚未完成 |
+| Step | 已完成并验证的范围 | 证据/说明 |
+|---|---|---|
+| 6.80.16–18 | iPhone 爱情银行 2/0/2 与历史 2 条；首页卡片跳转；「我的」真实账户与情侣状态、入口、退出/自动重登 | 双端/开发工具操作反馈；2026-10-22 |
+| **6.80.19** | 安全推荐独立页面：安全支持、不抽 A/B、不显示普通「最终决定」按钮 | 测试主题「他不让我出门」真机/开发工具截图 |
+| **6.80.20** | **全局决策邀请弹窗**，前台约 15 秒轮询；B 可接受/拒绝，拒绝二次确认；接受后直接进入本人方案填写 | 实际双用户操作通过；非微信系统推送 |
+| **6.80.21** | 最终决定 API 侧安全拦截，避免绕过前端按钮；新增 6 项回归测试 | FastAPI 热重载成功；当时总测试 **184/184** |
+| **6.80.22** | 双人结构化条件 UI：币种、预算、可用时间、预计费用/时长、七项条件标签、已保存内容读取 | Android 界面与 A/B 提交测试 |
+| **6.80.22.1** | V2 结构化条件改为**仍进行关键词加权随机**；条件不符仅提示，不作为淘汰条件；安全分流最高优先级 | 新增 8 项测试；旧测试适配后 **192/192**；A/B 两手机均看到 B 方案；`rules-v2.1-random` |
+| **6.80.23** | 简化普通推荐页：突出抽中方案、保留简短条件提醒，隐藏概率/关键词分值/规则版本等明细；安全页保持独立 | 普通与安全页面截图验收 |
+| **6.80.24** | 「我的方案」高级条件区域字号、标签、留白、输入布局压缩 | Android 真机截图验收 |
+| **6.80.25** | 默认快速表单只强调方案/理由；高级条件手动展开；已有条件的显示/读取兼容 | 真机手动展开/收起反馈通过 |
+| **6.80.26** | 快速决策 A/B 独立提交、无需高级条件即可抽取一次、双手机读取一致 | 实测两手机均为**方案 A** |
+| **6.80.27** | 核对 A/B 身份、数据库保存值和推荐界面是否一致 | 本地 SQLite **只读**查询：该测试的发起者属于 **B**，抽中的 `option_a` 与显示文字一致；无需修复映射 |
+| 环境/包体 | Logo 原 335.2 KB→28.8 KB，修复微信真机调试 `80051`、上传包超过 2 MB | Android 真机调试恢复、用户确认 Logo 清晰 |
 
-### 功能里程碑图（GitHub 原生 Mermaid，可随进度编辑）
+**注意：** 6.80.26 的案例实际记录与预先给出的练习文本不同。数据库核对已证明是**实际输入内容与 A/B 身份理解差异**，并非系统交换数据；不要为了匹配练习文案擅自改库。6.80.23 UI 简化后，真实随机权重仍由后端保存，不在界面展开。
 
-```mermaid
-flowchart LR
-  A["✅ 微信登录与情侣绑定"] --> B["✅ 邀请与双方提案"]
-  B --> C["✅ 100 词加权随机推荐"]
-  C --> D["✅ 独立确认 / 异议修订"]
-  D --> E["✅ 爱情银行 / 私人反馈"]
-  E --> F["🟡 边界测试 / 结构化条件完整验收"]
-  F --> G["⬜ 生产 HTTPS / 安全合规 / 微信发布"]
-```
+<a id="features"></a>
+## 3. 功能矩阵
 
-### 当前验收快照
+| 功能 | 状态 | 验证边界 |
+|---|---|---|
+| 微信登录、账号会话、情侣邀请/绑定 | ✅ | Android+iPhone 双账号核心路径已通过；生产安全仍待审核 |
+| 决策邀请、接收方全局弹窗、接受/拒绝 | ✅ | 前台轮询实测通过；**后台/关闭微信后不推送** |
+| 两人独立填写方案/理由 | ✅ | 后端根据会话决定 A/B，不能由客户端自报身份 |
+| 快速决策（默认表单） | ✅ | A/B 两手机独立提交，服务端随机一次、同结果读取 |
+| 高级条件（预算/时间/标签） | ✅ / 🟡 | 两端结构化随机+提醒的主流程通过；极端输入/异常处理待补测 |
+| 普通随机 `keyword-random-v0.1` | ✅ | 既有算法及新无条件快速流程验收 |
+| 结构化随机 `rules-v2.1-random` | ✅ | 即使双方条件不满足仍随机，显示提醒；旧结果不变 |
+| 安全分流 `safety_support` | ✅ / 🟡 | 页面显示和后端单测通过；发布前还需 HTTP 409 及绕过/竞态集成测试 |
+| 提交最终决定、独立认可、异议修订 | ✅ | 已有双手机案例；`completed` 不代表双方共同认可 |
+| 私人反馈、爱情银行统计/历史 | ✅ | 既有 2 条共同确认案例，Android/iPhone 为 **2次/A0/B2** |
+| 首页、我的、品牌「之间 BTWN」 | ✅ / 🟡 | 本地 UI 已更新并验收；仓库中其它旧称仍需全局检查 |
+| 删除账号、数据导出/删除、解绑 | ⬜ | 尚无完整用户可操作流程，不能宣传为已实现 |
+| 生产 HTTPS、数据库/备份、隐私政策/审核 | ⬜ | **正式发布阻断项** |
 
-| 指标 | 当前证据 | 状态 |
-| --- | --- | --- |
-| 两个真实微信账号 | 一加 Android、iPhone 分别完成关键流程 | ✅ 已验证 |
-| 随机推荐测试 | A 52.44%、B 47.56%，实际抽中 B，两机读取一致 | ✅ 一个真实案例通过 |
-| 双方最终确认 | 两个测试案例最终达到 2/2 | ✅ 两个案例通过 |
-| 爱情银行累计 | 一加 Android 显示 2 次，方案 A 0 次 / B 2 次 | ✅ Android 通过；iPhone 的第二次累计待测 |
-| 个人反馈隔离 | iPhone 5/5、一加 3/5，互不覆盖 | ✅ 一个案例双机验证 |
-| 全量自动化、安全及上线测试 | 尚未完成全面验收 | ⬜ 待完成 |
-
-**下次唯一优先验收项：** Step 6.80.16 — 用 iPhone 只读核查爱情银行新累计是否也是 **2 次**，历史是否包含两个决策案例。无需重新创建、重新抽签或重复提交已完成的决定。
-
-**文档维护约定：** 今后每次开发结束时，更新本节的日期、Step、三项进度估算、里程碑图、已验证证据和下一步；同时更新 [`docs/CoupleJudge_DEV_HANDOFF.md`](./docs/CoupleJudge_DEV_HANDOFF.md)。不因为一次编译成功便把未做真机/自动化测试的功能标记为完成。
-
-<a id="overview"></a>
-
-## 项目介绍
-
-**更连接（CoupleJudge）** 面向情侣之间日常、低风险的共同决定，例如吃什么、去哪儿、如何安排周末。两人使用各自微信账号提交方案和理由，阅读系统提供的**讨论建议**，再各自决定是否认可最终结果。
-
-**它不是裁判。** A、B 只是提交方案的角色，不代表性别、对错、赢家或谁必须让步。推荐权重不是正确率；系统不会因为抽中某一方案就自动替两个人确认。
-
-**产品边界：**
-
-- 不把历史让步次数、性别、私人评分用于决定本次谁更应该让步。
-- 严重伤害、威胁、胁迫等情况不适合用娱乐式随机推荐处理；现有安全信号规则只是初级防护，并非完整风险识别。
-- 当前推荐引擎是**关键词与规则系统，不是大语言模型的语义理解**。
-- 个人满意度只对本人展示；双方共同认可状态由后端分别核实。
-
-<a id="status"></a>
-
-## 当前开发状态
-
-| 模块 | 目前状态 | 已验证范围与注意事项 |
-| --- | --- | --- |
-| 微信真实登录和情侣绑定 | ✅ 双账号真机通过 | 一加 Android 与 iPhone 分别登录、建立情侣关系 |
-| 决策邀请 / 接受邀请 | ✅ 双账号通过 | 发起、接受、读取邀请状态 |
-| 双方独立提交方案及理由 | ✅ 双账号通过 | 后端按登录身份保存各自的提案 |
-| 共同建议 `rules-v1` | ✅ 既有案例双机通过 | 早期可解释规则模板；原有历史结果保留 |
-| 关键词加权随机建议 `keyword-random-v0.1` | ✅ **单个新案例端到端验证** | 100 词基础模块、算法导入、真实推荐、跨手机读取一致 |
-| 结构化约束建议 | 🟡 后端具备 | 预算、时间等结构化约束的完整 UI / E2E 仍待进一步验收 |
-| 最终决定 / 双方独立确认 | ✅ 双账号通过 | 原结果提出者提交后自动计入本人确认，另一人须独立表态；达成 2/2 |
-| 异议和结果修订 | ✅ 一个案例通过 | V1 异议 → V2 修订 → 双方重新认可；归档完整性仍可做数据库核验 |
-| 爱情银行 | ✅ Android 统计与历史通过；首次案例双机通过 | 新案例累计到 **2 次**；**iPhone 对新累计 2 次的同步尚待验证** |
-| 独立个人反馈 | ✅ 双账号通过 | iPhone 5/5、一加 3/5 的首个案例；互不覆盖；新案例单方反馈展示通过 |
-| 上线部署 / 合规 / 稳定性 | ⬜ 尚未完成 | 生产 HTTPS、合法域名、部署、数据保护、备份、异常回归、安全审查等 |
-
-这里的「✅」只代表**表内写明的范围**已经测试，不等于所有边界条件都覆盖。
-
-<a id="workflow"></a>
-
-## 共同决策流程
+<a id="rules"></a>
+## 4. 真实流程与推荐规则
 
 ```text
-双方使用独立微信账号 → 建立情侣关系
-                 ↓
-         A 发起决策邀请
-                 ↓
-          B 接受邀请
-                 ↓
-     A / B 分别提交方案与理由
-                 ↓
-  后端生成并保存一份可解释的推荐
-  ├─ 风险信号：安全提示，不随机抽签
-  ├─ 相同方案：显示共同选择
-  ├─ 结构化约束：保留原有规则分支
-  └─ 普通不同方案：关键词加权随机推荐
-                 ↓
-       双方阅读推荐并协商
-                 ↓
-     一方记录最终结果（自动确认本人）
-                 ↓
-       另一方独立认可 / 提出异议
-                 ↓
-     认可 2/2 ─────→ 爱情银行
-        │                    ↓
-        └────────→ 双方各自填写私人反馈
-
-     若发生异议 → 原提出者按规则修订版本
-                         ↓
-                   新版本重新确认
+微信 A / 微信 B 独立登录并完成情侣绑定
+  → 一人发起决策邀请 → 对方在小程序前台收到弹窗 → 接受
+  → 两人独立填写自己的方案与理由
+       ├─ 快速模式：无需预算/时间/标签
+       └─ 高级条件：可选；启用后双方均需保存条件记录
+  → 后端一次性生成并持久化建议
+       ├─ 安全风险：safety_support → 提示安全支持，禁止普通最终决定流
+       ├─ 方案相同：shared_choice，不制造输赢
+       ├─ 高级条件：rules-v2.1-random，随机 + 条件提醒
+       └─ 普通不同方案：keyword-random-v0.1，关键词加权随机
+  → 双方讨论 → 一人上报最终选择 → 另一人确认或提出异议
+  → 如有异议，按版本修订并重新确认
+  → 仅 mutually_confirmed=true 计入爱情银行
+  → 双方私人反馈分别存取，不公开对方的详细分数
 ```
 
-**关键区别：** 数据库中的 `decision.status = "completed"` 只表示已经上报了结果，**不能当作双方同意**；只有 `mutually_confirmed = true` 才能显示「双方已共同认可」。
+### 4.1 关键词加权随机（普通/结构化复用）
 
-<a id="recommendation"></a>
+10 类、100 个词的保守词典匹配，不是“理由越长越有理”。每个方案基础权重 10；有效不同关键词每个 +0.1；不同命中类别每类 +0.5；奖励最高 +5；零命中时为 10.01。`P(A)=S_A/(S_A+S_B)`，仅用于**服务器端的一次抽样**，不是正确率或胜率；两个手机读取持久化结果。
 
-## 关键词加权随机推荐 v0.1
+### 4.2 结构化条件 `rules-v2.1-random`
 
-词库设计文件：[`docs/ideas/CoupleJudge_Keyword_Weighted_Random_Recommendation_v0_1.md`](./docs/ideas/CoupleJudge_Keyword_Weighted_Random_Recommendation_v0_1.md)。
+每人可以填币种（CNY/GBP/USD/EUR）、预算上限、可用分钟数、自己方案预计费用/分钟、必要及具备条件标签。金额在 API/库中用**最小货币单位**储存（如英镑便士）；UI 使用主要货币单位。V2 不再以超预算/超时为由直接替用户否决某一方案；先完成必要的比较输入有效性检查，再随机选出方案并温和提示冲突。**不会**自动调整随机权重来奖励所谓“最可行方案”。
 
-100 个关键词分成价格、距离、饮食、环境、陪伴、时间、便利、可靠、舒适、情绪与共同价值等 **10 类**。分别扫描 A、B 的方案和理由，计算独立的随机推荐权重。
+**当前遗留限制：** 某一方启用并保存 V2 条件后，另一方也必须保存一行结构化条件，后端才允许 V2 推荐。当前 UI 不支持直接撤销已启用的 V2 记录；未来应明确处理此限制，不可用简单隐藏复选框伪装成真正取消。
 
-| 规则 | 数值 |
-| --- | ---: |
-| A、B 各自初始权重 | 10 |
-| 有效命中一个不同关键词 | +0.1 |
-| 有效命中一个不同类别 | 额外 +0.5 |
-| 完全没有命中有效关键词 | +0.01 |
-| 关键词总奖励封顶 | +5 |
-| 单方最终权重 | 10.01～15 |
+### 4.3 安全规则
 
-```text
-若无命中：S = 10.01
-否则：S = 10 + min(5, 0.1 × 不同关键词数 + 0.5 × 不同类别数)
+`backend/app/services/decision_recommendations.py` 的文本安全信号优先于 V2 和普通随机，前端展示独立安全提示；`backend/app/services/decision_outcomes.py` 增加服务端保护，防止跳过建议页直接上报最终决定。**自动化通过并不等于已证明所有实际绕过和竞态路径安全。**
 
-P(A) = S_A / (S_A + S_B)
-P(B) = S_B / (S_A + S_B)
-```
+### 4.4 A/B 身份规则
 
-**2026-10-21 实际测试：**
-
-- A：「这家比较便宜，离家近」「而且好吃」→ **11.80 分 / 52.44%**。
-- B：「另一家好吃」「东西新鲜」→ **10.70 分 / 47.56%**。
-- 服务端实际随机抽中 **B**（低概率方也有机会被抽中）；iPhone 与一加手机都读到了**同一份已保存推荐**。
-- 页面显示规则版本 `keyword-random-v0.1`，包含分数、匹配词与权重说明；后续最终选 B 并实现双方 2/2 确认。
-
-这只是随机**抽中概率**，不是方案质量、成功率或人际关系中的“胜率”。复杂否定句、歧义、同义词、引用语境等仍需扩展测试；**不能把词典匹配宣传成完整语义理解**。
-
-**旧决策不得因为更新算法被重新抽选。** 推荐只生成并保存一次，后续双方读取同一份内容。当前页面的详细匹配数据主要通过已保存的说明文本呈现；结构化审计字段、更多单元测试和分支回归可以继续完善。
+Partner A / Partner B 在情侣绑定时确定，**与决策发起人不是同一个概念**。提交由后端验证当前微信会话自动写入 `option_a/reason_a` 或 `option_b/reason_b`。2026-10-23 Step 6.80.27 使用只读 SQLite 对照实际输入，证明前端方案显示和数据库一致。下次 UX 改为强调「我的方案 / 对方的方案」，避免 A/B 编号引发误解。
 
 <a id="architecture"></a>
+## 5. 技术栈与目录
 
-## 技术架构与主要目录
-
-| 组件 | 技术 |
-| --- | --- |
-| 微信小程序 | Taro 4、React、TypeScript、SCSS |
-| Web API | FastAPI、Pydantic、SQLAlchemy |
-| 开发数据库 | 本地 SQLite（`backend/instance/`） |
-| Python 环境 | 项目根目录 `.venv/` |
-| 开发工具 | Windows、PowerShell/CMD、Notepad++、微信开发者工具 |
-| 源码仓库 | GitHub 私有仓库 `ccczzzh/CoupleJudge` |
+| 部分 | 当前实现 |
+|---|---|
+| 微信小程序 | Taro **4.3.0**、React 18、TypeScript、SCSS、Webpack 5 |
+| 后端 | Python 3.13、本地 FastAPI/Pydantic/SQLAlchemy |
+| 数据库 | 开发 SQLite，Alembic 管理迁移；生产数据库仍需规划 |
+| 认证 | 微信 `Taro.login()` → FastAPI code 兑换 → 服务端会话令牌 |
+| 设备 | Windows 11 开发机，微信开发者工具，Android + iPhone 实机 |
+| 远程 | 私有仓库 [`ccczzzh/CoupleJudge`](https://github.com/ccczzzh/CoupleJudge)，默认分支 `main` |
 
 ```text
 CoupleJudge/
-├── README.md                    # 当前中文 README
-├── README.en.md                 # 英文 README（版本内容需独立同步）
-├── docs/
-│   ├── CoupleJudge_DEV_HANDOFF.md    # 当前开发交接（本次新增）
-│   ├── CoupleJudge_DEV_HANDOFF_2026-10-17.md  # 历史快照
-│   ├── ideas/
-│   │   └── CoupleJudge_Keyword_Weighted_Random_Recommendation_v0_1.md
-│   └── ...
-├── ss/                          # 用户指定的历史归档目录；不得擅自清理或挪回
-├── frontend/
-│   ├── src/
-│   │   ├── app.config.ts
-│   │   ├── pages/decision-recommendation/
-│   │   ├── pages/decision-outcome/
-│   │   ├── pages/love-bank/
-│   │   └── services/decision-api.ts
-│   └── .env.development         # 本地 API 地址，不提交
-└── backend/
-    ├── start-dev.ps1
-    ├── .env                     # 本地密钥，不提交
-    ├── instance/                # SQLite 数据，不提交
-    └── app/
-        ├── api/recommendations.py
-        ├── schemas/recommendations.py
-        └── services/
-            ├── decision_recommendations.py
-            ├── decision_recommendations_v2.py
-            └── keyword_weighted_random.py  # 2026-10-21 本地新增，待 Push
+├─ README.md
+├─ TODOLIST.md
+├─ README.en.md                         # 可能落后，待同步英文品牌/功能
+├─ docs/
+│  └─ CoupleJudge_DEV_HANDOFF.md        # 当前完成/下一步/优先级/恢复步骤
+├─ frontend/
+│  ├─ src/
+│  │  ├─ app.ts                         # 应用级邀请检查弹窗
+│  │  ├─ app.config.ts                  # 顶部名称与 4 个 Tab
+│  │  ├─ pages/
+│  │  │  ├─ index/index.tsx             # 首页「之间 / BTWN」
+│  │  │  ├─ my-proposal/index.tsx      # 快速模式 + 可选高级条件
+│  │  │  ├─ decision-recommendation/index.tsx
+│  │  │  ├─ decision-outcome/index.tsx
+│  │  │  ├─ decisions/index.tsx
+│  │  │  ├─ love-bank/index.tsx
+│  │  │  └─ profile/index.tsx
+│  │  ├─ services/
+│  │  └─ assets/couplejudge-logo.png    # 现优化约 28.8 KB
+│  ├─ dist/                             # 构建产物，禁止直接手动编辑
+│  └─ .env.development                  # 本地开发 API 地址，不提交
+├─ backend/
+│  ├─ start-dev.ps1                     # 正确启动入口（加载 .env）
+│  ├─ .env                              # 私密配置，不提交
+│  ├─ instance/                         # 开发 SQLite，不提交
+│  ├─ app/api/                          # API 路由
+│  ├─ app/services/                     # 推荐、条件、安全拦截
+│  └─ tests/                            # unittest，包括新增 6 + 8 项
+└─ .venv/                               # 开发 Python 环境，不提交
 ```
 
-> **版本提示：** 当前远程 `main` 最后确认的提交是 `1ff3a6f`，新增关键词模块等是用户在 Windows E 盘成功测试的本地文件；在 GitHub Desktop 完成 Commit + Push 之前，在线仓库不一定具备上图全部最新功能。
+<a id="run"></a>
+## 6. Windows 本地启动与退出
 
-<a id="quick-start"></a>
+**工作目录：** `E:\Code\Unity Hub\Code\CoupleJudge`。
 
-## Windows 本地启动（已有开发环境）
+先确认 8000 端口是否已有服务：
 
-项目路径：
+```powershell
+Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue |
+  Select-Object LocalAddress, LocalPort, OwningProcess
+```
 
-`E:\Code\Unity Hub\Code\CoupleJudge`
+若端口已有监听，先核对进程命令行，不要叠加第二个 Uvicorn；曾因多个服务同时监听且其中一个未加载数据库配置，造成 503。随后分别启动：
 
-**PowerShell 窗口 A：FastAPI**
-
+**终端 A：FastAPI**
 ```powershell
 cd "E:\Code\Unity Hub\Code\CoupleJudge"
 & ".\backend\start-dev.ps1"
 ```
 
-正常会显示 `Application startup complete.`，开发 API 监听 `0.0.0.0:8000`。窗口保持打开。
-
-**PowerShell / CMD 窗口 B：Taro**
-
+**终端 B：Taro**
 ```powershell
 cd "E:\Code\Unity Hub\Code\CoupleJudge\frontend"
 npm.cmd run dev:weapp
 ```
 
-正常会显示 `Webpack Compiled successfully` 和 `Watching...`。窗口保持打开。
+正常日志：后端 `Application startup complete.`；前端 `Compiled successfully` 与 `Watching...`。微信开发者工具项目为 `frontend`，`miniprogramRoot=dist/`。开发真机局域网环境变量示例（**核对当前 Windows IPv4，地址可能已变化**）：
 
-**微信开发者工具：** 打开现有 `frontend` 项目，不要新建工程；`miniprogramRoot` 指向 `dist/`。局域网调试时，`frontend/.env.development` 的 `TARO_APP_API_BASE_URL` 应为电脑当前局域网地址，例如 `http://<电脑IPv4>:8000`；IP 更新后重启 Taro。
+```dotenv
+# frontend/.env.development，不能提交
+TARO_APP_API_BASE_URL=http://192.168.1.126:8000
+```
 
-**真机注意：** 既往 Android「真机调试」曾出现白屏，而微信开发者工具的「预览」模式能够正常打开并访问后端。这是尚未独立排查完的调试模式问题；不要以「预览可用」推定生产 HTTPS 已配置完成。
+更改 `.env.development` 后应重启 Taro；手机上的 `127.0.0.1` 指向手机自身，并不是 Windows。**HTTP 仅限可信内网开发；正式版必须采用 HTTPS + 微信合法域名。**
 
-正常停止：分别在 Taro 和 FastAPI 终端按 `Ctrl+C`，不会清除已经持久化的 SQLite 数据。
+正常退出：在两套运行窗口分别 `Ctrl+C`；如果有残留监听，只针对已确认是本项目的进程清理。**不要删除 `backend/instance/`、`backend/.env` 或重跑已有迁移。**
 
-### 首次配置 / 安全提示
+### 微信真机调试 80051 包体问题（已解决）
 
-已有 `.venv`、`node_modules` 和开发数据库时，不必重复初始化。新机器需要按现有依赖文件安装依赖，并在本地设置 `backend/.env` 和 `frontend/.env.development`。
+2026-10-23 微信报错 `Upload fail … source size 2056KB exceed max limit 2MB (80051)`。将 `frontend/src/assets/couplejudge-logo.png` 原 **335.2 KB** 压到 **28.8 KB**（约减少 91.4%），重新编译后用户确认真机可进入、Logo 清晰。原图备份放在项目根目录 `couplejudge-logo.original.png`，中间版 `couplejudge-logo.before-20kb.png`；**备份不应误提交到仓库**。若后续包体再次过大，评估 `dist/prebundle`、sourcemap、资源打包/分包；不要直接修改 `dist` 或随意删除源码。
 
-不要将 AppSecret、数据库、JWT、账号信息或真实用户私人陈述提交到 GitHub。开发中的明文 HTTP 仅限可信局域网；**不要直接将本地端口暴露公网**。
+<a id="tests"></a>
+## 7. 自动化与真机测试
 
-<a id="api"></a>
+| 记录 | 本地验收结论 |
+|---|---|
+| 历史 178 项 | 2026-10-22，全部通过 |
+| 6.80.21 安全拦截专项 | 新增 6 项通过；随后总 **184/184** 通过 |
+| 6.80.22.1 结构化随机专项 | 新增 8 项通过 |
+| 6.80.22.1 **完整后端回归** | **192/192 通过**（47.969 秒）；将历史 V2 断言更新为 `rules-v2.1-random` 和「预计耗时」 |
+| 6.80.19 安全 UI | 风险主题进入安全支持页，无普通抽签或最终结果按钮 |
+| 6.80.22.1 结构化随机 UI | 即使 A/B 超预算/超时，随机方案 B；双方手机结果一致 |
+| 6.80.23 推荐文案 UI | 隐藏技术概率/权重，保留条件提醒；安全页回归正常 |
+| 6.80.24/25 Android UI | 条件输入布局压缩、可展开高级条件、快速默认表单通过 |
+| 6.80.26 双端快速模式 | 未启用高级条件，仍随机到方案 A，两手机读取一致 |
+| 6.80.27 数据对应 | 本地只读 SQLite 核对：决策发起者为 B，`option_a` 与推荐展示一致 |
 
-## 核心 API（前缀 `/api/v1`）
-
-| 方法 | 路径（省略前缀） | 用途 |
-| --- | --- | --- |
-| `POST` | `/auth/wechat/login` | 微信登录并建立应用会话 |
-| `GET` | `/couples/me` | 获取当前情侣关系 |
-| `POST` | `/decisions` | 新建决策邀请 |
-| `GET` | `/decisions` | 获取当前用户决策列表 |
-| `PATCH` | `/decisions/{case_id}/proposal` | 保存本人方案和理由 |
-| `GET / POST` | `/decisions/{case_id}/recommendation` | 读取已保存建议 / 生成一次建议 |
-| `GET / POST` | `/decisions/{case_id}/outcome` | 读取 / 首次上报最终结果 |
-| `GET` | `/decisions/{case_id}/outcome/reviews` | 当前用户的反馈状态及聚合确认进度 |
-| `POST` | `/decisions/{case_id}/outcome/confirmation` | 本人认可或提出异议 |
-| `POST` | `/decisions/{case_id}/outcome/revision` | 根据异议修订、生成新版本 |
-| `POST` | `/decisions/{case_id}/outcome/feedback` | 本人满意度及可选感受 |
-| `GET` | `/couples/{couple_id}/love-bank` | 共同认可统计 |
-| `GET` | `/couples/{couple_id}/love-bank/insights` | 近期统计 |
-| `GET` | `/couples/{couple_id}/love-bank/history` | 历史列表 |
-
-所有私密数据路径必须依赖后端登录会话和对应的情侣 / 决策授权；前端不能通过传入任意 user_id 替另一半操作。具体请求与响应结构以 `backend/app/schemas/` 为准。
-
-<a id="testing"></a>
-
-## 验收快照（2026-10-21）
-
-**测试环境：** Windows 本地 FastAPI + SQLite + Taro，两个独立微信账号，一加 Android 与 iPhone。「预览」模式用于部分真机验证。
-
-1. 「看定音」：A 方上报结果，B 方提出异议，结果 V1 → V2 修订，双方重新认可 **2/2**；爱情银行首先记录 **1 次**。
-2. 独立个人反馈：iPhone **5/5**、一加 **3/5**，各自刷新后仍显示原评分；不暴露另一半的具体评价。
-3. 「关键词测试：周末吃哪家餐厅」：算法独立脚本输出 `PASS`；FastAPI 直接导入输出 `PASS`；真实建议 **11.80/10.70 分、52.44%/47.56%**，随机抽中 B，跨设备读取一致。
-4. 第二个案例采用 B，双方认可 **2/2**；一加 Android 爱情银行显示总计 **2 次**，方案 A **0 次**、方案 B **2 次**，历史列表包含两个案例。
-5. 新案例一加端反馈 **5/5**、下次愿意、事情是否解决未填写，页面显示已保存；不把未填写误判为失败。
-
-**仍未完成：** 第二个案例在 iPhone 上的爱情银行累计 2 次同步验证、较完整的自动化回归、负面及并发边界、安全隐私与线上环境测试。
-
-### 可执行的独立算法自测
+完整后端测试命令（在根目录、独立 PowerShell 执行）：
 
 ```powershell
 cd "E:\Code\Unity Hub\Code\CoupleJudge"
-& ".\.venv\Scripts\python.exe" ".\backend\app\services\keyword_weighted_random.py"
+$env:PYTHONPATH = (Resolve-Path ".\backend").Path
+& ".\.venv\Scripts\python.exe" -m unittest discover -s ".\backend\tests" -p "test_*.py" -v
 ```
 
-预期以 `PASS: 100 keywords...` 开头，并打印 `P(A)=52.44%, P(B)=47.56%`；这是算法内置自测，**不是**完整后端测试套件。
+`StarletteDeprecationWarning` 是测试依赖警告，当时不导致失败。所有的**功能验证都是限定范围**：未声称全量 E2E 自动化、生产部署、弱网、攻击模拟、正式微信审核均已通过。
 
-<a id="roadmap"></a>
+<a id="api"></a>
+## 8. 关键 API （前缀 `/api/v1`）
 
-## 下一步开发计划
+| 方法 | 路径 | 用途 |
+|---|---|---|
+| POST | `/auth/wechat/login` | 通过微信 code 登录 |
+| POST | `/auth/logout` | 撤销应用会话（旧令牌 401 仍待专项验证） |
+| GET | `/couples/me` | 当前情侣关系 |
+| POST | `/couples/invites`、`/couples/invites/accept` | 情侣建立连接 |
+| POST / GET | `/decisions` | 发起 / 列出共同决策 |
+| GET | `/decisions/invitations/pending` | 被邀请人的待处理邀请 |
+| POST | `/decisions/{case_id}/invitation/respond` | 接受 / 拒绝决策邀请 |
+| GET | `/decisions/{case_id}` | 决策详情（需授权） |
+| PATCH | `/decisions/{case_id}/proposal` | 本人提交方案及理由 |
+| GET / PATCH | `/decisions/{case_id}/constraints` | 查看 / 保存结构化条件 |
+| GET / POST | `/decisions/{case_id}/recommendation` | 读取已保存推荐 / 首次生成 |
+| GET / POST | `/decisions/{case_id}/outcome` | 读取 / 上报结果 |
+| GET / POST | `/decisions/{case_id}/outcome/reviews` 等 | 双方确认、反馈、修订（详见后端路由） |
+| GET | `/couples/{couple_id}/love-bank`、`.../history`、`.../insights` | 爱情银行总览、历史、洞察 |
 
-**Step 6.80.16：iPhone 验证爱情银行第二次累计同步。** 用另一账号进入爱情银行，核查总计 2 次、A=0、B=2、历史两个案例；只读取，不再提交推荐或最终结果。
+**以当前 `http://127.0.0.1:8000/openapi.json`（本机）或实际后端路由为准。** 后端统一验证微信会话和当前情侣关系。仅 `/health` 返回 200 不能证明 DB 配置正确。
 
-之后建议依次处理：关键词匹配边界与安全分流自动化测试；算法与原 `rules-v1`、结构化建议分支的回归；双用户并发操作及幂等；个人反馈权限与隐私审查；页面交互文案优化；数据备份与正式部署准备。
+<a id="pending"></a>
+## 9. 下一步和发布优先级
 
-未来 V2 水豚法官、V3 多人 / 临时 / 匿名广场属于**创意储备**，尚未作为已交付的 1.0 功能。
+### P0 — 下一轮开发先做（Step 6.80.28）
 
-<a id="release"></a>
+**改进用户理解 A/B：** 在决策与推荐页面更明确显示「我提出的方案」「另一半提出的方案」，或在推荐页突出**实际方案文本**而不是大大的 A/B。确认 `created_by` 与 `partner_a_id` 的关系，不把邀请发起人错误当成 A。只改前端展示，后端字段归属不变；逐个页面验证两个账号的视角一致。
 
-## 发布前检查（待完成）
+### P0 — 功能正确性/安全必做
 
-- [ ] 稳定的 HTTPS 服务和微信平台要求的合法 request 域名。
-- [ ] 正式数据库、迁移、备份及恢复演练；开发 SQLite 不直接作为生产上线方案。
-- [ ] 明确个人信息与私人陈述的收集、删除、访问权限及隐私政策。
-- [ ] 登录令牌、情侣授权、IDOR、并发提交、重试和异常状态回归。
-- [ ] 安全风险分流验证；词典随机不用于胁迫、暴力等高风险决定。
-- [ ] 真机网络差异、调试白屏和正式体验环境验证。
-- [ ] 微信小程序审核、发布流程及合规确认。
+1. **HTTP 级安全绕过回归：** 身份正确的已登录会话直接尝试安全案例上报结果应返回 409，不产生 `completed`、爱情银行记录；同时验证无关用户无权读取。测试应使用**隔离数据**，不要在真实已保存案例上直接写入。
+2. **双用户竞态与弱网：** 两端同时生成推荐、重复接受、双击提交、POST/PATCH 超时后用 GET 核查、修订与双方确认并发。
+3. **结构化条件边界：** 一方启用 V2、另一方未启用的可理解提示；撤销/退出高级模式的产品方案；币种不符、费用未填、日期时间极限和输入保真。
+4. **会话及权限：** 退出后旧 access token 401；跨情侣/跨案例 IDOR；私人反馈隔离；轮询频率和认证失效处理。
+5. **前端完整性：** A/B 角色文案、回到旧页面/草稿、不重复写入、错误提示、空态/长文案/键盘遮挡；必要时为用户的文案输入笔误提供**编辑时纠正**，生成后不得静默改历史数据。
 
-## 协作与 GitHub 保存
+### P0 — 公开发布阻断项
 
-开发时优先查看 [`docs/CoupleJudge_DEV_HANDOFF.md`](./docs/CoupleJudge_DEV_HANDOFF.md)；较旧的交接文档保存在 `docs/` 的日期快照或用户指定的 `ss/` 归档目录。**不要把 `ss/` 当作误放文件夹。**
+- 生产 HTTPS + 微信合法 request 域名、部署/监控/限流。
+- 数据库迁移策略、生产 DB 选择、自动备份与恢复演练。
+- 隐私政策、个人数据留存与删除、账号注销、解绑、用户数据导出/删除；微信隐私规则和审核。
+- 安全风险策略更多边界；人工验收和对外沟通中的限制说明。
+- 完整安全/并发/弱网/两平台真机回归与提审。
 
-当天结束时在 GitHub Desktop 查看实际 **Changes**，确认仅提交预期源码与文档，特别排除 `.env`、`frontend/.env.development`、`backend/instance/`、`*.sqlite3`、个人密钥和私密业务数据。先 **Commit**（本地保存版本），再 **Push origin**（同步远程）。未推送前不能声称 GitHub 上已经更新。
+### P1 — 体验与品牌维护
 
-*English README: [`README.en.md`](./README.en.md). The English text may lag behind this Chinese development snapshot.*
+- 全仓用户可见文案「更连接/CoupleJudge」改为「之间/BTWN」，**先审查用途**，不要贸然改后端模块、AppID、URL 或数据库。尤其 `frontend/package.json`、`frontend/project.config.json`、`README.en.md`、旧页面和关于说明。
+- 优化结构化条件提示：更具体告诉用户哪些条件超出，避免公开详细算法；保留目前简单版作为可靠基线。
+- 确认 Logo 28.8 KB 的不同 DPI/低端设备清晰度；微信包大小留出余量。
+- 视需要考虑应用进入后台后使用微信**订阅消息**，不混淆目前的前台轮询与真正推送。
+- 文档、自动化 CI、依赖兼容警告、包体资源检查及开发日志优化。
+
+### P2 — 非当前上线范围
+
+拟人裁判形象、公开评理、多人社区、复杂 LLM 推荐和商业化等，均未在 V1 核心链路实现。避免“谁欠谁”或关系输赢排名。
+
+详见 [`TODOLIST.md`](./TODOLIST.md) 和 [`docs/CoupleJudge_DEV_HANDOFF.md`](./docs/CoupleJudge_DEV_HANDOFF.md)。
+
+<a id="security"></a>
+## 10. 安全与 GitHub 同步
+
+**禁止提交：** `backend/.env`、`frontend/.env.development`、微信 AppSecret、访问令牌、真实私人纠纷文本、`backend/instance/*.sqlite3`、`.venv/`、数据库备份、`couplejudge-logo.original.png`、`couplejudge-logo.before-20kb.png`、临时测试日志或未知构建产物。提交之前务必检查 `git status`/GitHub Desktop Changes；`.gitignore` 不能作为已经彻底排除敏感数据的保证。
+
+**这套文档是可拷贝的本地更新稿，尚未在这里执行 GitHub Commit/Push。** 同步步骤：检查本地已验收的最新源码 → 覆盖根目录 `README.md`、`TODOLIST.md` 和 `docs/CoupleJudge_DEV_HANDOFF.md` → GitHub Desktop 逐项确认 Changes → Commit → Push → 在远程 `main` 验证。可以使用文档包中的 `GITHUB_UPDATE_SUMMARY_2026-10-23.md` 作为提交说明。
+
+> 下次继续：**先读 `docs/CoupleJudge_DEV_HANDOFF.md`，从 Step 6.80.28 开始；不要重建已有决策、再次迁移数据库或反复抽签。**

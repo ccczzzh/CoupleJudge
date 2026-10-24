@@ -6,22 +6,16 @@ import {
   createDecisionInvite,
   getDecisionDetail,
   getMyDecisions,
-  getPendingDecisionInvitations,
+  getOutcomeReviewSummary,
   respondToDecisionInvitation
 } from '../../services/decision-api'
 
 import type {
-  DecisionInviteResult,
-  DecisionResult,
-  MyDecisionListItem
+  MyDecisionListItem,
+  OutcomeReviewSummary
 } from '../../services/decision-api'
 
 import './index.scss'
-
-type RecentAcceptedDecision = {
-  case_id: string
-  title: string
-}
 
 type DecisionProgress = {
   title: string
@@ -29,65 +23,117 @@ type DecisionProgress = {
   canWrite: boolean
 }
 
-// 仅根据后端返回的状态确定入口，不根据“谁发起”推断 A / B。
-function describeProgress(item: MyDecisionListItem): DecisionProgress {
+// completed 表示有人提交了结果，不代表双方共同认可。
+// 仅使用本人有权读取的 reviews 判定认可与异议，不根据决策发起人推断 A/B。
+function describeProgress(
+  item: MyDecisionListItem,
+  review: OutcomeReviewSummary | null | undefined
+): DecisionProgress {
   if (item.status === 'completed') {
-    return { title: '已完成', explanation: '这次共同决策已经结束，结果回顾页面待接入。', canWrite: false }
+    if (review === undefined) {
+      return { title: '已提交最终选择', explanation: '正在读取双方确认进度…', canWrite: false }
+    }
+    if (review === null) {
+      return { title: '已提交最终选择', explanation: '暂时无法读取双方确认进度，请打开结果页或刷新。', canWrite: false }
+    }
+    if (review.mutually_confirmed) {
+      return { title: '双方已共同认可', explanation: '双方均已认可这份结果，可以打开结果页回顾。', canWrite: false }
+    }
+    if (review.disputed_count > 0) {
+      return { title: '存在不同意见', explanation: '双方尚未达成一致，请打开结果页查看异议与修订状态。', canWrite: false }
+    }
+    if (review.my_confirmation === null) {
+      return { title: '等待我确认', explanation: `目前 ${review.confirmation_count}/2 人认可，请在结果页独立表态。`, canWrite: false }
+    }
+    return {
+      title: '等待另一半确认',
+      explanation: `你已回应，目前 ${review.confirmation_count}/2 人认可；等待另一半表态。`,
+      canWrite: false
+    }
   }
   if (item.invitation_status === null) {
-    return { title: '历史决策', explanation: '旧记录没有邀请状态，不能当作已接受处理。', canWrite: false }
+    return { title: '历史决策', explanation: '旧记录没有邀请状态，请先核对后端数据。', canWrite: false }
   }
   if (item.invitation_status === 'declined') {
     return { title: '邀请已婉拒', explanation: '本次邀请没有进入方案填写阶段。', canWrite: false }
   }
   if (item.invitation_status === 'pending') {
     return item.created_by_me
-      ? { title: '等待另一半接受', explanation: '另一半接受后，才能填写方案和理由。', canWrite: false }
-      : { title: '等待我回应', explanation: '请在下方「收到的决策邀请」中接受或拒绝。', canWrite: false }
+      ? { title: '等待另一半接受', explanation: '邀请已发出；另一半接受后才能填写方案。', canWrite: false }
+      : { title: '等待我回应', explanation: '这是另一半邀请你参与的决策，可以在下方接受或婉拒。', canWrite: false }
   }
   if (item.invitation_status !== 'accepted') {
-    return { title: '邀请状态待确认', explanation: '请刷新后查看，暂不允许填写。', canWrite: false }
+    return { title: '邀请状态待确认', explanation: '请刷新后查看邀请状态，暂不允许填写。', canWrite: false }
   }
   if (item.status === 'recommended' || item.status === 'awaiting_outcome') {
-    return { title: '已进入共同决策阶段', explanation: '建议或结果查看入口将在后续接入。', canWrite: false }
+    return {
+      title: '建议已生成 · 等待最终选择',
+      explanation: '建议已保存在服务器，可以进入建议页查看并讨论最终选择。',
+      canWrite: false
+    }
+  }
+  if (item.status !== 'created') {
+    return { title: '决策状态待核对', explanation: '当前状态暂时无法识别，请刷新后再操作。', canWrite: false }
   }
   if (item.my_proposal_submitted && item.partner_proposal_submitted) {
-    return { title: '双方已经表达想法', explanation: '两个人都已填写，等待进入共同决策建议阶段。', canWrite: false }
+    return { title: '双方已提交方案', explanation: '双方都已经填写，可以查看或生成共同决策建议。', canWrite: false }
   }
   if (item.my_proposal_submitted) {
-    return { title: '我已填写 · 等待另一半', explanation: '你的方案已保存在服务器，等待另一半填写。', canWrite: false }
+    return { title: '我已填写 · 等待另一半', explanation: '你的方案已保存，正在等待另一半填写。', canWrite: false }
   }
   return {
     title: '轮到我表达想法',
     explanation: item.partner_proposal_submitted
-      ? '另一半已填写，现在可以填写你的方案和理由。'
+      ? '另一半已经填写，现在可以提交自己的方案和理由。'
       : '邀请已接受，你可以先独立写下自己的想法。',
     canWrite: true
   }
 }
 
+// 列表必须保留完整业务状态；行内使用短标签，避免手机上挤成多行。
+function compactStatus(item: MyDecisionListItem, progress: DecisionProgress): string {
+  if (item.status === 'completed') {
+    const labels: Record<string, string> = {
+      '双方已共同认可': '双方已认可',
+      '等待另一半确认': '待对方确认',
+      '等待我确认': '待我确认',
+      '存在不同意见': '存在异议',
+      '已提交最终选择': '结果已提交'
+    }
+    return labels[progress.title] || progress.title
+  }
+  if (item.invitation_status === 'pending') {
+    return item.created_by_me ? '等待对方接受' : '待我回应'
+  }
+  if (item.invitation_status === 'declined') return '邀请已婉拒'
+  if (item.status === 'recommended' || item.status === 'awaiting_outcome') return '待最终选择'
+  if (item.invitation_status !== 'accepted') return '状态待核对'
+  if (item.my_proposal_submitted && item.partner_proposal_submitted) return '待生成建议'
+  if (item.my_proposal_submitted) return '等另一半填写'
+  return '待我填写'
+}
+
+// GET /decisions 的顺序由后端统一决定：
+// 有创建时间的记录按时间从新到旧；旧 SQLite 空时间记录按插入顺序从新到旧。
+// UUID 是随机标识，绝不能在前端拿来推断创建顺序；尤其不能在分页后再排序。
+// 前端只原样接收第一批，后续分页按服务器顺序顺次拼接。
+
+function displayDate(value: string | null): string {
+  // created_at 可能不带时区；仅显示服务器提供的日期，避免擅自进行时区转换。
+  return value ? value.slice(0, 10) : '日期未知'
+}
+
 export default function Decisions() {
   const [topic, setTopic] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [createdDecision, setCreatedDecision] =
-    useState<DecisionInviteResult | null>(null)
+  const [showCreateForm, setShowCreateForm] = useState(false)
+  const [showDemo, setShowDemo] = useState(false)
+  const [expandedCaseId, setExpandedCaseId] = useState<string | null>(null)
 
-  const [pendingInvitations, setPendingInvitations] =
-    useState<DecisionResult[]>([])
-  const [loadingInvites, setLoadingInvites] = useState(true)
-  const [inviteError, setInviteError] = useState('')
-
-  const [respondingCaseId, setRespondingCaseId] =
-    useState<string | null>(null)
+  const [respondingCaseId, setRespondingCaseId] = useState<string | null>(null)
   const respondingLock = useRef(false)
+  const [checkingCaseId, setCheckingCaseId] = useState<string | null>(null)
 
-  // 仅用于本次页面会话的返回入口；真实权限仍由后端验证。
-  const [recentAccepted, setRecentAccepted] =
-    useState<RecentAcceptedDecision | null>(null)
-  const [checkingCaseId, setCheckingCaseId] =
-    useState<string | null>(null)
-
-  // 从服务器加载的全部决策摘要。重新打开小程序后仍可找回。
   const [myDecisions, setMyDecisions] = useState<MyDecisionListItem[]>([])
   const [loadingDecisions, setLoadingDecisions] = useState(true)
   const [decisionListError, setDecisionListError] = useState('')
@@ -95,31 +141,54 @@ export default function Decisions() {
   const [nextOffset, setNextOffset] = useState<number | null>(null)
   const [loadingMore, setLoadingMore] = useState(false)
   const listRequestVersion = useRef(0)
+  // undefined：还在查询；null：读取失败；对象：服务端真实确认摘要。
+  const [reviewByCase, setReviewByCase] =
+    useState<Record<string, OutcomeReviewSummary | null>>({})
+
+  // 每批最多查询 4 条历史结果，全部为只读 GET；绝不重抽建议或写入确认。
+  const loadCompletedReviews = async (items: MyDecisionListItem[], version: number) => {
+    const completed = items.filter(item => item.status === 'completed')
+    for (let i = 0; i < completed.length; i += 4) {
+      if (version !== listRequestVersion.current) return
+      const group = completed.slice(i, i + 4)
+      const results = await Promise.all(group.map(async item => {
+        try {
+          const review = await getOutcomeReviewSummary(item.case_id)
+          return [item.case_id, review] as const
+        } catch {
+          return [item.case_id, null] as const
+        }
+      }))
+      if (version !== listRequestVersion.current) return
+      setReviewByCase(previous => {
+        const next = { ...previous }
+        results.forEach(([caseId, review]) => { next[caseId] = review })
+        return next
+      })
+    }
+  }
 
   const loadMyDecisionList = async () => {
     const currentVersion = ++listRequestVersion.current
     setLoadingDecisions(true)
     setDecisionListError('')
+    setReviewByCase({})
     try {
       const response = await getMyDecisions(20, 0)
-      if (!Array.isArray(response.decisions)) {
-        throw new Error('决策列表数据格式异常')
-      }
+      if (!Array.isArray(response.decisions)) throw new Error('决策列表数据格式异常')
       if (currentVersion !== listRequestVersion.current) return
       setMyDecisions(response.decisions)
       setHasMoreDecisions(response.has_more === true)
       setNextOffset(typeof response.next_offset === 'number' ? response.next_offset : null)
+      void loadCompletedReviews(response.decisions, currentVersion)
     } catch (error) {
       if (currentVersion !== listRequestVersion.current) return
-      const message = error instanceof Error ? error.message : '决策列表加载失败'
-      setDecisionListError(message)
+      setDecisionListError(error instanceof Error ? error.message : '决策列表加载失败')
       setMyDecisions([])
       setHasMoreDecisions(false)
       setNextOffset(null)
     } finally {
-      if (currentVersion === listRequestVersion.current) {
-        setLoadingDecisions(false)
-      }
+      if (currentVersion === listRequestVersion.current) setLoadingDecisions(false)
     }
   }
 
@@ -129,49 +198,26 @@ export default function Decisions() {
     setLoadingMore(true)
     try {
       const response = await getMyDecisions(20, nextOffset)
-      if (!Array.isArray(response.decisions)) {
-        throw new Error('决策列表数据格式异常')
-      }
+      if (!Array.isArray(response.decisions)) throw new Error('决策列表数据格式异常')
       if (currentVersion !== listRequestVersion.current) return
       setMyDecisions(previous => {
-        const known = new Set(previous.map(item => item.case_id))
-        return [...previous, ...response.decisions.filter(item => !known.has(item.case_id))]
+        const seen = new Set(previous.map(item => item.case_id))
+        return [...previous, ...response.decisions.filter(item => !seen.has(item.case_id))]
       })
       setHasMoreDecisions(response.has_more === true)
       setNextOffset(typeof response.next_offset === 'number' ? response.next_offset : null)
+      void loadCompletedReviews(response.decisions, currentVersion)
     } catch (error) {
-      if (currentVersion !== listRequestVersion.current) return
-      const message = error instanceof Error ? error.message : '加载更多失败，请重试'
-      Taro.showToast({ title: message.slice(0, 18), icon: 'none' })
+      Taro.showToast({
+        title: (error instanceof Error ? error.message : '加载更多失败').slice(0, 18),
+        icon: 'none'
+      })
     } finally {
       setLoadingMore(false)
     }
   }
 
-  // 每次进入“决策”时读取真实邀请列表。
-  const loadPendingInvitations = async () => {
-    setLoadingInvites(true)
-    setInviteError('')
-
-    try {
-      const result = await getPendingDecisionInvitations()
-      if (!Array.isArray(result.invitations)) {
-        throw new Error('邀请列表数据格式异常')
-      }
-      setPendingInvitations(result.invitations)
-    } catch (error) {
-      const message = error instanceof Error
-        ? error.message
-        : '查询邀请失败，请稍后重试'
-      setPendingInvitations([])
-      setInviteError(message)
-    } finally {
-      setLoadingInvites(false)
-    }
-  }
-
   useDidShow(() => {
-    void loadPendingInvitations()
     void loadMyDecisionList()
   })
 
@@ -182,282 +228,275 @@ export default function Decisions() {
       Taro.showToast({ title: '请先填写决策主题', icon: 'none' })
       return
     }
-
     setSubmitting(true)
     try {
-      const result = await createDecisionInvite(title)
-      setCreatedDecision(result)
+      await createDecisionInvite(title)
       setTopic('')
-      Taro.showToast({ title: '决策邀请已创建', icon: 'success' })
+      setShowCreateForm(false)
+      setExpandedCaseId(null)
+      Taro.showToast({ title: '邀请已发出', icon: 'success' })
+      // 列表 GET 使用后端真实数据；最新创建的邀请将排到第一行。
       void loadMyDecisionList()
     } catch (error) {
-      const message = error instanceof Error
-        ? error.message
-        : '创建失败，请稍后重试'
-      Taro.showToast({
-        title: (message === '没有已绑定的情侣关系'
-          ? '请先完成情侣绑定'
-          : message).slice(0, 18),
-        icon: 'none',
-        duration: 2500
-      })
+      const message = error instanceof Error ? error.message : '创建失败，请稍后重试'
+      Taro.showToast({ title: message.slice(0, 18), icon: 'none', duration: 2500 })
     } finally {
       setSubmitting(false)
     }
   }
 
-  // 打开真实填写页之前，从后端重新验证决策已被接受。
-  // 绝不使用本地按钮状态代替后端确认。
+  // 填写前先向后端核对邀请已经被接受；不根据前端按钮状态推断权限。
   const openRealProposal = async (caseId: string) => {
     if (checkingCaseId !== null) return
     setCheckingCaseId(caseId)
     try {
       const detail = await getDecisionDetail(caseId)
-
-      if (createdDecision?.case_id === caseId) {
-        setCreatedDecision({
-          case_id: detail.case_id,
-          title: detail.title,
-          invitation_status: detail.invitation_status || ''
-        })
-      }
-
       if (detail.invitation_status !== 'accepted') {
-        const message = detail.invitation_status === 'pending'
-          ? '等待另一半接受邀请'
-          : detail.invitation_status === 'declined'
-            ? '另一半暂不参与本次决策'
-            : '当前决策尚不能填写'
-        Taro.showToast({ title: message, icon: 'none' })
+        Taro.showToast({
+          title: (detail.invitation_status === 'pending'
+            ? '等待另一半接受邀请'
+            : '当前决策暂不能填写').slice(0, 18),
+          icon: 'none'
+        })
         return
       }
-
       await Taro.navigateTo({
         url: `/pages/my-proposal/index?caseId=${encodeURIComponent(caseId)}`
       })
     } catch (error) {
-      const message = error instanceof Error
-        ? error.message
-        : '无法读取决策，请稍后重试'
-      Taro.showToast({
-        title: message.slice(0, 18),
-        icon: 'none',
-        duration: 2500
-      })
+      const message = error instanceof Error ? error.message : '无法读取决策，请稍后重试'
+      Taro.showToast({ title: message.slice(0, 18), icon: 'none', duration: 2500 })
     } finally {
       setCheckingCaseId(null)
     }
   }
 
-  const handleRespondToInvitation = async (
-    caseId: string,
-    action: 'accept' | 'decline'
-  ) => {
+  // 待我回应的邀请也在同一张时间排序列表内；不再在页面下方重复出现。
+  const handleRespondToInvitation = async (caseId: string, action: 'accept' | 'decline') => {
     if (respondingLock.current) return
     respondingLock.current = true
-
     try {
       if (action === 'decline') {
         const confirmation = await Taro.showModal({
           title: '暂不参与这次决策？',
-          content: '确认后，这份邀请将不再出现在待处理列表中。',
+          content: '确认后，这份邀请将标记为已婉拒。',
           confirmText: '确认',
           cancelText: '返回'
         })
         if (!confirmation.confirm) return
       }
-
       setRespondingCaseId(caseId)
       const result = await respondToDecisionInvitation(caseId, action)
       const expected = action === 'accept' ? 'accepted' : 'declined'
-      if (result.invitation_status !== expected) {
-        throw new Error('邀请状态异常，请刷新后查看')
-      }
-
+      if (result.invitation_status !== expected) throw new Error('邀请状态异常，请刷新查看')
+      void loadMyDecisionList()
       if (action === 'accept') {
-        const invitation = pendingInvitations.find(
-          item => item.case_id === caseId
-        )
-        setRecentAccepted({
-          case_id: caseId,
-          title: invitation?.title || '已接受的决策'
+        await Taro.navigateTo({
+          url: `/pages/my-proposal/index?caseId=${encodeURIComponent(caseId)}`
         })
       } else {
         Taro.showToast({ title: '已选择暂不参与', icon: 'success' })
       }
-
-      // 页面返回时会再次从服务器刷新；这里也主动更新一次。
-      void loadPendingInvitations()
-      void loadMyDecisionList()
-
-      if (action === 'accept') {
-        // 收到后端 accepted 后才进入真实填写页。
-        await Taro.navigateTo({
-          url: `/pages/my-proposal/index?caseId=${encodeURIComponent(caseId)}`
-        })
-      }
     } catch (error) {
-      const message = error instanceof Error
-        ? error.message
-        : '操作失败，请稍后重试'
-      Taro.showToast({
-        title: message.slice(0, 18),
-        icon: 'none',
-        duration: 2500
-      })
+      const message = error instanceof Error ? error.message : '操作失败，请稍后重试'
+      Taro.showToast({ title: message.slice(0, 18), icon: 'none', duration: 2500 })
+      void loadMyDecisionList()
     } finally {
       setRespondingCaseId(null)
       respondingLock.current = false
     }
   }
 
-  const previewInvitation = () => {
-    Taro.navigateTo({ url: '/pages/decision-invite/index' })
+  const openRecommendation = (caseId: string) => {
+    void Taro.navigateTo({
+      url: `/pages/decision-recommendation/index?caseId=${encodeURIComponent(caseId)}`
+    })
   }
 
-  const previewProposal = () => {
-    // 没有 caseId，保留只读后端的演示模式，不会提交真实方案。
-    Taro.navigateTo({ url: '/pages/my-proposal/index' })
+  const openOutcome = (caseId: string) => {
+    void Taro.navigateTo({
+      url: `/pages/decision-outcome/index?caseId=${encodeURIComponent(caseId)}`
+    })
   }
+
+  const subtleText = { display: 'block' as const, color: '#8591a9', fontSize: '12px', lineHeight: '20px' }
 
   return (
     <View className='decision-page'>
       <View className='decision-content'>
         <Text className='decision-tag'>OUR DECISION</Text>
-        <Text className='decision-title'>开启一次共同决策</Text>
-        <Text className='decision-subtitle'>
-          先提出想要一起决定的事情，再邀请另一半加入讨论。
-        </Text>
+        <Text className='decision-title'>我们的共同决策</Text>
+        <Text className='decision-subtitle'>最近发起的邀请和决策排在最前面，点击「查看详情」继续处理。</Text>
 
-        {/* 创建新邀请 */}
-        <View className='decision-card'>
-          <Text className='partner-heading'>第一步 · 发起决策邀请</Text>
-          <Text className='field-label'>这次想一起决定什么？</Text>
-          <Input
-            className='decision-input'
-            placeholder='例如：这个周末去哪里约会？'
-            maxlength={100}
-            value={topic}
-            onInput={event => setTopic(event.detail.value)}
-          />
-          <Text className='decision-subtitle'>
-            另一半接受邀请后，两个人再分别填写自己的方案和理由。
-          </Text>
-          <Button
-            className='decision-button'
-            loading={submitting}
-            disabled={submitting}
-            onClick={() => void handleCreateDecisionInvite()}
-          >
-            {submitting ? '正在发送邀请...' : '邀请另一半共同决定'}
-          </Button>
-        </View>
+        <Button
+          className='decision-button'
+          onClick={() => setShowCreateForm(previous => !previous)}
+          style={{ marginBottom: '16px' }}
+        >
+          {showCreateForm ? '收起新决策表单' : '＋ 发起新的共同决策'}
+        </Button>
 
-        {/* 发起人：本次会话中刚创建的真实决策 */}
-        {createdDecision && (
+        {showCreateForm && (
           <View className='decision-card'>
-            <Text className='partner-heading'>♡ 我发起的决策</Text>
-            <Text className='field-label'>{createdDecision.title}</Text>
-            <Text className='waiting-note'>
-              {createdDecision.invitation_status === 'pending'
-                ? '等待另一半接受邀请。'
-                : createdDecision.invitation_status === 'accepted'
-                  ? '另一半已接受，可以填写你的想法。'
-                  : createdDecision.invitation_status === 'declined'
-                    ? '另一半暂不参与本次决策。'
-                    : '点击下方按钮查询最新邀请状态。'}
-            </Text>
+            <Text className='partner-heading'>发起决策邀请</Text>
+            <Text className='field-label'>这次想一起决定什么？</Text>
+            <Input
+              className='decision-input'
+              placeholder='例如：这个周末去哪里约会？'
+              maxlength={100}
+              value={topic}
+              onInput={event => setTopic(event.detail.value)}
+            />
+            <Text className='decision-subtitle'>另一半接受后，两个人再分别填写自己的方案和理由。</Text>
             <Button
               className='decision-button'
-              loading={checkingCaseId === createdDecision.case_id}
-              disabled={checkingCaseId !== null}
-              onClick={() => void openRealProposal(createdDecision.case_id)}
+              loading={submitting}
+              disabled={submitting}
+              onClick={() => void handleCreateDecisionInvite()}
             >
-              查看邀请状态 / 填写我的方案
+              {submitting ? '正在发送邀请…' : '邀请另一半共同决定'}
             </Button>
-            <Text className='waiting-note'>
-              只有后端确认另一半已接受后，才能进入真实填写页面。
-            </Text>
           </View>
         )}
 
-        {/* 真实决策列表：每次回到此 Tab 都从 FastAPI 读取，不依赖当前页面会话。 */}
+        {/* 最新的邀请与历史决策统一按创建时间由新到旧排列。 */}
         <View className='decision-card'>
           <Text className='partner-heading'>♡ 我的决策</Text>
-          <Text className='waiting-note'>
-            这里展示你们曾经发起、接受或完成的共同决策。
-          </Text>
+          <Text className='waiting-note'>按发起时间排序 · 最新在前。点「查看详情」后可填写、回应邀请或查看结果。</Text>
 
           {loadingDecisions ? (
-            <Text className='waiting-note'>正在加载我的决策…</Text>
+            <Text className='waiting-note'>正在加载决策列表…</Text>
           ) : decisionListError ? (
-            <>
-              <Text className='waiting-note'>
-                加载失败：{decisionListError}
-              </Text>
-              <Button
-                className='decision-button'
-                onClick={() => void loadMyDecisionList()}
-              >
-                重新加载我的决策
-              </Button>
-            </>
+            <View>
+              <Text className='waiting-note'>加载失败：{decisionListError}</Text>
+              <Button className='decision-button' onClick={() => void loadMyDecisionList()}>重新加载</Button>
+            </View>
           ) : myDecisions.length === 0 ? (
-            <>
+            <View>
               <Text className='waiting-text'>还没有共同决策</Text>
-              <Text className='waiting-note'>
-                当你们建立情侣关系并开始共同决策后，记录会保存在这里。
-              </Text>
-            </>
+              <Text className='waiting-note'>可以从上方「发起新的共同决策」开始。</Text>
+            </View>
           ) : (
-            <>
+            <View>
+              {/* 紧凑列表表头：名称 / 真实状态 / 查看详情 */}
+              <View style={{
+                display: 'flex', flexDirection: 'row', alignItems: 'center',
+                padding: '11px 6px', backgroundColor: '#f3f5fb', borderRadius: '10px'
+              }}>
+                <Text style={{ flex: 1, minWidth: 0, color: '#7e8ba5', fontSize: '12px' }}>决策名称</Text>
+                <Text style={{ width: '90px', color: '#7e8ba5', fontSize: '12px', textAlign: 'center' }}>当前状态</Text>
+                <Text style={{ width: '72px', color: '#7e8ba5', fontSize: '12px', textAlign: 'center' }}>操作</Text>
+              </View>
+
               {myDecisions.map(item => {
-                const progress = describeProgress(item)
+                const progress = describeProgress(item, reviewByCase[item.case_id])
+                const expanded = expandedCaseId === item.case_id
+                const readyForRecommendation = item.invitation_status === 'accepted' &&
+                  item.my_proposal_submitted && item.partner_proposal_submitted &&
+                  (item.status === 'created' || item.status === 'recommended' || item.status === 'awaiting_outcome')
+                const waitingForMyInvitationReply =
+                  item.invitation_status === 'pending' && !item.created_by_me
+
                 return (
-                  <View
-                    key={item.case_id}
-                    style={{ padding: '20px 0', borderBottom: '1px solid #e8eaf2' }}
-                  >
-                    <Text className='field-label'>{item.title}</Text>
-                    <Text className='waiting-note'>
-                      {item.created_by_me ? '由我发起' : '由另一半发起'} · {progress.title}
-                    </Text>
-                    <Text className='waiting-note'>
-                      {progress.explanation}
-                    </Text>
-                    {item.invitation_status === 'accepted' && (
-                      <Text className='waiting-note'>
-                        我的方案：{item.my_proposal_submitted ? '已填写' : '待填写'}
-                        {'  '}另一半：{item.partner_proposal_submitted ? '已填写' : '待填写'}
+                  <View key={item.case_id} style={{ borderBottom: '1px solid #edf0f6' }}>
+                    <View style={{
+                      display: 'flex', flexDirection: 'row', alignItems: 'center',
+                      padding: '12px 6px', minHeight: '50px'
+                    }}>
+                      <View style={{ flex: 1, minWidth: 0, paddingRight: '5px' }}>
+                        <Text style={{
+                          display: 'block', color: '#34415e', fontSize: '14px',
+                          lineHeight: '21px', fontWeight: 'bold', wordBreak: 'break-word'
+                        }}>{item.title}</Text>
+                        <Text style={{ ...subtleText, marginTop: '3px', fontSize: '11px' }}>
+                          {displayDate(item.created_at)}
+                        </Text>
+                      </View>
+                      <Text style={{
+                        display: 'block', width: '90px', color:
+                          progress.title === '存在不同意见' || waitingForMyInvitationReply
+                            ? '#ad5577' : '#647490',
+                        fontSize: '12px', lineHeight: '18px', textAlign: 'center'
+                      }}>
+                        {compactStatus(item, progress)}
                       </Text>
-                    )}
-                    {progress.canWrite && (
-                      <Button
-                        className='decision-button'
-                        loading={checkingCaseId === item.case_id}
-                        disabled={checkingCaseId !== null}
-                        onClick={() => void openRealProposal(item.case_id)}
-                      >
-                        填写我的方案和理由
-                      </Button>
-                    )}
-                    {item.invitation_status === 'accepted' &&
-                      item.my_proposal_submitted &&
-                      item.partner_proposal_submitted && (
+                      <View style={{ width: '72px' }}>
                         <Button
-                          className='decision-button'
-                          onClick={() => {
-                            void Taro.navigateTo({
-                              url: `/pages/decision-recommendation/index?caseId=${encodeURIComponent(item.case_id)}`
-                            })
+                          size='mini'
+                          onClick={() => setExpandedCaseId(previous => previous === item.case_id ? null : item.case_id)}
+                          style={{
+                            margin: '0', padding: '5px 5px', width: '72px',
+                            lineHeight: '23px', fontSize: '12px', borderRadius: '9px',
+                            backgroundColor: expanded ? '#e9edf9' : '#edf2ff', color: '#587cc8'
                           }}
                         >
-                          查看 / 生成共同决策建议
+                          {expanded ? '收起' : '查看详情'}
                         </Button>
-                      )}
+                      </View>
+                    </View>
+
+                    {expanded && (
+                      <View style={{
+                        backgroundColor: '#f7f8fc', borderRadius: '12px',
+                        padding: '14px 12px', margin: '0 2px 12px'
+                      }}>
+                        <Text style={{ ...subtleText, color: '#65738c', marginBottom: '7px' }}>
+                          {item.created_by_me ? '由我发起' : '由另一半发起'} · {progress.title}
+                        </Text>
+                        <Text style={{ ...subtleText, marginBottom: '10px' }}>{progress.explanation}</Text>
+                        {item.invitation_status === 'accepted' && (
+                          <Text style={{ ...subtleText, marginBottom: '12px' }}>
+                            我的方案：{item.my_proposal_submitted ? '已填写' : '待填写'}
+                            {'  '}另一半：{item.partner_proposal_submitted ? '已填写' : '待填写'}
+                          </Text>
+                        )}
+
+                        {waitingForMyInvitationReply && (
+                          <View style={{ display: 'flex', flexDirection: 'row', gap: '10px' }}>
+                            <Button
+                              className='decision-button'
+                              style={{ flex: 1, margin: '0', fontSize: '13px' }}
+                              loading={respondingCaseId === item.case_id}
+                              disabled={respondingCaseId !== null}
+                              onClick={() => void handleRespondToInvitation(item.case_id, 'accept')}
+                            >接受邀请</Button>
+                            <Button
+                              style={{
+                                flex: 1, margin: '0', borderRadius: '12px',
+                                backgroundColor: '#edf0f8', color: '#59647f', fontSize: '13px'
+                              }}
+                              disabled={respondingCaseId !== null}
+                              onClick={() => void handleRespondToInvitation(item.case_id, 'decline')}
+                            >暂不参与</Button>
+                          </View>
+                        )}
+
+                        {progress.canWrite && (
+                          <Button
+                            className='decision-button'
+                            loading={checkingCaseId === item.case_id}
+                            disabled={checkingCaseId !== null}
+                            onClick={() => void openRealProposal(item.case_id)}
+                          >填写我的方案和理由</Button>
+                        )}
+
+                        {readyForRecommendation && (
+                          <Button className='decision-button' onClick={() => openRecommendation(item.case_id)}>
+                            {item.status === 'created' ? '生成共同决策建议' : '查看共同决策建议 / 记录最终选择'}
+                          </Button>
+                        )}
+
+                        {item.status === 'completed' && (
+                          <Button className='decision-button' onClick={() => openOutcome(item.case_id)}>
+                            查看最终结果与双方确认
+                          </Button>
+                        )}
+                      </View>
+                    )}
                   </View>
                 )
               })}
+
               {hasMoreDecisions && nextOffset !== null && (
                 <Button
                   className='decision-button'
@@ -465,171 +504,45 @@ export default function Decisions() {
                   disabled={loadingMore || loadingDecisions}
                   onClick={() => void loadMoreDecisions()}
                 >
-                  {loadingMore ? '正在加载…' : '加载更多决策'}
+                  {loadingMore ? '正在加载…' : '加载更多历史决策'}
                 </Button>
               )}
-            </>
+            </View>
           )}
 
           {!loadingDecisions && !decisionListError && (
             <Button
-              style={{
-                marginTop: '16px',
-                borderRadius: '12px',
-                backgroundColor: '#f0f2fa',
-                color: '#59647f'
-              }}
               onClick={() => void loadMyDecisionList()}
-            >
-              刷新我的决策
-            </Button>
+              style={{
+                marginTop: '16px', backgroundColor: '#edf0f8', color: '#59647f',
+                borderRadius: '12px'
+              }}
+            >刷新我的决策</Button>
           )}
         </View>
 
-        {/* 接收者：真实待处理邀请 */}
+        {/* 原有演示页面入口保留，但默认收起，避免在真实决策下方堆叠大量说明。 */}
         <View className='decision-card'>
-          <Text className='partner-heading'>♡ 收到的决策邀请</Text>
-          {loadingInvites ? (
-            <Text className='waiting-note'>正在查询收到的邀请…</Text>
-          ) : inviteError ? (
-            <>
-              <Text className='waiting-note'>
-                邀请加载失败：{inviteError}
-              </Text>
-              <Button
-                className='decision-button'
-                onClick={() => void loadPendingInvitations()}
-              >
-                重新加载邀请
-              </Button>
-            </>
-          ) : pendingInvitations.length === 0 ? (
-            <>
-              <Text className='waiting-text'>暂时没有收到新的邀请</Text>
-              <Text className='waiting-note'>
-                当另一半邀请你共同做决定时，邀请会出现在这里。
-              </Text>
-            </>
-          ) : (
-            <>
-              {pendingInvitations.map(invitation => (
-                <View
-                  key={invitation.case_id}
-                  style={{
-                    padding: '20px 0',
-                    borderBottom: '1px solid #e8eaf2'
-                  }}
-                >
-                  <Text className='field-label'>{invitation.title}</Text>
-                  <Text className='waiting-note'>
-                    来自另一半 · 等待你回应
-                  </Text>
-                  {invitation.description ? (
-                    <Text className='waiting-note'>
-                      {invitation.description}
-                    </Text>
-                  ) : null}
-                  <View
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'row',
-                      gap: '12px',
-                      marginTop: '16px'
-                    }}
-                  >
-                    <Button
-                      className='decision-button'
-                      style={{ flex: 1, margin: '0', fontSize: '14px' }}
-                      loading={respondingCaseId === invitation.case_id}
-                      disabled={respondingCaseId !== null}
-                      onClick={() => void handleRespondToInvitation(
-                        invitation.case_id,
-                        'accept'
-                      )}
-                    >
-                      接受邀请
-                    </Button>
-                    <Button
-                      style={{
-                        flex: 1,
-                        margin: '0',
-                        borderRadius: '12px',
-                        backgroundColor: '#f0f2fa',
-                        color: '#59647f',
-                        fontSize: '14px'
-                      }}
-                      disabled={respondingCaseId !== null}
-                      onClick={() => void handleRespondToInvitation(
-                        invitation.case_id,
-                        'decline'
-                      )}
-                    >
-                      暂不参与
-                    </Button>
-                  </View>
-                </View>
-              ))}
-            </>
+          <Button
+            onClick={() => setShowDemo(previous => !previous)}
+            style={{ backgroundColor: '#edf0f8', color: '#59647f', borderRadius: '12px' }}
+          >
+            {showDemo ? '收起演示入口' : '开发演示与使用说明（可选）'}
+          </Button>
+          {showDemo && (
+            <View>
+              <View style={{ padding: '14px 0' }} onClick={() => void Taro.navigateTo({ url: '/pages/decision-invite/index' })}>
+                <Text className='field-label'>预览收到的邀请（演示） →</Text>
+                <Text style={subtleText}>仅供查看，不能代替另一半接受真实邀请。</Text>
+              </View>
+              <View style={{ padding: '14px 0' }} onClick={() => void Taro.navigateTo({ url: '/pages/my-proposal/index' })}>
+                <Text className='field-label'>预览填写我的方案和理由（演示） →</Text>
+                <Text style={subtleText}>演示页面不会保存真实方案。</Text>
+              </View>
+              <Text style={subtleText}>真实流程：发起邀请 → 双方独立填写 → 生成建议 → 双方确认 → 爱情银行。</Text>
+            </View>
           )}
         </View>
-
-        {/* 接收者：本次页面会话中最近接受的真实邀请 */}
-        {recentAccepted && (
-          <View className='decision-card'>
-            <Text className='partner-heading'>♡ 已接受的邀请</Text>
-            <Text className='field-label'>{recentAccepted.title}</Text>
-            <Button
-              className='decision-button'
-              loading={checkingCaseId === recentAccepted.case_id}
-              disabled={checkingCaseId !== null}
-              onClick={() => void openRealProposal(recentAccepted.case_id)}
-            >
-              继续填写我的方案和理由
-            </Button>
-          </View>
-        )}
-
-        {/* 以下两个入口仅供演示，不发送真实请求 */}
-        <View className='decision-card' onClick={previewInvitation}>
-          <Text className='field-label'>
-            预览收到的邀请（演示） →
-          </Text>
-          <Text className='waiting-note'>
-            点击查看另一半收到邀请后的页面，仅供测试。
-          </Text>
-        </View>
-
-        <View className='decision-card' onClick={previewProposal}>
-          <Text className='field-label'>
-            预览填写我的方案和理由（演示） →
-          </Text>
-          <Text className='waiting-note'>
-            查看双方接受邀请后，各自在自己账号中填写想法的页面。
-          </Text>
-        </View>
-
-        <View className='decision-card partner-a'>
-          <Text className='partner-heading'>第二步 · 各自表达想法</Text>
-          <Text className='field-label'>我的方案</Text>
-          <Text className='waiting-note'>我希望怎样解决这件事？</Text>
-          <Text className='field-label'>我的理由</Text>
-          <Text className='waiting-note'>为什么我倾向这个方案？</Text>
-          <Text className='waiting-note'>
-            接受邀请后，双方分别进入自己的填写页面。
-          </Text>
-        </View>
-
-        <View className='decision-card partner-b'>
-          <Text className='partner-heading'>第三步 · 一起寻找答案</Text>
-          <Text className='waiting-text'>等待双方提交各自的想法</Text>
-          <Text className='waiting-note'>
-            收到双方的方案和理由后，系统才会生成共同决策建议。
-          </Text>
-        </View>
-
-        <Text className='decision-notice'>
-          我的决策列表来自服务器。真实方案由本人独立填写；演示页面不会保存。
-        </Text>
       </View>
     </View>
   )
