@@ -11,6 +11,7 @@ before generating a recommendation.
 from datetime import datetime, timezone
 from uuid import UUID
 
+from sqlalchemy import update
 from sqlalchemy.orm import Session
 
 from app.models import Couple, Decision
@@ -56,14 +57,29 @@ def report_outcome(db: Session, *, case_id: UUID, actor: UUID, data: OutcomeInpu
         "other": data.other_detail,
         "undecided": None,
     }
-    decision.final_choice = choice
-    decision.final_decision = details[choice]
-    decision.outcome_reported_by = actor
-    decision.outcome_submitted = True
-    decision.satisfaction_score = data.satisfaction_score
-    decision.would_repeat = data.would_repeat
-    decision.resolved = data.resolved
-    decision.completed_at = datetime.now(timezone.utc).replace(tzinfo=None)
-    decision.status = "completed"
-    db.flush()
+    # Step 6.80.45: enforce single-winner outcome submission in the DB.
+    # Checking the ORM object above is not sufficient under concurrency.
+    claim = db.execute(
+        update(Decision)
+        .where(
+            Decision.case_id == case_id,
+            Decision.outcome_submitted.is_(False),
+            Decision.status.in_(("created", "recommended", "awaiting_outcome")),
+        )
+        .values(
+            final_choice=choice,
+            final_decision=details[choice],
+            outcome_reported_by=actor,
+            outcome_submitted=True,
+            satisfaction_score=data.satisfaction_score,
+            would_repeat=data.would_repeat,
+            resolved=data.resolved,
+            completed_at=datetime.now(timezone.utc).replace(tzinfo=None),
+            status="completed",
+        )
+        .execution_options(synchronize_session=False)
+    )
+    if claim.rowcount != 1:
+        raise ValueError("本次决策结果已提交，不允许重复覆盖")
+    db.refresh(decision)
     return decision

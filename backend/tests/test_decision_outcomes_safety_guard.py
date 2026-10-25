@@ -47,6 +47,29 @@ def make_context(**changes):
         decision if model is Decision and key == case_id else
         couple if model is Couple and key == couple_id else None
     )
+
+    # Unit-test substitute for SQLAlchemy's atomic UPDATE. Apply the values
+    # represented by the actual SQL statement so these historical safety tests
+    # still verify the resulting state. Real SQLite CAS/races are tested in the
+    # separate HTTP/in-memory concurrency tests; do NOT bypass CAS in services.
+    def execute_atomic_update(statement):
+        compiled = statement.compile()
+        sql = str(compiled).lower()
+        values = compiled.params
+        if ("update decisions" not in sql or " where " not in sql
+                or "outcome_submitted" not in sql
+                or not {"final_choice", "status", "outcome_submitted"}.issubset(values)):
+            raise AssertionError("Expected a guarded atomic decision-outcome UPDATE")
+        for field in (
+            "final_choice", "final_decision", "outcome_reported_by",
+            "outcome_submitted", "satisfaction_score", "would_repeat",
+            "resolved", "completed_at", "status",
+        ):
+            if field in values:
+                setattr(decision, field, values[field])
+        return SimpleNamespace(rowcount=1)
+
+    db.execute.side_effect = execute_atomic_update
     return db, decision, actor, case_id
 
 
@@ -59,6 +82,7 @@ class SafetyOutcomeGuardTests(unittest.TestCase):
             report_outcome(db, case_id=case_id, actor=actor,
                            data=OutcomeInput(final_choice="option_a"))
         self.assertFalse(decision.outcome_submitted)
+        db.execute.assert_not_called()
         db.flush.assert_not_called()
 
     def test_risky_title_blocked_before_recommendation_is_generated(self):
@@ -72,6 +96,7 @@ class SafetyOutcomeGuardTests(unittest.TestCase):
                            data=OutcomeInput(final_choice="option_a"))
         self.assertFalse(decision.outcome_submitted)
         self.assertEqual(decision.status, "created")
+        db.execute.assert_not_called()
         db.flush.assert_not_called()
 
     def test_risky_reason_blocked(self):
@@ -82,6 +107,7 @@ class SafetyOutcomeGuardTests(unittest.TestCase):
             report_outcome(db, case_id=case_id, actor=actor,
                            data=OutcomeInput(final_choice="undecided"))
         self.assertFalse(decision.outcome_submitted)
+        db.execute.assert_not_called()
         db.flush.assert_not_called()
 
     def test_safe_random_recommendation_can_still_be_reported(self):
@@ -92,7 +118,8 @@ class SafetyOutcomeGuardTests(unittest.TestCase):
         self.assertTrue(decision.outcome_submitted)
         self.assertEqual(decision.final_choice, "option_b")
         self.assertEqual(decision.status, "completed")
-        db.flush.assert_called_once()
+        db.execute.assert_called_once()
+        db.refresh.assert_called_once_with(decision)
 
     def test_safe_choice_undecided_still_allowed(self):
         db, decision, actor, case_id = make_context(
@@ -102,7 +129,8 @@ class SafetyOutcomeGuardTests(unittest.TestCase):
                        data=OutcomeInput(final_choice="undecided"))
         self.assertTrue(decision.outcome_submitted)
         self.assertIsNone(decision.final_decision)
-        db.flush.assert_called_once()
+        db.execute.assert_called_once()
+        db.refresh.assert_called_once_with(decision)
 
     def test_unrelated_actor_cannot_report_even_for_safety_case(self):
         db, decision, actor, case_id = make_context(
@@ -112,6 +140,7 @@ class SafetyOutcomeGuardTests(unittest.TestCase):
             report_outcome(db, case_id=case_id, actor=uuid4(),
                            data=OutcomeInput(final_choice="option_a"))
         self.assertFalse(decision.outcome_submitted)
+        db.execute.assert_not_called()
         db.flush.assert_not_called()
 
 

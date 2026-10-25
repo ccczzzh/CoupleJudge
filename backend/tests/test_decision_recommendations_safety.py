@@ -139,7 +139,29 @@ class SafetyRegressionTests(unittest.TestCase):
             status="created",
             outcome_submitted=False,
         )
-        db = SimpleNamespace(flush=Mock())
+        db = Mock()
+
+        # This older routing test uses a synthetic case. Simulate the values
+        # written by the real CAS statement without weakening the production
+        # database guard; real atomicity is covered by the HTTP concurrency probe.
+        def execute_atomic_update(statement):
+            compiled = statement.compile()
+            sql = str(compiled).lower()
+            values = compiled.params
+            if ("update decisions" not in sql or " where " not in sql
+                    or "outcome_submitted" not in sql
+                    or not {"recommendation_strategy", "status"}.issubset(values)):
+                raise AssertionError("Expected a guarded recommendation UPDATE")
+            for field in (
+                "recommendation_rule_version", "recommendation_strategy",
+                "recommendation_category", "recommendation",
+                "recommendation_reason", "status",
+            ):
+                if field in values:
+                    setattr(case, field, values[field])
+            return SimpleNamespace(rowcount=1)
+
+        db.execute.side_effect = execute_atomic_update
         with (
             patch.object(service, "require_recommendable_decision", return_value=case),
             patch.object(service, "rows_for_case", side_effect=AssertionError("should bypass V2")),
@@ -149,7 +171,8 @@ class SafetyRegressionTests(unittest.TestCase):
         self.assertEqual(case.recommendation_strategy, "safety_support")
         self.assertEqual(case.status, "recommended")
         self.assertEqual(case.recommendation_rule_version, "rules-v1.1-safety")
-        db.flush.assert_called_once()
+        db.execute.assert_called_once()
+        db.refresh.assert_called_once_with(case)
 
 
 if __name__ == "__main__":

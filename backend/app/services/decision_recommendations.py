@@ -11,6 +11,7 @@ from dataclasses import dataclass
 import re
 from uuid import UUID
 
+from sqlalchemy import update
 from sqlalchemy.orm import Session
 
 from app.models import Couple, Decision
@@ -295,11 +296,26 @@ def generate_recommendation(db: Session, *, case_id: UUID, actor: UUID) -> Recom
                 draft = formulate_recommendation(decision)
             else:
                 draft = formulate_keyword_weighted_recommendation(decision)
-    decision.recommendation_rule_version = draft.rule_version
-    decision.recommendation_strategy = draft.strategy
-    decision.recommendation_category = draft.category
-    decision.recommendation = draft.recommendation
-    decision.recommendation_reason = draft.recommendation_reason
-    decision.status = "recommended"
-    db.flush()
+    # Step 6.80.45: atomic compare-and-swap. A second concurrent request
+    # must not overwrite a recommendation or return another successful draw.
+    claim = db.execute(
+        update(Decision)
+        .where(
+            Decision.case_id == case_id,
+            Decision.status == "created",
+            Decision.outcome_submitted.is_(False),
+        )
+        .values(
+            recommendation_rule_version=draft.rule_version,
+            recommendation_strategy=draft.strategy,
+            recommendation_category=draft.category,
+            recommendation=draft.recommendation,
+            recommendation_reason=draft.recommendation_reason,
+            status="recommended",
+        )
+        .execution_options(synchronize_session=False)
+    )
+    if claim.rowcount != 1:
+        raise ValueError("当前决策已生成建议或已经提交结果，不允许重复推荐")
+    db.refresh(decision)  # The identity map still holds the pre-update object.
     return draft

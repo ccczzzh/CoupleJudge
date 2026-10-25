@@ -9,11 +9,12 @@
 > **Development snapshot: October 24, 2026 (Europe/London). Last completed: Step 6.80.38 (scoped verification). Next: Step 6.80.39.**  
 > **Status: development preview. Not publicly released and not production ready.**  
 > **Test evidence:** Latest **full backend suite: 195/195 OK (47.662 s)**. The newly added logout-revocation API tests passed **3/3 (0.142 s)** separately afterward. The expected **198-test combined suite has NOT yet been run**; do not claim 198/198 passed.  
-> This document reflects user-confirmed local builds, screenshots, uploaded source files, and PowerShell output. It does **not** establish that the newest local code has been committed or pushed to GitHub.
+> This document reflects user-confirmed local builds, screenshots, uploaded source files, and PowerShell output. It does **not** establish that the newest local code has been committed or pushed to GitHub.  
+> **Future-product planning update (not implemented):** Plus subscriptions, a clearly scoped Lifetime purchase, Cat Court and playful challenge cards, a private Couple Space, anniversaries, shared check-ins and a photo wall. See the [English Product Roadmap](./docs/product/BTWN_PRODUCT_ROADMAP.en.md).
 
 ## Contents
 
-[Overview](#overview) · [Feature status](#features) · [End-to-end flow](#flow) · [Rules and ordering](#rules) · [Architecture](#tech) · [Windows setup](#run) · [Verification](#tests) · [API](#api) · [Roadmap](#roadmap) · [Security / GitHub](#security)
+[Overview](#overview) · [Feature status](#features) · [End-to-end flow](#flow) · [Rules and ordering](#rules) · [Architecture](#tech) · [Windows setup](#run) · [Verification](#tests) · [API](#api) · [Future product concepts](#future) · [Engineering roadmap](#roadmap) · [Security / GitHub](#security)
 
 <a id="overview"></a>
 ## 1. Product, identity, and design principles
@@ -23,7 +24,7 @@
 - **Visual identity:** Existing multicolor heart logo, soft blue/lavender/pink palette, original UI font, and left-aligned “之间 / BTWN” home header. The optimized PNG is approximately **28.8 KB**, helping resolve a previous WeChat debug-package size error.
 - **Use case:** Everyday, **low-risk** decisions between partners. Each person submits their own proposal and reasons. The app draws **one saved discussion suggestion**; the partners decide and confirm independently. Only `mutually_confirmed=true` belongs in Love Bank.
 - **A/B means membership, not authorship:** A/B are the identities established when the couple is linked. The person who starts a decision is **not necessarily Partner A**. The UI therefore says “my proposal / my partner's proposal” where possible.
-- **Not a judge or therapy product:** The app cannot establish who is correct, who has “won,” whether allegations are true, or what anyone must do. It does not use relationship history, gender, satisfaction ratings, or past concessions to manipulate the random weights.
+- **Today’s shared-decision mode is not factual adjudication or therapy:** It cannot establish who is correct, whether allegations are true, or what anyone must do. It does not use history, gender, satisfaction or past concessions to manipulate random weights. A **future, separate Cat Court mode** may deliver consensual, playful, non-binding verdicts, not factual or enforceable judgments.
 - **Safety first:** Potential coercion, threats, or violence route to `safety_support`, not an entertainment-style lottery. Text rules can produce false positives or false negatives; they are not professional safety assessment.
 
 <a id="features"></a>
@@ -196,8 +197,26 @@ Verified results, in order: full suite **192/192 OK (49.289 s)**; isolated dates
 
 Refer to the **current local** OpenAPI schema and source for complete request bodies and errors. Never accept a client-supplied arbitrary `user_id` as authority to act on behalf of another person.
 
+<a id="future"></a>
+## 9. Future product concepts — planned, not implemented
+
+The longer-term vision is to **help partners make choices, diffuse everyday tension with humor, and preserve memories privately**. Release-critical V1.0 safety, reliability and production preparation remain the immediate priority. The following concepts have **no committed launch dates**.
+
+| Concept | Possible experience | Key boundary |
+|---|---|---|
+| **BTWN Plus** | Monthly/annual subscription, optional AI communication allowances, expanded challenge decks, reviews/reports, themes, memory-book templates | Proposed **one purchaser, two linked partners benefit**; usage caps and prices need validation |
+| **BTWN Lifetime** | One-off purchase permanently unlocking a defined set of features, themes and content packs | **Not unlimited lifetime AI or cloud storage**; ongoing costs require stated limits |
+| **Cat Court** | Both opt in and present their views over a configurable number of rounds; a cat judge may side with either, both, or say evidence is insufficient | Playful, non-binding interpretation, **not** factual adjudication; coercion and danger are safety-routed |
+| **Icebreaker challenges** | Rock–paper–scissors, silly faces, mutually agreed chores, compliments, mini-games | Always consensual, skippable, swappable and stoppable; no forced public embarrassment |
+| **Couple Space** | Private couple dashboard, days together, timeline, Love Bank shortcut | Respect ownership, access control and privacy after unlinking |
+| **Anniversaries, check-ins and photo wall** | Important dates, voluntary shared goals, private media and memory timeline | No surveillance-style check-ins; photo consent, storage, deletion and export controls first |
+
+**Proposed model:** a complete basic shared-decision experience for free, optional Plus membership, and a tightly defined one-time Lifetime purchase. This is **not a live paid offering**. No payment integration or AI judge exists today; the current core recommendation engine is keyword/rule-based. A buyer's paid plan must not grant access to their partner's private feedback. Safety, ending a discussion and baseline privacy controls must not be paywalled.
+
+Read the [full English product roadmap](./docs/product/BTWN_PRODUCT_ROADMAP.en.md) or [中文产品路线图](./docs/product/BTWN_PRODUCT_ROADMAP.md) for the consent framework, example challenge decks, monetization boundaries and tentative phases. Detailed PRDs should be created before building these features.
+
 <a id="roadmap"></a>
-## 9. Next priorities and release blockers
+## 10. Next priorities and release blockers
 
 **Next: Step 6.80.39 (P0) — run the combined full backend regression with the three new logout tests; expect 198 cases, verify the real output.** Then prioritize an isolated HTTP-layer `safety_support` test (409 and no persisted outcome), cross-couple authorization/IDOR, concurrency and weak connections, and real dual-device revision-modal acceptance. One-sided advanced constraints and input edge cases remain open.
 
@@ -206,7 +225,7 @@ Refer to the **current local** OpenAPI schema and source for complete request bo
 See [`TODOLIST.md`](./TODOLIST.md) and [`docs/CoupleJudge_DEV_HANDOFF.md`](./docs/CoupleJudge_DEV_HANDOFF.md) for an actionable continuation plan.
 
 <a id="security"></a>
-## 10. Security and GitHub workflow
+## 11. Security and GitHub workflow
 
 Never commit secrets, `backend/.env`, `frontend/.env.development`, access tokens, real partner text, `backend/instance/` SQLite files or backups, `.venv`, oversized logo source backups, unreviewed logs or generated `frontend/dist` artifacts.
 

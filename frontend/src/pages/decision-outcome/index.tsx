@@ -36,6 +36,13 @@ const choices: { value: FinalChoice; label: string }[] = [
 
 type ViewerSide = 'A' | 'B' | null
 
+// 刷新结果需要区分「已确认查到结果」与「服务器暂时不可达」。
+// HTTP 409、网络超时后均只执行 GET，不自动补发任何 POST。
+type PageReadResult =
+  | { kind: 'saved'; outcome: DecisionOutcomeResult; review: OutcomeReviewSummary }
+  | { kind: 'not-submitted' }
+  | { kind: 'failed' }
+
 function displayChoiceLabel(value: FinalChoice, viewerSide: ViewerSide): string {
   if (value === 'option_a') {
     return viewerSide === 'A' ? '采用我的方案'
@@ -81,12 +88,14 @@ export default function DecisionOutcomePage() {
   const [choice, setChoice] = useState<FinalChoice | null>(null)
   const [otherDetail, setOtherDetail] = useState('')
   const [submittingOutcome, setSubmittingOutcome] = useState(false)
+  const [confirmingOutcome, setConfirmingOutcome] = useState(false)
   const [submittingConfirmation, setSubmittingConfirmation] = useState(false)
   const [showRevisionForm, setShowRevisionForm] = useState(false)
   const [revisionChoice, setRevisionChoice] = useState<FinalChoice | null>(null)
   const [revisionDetail, setRevisionDetail] = useState('')
   const [revisionReason, setRevisionReason] = useState('')
   const [revising, setRevising] = useState(false)
+  const [confirmingRevision, setConfirmingRevision] = useState(false)
   const [feedbackScore, setFeedbackScore] = useState<number | null>(null)
   const [feedbackRepeat, setFeedbackRepeat] = useState<RepeatIntent | null>(null)
   const [feedbackResolved, setFeedbackResolved] = useState<boolean | null>(null)
@@ -109,7 +118,7 @@ export default function DecisionOutcomePage() {
     }
   }
 
-  const readPage = async () => {
+  const readPage = async (): Promise<PageReadResult> => {
     const version = ++requestVersion.current
     setLoading(true)
     setLoadingError('')
@@ -124,12 +133,12 @@ export default function DecisionOutcomePage() {
     if (!caseId) {
       setLoadingError('缺少决策编号，请从「我的决策」重新进入')
       setLoading(false)
-      return
+      return { kind: 'failed' }
     }
 
     try {
       const detail = await getDecisionDetail(caseId)
-      if (version !== requestVersion.current) return
+      if (version !== requestVersion.current) return { kind: 'failed' }
       setDecision(detail)
       // 不阻塞主要页面的读取；已登录的双方会得到各自正确的身份标签。
       void loadViewerSide(version, detail.couple_id)
@@ -137,22 +146,26 @@ export default function DecisionOutcomePage() {
       // 避免把“还没有上报结果”的 404 误当作网络错误。
       if (detail.status === 'completed') {
         const savedOutcome = await getDecisionOutcome(caseId)
-        if (version !== requestVersion.current) return
+        if (version !== requestVersion.current) return { kind: 'failed' }
         const savedReview = await getOutcomeReviewSummary(caseId)
-        if (version !== requestVersion.current) return
+        if (version !== requestVersion.current) return { kind: 'failed' }
         setOutcome(savedOutcome)
         setReview(savedReview)
+        return { kind: 'saved', outcome: savedOutcome, review: savedReview }
       }
+      return { kind: 'not-submitted' }
     } catch (error) {
-      if (version !== requestVersion.current) return
+      if (version !== requestVersion.current) return { kind: 'failed' }
       setLoadingError(error instanceof Error ? error.message : '读取最终决定失败，请稍后重试')
+      return { kind: 'failed' }
     } finally {
       if (version === requestVersion.current) setLoading(false)
     }
   }
 
   useDidShow(() => {
-    void readPage()
+    // 防止页面重新显示时的自动刷新清空正在提交的快照。
+    if (!writeLock.current) void readPage()
   })
 
   const canPropose = decision !== null &&
@@ -198,6 +211,7 @@ export default function DecisionOutcomePage() {
 
     // 弹窗显示期间也锁住操作；取消时绝不发送任何写请求。
     writeLock.current = true
+    setConfirmingOutcome(true)
     let outcomeSaved = false
     let startedWrite = false
     try {
@@ -225,25 +239,41 @@ export default function DecisionOutcomePage() {
         Taro.showToast({ title: '确认窗口暂时无法打开', icon: 'none' })
         return
       }
-      // 先 GET 对照实际状态，避免超时但服务端已写入导致重复提交。
-      await readPage()
+      // 409 / 超时 / 响应丢失：只读取真实状态，绝不再次 POST。
+      const refreshed = await readPage()
       const message = error instanceof Error ? error.message : '网络异常，请检查当前状态'
-      if (outcomeSaved) {
+      if (refreshed.kind === 'saved') {
+        const currentId = getAuthSession()?.userId.toLowerCase()
+        const submittedByMe = !!currentId &&
+          refreshed.outcome.reported_by.toLowerCase() === currentId
+        const mine = refreshed.review.my_confirmation
+        const confirmInfo = mine === 'confirmed'
+          ? '你对当前版本的认可也已记录。'
+          : mine === 'disputed'
+            ? '你对当前版本的不同意见已记录。'
+            : '你尚未确认当前版本；如结果是你提交的，可以点击「补记我的认可」。'
         await Taro.showModal({
-          title: '结果已保存，请检查确认进度',
-          content: `结果已提交，但你的认可是否成功保存尚不确定。请查看刷新后的「我的状态」；如显示「尚未回应」，点击「补记我的认可」即可，不要再次提交结果。详情：${message}`,
+          title: submittedByMe ? '已查到你提交的结果' : '已查到另一半提交的结果',
+          content: `服务器已保存一份最终结果（V${refreshed.outcome.outcome_revision}）。${confirmInfo}请以刷新后的页面为准，不要重复提交。详情：${message}`,
+          showCancel: false
+        })
+      } else if (refreshed.kind === 'not-submitted') {
+        await Taro.showModal({
+          title: '目前尚未查到最终结果',
+          content: `刚才重新读取了服务器，但目前未查到已提交结果。请求可能仍在处理中，请稍后再次点击「刷新结果和确认状态」，不要立即重复提交。详情：${message}`,
           showCancel: false
         })
       } else {
         await Taro.showModal({
-          title: '请检查结果状态',
-          content: `本次提交未获得成功响应，已尝试刷新确认服务端状态；不要连续重试。详情：${message}`,
+          title: outcomeSaved ? '结果已收到成功响应' : '暂时无法核实是否已保存',
+          content: `目前无法从服务器成功读取最新结果。请在网络恢复后先手动刷新，再决定下一步；不要盲目重复提交。详情：${message}`,
           showCancel: false
         })
       }
     } finally {
       writeLock.current = false
       setSubmittingOutcome(false)
+      setConfirmingOutcome(false)
     }
   }
 
@@ -260,9 +290,15 @@ export default function DecisionOutcomePage() {
       setReview(updated)
       Taro.showToast({ title: agreeing ? '已记录你的确认' : '已记录你的不同意见', icon: 'none' })
     } catch (error) {
-      const message = error instanceof Error ? error.message : '确认失败，请先刷新'
-      await Taro.showModal({ title: '请检查确认状态', content: message, showCancel: false })
-      await readPage()
+      // 必须先 GET；如果 POST 成功但响应丢失，不允许诱导用户重新确认。
+      const refreshed = await readPage()
+      const message = error instanceof Error ? error.message : '确认状态暂时无法核实'
+      const result = refreshed.kind === 'saved' && refreshed.review.my_confirmation !== null
+        ? `服务器已记录你的回应：${refreshed.review.my_confirmation === 'confirmed' ? '我已认可' : '我有不同意见'}。请勿重复提交。`
+        : refreshed.kind === 'failed'
+          ? '网络暂时不可用，未能核实是否已保存；恢复网络后先刷新。'
+          : '尚未查到你的确认记录，请稍后刷新，避免重复提交。'
+      await Taro.showModal({ title: '请核对确认状态', content: `${result}详情：${message}`, showCancel: false })
     } finally {
       writeLock.current = false
       setSubmittingConfirmation(false)
@@ -315,6 +351,7 @@ export default function DecisionOutcomePage() {
     // 用户点击确认之前不调用任何写入接口，也不改变现有结果。
     // writeLock 在弹窗出现前锁定，避免连续点击打开多个确认框。
     writeLock.current = true
+    setConfirmingRevision(true)
     let startedWrite = false
     let revisionSaved = false
     try {
@@ -348,20 +385,24 @@ export default function DecisionOutcomePage() {
         Taro.showToast({ title: '确认窗口暂时无法打开', icon: 'none' })
         return
       }
-      // 不自动重试 POST：先 GET 核查实际版本和个人确认状态。
-      await readPage()
+      // 修订响应丢失后先核实结果版本与确认状态；不重复 POST。
+      const refreshed = await readPage()
       setShowRevisionForm(false)
       const message = error instanceof Error ? error.message : '网络异常，请刷新状态'
+      const revisionState = refreshed.kind === 'failed'
+        ? '网络暂时不可用，未能核实最新版本；请恢复网络后刷新，勿重复提交。'
+        : refreshed.kind === 'saved' && refreshed.outcome.outcome_revision > expectedRevision
+          ? `服务器已有新版本 V${refreshed.outcome.outcome_revision}。${refreshed.review.my_confirmation === null ? '你的认可尚未记录，可使用「补记我的认可」。' : '你的回应也已记录。'}`
+          : '服务器尚未查到新版本，请稍后手动刷新，勿立即重复提交。'
       await Taro.showModal({
-        title: revisionSaved ? '修订已保存，请核对确认状态' : '请先核对当前结果版本',
-        content: revisionSaved
-          ? `结果已产生新版本，但你的认可是否成功保存仍需确认。刷新后如显示「尚未回应」，点击「补记我的认可」。详情：${message}`
-          : `未收到修订成功响应，已尝试刷新服务器数据，请不要连续重试。详情：${message}`,
+        title: revisionSaved ? '修订请求已成功响应' : '请核对修订结果',
+        content: `${revisionState}详情：${message}`,
         showCancel: false
       })
     } finally {
       writeLock.current = false
       setRevising(false)
+      setConfirmingRevision(false)
     }
   }
 
@@ -380,11 +421,16 @@ export default function DecisionOutcomePage() {
       setReview(updated)
       Taro.showToast({ title: '个人反馈已保存', icon: 'success' })
     } catch (error) {
-      await readPage()
+      const refreshed = await readPage()
       const message = error instanceof Error ? error.message : '请检查反馈是否已保存'
+      const status = refreshed.kind === 'saved' && refreshed.review.my_feedback !== null
+        ? '服务器已记录你的个人反馈，不要重复提交。'
+        : refreshed.kind === 'failed'
+          ? '网络暂时不可用，未能核实反馈是否保存；恢复网络后请先刷新。'
+          : '尚未查到你的个人反馈，请稍后刷新后再决定下一步。'
       await Taro.showModal({
-        title: '请检查反馈状态',
-        content: `已重新读取服务器状态。若显示「我的反馈已保存」，请勿重复提交。详情：${message}`,
+        title: '请核对反馈状态',
+        content: `${status}详情：${message}`,
         showCancel: false
       })
     } finally {
@@ -396,7 +442,17 @@ export default function DecisionOutcomePage() {
   // 老案例或短暂断网的情况：提交者的结果已保存但本人还未计入确认。
   const session = getAuthSession()
   const isReporter = outcome !== null && session !== null &&
-    session.userId === outcome.reported_by
+    session.userId.toLowerCase() === outcome.reported_by.toLowerCase()
+
+  const pageBusy = confirmingOutcome || submittingOutcome || submittingConfirmation ||
+    confirmingRevision || revising || submittingFeedback
+  const manualRefresh = () => {
+    if (writeLock.current) {
+      Taro.showToast({ title: '正在处理当前操作，请稍候', icon: 'none' })
+      return
+    }
+    void readPage()
+  }
 
   const card = {
     backgroundColor: '#ffffff', borderRadius: '18px', padding: '22px 18px', marginBottom: '18px'
@@ -422,7 +478,7 @@ export default function DecisionOutcomePage() {
       ) : loadingError ? (
         <View style={card}>
           <Text style={{ ...muted, color: '#b3566e', marginBottom: '12px' }}>加载失败：{loadingError}</Text>
-          <Button onClick={() => void readPage()}>重新加载</Button>
+          <Button disabled={pageBusy} onClick={manualRefresh}>重新加载</Button>
         </View>
       ) : decision ? (
         <>
@@ -439,7 +495,7 @@ export default function DecisionOutcomePage() {
               {displayedChoices.map(item => (
                 <Button
                   key={item.value}
-                  disabled={submittingOutcome}
+                  disabled={confirmingOutcome || submittingOutcome}
                   onClick={() => setChoice(item.value)}
                   style={{
                     textAlign: 'left', margin: '0 0 10px', padding: '10px 14px',
@@ -463,6 +519,7 @@ export default function DecisionOutcomePage() {
               ))}
               {choice === 'other' && (
                 <Textarea
+                  disabled={confirmingOutcome || submittingOutcome}
                   value={otherDetail}
                   maxlength={2000}
                   onInput={event => setOtherDetail(event.detail.value)}
@@ -477,11 +534,11 @@ export default function DecisionOutcomePage() {
               </Text>
               <Button
                 loading={submittingOutcome}
-                disabled={submittingOutcome || choice === null}
+                disabled={confirmingOutcome || submittingOutcome || choice === null}
                 onClick={() => void proposeOutcome()}
                 style={{ ...primaryButton, backgroundColor: choice === null ? '#c4cde0' : '#7e9de7' }}
               >
-                {submittingOutcome ? '正在保存我的选择…' : choice === null ? '请先选择一个结果' : '提交选择并计入我的确认'}
+                {submittingOutcome ? '正在保存我的选择…' : confirmingOutcome ? '请在弹窗中确认…' : choice === null ? '请先选择一个结果' : '提交选择并计入我的确认'}
               </Button>
             </View>
           ) : outcome && review ? (
@@ -580,7 +637,7 @@ export default function DecisionOutcomePage() {
                       {displayedChoices.map(item => (
                         <Button
                           key={item.value}
-                          disabled={revising}
+                          disabled={confirmingRevision || revising}
                           onClick={() => setRevisionChoice(item.value)}
                           style={{
                             textAlign: 'left', margin: '0 0 10px', padding: '10px 14px',
@@ -604,6 +661,7 @@ export default function DecisionOutcomePage() {
                       ))}
                       {revisionChoice === 'other' && (
                         <Textarea
+                          disabled={confirmingRevision || revising}
                           value={revisionDetail}
                           maxlength={2000}
                           onInput={event => setRevisionDetail(event.detail.value)}
@@ -615,6 +673,7 @@ export default function DecisionOutcomePage() {
                         本次修改的原因（必填）：
                       </Text>
                       <Textarea
+                        disabled={confirmingRevision || revising}
                         value={revisionReason}
                         maxlength={1000}
                         onInput={event => setRevisionReason(event.detail.value)}
@@ -626,14 +685,14 @@ export default function DecisionOutcomePage() {
                       </Text>
                       <Button
                         loading={revising}
-                        disabled={revising || revisionChoice === null || !revisionReason.trim()}
+                        disabled={confirmingRevision || revising || revisionChoice === null || !revisionReason.trim()}
                         onClick={() => void submitRevision()}
                         style={primaryButton}
                       >
-                        {revising ? '正在保存新版本…' : '提交修订并计入我的确认'}
+                        {revising ? '正在保存新版本…' : confirmingRevision ? '请在弹窗中确认…' : '提交修订并计入我的确认'}
                       </Button>
                       <Button
-                        disabled={revising}
+                        disabled={confirmingRevision || revising}
                         onClick={() => setShowRevisionForm(false)}
                         style={{ backgroundColor: '#edf0f8', color: '#59647f', borderRadius: '14px', marginTop: '12px' }}
                       >
@@ -755,7 +814,8 @@ export default function DecisionOutcomePage() {
           )}
 
           <Button
-            onClick={() => void readPage()}
+            disabled={pageBusy}
+            onClick={manualRefresh}
             style={{ backgroundColor: '#edf0f8', color: '#59647f', borderRadius: '14px', marginBottom: '12px' }}
           >
             刷新结果和确认状态
