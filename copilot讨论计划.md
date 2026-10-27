@@ -73,7 +73,7 @@ CoupleSpace 不是聊天软件。
 Couple
 ├── A
 └── B
-
+```text
 2. 情侣问答（核心功能）
 
 目标：
