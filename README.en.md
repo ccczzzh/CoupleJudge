@@ -1,236 +1,127 @@
 <p align="center">
-  <img src="./frontend/src/assets/couplejudge-logo.png" alt="BTWN multicolor heart logo" width="132" />
+  <img src="./frontend/src/assets/couplejudge-logo.png" alt="BTWN two-heart logo" width="132" />
 </p>
 
-<h1 align="center">BTWN · 之间</h1>
-<p align="center"><strong>Understanding matters more than winning.</strong><br/>A WeChat Mini Program that helps partners express themselves independently, make shared choices, and remember what they both agreed to.</p>
+<h1 align="center">之间 · BTWN</h1>
+<p align="center"><strong>Understanding matters more than winning.</strong><br/>A WeChat mini program for independent expression, shared decisions, and genuinely mutual confirmation.</p>
 <p align="center"><a href="./README.md">简体中文</a> · <a href="./README.en.md">English</a></p>
 
-> **Development snapshot: 25 October 2026 (Europe/London) | Latest accepted: Step 6.80.54 | Documentation closeout: Step 6.80.55.**  
-> **Status:** two-account WeChat development preview; not publicly released.  
-> **Latest full backend suite: 215/215 OK (48.622 s)**, including synchronized two-account concurrency checks. This is not a production multi-worker load test.  
-> **Device acceptance:** actual V1→V2 revision flow, “check again” cancellation without a new revision, both independent approvals (2/2), and Love Bank total **4** (A=0, B=4), matching on both accounts with no duplicate for a revised case.  
-> **Version-control boundary:** based on local test screenshots, uploaded source and user-confirmed behavior; **Git commit/push status has not been verified**.  
-> **Future planning only:** subscriptions, bounded Lifetime purchase, Cat Court and voluntary icebreaker challenges, anniversaries, couple check-ins and a private photo wall. See [Product Roadmap](./docs/product/BTWN_PRODUCT_ROADMAP.en.md).
+> **Development snapshot: 27 October 2026 (Europe/London). Active workstream: Step 6.80.60; local fixes and regression checks accepted, production migration pending.**  
+> **Latest backend suite: 216/216 OK in 48.943 seconds (27 Oct, after final SQLAlchemy type-variant corrections).**  
+> Two real WeChat accounts have completed important development acceptance flows. **The mini program is not publicly launched.** Local Git changes are not confirmed committed or pushed.
 
-## Contents
+## 1. Purpose, brand, and trust boundaries
 
-[Overview](#overview) · [Feature status](#features) · [End-to-end flow](#flow) · [Rules and ordering](#rules) · [Architecture](#tech) · [Windows setup](#run) · [Verification](#tests) · [API](#api) · [Future product concepts](#future) · [Engineering roadmap](#roadmap) · [Security / GitHub](#security)
+- Product name: **之间 · BTWN**. Chinese slogan: **让理解比输赢更重要** (“Understanding matters more than winning”). The private code repository and directory remain `ccczzzh/CoupleJudge` / `CoupleJudge` for continuity.
+- Built for **low-risk** everyday decisions between partners. Each person independently submits a proposal and rationale; the system stores one discussion aid; partners choose and confirm outcomes themselves.
+- A persisted `completed` outcome **is not mutual consent**. Only two valid confirmations and zero disputes produce `mutually_confirmed=true`, after which the outcome counts towards the Love Bank.
+- Partner A/B identifies linked membership, **not** gender, correctness, or initiative. Private individual ratings are not revealed to the other partner or used to weight draws.
+- Safety/risk signals must go through `safety_support` instead of a playful lottery; keyword detection is fallible and is not professional safety triage.
+- Cat Court, optional challenges, subscriptions, Lifetime purchase, Couple Space, photo walls, and anniversaries are **ideas for later versions, not implemented or paid features**. Keep existing product-roadmap documents unless deliberately updated.
 
-<a id="overview"></a>
-## 1. Product, identity, and design principles
+## 2. Implemented behavior and limitations
 
-- **Customer-facing brand:** **BTWN / 之间**. The approved original Chinese slogan is **「让理解比输赢更重要」** (*Understanding matters more than winning*). The English rendering is explanatory, not a separately approved replacement slogan.
-- **Internal names remain unchanged:** Private repository `ccczzzh/CoupleJudge`, source paths, backend modules, and database identifiers retain the legacy `CoupleJudge` name. Some older package descriptions and technical strings may still say “更连接”; any user-visible rebrand should be handled deliberately, without renaming runtime identifiers.
-- **Visual identity:** Existing multicolor heart logo, soft blue/lavender/pink palette, original UI font, and left-aligned “之间 / BTWN” home header. The optimized PNG is approximately **28.8 KB**, helping resolve a previous WeChat debug-package size error.
-- **Use case:** Everyday, **low-risk** decisions between partners. Each person submits their own proposal and reasons. The app draws **one saved discussion suggestion**; the partners decide and confirm independently. Only `mutually_confirmed=true` belongs in Love Bank.
-- **A/B means membership, not authorship:** A/B are the identities established when the couple is linked. The person who starts a decision is **not necessarily Partner A**. The UI therefore says “my proposal / my partner's proposal” where possible.
-- **Today’s shared-decision mode is not factual adjudication or therapy:** It cannot establish who is correct, whether allegations are true, or what anyone must do. It does not use history, gender, satisfaction or past concessions to manipulate random weights. A **future, separate Cat Court mode** may deliver consensual, playful, non-binding verdicts, not factual or enforceable judgments.
-- **Safety first:** Potential coercion, threats, or violence route to `safety_support`, not an entertainment-style lottery. Text rules can produce false positives or false negatives; they are not professional safety assessment.
-
-<a id="features"></a>
-## 2. Implemented features and verified scope
-
-| Area | Verified as of 25 October 2026 | Remaining boundary |
+| Area | Verified behavior | Outstanding work |
 |---|---|---|
-| Login and couple linking | Independent WeChat users on Android/iPhone/DevTools; pairing and session use | Account deletion, unlinking, data lifecycle and production controls |
-| Logout/token revocation | 3/3 isolated FastAPI tests: revoked bearer returns 401; second session remains valid | Production lifecycle and expiry review |
-| Invitations and proposals | Accept/decline flows; separate partner proposals; quick mode and optional structured constraints | Invitation polling, background/network handling, edge cases |
-| Recommendations and safety | Single persisted keyword/structured draw, safety-support route; 4/4 HTTP rejection/no-write checks | Keyword screening is imperfect and needs release review |
-| Authorization | 7/7 isolated cross-couple IDOR and private-feedback tests | Other endpoints and production auth review |
-| Concurrency and retries | Two simultaneous requests originally returned 201/201; database compare-and-swap fix now passes synchronized 2/2 checks within full suite | Production multi-worker/target-DB behavior unverified |
-| Outcomes, confirmation and revision | Real two-account V1→V2 revision, 1/2 then 2/2 independent approval; reported outcome is not mutual approval | True lost-POST-response/timeout E2E still open |
-| Revision cancellation | Physical device: modal V1→V2, “check again,” refresh still V1 | Not tested on every supported device |
-| Offline read recovery | DevTools Offline error/reload; back Online, saved outcome and 2/2 state reloaded via HTTP GET | Not a POST timeout injection test |
-| Love Bank | Both accounts display 4 agreed decisions, A=0 / B=4; revised test appears once; history opens correct V2 detail | Production backup, deletion, export, unlinking |
-| Decision history | Compact newest-first rows; details; UTC for new records and SQLite rowid ordering for old NULL-dated entries | Large histories and DB portability |
+| Sign-in & binding | Two WeChat test accounts; session revocation and role resolution | Production secret handling, deletion, unlinking |
+| Decisions | Invitations, independent proposals, quick/structured conditions | Background polling, input edge cases |
+| Recommendations | One persisted keyword-weighted suggestion; safety routing | Production DB/multi-instance validation |
+| Outcomes | Explicit reporting, per-partner confirmation/dispute; persisted GET retrieval | True lost-response POST test |
+| Revision history | V1→V2 correction restricted to original reporter following partner dispute; old reviews archived and current confirmations reset | Production MySQL race/rollback tests |
+| Love Bank | Counts mutually confirmed cases once; previous live-device A=0, B=4, total 4 | Data export/deletion/unlink policy |
+| Access control | Prior isolated IDOR/private-feedback/401/409 tests | Endpoint-by-endpoint review in production |
+| History ordering | UTC timestamps for new records, NULL legacy timestamps left untouched | Migration of old SQLite rowid insertion order |
 
-### Verified milestone log (25 October)
+Development real-device checks already covered revisions and 1/2→2/2 mutual confirmation. Offline/online **GET recovery**, not genuine interrupted POST completion, was observed.
 
-| Step | Scope | Result |
-|---|---|---|
-| 6.80.28–38 | Partner labels, explicit outcome confirmation, history and timestamps, logout revocation | Accepted within prior scoped tests; see Handover |
-| **6.80.39** | Full backend suite | **198/198 OK (60.072 s)** |
-| **6.80.40–41** | Unsafe outcome POST rejected with HTTP 409 and no persisted change; merged suite | **4/4; 202/202 full OK (51.247 s)** |
-| **6.80.42–43** | Cross-couple IDOR and private feedback; merged suite | **7/7; 209/209 full OK (51.586 s)** |
-| **6.80.44–44.1** | Sequential retries, response-loss simulation, safe GET recovery | **4/4; 213/213 full OK (51.850 s)** |
-| **6.80.45–46** | Exposed 201/201 races, patched CAS atomic writes, adjusted legacy test doubles | **2/2 concurrent; 29/29 legacy tests; 213/213 post-fix OK (51.482 s)** |
-| **6.80.47** | Concurrency tests added to standard suite | **215/215 full OK (48.622 s)** |
-| **6.80.48** | Frontend weak-read-network handling | Offline→error→Online→GET success; **actual POST timeout not tested** |
-| **6.80.49–51** | Dual-account outcome, Love Bank history and detail navigation | V2/2-of-2 and correct mine/partner labels |
-| **6.80.52** | Real revision-modal cancellation | Modal V1→V2, “check again” leaves result at V1 |
-| **6.80.53** | Real V2 revision and reconfirmation | V2 persisted; independent 1/2 then 2/2 confirmed |
-| **6.80.54** | Love Bank non-duplication and shared state | Both accounts: **4 total**, A=0 / B=4, revised test once |
-| **6.80.55** | Documentation closeout | Files generated; not yet installed or pushed |
+## 3. Work completed on 27 October 2026
 
-<a id="flow"></a>
-## 3. End-to-end partner journey
+1. Reproduced a real revision race on isolated file-backed SQLite: two same-actor requests attempting V1→V2 yielded **HTTP 200 + 500**. Diagnostic mode showed an `IntegrityError` on `outcome_review_archives`' composite primary key.
+2. Added a database-level **compare-and-swap (CAS)** in `backend/app/services/outcome_revisions.py`. A stale revision loses the claim and is reported as HTTP **409**, preserving one transactional archive/reset/revision operation. Repaired the UTF-8 Chinese conflict message.
+3. Added permanent `backend/tests/test_http_concurrency_revision.py` to force two concurrent HTTP requests using isolated sessions/temporary SQLite. Observed **200 + 409**, revision 2, one revision-history row, two archived reviews and zero new Love Bank records.
+4. Reconfirmed older concurrent recommendation and initial-outcome tests: **201 + 409** for each.
+5. Replaced unsupported MySQL `DESC NULLS LAST` in `backend/app/api/decisions.py` with portable `DESC`; SQLite retains `rowid DESC` for legacy NULL timestamps and MySQL compiles with `case_id DESC` as a stable tie breaker, **not a creation timestamp**.
+6. Made nine unbounded `User` string columns MySQL-compatible using dialect-specific SQLAlchemy `with_variant` declarations. SQLite retains legacy `VARCHAR` metadata so old Alembic baseline checks are not invalidated. An intermediate edit caused 11 regression failures; final variant changes fixed those failures.
+7. **Final full backend regression:** `Ran 216 tests in 48.943s` → `OK` (27 October 2026, after final corrections). A previous MySQL DDL static compilation passed **11 tables and 2 indexes** prior to the last type-variant edits; full final-schema compilation should still be rerun.
+
+Last observed local Git working tree:
 
 ```text
-Two independent WeChat accounts → active couple relationship
-   ↓
-A partner starts a decision; the other accepts or declines
-   ↓
-Both independently submit a proposal + reason (constraints optional)
-   ↓
-Backend persists exactly one recommendation
-   ├── Potential coercion/violence → safety support, no regular lottery
-   ├── Identical proposals → shared choice, no artificial winner
-   └── Normal/structured disagreement → keyword-weighted draw + optional warnings
-   ↓
-Discuss → one partner deliberately proposes an outcome
-   ↓
-Other partner confirms or disputes
-   ├── Dispute → reporting partner revises; confirmation resets for new revision
-   └── Two confirmations → mutually_confirmed=true
-   ↓
-Love Bank history + independent private feedback
+ M backend/app/api/decisions.py
+ M backend/app/models/user.py
+ M backend/app/services/outcome_revisions.py
+?? backend/tests/test_http_concurrency_revision.py
 ```
 
-`decision.status == 'completed'` means that an outcome has been reported; it **does not** mean both partners approved it. Use `mutually_confirmed` for that. The user's “my/partner's” labels must be resolved through authenticated membership (`couple.partner_a_id` and `partner_b_id`), never inferred from `created_by`. Reopening a suggestion uses GET; no rerolling an existing recommendation.
+No commit or push was confirmed.
 
-<a id="rules"></a>
-## 4. Recommendation rules and chronological order
+## 4. Architecture and development data
 
-**Keyword lottery:** Each option starts at weight 10, with +0.1 per distinct matched term and +0.5 per matched category; keyword rewards are capped at +5. If none match, weight is 10.01. `P(A)=S_A/(S_A+S_B)` describes the lottery, **not** merit, fairness, or relationship success. The end-user recommendation UI hides detailed weights but the backend retains explanatory metadata.
-
-**Structured random guidance:** Constraint violations produce warnings rather than automatically excluding either option. `safety_support` takes precedence. Identical choices should never be presented as a forced A/B winner.
-
-**Time/order semantics:** Newly created records now receive a UTC timestamp in the existing timezone-naive `created_at` field (interpreted by application convention as UTC). Eight legacy development records have `created_at=NULL`. Their actual historical creation dates are unknown and are **not backfilled**; in local SQLite they are ordered by `decisions.rowid DESC`. The backend orders before pagination; the frontend preserves API order rather than sorting random UUIDs. SQLite rowid cannot be assumed portable to PostgreSQL.
-
-<a id="tech"></a>
-## 5. Stack and repository layout
-
-| Layer | Implementation |
+| Component | Technology |
 |---|---|
-| Frontend | Taro 4, React 18, TypeScript, SCSS, WeChat DevTools; compiled to `frontend/dist/` |
-| Backend | FastAPI, Pydantic, SQLAlchemy; server-side opaque bearer sessions |
-| Local data | SQLite, `backend/instance/couplejudge_dev.sqlite3` (real local data; never reset casually) |
-| Development | Windows/PowerShell, Python virtualenv, `unittest`, Node.js isolated checks |
-| Source control | Private GitHub repository `ccczzzh/CoupleJudge` |
+| Frontend | Taro 4 / React / TypeScript, WeChat Developer Tools |
+| API | Python FastAPI, SQLAlchemy, Alembic, opaque bearer sessions |
+| Development DB | SQLite: `backend/instance/couplejudge_dev.sqlite3` — contains retained development data; **never casually overwrite, delete or migrate** |
+| Production candidate | WeChat Cloud Hosting for a FastAPI container + WeChat Serverless MySQL 8.0; **not provisioned or tested yet** |
+| Repository | Private `ccczzzh/CoupleJudge`; Windows root `E:\Code\Unity Hub\Code\CoupleJudge` |
 
-```text
-CoupleJudge/
-├── README.md                       # Chinese primary README
-├── README.en.md                    # This English README
-├── TODOLIST.md                     # Priority backlog
-├── docs/CoupleJudge_DEV_HANDOFF.md # Detailed continuation notes
-├── frontend/src/
-│   ├── app.ts                      # Foreground invitation checks
-│   ├── app.config.ts               # Routing and tabs
-│   ├── pages/index/                # BTWN home
-│   ├── pages/decisions/            # Compact history list
-│   ├── pages/my-proposal/          # Quick / structured form
-│   ├── pages/decision-recommendation/
-│   ├── pages/decision-outcome/
-│   └── services/
-├── backend/app/
-│   ├── api/auth.py                 # Logout
-│   ├── api/decisions.py            # Create timestamps and history ordering
-│   ├── dependencies.py            # Bearer authentication
-│   └── services/                   # Random, constraint and safety logic
-└── backend/tests/
-    ├── test_decisions_dates.py
-    └── test_logout_revocation.py
-```
+A SQLite backup and isolated restore were previously performed on 26 October in **directories outside the repository** (`CoupleJudge_local_archive/database_backups/` and `database_restore_tests/`). The 26 October snapshot had 12 tables, 74 rows and a 167,936-byte SQLite file. These figures are historical; they are not live current-state claims. MySQL backup/restore must be independently designed and tested.
 
-<a id="run"></a>
-## 6. Windows local setup
-
-The local project root is `E:\Code\Unity Hub\Code\CoupleJudge`. Verify that port 8000 is not already occupied by a duplicate Uvicorn instance (a previous dual-server issue produced misleading 503 responses):
+### Development commands
 
 ```powershell
-Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue |
-  Select-Object LocalAddress, LocalPort, OwningProcess
-```
-
-**Terminal A — FastAPI:**
-
-```powershell
+# Backend, from project root
 cd "E:\Code\Unity Hub\Code\CoupleJudge"
 & ".\backend\start-dev.ps1"
-```
 
-**Terminal B — Taro:**
-
-```powershell
+# Frontend, separate terminal
 cd "E:\Code\Unity Hub\Code\CoupleJudge\frontend"
 npm.cmd run dev:weapp
+
+# Full backend regression, from backend directory
+cd "E:\Code\Unity Hub\Code\CoupleJudge\backend"
+& "..\.venv\Scripts\python.exe" -m unittest discover -s tests -q
 ```
 
-Expected: `Application startup complete.` and `Webpack Compiled successfully` / `Watching...`. In WeChat DevTools, use the existing frontend project and `miniprogramRoot = dist/`. Edit `frontend/src`, **never** generated `dist/`. Stop each process with `Ctrl+C`.
+The frontend source is `frontend/src/`; don't hand-edit generated `frontend/dist/`. Frontend development `.env` is private and must stay uncommitted. The Starlette/httpx deprecation warning is currently nonfatal technical debt.
 
-For physical devices, `frontend/.env.development` should point `TARO_APP_API_BASE_URL` to the Windows host's **current** LAN IP on port 8000. A previous example was `http://192.168.1.126:8000`; this is **not** a fixed address. A production WeChat release needs HTTPS and a registered allowed request domain.
+## 5. API overview (`/api/v1` prefix)
 
-<a id="tests"></a>
-## 7. Verification and regression commands
-
-**Full backend suite (last locally verified: 215 tests):**
-
-```powershell
-cd "E:\Code\Unity Hub\Code\CoupleJudge"
-$env:PYTHONPATH = (Resolve-Path ".\backend").Path
-& ".\.venv\Scripts\python.exe" -m unittest discover -s ".\backend\tests" -p "test_*.py" -v
-```
-
-**Last verified output:** `Ran 215 tests in 48.622s` followed by `OK` on 25 October 2026, **after** applying the atomic CAS concurrency fix and making the legacy mocked tests compatible. These tests use isolation for the newly added integration scenarios and must not reset the real SQLite database.
-
-**Scope limits:** The race tests synchronize two requests on isolated SQLite/TestClient, not production multiprocess infrastructure. The tested offline/online UI recovery concerns GET requests, **not** true lost-response POST behavior. Starlette / `httpx` deprecation warnings remain a non-failing technical-debt item.
-
-<a id="api"></a>
-## 8. API reference (prefix `/api/v1`)
-
-| Method | Endpoint | Purpose |
+| Method | Path | Description |
 |---|---|---|
-| POST | `/auth/wechat/login` | Exchange WeChat code and issue new app session |
-| POST | `/auth/logout` | Revoke presented bearer token |
-| GET | `/couples/me` | Resolve active couple membership and A/B mapping |
-| POST | `/decisions` | Create decision invitation and UTC timestamp |
-| GET | `/decisions` | Newest-first authorized list, paginated |
-| GET | `/decisions/{case_id}` | Authorized details |
-| PATCH | `/decisions/{case_id}/proposal` | Submit own proposal and reason |
-| GET/POST | `/decisions/{case_id}/recommendation` | Read persisted suggestion / create once |
-| GET/POST | `/decisions/{case_id}/outcome` | Read / submit outcome |
-| POST | `/decisions/{case_id}/outcome/confirmation` | Independently confirm or dispute |
-| POST | `/decisions/{case_id}/outcome/revision` | Revise with version check |
-| GET | `/decisions/{case_id}/outcome/reviews` | Own review status and aggregate counts |
+| POST | `/auth/wechat/login` | WeChat sign-in |
+| POST | `/auth/logout` | Token revocation |
+| GET | `/couples/me` | Current couple identity |
+| GET/POST | `/decisions` | List/create decisions |
+| PATCH | `/decisions/{case_id}/proposal` | Submit own proposal |
+| GET/POST | `/decisions/{case_id}/recommendation` | Fetch/create stored suggestion |
+| GET/POST | `/decisions/{case_id}/outcome` | Fetch/submit reported outcome |
+| POST | `/decisions/{case_id}/outcome/confirmation` | Confirm or dispute |
+| POST | `/decisions/{case_id}/outcome/revision` | Version-checked correction |
+| GET | `/decisions/{case_id}/outcome/reviews` | Own private status + aggregate counts |
 | POST | `/decisions/{case_id}/outcome/feedback` | Private feedback |
-| GET | `/couples/{couple_id}/love-bank` | Mutually agreed history/stats |
+| GET | `/couples/{couple_id}/love-bank` | Joint Love Bank tally |
 
-Refer to the **current local** OpenAPI schema and source for complete request bodies and errors. Never accept a client-supplied arbitrary `user_id` as authority to act on behalf of another person.
+Refer to the **latest local source and `/openapi.json`** for exact request/response definitions.
 
-<a id="future"></a>
-## 9. Future product concepts — planned, not implemented
+## 6. WeChat/production readiness
 
-The longer-term vision is to **help partners make choices, diffuse everyday tension with humor, and preserve memories privately**. Release-critical V1.0 safety, reliability and production preparation remain the immediate priority. The following concepts have **no committed launch dates**.
+- Mini-program name **之间 BTWN**, icon, and description have been approved; Tools → Memo (工具→备忘录) was approved as primary category. Local AppID had been matched.
+- **Mini-program filing (备案) is still pending**; the user needs suitable photos of their current Chinese ID. Do not mistake profile approval for filing or launch authorization.
+- WeChat Cloud Hosting custom deployment UI was inspected, then **cancelled before any environment or paid resource was created**.
+- Production planning must cover Docker, PyMySQL/driver compatibility, Alembic, Serverless MySQL pause/resume, multi-instance CAS, offsite backups and restore drill, domain/HTTPS and WeChat review, secrets and privacy lifecycle.
+- The 216 tests are isolated SQLite regression evidence, **not** MySQL InnoDB or publicly deployed acceptance.
 
-| Concept | Possible experience | Key boundary |
-|---|---|---|
-| **BTWN Plus** | Monthly/annual subscription, optional AI communication allowances, expanded challenge decks, reviews/reports, themes, memory-book templates | Proposed **one purchaser, two linked partners benefit**; usage caps and prices need validation |
-| **BTWN Lifetime** | One-off purchase permanently unlocking a defined set of features, themes and content packs | **Not unlimited lifetime AI or cloud storage**; ongoing costs require stated limits |
-| **Cat Court** | Both opt in and present their views over a configurable number of rounds; a cat judge may side with either, both, or say evidence is insufficient | Playful, non-binding interpretation, **not** factual adjudication; coercion and danger are safety-routed |
-| **Icebreaker challenges** | Rock–paper–scissors, silly faces, mutually agreed chores, compliments, mini-games | Always consensual, skippable, swappable and stoppable; no forced public embarrassment |
-| **Couple Space** | Private couple dashboard, days together, timeline, Love Bank shortcut | Respect ownership, access control and privacy after unlinking |
-| **Anniversaries, check-ins and photo wall** | Important dates, voluntary shared goals, private media and memory timeline | No surveillance-style check-ins; photo consent, storage, deletion and export controls first |
+## 7. Next work / handover
 
-**Proposed model:** a complete basic shared-decision experience for free, optional Plus membership, and a tightly defined one-time Lifetime purchase. This is **not a live paid offering**. No payment integration or AI judge exists today; the current core recommendation engine is keyword/rule-based. A buyer's paid plan must not grant access to their partner's private feedback. Safety, ending a discussion and baseline privacy controls must not be paywalled.
+Remain on **Step 6.80.60** until production readiness tasks are actually accepted. In order:
 
-Read the [full English product roadmap](./docs/product/BTWN_PRODUCT_ROADMAP.en.md) or [中文产品路线图](./docs/product/BTWN_PRODUCT_ROADMAP.md) for the consent framework, example challenge decks, monetization boundaries and tentative phases. Detailed PRDs should be created before building these features.
+1. Review local diffs and stage a reviewed commit; do not assume GitHub remote reflects the latest local fixes.
+2. Recompile all 11 tables/indexes after the final `with_variant` edits and review the target MySQL DDL/migration plan.
+3. Plan faithful migration of SQLite legacy NULL timestamps and original `rowid` order without fabricating dates.
+4. Test real isolated MySQL 8.0 transactions, constraints, races, cold-start behavior, data migration, and backup/restore before cloud rollout.
+5. Plan Docker/WeChat deployment with credentials, rollbacks, monitoring, release gates, privacy policy, actual lost-response POST, account deletion and unlinking.
 
-<a id="roadmap"></a>
-## 10. Next priorities and release blockers
+Never commit `backend/.env`, `frontend/.env.development`, tokens, AppSecrets, `backend/instance/` SQLite databases, WAL/SHM, backups, `.venv`, logs, `frontend/dist/`, or users' private content. This documentation ZIP contains no code, database or secrets.
 
-**Next Step 6.80.56 (P0):** design and safely verify a local SQLite backup and **isolated** restore procedure. First check current local paths, exclusions and intended backup destination; do not overwrite the working database, rerun migrations or reroll saved recommendations.
-
-Still open: real frontend POST timeout/lost response, production multi-worker concurrency with the deployment database, remaining auth/invitation and advanced-constraints edge cases; account deletion/unlinking, export/erasure, privacy policy and consent; HTTPS and permitted WeChat domains; backups/restore drill, monitoring/rate limits and WeChat approval. These are **not yet publicly release-ready**.
-
-Subscriptions, Lifetime purchase, Cat Court, voluntary challenge cards and Couple Space features remain **future plans only**. See [`TODOLIST.md`](./TODOLIST.md), [Developer Handover](./docs/CoupleJudge_DEV_HANDOFF.md) and [Product Roadmap](./docs/product/BTWN_PRODUCT_ROADMAP.en.md).
-
-<a id="security"></a>
-## 11. Security and GitHub workflow
-
-Never commit secrets, `backend/.env`, `frontend/.env.development`, access tokens, real partner text, `backend/instance/` SQLite files or backups, `.venv`, oversized logo source backups, unreviewed logs or generated `frontend/dist` artifacts.
-
-Use the **locally verified source code** when preparing a commit. Do not overwrite newer local code with an old `main` branch copy. A Git **commit** is not the same as a remote **push**. These documentation files have been generated locally for the user; they have not been committed or pushed by this action.
-
-The suggested GitHub commit notes are in [`GITHUB_COMMIT_MESSAGE_2026-10-25.md`](./GITHUB_COMMIT_MESSAGE_2026-10-25.md).
+See [`TODOLIST.md`](./TODOLIST.md), [`docs/CoupleJudge_DEV_HANDOFF.md`](./docs/CoupleJudge_DEV_HANDOFF.md), and [`docs/BTWN_2026-10-27_DONE_NEXT.md`](./docs/BTWN_2026-10-27_DONE_NEXT.md).

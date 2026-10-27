@@ -103,7 +103,7 @@ def list_my_decisions(
     # development SQLite database have NULL timestamps. Their SQLite rowid is
     # the verified insertion order, whereas UUIDs are random and not sortable
     # by creation date. Apply ordering BEFORE offset/limit for stable pages.
-    order_columns = [Decision.created_at.desc().nulls_last()]
+    order_columns = [Decision.created_at.desc()]
     if db.get_bind().dialect.name == "sqlite":
         order_columns.append(literal_column("decisions.rowid").desc())
     # Other databases have no SQLite rowid; UUID is only a deterministic

@@ -6,11 +6,12 @@
 <p align="center"><strong>Understanding matters more than winning.</strong><br/>A WeChat Mini Program that helps partners express themselves independently, make shared choices, and remember what they both agreed to.</p>
 <p align="center"><a href="./README.md">简体中文</a> · <a href="./README.en.md">English</a></p>
 
-> **Development snapshot: October 24, 2026 (Europe/London). Last completed: Step 6.80.38 (scoped verification). Next: Step 6.80.39.**  
-> **Status: development preview. Not publicly released and not production ready.**  
-> **Test evidence:** Latest **full backend suite: 195/195 OK (47.662 s)**. The newly added logout-revocation API tests passed **3/3 (0.142 s)** separately afterward. The expected **198-test combined suite has NOT yet been run**; do not claim 198/198 passed.  
-> This document reflects user-confirmed local builds, screenshots, uploaded source files, and PowerShell output. It does **not** establish that the newest local code has been committed or pushed to GitHub.  
-> **Future-product planning update (not implemented):** Plus subscriptions, a clearly scoped Lifetime purchase, Cat Court and playful challenge cards, a private Couple Space, anniversaries, shared check-ins and a photo wall. See the [English Product Roadmap](./docs/product/BTWN_PRODUCT_ROADMAP.en.md).
+> **Development snapshot: 25 October 2026 (Europe/London) | Latest accepted: Step 6.80.54 | Documentation closeout: Step 6.80.55.**  
+> **Status:** two-account WeChat development preview; not publicly released.  
+> **Latest full backend suite: 215/215 OK (48.622 s)**, including synchronized two-account concurrency checks. This is not a production multi-worker load test.  
+> **Device acceptance:** actual V1→V2 revision flow, “check again” cancellation without a new revision, both independent approvals (2/2), and Love Bank total **4** (A=0, B=4), matching on both accounts with no duplicate for a revised case.  
+> **Version-control boundary:** based on local test screenshots, uploaded source and user-confirmed behavior; **Git commit/push status has not been verified**.  
+> **Future planning only:** subscriptions, bounded Lifetime purchase, Cat Court and voluntary icebreaker challenges, anniversaries, couple check-ins and a private photo wall. See [Product Roadmap](./docs/product/BTWN_PRODUCT_ROADMAP.en.md).
 
 ## Contents
 
@@ -30,38 +31,37 @@
 <a id="features"></a>
 ## 2. Implemented features and verified scope
 
-| Area | What has been verified locally | Remaining work |
+| Area | Verified as of 25 October 2026 | Remaining boundary |
 |---|---|---|
-| Sign-in and couple linking | Two separate WeChat accounts on Android/iPhone; couple linking and session recovery | Production identity security, account deletion and unlinking |
-| Logout revocation | **Step 6.80.38:** 3/3 isolated real FastAPI `TestClient` checks: old token returns 401, another session stays valid, repeated logout returns 401 | Run 198-test integrated suite and broader production session lifecycle review |
-| Invitations | App-level foreground invitation popup, accept/decline, decline confirmation, jump to own proposal page | Network handling, duplicate/concurrent invites, polling efficiency; **not** background system push |
-| Independent proposals | Quick form (proposal + reason) and optional expanded advanced conditions | Draft retention, keyboard/long-text UX |
-| Structured constraints | Budget/currency/cost, time/duration and features; both devices confirmed random selection with constraint warnings | One-sided constraints, withdrawal, invalid input boundaries |
-| Saved recommendations | Keyword-weighted random and structured random; both clients read the **same server-persisted** result | Concurrency, weak connections, duplicate POST |
-| Recommendation and safety UI | Prominent proposal body, “mine/partner's” source, simplified explanation; separate safety display | HTTP-layer safety bypass and unauthorized-case checks |
-| Outcome and joint confirmation | Submission, partner confirmation/dispute, revision, independent private feedback | Concurrent revisions/confirmations and real-world weak-network tests |
-| Accidental-submit guards | No preselected outcome; submit confirmation and cancel tested in the app; revision confirmation mock checks 3/3 | Real two-user test of revision confirmation modal not yet completed |
-| Love Bank | Historical snapshot: **2 jointly confirmed decisions**, A=0 / B=2, same on both devices | Retention, deletion, backups, privacy policy |
-| Decision history | Compact three-column list, “Details” expansion, backend-derived confirmation labels, newest first | Large histories, long names, accessibility |
-| Creation dates & legacy ordering | New decisions store UTC timestamps; 8 existing local SQLite rows had NULL dates and are ordered by SQLite `rowid DESC`; 3/3 isolated date tests | No invented historical dates; portable migration ordering before production DB switch |
+| Login and couple linking | Independent WeChat users on Android/iPhone/DevTools; pairing and session use | Account deletion, unlinking, data lifecycle and production controls |
+| Logout/token revocation | 3/3 isolated FastAPI tests: revoked bearer returns 401; second session remains valid | Production lifecycle and expiry review |
+| Invitations and proposals | Accept/decline flows; separate partner proposals; quick mode and optional structured constraints | Invitation polling, background/network handling, edge cases |
+| Recommendations and safety | Single persisted keyword/structured draw, safety-support route; 4/4 HTTP rejection/no-write checks | Keyword screening is imperfect and needs release review |
+| Authorization | 7/7 isolated cross-couple IDOR and private-feedback tests | Other endpoints and production auth review |
+| Concurrency and retries | Two simultaneous requests originally returned 201/201; database compare-and-swap fix now passes synchronized 2/2 checks within full suite | Production multi-worker/target-DB behavior unverified |
+| Outcomes, confirmation and revision | Real two-account V1→V2 revision, 1/2 then 2/2 independent approval; reported outcome is not mutual approval | True lost-POST-response/timeout E2E still open |
+| Revision cancellation | Physical device: modal V1→V2, “check again,” refresh still V1 | Not tested on every supported device |
+| Offline read recovery | DevTools Offline error/reload; back Online, saved outcome and 2/2 state reloaded via HTTP GET | Not a POST timeout injection test |
+| Love Bank | Both accounts display 4 agreed decisions, A=0 / B=4; revised test appears once; history opens correct V2 detail | Production backup, deletion, export, unlinking |
+| Decision history | Compact newest-first rows; details; UTC for new records and SQLite rowid ordering for old NULL-dated entries | Large histories and DB portability |
 
-### October 24 milestone log
+### Verified milestone log (25 October)
 
-| Step | Change | Evidence / status |
+| Step | Scope | Result |
 |---|---|---|
-| **6.80.28** | Prominent proposal text + “my/partner's option” in recommendation/outcome UI | Dual-device identity views correctly inverted and verified |
-| **6.80.29** | Explicit selection required; pre-submit confirmation modal | Manual UI test: disabled by default; “check again” cancels without submission |
-| **6.80.30** | Revision confirmation modal with submission lock | Taro build passed; **real dispute flow not yet tested** |
-| **6.80.31** | Decision status labels reflect server-side review summary | Correctly displays mutual confirmation, waiting, etc. |
-| **6.80.32** | Compact newest-first list + detail expansion; backend UTC timestamps and legacy SQLite ordering | Eight history rows visibly ordered; isolated date tests passed |
-| **6.80.33** | Details to saved recommendation/outcome and historical state views | Read-only verification includes V2 outcome, 2/2 confirmation, private feedback, declined invitation |
-| **6.80.34** | Full backend run | **192/192 OK (49.289 s)** |
-| **6.80.35** | Date/order/pagination isolation checks | **3/3 OK (0.059 s)** |
-| **6.80.36** | Full suite including date tests | **195/195 OK (47.662 s)** |
-| **6.80.37** | Mocked JS revision modal test | **3/3 PASS**, not real WeChat end-to-end acceptance |
-| **6.80.38** | FastAPI logout token-revocation isolated integration tests | **3/3 OK (0.142 s)**, most recent completed step |
-
-Earlier accepted milestones include safety routing and server-side protection (6.80.19/21), foreground invitation popups (6.80.20), advanced and quick decision entry (6.80.22–25), two-device persisted random recommendations (6.80.26), and read-only A/B mapping verification (6.80.27).
+| 6.80.28–38 | Partner labels, explicit outcome confirmation, history and timestamps, logout revocation | Accepted within prior scoped tests; see Handover |
+| **6.80.39** | Full backend suite | **198/198 OK (60.072 s)** |
+| **6.80.40–41** | Unsafe outcome POST rejected with HTTP 409 and no persisted change; merged suite | **4/4; 202/202 full OK (51.247 s)** |
+| **6.80.42–43** | Cross-couple IDOR and private feedback; merged suite | **7/7; 209/209 full OK (51.586 s)** |
+| **6.80.44–44.1** | Sequential retries, response-loss simulation, safe GET recovery | **4/4; 213/213 full OK (51.850 s)** |
+| **6.80.45–46** | Exposed 201/201 races, patched CAS atomic writes, adjusted legacy test doubles | **2/2 concurrent; 29/29 legacy tests; 213/213 post-fix OK (51.482 s)** |
+| **6.80.47** | Concurrency tests added to standard suite | **215/215 full OK (48.622 s)** |
+| **6.80.48** | Frontend weak-read-network handling | Offline→error→Online→GET success; **actual POST timeout not tested** |
+| **6.80.49–51** | Dual-account outcome, Love Bank history and detail navigation | V2/2-of-2 and correct mine/partner labels |
+| **6.80.52** | Real revision-modal cancellation | Modal V1→V2, “check again” leaves result at V1 |
+| **6.80.53** | Real V2 revision and reconfirmation | V2 persisted; independent 1/2 then 2/2 confirmed |
+| **6.80.54** | Love Bank non-duplication and shared state | Both accounts: **4 total**, A=0 / B=4, revised test once |
+| **6.80.55** | Documentation closeout | Files generated; not yet installed or pushed |
 
 <a id="flow"></a>
 ## 3. End-to-end partner journey
@@ -165,7 +165,7 @@ For physical devices, `frontend/.env.development` should point `TARO_APP_API_BAS
 <a id="tests"></a>
 ## 7. Verification and regression commands
 
-**Next Step 6.80.39 — full backend suite with all 198 currently expected tests:**
+**Full backend suite (last locally verified: 215 tests):**
 
 ```powershell
 cd "E:\Code\Unity Hub\Code\CoupleJudge"
@@ -173,7 +173,9 @@ $env:PYTHONPATH = (Resolve-Path ".\backend").Path
 & ".\.venv\Scripts\python.exe" -m unittest discover -s ".\backend\tests" -p "test_*.py" -v
 ```
 
-Verified results, in order: full suite **192/192 OK (49.289 s)**; isolated dates **3/3 OK (0.059 s)**; updated full suite **195/195 OK (47.662 s)**; revision-modal mock **3/3 PASS** (Node); logout-revocation isolated integration **3/3 OK (0.142 s)**. The combined **198-test full suite has not been executed**. A `httpx` / Starlette deprecation warning appeared but did not fail the isolated tests; review dependencies separately rather than forcing unsafe upgrades.
+**Last verified output:** `Ran 215 tests in 48.622s` followed by `OK` on 25 October 2026, **after** applying the atomic CAS concurrency fix and making the legacy mocked tests compatible. These tests use isolation for the newly added integration scenarios and must not reset the real SQLite database.
+
+**Scope limits:** The race tests synchronize two requests on isolated SQLite/TestClient, not production multiprocess infrastructure. The tested offline/online UI recovery concerns GET requests, **not** true lost-response POST behavior. Starlette / `httpx` deprecation warnings remain a non-failing technical-debt item.
 
 <a id="api"></a>
 ## 8. API reference (prefix `/api/v1`)
@@ -218,11 +220,11 @@ Read the [full English product roadmap](./docs/product/BTWN_PRODUCT_ROADMAP.en.m
 <a id="roadmap"></a>
 ## 10. Next priorities and release blockers
 
-**Next: Step 6.80.39 (P0) — run the combined full backend regression with the three new logout tests; expect 198 cases, verify the real output.** Then prioritize an isolated HTTP-layer `safety_support` test (409 and no persisted outcome), cross-couple authorization/IDOR, concurrency and weak connections, and real dual-device revision-modal acceptance. One-sided advanced constraints and input edge cases remain open.
+**Next Step 6.80.56 (P0):** design and safely verify a local SQLite backup and **isolated** restore procedure. First check current local paths, exclusions and intended backup destination; do not overwrite the working database, rerun migrations or reroll saved recommendations.
 
-**Production blockers:** HTTPS and approved WeChat domains; production DB/migrations/backups/restore drill; account deletion/unlinking and data erasure/export; privacy policy and user consents; API rate limits and monitoring; security review and release audit; beta/device testing and WeChat approval. No public launch readiness is claimed.
+Still open: real frontend POST timeout/lost response, production multi-worker concurrency with the deployment database, remaining auth/invitation and advanced-constraints edge cases; account deletion/unlinking, export/erasure, privacy policy and consent; HTTPS and permitted WeChat domains; backups/restore drill, monitoring/rate limits and WeChat approval. These are **not yet publicly release-ready**.
 
-See [`TODOLIST.md`](./TODOLIST.md) and [`docs/CoupleJudge_DEV_HANDOFF.md`](./docs/CoupleJudge_DEV_HANDOFF.md) for an actionable continuation plan.
+Subscriptions, Lifetime purchase, Cat Court, voluntary challenge cards and Couple Space features remain **future plans only**. See [`TODOLIST.md`](./TODOLIST.md), [Developer Handover](./docs/CoupleJudge_DEV_HANDOFF.md) and [Product Roadmap](./docs/product/BTWN_PRODUCT_ROADMAP.en.md).
 
 <a id="security"></a>
 ## 11. Security and GitHub workflow
@@ -231,4 +233,4 @@ Never commit secrets, `backend/.env`, `frontend/.env.development`, access tokens
 
 Use the **locally verified source code** when preparing a commit. Do not overwrite newer local code with an old `main` branch copy. A Git **commit** is not the same as a remote **push**. These documentation files have been generated locally for the user; they have not been committed or pushed by this action.
 
-The suggested GitHub summary/description is in [`GITHUB_COMMIT_MESSAGE_2026-10-24.md`](./GITHUB_COMMIT_MESSAGE_2026-10-24.md).
+The suggested GitHub commit notes are in [`GITHUB_COMMIT_MESSAGE_2026-10-25.md`](./GITHUB_COMMIT_MESSAGE_2026-10-25.md).

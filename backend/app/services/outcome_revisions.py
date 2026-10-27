@@ -7,6 +7,7 @@ entries are created and the AI recommendation is not modified.
 from datetime import datetime, timezone
 from uuid import UUID
 
+from sqlalchemy import update
 from sqlalchemy.orm import Session
 from app.models import Couple, Decision, OutcomeReview, OutcomeReviewArchive, OutcomeRevision
 from app.schemas.outcome_revisions import RevisionInput
@@ -45,6 +46,21 @@ def revise_disputed_outcome(db: Session, *, case_id: UUID, actor: UUID, data: Re
 
     old_revision = decision.outcome_revision
     now = utc_now()
+    # Acquire the revision with an atomic compare-and-swap before archiving.
+    claim = db.execute(
+        update(Decision)
+        .where(
+            Decision.case_id == case_id,
+            Decision.outcome_revision == old_revision,
+            Decision.outcome_submitted.is_(True),
+            Decision.outcome_reported_by == actor,
+        )
+        .values(outcome_revision=old_revision + 1)
+        .execution_options(synchronize_session=False)
+    )
+    if claim.rowcount != 1:
+        raise ValueError("结果版本已变化，请刷新后重试")
+    db.refresh(decision)
     db.add(OutcomeRevision(
         case_id=case_id, revision=old_revision + 1,
         old_choice=decision.final_choice, old_decision=decision.final_decision,

@@ -2,6 +2,7 @@ from datetime import datetime
 from uuid import UUID, uuid4
 from sqlalchemy import (
     String,
+    Text,
     Boolean,
     DateTime,
     Uuid
@@ -30,17 +31,17 @@ class User(Base):
         unique=True
     )
 
-    avatar_url_weixin: Mapped[str | None]
+    avatar_url_weixin: Mapped[str | None] = mapped_column(String().with_variant(Text(), "mysql"))
 
-    sex: Mapped[str | None]
+    sex: Mapped[str | None] = mapped_column(String().with_variant(String(32), "mysql"))
 
-    age_range: Mapped[str | None]
+    age_range: Mapped[str | None] = mapped_column(String().with_variant(String(32), "mysql"))
 
-    occupation: Mapped[str | None]
+    occupation: Mapped[str | None] = mapped_column(String().with_variant(String(255), "mysql"))
 
-    location: Mapped[str | None]
+    location: Mapped[str | None] = mapped_column(String().with_variant(String(255), "mysql"))
 
-    country: Mapped[str | None]
+    country: Mapped[str | None] = mapped_column(String().with_variant(String(100), "mysql"))
 
     invite_code: Mapped[str | None] = mapped_column(
         String(20),
@@ -48,6 +49,7 @@ class User(Base):
     )
 
     role: Mapped[str] = mapped_column(
+        String().with_variant(String(32), "mysql"),
         default="user"
     )
 
@@ -56,9 +58,9 @@ class User(Base):
         default=False
     )
 
-    relationship_status: Mapped[str | None]
+    relationship_status: Mapped[str | None] = mapped_column(String().with_variant(String(64), "mysql"))
 
-    relationship_length: Mapped[str | None]
+    relationship_length: Mapped[str | None] = mapped_column(String().with_variant(String(64), "mysql"))
 
     long_distance: Mapped[bool] = mapped_column(
         Boolean,
