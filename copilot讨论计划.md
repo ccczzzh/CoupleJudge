@@ -69,7 +69,7 @@ CoupleSpace 不是聊天软件。
 
 绑定后形成：
 
-```text
+
 Couple
 ├── A
 └── B
