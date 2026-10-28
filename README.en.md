@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./frontend/src/assets/Designer (6).png" alt="BTWN two-hand neon heart logo" width="132" />
+  <img src="./frontend/src/assets/Designer_6_40-50KB.png" alt="BTWN two-hand neon heart logo" width="132" />
 </p>
 
 <h1 align="center">之间 · BTWN</h1>
