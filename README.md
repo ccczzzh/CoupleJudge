@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./frontend/src/assets/couplejudge-logo.png" alt="之间 BTWN 双心 Logo" width="132" />
+  <img src="./frontend/src/assets/Designer (6).png" alt="之间 BTWN 双心 Logo" width="132" />
 </p>
 
 <h1 align="center">之间 · BTWN</h1>
