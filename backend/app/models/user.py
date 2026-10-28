@@ -27,7 +27,7 @@ class User(Base):
     )
 
     wechat_openid: Mapped[str | None] = mapped_column(
-        String(100),
+        String(100).with_variant(String(100, collation="utf8mb4_bin"), "mysql"),
         unique=True
     )
 
@@ -44,7 +44,7 @@ class User(Base):
     country: Mapped[str | None] = mapped_column(String().with_variant(String(100), "mysql"))
 
     invite_code: Mapped[str | None] = mapped_column(
-        String(20),
+        String(20).with_variant(String(20, collation="utf8mb4_bin"), "mysql"),
         unique=True
     )
 

@@ -17,7 +17,7 @@ class CoupleInvite(Base):
 
     invite_id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
     inviter_user_id: Mapped[UUID] = mapped_column(ForeignKey("users.user_id"), nullable=False)
-    code_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    code_hash: Mapped[str] = mapped_column(String(64).with_variant(String(64, collation="utf8mb4_bin"), "mysql"), unique=True, nullable=False)
     status: Mapped[str] = mapped_column(String(16), nullable=False, default="pending")
     created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
     expires_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)

@@ -1,83 +1,71 @@
-# 之间 · BTWN — TODOLIST
+# 之间 · BTWN — TODOLIST（2026-10-28）
 
-> 更新：**2026-10-27 Europe/London**。当前 **Step 6.80.60**，本地修复和全套回归已完成，但 MySQL 实际兼容和云托管部署未完成。  
-> **最新验收：216/216 OK（48.943 秒）**，日期 2026-10-27，发生于 User 方言类型适配最终修复之后。  
-> 状态：`[x]` 已在限定测试范围内验收；`[~]` 部分完成；`[ ]` 待做；`[!]` 发布阻断。
+> **当前工作流：Step 6.80.60，本地准备完成 / Git 收尾尚未完成；不要提前进入 6.80.61。**  
+> **最新完整后端回归：223/223 OK，49.109s，退出码 0（2026-10-28）。**  
+> 任务状态：`[x]` 已按限定范围验收；`[~]` 部分完成；`[ ]` 待做；`[!]` V1.0 发布阻断。百分比进度（此前粗估约 78%）是主观估算，非工时统计或上线资格。
 
-## 0. 今日完成（不要重复实现）
+## P0 — 下次开工先做（逐步执行，禁止一口气全做）
 
-- [x] V1→V2 同一上报人两个同步 HTTP 修订请求的缺陷已复现：修复前 **200+500**，失败为 `outcome_review_archives` 主键冲突 `IntegrityError`。
-- [x] `backend/app/services/outcome_revisions.py` 增加数据库 CAS 抢占修订版本；修复后 **200+409**，中文错误信息正确。
-- [x] 新增 `backend/tests/test_http_concurrency_revision.py`：临时文件 SQLite + 独立 Session；两个请求到达竞争点，最终 V2、1 条修订历史、2 条旧评价归档、0 条爱情银行新增。
-- [x] 推荐和首次结果提交并发原有测试仍成功：各 **201+409**。
-- [x] 历史列表 `decisions.py` 移除 MySQL 不支持的 `.nulls_last()`，编译确认 SQLite `rowid DESC` / MySQL `case_id DESC` 稳定排序；旧 NULL 时间保持原样。
-- [x] `users` 9 个无限长字符串字段使用 SQLAlchemy `with_variant` 做 SQLite / MySQL 方言适配；避免 Alembic 旧 `VARCHAR` 定义发生类型漂移。
-- [x] 验证字段兼容修复：`test_step11_migrations.py` **6/6 OK（10.798s）**；随后完整测试 **216/216 OK（48.943s）**。
-- [x] `git status --short` 已确认预期 3 个修改和 1 个新增文件；**尚未证明 Commit/Push**。
+- [ ] **只读恢复工作区**：`git status --short --branch --untracked-files=all`；确认原已暂存 13 个后端文件 + 后续手动放入的 PNG、新文档（它们不一定已暂存）。
+- [ ] **完成上次停下的暂存检查**：`git diff --cached --check`。上一轮只是建议执行，尚无成功输出。
+- [ ] **本地 Commit（已获用户对 13 个后端文件的授权）**：复核暂存清单、敏感信息和变更后，仅将授权的 13 项提交；如果暂存集合变化，先重新取得范围确认。**未授权 Push、Pull；不要顺带提交 PNG 或文档。**
+- [ ] **新图标核查**：`frontend/src/assets/Designer_6_40-50KB.png` 用户已复制到本机；原生成 PNG 为 384×384、49,723B（约 48.6 KiB）；再次检查真实文件大小、图片显示、Git 状态以及微信项目是否实际引用。
+- [ ] **图标替换决策**：确认是否将新图替换小程序实际头像/Logo 或只保留候选；GitHub 当前 README 引用 `Designer (6).png`，压缩图未进入已知远端版本。只在用户同意后调整引用并单独提交。
+- [ ] **文档整合**：将本包 `README.md`、`TODOLIST.md` 与 `docs/CoupleJudge_DEV_HANDOFF_20261028.md` 对比本地版本；文档替换不覆盖本机更晚变更。注意 GitHub 旧交接为 `docs/CoupleJudge_DEV_HANDOFF_20261027.md`，不是此前 README 误写的无日期路径。
+- [ ] **安全同步规划**：本地 `main` 相对本地记录的 `origin/main` **落后 3 项**：`109dd36`、`9c3e38a`、`b36a60f`（均为 Logo/README）；后端路径未重叠，不等于未来同步零风险。先 Commit 保存后再核对远端并决定 Pull/Push。
 
-## 1. 下次优先事项：Step 6.80.60 未结项
+## P0 — Step 6.80.60 技术验收（已完成）
 
-- [ ] **P0：逐行检查本地 Git diff**：`backend/app/api/decisions.py`、`backend/app/models/user.py`、`backend/app/services/outcome_revisions.py` 和 `backend/tests/test_http_concurrency_revision.py`。检查新增断言的错误码、没有敏感数据、没有偶然更改其它行为。
-- [ ] **P0：为最终 `with_variant` 模型重跑完整 MySQL 8.0 DDL 静态编译（11 张表、索引）**，并检查 `role` 列的命名转义和 MySQL 约束差异。此前的 **11/11** 是在最终方言变体改动之前取得。
-- [ ] **P0：审查 Alembic** 在 SQLite 旧数据与 MySQL 目标库之间的正式迁移链；不能直接 `create_all` 替代可回滚迁移方案。
-- [ ] **P0：确定历史顺序保全**：旧 SQLite `created_at=NULL` 的插入顺序只由 `rowid` 知晓；导入 MySQL 应另设可靠排序键/映射；不可虚构 UTC 创建时间或用随机 UUID 当时间。
-- [ ] **P0：根据已检查的本地改动制定 Git Commit**；用户确认后本机 Commit，再单独确认 Push。收工包内的文本只是建议，没有执行 Git 操作。
+- [x] V1→V2 修订竞争从 **HTTP 200+500** 修复为 **200+409**；CAS 在同一事务中保护旧评价归档、历史和当前确认重置。
+- [x] 推荐并发及首次结果并发各 **201+409**；两请求均到达同步竞争点。
+- [x] 修订最终持久化：V2、历史 1、归档 2、新爱情银行 0，中文 409 提示正确。
+- [x] MySQL 不兼容的 `.nulls_last()` 已移除；SQLite `rowid` / MySQL UUID 的排序差异已确认。
+- [x] User 的 9 项 SQLite 原类型保留 / MySQL 限长变体；四项身份字段 MySQL `utf8mb4_bin`（`wechat_openid`, `invite_code`, `token_hash`, `code_hash`）。
+- [x] 当前 ORM MySQL 方言 DDL 静态编译 **11/11 表、2 索引 PASS**；身份字段静态核查 **4/4 PASS**；**不是实库建表测试**。
+- [x] `backend/Dockerfile`、`.dockerignore`、`.env.example`、`requirements-mysql.txt` 已创建并通过静态文本审查；**尚未构建镜像**。
+- [x] 创建独立 `backend/alembic-mysql.ini`、`migrations_mysql/env.py`、`target_guard.py`、版本目录占位、README；Alembic 实际 `current` 入口被 `RuntimeError` 安全锁阻止。
+- [x] `backend/tests/test_mysql_target_guard.py` **7/7 OK**，只校验 URL 字符串，不建立连接。
+- [x] 2026-10-28 完整后端回归 **223/223 OK，49.109s，TEST_EXIT_CODE=0**，使用隔离的测试环境；原开发 SQLite 不在此次测试目标内。
+- [x] 已暂存 **13 个后端文件**，并核对为 3M + 10A；`git diff` 审查四项身份字段修改；之前未暂存 diff 格式检查通过。
+- [x] 修正 `migrations_mysql/README.md` 的后端回归数字，以及 `alembic-mysql.ini` 中的过期安全锁说明。
 
-## 2. 生产数据库与部署（正式发布前）
+## P0 — 真实 MySQL、数据迁移与发布阻断（尚未做）
 
-- [!] **MySQL 8.0 实测**：独立测试库真正建表/迁移、读写、索引、外键和检查约束；本地临时 SQLite 的 CAS 成功**不能替代 InnoDB 测试**。
-- [!] **生产事务/并发**：多连接和多进程重复推荐、首次结果及修订；校验锁等待、死锁、异常转 HTTP 409/重试、安全回滚。
-- [!] **MySQL Serverless 休眠/恢复**：验证冷启动延迟、连接重试上限、HTTP 行为及只读降级；不盲目无限重试写请求。
-- [!] **备份/恢复**：对 MySQL 建立真正的外部恢复能力并进行恢复演练；Serverless 数据库是否自动备份需按实际配置验证。
-- [!] **Docker/云托管**：制作独立 FastAPI Dockerfile、`.dockerignore`、安装兼容 MySQL 驱动、健康检查、配置密钥、控制资源成本；生产禁止使用容器本地 SQLite。
-- [!] **网络与微信**：明确选择合法 HTTPS 请求域名还是容器调用路径；生产环境鉴权、限制日志泄露、请求限流、错误监控和回滚方案。
-- [!] **微信小程序备案**：名称/头像/简介与工具→备忘录主类目已通过；**备案未完成**，有效中国身份证照片需备齐；未审核批准前不宣称可公开上线。
+- [!] **MySQL 实库兼容性**：在独立临时 MySQL 8.0 中验证字段、索引、外键、CHECK、大小写比较、字符集、事务、时区与数据读写；绝不拿真实开发库试错。
+- [!] **MySQL Alembic 正式迁移链**：安全锁继续启用，待设计可审计版本、显式目标环境、备份、干跑、回滚与人工批准后再解除；不可简单用 `create_all()` 取代迁移方案。
+- [!] **保全旧历史顺序**：旧 `created_at=NULL` 的 SQLite 决策依 `rowid` 排序；迁移到 MySQL 前保存真实来源行顺序/稳定映射，不虚构时间戳、不将随机 UUID 当创建时间。
+- [!] **实库并发**：MySQL InnoDB/多连接或多实例下重复推荐、首次结果、V1→V2 修订的 CAS 与 409 映射、死锁及写重试语义。
+- [!] **Docker 镜像**：真实 build/run、依赖安装、健康检查、非 root、PORT、故障与日志、镜像安全、依赖版本固定；当前只有静态审查。
+- [!] **微信云托管与生产安全**：尚未开通生产资源；部署需 HTTPS/合法域名或合规的容器调用方式、密钥注入、网络、日志脱敏、限流、监控、回滚、成本上限和备份恢复。
+- [!] **Serverless MySQL**：冷启动/休眠、重连限制、数据持续性与备份恢复演练；不要对非幂等写请求无限自动重试。
+- [!] **微信备案/发布**：后台名称、头像、简介及工具→备忘录类目此前已通过，但备案仍缺有效身份证照片；完成备案及平台审核后方可公开发布。
 
-## 3. 安全、隐私与真实体验验收
+## P1 — 用户安全、体验与隐私
 
-- [~] GET 离线失败、恢复后读取旧记录已用开发工具验收；**POST 实际已提交但响应丢失**尚未进行真机端到端测试。
-- [~] 旧 Android/iPhone 双账号已验收 V1→V2、1/2→2/2、爱情银行不重复累计；云端生产还要复测。
-- [ ] 注销/解绑、数据访问和归属、导出/删除、私密反馈不可交叉读取、隐私政策与微信隐私相关声明。
-- [ ] 邀请轮询、重复弹窗、会话过期/多端撤销；安全关键词误判或漏判时的产品提示与升级策略。
-- [ ] 结构化预算/时长/条件撤回、极端字符长度、分页大量历史、移动端不同机型与无障碍体验。
-- [ ] 出体验版后再次双端完整验收，再按微信正式审核流程发布。
+- [~] iPhone/Android 双账号修订、1/2→2/2 双方认可及爱情银行已在开发环境验收；生产环境需重测。
+- [~] GET 断网/恢复已验收；**POST 写入成功但响应丢失**仍需真机故障注入。
+- [ ] 注销、解绑、数据导出/删除、关系解除后的归属规则、微信隐私政策声明及授权流程。
+- [ ] 强化 IDOR/私密反馈、401/409、Token 失效、会话跨端撤销、异常请求限流与日志审查。
+- [ ] 邀请轮询/重复弹窗、背景切换、极端输入、预算时长撤回、分页大数据量、弱网及无障碍。
+- [ ] 体验版双设备全流程回归、微信审核与正式上线决策。
 
-## 4. 已完成的备份/微信主体准备（截至前次记录）
+## 已完成的保护工作 / 已知风险
 
-- [x] 2026-10-26：仓库外 SQLite backup API 备份、仓库外隔离恢复、`integrity_check` / 外键/表行数检查通过；**不触碰原库**。
-- [x] 2026-10-26：只读生产前预检，发现并记录若干评审事项；保存生产候选架构研究文档；未创建生产环境。
-- [x] 微信小程序名「之间 BTWN」、头像、简介和主类目已审批通过；AppID 与本地配置比对。
-- [~] 微信云托管自定义部署页面已检查后取消；无生产资源；备案材料等待有效身份证照片。
+- [x] **2026-10-26** 仓库外 SQLite backup API 备份以及隔离恢复/完整性/外键验证；历史指标 12 表、74 行、167,936B，非今日实时数据。
+- [x] **2026-10-28** 源模型差异审查、Docker/依赖/环境示例/安全说明审查；未发现需立即中断的明显问题。
+- [~] `StarletteDeprecationWarning` 为目前非阻断警告；后续单独规划依赖升级，不能因为警告贸然升级核心库。
+- [~] `.dockerignore` 排除 `.env*`、SQLite、instance、venv/cache/git，但其它 `.db`/`.bak` 备份扩展名未穷尽；Dockerfile 当前只复制 `app/`，构建仍须实测。
+- [ ] 再次检查 `main...origin/main` 状态。远端更改可能发生；不得因 Git 的 `behind 3` 直接 `reset --hard`。
 
-## 5. 未来版本功能（V1.0 范围以外）
+## V2+ 想法（本轮不实现）
 
-- [ ] 免费基础版 + Plus（月/年付） + 明确权益范围的永久买断；一人订阅双方共享属于方案，未实施支付。
-- [ ] 可选择退出的猫咪法庭、趣味破局挑战（不作强制事实仲裁、不羞辱）。
-- [ ] 情侣空间、纪念日、打卡、私密照片墙、回忆时间线与导出。
-- [ ] 未来功能必须先通过双方数据归属/隐私及付费权益设计，不抢占 V1.0 生产上线工作。
+- [ ] 可选猫咪法庭、破局挑战、情侣空间、纪念日、情侣时间线、照片墙。
+- [ ] Plus、永久买断及共享权益；商业化与私人数据权属需另立方案。
 
-## 6. Git 安全与下次开始时的快捷指令
-
-**最近一次确认的 Git 状态（尚未 Commit / Push）：**
-
-```text
- M backend/app/api/decisions.py
- M backend/app/models/user.py
- M backend/app/services/outcome_revisions.py
-?? backend/tests/test_http_concurrency_revision.py
-```
-
-**下次首先运行的命令为只读核查，不自动提交：**
+## 下次对话的唯一启动命令（只读）
 
 ```powershell
-cd "E:\Code\Unity Hub\Code\CoupleJudge"
-git status --short
-git diff --stat
-git diff -- backend/app/api/decisions.py backend/app/models/user.py backend/app/services/outcome_revisions.py
+git -C "E:\Code\Unity Hub\Code\CoupleJudge" status --short --branch --untracked-files=all
 ```
 
-交付文档可能另增加未跟踪文件。**不要从旧 GitHub 远程覆盖当前本机代码，也不要运行 `git reset --hard`。** 不提交 `.env`、AppSecret、Token、SQLite、备份、`.venv`、日志或 `frontend/dist`。
-
-## 7. 下次对话直接复制的开场白
-
-> 继续「之间 · BTWN」，Slogan「让理解比输赢更重要」，本机 `E:\Code\Unity Hub\Code\CoupleJudge`，私有仓库 `ccczzzh/CoupleJudge`。2026-10-27 当前工作流 **Step 6.80.60**，本地修复验收完成：修订 V1→V2 CAS（并发 HTTP 200+409、中文提示正常）；推荐和首次结果并发各 201+409；`decisions.py` 移除 MySQL 不兼容排序语法；`user.py` 用 `with_variant` 在不改变旧 SQLite `VARCHAR` 的前提下适配 MySQL 字段。**最新完整后端回归 216/216 OK，48.943s**。本机尚未 Commit/Push（最近一次 `git status` 3M+1??）。2026-10-26 的 SQLite 备份/隔离恢复已完成；微信主体资料审批通过，但备案缺有效身份证照片；微信云托管资源未创建。下一步只做 Git diff 只读审查，再对最终 User 模型重跑 MySQL 11 张表 DDL 静态编译。请一次仅给一个小步骤，不动真实 SQLite，不用远程旧文件覆盖本地，未授权不要 Commit/Push，也不要提前进入 Step 6.80.61。
+**一次只做一个小步骤，回传结果后再继续**；先检查是否仍然是 13 项已暂存的后端改动及后加入的图片/文档，再做暂存格式检查并提交授权范围。不得未授权 Commit 其它文件、Pull、Push、修改真实 SQLite、执行 MySQL 迁移或创建付费云资源。
