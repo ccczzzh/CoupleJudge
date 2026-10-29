@@ -9,7 +9,7 @@
 > **开发快照：2026-10-28（Europe/London）｜Step 6.80.60 本地准备与静态审查已通过；未进入 Step 6.80.61。**  
 > **最新完整后端回归：223/223 OK，49.109 秒；`TEST_EXIT_CODE: 0`（2026-10-28）。**  
 > **发布状态：**开发/真机流程部分通过；尚未完成 MySQL 实库验收、Docker 构建、生产部署、备案和公众发布。  
-> **版本状态：**本机已暂存 13 个后端文件，但截至本快照 **未执行本地 Commit、Pull 或 Push**。上次检查显示 `main...origin/main [behind 3]`；新压缩 PNG 仅确认已复制至本机前端资源目录，其 Git 状态尚需重新核查。
+> **Git 状态更新（2026-10-29）：**原 13 项后端变更已在 `fa66d8d` 提交。本地 `main` 已快进至 `648201f`，与最近获取的 `origin/main` 一致。当前使用独立文档整理分支 `docs/refresh-status-20261029`。压缩 PNG 已纳入仓库；微信端实际引用仍待验证。
 
 ## 1. 项目简介与原则
 
@@ -53,11 +53,11 @@
 - `target_guard.py` 对驱动、主机、目标库、字符集等做**离线 URL 格式检查**；正式测试 `backend/tests/test_mysql_target_guard.py` **7/7 OK**。该模块不负责授权或建立连接。
 - **最终全量后端回归：223/223 OK，49.109s，退出码 0**（2026-10-28）。原 216 测试加新增 7 测试。Starlette/httpx 弃用警告不影响本次结果。
 
-### 3.3 图标与品牌文件（本机新增）
+### 3.3 图标与品牌文件（已纳入仓库）
 
-- 用户已把新压缩图标 `frontend/src/assets/Designer_6_40-50KB.png` 放入 Windows 项目资源目录（以最新截图为证）。原生成文件核验为 **384×384 PNG、49,723 字节（约 48.6 KiB）**。
-- 当前仓库远端仍含 `frontend/src/assets/Designer (6).png`（原大图）、`CoupleJudge_50KB.png` 及 `couplejudge-logo.png`。**新文件是否暂存、提交、是否在微信端被引用，尚未检查。**
-- 本 README 暂维持 GitHub 已存在的 `Designer (6).png` 图片引用，以免 README 在新图标提交前出现失效图片；如确认替换，请另行同步引用、测试展示效果和提交新图片。
+- 压缩图标 `frontend/src/assets/Designer_6_40-50KB.png` 已纳入 GitHub 仓库；文件为 **384×384 PNG、49,723 字节（约 48.6 KiB）**。
+- 仓库同时保留原始大图 `Designer (6).png`、`CoupleJudge_50KB.png` 和 `couplejudge-logo.png`。压缩 PNG 的提交状态已确认，但微信小程序是否实际调用该资源尚待核查。
+- 本 README 当前引用 `Designer_6_40-50KB.png`，该文件已存在于仓库中。仍需单独检查微信小程序内的 Logo 引用、清晰度和显示效果。
 
 ## 4. 技术架构与数据保护
 
@@ -68,7 +68,7 @@
 | 本地数据库 | SQLite `backend/instance/couplejudge_dev.sqlite3`，**有历史测试数据，不可随意覆盖/重置/迁移** |
 | 生产候选 | 微信云托管 FastAPI 容器 + Serverless MySQL 8.0，**尚未创建生产资源** |
 | Windows 根目录 | `E:\Code\Unity Hub\Code\CoupleJudge` |
-| 私有仓库 | `ccczzzh/CoupleJudge`，本机 `main`（上次相对 `origin/main` 落后 3 个 Logo/README 提交） |
+| 私有仓库 | `ccczzzh/CoupleJudge`；本地 `main` 于 2026-10-29 同步至 `648201f`；文档整理分支为 `docs/refresh-status-20261029` |
 
 2026-10-26 曾通过 SQLite backup API 在仓库外 `CoupleJudge_local_archive/database_backups/` 创建备份，并在仓库外隔离副本验证恢复、`integrity_check`、外键及行数；备份当时为 12 表、74 行、167,936 字节。**这是当日快照数据，不代表 10 月 28 日实时状态。** MySQL 需要重新设计并验证备份与恢复。
 
@@ -118,7 +118,7 @@ cd "E:\Code\Unity Hub\Code\CoupleJudge\backend"
 
 ## 6. Git 工作区快照与提交安全
 
-2026-10-28 最后一次用户执行的 `git diff --cached --name-status` 显示**精确 13 项暂存变更（10 A + 3 M）**：
+2026-10-28 的 Git 暂存历史记录如下，共 **13 项变更（10 A + 3 M）**。这些文件随后已进入 `fa66d8d` 提交：
 
 ```text
 A  backend/.dockerignore
@@ -136,9 +136,9 @@ A  backend/requirements-mysql.txt
 A  backend/tests/test_mysql_target_guard.py
 ```
 
-**未运行**随后建议的 `git diff --cached --check`；**未执行** Commit / Pull / Push。`main...origin/main [behind 3]` 所指三个已知提交：`109dd36`（Logo）、`9c3e38a`（50KB Logo）、`b36a60f`（README 图片）；均不涉及以上后端路径。`origin/main` 是用户本地记录的追踪引用，恢复开发时要重新核查。
+**2026-10-29 后续核验：**`git show --format= --name-status fa66d8d -- backend` 已确认上述全部 13 项变更。此前记录的 `behind 3` 已过时；本地 `main` 已快进至 `648201f`，并与当时获取的远端跟踪分支一致。
 
-用户放入本机的新 PNG 发生在这次暂存核对**之后**，所以它的 Git 状态未知；不能把它算作“已经暂存的 13 项”。新文档同样尚未写入本机仓库。
+新压缩 PNG 现已纳入版本管理，README 也已引用该资源。是否在微信小程序实际使用，仍需要检查前端资源引用与真机显示。
 
 禁止提交：`backend/.env`、`frontend/.env.development`、微信密钥、Token、真实情侣私密内容、`backend/instance/`、SQLite/WAL/SHM/备份、`.venv/`、前端构建产物、日志。**禁止**无备份的 `reset --hard`、未经审查的 `pull` 或未经授权的 `push`。
 
@@ -151,12 +151,12 @@ A  backend/tests/test_mysql_target_guard.py
 
 ## 8. 下一次继续开发
 
-继续停留在 **Step 6.80.60**，遵循“一次一个 PowerShell 命令 → 用户回传结果 → 验证后下一步”。建议第一步重新只读核对 Git 工作区与新 PNG：
+继续停留在 **Step 6.80.60**，遵循“一次一个 PowerShell 命令 → 用户回传结果 → 验证后下一步”。2026-10-29 已完成此前 13 项后端文件的 Git 提交核验和主分支同步；当前进行正式文档整理。
 
 ```powershell
 git -C "E:\Code\Unity Hub\Code\CoupleJudge" status --short --branch --untracked-files=all
 ```
 
-之后检查 13 项已暂存文件的 `git diff --cached --check`，再处理经用户授权的**本地 Commit**；是否纳入压缩 PNG / 新文档、何时同步三个 Logo 提交及 Push，均需分别确认。不解除 MySQL Alembic 安全锁，不跳到 Step 6.80.61。
+下一阶段优先处理真实 MySQL 隔离验证方案、数据迁移设计及 Docker 构建验收。上述事项尚未执行，不解除 MySQL Alembic 安全锁，不修改真实开发数据库，不提前进入 Step 6.80.61。
 
 **任务清单：**[`TODOLIST.md`](./TODOLIST.md) · **最新交接：**[`docs/CoupleJudge_DEV_HANDOFF_20261028.md`](./docs/CoupleJudge_DEV_HANDOFF_20261028.md) · **旧交接存档：**`docs/CoupleJudge_DEV_HANDOFF_20261027.md`

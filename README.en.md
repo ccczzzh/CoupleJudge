@@ -9,7 +9,7 @@
 > **Development snapshot: 28 October 2026 (Europe/London).** Step **6.80.60** has passed its local preparation and static-review checks; **Step 6.80.61 has not started**.  
 > **Latest full backend regression:** **223/223 tests passed in 49.109 seconds**, `TEST_EXIT_CODE: 0` (28 October 2026).  
 > **Release status:** Selected development and real-device flows have been validated. Live MySQL acceptance, a Docker image build, production deployment, mini-program filing, and public release **have not been completed**.  
-> **Source-control snapshot:** Exactly **13 backend changes were staged locally** (10 additions, 3 modifications); no local commit, pull, or push had been executed at the last confirmed checkpoint. The local tracking comparison reported `main...origin/main [behind 3]`. A newly compressed PNG was copied into the local frontend assets folder later, but its Git status has not yet been checked.
+> **Git status update (29 October 2026):** All 13 backend changes were committed in `fa66d8d`. Local `main` was fast-forwarded to `648201f` and matched the fetched `origin/main`. Documentation updates are now being prepared on the local branch `docs/refresh-status-20261029`. The compressed PNG is tracked; actual mini-program usage remains to be verified.
 
 ## 1. What BTWN is — and what it is not
 
@@ -54,11 +54,11 @@
 - **Offline target validation:** `target_guard.py` checks the URL format, selected MySQL driver, explicit host, expected database name, and `utf8mb4` charset without establishing a connection. Its permanent test file, `backend/tests/test_mysql_target_guard.py`, passed **7/7**; validation alone does not authorize migrations.
 - **Full local backend regression:** **223/223 OK in 49.109 seconds**, exit code `0` on **28 October 2026**, incorporating the seven new guard tests into the previous set of 216. A Starlette/httpx deprecation warning was nonfatal. The suite is **not** a live MySQL/InnoDB or cloud acceptance test.
 
-### 3.3 Brand assets and newly compressed icon
+### 3.3 Brand assets and compressed icon
 
-- A compressed **384 × 384 PNG**, named `Designer_6_40-50KB.png`, was created at **49,723 bytes (~48.6 KiB)** and, according to the user's Windows Explorer screenshot, copied into `frontend/src/assets/`.
-- The remote repository already contained `frontend/src/assets/Designer (6).png` (the larger original), `CoupleJudge_50KB.png`, and `couplejudge-logo.png`. The new compressed file's **staging, commit, push, and actual frontend usage have not been verified**.
-- This README deliberately **keeps the existing `Designer (6).png` image reference** so that its header works against the currently confirmed remote repository. Switch the image path to `Designer_6_40-50KB.png` only after committing the new asset and checking its appearance in GitHub and the mini program.
+- The compressed `frontend/src/assets/Designer_6_40-50KB.png` is tracked in the GitHub repository. It is a **384 x 384 PNG**, **49,723 bytes (~48.6 KiB)**.
+- The repository also retains `Designer (6).png`, `CoupleJudge_50KB.png`, and `couplejudge-logo.png`. The compressed asset is committed, but its actual usage in the WeChat mini program has not yet been verified.
+- This README now references `Designer_6_40-50KB.png`, which exists in the repository. Its appearance and usage in the mini program still require separate verification.
 
 ## 4. Technical architecture and data protection
 
@@ -69,7 +69,7 @@
 | Development database | **SQLite**, `backend/instance/couplejudge_dev.sqlite3`; contains retained development data—**do not reset, overwrite, or casually migrate** |
 | Production candidate | WeChat Cloud Hosting custom FastAPI container + Serverless **MySQL 8.0**; **no production resource has been provisioned** |
 | Local OS/project root | Windows PowerShell; `E:\Code\Unity Hub\Code\CoupleJudge` |
-| Source repository | Private GitHub `ccczzzh/CoupleJudge`; local `main` was three known logo/README commits behind its `origin/main` tracking ref |
+| Source repository | Private GitHub `ccczzzh/CoupleJudge`; local `main` synchronized at `648201f` on 29 October 2026; documentation branch `docs/refresh-status-20261029` |
 
 ### Backups
 
@@ -123,7 +123,7 @@ This table summarizes known routes; **the latest local code and generated OpenAP
 
 ## 6. Git state and commit safety
 
-At the last confirmed checkpoint on **28 October 2026**, the user's `git diff --cached --name-status` listed **exactly 13 staged backend changes (10 added, 3 modified)**:
+On **28 October 2026**, the staged backend changes consisted of **13 files (10 added, 3 modified)**. All 13 were subsequently committed in `fa66d8d`:
 
 ```text
 A  backend/.dockerignore
@@ -141,9 +141,9 @@ A  backend/requirements-mysql.txt
 A  backend/tests/test_mysql_target_guard.py
 ```
 
-- The proposed final `git diff --cached --check` was **not** run before the session ended.
-- **No Git commit, pull, or push was observed** after this checkpoint. The local `origin/main` tracking ref was **three commits ahead**, involving logo image additions and the root README: `109dd36`, `9c3e38a`, and `b36a60f`. Refresh that status when work resumes.
-- The newly copied compressed PNG arrived **after** the 13-file staging check; **do not count it among those 13 staged files**. This English README and the latest Chinese handover documents were generated separately and likewise must not be assumed committed.
+- The proposed `git diff --cached --check` was not run at the original 28 October checkpoint. The later commit was verified by inspecting the Git commit history and its complete backend file list.
+- **29 October Git verification:** All 13 backend changes were confirmed in commit `fa66d8d`. The historical `behind 3` status is obsolete. Local `main` was fast-forwarded to `648201f` and matched the fetched remote-tracking branch.
+- The compressed PNG is now tracked, and both root README files reference it. The original 13 backend changes remain a separate historical commit scope. Documentation revisions must be reviewed and committed separately from the historical backend changes.
 - Never commit `.env` files, WeChat AppSecrets, bearer tokens, private couple information, `backend/instance/`, SQLite/WAL/SHM databases or backups, `.venv/`, compiled frontend files, or sensitive logs. Avoid `git reset --hard`, unreviewed merges/pulls, and unauthorized pushes.
 
 ## 7. WeChat filing, deployment and release gates
@@ -157,12 +157,12 @@ A  backend/tests/test_mysql_target_guard.py
 
 **Continue at Step 6.80.60; do not skip to 6.80.61.** The working method is **one PowerShell command per step → inspect the user's output → proceed only after verification**.
 
-Start with a read-only status check (the compressed icon and documentation may add new untracked files):
+The Git reconciliation and original backend commit verification were completed on 29 October 2026. When resuming work, verify the current branch and working-tree state:
 
 ```powershell
 git -C "E:\Code\Unity Hub\Code\CoupleJudge" status --short --branch --untracked-files=all
 ```
 
-Then verify the existing 13-file staged diff with `git diff --cached --check` before an **explicitly approved local commit**. Decide separately whether to add the compressed icon and new documentation, then separately coordinate the three logo commits from `origin/main` and any eventual push. **Keep the MySQL Alembic execution lock active** and do not touch the real development SQLite database or create cloud resources without a specific plan and approval.
+Do not repeat the completed 13-file commit procedure. Next priorities are isolated live-MySQL validation planning, historical-data migration design, and Docker build acceptance. **Keep the MySQL Alembic execution lock active**, protect the real development SQLite database, and do not advance to Step 6.80.61 or create cloud resources without a separate plan and approval.
 
 **Related documents:** [Chinese README](./README.md) · [TODO list](./TODOLIST.md) · [28 October development handover](./docs/CoupleJudge_DEV_HANDOFF_20261028.md) · [27 October handover archive](./docs/CoupleJudge_DEV_HANDOFF_20261027.md).

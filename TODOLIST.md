@@ -1,18 +1,18 @@
-# 之间 · BTWN — TODOLIST（2026-10-28）
+# 之间 · BTWN — TODOLIST（2026-10-29）
 
-> **当前工作流：Step 6.80.60，本地准备完成 / Git 收尾尚未完成；不要提前进入 6.80.61。**  
+> **当前工作流：Step 6.80.60。** 原后端 Git 提交与主分支同步已完成；当前在独立分支整理文档。MySQL 实库与 Docker 构建仍未验收，不进入 Step 6.80.61。
 > **最新完整后端回归：223/223 OK，49.109s，退出码 0（2026-10-28）。**  
 > 任务状态：`[x]` 已按限定范围验收；`[~]` 部分完成；`[ ]` 待做；`[!]` V1.0 发布阻断。百分比进度（此前粗估约 78%）是主观估算，非工时统计或上线资格。
 
-## P0 — 下次开工先做（逐步执行，禁止一口气全做）
+## P0 — Git 收尾与当前文档整理（逐步执行）
 
-- [ ] **只读恢复工作区**：`git status --short --branch --untracked-files=all`；确认原已暂存 13 个后端文件 + 后续手动放入的 PNG、新文档（它们不一定已暂存）。
-- [ ] **完成上次停下的暂存检查**：`git diff --cached --check`。上一轮只是建议执行，尚无成功输出。
-- [ ] **本地 Commit（已获用户对 13 个后端文件的授权）**：复核暂存清单、敏感信息和变更后，仅将授权的 13 项提交；如果暂存集合变化，先重新取得范围确认。**未授权 Push、Pull；不要顺带提交 PNG 或文档。**
-- [ ] **新图标核查**：`frontend/src/assets/Designer_6_40-50KB.png` 用户已复制到本机；原生成 PNG 为 384×384、49,723B（约 48.6 KiB）；再次检查真实文件大小、图片显示、Git 状态以及微信项目是否实际引用。
-- [ ] **图标替换决策**：确认是否将新图替换小程序实际头像/Logo 或只保留候选；GitHub 当前 README 引用 `Designer (6).png`，压缩图未进入已知远端版本。只在用户同意后调整引用并单独提交。
-- [ ] **文档整合**：将本包 `README.md`、`TODOLIST.md` 与 `docs/CoupleJudge_DEV_HANDOFF_20261028.md` 对比本地版本；文档替换不覆盖本机更晚变更。注意 GitHub 旧交接为 `docs/CoupleJudge_DEV_HANDOFF_20261027.md`，不是此前 README 误写的无日期路径。
-- [ ] **安全同步规划**：本地 `main` 相对本地记录的 `origin/main` **落后 3 项**：`109dd36`、`9c3e38a`、`b36a60f`（均为 Logo/README）；后端路径未重叠，不等于未来同步零风险。先 Commit 保存后再核对远端并决定 Pull/Push。
+- [x] **Git 工作区恢复与核查**：2026-10-29 已验证本地 `main` 与获取的 `origin/main` 同步，工作区干净；随后创建 `docs/refresh-status-20261029` 文档整理分支。
+- [x] **原暂存检查事项已结案**：2026-10-28 计划的 `git diff --cached --check` 未执行，不能宣称该检查通过；原 13 项已提交并逐项核验。新文档提交前仍需单独检查暂存差异。
+- [x] **原 13 个后端文件已提交**：全部 10A + 3M 进入 `fa66d8d`；已通过 `git show --format= --name-status fa66d8d -- backend` 核对。无需重复提交。
+- [~] **新图标核查**：`frontend/src/assets/Designer_6_40-50KB.png` 已纳入 GitHub 仓库，文件大小为 49,723B；仍需确认微信小程序实际引用与真机显示效果。
+- [~] **图标引用状态**：根目录中文和英文 README 已引用压缩 PNG；微信小程序实际头像、Logo 和相关资源引用是否需要替换，仍待单独确认。
+- [~] **正式文档整理**：2026-10-29 已开始更新根目录 README、README.en.md 和 TODOLIST；文档变更须独立审查，不与业务代码混合提交。`ss/` 保留历史资料，`docs/CoupleJudge_DEV_HANDOFF_20261028.md` 保留为原始开发交接记录。
+- [x] **GitHub 主分支同步完成**：已执行 `git fetch origin`，核对两个 Logo/README 提交，再使用 `merge --ff-only origin/main` 将本地 `main` 更新至 `648201f`。最后一次主分支状态检查为 `## main...origin/main`。
 
 ## P0 — Step 6.80.60 技术验收（已完成）
 
@@ -26,7 +26,7 @@
 - [x] 创建独立 `backend/alembic-mysql.ini`、`migrations_mysql/env.py`、`target_guard.py`、版本目录占位、README；Alembic 实际 `current` 入口被 `RuntimeError` 安全锁阻止。
 - [x] `backend/tests/test_mysql_target_guard.py` **7/7 OK**，只校验 URL 字符串，不建立连接。
 - [x] 2026-10-28 完整后端回归 **223/223 OK，49.109s，TEST_EXIT_CODE=0**，使用隔离的测试环境；原开发 SQLite 不在此次测试目标内。
-- [x] 已暂存 **13 个后端文件**，并核对为 3M + 10A；`git diff` 审查四项身份字段修改；之前未暂存 diff 格式检查通过。
+- [x] **13 个后端文件完成版本管理**：2026-10-28 原暂存记录为 10A + 3M；后续已在提交 `fa66d8d` 中核对全部文件，原提交任务完成。
 - [x] 修正 `migrations_mysql/README.md` 的后端回归数字，以及 `alembic-mysql.ini` 中的过期安全锁说明。
 
 ## P0 — 真实 MySQL、数据迁移与发布阻断（尚未做）
@@ -55,7 +55,7 @@
 - [x] **2026-10-28** 源模型差异审查、Docker/依赖/环境示例/安全说明审查；未发现需立即中断的明显问题。
 - [~] `StarletteDeprecationWarning` 为目前非阻断警告；后续单独规划依赖升级，不能因为警告贸然升级核心库。
 - [~] `.dockerignore` 排除 `.env*`、SQLite、instance、venv/cache/git，但其它 `.db`/`.bak` 备份扩展名未穷尽；Dockerfile 当前只复制 `app/`，构建仍须实测。
-- [ ] 再次检查 `main...origin/main` 状态。远端更改可能发生；不得因 Git 的 `behind 3` 直接 `reset --hard`。
+- [x] **Git 同步核验**：2026-10-29 本地 `main` 与当时获取的 `origin/main` 一致，当前主分支提交为 `648201f`。之后若远端再次发生变化，仍须重新 `fetch` 核实，不执行未经审查的 `reset --hard`。
 
 ## V2+ 想法（本轮不实现）
 
@@ -68,4 +68,4 @@
 git -C "E:\Code\Unity Hub\Code\CoupleJudge" status --short --branch --untracked-files=all
 ```
 
-**一次只做一个小步骤，回传结果后再继续**；先检查是否仍然是 13 项已暂存的后端改动及后加入的图片/文档，再做暂存格式检查并提交授权范围。不得未授权 Commit 其它文件、Pull、Push、修改真实 SQLite、执行 MySQL 迁移或创建付费云资源。
+**一次只做一个小步骤，回传结果后再继续。** 原 13 个后端文件的提交和主分支同步已完成；当前仅整理文档。文档修改须先审查、检查暂存内容，再经明确授权提交。不得擅自 Push、修改真实 SQLite、执行 MySQL 迁移、解除安全锁或创建付费云资源。
