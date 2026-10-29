@@ -6,10 +6,10 @@
 <p align="center"><strong>Understanding matters more than winning.</strong><br/>Helping partners express themselves independently, decide together, and remember the decisions they both genuinely support.</p>
 <p align="center"><a href="./README.md">简体中文</a> · <a href="./README.en.md">English</a></p>
 
-> **Development snapshot: 28 October 2026 (Europe/London).** Step **6.80.60** has passed its local preparation and static-review checks; **Step 6.80.61 has not started**.  
-> **Latest full backend regression:** **223/223 tests passed in 49.109 seconds**, `TEST_EXIT_CODE: 0` (28 October 2026).  
-> **Release status:** Selected development and real-device flows have been validated. Live MySQL acceptance, a Docker image build, production deployment, mini-program filing, and public release **have not been completed**.  
-> **Git status update (29 October 2026):** All 13 backend changes were committed in `fa66d8d`. Local `main` was fast-forwarded to `648201f` and matched the fetched `origin/main`. Documentation updates are now being prepared on the local branch `docs/refresh-status-20261029`. The compressed PNG is tracked; actual mini-program usage remains to be verified.
+> **Snapshot: 29 October 2026 (Europe/London), Step 6.80.60. Step 6.80.61 has not started.**
+> Local Docker and scoped MySQL 8.0.46 checks passed. Production migration, deployment and public release remain incomplete.
+> Latest full backend regression remains **223/223 OK, 49.109s, 28 October**; today's checks are not a full MySQL regression run.
+> Before this documentation edit: clean `main`, HEAD `f50a6b5`, matching the local `origin/main` tracking reference. No new fetch, commit or push was performed.
 
 ## 1. What BTWN is — and what it is not
 
@@ -26,39 +26,79 @@
 |---|---|---|
 | WeChat login and couple binding | Two real WeChat test accounts previously completed login and binding; session revocation has regression coverage | Production secret handling, account deletion, unlinking, session edge cases |
 | Decision invitations and proposals | Accept/decline invitations; independent proposals and reasons; quick and structured constraints | Weak-network transitions, input extremes, removing constraints |
-| Recommendations | One persisted keyword-weighted suggestion per eligible decision; safety signals use `safety_support` | Real MySQL concurrency; rule misclassification |
+| Recommendations | One persisted keyword-weighted suggestion per eligible decision; safety signals use `safety_support` | Multi-instance concurrency; rule misclassification |
 | Outcome and joint confirmation | Explicit outcome report; independent approval/disagreement; stored outcome recoverable via GET | Real-device case where a POST is committed but its response is lost |
-| V1 → V2 revision | Original reporter may revise after the partner objects; old feedback archived and current confirmations reset; compare-and-swap (CAS) protects concurrent revisions | MySQL/InnoDB and multi-instance transaction validation |
+| V1 → V2 revision | Original reporter may revise after the partner objects; old feedback archived and current confirmations reset; compare-and-swap (CAS) protects concurrent revisions | Local InnoDB races passed; multi-instance validation remains |
 | Love Bank | Counts a current mutually confirmed decision once; archived revisions do not double-count | Data ownership, export, deletion, unlinking |
 | Authorization and privacy | Existing coverage for 401/409, IDOR scenarios, and private-feedback access | Complete pre-release endpoint-by-endpoint audit |
 | Decision history | New records follow an application-level UTC convention; legacy `created_at = NULL` is preserved; stable pagination | Preserving original SQLite `rowid` order when migrating to MySQL |
 
 **Real-device evidence is limited:** prior iPhone/Android two-account testing covered revision flows, confirmation moving from 1/2 to 2/2, Love Bank counting, and recovery of an existing GET result after a network interruption. It **does not** establish a production MySQL deployment or a successful end-to-end test of a committed POST whose response was lost.
 
-## 3. Work completed on 27–28 October 2026
+## Evidence added on 29 October
 
-### 3.1 Concurrency fixes and cross-database compatibility
+- Docker image build, non-root configuration, dependency consistency/imports and application import passed. `/health` returned HTTP 200 through TestClient; real Uvicorn network serving has not been accepted.
+- PyMySQL and the application's SQLAlchemy session connected to isolated MySQL **8.0.46**. ORM creation produced **11 InnoDB tables**; all four identity/hash fields had the intended `utf8mb4_bin` collation.
+- Three MySQL HTTP races passed: recommendation **201+409**, first outcome **201+409**, revision **200+409**. Revision persisted version 2, one history row, two archives and zero Love Bank rows. The standalone runner actually ran 1+2 tests successfully.
+- A logical dump was restored into a separate database in the same instance. Stable schema/data exports had matching SHA-256 hashes, and application ORM reads matched expected counts. This is not durable backup or disaster recovery.
+- Sample constraint checks passed for user identifiers, auth-session token/FK/expiry, couple FKs/status/score, invitation hash/status/FKs, decision status/score/choice/repeat/FKs, and the outcome-review composite primary key. Every constraint probe rolled back and checked the affected tables were empty.
+- The FK listing contains 21 field references, not 21 completed negative tests. Detailed sample values and limits are in the latest handover.
+- No application code, real SQLite data or Alembic lock was changed. No deployment or Git commit/push occurred in this session. Only documentation is now being updated.
 
-1. **Revision race reproduced and fixed:** two simultaneous V1 → V2 HTTP revision requests previously returned **200 + 500** due to a duplicate archival-key integrity error. Database CAS protection now yields **200 + 409**, allowing just one revision to claim the old version.
-2. **Persistence validated in isolated SQLite tests:** final revision 2, **one revision-history row**, **two archived feedback rows**, and **zero additional Love Bank entries**. Existing concurrency tests also show **201 + 409** for recommendation generation and first outcome submission.
-3. **MySQL-compatible history query:** `backend/app/api/decisions.py` no longer relies on MySQL-unsupported `.nulls_last()`. SQLite uses its `rowid` as a historical tie-breaker; MySQL uses a UUID/case-ID tie-breaker for stable ordering. **UUID order cannot reconstruct historical insertion order**.
-4. **User model:** nine previously unbounded `User` string fields use SQLAlchemy dialect-specific `with_variant` types to retain the original SQLite `VARCHAR` metadata while compiling valid MySQL types.
-5. **MySQL-specific identifier collation:** four identity/hash fields use `utf8mb4_bin` **only in the MySQL type variant**, leaving SQLite types unchanged: `users.wechat_openid`, `users.invite_code`, `auth_sessions.token_hash`, and `couple_invites.code_hash`.
+## Designed and implemented versus still to design
 
-### 3.2 MySQL and container preparation — Step 6.80.60
+| Area | Established design / implementation | Remaining design or acceptance |
+|---|---|---|
+| Product semantics | Independent proposals; one persisted suggestion; A/B are membership labels; reporting differs from mutual confirmation | Weak-network and edge-case UX, release review |
+| Revision and Love Bank | Versioned reporter correction after disagreement, CAS, archived reviews, reset confirmations, count once | Multi-process failures, deadlocks, safe retries and lost responses |
+| Privacy and safety | Private feedback excluded from recommendation weights; safety_support; existing authorization regressions | Account deletion/unlinking, ownership, export/retention/deletion, endpoint audit and platform privacy configuration |
+| Database compatibility | Dialect-specific types and identifier collation; offline target guard | Preserve SQLite rowid history in a stable mapping, never invent timestamps or treat UUID order as history |
+| Migration | Independent MySQL Alembic skeleton with active execution lock | No migration versions: design initial/incremental chain, approvals, recovery and reconciliation; create_all is only test setup |
+| Hosting | Non-root Python container; WeChat Cloud Hosting + Serverless MySQL 8.0 is the current candidate | Region/platform eligibility, credentials, networking, budgets, observability and production capacity |
+| Recovery | Historical isolated SQLite restore and today's same-instance MySQL logical restore | Durable encrypted backups, retention, separate-instance restore and measured RPO/RTO |
+| V2 ideas | Cat Court, challenges, Couple Space, photos and monetization concepts | Separate product/privacy/storage/payment design; excluded from V1 estimates |
 
-- **Static ORM DDL compilation:** all **11 tables** and **2 indexes** compiled for the target MySQL dialect; identifier-collation checks passed **4/4**. **This was not a live MySQL schema installation.**
-- **Deployment skeleton added locally:** `backend/requirements-mysql.txt` (`PyMySQL`, `cryptography`), `backend/Dockerfile` (Python 3.13 slim, non-root application user), `backend/.dockerignore`, and `backend/.env.example`. Static file review passed; **no Docker image has been built**.
-- **Independent migration skeleton:** `backend/alembic-mysql.ini` and `backend/migrations_mysql/` contain `env.py`, `target_guard.py`, `README.md`, and `versions/.gitkeep`. The existing SQLite Alembic history remains separate.
-- **Fail-closed migration lock:** `backend/migrations_mysql/env.py` intentionally raises `RuntimeError` before performing any migration operation. An Alembic `current` invocation was verified to trigger this lock. **There are no executable MySQL migration versions, and MySQL migrations must not be enabled without a separate design and explicit approval.**
-- **Offline target validation:** `target_guard.py` checks the URL format, selected MySQL driver, explicit host, expected database name, and `utf8mb4` charset without establishing a connection. Its permanent test file, `backend/tests/test_mysql_target_guard.py`, passed **7/7**; validation alone does not authorize migrations.
-- **Full local backend regression:** **223/223 OK in 49.109 seconds**, exit code `0` on **28 October 2026**, incorporating the seven new guard tests into the previous set of 216. A Starlette/httpx deprecation warning was nonfatal. The suite is **not** a live MySQL/InnoDB or cloud acceptance test.
+The older production architecture plan mentioning PostgreSQL is a historical candidate, not a current execution instruction. No production architecture has been approved for launch. Current platform and legal requirements still need verification before implementation.
 
-### 3.3 Brand assets and compressed icon
+## Progress and remaining effort
 
-- The compressed `frontend/src/assets/Designer_6_40-50KB.png` is tracked in the GitHub repository. It is a **384 x 384 PNG**, **49,723 bytes (~48.6 KiB)**.
-- The repository also retains `Designer (6).png`, `CoupleJudge_50KB.png`, and `couplejudge-logo.png`. The compressed asset is committed, but its actual usage in the WeChat mini program has not yet been verified.
-- This README now references `Designer_6_40-50KB.png`, which exists in the repository. Its appearance and usage in the mini program still require separate verification.
+**Subjective V1.0 completion: approximately 80–83% (working midpoint 82%).** This retains the conversation's earlier estimate; individual constraint probes do not increase it mechanically. It is not test coverage, elapsed-effort accounting, or launch readiness. There is no complete time ledger.
+
+Assume one developer familiar with this project, AI assistance, unchanged V1 scope and no major architectural rework. Estimates include design, implementation, debugging and verification:
+
+| Remaining work package | Engineering hours |
+|---|---:|
+| Repeatable tests, remaining constraints and compatibility regression | 8–14 |
+| Independent migrations, preserved historical ordering and rehearsal | 14–24 |
+| Container runtime and cloud test environment, secrets and network | 12–20 |
+| Multi-instance reliability, durable recovery, monitoring and rollback | 12–20 |
+| Privacy and account lifecycle, export/deletion and access checks | 16–28 |
+| Frontend, lost POST responses and two-device acceptance | 10–18 |
+| Release preparation, defect fixes, final regression and documentation | 10–16 |
+| **Subtotal** | **82–140** |
+| Risk allowance | 20–35 |
+| **Planning total** | **102–175 (approximately 100–175)** |
+
+At 3 productive hours/day this is about 34–59 development days; at 6 hours/day, 17–30. Filing/review queues, user-supplied documents, provisioning waits and external legal review are excluded and may extend calendar time. New features or unknown defects may exceed this range. Re-estimate after migration design and the first cloud trial; do not infer hours from the completion percentage.
+
+## Release gates and next session
+
+- Profile/category approval is historical evidence, not filing or release approval. Earlier filing was missing acceptable ID photographs; the platform account was not rechecked today.
+- Production migration, cloud resources, minimum-privilege credentials, real network service, persistent recovery, privacy lifecycle and final dual-device/lost-response tests remain open.
+- The standalone PowerShell runner is outside the repository at `C:\Users\Cui\Documents\ChatGPT\查理‘s AI尝试\verify-btwn-mysql.ps1`. It adapts existing SQLite test setup in memory and runs three MySQL races; manual recovery/constraint probes are not yet integrated. Runtime image tags may change between runs; align the image and mounted tests before reuse.
+- Original `btwn-mysql-test` was last observed running with isolated networking and tmpfs data. Restart/shutdown may lose the databases. Do not treat container-local dumps as long-term backups.
+- Next unfinished small check: outcome-review confirmation/score/repeat constraints and its two FKs; only its composite key has been checked. Prefer consolidating probes into repeatable tests before expanding further.
+- Keep the real SQLite database and MySQL Alembic execution lock intact. No automatic commits, pushes, migrations or paid cloud resources. Today's work is finished; resume only when requested, one PowerShell command at a time.
+
+First read-only command next session:
+
+```powershell
+git -C "E:\Code\Unity Hub\Code\CoupleJudge" status --short --branch --untracked-files=all
+```
+
+The original 13 backend changes were previously verified in `fa66d8d`; do not repeat that commit procedure. Never commit secrets, private data, database files/backups or raw logs. The compressed README icon is tracked; actual mini-program use still needs checking.
+
+[TODO list](./TODOLIST.md) · [Latest handover and detailed evidence](./docs/CoupleJudge_DEV_HANDOFF_20261029.md) · [Historical 28 October handover](./docs/CoupleJudge_DEV_HANDOFF_20261028.md)
 
 ## 4. Technical architecture and data protection
 
@@ -69,7 +109,7 @@
 | Development database | **SQLite**, `backend/instance/couplejudge_dev.sqlite3`; contains retained development data—**do not reset, overwrite, or casually migrate** |
 | Production candidate | WeChat Cloud Hosting custom FastAPI container + Serverless **MySQL 8.0**; **no production resource has been provisioned** |
 | Local OS/project root | Windows PowerShell; `E:\Code\Unity Hub\Code\CoupleJudge` |
-| Source repository | Private GitHub `ccczzzh/CoupleJudge`; local `main` synchronized at `648201f` on 29 October 2026; documentation branch `docs/refresh-status-20261029` |
+| Source repository | Private GitHub `ccczzzh/CoupleJudge`; pre-edit branch `main`, HEAD `f50a6b5`; no new fetch |
 
 ### Backups
 
@@ -120,49 +160,3 @@ Do not run the test command against a configured real database. The latest accep
 | GET | `/couples/{couple_id}/love-bank` | Joint Love Bank count |
 
 This table summarizes known routes; **the latest local code and generated OpenAPI specification** are authoritative for exact signatures and payloads.
-
-## 6. Git state and commit safety
-
-On **28 October 2026**, the staged backend changes consisted of **13 files (10 added, 3 modified)**. All 13 were subsequently committed in `fa66d8d`:
-
-```text
-A  backend/.dockerignore
-A  backend/.env.example
-A  backend/Dockerfile
-A  backend/alembic-mysql.ini
-M  backend/app/models/auth_session.py
-M  backend/app/models/couple_invite.py
-M  backend/app/models/user.py
-A  backend/migrations_mysql/README.md
-A  backend/migrations_mysql/env.py
-A  backend/migrations_mysql/target_guard.py
-A  backend/migrations_mysql/versions/.gitkeep
-A  backend/requirements-mysql.txt
-A  backend/tests/test_mysql_target_guard.py
-```
-
-- The proposed `git diff --cached --check` was not run at the original 28 October checkpoint. The later commit was verified by inspecting the Git commit history and its complete backend file list.
-- **29 October Git verification:** All 13 backend changes were confirmed in commit `fa66d8d`. The historical `behind 3` status is obsolete. Local `main` was fast-forwarded to `648201f` and matched the fetched remote-tracking branch.
-- The compressed PNG is now tracked, and both root README files reference it. The original 13 backend changes remain a separate historical commit scope. Documentation revisions must be reviewed and committed separately from the historical backend changes.
-- Never commit `.env` files, WeChat AppSecrets, bearer tokens, private couple information, `backend/instance/`, SQLite/WAL/SHM databases or backups, `.venv/`, compiled frontend files, or sensitive logs. Avoid `git reset --hard`, unreviewed merges/pulls, and unauthorized pushes.
-
-## 7. WeChat filing, deployment and release gates
-
-- The mini-program's **name, profile icon, description, and main Tools → Memo category** previously passed their respective profile/category reviews. The AppID was compared against local project configuration.
-- **Mainland China mini-program filing (备案) is still pending.** Earlier processing was blocked by the absence of acceptable Chinese ID document photographs. Profile approval **is not** filing or public-release approval.
-- No confirmed **live MySQL** acceptance, **Docker build**, **WeChat Cloud Hosting deployment**, or production-resource creation has occurred.
-- Before a public launch, verify MySQL transactions and migrations, historical row-order preservation, image/container startup, backup and restore, secrets, HTTPS or supported cloud-call routing, logging/redaction and rate limits, account deletion/unlinking and data access, privacy requirements, lost-response POST recovery, and end-to-end dual-device acceptance.
-
-## 8. Resume development — Step 6.80.60
-
-**Continue at Step 6.80.60; do not skip to 6.80.61.** The working method is **one PowerShell command per step → inspect the user's output → proceed only after verification**.
-
-The Git reconciliation and original backend commit verification were completed on 29 October 2026. When resuming work, verify the current branch and working-tree state:
-
-```powershell
-git -C "E:\Code\Unity Hub\Code\CoupleJudge" status --short --branch --untracked-files=all
-```
-
-Do not repeat the completed 13-file commit procedure. Next priorities are isolated live-MySQL validation planning, historical-data migration design, and Docker build acceptance. **Keep the MySQL Alembic execution lock active**, protect the real development SQLite database, and do not advance to Step 6.80.61 or create cloud resources without a separate plan and approval.
-
-**Related documents:** [Chinese README](./README.md) · [TODO list](./TODOLIST.md) · [28 October development handover](./docs/CoupleJudge_DEV_HANDOFF_20261028.md) · [27 October handover archive](./docs/CoupleJudge_DEV_HANDOFF_20261027.md).

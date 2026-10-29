@@ -6,10 +6,10 @@
 <p align="center"><strong>让理解比输赢更重要</strong><br/>帮助伴侣独立表达、共同商量，并记录真正获得双方认可的日常决定。</p>
 <p align="center"><a href="./README.md">简体中文</a> · <a href="./README.en.md">English</a></p>
 
-> **开发快照：2026-10-28（Europe/London）｜Step 6.80.60 本地准备与静态审查已通过；未进入 Step 6.80.61。**  
-> **最新完整后端回归：223/223 OK，49.109 秒；`TEST_EXIT_CODE: 0`（2026-10-28）。**  
-> **发布状态：**开发/真机流程部分通过；尚未完成 MySQL 实库验收、Docker 构建、生产部署、备案和公众发布。  
-> **Git 状态更新（2026-10-29）：**原 13 项后端变更已在 `fa66d8d` 提交。本地 `main` 已快进至 `648201f`，与最近获取的 `origin/main` 一致。当前使用独立文档整理分支 `docs/refresh-status-20261029`。压缩 PNG 已纳入仓库；微信端实际引用仍待验证。
+> **开发快照：2026-10-29（Europe/London）｜仍在 Step 6.80.60，未进入 6.80.61。**
+> 本地 Docker 与 MySQL 8.0.46 的限定范围实测已通过；正式迁移、云部署及公开发布未完成。
+> 最新完整后端回归仍为 2026-10-28：223/223 OK（49.109s）。本次不是 MySQL 全量回归。
+> 文档编辑前 Git：`main`，HEAD `f50a6b5`，`main...origin/main` 无 ahead/behind；未 fetch，不声明远端实时状态。本次文档尚未提交。
 
 ## 1. 项目简介与原则
 
@@ -26,38 +26,40 @@
 |---|---|---|
 | 微信登录与情侣绑定 | 双真实微信账号曾完成登录/绑定；Session 撤销测试有覆盖 | 生产密钥、注销解绑、会话边界 |
 | 决策邀请与提案 | 邀请接收/拒绝、双方独立方案和理由、快速及结构化条件 | 弱网切换、极端输入、条件移除 |
-| 推荐 | 关键词加权随机建议持久化一次；风险场景走 `safety_support` | MySQL 并发、规则误判 |
+| 推荐 | 关键词加权随机建议持久化一次；风险场景走 `safety_support` | 多实例并发、规则误判 |
 | 结果与双方确认 | 上报结果、独立认可/异议、GET 恢复 | POST 成功但响应丢失的真机测试 |
-| V1→V2 修订 | 原报告人在异议后修订；旧反馈归档，当前确认重置；CAS 竞争保护 | MySQL InnoDB / 多实例事务验证 |
+| V1→V2 修订 | 原报告人在异议后修订；旧反馈归档，当前确认重置；CAS 竞争保护 | 本地 InnoDB 三项竞争已通过；多实例待验收 |
 | 爱情银行 | 两人确认后只计一次；旧修订归档不会重复计数 | 数据归属、导出、删除 |
 | 权限 | 401/409、IDOR、私密反馈等既有测试 | 发布前全面端点审计 |
 | 决策历史 | 新记录 UTC；旧 `created_at=NULL` 原样保留；分页排序有数据库分支 | 从 SQLite `rowid` 保全历史顺序的迁移设计 |
 
 **真实验收边界：**此前 iPhone/Android 双账号曾验证修订和 1/2→2/2 确认、爱情银行计数，以及断网后的 GET 恢复；这些并不等于生产 MySQL 或“POST 已写入但响应丢失”已验证。
 
-## 3. 最新工作成果（2026-10-27—10-28）
+## 2026-10-29 新增实测证据
 
-### 3.1 核心并发与跨数据库兼容
+- Docker build、非 root 配置、依赖一致性和导入检查通过；TestClient 的 `/health` 返回 HTTP 200。尚未做实际 Uvicorn 对外网络服务验收。
+- MySQL **8.0.46**：PyMySQL 和应用会话均连接成功；实际创建 **11 张 InnoDB 表**，四个身份/哈希字段实际 `utf8mb4_bin` 检查通过。
+- 三项 MySQL 并发测试：推荐 **201+409**、首次结果 **201+409**、修订 **200+409**；修订 V2、历史 1、归档 2、爱情银行 0。复跑脚本实际执行 1+2 项测试，均 OK。
+- 临时库逻辑备份恢复到同实例独立库；结构/数据稳定导出 SHA-256 一致；恢复后应用 ORM 读取通过。不是持久备份或异机容灾。
+- `users` 两个身份字段大小写区分及唯一约束；认证会话 token 唯一、用户外键和过期时间 CHECK；情侣双方外键、状态和健康分数；邀请哈希唯一、状态及两个用户外键；决策四项 CHECK 和三个外键；评价 `(case_id,user_id)` 联合主键均完成所列样例验证。
+- 约束测试使用专用 `btwn_test_constraints`，每次事务回滚后以新会话确认涉及表为空。外键清单共 21 条字段引用，仅上述部分已做负向测试。
+- 最新**完整**后端回归仍是 **2026-10-28 的 223/223 OK（49.109 秒）**，今天未在 MySQL 上重跑全套，不把手动测试项追加到 223 中。
+- 本轮验证未改业务代码、真实 SQLite、Alembic 锁，未部署、提交或推送。此次收尾仅更新文档。
 
-1. 修订 V1→V2 的并发问题曾从 HTTP **200+500** 被复现；通过数据库 CAS 保护修复为 **200+409**，相同版本只允许一条修订成功。
-2. 专项测试确认：V2、修订历史 1 条、旧评价归档 2 条、爱情银行新增 0 条。推荐并发、首次结果提交并发分别为 **201+409**。
-3. `backend/app/api/decisions.py` 移除 MySQL 不兼容的 `.nulls_last()`；SQLite 使用 `rowid` 历史 tie-breaker，MySQL 使用 UUID 稳定 tie-breaker，**UUID 不代表原始插入顺序**。
-4. `User` 九处原无长度字段的 MySQL 方言类型变体保留了 SQLite 原始 `VARCHAR` 定义；另有四个身份/哈希字段为 MySQL 显式 `utf8mb4_bin`，SQLite 类型不变：`users.wechat_openid`、`users.invite_code`、`auth_sessions.token_hash`、`couple_invites.code_hash`。
+## 已设计、已实现与仍需设计
 
-### 3.2 MySQL/容器本地准备（Step 6.80.60）
+| 领域 | 已形成的设计/实现 | 尚需设计或验收 |
+|---|---|---|
+| 产品语义 | A/B 为成员角色；独立方案；关键词加权建议仅持久化一次；completed 只表示已上报；双方认可且无异议才共同确认 | 弱网与异常反馈体验、发布前产品边界审查 |
+| 修订与爱情银行 | 异议后原上报人按版本修订；CAS、旧评价归档、确认重置；当前有效共同确认只计一次 | 多实例、失败重试、真实网络中响应丢失 |
+| 私密反馈与安全 | 私人评分仅本人可见、不参与推荐权重；风险场景走 safety_support；已有鉴权回归 | 全端点权限审计、注销解绑、数据保留/导出/删除、用户告知与平台配置 |
+| 数据兼容 | SQLite 保留原类型；MySQL 方言类型和四个身份字段二进制排序；独立目标 URL 守卫 | 不用 UUID 冒充历史顺序；从只读 SQLite 副本保全 rowid，设计稳定顺序与校验清单 |
+| 数据库迁移 | 独立 MySQL Alembic 目录及禁止执行的安全锁已实现 | 没有迁移版本；需设计初始/增量迁移、失败恢复、审批点；测试 create_all 不是迁移 |
+| 容器/架构 | Python 3.13 slim、非 root、环境变量端口；微信云托管 FastAPI + Serverless MySQL 8.0 是当前候选 | 地域、主体和服务准入仍待核验；网络、凭证、预算、运维、生产容量和部署方案待落实 |
+| 备份恢复 | 开发 SQLite 有历史隔离恢复记录；本轮临时 MySQL 同实例导出/恢复已验证 | 持久备份位置、加密、保留、独立实例恢复、RPO/RTO 实测；没有生产容灾验收 |
+| V2 产品 | 猫咪法庭、挑战、情侣空间、照片墙、会员/买断等为想法 | 单独产品/隐私/支付/存储设计；不纳入 V1 工时或已实现功能 |
 
-- 最终 ORM MySQL 方言 **11/11 张表、2 个索引**完成静态 DDL 编译；四处身份字段检查 **4/4 PASS**。这是**静态编译**，不是实库建表。
-- 新建 `backend/requirements-mysql.txt`（PyMySQL/cryptography）、`backend/Dockerfile`（Python 3.13 slim、非 root 运行）、`backend/.dockerignore`、`backend/.env.example`；已做文本静态审查，**尚未实际 Docker build**。
-- 新建独立 `backend/alembic-mysql.ini`、`backend/migrations_mysql/env.py`、`target_guard.py`、`README.md`、`versions/.gitkeep`。
-- `env.py` **主动抛出 RuntimeError 阻止所有 MySQL Alembic 执行**；已验证通过 Alembic 的 `current` 入口确实触发安全锁。版本目录仍无迁移脚本，禁止尝试升级实库。
-- `target_guard.py` 对驱动、主机、目标库、字符集等做**离线 URL 格式检查**；正式测试 `backend/tests/test_mysql_target_guard.py` **7/7 OK**。该模块不负责授权或建立连接。
-- **最终全量后端回归：223/223 OK，49.109s，退出码 0**（2026-10-28）。原 216 测试加新增 7 测试。Starlette/httpx 弃用警告不影响本次结果。
-
-### 3.3 图标与品牌文件（已纳入仓库）
-
-- 压缩图标 `frontend/src/assets/Designer_6_40-50KB.png` 已纳入 GitHub 仓库；文件为 **384×384 PNG、49,723 字节（约 48.6 KiB）**。
-- 仓库同时保留原始大图 `Designer (6).png`、`CoupleJudge_50KB.png` 和 `couplejudge-logo.png`。压缩 PNG 的提交状态已确认，但微信小程序是否实际调用该资源尚待核查。
-- 本 README 当前引用 `Designer_6_40-50KB.png`，该文件已存在于仓库中。仍需单独检查微信小程序内的 Logo 引用、清晰度和显示效果。
+历史 `docs/deployment/BTWN_Step6_80_58_Production_Architecture_Plan.md` 中 PostgreSQL/地域内容为旧候选草案，不是当前执行指令；生产候选以较新的交接和个人主体架构评审为准。最终架构尚未批准上线，涉及平台或法律要求须实施前核验，不能引用历史文档替代核验。
 
 ## 4. 技术架构与数据保护
 
@@ -68,9 +70,9 @@
 | 本地数据库 | SQLite `backend/instance/couplejudge_dev.sqlite3`，**有历史测试数据，不可随意覆盖/重置/迁移** |
 | 生产候选 | 微信云托管 FastAPI 容器 + Serverless MySQL 8.0，**尚未创建生产资源** |
 | Windows 根目录 | `E:\Code\Unity Hub\Code\CoupleJudge` |
-| 私有仓库 | `ccczzzh/CoupleJudge`；本地 `main` 于 2026-10-29 同步至 `648201f`；文档整理分支为 `docs/refresh-status-20261029` |
+| 私有仓库 | `ccczzzh/CoupleJudge`；本次编辑前为 `main` / `f50a6b5`，工作区干净；未重新 fetch |
 
-2026-10-26 曾通过 SQLite backup API 在仓库外 `CoupleJudge_local_archive/database_backups/` 创建备份，并在仓库外隔离副本验证恢复、`integrity_check`、外键及行数；备份当时为 12 表、74 行、167,936 字节。**这是当日快照数据，不代表 10 月 28 日实时状态。** MySQL 需要重新设计并验证备份与恢复。
+2026-10-26 曾通过 SQLite backup API 在仓库外 `CoupleJudge_local_archive/database_backups/` 创建备份，并在仓库外隔离副本验证恢复、`integrity_check`、外键及行数；备份当时为 12 表、74 行、167,936 字节。**这是当日快照数据，不代表 10 月 28 日实时状态。** 本轮临时 MySQL 同实例恢复已通过；生产持久备份和独立实例恢复仍待设计验证。
 
 ### 4.1 本地开发指令
 
@@ -116,47 +118,47 @@ cd "E:\Code\Unity Hub\Code\CoupleJudge\backend"
 
 以**本机源代码与 OpenAPI** 为权威定义，上表为功能摘要。
 
-## 6. Git 工作区快照与提交安全
+## 进度与剩余工时估算
 
-2026-10-28 的 Git 暂存历史记录如下，共 **13 项变更（10 A + 3 M）**。这些文件随后已进入 `fa66d8d` 提交：
+**V1.0 整体主观完成度约 80%–83%（沟通中值约 82%）**；沿用本次会话估算，不因后续逐字段验证上调。不是测试覆盖率、已消耗工时比例或上线资格。没有累计工时台账，无法给出精确完成百分比。今天约定的本地验证及追加项目已完成，但整个 Step 6.80.60 和生产验收尚未完成。
 
-```text
-A  backend/.dockerignore
-A  backend/.env.example
-A  backend/Dockerfile
-A  backend/alembic-mysql.ini
-M  backend/app/models/auth_session.py
-M  backend/app/models/couple_invite.py
-M  backend/app/models/user.py
-A  backend/migrations_mysql/README.md
-A  backend/migrations_mysql/env.py
-A  backend/migrations_mysql/target_guard.py
-A  backend/migrations_mysql/versions/.gitkeep
-A  backend/requirements-mysql.txt
-A  backend/tests/test_mysql_target_guard.py
-```
+以一名熟悉项目的开发者使用 AI 辅助、保持 V1 范围、无重大架构返工为前提，按以下尚未完成的工作估算有效工程工时（包含设计、实现、调试与验证）：
 
-**2026-10-29 后续核验：**`git show --format= --name-status fa66d8d -- backend` 已确认上述全部 13 项变更。此前记录的 `behind 3` 已过时；本地 `main` 已快进至 `648201f`，并与当时获取的远端跟踪分支一致。
+| 剩余工作包 | 需要设计/实施的内容与完成条件 | 工时 |
+|---|---|---:|
+| 测试工程化与数据库兼容 | 将手动约束/恢复检查整理为可复跑测试；剩余表约束、字符集、时区、权限和回归差异有证据 | 8–14 |
+| 独立迁移链与历史数据 | MySQL Alembic 初始及增量方案、目标防护、rowid 顺序映射、脱敏副本演练、失败恢复及核对 | 14–24 |
+| 容器与云测试环境 | 真实 Uvicorn 网络启动、PORT/故障、版本固定、最小权限与密钥注入、网络和测试部署 | 12–20 |
+| 并发与运维可靠性 | 多 worker/多实例、死锁与安全重试、Serverless 重连、持久备份和独立实例恢复、监控回滚 | 12–20 |
+| 隐私与账户生命周期 | 注销解绑、数据归属/导出/删除、保留期限、授权边界、隐私提示及安全回归 | 16–28 |
+| 前端与双机体验 | POST 已落库但响应丢失、弱网/重复操作、跨端会话、图标、输入边界、完整双机流程 | 10–18 |
+| 发布准备与缺陷修复 | 平台资料和配置核对、发布清单、灰度/回滚演练、最终回归及文档 | 10–16 |
+| **小计** | 七个工作包，不含未来 V2 功能 | **82–140** |
+| 风险预留 | 环境配置、兼容问题和返工，避免视为固定交付承诺 | **20–35** |
+| **规划总量** | 约 **100–175 小时**（精确加总为 102–175） | **102–175** |
 
-新压缩 PNG 现已纳入版本管理，README 也已引用该资源。是否在微信小程序实际使用，仍需要检查前端资源引用与真机显示。
+每日有效投入 3 小时约需 34–59 个开发日；每日 6 小时约需 17–30 个开发日。备案/平台审核、用户提供资料、云服务开通等待及外部法律专业审查不计入工程工时，可能延长日历周期。未知缺陷或新增功能可能突破上限。完成迁移方案和首轮云测试后应重新估算；82% 不能用于反推剩余小时。
 
-禁止提交：`backend/.env`、`frontend/.env.development`、微信密钥、Token、真实情侣私密内容、`backend/instance/`、SQLite/WAL/SHM/备份、`.venv/`、前端构建产物、日志。**禁止**无备份的 `reset --hard`、未经审查的 `pull` 或未经授权的 `push`。
+## 发布状态与保护
 
-## 7. 微信备案与上线状态
+小程序名称、头像、简介和工具→备忘录类目据此前交接已通过；备案此前缺有效身份证照片，本轮未查询后台，不宣称备案或审核完成。正式 MySQL 迁移、云资源、网络/密钥/监控、隐私生命周期、双机与丢失响应验收仍是发布阻断。
 
-- 微信小程序名称、头像、简介、工具→备忘录主类目已通过此前审批，AppID 曾与本地配置比对。
-- **微信小程序备案未完成**：此前仍缺有效中国身份证照片；不得将主体资料审批当作备案批准。
-- 生产 MySQL 迁移、容器镜像构建、云托管部署、HTTPS/合法域名或云调用、备份恢复、隐私删除/解绑和最终双机验收均有发布阻断项。
-- 截至本快照，**无实际生产 MySQL 验收证据、无 Docker 镜像构建证据、无云环境创建证据**。
+保留真实 SQLite、其历史和备份；不提交 `.env`、密钥、Token、真实私密内容、数据库、原始日志或前端构建产物。原 13 项后端改动已在历史提交 `fa66d8d` 核验，不重复提交。旧交接只作历史记录。
 
-## 8. 下一次继续开发
+压缩 Logo `Designer_6_40-50KB.png` 已被 README 引用且在仓库内，真机实际引用和效果仍需确认。保留现有开发指令和 API 摘要，运行测试须确认隔离环境。
 
-继续停留在 **Step 6.80.60**，遵循“一次一个 PowerShell 命令 → 用户回传结果 → 验证后下一步”。2026-10-29 已完成此前 13 项后端文件的 Git 提交核验和主分支同步；当前进行正式文档整理。
+## 下一次接续与边界
+
+1. 先查看 Git 状态，识别本次未提交的文档；不要重复历史 13 文件提交，不自动 Commit/Push。
+2. 若继续数据库检查，再查看容器状态。原 `btwn-mysql-test` 最后一次观察仍运行；数据目录是 tmpfs，关机/停止后可能丢失，不默认现场仍存在。
+3. 下一个未完成的小项：`outcome_reviews` 的 confirmation/score/would_repeat CHECK 及两个外键；当前只验证了联合主键。不要重跑已完成的同项测试来堆进度。
+4. 更优先的工程整理是将手动约束/恢复检查纳入可重复测试，再审查迁移方案与历史顺序设计；不得仅因测试通过而解锁 Alembic。
+5. 今天已经结束，不自动开启下一轮开发、不创建付费资源；用户明确继续后仍按一次一条 PowerShell 命令等待输出。
+
+下次第一条只读命令：
 
 ```powershell
 git -C "E:\Code\Unity Hub\Code\CoupleJudge" status --short --branch --untracked-files=all
 ```
 
-下一阶段优先处理真实 MySQL 隔离验证方案、数据迁移设计及 Docker 构建验收。上述事项尚未执行，不解除 MySQL Alembic 安全锁，不修改真实开发数据库，不提前进入 Step 6.80.61。
-
-**任务清单：**[`TODOLIST.md`](./TODOLIST.md) · **最新交接：**[`docs/CoupleJudge_DEV_HANDOFF_20261028.md`](./docs/CoupleJudge_DEV_HANDOFF_20261028.md) · **旧交接存档：**`docs/CoupleJudge_DEV_HANDOFF_20261027.md`
+[待办清单](./TODOLIST.md) · [最新交接与详细验收](./docs/CoupleJudge_DEV_HANDOFF_20261029.md)
