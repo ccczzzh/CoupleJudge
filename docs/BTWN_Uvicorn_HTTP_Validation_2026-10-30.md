@@ -22,6 +22,10 @@ Status: Basic isolated HTTP smoke tests passed.
 - Registered API paths: 22
 - Unauthenticated GET /api/v1/couples/me: HTTP 401
 - Missing database URL: dependency raises HTTPException 503
+- Missing database URL via real HTTP POST: /api/v1/auth/wechat/login returned 503.
+- HTTP 503 response detail: database connection not configured.
+- Uvicorn access log recorded POST /api/v1/auth/wechat/login with 503 Service Unavailable.
+- HTTP 503 temporary container removed; btwn-mysql-test remained running.
 - Custom PORT=8765: HTTP GET /health returned 200
 - Invalid PORT=invalid-port: rejected with a clear Uvicorn error.
 - Invalid PORT process exit code: 2 (non-zero).
@@ -32,8 +36,10 @@ Status: Basic isolated HTTP smoke tests passed.
 
 ## Scope and Limitations
 
-The database 503 check was a direct dependency test,
-not an actual HTTP endpoint response.
+The missing database URL was verified both at dependency level
+and through a real HTTP POST returning 503.
+This does not establish full WeChat login behavior or prove
+whether the external exchange function was invoked.
 
 Invalid PORT startup failure was validated (exit code 2).
 Other failure scenarios, business endpoint functionality,
