@@ -19,6 +19,23 @@
 - [x] 交接文档提交：2780624。
 - [x] GitHub 远程测试分支已确认包含提交 2780624。
 
+### Uvicorn HTTP 基础验收（2026-10-30）
+
+- [x] Docker 非 root、只读文件系统及无外部网络的隔离运行。
+- [x] Uvicorn 默认 PORT=8000 启动并通过 HTTP /health 200。
+- [x] 自定义 PORT=8765 启动并通过 HTTP /health 200。
+- [x] /openapi.json 返回 HTTP 200，注册 22 个 API 路径。
+- [x] 未登录访问 /api/v1/couples/me 返回 HTTP 401。
+- [x] 未配置数据库 URL 时，数据库依赖抛出 HTTP 503。
+- [x] Uvicorn 正常启动和 HTTP 访问日志验证通过。
+- [x] 两个临时容器清理完成，原 MySQL 测试容器保持运行。
+
+注意：HTTP 503 是依赖函数测试，不是实际 HTTP 端点测试。
+正常启动和访问日志已验证；故障注入及异常日志仍待测试。
+原有复合待办项因此不整体勾选。
+
+详细证据：docs/BTWN_Uvicorn_HTTP_Validation_2026-10-30.md
+
 ### 仍未完成
 
 - [ ] 手动备份恢复探针的完整工程化与持久恢复测试。

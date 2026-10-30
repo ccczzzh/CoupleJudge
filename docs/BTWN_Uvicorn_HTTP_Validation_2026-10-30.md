@@ -1,0 +1,47 @@
+# BTWN Uvicorn HTTP Validation — 2026-10-30
+
+Project: CoupleJudge / BTWN
+Stage: Step 6.80.60
+Status: Basic isolated HTTP smoke tests passed.
+
+## Environment
+
+- Image: couplejudge-backend:local
+- Image SHA256: ad2c9a4318cc9e6f1bc3645bee1e1dc1125a3c238cdd04d746f11787f2935413
+- Runtime user: appuser
+- Network: none
+- Filesystem: read-only, with isolated /tmp
+- Database URL: explicitly empty
+- No host ports published
+
+## Verified Results
+
+- Uvicorn startup on default port 8000: PASS
+- HTTP GET /health on port 8000: 200 OK
+- HTTP GET /openapi.json: 200 OK
+- Registered API paths: 22
+- Unauthenticated GET /api/v1/couples/me: HTTP 401
+- Missing database URL: dependency raises HTTPException 503
+- Custom PORT=8765: HTTP GET /health returned 200
+- Uvicorn startup and HTTP access logs: observed
+- Both temporary Uvicorn containers: stopped and removed
+- Existing btwn-mysql-test container: still running
+
+## Scope and Limitations
+
+The database 503 check was a direct dependency test,
+not an actual HTTP endpoint response.
+
+Business endpoints, full authorization, fault injection,
+multi-worker reliability, database migrations and cloud
+deployment have not been validated by this smoke test.
+
+Historical full backend regression: 223/223 passed on
+2026-10-28; not rerun in this round.
+
+## Safety
+
+Real SQLite was not mounted into these test containers.
+The MySQL Alembic safety lock remains unchanged.
+No database migration or production deployment was executed.
+The development stage remains Step 6.80.60.
