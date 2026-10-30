@@ -23,6 +23,9 @@ Status: Basic isolated HTTP smoke tests passed.
 - Unauthenticated GET /api/v1/couples/me: HTTP 401
 - Missing database URL: dependency raises HTTPException 503
 - Custom PORT=8765: HTTP GET /health returned 200
+- Invalid PORT=invalid-port: rejected with a clear Uvicorn error.
+- Invalid PORT process exit code: 2 (non-zero).
+- Failed test container used --rm; btwn-mysql-test remained running.
 - Uvicorn startup and HTTP access logs: observed
 - Both temporary Uvicorn containers: stopped and removed
 - Existing btwn-mysql-test container: still running
@@ -32,9 +35,10 @@ Status: Basic isolated HTTP smoke tests passed.
 The database 503 check was a direct dependency test,
 not an actual HTTP endpoint response.
 
-Business endpoints, full authorization, fault injection,
-multi-worker reliability, database migrations and cloud
-deployment have not been validated by this smoke test.
+Invalid PORT startup failure was validated (exit code 2).
+Other failure scenarios, business endpoint functionality,
+comprehensive authorization, multi-worker reliability,
+database migrations and cloud deployment remain unvalidated.
 
 Historical full backend regression: 223/223 passed on
 2026-10-28; not rerun in this round.
