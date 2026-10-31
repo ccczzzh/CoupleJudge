@@ -314,5 +314,274 @@ class TestHttpIdor(unittest.TestCase):
                 self.assert_status(self.client.get(path), 401)
 
 
+
+    def _report_legacy_feedback(self, reporter):
+        with self.session_factory.begin() as db:
+            row = Decision(
+                couple_id=self.couple_one_id,
+                created_by=self.user_ids['A'],
+                title='Legacy feedback privacy regression',
+                option_a='Walk', reason_a='Exercise',
+                option_b='Movie', reason_b='Rest',
+                invitation_status='accepted', status='created',
+                outcome_submitted=False,
+            )
+            db.add(row)
+            db.flush()
+            case_id = row.case_id
+        private = dict(satisfaction_score=5, would_repeat='yes', resolved=True)
+        if reporter == 'B':
+            private = dict(satisfaction_score=1, would_repeat='no', resolved=False)
+        path = f'/api/v1/decisions/{case_id}/outcome'
+        response = self.client.post(
+            path, headers=self.headers(reporter),
+            json=dict(final_choice='option_a', **private),
+        )
+        self.assert_status(response, 201)
+        for key, value in private.items():
+            self.assertEqual(response.json()[key], value)
+        return case_id, path, private
+
+    def test_legacy_outcome_feedback_visible_only_to_reporter(self):
+        for reporter, partner in [('A', 'B'), ('B', 'A')]:
+            with self.subTest(reporter=reporter):
+                case_id, path, private = self._report_legacy_feedback(reporter)
+                with self.session_factory() as db:
+                    row = db.get(Decision, case_id)
+                    before = {c.name: getattr(row, c.name) for c in Decision.__table__.columns}
+                own = self.get_as(reporter, path)
+                other = self.get_as(partner, path)
+                self.assert_status(own, 200)
+                self.assert_status(other, 200)
+                self.assertEqual(set(own.json()), set(other.json()))
+                for key, value in own.json().items():
+                    if key in private:
+                        self.assertEqual(value, private[key])
+                        self.assertIsNone(other.json()[key])
+                    else:
+                        self.assertEqual(value, other.json()[key])
+                self.assert_status(self.get_as('C', path), 404)
+                self.assert_status(self.client.get(path), 401)
+                with self.session_factory() as db:
+                    row = db.get(Decision, case_id)
+                    after = {c.name: getattr(row, c.name) for c in Decision.__table__.columns}
+                    self.assertEqual(before, after, 'GET must preserve stored legacy feedback')
+
+    def test_legacy_outcome_and_personal_review_feedback_stay_separate(self):
+        case_id, path, legacy = self._report_legacy_feedback('A')
+        feedback = {
+            'A': dict(satisfaction_score=2, would_repeat='maybe', resolved=False),
+            'B': dict(satisfaction_score=4, would_repeat='no', resolved=True),
+        }
+        for actor, payload in feedback.items():
+            response = self.client.post(
+                path + '/feedback', headers=self.headers(actor), json=payload,
+            )
+            self.assert_status(response, 201)
+        for actor, payload in feedback.items():
+            review = self.get_as(actor, path + '/reviews')
+            self.assert_status(review, 200)
+            for key, value in payload.items():
+                self.assertEqual(review.json()['my_feedback'][key], value)
+            outcome = self.get_as(actor, path)
+            self.assert_status(outcome, 200)
+            for key, value in legacy.items():
+                self.assertEqual(outcome.json()[key], value if actor == 'A' else None)
+        self.assert_status(self.get_as('C', path + '/reviews'), 404)
+        with self.session_factory() as db:
+            row = db.get(Decision, case_id)
+            for key, value in legacy.items():
+                self.assertEqual(getattr(row, key), value)
+
+    def test_revision_response_clears_legacy_feedback_without_losing_history(self):
+        from app.models import OutcomeRevision
+        case_id, path, legacy = self._report_legacy_feedback('A')
+        disputed = self.client.post(
+            path + '/confirmation', headers=self.headers('B'),
+            json={'confirmation': 'disputed'},
+        )
+        self.assert_status(disputed, 201)
+        payload = dict(expected_revision=1, final_choice='option_b', reason='Changed plan')
+        denied = self.client.post(path + '/revision', headers=self.headers('B'), json=payload)
+        self.assert_status(denied, 409)
+        response = self.client.post(path + '/revision', headers=self.headers('A'), json=payload)
+        self.assert_status(response, 200)
+        self.assertEqual(response.json()['outcome_revision'], 2)
+        for key in legacy:
+            self.assertIsNone(response.json()[key])
+        for actor in ('A', 'B'):
+            result = self.get_as(actor, path)
+            self.assert_status(result, 200)
+            self.assertEqual(result.json()['final_choice'], 'option_b')
+            for key in legacy:
+                self.assertIsNone(result.json()[key])
+        self.assert_status(self.get_as('C', path), 404)
+        with self.session_factory() as db:
+            history = db.query(OutcomeRevision).filter_by(case_id=case_id).one()
+            self.assertEqual(history.old_reporter_score, legacy['satisfaction_score'])
+            self.assertEqual(history.old_reporter_repeat, legacy['would_repeat'])
+            self.assertEqual(history.old_reporter_resolved, legacy['resolved'])
+
+
+
+
+    def _assert_invalid_session_cannot_read_or_submit(self, state):
+        with self.session_factory.begin() as db:
+            row = Decision(
+                couple_id=self.couple_one_id, created_by=self.user_ids['A'],
+                title='Invalid session write regression',
+                option_a='Walk', reason_a='Exercise',
+                option_b='Movie', reason_b='Rest',
+                invitation_status='accepted', status='created',
+                outcome_submitted=False,
+            )
+            db.add(row)
+            db.flush()
+            case_id = row.case_id
+        path = f'/api/v1/decisions/{case_id}'
+        self.assert_status(self.get_as('A', path), 200)
+        digest = sha256(self.tokens['A'].encode('ascii')).hexdigest()
+        with self.session_factory.begin() as db:
+            session = db.scalar(select(AuthSession).where(AuthSession.token_hash == digest))
+            original = (session.created_at, session.expires_at, session.revoked_at)
+            now = datetime.now(timezone.utc).replace(tzinfo=None)
+            if state == 'expired':
+                session.created_at = now - timedelta(days=2)
+                session.expires_at = now - timedelta(days=1)
+            elif state == 'revoked':
+                session.revoked_at = now
+            else:
+                self.fail('Unknown session state')
+
+        def snapshot():
+            with self.engine.connect() as conn:
+                return {
+                    table.name: sorted(repr(tuple(row)) for row in conn.execute(select(table)))
+                    for table in Base.metadata.sorted_tables
+                }
+
+        before = snapshot()
+        try:
+            requests = [
+                ('get', path, {}),
+                ('post', path + '/outcome', {'json': {'final_choice': 'option_a'}}),
+            ]
+            for method, target, kwargs in requests:
+                with self.subTest(state=state, method=method):
+                    response = getattr(self.client, method)(
+                        target, headers=self.headers('A'), **kwargs,
+                    )
+                    self.assert_status(response, 401)
+                    self.assertEqual(response.headers.get('www-authenticate'), 'Bearer')
+                    self.assertNotIn('Invalid session write regression', response.text)
+                    self.assertEqual(snapshot(), before, 'Rejected requests must not mutate any table')
+        finally:
+            with self.session_factory.begin() as db:
+                session = db.scalar(select(AuthSession).where(AuthSession.token_hash == digest))
+                session.created_at, session.expires_at, session.revoked_at = original
+
+        # Restoring only the session must make the same valid request succeed.
+        self.assert_status(self.get_as('A', path), 200)
+        accepted = self.client.post(
+            path + '/outcome', headers=self.headers('A'), json={'final_choice': 'option_a'},
+        )
+        self.assert_status(accepted, 201)
+        with self.session_factory() as db:
+            row = db.get(Decision, case_id)
+            self.assertTrue(row.outcome_submitted)
+            self.assertEqual(row.outcome_reported_by, self.user_ids['A'])
+
+    def test_expired_session_cannot_read_or_submit_outcome(self):
+        self._assert_invalid_session_cannot_read_or_submit('expired')
+
+    def test_revoked_session_cannot_read_or_submit_outcome(self):
+        self._assert_invalid_session_cannot_read_or_submit('revoked')
+
+
+
+
+    def _permission_db_snapshot(self):
+        with self.engine.connect() as conn:
+            return {
+                table.name: sorted(repr(tuple(row)) for row in conn.execute(select(table)))
+                for table in Base.metadata.sorted_tables
+            }
+
+    def test_constraints_real_bearer_blocks_foreign_couple_and_preserves_sides(self):
+        path = f'/api/v1/decisions/{self.pending_id}/constraints'
+        for actor, amount in [('A', 1000), ('B', 2000)]:
+            response = self.client.patch(
+                path, headers=self.headers(actor),
+                json={'budget_max_minor': amount, 'currency': 'CNY'},
+            )
+            self.assert_status(response, 200)
+            self.assertEqual(response.json()['side'], actor)
+            self.assertEqual(response.json()['submitted_by'], str(self.user_ids[actor]))
+
+        before = self._permission_db_snapshot()
+        for outsider in ('C', 'D'):
+            for method, kwargs in [
+                ('get', {}),
+                ('patch', {'json': {'budget_max_minor': 3000, 'currency': 'CNY'}}),
+            ]:
+                with self.subTest(actor=outsider, method=method):
+                    response = getattr(self.client, method)(
+                        path, headers=self.headers(outsider), **kwargs,
+                    )
+                    self.assert_status(response, 404)
+                    self.assertNotIn(str(self.pending_id), response.text)
+                    self.assertEqual(self._permission_db_snapshot(), before)
+
+        changed = self.client.patch(
+            path, headers=self.headers('A'),
+            json={'budget_max_minor': 1500, 'currency': 'CNY'},
+        )
+        self.assert_status(changed, 200)
+        for actor in ('A', 'B'):
+            overview = self.get_as(actor, path)
+            self.assert_status(overview, 200)
+            self.assertEqual(overview.json()['partner_a']['budget_max_minor'], 1500)
+            self.assertEqual(overview.json()['partner_b']['budget_max_minor'], 2000)
+            self.assertEqual(overview.json()['partner_a']['submitted_by'], str(self.user_ids['A']))
+            self.assertEqual(overview.json()['partner_b']['submitted_by'], str(self.user_ids['B']))
+
+    def test_revision_real_bearer_blocks_foreign_couple_without_mutations(self):
+        from app.models import OutcomeRevision
+        case_id, path, _ = self._report_legacy_feedback('A')
+        disputed = self.client.post(
+            path + '/confirmation', headers=self.headers('B'),
+            json={'confirmation': 'disputed'},
+        )
+        self.assert_status(disputed, 201)
+        payload = dict(expected_revision=1, final_choice='option_b', reason='Valid correction')
+        before = self._permission_db_snapshot()
+        for actor, status in [('C', 404), ('D', 404), ('B', 409)]:
+            with self.subTest(actor=actor):
+                response = self.client.post(
+                    path + '/revision', headers=self.headers(actor), json=payload,
+                )
+                self.assert_status(response, status)
+                if status == 404:
+                    self.assertNotIn(str(case_id), response.text)
+                self.assertEqual(self._permission_db_snapshot(), before)
+
+        accepted = self.client.post(
+            path + '/revision', headers=self.headers('A'), json=payload,
+        )
+        self.assert_status(accepted, 200)
+        self.assertEqual(accepted.json()['outcome_revision'], 2)
+        with self.session_factory() as db:
+            history = db.query(OutcomeRevision).filter_by(case_id=case_id).one()
+            self.assertEqual(history.revised_by, self.user_ids['A'])
+            self.assertEqual(history.revision, 2)
+        after = self._permission_db_snapshot()
+        stale = self.client.post(
+            path + '/revision', headers=self.headers('A'), json=payload,
+        )
+        self.assert_status(stale, 409)
+        self.assertEqual(self._permission_db_snapshot(), after)
+
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -21,7 +21,7 @@ def revise_outcome(
     try:
         with db.begin():
             decision = revise_disputed_outcome(db, case_id=case_id, actor=actor, data=payload)
-            response = _result(decision, db)
+            response = _result(decision, db, actor=actor)
         return response
     except LookupError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
