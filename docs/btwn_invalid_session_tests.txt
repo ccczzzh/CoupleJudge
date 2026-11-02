@@ -1,0 +1,73 @@
+
+    def _assert_invalid_session_cannot_read_or_submit(self, state):
+        with self.session_factory.begin() as db:
+            row = Decision(
+                couple_id=self.couple_one_id, created_by=self.user_ids['A'],
+                title='Invalid session write regression',
+                option_a='Walk', reason_a='Exercise',
+                option_b='Movie', reason_b='Rest',
+                invitation_status='accepted', status='created',
+                outcome_submitted=False,
+            )
+            db.add(row)
+            db.flush()
+            case_id = row.case_id
+        path = f'/api/v1/decisions/{case_id}'
+        self.assert_status(self.get_as('A', path), 200)
+        digest = sha256(self.tokens['A'].encode('ascii')).hexdigest()
+        with self.session_factory.begin() as db:
+            session = db.scalar(select(AuthSession).where(AuthSession.token_hash == digest))
+            original = (session.created_at, session.expires_at, session.revoked_at)
+            now = datetime.now(timezone.utc).replace(tzinfo=None)
+            if state == 'expired':
+                session.created_at = now - timedelta(days=2)
+                session.expires_at = now - timedelta(days=1)
+            elif state == 'revoked':
+                session.revoked_at = now
+            else:
+                self.fail('Unknown session state')
+
+        def snapshot():
+            with self.engine.connect() as conn:
+                return {
+                    table.name: sorted(repr(tuple(row)) for row in conn.execute(select(table)))
+                    for table in Base.metadata.sorted_tables
+                }
+
+        before = snapshot()
+        try:
+            requests = [
+                ('get', path, {}),
+                ('post', path + '/outcome', {'json': {'final_choice': 'option_a'}}),
+            ]
+            for method, target, kwargs in requests:
+                with self.subTest(state=state, method=method):
+                    response = getattr(self.client, method)(
+                        target, headers=self.headers('A'), **kwargs,
+                    )
+                    self.assert_status(response, 401)
+                    self.assertEqual(response.headers.get('www-authenticate'), 'Bearer')
+                    self.assertNotIn('Invalid session write regression', response.text)
+                    self.assertEqual(snapshot(), before, 'Rejected requests must not mutate any table')
+        finally:
+            with self.session_factory.begin() as db:
+                session = db.scalar(select(AuthSession).where(AuthSession.token_hash == digest))
+                session.created_at, session.expires_at, session.revoked_at = original
+
+        # Restoring only the session must make the same valid request succeed.
+        self.assert_status(self.get_as('A', path), 200)
+        accepted = self.client.post(
+            path + '/outcome', headers=self.headers('A'), json={'final_choice': 'option_a'},
+        )
+        self.assert_status(accepted, 201)
+        with self.session_factory() as db:
+            row = db.get(Decision, case_id)
+            self.assertTrue(row.outcome_submitted)
+            self.assertEqual(row.outcome_reported_by, self.user_ids['A'])
+
+    def test_expired_session_cannot_read_or_submit_outcome(self):
+        self._assert_invalid_session_cannot_read_or_submit('expired')
+
+    def test_revoked_session_cannot_read_or_submit_outcome(self):
+        self._assert_invalid_session_cannot_read_or_submit('revoked')
+
