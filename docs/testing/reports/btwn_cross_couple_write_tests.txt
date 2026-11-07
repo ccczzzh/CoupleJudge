@@ -1,0 +1,82 @@
+
+    def _permission_db_snapshot(self):
+        with self.engine.connect() as conn:
+            return {
+                table.name: sorted(repr(tuple(row)) for row in conn.execute(select(table)))
+                for table in Base.metadata.sorted_tables
+            }
+
+    def test_constraints_real_bearer_blocks_foreign_couple_and_preserves_sides(self):
+        path = f'/api/v1/decisions/{self.pending_id}/constraints'
+        for actor, amount in [('A', 1000), ('B', 2000)]:
+            response = self.client.patch(
+                path, headers=self.headers(actor),
+                json={'budget_max_minor': amount, 'currency': 'CNY'},
+            )
+            self.assert_status(response, 200)
+            self.assertEqual(response.json()['side'], actor)
+            self.assertEqual(response.json()['submitted_by'], str(self.user_ids[actor]))
+
+        before = self._permission_db_snapshot()
+        for outsider in ('C', 'D'):
+            for method, kwargs in [
+                ('get', {}),
+                ('patch', {'json': {'budget_max_minor': 3000, 'currency': 'CNY'}}),
+            ]:
+                with self.subTest(actor=outsider, method=method):
+                    response = getattr(self.client, method)(
+                        path, headers=self.headers(outsider), **kwargs,
+                    )
+                    self.assert_status(response, 404)
+                    self.assertNotIn(str(self.pending_id), response.text)
+                    self.assertEqual(self._permission_db_snapshot(), before)
+
+        changed = self.client.patch(
+            path, headers=self.headers('A'),
+            json={'budget_max_minor': 1500, 'currency': 'CNY'},
+        )
+        self.assert_status(changed, 200)
+        for actor in ('A', 'B'):
+            overview = self.get_as(actor, path)
+            self.assert_status(overview, 200)
+            self.assertEqual(overview.json()['partner_a']['budget_max_minor'], 1500)
+            self.assertEqual(overview.json()['partner_b']['budget_max_minor'], 2000)
+            self.assertEqual(overview.json()['partner_a']['submitted_by'], str(self.user_ids['A']))
+            self.assertEqual(overview.json()['partner_b']['submitted_by'], str(self.user_ids['B']))
+
+    def test_revision_real_bearer_blocks_foreign_couple_without_mutations(self):
+        from app.models import OutcomeRevision
+        case_id, path, _ = self._report_legacy_feedback('A')
+        disputed = self.client.post(
+            path + '/confirmation', headers=self.headers('B'),
+            json={'confirmation': 'disputed'},
+        )
+        self.assert_status(disputed, 201)
+        payload = dict(expected_revision=1, final_choice='option_b', reason='Valid correction')
+        before = self._permission_db_snapshot()
+        for actor, status in [('C', 404), ('D', 404), ('B', 409)]:
+            with self.subTest(actor=actor):
+                response = self.client.post(
+                    path + '/revision', headers=self.headers(actor), json=payload,
+                )
+                self.assert_status(response, status)
+                if status == 404:
+                    self.assertNotIn(str(case_id), response.text)
+                self.assertEqual(self._permission_db_snapshot(), before)
+
+        accepted = self.client.post(
+            path + '/revision', headers=self.headers('A'), json=payload,
+        )
+        self.assert_status(accepted, 200)
+        self.assertEqual(accepted.json()['outcome_revision'], 2)
+        with self.session_factory() as db:
+            history = db.query(OutcomeRevision).filter_by(case_id=case_id).one()
+            self.assertEqual(history.revised_by, self.user_ids['A'])
+            self.assertEqual(history.revision, 2)
+        after = self._permission_db_snapshot()
+        stale = self.client.post(
+            path + '/revision', headers=self.headers('A'), json=payload,
+        )
+        self.assert_status(stale, 409)
+        self.assertEqual(self._permission_db_snapshot(), after)
+

@@ -1,0 +1,14 @@
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const source='E:/Code/Unity Hub/Code/CoupleJudge_BTWN_68061/frontend';
+const deps='E:/Code/Unity Hub/Code/CoupleJudge/frontend/node_modules';
+const dest=fs.mkdtempSync(path.join(process.cwd(),'btwn-session-build-'));
+for(const dir of ['src','config','types'])fs.cpSync(path.join(source,dir),path.join(dest,dir),{recursive:true,filter:p=>!p.endsWith('.bak')&&!p.endsWith('.bak1')});
+for(const file of ['package.json','babel.config.js','tsconfig.json'])fs.copyFileSync(path.join(source,file),path.join(dest,file));
+fs.symlinkSync(deps,path.join(dest,'node_modules'),'junction');
+fs.writeFileSync(path.join(dest,'project.config.json'),JSON.stringify({description:'BTWN isolated session validation',miniprogramRoot:'dist/',projectname:'btwn-session-isolated',appid:'touristappid',compileType:'miniprogram',setting:{urlCheck:false,es6:false,minified:false}},null,2));
+fs.writeFileSync('btwn-session-build-path.txt',dest);
+console.log('ISOLATED_BUILD:',dest);
+const log=fs.openSync(path.join(dest,'build.log'),'w');
+const result=cp.spawnSync(process.execPath,[path.join(deps,'@tarojs/cli/bin/taro'),'build','--type','weapp'],{cwd:dest,env:{...process.env,NODE_ENV:'development',TARO_APP_API_BASE_URL:'http://127.0.0.1:18765',BABEL_CACHE_PATH:path.join(dest,'babel-cache.json')},stdio:['ignore',log,log]});
+fs.closeSync(log);console.log('BUILD_EXIT:',result.status);if(result.error)console.log(result.error.message);
+console.log(fs.readFileSync(path.join(dest,'build.log'),'utf8').slice(-5500));process.exitCode=result.status??1;

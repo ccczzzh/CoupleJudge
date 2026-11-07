@@ -1,0 +1,7 @@
+# BTWN local-only build configuration and caches
+.env*
+project.private.config.json
+node_modules/
+.swc/
+
+build.log

@@ -1,0 +1,475 @@
+[91merror[0m[90m TS2688: [0mCannot find type definition file for 'sass'.
+  The file is in the program because:
+    Entry point for implicit type library 'sass'
+[96m../../CoupleJudge/frontend/node_modules/@types/react/index.d.ts[0m:[93m4361[0m:[93m14[0m - [91merror[0m[90m TS2300: [0mDuplicate identifier 'ElementType'.
+
+[7m4361[0m         type ElementType = string | React.JSXElementConstructor<any>;
+[7m    [0m [91m             ~~~~~~~~~~~[0m
+
+  [96mnode_modules/@types/react/index.d.ts[0m:[93m4361[0m:[93m14[0m
+    [7m4361[0m         type ElementType = string | React.JSXElementConstructor<any>;
+    [7m    [0m [96m             ~~~~~~~~~~~[0m
+    'ElementType' was also declared here.
+[96m../../CoupleJudge/frontend/node_modules/@types/react/index.d.ts[0m:[93m4375[0m:[93m14[0m - [91merror[0m[90m TS2300: [0mDuplicate identifier 'LibraryManagedAttributes'.
+
+[7m4375[0m         type LibraryManagedAttributes<C, P> = C extends
+[7m    [0m [91m             ~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  [96mnode_modules/@types/react/index.d.ts[0m:[93m4375[0m:[93m14[0m
+    [7m4375[0m         type LibraryManagedAttributes<C, P> = C extends
+    [7m    [0m [96m             ~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    'LibraryManagedAttributes' was also declared here.
+[96mconfig/index.ts[0m:[93m7[0m:[93m55[0m - [91merror[0m[90m TS6198: [0mAll destructured elements are unused.
+
+[7m7[0m export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
+[7m [0m [91m                                                      ~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/AnimationVideo.d.ts[0m:[93m41[0m:[93m15[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m41[0m   onStarted?: CommonEventFunction
+[7m  [0m [91m              ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/AnimationVideo.d.ts[0m:[93m45[0m:[93m13[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m45[0m   onEnded?: CommonEventFunction
+[7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/AnimationView.d.ts[0m:[93m31[0m:[93m13[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m31[0m   onEnded?: CommonEventFunction
+[7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/ArCamera.d.ts[0m:[93m23[0m:[93m13[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m23[0m   onError?: CommonEventFunction
+[7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/ArCamera.d.ts[0m:[93m27[0m:[93m12[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m27[0m   onLoad?: CommonEventFunction
+[7m  [0m [91m           ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/ArCamera.d.ts[0m:[93m31[0m:[93m15[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m31[0m   onMessage?: CommonEventFunction
+[7m  [0m [91m              ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/ArCamera.d.ts[0m:[93m35[0m:[93m16[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m35[0m   onScanCode?: CommonEventFunction
+[7m  [0m [91m               ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/AwemeData.d.ts[0m:[93m29[0m:[93m13[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m29[0m   onError?: CommonEventFunction
+[7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Button.d.ts[0m:[93m3[0m:[93m38[0m - [91merror[0m[90m TS2307: [0mCannot find module 'react-native' or its corresponding type declarations.
+
+[7m3[0m import { StyleProp, ViewStyle } from 'react-native'
+[7m [0m [91m                                     ~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/CommentDetail.d.ts[0m:[93m40[0m:[93m14[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m40[0m   onDelete?: CommonEventFunction
+[7m  [0m [91m             ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/CommentDetail.d.ts[0m:[93m44[0m:[93m13[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m44[0m   onReply?: CommonEventFunction
+[7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/CommentDetail.d.ts[0m:[93m46[0m:[93m1[0m - [91merror[0m[90m TS1046: [0mTop-level declarations in .d.ts files must start with either a 'declare' or 'export' modifier.
+
+[7m46[0m namespace CommentDetailProps {
+[7m  [0m [91m~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/CommentList.d.ts[0m:[93m52[0m:[93m20[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m52[0m   onClickComment?: CommonEventFunction
+[7m  [0m [91m                   ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/CommentList.d.ts[0m:[93m56[0m:[93m16[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m56[0m   onViewMore?: CommonEventFunction
+[7m  [0m [91m               ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/CommentList.d.ts[0m:[93m60[0m:[93m13[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m60[0m   onReply?: CommonEventFunction
+[7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/CommentList.d.ts[0m:[93m62[0m:[93m1[0m - [91merror[0m[90m TS1046: [0mTop-level declarations in .d.ts files must start with either a 'declare' or 'export' modifier.
+
+[7m62[0m namespace CommentListProps {
+[7m  [0m [91m~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/FollowSwan.d.ts[0m:[93m17[0m:[93m25[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m17[0m   onFavorStatusChange?: CommonEventFunction
+[7m  [0m [91m                        ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/InlinePaymentPanel.d.ts[0m:[93m37[0m:[93m22[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m37[0m   onGetPaymentInfo?: CommonEventFunction
+[7m  [0m [91m                     ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/InlinePaymentPanel.d.ts[0m:[93m41[0m:[93m13[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m41[0m   onError?: CommonEventFunction
+[7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Lifestyle.d.ts[0m:[93m15[0m:[93m14[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m15[0m   onFollow?: CommonEventFunction
+[7m  [0m [91m             ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Like.d.ts[0m:[93m56[0m:[93m13[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m56[0m   onError?: CommonEventFunction
+[7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Like.d.ts[0m:[93m60[0m:[93m15[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m60[0m   onSuccess?: CommonEventFunction
+[7m  [0m [91m              ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Like.d.ts[0m:[93m64[0m:[93m12[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m64[0m   onFail?: CommonEventFunction
+[7m  [0m [91m           ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Login.d.ts[0m:[93m28[0m:[93m22[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m28[0m   onGetPhoneNumber?: CommonEventFunction
+[7m  [0m [91m                     ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Login.d.ts[0m:[93m32[0m:[93m17[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m32[0m   onLoadError?: CommonEventFunction
+[7m  [0m [91m                ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Lottie.d.ts[0m:[93m65[0m:[93m17[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m65[0m   onDataReady?: CommonEventFunction
+[7m  [0m [91m                ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Lottie.d.ts[0m:[93m69[0m:[93m18[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m69[0m   onDataFailed?: CommonEventFunction
+[7m  [0m [91m                 ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Lottie.d.ts[0m:[93m73[0m:[93m22[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m73[0m   onAnimationStart?: CommonEventFunction
+[7m  [0m [91m                     ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Lottie.d.ts[0m:[93m77[0m:[93m20[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m77[0m   onAnimationEnd?: CommonEventFunction
+[7m  [0m [91m                   ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Lottie.d.ts[0m:[93m81[0m:[93m23[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m81[0m   onAnimationRepeat?: CommonEventFunction
+[7m  [0m [91m                      ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Lottie.d.ts[0m:[93m85[0m:[93m23[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m85[0m   onAnimationCancel?: CommonEventFunction
+[7m  [0m [91m                      ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Lottie.d.ts[0m:[93m89[0m:[93m21[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m89[0m   onDataLoadReady?: CommonEventFunction
+[7m  [0m [91m                    ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Picker.d.ts[0m:[93m2[0m:[93m49[0m - [91merror[0m[90m TS2307: [0mCannot find module 'react-native' or its corresponding type declarations.
+
+[7m2[0m import { StyleProp, TextStyle, ViewStyle } from 'react-native'
+[7m [0m [91m                                                ~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/RtcRoom.d.ts[0m:[93m76[0m:[93m19[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m76[0m   onStateChange?: CommonEventFunction
+[7m  [0m [91m                  ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/RtcRoom.d.ts[0m:[93m80[0m:[93m13[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m80[0m   onError?: CommonEventFunction
+[7m  [0m [91m            ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/StickyHeader.d.ts[0m:[93m21[0m:[93m24[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m21[0m   onStickOnTopChange?: CommonEventFunction
+[7m  [0m [91m                       ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Tabs.d.ts[0m:[93m42[0m:[93m17[0m - [91merror[0m[90m TS2304: [0mCannot find name 'CommonEventFunction'.
+
+[7m42[0m   onTabChange?: CommonEventFunction
+[7m  [0m [91m                ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Textarea.d.ts[0m:[93m20[0m:[93m3[0m - [91merror[0m[90m TS2300: [0mDuplicate identifier 'placeholderStyle'.
+
+[7m20[0m   placeholderStyle?: string
+[7m  [0m [91m  ~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/Textarea.d.ts[0m:[93m161[0m:[93m3[0m - [91merror[0m[90m TS2300: [0mDuplicate identifier 'placeholderStyle'.
+
+[7m161[0m   placeholderStyle?: string
+[7m   [0m [91m  ~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/components/types/View.d.ts[0m:[93m2[0m:[93m38[0m - [91merror[0m[90m TS2307: [0mCannot find module 'react-native' or its corresponding type declarations.
+
+[7m2[0m import { StyleProp, ViewStyle } from 'react-native'
+[7m [0m [91m                                     ~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/runtime/dist/dsl/instance.d.ts[0m:[93m1[0m:[93m27[0m - [91merror[0m[90m TS2307: [0mCannot find module '@vue/runtime-core' or its corresponding type declarations.
+
+[7m1[0m import { Component } from '@vue/runtime-core';
+[7m [0m [91m                          ~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/api/cloud/index.d.ts[0m:[93m500[0m:[93m73[0m - [91merror[0m[90m TS2344: [0mType 'P' does not satisfy the constraint 'string | ArrayBuffer | IAnyObject'.
+  Type 'P' is not assignable to type 'ArrayBuffer'.
+
+[7m500[0m     callContainer < R = any, P = any >(params: cloud.CallContainerParam<P>): Promise<cloud.CallContainerResult<R>>
+[7m   [0m [91m                                                                        ~[0m
+
+  [96mnode_modules/@tarojs/taro/types/api/cloud/index.d.ts[0m:[93m500[0m:[93m30[0m
+    [7m500[0m     callContainer < R = any, P = any >(params: cloud.CallContainerParam<P>): Promise<cloud.CallContainerResult<R>>
+    [7m   [0m [96m                             ~~~~~~~[0m
+    This type parameter might need an `extends ArrayBuffer` constraint.
+  [96mnode_modules/@tarojs/taro/types/api/cloud/index.d.ts[0m:[93m500[0m:[93m30[0m
+    [7m500[0m     callContainer < R = any, P = any >(params: cloud.CallContainerParam<P>): Promise<cloud.CallContainerResult<R>>
+    [7m   [0m [96m                             ~~~~~~~[0m
+    This type parameter might need an `extends string | ArrayBuffer | TaroGeneral.IAnyObject` constraint.
+[96mnode_modules/@tarojs/taro/types/api/cloud/index.d.ts[0m:[93m500[0m:[93m112[0m - [91merror[0m[90m TS2344: [0mType 'R' does not satisfy the constraint 'string | ArrayBuffer | IAnyObject'.
+  Type 'R' is not assignable to type 'ArrayBuffer'.
+
+[7m500[0m     callContainer < R = any, P = any >(params: cloud.CallContainerParam<P>): Promise<cloud.CallContainerResult<R>>
+[7m   [0m [91m                                                                                                               ~[0m
+
+  [96mnode_modules/@tarojs/taro/types/api/cloud/index.d.ts[0m:[93m500[0m:[93m21[0m
+    [7m500[0m     callContainer < R = any, P = any >(params: cloud.CallContainerParam<P>): Promise<cloud.CallContainerResult<R>>
+    [7m   [0m [96m                    ~~~~~~~[0m
+    This type parameter might need an `extends ArrayBuffer` constraint.
+  [96mnode_modules/@tarojs/taro/types/api/cloud/index.d.ts[0m:[93m500[0m:[93m21[0m
+    [7m500[0m     callContainer < R = any, P = any >(params: cloud.CallContainerParam<P>): Promise<cloud.CallContainerResult<R>>
+    [7m   [0m [96m                    ~~~~~~~[0m
+    This type parameter might need an `extends string | ArrayBuffer | TaroGeneral.IAnyObject` constraint.
+[96mnode_modules/@tarojs/taro/types/api/cloud/index.d.ts[0m:[93m712[0m:[93m74[0m - [91merror[0m[90m TS2344: [0mType 'P' does not satisfy the constraint 'string | ArrayBuffer | IAnyObject'.
+  Type 'P' is not assignable to type 'ArrayBuffer'.
+
+[7m712[0m      callContainer < R = any, P = any >(params: cloud.CallContainerParam<P>): Promise<cloud.CallContainerResult<R>>
+[7m   [0m [91m                                                                         ~[0m
+
+  [96mnode_modules/@tarojs/taro/types/api/cloud/index.d.ts[0m:[93m712[0m:[93m31[0m
+    [7m712[0m      callContainer < R = any, P = any >(params: cloud.CallContainerParam<P>): Promise<cloud.CallContainerResult<R>>
+    [7m   [0m [96m                              ~~~~~~~[0m
+    This type parameter might need an `extends ArrayBuffer` constraint.
+  [96mnode_modules/@tarojs/taro/types/api/cloud/index.d.ts[0m:[93m712[0m:[93m31[0m
+    [7m712[0m      callContainer < R = any, P = any >(params: cloud.CallContainerParam<P>): Promise<cloud.CallContainerResult<R>>
+    [7m   [0m [96m                              ~~~~~~~[0m
+    This type parameter might need an `extends string | ArrayBuffer | TaroGeneral.IAnyObject` constraint.
+[96mnode_modules/@tarojs/taro/types/api/cloud/index.d.ts[0m:[93m712[0m:[93m113[0m - [91merror[0m[90m TS2344: [0mType 'R' does not satisfy the constraint 'string | ArrayBuffer | IAnyObject'.
+  Type 'R' is not assignable to type 'ArrayBuffer'.
+
+[7m712[0m      callContainer < R = any, P = any >(params: cloud.CallContainerParam<P>): Promise<cloud.CallContainerResult<R>>
+[7m   [0m [91m                                                                                                                ~[0m
+
+  [96mnode_modules/@tarojs/taro/types/api/cloud/index.d.ts[0m:[93m712[0m:[93m22[0m
+    [7m712[0m      callContainer < R = any, P = any >(params: cloud.CallContainerParam<P>): Promise<cloud.CallContainerResult<R>>
+    [7m   [0m [96m                     ~~~~~~~[0m
+    This type parameter might need an `extends ArrayBuffer` constraint.
+  [96mnode_modules/@tarojs/taro/types/api/cloud/index.d.ts[0m:[93m712[0m:[93m22[0m
+    [7m712[0m      callContainer < R = any, P = any >(params: cloud.CallContainerParam<P>): Promise<cloud.CallContainerResult<R>>
+    [7m   [0m [96m                     ~~~~~~~[0m
+    This type parameter might need an `extends string | ArrayBuffer | TaroGeneral.IAnyObject` constraint.
+[96mnode_modules/@tarojs/taro/types/api/device/sms.d.ts[0m:[93m24[0m:[93m58[0m - [91merror[0m[90m TS2724: [0m'TaroGeneral' has no exported member named 'CallbackResul'. Did you mean 'CallbackResult'?
+
+[7m24[0m     sendSms(option: sendSms.Option): Promise<TaroGeneral.CallbackResul>
+[7m  [0m [91m                                                         ~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/api/framework/index.d.ts[0m:[93m49[0m:[93m79[0m - [91merror[0m[90m TS2344: [0mType 'T' does not satisfy the constraint 'App'.
+
+[7m49[0m     getApp<T = TaroGeneral.IAnyObject>(opts?: getApp.Option): getApp.Instance<T>
+[7m  [0m [91m                                                                              ~[0m
+
+  [96mnode_modules/@tarojs/taro/types/api/framework/index.d.ts[0m:[93m49[0m:[93m12[0m
+    [7m49[0m     getApp<T = TaroGeneral.IAnyObject>(opts?: getApp.Option): getApp.Instance<T>
+    [7m  [0m [96m           ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    This type parameter might need an `extends App` constraint.
+[96mnode_modules/@tarojs/taro/types/api/open-api/subscribe-message.d.ts[0m:[93m64[0m:[93m7[0m - [91merror[0m[90m TS2411: [0mProperty 'behavior' of type 'string | undefined' is not assignable to 'string' index type 'string'.
+
+[7m64[0m       behavior?: string
+[7m  [0m [91m      ~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/api/open-api/subscribe-message.d.ts[0m:[93m74[0m:[93m7[0m - [91merror[0m[90m TS2411: [0mProperty 'keep' of type 'boolean | undefined' is not assignable to 'string' index type 'string'.
+
+[7m74[0m       keep?: boolean
+[7m  [0m [91m      ~~~~[0m
+[96mnode_modules/@tarojs/taro/types/api/open-api/subscribe-message.d.ts[0m:[93m84[0m:[93m7[0m - [91merror[0m[90m TS2411: [0mProperty 'refuse' of type 'boolean | undefined' is not assignable to 'string' index type 'string'.
+
+[7m84[0m       refuse?: boolean
+[7m  [0m [91m      ~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/api/open-api/subscribe-message.d.ts[0m:[93m88[0m:[93m7[0m - [91merror[0m[90m TS2411: [0mProperty 'result' of type 'ISubscribeResult | undefined' is not assignable to 'string' index type 'string'.
+
+[7m88[0m       result?: ISubscribeResult
+[7m  [0m [91m      ~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/api/open-api/subscribe-message.d.ts[0m:[93m98[0m:[93m7[0m - [91merror[0m[90m TS2411: [0mProperty 'show' of type 'boolean | undefined' is not assignable to 'string' index type 'string'.
+
+[7m98[0m       show?: boolean
+[7m  [0m [91m      ~~~~[0m
+[96mnode_modules/@tarojs/taro/types/api/open-api/subscribe-message.d.ts[0m:[93m302[0m:[93m30[0m - [91merror[0m[90m TS2503: [0mCannot find namespace 'subscribeService'.
+
+[7m302[0m     subscribeService(option: subscribeService.Option): void
+[7m   [0m [91m                             ~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/api/skyline/index.d.ts[0m:[93m139[0m:[93m44[0m - [91merror[0m[90m TS2304: [0mCannot find name 'bool'.
+
+[7m139[0m     shared(initialValue: number | string | bool | null | undefined | Object | Array | Function): worklet.SharedValue
+[7m   [0m [91m                                           ~~~~[0m
+[96mnode_modules/@tarojs/taro/types/api/skyline/index.d.ts[0m:[93m139[0m:[93m79[0m - [91merror[0m[90m TS2314: [0mGeneric type 'Array<T>' requires 1 type argument(s).
+
+[7m139[0m     shared(initialValue: number | string | bool | null | undefined | Object | Array | Function): worklet.SharedValue
+[7m   [0m [91m                                                                              ~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/api/skyline/index.d.ts[0m:[93m191[0m:[93m14[0m - [91merror[0m[90m TS2370: [0mA rest parameter must be of an array type.
+
+[7m191[0m     sequence(...delayedAnimation: worklet.AnimationObject): worklet.AnimationObject
+[7m   [0m [91m             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/api/swan/download-package.d.ts[0m:[93m38[0m:[93m7[0m - [91merror[0m[90m TS2411: [0mProperty 'errMsg' of type 'string' is not assignable to 'string' index type 'IAppKeyResult[]'.
+
+[7m38[0m       [key: string]: IAppKeyResult[]
+[7m  [0m [91m      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/api/wxml/index.d.ts[0m:[93m73[0m:[93m15[0m - [91merror[0m[90m TS2430: [0mInterface 'ObserveCallbackResult' incorrectly extends interface 'CallbackResult'.
+  Types of property 'errMsg' are incompatible.
+    Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
+
+[7m73[0m     interface ObserveCallbackResult extends TaroGeneral.CallbackResult {
+[7m  [0m [91m              ~~~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/compile/config/h5.d.ts[0m:[93m9[0m:[93m57[0m - [91merror[0m[90m TS2307: [0mCannot find module 'vite' or its corresponding type declarations.
+
+[7m9[0m import type { ServerOptions as ViteServerOptions } from 'vite'
+[7m [0m [91m                                                        ~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/compile/config/rn.d.ts[0m:[93m61[0m:[93m53[0m - [91merror[0m[90m TS2304: [0mCannot find name 'Input'.
+
+[7m61[0m   designWidth?: number | ((size?: string | number | Input) => number)
+[7m  [0m [91m                                                    ~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/compile/config/rn.d.ts[0m:[93m83[0m:[93m87[0m - [91merror[0m[90m TS2304: [0mCannot find name 'taroResolver'.
+
+[7m83[0m     modifyRollupConfig?: (config: RollupOptions, innerPlugins: { taroResolver: typeof taroResolver, styleTransformer: typeof styleTransformer }) => RollupOptions
+[7m  [0m [91m                                                                                      ~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/compile/config/rn.d.ts[0m:[93m83[0m:[93m126[0m - [91merror[0m[90m TS2304: [0mCannot find name 'styleTransformer'.
+
+[7m83[0m     modifyRollupConfig?: (config: RollupOptions, innerPlugins: { taroResolver: typeof taroResolver, styleTransformer: typeof styleTransformer }) => RollupOptions
+[7m  [0m [91m                                                                                                                             ~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/compile/config/util.d.ts[0m:[93m99[0m:[93m22[0m - [91merror[0m[90m TS2304: [0mCannot find name 'ViteConfig'.
+
+[7m99[0m export type Config = ViteConfig | WebpackConfig
+[7m  [0m [91m                     ~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/compile/config/util.d.ts[0m:[93m99[0m:[93m35[0m - [91merror[0m[90m TS2304: [0mCannot find name 'WebpackConfig'.
+
+[7m99[0m export type Config = ViteConfig | WebpackConfig
+[7m  [0m [91m                                  ~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/index.d.ts[0m:[93m176[0m:[93m23[0m - [91merror[0m[90m TS2688: [0mCannot find type definition file for '@tarojs/plugin-platform-alipay/types/shims-alipay'.
+
+[7m176[0m /// <reference types="@tarojs/plugin-platform-alipay/types/shims-alipay" />
+[7m   [0m [91m                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/index.d.ts[0m:[93m177[0m:[93m23[0m - [91merror[0m[90m TS2688: [0mCannot find type definition file for '@tarojs/plugin-platform-jd/types/shims-jd'.
+
+[7m177[0m /// <reference types="@tarojs/plugin-platform-jd/types/shims-jd" />
+[7m   [0m [91m                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/index.d.ts[0m:[93m178[0m:[93m23[0m - [91merror[0m[90m TS2688: [0mCannot find type definition file for '@tarojs/plugin-platform-swan/types/shims-swan'.
+
+[7m178[0m /// <reference types="@tarojs/plugin-platform-swan/types/shims-swan" />
+[7m   [0m [91m                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/index.d.ts[0m:[93m179[0m:[93m23[0m - [91merror[0m[90m TS2688: [0mCannot find type definition file for '@tarojs/plugin-platform-tt/types/shims-tt'.
+
+[7m179[0m /// <reference types="@tarojs/plugin-platform-tt/types/shims-tt" />
+[7m   [0m [91m                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/index.d.ts[0m:[93m180[0m:[93m23[0m - [91merror[0m[90m TS2688: [0mCannot find type definition file for '@tarojs/plugin-platform-weapp/types/shims-weapp'.
+
+[7m180[0m /// <reference types="@tarojs/plugin-platform-weapp/types/shims-weapp" />
+[7m   [0m [91m                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/index.d.ts[0m:[93m182[0m:[93m23[0m - [91merror[0m[90m TS2688: [0mCannot find type definition file for '@tarojs/taro-rn/types/overlay'.
+
+[7m182[0m /// <reference types="@tarojs/taro-rn/types/overlay" />
+[7m   [0m [91m                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/index.d.ts[0m:[93m195[0m:[93m51[0m - [91merror[0m[90m TS2371: [0mA parameter initializer is only allowed in a function or constructor implementation.
+
+[7m195[0m   const importNativeComponent: <T> (path: string, name = '', exportName = 'default') => Awaited<T>
+[7m   [0m [91m                                                  ~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/index.d.ts[0m:[93m195[0m:[93m62[0m - [91merror[0m[90m TS2371: [0mA parameter initializer is only allowed in a function or constructor implementation.
+
+[7m195[0m   const importNativeComponent: <T> (path: string, name = '', exportName = 'default') => Awaited<T>
+[7m   [0m [91m                                                             ~~~~~~~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/taro.component.d.ts[0m:[93m2[0m:[93m17[0m - [91merror[0m[90m TS2307: [0mCannot find module 'vue' or its corresponding type declarations.
+
+[7m2[0m import Vue from 'vue'
+[7m [0m [91m                ~~~~~[0m
+[96mnode_modules/@tarojs/taro/types/taro.config.d.ts[0m:[93m757[0m:[93m13[0m - [91merror[0m[90m TS2320: [0mInterface 'Config' cannot simultaneously extend types 'PageConfig' and 'AppConfig'.
+  Named property 'usingComponents' of types 'PageConfig' and 'AppConfig' are not identical.
+
+[7m757[0m   interface Config extends PageConfig, AppConfig {
+[7m   [0m [91m            ~~~~~~[0m
+[96mnode_modules/@types/react/index.d.ts[0m:[93m4361[0m:[93m14[0m - [91merror[0m[90m TS2300: [0mDuplicate identifier 'ElementType'.
+
+[7m4361[0m         type ElementType = string | React.JSXElementConstructor<any>;
+[7m    [0m [91m             ~~~~~~~~~~~[0m
+
+  [96m../../CoupleJudge/frontend/node_modules/@types/react/index.d.ts[0m:[93m4361[0m:[93m14[0m
+    [7m4361[0m         type ElementType = string | React.JSXElementConstructor<any>;
+    [7m    [0m [96m             ~~~~~~~~~~~[0m
+    'ElementType' was also declared here.
+[96mnode_modules/@types/react/index.d.ts[0m:[93m4375[0m:[93m14[0m - [91merror[0m[90m TS2300: [0mDuplicate identifier 'LibraryManagedAttributes'.
+
+[7m4375[0m         type LibraryManagedAttributes<C, P> = C extends
+[7m    [0m [91m             ~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  [96m../../CoupleJudge/frontend/node_modules/@types/react/index.d.ts[0m:[93m4375[0m:[93m14[0m
+    [7m4375[0m         type LibraryManagedAttributes<C, P> = C extends
+    [7m    [0m [96m             ~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    'LibraryManagedAttributes' was also declared here.
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m1[0m:[93m10[0m - [91merror[0m[90m TS2305: [0mModule '"tapable"' has no exported member 'Tapable'.
+
+[7m1[0m import { Tapable } from 'tapable';
+[7m [0m [91m         ~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m57[0m:[93m41[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Plugin'.
+
+[7m57[0m   plugins: Config.Plugins<this, webpack.Plugin>;
+[7m  [0m [91m                                        ~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m66[0m:[93m28[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'ExternalsElement'.
+
+[7m66[0m   externals(value: webpack.ExternalsElement | webpack.ExternalsElement[]): this;
+[7m  [0m [91m                           ~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m66[0m:[93m55[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'ExternalsElement'.
+
+[7m66[0m   externals(value: webpack.ExternalsElement | webpack.ExternalsElement[]): this;
+[7m  [0m [91m                                                      ~~~~~~~~~~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m75[0m:[93m24[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Options'.
+
+[7m75[0m   stats(value: webpack.Options.Stats): this;
+[7m  [0m [91m                       ~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m78[0m:[93m31[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Options'.
+
+[7m78[0m   watchOptions(value: webpack.Options.WatchOptions): this;
+[7m  [0m [91m                              ~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m81[0m:[93m53[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Plugin'.
+
+[7m81[0m   plugin(name: string): Config.Plugin<this, webpack.Plugin>;
+[7m  [0m [91m                                                    ~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m101[0m:[93m49[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Plugin'.
+
+[7m101[0m     PluginType extends Tapable.Plugin = webpack.Plugin
+[7m   [0m [91m                                                ~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m104[0m:[93m68[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Plugin'.
+
+[7m104[0m   class Plugin<Parent, PluginType extends Tapable.Plugin = webpack.Plugin>
+[7m   [0m [91m                                                                   ~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m213[0m:[93m26[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Options'.
+
+[7m213[0m     stats(value: webpack.Options.Stats): this;
+[7m   [0m [91m                         ~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m238[0m:[93m57[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'ResolvePlugin'.
+
+[7m238[0m     plugins: TypedChainedMap<this, Plugin<this, webpack.ResolvePlugin>>;
+[7m   [0m [91m                                                        ~~~~~~~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m249[0m:[93m48[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'ResolvePlugin'.
+
+[7m249[0m     plugin(name: string): Plugin<this, webpack.ResolvePlugin>;
+[7m   [0m [91m                                               ~~~~~~~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m261[0m:[93m44[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Condition'.
+
+[7m261[0m     include: TypedChainedSet<this, webpack.Condition>;
+[7m   [0m [91m                                           ~~~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m262[0m:[93m44[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Condition'.
+
+[7m262[0m     exclude: TypedChainedSet<this, webpack.Condition>;
+[7m   [0m [91m                                           ~~~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m266[0m:[93m25[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Condition'.
+
+[7m266[0m     test(value: webpack.Condition | webpack.Condition[]): this;
+[7m   [0m [91m                        ~~~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m266[0m:[93m45[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Condition'.
+
+[7m266[0m     test(value: webpack.Condition | webpack.Condition[]): this;
+[7m   [0m [91m                                            ~~~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m284[0m:[93m34[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Condition'.
+
+[7m284[0m     resourceQuery(value: webpack.Condition | webpack.Condition[]): this;
+[7m   [0m [91m                                 ~~~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m284[0m:[93m54[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Condition'.
+
+[7m284[0m     resourceQuery(value: webpack.Condition | webpack.Condition[]): this;
+[7m   [0m [91m                                                     ~~~~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m292[0m:[93m58[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Plugin'.
+
+[7m292[0m     minimizer(name: string): Config.Plugin<this, webpack.Plugin>;
+[7m   [0m [91m                                                         ~~~~~~[0m
+[96mnode_modules/webpack-chain/types/index.d.ts[0m:[93m380[0m:[93m69[0m - [91merror[0m[90m TS2694: [0mNamespace 'exports' has no exported member 'Plugin'.
+
+[7m380[0m   interface PluginClass<PluginType extends Tapable.Plugin = webpack.Plugin> {
+[7m   [0m [91m                                                                    ~~~~~~[0m
+[96mnode_modules/webpack/types.d.ts[0m:[93m14397[0m:[93m15[0m - [91merror[0m[90m TS2417: [0mClass static side 'typeof WebpackError' incorrectly extends base class static side '{ readonly prototype: Error; captureStackTrace(targetObject: object, constructorOpt?: Function | undefined): void; prepareStackTrace(err: Error, stackTraces: CallSite[]): any; stackTraceLimit: number; }'.
+  Types of property 'prepareStackTrace' are incompatible.
+    Type '((err: Error, stackTraces: CallSite[]) => any) | undefined' is not assignable to type '(err: Error, stackTraces: CallSite[]) => any'.
+      Type 'undefined' is not assignable to type '(err: Error, stackTraces: CallSite[]) => any'.
+
+[7m14397[0m declare class WebpackError extends Error {
+[7m     [0m [91m              ~~~~~~~~~~~~[0m
