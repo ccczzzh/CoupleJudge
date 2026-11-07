@@ -1,0 +1,426 @@
+👽 Taro v4.3.0
+
+Tips:
+1. 预览模式生成的文件较大，设置 NODE_ENV 为 production 可以开启压缩。
+Example:
+$ set NODE_ENV=production && taro build --type weapp --watch
+2. 建议开启持久化缓存功能，能有效提升二次编译速度，详情请参考: https://docs.taro.zone/docs/config-detail#cache。
+
+
+提示  appid     touristappid
+生成  工具配置  C:\Users\Cui\Documents\ChatGPT\查理‘s AI尝试\btwn-session-build-QJQtfW\dist/project.config.json
+启动  开发者工具-项目目录  C:\Users\Cui\Documents\ChatGPT\查理‘s AI尝试\btwn-session-build-QJQtfW\dist
+
+● Webpack █████████████████████████  (0%)  
+ 
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ setup (2%)  
+ run
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (10%) 0/14 entries 14/14 dependen
+cies 0/14 modules 1 active 
+ babel-loader › src\app.config.ts
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (10%) 0/14 entries 14/14 dependen
+cies 0/14 modules 1 active 
+ babel-loader › src\app.config.ts
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (10%) 0/14 entries 14/14 dependen
+cies 1/14 modules 13 active 
+ ...CoupleJudge\frontend\node_modules\@tarojs\webpack5-runner\dist\template\co
+mp.js
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (17%) 2/14 entries 26/116 depende
+ncies 2/25 modules 23 active 
+ ...nts\ChatGPT\查理‘s AI尝试\btwn-session-build-QJQtfW\src\assets\couplejudge
+-logo.png
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (17%)  
+ ...ode\Unity Hub\Code\CoupleJudge\frontend\node_modules\postcss-loader\dist\c
+js.js
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (17%)  
+ ...de\Unity Hub\Code\CoupleJudge\frontend\node_modules\resolve-url-loader\ind
+ex.js
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (17%)  
+ ...:\Code\Unity Hub\Code\CoupleJudge\frontend\node_modules\sass-loader\dist\c
+js.js
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (17%) 2/14 entries 63/117 depende
+ncies 3/38 modules 31 active 
+ ...tcss-loader › resolve-url-loader › sass-loader › src\pages\decisions\index
+.scss
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (17%) 2/14 entries 77/122 depende
+ncies 3/41 modules 38 active 
+ ...\Unity Hub\Code\CoupleJudge\frontend\node_modules\@tarojs\runtime\dist\ind
+ex.js
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (17%) 2/14 entries 139/142 depend
+encies 5/52 modules 47 active 
+ ...nity Hub\Code\CoupleJudge\frontend\node_modules\@tarojs\react\dist\react.e
+sm.js
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (17%) 2/14 entries 142/142 depend
+encies 5/53 modules 48 active 
+ babel-loader › src\services\api-config.ts
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (17%) 2/14 entries 153/186 depend
+encies 7/61 modules 49 active 
+ ...de\Unity Hub\Code\CoupleJudge\frontend\node_modules\@tarojs\runtime\dist\e
+nv.js
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (17%) 2/14 entries 264/301 depend
+encies 23/95 modules 68 active 
+ ...b\Code\CoupleJudge\frontend\node_modules\@tarojs\runtime\dist\dom\class-li
+st.js
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (17%) 2/14 entries 293/330 depend
+encies 30/109 modules 74 active 
+ ...de\CoupleJudge\frontend\node_modules\@tarojs\runtime\dist\dom\anchor-eleme
+nt.js
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (17%) 2/14 entries 329/343 depend
+encies 33/110 modules 77 active 
+ ...e\Unity Hub\Code\CoupleJudge\frontend\node_modules\@tarojs\shared\dist\ind
+ex.js
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (17%) 2/14 entries 356/362 depend
+encies 40/125 modules 79 active 
+ ...Code\Unity Hub\Code\CoupleJudge\frontend\node_modules\@tarojs\shared\dist\
+is.js
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (21%) 3/14 entries 371/372 depend
+encies 84/129 modules 45 active 
+ ...ub\Code\CoupleJudge\frontend\node_modules\@tarojs\api\dist\interceptor\ind
+ex.js
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (41%) 8/14 entries 379/379 depend
+encies 108/134 modules 25 active 
+ ...\Code\CoupleJudge\frontend\node_modules\css-loader\dist\runtime\noSourceMa
+ps.js
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ building (45%) 9/14 entries 395/395 depend
+encies 121/138 modules 15 active 
+ ... postcss-loader › resolve-url-loader › sass-loader › src\pages\index\index
+.scss
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ sealing (78%)  
+ chunk modules optimization
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ sealing (88%)  
+ runtime requirements
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ sealing (92%) asset processing 
+ CssMinimizerPlugin
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+● Webpack █████████████████████████ sealing (92%) asset processing 
+ RealContentHashPlugin
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[G
+√ Webpack
+  Compiled successfully in 11.46s
+
+编译  发现入口  src/app.ts
+编译  发现页面  src/pages/index/index.tsx
+编译  发现页面  src/pages/decisions/index.tsx
+编译  发现页面  src/pages/love-bank/index.tsx
+编译  发现页面  src/pages/profile/index.tsx
+编译  发现页面  src/pages/couple-link/index.tsx
+编译  发现页面  src/pages/decision-invite/index.tsx
+编译  发现页面  src/pages/my-proposal/index.tsx
+编译  发现页面  src/pages/decision-recommendation/index.tsx
+编译  发现页面  src/pages/decision-outcome/index.tsx
+ℹ Stats: 
+
+assets by path [1m[32mpages/[39m[22m 114 KiB 32 assets
+assets by path [1m[32massets/[39m[22m 44.3 KiB
+  asset [1m[32massets/couplejudge-logo.png[39m[22m 28.8 KiB [1m[32m[emitted][39m[22m [from: src/assets/couplejudge-logo.png] (auxiliary name: common) (auxiliary id hint: common)
+  + 8 assets
+assets by path [1m[32m*.js[39m[22m 237 KiB
+  asset [1m[32mtaro.js[39m[22m 118 KiB [1m[32m[emitted][39m[22m [1m[32m[minimized][39m[22m (name: taro) (id hint: taro)
+  + 5 assets
+assets by path [1m[32m*.wxml[39m[22m 59.2 KiB
+  asset [1m[32mbase.wxml[39m[22m 59 KiB [1m[32m[emitted][39m[22m
+  asset [1m[32mcomp.wxml[39m[22m 140 bytes [1m[32m[emitted][39m[22m
+assets by path [1m[32m*.json[39m[22m 1.16 KiB
+  asset [1m[32mapp.json[39m[22m 1.08 KiB [1m[32m[emitted][39m[22m
+  asset [1m[32mcomp.json[39m[22m 86 bytes [1m[32m[emitted][39m[22m
+asset [1m[32mutils.wxs[39m[22m 997 bytes [1m[32m[emitted][39m[22m
+asset [1m[32mapp.wxss[39m[22m 0 bytes [1m[32m[emitted][39m[22m [1m[32m[minimized][39m[22m (name: app)
+webpack 5.91.0 compiled [1m[32msuccessfully[39m[22m in 11511 ms
