@@ -29,6 +29,7 @@ A Cat Court verdict is **entertainment based on the accounts supplied**, not fac
 | Basic Love Bank history and counts | Implemented and checked on both devices |
 | Cat Court, challenge decks, mini-games | **Not implemented** |
 | Anniversaries, couple space, check-ins, photo wall | **Not implemented** |
+| Hand-drawn affection messages and double-tap quick nudges | **Not implemented** | Future couple-only micro-interactions; see idea backlog |
 | Paid memberships, lifetime purchase, couple-shared entitlements, payment | **Not implemented** |
 | AI communication coach and AI cat judge | **Not implemented**; current recommendations are rule-based |
 
@@ -96,6 +97,15 @@ A natural flow is **jointly agreed decision → voluntary shared goal → check-
 
 Check-ins must never become a surveillance or blame mechanism; no “who loves more” leaderboards. Plan fine-grained visibility and deletion controls for photos, unlinking access, data export, retention, backup, media moderation and storage costs before building a cloud gallery. Lifetime plans cannot promise infinite cloud storage.
 
+### 5.1 Hand-drawn affection and double-tap quick nudges (new idea, Nov 8, 2026)
+
+A future **Our Space** interaction could let one partner draw a heart, doodle, or handwritten note with a finger and send it privately to the currently linked partner. A **double-tap on a dedicated affection control** could open a set of affectionate quick messages, such as “Miss you ❤️”, “Love you 💕”, “What are you up to? 👀”, and “A little poke 🐾”.
+
+When the recipient is active in the Mini Program, show a small dismissible in-app card. Otherwise keep the message in a private in-app inbox; **do not promise background or system-wide popups**. Any external notification must satisfy WeChat opt-in, subscription messaging, review, and platform rules. Include a single-tap accessible alternative, quiet hours/mute, anti-spam limits, validated active partner binding, access control, deletion/unlink behavior, and server-side idempotency for weak-network retries. Gesture placement, default-tap behavior, retention, and stroke-replay animation remain open design decisions.
+
+This is **a proposed feature, not built, scheduled, or integrated with iMessage**. Preserve the existing V1 release/safety priorities.  
+[Full idea backlog: affection doodles and quick nudges](../ideas/BTWN_Affection_Doodles_and_Quick_Nudges_2026-11-08.md)
+
 ## 6. Tentative phases, not delivery commitments
 
 | Phase | Theme | Gate |
@@ -107,6 +117,7 @@ Check-ins must never become a surveillance or blame mechanism; no “who loves m
 | **V1.4** | Plus/Lifetime entitlements, payments, advanced templates and memory books | Pricing/payment eligibility and entitlement-policy validation; order may change |
 | **V2.0** | Basic Cat Court and consensual challenge cards | Safety, consent, interaction research; early unpaid prototype can happen sooner |
 | **V2.1** | AI Cat Judge, communication coach, configurable dialogue rounds | AI reliability, privacy, safety and operational cost review |
+| **Exploratory / version TBD** | Affection doodles, double-tap messages, in-app gentle nudges | Validate interaction design, notification opt-in, private storage, harassment controls, and weak-network idempotency |
 
 Treat phase numbers as placeholders. A lightweight, non-payment Cat Court prototype could be explored sooner; do not derail release-critical V1 work.
 
