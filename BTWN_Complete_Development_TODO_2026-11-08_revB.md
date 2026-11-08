@@ -504,9 +504,9 @@ curl.exe --noproxy "*" -i --max-time 20 "https://<当次新域名>.trycloudflare
 3. 2026-11-07 交接：`docs/CoupleJudge_BTWN_HANDOVER_2026-11-07_SESSION_END_RevA.md`。
 4. 2026-11-07 阶段交接：`docs/BTWN_Handover_Step_6.80.64_PARTIAL_PASS_2026-11-07.md`（早期时点）。
 5. 产品路线图：`ss/BTWN_PRODUCT_ROADMAP.md`（2026-10-24 的未来草案；旧文所列后续待办不能覆盖今日状态）。
-6. 本轮 companion handover：`CoupleJudge_BTWN_DEV_HANDOVER_2026-11-08_revA.md`。
+6. 配套交接：`docs/CoupleJudge_BTWN_DEV_HANDOVER_2026-11-08_revA.md`（这份 revA 形成于 PR #3/#4/#5 合并之前，主线 Git 状态以本文 revB 为准）。
 7. 2026-11-08 同日此前会话：Step 6.80.64 Route A 27/27 PASS WITH KNOWN RISK、Step 6.80.65 预检；本轮不能替代这些会话中的原始控制台记录。
-8. **真实性约束**：本轮未连接用户 Windows 盘检查最新工作树、不能把今天的 HTTP 200 延伸为已验证 `/api/v1` 权限或微信 AppID；未运行新数据库测试、未实际部署/审核/发布。所有百分比和工时必须在后续评审中更新。
+8. **真实性约束**：本轮以用户提供的 Windows PowerShell 输出证明当时本地 main 已完成同步且工作区干净，但未直接访问本机 Windows 文件系统或重新执行代码/数据库测试。今日公网 `/health` HTTP 200 不等于 `/api/v1` 权限、微信真机或生产部署验收；百分比与工时均应后续滚动复核。
 
 **最新状态标签：** `MAIN_98935B9_SYNCED | PR3_FEATURE_DOCS_MERGED | PR4_PRIVACY_FIX_MERGED_REGRESSION_PENDING | PR5_MOCK_SOURCES_MERGED | FASTAPI_LOCAL_18067_HEALTH_PASS | QUICK_TUNNEL_PUBLIC_HEALTH_PASS | STEP_6_80_64_PASS_WITH_KNOWN_RISK | DOUBLE_POST_ROOT_CAUSE_OPEN | STEP_6_80_65_E2E_PENDING | V1_RELEASE_NOT_APPROVED`。
 
