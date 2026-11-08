@@ -24,7 +24,9 @@ def _visible_decision(db: Session, case_id: UUID, actor: UUID) -> Decision:
     return decision
 
 
-def _result(decision: Decision, db: Session) -> OutcomeResult:
+def _result(decision: Decision, db: Session, *, actor: UUID) -> OutcomeResult:
+    # Legacy feedback belongs to the reporter, not to the shared outcome.
+    owns_feedback = actor == decision.outcome_reported_by
     return OutcomeResult(
         outcome_revision=decision.outcome_revision,
         case_id=decision.case_id,
@@ -32,9 +34,9 @@ def _result(decision: Decision, db: Session) -> OutcomeResult:
         final_decision=decision.final_decision,
         reported_by=decision.outcome_reported_by,
         completed_at=decision.completed_at,
-        satisfaction_score=decision.satisfaction_score,
-        would_repeat=decision.would_repeat,
-        resolved=decision.resolved,
+        satisfaction_score=decision.satisfaction_score if owns_feedback else None,
+        would_repeat=decision.would_repeat if owns_feedback else None,
+        resolved=decision.resolved if owns_feedback else None,
         mutually_confirmed=summary(db, decision=decision, couple=db.get(Couple, decision.couple_id), actor=decision.outcome_reported_by).mutually_confirmed,
     )
 
@@ -49,7 +51,7 @@ def submit_outcome(
     try:
         with db.begin():
             _visible_decision(db, case_id, actor)
-            result = _result(report_outcome(db, case_id=case_id, actor=actor, data=payload), db)
+            result = _result(report_outcome(db, case_id=case_id, actor=actor, data=payload), db, actor=actor)
         return result
     except LookupError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
@@ -66,4 +68,4 @@ def read_outcome(
     decision = _visible_decision(db, case_id, actor)
     if not decision.outcome_submitted or not decision.final_choice:
         raise HTTPException(status_code=404, detail="尚未提交结果")
-    return _result(decision, db)
+    return _result(decision, db, actor=actor)
