@@ -98,7 +98,7 @@ git -C "E:\Code\Unity Hub\Code\CoupleJudge" status --short --branch --untracked-
 
 The original 13 backend changes were previously verified in `fa66d8d`; do not repeat that commit procedure. Never commit secrets, private data, database files/backups or raw logs. The compressed README icon is tracked; actual mini-program use still needs checking.
 
-[TODO list](./TODOLIST.md) · [Latest handover and detailed evidence](./docs/CoupleJudge_DEV_HANDOFF_20261029.md) · [Historical 28 October handover](./docs/CoupleJudge_DEV_HANDOFF_20261028.md)
+[TODO list](./TODOLIST.md) · [Latest handover and detailed evidence](./docs/ss/CoupleJudge_DEV_HANDOFF_20261029.md) · [Historical 28 October handover](./docs/ss/CoupleJudge_DEV_HANDOFF_20261028.md)
 
 ## 4. Technical architecture and data protection
 

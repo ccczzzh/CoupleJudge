@@ -161,4 +161,4 @@ cd "E:\Code\Unity Hub\Code\CoupleJudge\backend"
 git -C "E:\Code\Unity Hub\Code\CoupleJudge" status --short --branch --untracked-files=all
 ```
 
-[待办清单](./TODOLIST.md) · [最新交接与详细验收](./docs/CoupleJudge_DEV_HANDOFF_20261029.md)
+[待办清单](./TODOLIST.md) · [最新交接与详细验收](./docs/ss/CoupleJudge_DEV_HANDOFF_20261029.md)
