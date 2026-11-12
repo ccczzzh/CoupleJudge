@@ -36,6 +36,7 @@ This is a UI-only implementation of the publicly documented design methodology, 
 2. In WeChat Developer Tools inspect home, linked/unlinked/error states, decision list including expansion, connection, invitations, independent proposal, recommendation, outcome, Love Bank and profile.
 3. Check 320px-equivalent and standard phone widths; long Chinese headings and errors must wrap without clipping.
 4. Re-test both iPhone and Android. The pre-existing Android white-screen incident from Step 26W.2 is unresolved; this UI work is not a fix and does not establish Android acceptance.
-5. Do not merge until screenshots and real-device verification; do not touch local SQLite or production resources.
+5. Existing native tab bar icon PNGs and the real brand logo are retained; inspect their colours against the new accent and update assets separately if necessary.
+6. Do not merge until screenshots and real-device verification; do not touch local SQLite or production resources.
 
 Attribution: Design method adapted from **Unslop**, © Damir Sokolovsky, https://github.com/heydamir/unslop (CC BY 4.0).
