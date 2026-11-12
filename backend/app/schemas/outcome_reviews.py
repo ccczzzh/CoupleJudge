@@ -8,11 +8,13 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class ConfirmationInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    expected_revision: int | None = Field(default=None, ge=1, strict=True)
     confirmation: Literal["confirmed", "disputed"]
 
 
 class FeedbackInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    expected_revision: int | None = Field(default=None, ge=1, strict=True)
     satisfaction_score: int = Field(ge=1, le=5)
     would_repeat: Literal["yes", "no", "maybe"] | None = None
     resolved: bool | None = None

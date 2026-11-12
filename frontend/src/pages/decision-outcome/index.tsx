@@ -226,12 +226,12 @@ export default function DecisionOutcomePage() {
       startedWrite = true
       setSubmittingOutcome(true)
       // 第一步：只保存一次结果，失败时绝不自动重复 POST。
-      await submitDecisionOutcome(caseId, selectedChoice, selectedChoice === 'other' ? cleanDetail : '')
+      const submittedOutcome = await submitDecisionOutcome(caseId, selectedChoice, selectedChoice === 'other' ? cleanDetail : '')
       outcomeSaved = true
 
       // 第二步：自动记录此次明确提交者的确认；不能代另一半表态。
       // 两次请求非同一事务；若第二步失败，使用已有的单独补记入口。
-      await submitMyOutcomeConfirmation(caseId, 'confirmed')
+      await submitMyOutcomeConfirmation(caseId, 'confirmed', submittedOutcome.outcome_revision)
       Taro.showToast({ title: '已记录你的选择（1/2）', icon: 'none' })
       await readPage()
     } catch (error) {
@@ -283,10 +283,11 @@ export default function DecisionOutcomePage() {
 
     // 用户点击本人「认可」或「有异议」即视为明确表态，不再弹出第二次确认。
     const agreeing = answer === 'confirmed'
+    const expectedRevision = outcome.outcome_revision
     writeLock.current = true
     setSubmittingConfirmation(true)
     try {
-      const updated = await submitMyOutcomeConfirmation(caseId, answer)
+      const updated = await submitMyOutcomeConfirmation(caseId, answer, expectedRevision)
       setReview(updated)
       Taro.showToast({ title: agreeing ? '已记录你的确认' : '已记录你的不同意见', icon: 'none' })
     } catch (error) {
@@ -366,14 +367,14 @@ export default function DecisionOutcomePage() {
       startedWrite = true
       setRevising(true)
       // 后端依据 expected_revision 阻止旧页面覆盖更新后的结果。
-      await reviseDecisionOutcome(
+      const revisedOutcome = await reviseDecisionOutcome(
         caseId, expectedRevision, selectedChoice, reason,
         selectedChoice === 'other' ? detail : ''
       )
       revisionSaved = true
 
       // 本人提交修订后，单独记录对新版本的确认；不能代替另一半确认。
-      await submitMyOutcomeConfirmation(caseId, 'confirmed')
+      await submitMyOutcomeConfirmation(caseId, 'confirmed', revisedOutcome.outcome_revision)
       setShowRevisionForm(false)
       setRevisionChoice(null)
       setRevisionReason('')
@@ -412,11 +413,12 @@ export default function DecisionOutcomePage() {
     if (!caseId || !outcome || !review || !review.mutually_confirmed ||
       review.my_feedback !== null || feedbackScore === null || writeLock.current) return
 
+    const expectedRevision = outcome.outcome_revision
     writeLock.current = true
     setSubmittingFeedback(true)
     try {
       const updated = await submitMyOutcomeFeedback(
-        caseId, feedbackScore, feedbackRepeat, feedbackResolved
+        caseId, feedbackScore, feedbackRepeat, feedbackResolved, expectedRevision
       )
       setReview(updated)
       Taro.showToast({ title: '个人反馈已保存', icon: 'success' })

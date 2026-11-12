@@ -38,6 +38,11 @@ def _require_active_outcome(db: Session, case_id: UUID, actor: UUID):
 
 def submit_confirmation(db: Session, *, case_id: UUID, actor: UUID, payload: ConfirmationInput):
     decision, _ = _require_active_outcome(db, case_id, actor)
+    if (
+        payload.expected_revision is not None
+        and payload.expected_revision != decision.outcome_revision
+    ):
+        raise ValueError("\u7ed3\u679c\u7248\u672c\u5df2\u53d8\u5316\uff0c\u8bf7\u5237\u65b0\u540e\u91cd\u8bd5")
     expected_revision = decision.outcome_revision
 
     if db.get_bind().dialect.name != "sqlite":
@@ -101,6 +106,11 @@ def submit_confirmation(db: Session, *, case_id: UUID, actor: UUID, payload: Con
 
 def submit_feedback(db: Session, *, case_id: UUID, actor: UUID, payload: FeedbackInput):
     decision, _ = _require_active_outcome(db, case_id, actor)
+    if (
+        payload.expected_revision is not None
+        and payload.expected_revision != decision.outcome_revision
+    ):
+        raise ValueError("\u7ed3\u679c\u7248\u672c\u5df2\u53d8\u5316\uff0c\u8bf7\u5237\u65b0\u540e\u91cd\u8bd5")
     expected_revision = decision.outcome_revision
 
     if db.get_bind().dialect.name != "sqlite":

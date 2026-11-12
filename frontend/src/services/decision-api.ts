@@ -309,13 +309,17 @@ export async function getOutcomeReviewSummary(
 // 每人每个结果版本仅能提交一次，选择前应在界面二次确认。
 export async function submitMyOutcomeConfirmation(
   caseId: string,
-  confirmation: OutcomeConfirmation
+  confirmation: OutcomeConfirmation,
+  expectedRevision: number
 ): Promise<OutcomeReviewSummary> {
   validateCaseId(caseId)
+  if (!Number.isInteger(expectedRevision) || expectedRevision < 1) {
+    throw new Error('结果版本无效，请刷新后重试')
+  }
   return authenticatedRequest<OutcomeReviewSummary>(
     `/api/v1/decisions/${caseId}/outcome/confirmation`,
     'POST',
-    { confirmation }
+    { confirmation, expected_revision: expectedRevision }
   )
 }
 
@@ -375,9 +379,13 @@ export async function reviseDecisionOutcome(
    caseId: string,
    satisfactionScore: number,
    wouldRepeat: RepeatIntent | null,
-   resolved: boolean | null
+   resolved: boolean | null,
+   expectedRevision: number
  ): Promise<OutcomeReviewSummary> {
    validateCaseId(caseId)
+   if (!Number.isInteger(expectedRevision) || expectedRevision < 1) {
+     throw new Error('结果版本无效，请刷新后重试')
+   }
 
    if (
      !Number.isInteger(satisfactionScore) ||
@@ -393,7 +401,8 @@ export async function reviseDecisionOutcome(
      {
        satisfaction_score: satisfactionScore,
        would_repeat: wouldRepeat,
-       resolved
+       resolved,
+       expected_revision: expectedRevision
      }
    )
  }
