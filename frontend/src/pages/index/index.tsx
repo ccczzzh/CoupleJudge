@@ -117,7 +117,7 @@ export default function Index() {
           <View className='hero-visual'>
             <View className='hero-voice'>
               <Text className='voice-index'>A</Text>
-              <Text className='voice-copy'>我的想法</Text>
+              <Text className='voice-copy'>A 方想法</Text>
             </View>
             <View className='hero-connection'>
               <View className='connection-line' />
@@ -126,7 +126,7 @@ export default function Index() {
             </View>
             <View className='hero-voice'>
               <Text className='voice-index'>B</Text>
-              <Text className='voice-copy'>你的想法</Text>
+              <Text className='voice-copy'>B 方想法</Text>
             </View>
           </View>
         </View>
