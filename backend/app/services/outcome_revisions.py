@@ -35,10 +35,6 @@ def revise_disputed_outcome(db: Session, *, case_id: UUID, actor: UUID, data: Re
 
     active_ids = {couple.partner_a_id, couple.partner_b_id}
     other_id = couple.partner_b_id if actor == couple.partner_a_id else couple.partner_a_id
-    reviews = db.query(OutcomeReview).filter(OutcomeReview.case_id == case_id).all()
-    if not any(row.user_id == other_id and row.confirmation == "disputed" for row in reviews):
-        raise ValueError("只有另一位伴侣提出异议后，原上报人才能更正结果")
-
     new_decision = {"option_a": decision.option_a, "option_b": decision.option_b,
                     "other": data.other_detail, "undecided": None}[data.final_choice]
     if (decision.final_choice, decision.final_decision) == (data.final_choice, new_decision):
@@ -61,6 +57,10 @@ def revise_disputed_outcome(db: Session, *, case_id: UUID, actor: UUID, data: Re
     if claim.rowcount != 1:
         raise ValueError("结果版本已变化，请刷新后重试")
     db.refresh(decision)
+    reviews = db.query(OutcomeReview).filter(OutcomeReview.case_id == case_id).all()
+    if not any(row.user_id == other_id and row.confirmation == "disputed" for row in reviews):
+        raise ValueError("只有另一位伴侣提出异议后，原上报人才能更正结果")
+
     db.add(OutcomeRevision(
         case_id=case_id, revision=old_revision + 1,
         old_choice=decision.final_choice, old_decision=decision.final_decision,

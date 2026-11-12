@@ -2,6 +2,8 @@
 from datetime import datetime, timezone
 from uuid import UUID
 
+from sqlalchemy import exists, select, update
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.orm import Session
 
 from app.models import Couple, Decision, OutcomeReview
@@ -35,30 +37,127 @@ def _require_active_outcome(db: Session, case_id: UUID, actor: UUID):
 
 
 def submit_confirmation(db: Session, *, case_id: UUID, actor: UUID, payload: ConfirmationInput):
-    _require_active_outcome(db, case_id, actor)
-    row = _get_user_review(db, case_id, actor)
-    if row.confirmation is not None:
+    decision, _ = _require_active_outcome(db, case_id, actor)
+    expected_revision = decision.outcome_revision
+
+    if db.get_bind().dialect.name != "sqlite":
+        raise RuntimeError("Atomic confirmation currently supports SQLite only")
+
+    # Timestamp is obtained before the database write.
+    # Also serves as the regression test synchronization point.
+    timestamp = _utc_naive()
+
+    # Safely create the review row if it does not exist.
+    insert_stmt = (
+        sqlite_insert(OutcomeReview)
+        .values(case_id=case_id, user_id=actor)
+        .on_conflict_do_nothing(
+            index_elements=["case_id", "user_id"]
+        )
+    )
+    db.execute(insert_stmt)
+
+    # Check the outcome revision in the same SQL statement
+    # that claims the confirmation or private feedback.
+    revision_current = exists(
+        select(Decision.case_id).where(
+            Decision.case_id == case_id,
+            Decision.outcome_revision == expected_revision,
+            Decision.outcome_submitted.is_(True),
+        )
+    )
+
+    # Only the first concurrent confirmation can claim this row.
+    claim = db.execute(
+        update(OutcomeReview)
+        .where(
+            OutcomeReview.case_id == case_id,
+            OutcomeReview.user_id == actor,
+            revision_current,
+            OutcomeReview.confirmation.is_(None),
+        )
+        .values(
+            confirmation=payload.confirmation,
+            confirmation_at=timestamp,
+        )
+    )
+
+    if claim.rowcount != 1:
+        current_revision = db.scalar(
+            select(Decision.outcome_revision).where(
+                Decision.case_id == case_id
+            )
+        )
+        if current_revision != expected_revision:
+            raise ValueError("\u7ed3\u679c\u7248\u672c\u5df2\u53d8\u5316\uff0c\u8bf7\u5237\u65b0\u540e\u91cd\u8bd5")
         raise ValueError("你已提交过结果确认，暂不允许重复修改")
-    row.confirmation = payload.confirmation
-    row.confirmation_at = _utc_naive()
+
     db.flush()
+
     if payload.confirmation == "confirmed":
         from app.services.love_bank import record_if_mutually_confirmed
         decision, couple = _require_active_outcome(db, case_id, actor)
         record_if_mutually_confirmed(db, decision=decision, couple=couple)
 
-
 def submit_feedback(db: Session, *, case_id: UUID, actor: UUID, payload: FeedbackInput):
-    _require_active_outcome(db, case_id, actor)
-    row = _get_user_review(db, case_id, actor)
-    if row.feedback_at is not None:
-        raise ValueError("你已提交过个人反馈，暂不允许重复修改")
-    row.satisfaction_score = payload.satisfaction_score
-    row.would_repeat = payload.would_repeat
-    row.resolved = payload.resolved
-    row.feedback_at = _utc_naive()
-    db.flush()
+    decision, _ = _require_active_outcome(db, case_id, actor)
+    expected_revision = decision.outcome_revision
 
+    if db.get_bind().dialect.name != "sqlite":
+        raise RuntimeError("Atomic feedback currently supports SQLite only")
+
+    # Obtain timestamp before writing. This also supports the
+    # synchronized concurrency regression test.
+    timestamp = _utc_naive()
+
+    # Create the per-user review row only when missing.
+    insert_stmt = (
+        sqlite_insert(OutcomeReview)
+        .values(case_id=case_id, user_id=actor)
+        .on_conflict_do_nothing(
+            index_elements=["case_id", "user_id"]
+        )
+    )
+    db.execute(insert_stmt)
+
+    # Check the outcome revision in the same SQL statement
+    # that claims the confirmation or private feedback.
+    revision_current = exists(
+        select(Decision.case_id).where(
+            Decision.case_id == case_id,
+            Decision.outcome_revision == expected_revision,
+            Decision.outcome_submitted.is_(True),
+        )
+    )
+
+    # Atomic claim: only the first submitted feedback wins.
+    claim = db.execute(
+        update(OutcomeReview)
+        .where(
+            OutcomeReview.case_id == case_id,
+            OutcomeReview.user_id == actor,
+            revision_current,
+            OutcomeReview.feedback_at.is_(None),
+        )
+        .values(
+            satisfaction_score=payload.satisfaction_score,
+            would_repeat=payload.would_repeat,
+            resolved=payload.resolved,
+            feedback_at=timestamp,
+        )
+    )
+
+    if claim.rowcount != 1:
+        current_revision = db.scalar(
+            select(Decision.outcome_revision).where(
+                Decision.case_id == case_id
+            )
+        )
+        if current_revision != expected_revision:
+            raise ValueError("\u7ed3\u679c\u7248\u672c\u5df2\u53d8\u5316\uff0c\u8bf7\u5237\u65b0\u540e\u91cd\u8bd5")
+        raise ValueError("你已提交过个人反馈，暂不允许重复修改")
+
+    db.flush()
 
 def summary(db: Session, *, decision: Decision, couple: Couple, actor: UUID) -> ReviewSummary:
     rows = db.query(OutcomeReview).filter(OutcomeReview.case_id == decision.case_id).all()
