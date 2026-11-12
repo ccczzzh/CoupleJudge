@@ -415,7 +415,7 @@ export default function Decisions() {
                       <Text style={{
                         display: 'block', width: '90px', color:
                           progress.title === '存在不同意见' || waitingForMyInvitationReply
-                            ? '#a13f4b' : '#647490',
+                            ? '#a13f4b' : '#67666d',
                         fontSize: '12px', lineHeight: '18px', textAlign: 'center'
                       }}>
                         {compactStatus(item, progress)}
