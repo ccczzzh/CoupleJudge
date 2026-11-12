@@ -56,11 +56,11 @@ const CURRENCIES: { key: Currency; label: string }[] = [
   { key: 'EUR', label: '€ 欧元' }
 ]
 
-const cardText = '#34445e'
-const mutedText = '#8193ae'
+const cardText = '#28282c'
+const mutedText = '#67666d'
 const smallTextStyle = { display: 'block', fontSize: '13px', lineHeight: '1.55', color: mutedText }
 const itemLabelStyle = { display: 'block', marginTop: '18px', marginBottom: '9px', fontSize: '15px', fontWeight: '600' as const, color: cardText }
-const itemInputStyle = { width: '100%', height: '46px', backgroundColor: '#ffffff', border: '1px solid #e5eaf4', borderRadius: '12px', padding: '0 14px', fontSize: '15px', color: cardText, boxSizing: 'border-box' as const }
+const itemInputStyle = { width: '100%', height: '46px', backgroundColor: '#ffffff', border: '1px solid #e8e3df', borderRadius: '12px', padding: '0 14px', fontSize: '15px', color: cardText, boxSizing: 'border-box' as const }
 
 function parseMoney(raw: string, label: string): number | null {
   const value = raw.trim()
@@ -371,8 +371,8 @@ export default function MyProposal() {
   return (
     <View className='proposal-page'>
       <View className='proposal-content'>
-        <Text className='proposal-tag'>MY PROPOSAL</Text>
-        <Text className='proposal-title'>说说你的想法 ♡</Text>
+        <Text className='proposal-tag'>独立表达</Text>
+        <Text className='proposal-title'>说说你的想法</Text>
         <Text className='proposal-subtitle'>认真表达自己的期待，也是理解彼此的第一步。</Text>
 
         <View className='proposal-topic-card'>
@@ -417,8 +417,8 @@ export default function MyProposal() {
         {/* 高级条件是主动选择的附加功能。收起时不显示大块表单。 */}
         <View style={{ marginBottom: '24px' }}>
           {partnerConditionsSaved && !myConditionsSaved && (
-            <View style={{ backgroundColor: '#fff6e8', borderRadius: '12px', padding: '12px 14px', marginBottom: '10px' }}>
-              <Text style={{ ...smallTextStyle, color: '#996b35' }}>
+            <View style={{ backgroundColor: '#faf2e5', borderRadius: '12px', padding: '12px 14px', marginBottom: '10px' }}>
+              <Text style={{ ...smallTextStyle, color: '#85613c' }}>
                 另一半已启用条件比较。要生成结构化建议，你也需要保存自己的条件记录。
               </Text>
             </View>
@@ -426,15 +426,15 @@ export default function MyProposal() {
           <View
             onClick={() => setExpanded(previous => !previous)}
             style={{
-              backgroundColor: '#f2f0ff', borderRadius: '14px', padding: '14px 16px',
-              border: '1px solid #e8e8f6'
+              backgroundColor: '#f4f0ec', borderRadius: '12px', padding: '14px 16px',
+              border: '1px solid #e8e3df'
             }}
           >
             <View style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <Text style={{ fontSize: '15px', fontWeight: '600', color: cardText }}>
                 {myConditionsSaved ? '✓ 已保存高级条件' : structuredEnabled ? '✓ 已选择高级条件' : '＋ 高级条件（可选）'}
               </Text>
-              <Text style={{ fontSize: '13px', color: '#7d86a0' }}>{expanded ? '收起 ⌃' : '展开 ⌄'}</Text>
+              <Text style={{ fontSize: '13px', color: '#67666d' }}>{expanded ? '收起 ⌃' : '展开 ⌄'}</Text>
             </View>
             <Text style={{ ...smallTextStyle, marginTop: '5px' }}>
               预算 · 时间 · 必要条件。日常决定可直接跳过。
@@ -442,14 +442,14 @@ export default function MyProposal() {
           </View>
           {conditionsError && !isDemo && (
             <View style={{ marginTop: '10px' }}>
-              <Text style={{ ...smallTextStyle, color: '#b3566e' }}>
+              <Text style={{ ...smallTextStyle, color: '#a13f4b' }}>
                 附加条件读取失败：{conditionsError}
               </Text>
               <Button onClick={() => void loadDecision()} style={{ marginTop: '8px' }}>刷新条件状态</Button>
             </View>
           )}
           {expanded && (
-            <View className='proposal-form' style={{ backgroundColor: '#f2f0ff', marginTop: '10px', marginBottom: '0' }}>
+            <View className='proposal-form' style={{ backgroundColor: '#f4f0ec', marginTop: '10px', marginBottom: '0' }}>
               <View
                 onClick={() => {
                   if (!structuredInputsEnabled || (!isDemo && !conditionsLoaded)) return
@@ -460,8 +460,8 @@ export default function MyProposal() {
                   setStructuredEnabled(previous => !previous)
                 }}
                 style={{
-                  border: '1px solid #dfe5f4', borderRadius: '12px',
-                  padding: '14px', backgroundColor: structuredEnabled ? '#e5f1ff' : '#fff'
+                  border: '1px solid #e8e3df', borderRadius: '12px',
+                  padding: '14px', backgroundColor: structuredEnabled ? '#f3e6e2' : '#fff'
                 }}
               >
                 <Text style={{ display: 'block', fontSize: '15px', fontWeight: '600', color: cardText }}>
@@ -478,8 +478,8 @@ export default function MyProposal() {
                     {CURRENCIES.map(item => (
                       <View key={item.key}
                         onClick={() => { if (structuredInputsEnabled) setCurrency(item.key) }}
-                        style={{ backgroundColor: currency === item.key ? '#dceaff' : '#ffffff',
-                          border: currency === item.key ? '1px solid #759bdf' : '1px solid #e5eaf4',
+                        style={{ backgroundColor: currency === item.key ? '#f3e6e2' : '#ffffff',
+                          border: currency === item.key ? '1px solid #9b4d56' : '1px solid #e8e3df',
                           borderRadius: '10px', padding: '8px 12px' }}>
                         <Text style={{ fontSize: '14px', color: cardText }}>{item.label}</Text>
                       </View>
@@ -505,8 +505,8 @@ export default function MyProposal() {
                       const selected = requiredFeatures.includes(item.key)
                       return (
                         <View key={item.key} onClick={() => toggleFeature(item.key, 'required')}
-                          style={{ backgroundColor: selected ? '#dceaff' : '#ffffff',
-                            border: selected ? '1px solid #759bdf' : '1px solid #e5eaf4',
+                          style={{ backgroundColor: selected ? '#f3e6e2' : '#ffffff',
+                            border: selected ? '1px solid #9b4d56' : '1px solid #e8e3df',
                             borderRadius: '10px', padding: '8px 12px' }}>
                           <Text style={{ fontSize: '14px', color: cardText }}>{selected ? '✓ ' : ''}{item.label}</Text>
                         </View>
@@ -519,8 +519,8 @@ export default function MyProposal() {
                       const selected = offeredFeatures.includes(item.key)
                       return (
                         <View key={item.key} onClick={() => toggleFeature(item.key, 'offered')}
-                          style={{ backgroundColor: selected ? '#dceaff' : '#ffffff',
-                            border: selected ? '1px solid #759bdf' : '1px solid #e5eaf4',
+                          style={{ backgroundColor: selected ? '#f3e6e2' : '#ffffff',
+                            border: selected ? '1px solid #9b4d56' : '1px solid #e8e3df',
                             borderRadius: '10px', padding: '8px 12px' }}>
                           <Text style={{ fontSize: '14px', color: cardText }}>{selected ? '✓ ' : ''}{item.label}</Text>
                         </View>
@@ -532,7 +532,7 @@ export default function MyProposal() {
                     有可用时间限制时，双方都需填预计耗时。系统不会核实价格或实际安排。
                   </Text>
                   {myConditionsSaved && (
-                    <Text style={{ ...smallTextStyle, color: '#488774', marginTop: '16px' }}>
+                    <Text style={{ ...smallTextStyle, color: '#287451', marginTop: '16px' }}>
                       ✓ 已有本人条件记录。仅在生成建议前可修改。
                     </Text>
                   )}
@@ -552,7 +552,7 @@ export default function MyProposal() {
 
         {submittedSide && !isDemo && (
           <View className='proposal-partner-card'>
-            <Text className='proposal-partner-title'>♡ 我的想法已保存</Text>
+            <Text className='proposal-partner-title'>我的想法已保存</Text>
             <Text className='proposal-partner-description'>
               服务器已确认保存你的方案和理由。
               {myConditionsSaved ? '你的结构化条件也已保存。' : ''}
@@ -560,7 +560,7 @@ export default function MyProposal() {
           </View>
         )}
         {saveNotice !== '' && (
-          <Text style={{ display: 'block', color: '#567491', fontSize: '13px', lineHeight: '1.55', marginBottom: '14px' }}>
+          <Text style={{ display: 'block', color: '#626269', fontSize: '13px', lineHeight: '1.55', marginBottom: '14px' }}>
             {saveNotice}
           </Text>
         )}

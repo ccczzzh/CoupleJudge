@@ -11,36 +11,36 @@ type CoupleStatus = 'loading' | 'linked' | 'unlinked' | 'error' | 'signed_out'
 
 const pageStyle = {
   minHeight: '100vh',
-  backgroundColor: '#f7f8fc',
+  backgroundColor: '#f7f5f2',
   padding: '28px 20px 96px',
   boxSizing: 'border-box' as const
 }
 
 const cardStyle = {
   backgroundColor: '#ffffff',
-  borderRadius: '18px',
+  borderRadius: '16px',
   padding: '20px 18px',
   marginBottom: '16px'
 }
 
 const mutedStyle = {
   display: 'block' as const,
-  color: '#77849d',
+  color: '#626269',
   fontSize: '13px',
   lineHeight: '22px'
 }
 
 const sectionTitleStyle = {
   display: 'block' as const,
-  color: '#34415e',
+  color: '#28282c',
   fontSize: '17px',
-  fontWeight: 'bold' as const,
+  fontWeight: '500' as const,
   marginBottom: '12px'
 }
 
 const secondaryButtonStyle = {
-  backgroundColor: '#edf0fa',
-  color: '#536ca6',
+  backgroundColor: '#efebe6',
+  color: '#90434e',
   borderRadius: '12px',
   marginTop: '12px',
   fontSize: '14px'
@@ -187,17 +187,17 @@ export default function Profile() {
 
   return (
     <View style={pageStyle}>
-      <Text style={{ ...mutedStyle, letterSpacing: '2px', color: '#8da0c0', fontSize: '11px', marginBottom: '8px' }}>
-        OUR SPACE
+      <Text style={{ ...mutedStyle, color: '#77747a', fontSize: '11px', marginBottom: '8px' }}>
+        我的空间
       </Text>
-      <Text style={{ display: 'block', fontSize: '25px', fontWeight: 'bold', color: '#34415e', marginBottom: '8px' }}>
-        我的 ♡
+      <Text style={{ display: 'block', fontSize: '25px', fontWeight: '500', color: '#28282c', marginBottom: '8px' }}>
+        我的
       </Text>
       <Text style={{ ...mutedStyle, marginBottom: '22px' }}>
         一起做决定，也保留各自的表达与选择。
       </Text>
 
-      <View style={{ ...cardStyle, backgroundColor: '#f0e9fb' }}>
+      <View style={{ ...cardStyle, backgroundColor: '#f3ebe6' }}>
         <View style={{ display: 'flex', alignItems: 'center', flexDirection: 'row' }}>
           <Image
             src={logo}
@@ -205,7 +205,7 @@ export default function Profile() {
             style={{ width: '56px', height: '56px', borderRadius: '16px', marginRight: '14px' }}
           />
           <View style={{ flex: 1 }}>
-            <Text style={{ ...sectionTitleStyle, marginBottom: '4px' }}>更连接用户</Text>
+            <Text style={{ ...sectionTitleStyle, marginBottom: '4px' }}>之间 · BTWN 用户</Text>
             <Text style={mutedStyle}>
               {status === 'loading' ? '正在检查账户状态…' :
                 status === 'signed_out' ? '当前会话已退出' :
@@ -221,13 +221,13 @@ export default function Profile() {
       </View>
 
       <View style={cardStyle}>
-        <Text style={sectionTitleStyle}>♡ 情侣关系</Text>
+        <Text style={sectionTitleStyle}>情侣关系</Text>
 
         {status === 'loading' ? (
           <Text style={mutedStyle}>正在读取服务器上的绑定状态…</Text>
         ) : status === 'linked' ? (
           <>
-            <Text style={{ display: 'block', color: '#398b72', fontSize: '15px', fontWeight: 'bold', marginBottom: '6px' }}>
+            <Text style={{ display: 'block', color: '#287451', fontSize: '15px', fontWeight: '500', marginBottom: '6px' }}>
               已连接另一半
             </Text>
             <Text style={mutedStyle}>你们的关系已在服务端确认，可以查看共同决策与爱情银行。</Text>
@@ -250,7 +250,7 @@ export default function Profile() {
           </>
         ) : (
           <>
-            <Text style={{ ...mutedStyle, color: '#a45373' }}>
+            <Text style={{ ...mutedStyle, color: '#a13f4b' }}>
               查询失败：{errorText || '请稍后重试'}
             </Text>
             <Button style={secondaryButtonStyle} onClick={() => void refresh()}>重新检查</Button>
@@ -275,9 +275,9 @@ export default function Profile() {
       </View>
 
       <View style={cardStyle}>
-        <Text style={sectionTitleStyle}>关于更连接</Text>
+        <Text style={sectionTitleStyle}>关于之间</Text>
         <Text style={mutedStyle}>
-          更连接 · CoupleJudge（开发测试版）
+          之间 · BTWN（开发测试版）
         </Text>
         <Text style={{ ...mutedStyle, marginTop: '8px' }}>
           每一次选择，都让我们更靠近。应用提供讨论辅助建议，而不是替任何一方判断输赢。
@@ -293,14 +293,14 @@ export default function Profile() {
           loading={loggingOut}
           disabled={loggingOut || status === 'loading' || status === 'signed_out'}
           onClick={() => void logout()}
-          style={{ backgroundColor: '#fff0f4', color: '#a45373', borderRadius: '12px', marginTop: '14px', fontSize: '14px' }}
+          style={{ backgroundColor: '#f8eeee', color: '#a13f4b', borderRadius: '12px', marginTop: '14px', fontSize: '14px' }}
         >
           {loggingOut ? '正在退出…' : '退出当前登录'}
         </Button>
       </View>
 
-      <Text style={{ ...mutedStyle, textAlign: 'center', color: '#a3aaba', marginTop: '14px' }}>
-        更连接 · 让理解比输赢更重要
+      <Text style={{ ...mutedStyle, textAlign: 'center', color: '#77747a', marginTop: '14px' }}>
+        之间 · 让理解比输赢更重要
       </Text>
     </View>
   )

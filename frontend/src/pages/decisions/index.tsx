@@ -319,12 +319,12 @@ export default function Decisions() {
     })
   }
 
-  const subtleText = { display: 'block' as const, color: '#8591a9', fontSize: '12px', lineHeight: '20px' }
+  const subtleText = { display: 'block' as const, color: '#737077', fontSize: '12px', lineHeight: '20px' }
 
   return (
     <View className='decision-page'>
       <View className='decision-content'>
-        <Text className='decision-tag'>OUR DECISION</Text>
+        <Text className='decision-tag'>共同决定</Text>
         <Text className='decision-title'>我们的共同决策</Text>
         <Text className='decision-subtitle'>最近发起的邀请和决策排在最前面，点击「查看详情」继续处理。</Text>
 
@@ -361,7 +361,7 @@ export default function Decisions() {
 
         {/* 最新的邀请与历史决策统一按创建时间由新到旧排列。 */}
         <View className='decision-card'>
-          <Text className='partner-heading'>♡ 我的决策</Text>
+          <Text className='partner-heading'>我的决策</Text>
           <Text className='waiting-note'>按发起时间排序 · 最新在前。点「查看详情」后可填写、回应邀请或查看结果。</Text>
 
           {loadingDecisions ? (
@@ -381,11 +381,11 @@ export default function Decisions() {
               {/* 紧凑列表表头：名称 / 真实状态 / 查看详情 */}
               <View style={{
                 display: 'flex', flexDirection: 'row', alignItems: 'center',
-                padding: '11px 6px', backgroundColor: '#f3f5fb', borderRadius: '10px'
+                padding: '11px 6px', backgroundColor: '#f4f0ec', borderRadius: '10px'
               }}>
-                <Text style={{ flex: 1, minWidth: 0, color: '#7e8ba5', fontSize: '12px' }}>决策名称</Text>
-                <Text style={{ width: '90px', color: '#7e8ba5', fontSize: '12px', textAlign: 'center' }}>当前状态</Text>
-                <Text style={{ width: '72px', color: '#7e8ba5', fontSize: '12px', textAlign: 'center' }}>操作</Text>
+                <Text style={{ flex: 1, minWidth: 0, color: '#77747a', fontSize: '12px' }}>决策名称</Text>
+                <Text style={{ width: '90px', color: '#77747a', fontSize: '12px', textAlign: 'center' }}>当前状态</Text>
+                <Text style={{ width: '72px', color: '#77747a', fontSize: '12px', textAlign: 'center' }}>操作</Text>
               </View>
 
               {myDecisions.map(item => {
@@ -398,15 +398,15 @@ export default function Decisions() {
                   item.invitation_status === 'pending' && !item.created_by_me
 
                 return (
-                  <View key={item.case_id} style={{ borderBottom: '1px solid #edf0f6' }}>
+                  <View key={item.case_id} style={{ borderBottom: '1px solid #e8e3df' }}>
                     <View style={{
                       display: 'flex', flexDirection: 'row', alignItems: 'center',
                       padding: '12px 6px', minHeight: '50px'
                     }}>
                       <View style={{ flex: 1, minWidth: 0, paddingRight: '5px' }}>
                         <Text style={{
-                          display: 'block', color: '#34415e', fontSize: '14px',
-                          lineHeight: '21px', fontWeight: 'bold', wordBreak: 'break-word'
+                          display: 'block', color: '#28282c', fontSize: '14px',
+                          lineHeight: '21px', fontWeight: '500', wordBreak: 'break-word'
                         }}>{item.title}</Text>
                         <Text style={{ ...subtleText, marginTop: '3px', fontSize: '11px' }}>
                           {displayDate(item.created_at)}
@@ -415,7 +415,7 @@ export default function Decisions() {
                       <Text style={{
                         display: 'block', width: '90px', color:
                           progress.title === '存在不同意见' || waitingForMyInvitationReply
-                            ? '#ad5577' : '#647490',
+                            ? '#a13f4b' : '#647490',
                         fontSize: '12px', lineHeight: '18px', textAlign: 'center'
                       }}>
                         {compactStatus(item, progress)}
@@ -427,7 +427,7 @@ export default function Decisions() {
                           style={{
                             margin: '0', padding: '5px 5px', width: '72px',
                             lineHeight: '23px', fontSize: '12px', borderRadius: '9px',
-                            backgroundColor: expanded ? '#e9edf9' : '#edf2ff', color: '#587cc8'
+                            backgroundColor: expanded ? '#eae3dd' : '#eae3dd', color: '#90434e'
                           }}
                         >
                           {expanded ? '收起' : '查看详情'}
@@ -437,10 +437,10 @@ export default function Decisions() {
 
                     {expanded && (
                       <View style={{
-                        backgroundColor: '#f7f8fc', borderRadius: '12px',
+                        backgroundColor: '#f7f5f2', borderRadius: '12px',
                         padding: '14px 12px', margin: '0 2px 12px'
                       }}>
-                        <Text style={{ ...subtleText, color: '#65738c', marginBottom: '7px' }}>
+                        <Text style={{ ...subtleText, color: '#626269', marginBottom: '7px' }}>
                           {item.created_by_me ? '由我发起' : '由另一半发起'} · {progress.title}
                         </Text>
                         <Text style={{ ...subtleText, marginBottom: '10px' }}>{progress.explanation}</Text>
@@ -463,7 +463,7 @@ export default function Decisions() {
                             <Button
                               style={{
                                 flex: 1, margin: '0', borderRadius: '12px',
-                                backgroundColor: '#edf0f8', color: '#59647f', fontSize: '13px'
+                                backgroundColor: '#efebe6', color: '#58575d', fontSize: '13px'
                               }}
                               disabled={respondingCaseId !== null}
                               onClick={() => void handleRespondToInvitation(item.case_id, 'decline')}
@@ -514,7 +514,7 @@ export default function Decisions() {
             <Button
               onClick={() => void loadMyDecisionList()}
               style={{
-                marginTop: '16px', backgroundColor: '#edf0f8', color: '#59647f',
+                marginTop: '16px', backgroundColor: '#efebe6', color: '#58575d',
                 borderRadius: '12px'
               }}
             >刷新我的决策</Button>
@@ -525,7 +525,7 @@ export default function Decisions() {
         <View className='decision-card'>
           <Button
             onClick={() => setShowDemo(previous => !previous)}
-            style={{ backgroundColor: '#edf0f8', color: '#59647f', borderRadius: '12px' }}
+            style={{ backgroundColor: '#efebe6', color: '#58575d', borderRadius: '12px' }}
           >
             {showDemo ? '收起演示入口' : '开发演示与使用说明（可选）'}
           </Button>

@@ -219,32 +219,32 @@ export default function DecisionRecommendation() {
   }
 
   return (
-    <View style={{ minHeight: '100vh', backgroundColor: '#f7f8fc', padding: '28px 20px', boxSizing: 'border-box' }}>
-      <Text style={{ display: 'block', color: '#8da0c0', letterSpacing: '2px', fontSize: '11px', marginBottom: '8px' }}>
+    <View style={{ minHeight: '100vh', backgroundColor: '#f7f5f2', padding: '28px 20px', boxSizing: 'border-box' }}>
+      <Text style={{ display: 'block', color: '#77747a', fontSize: '11px', marginBottom: '8px' }}>
         {isSafetyRecommendation ? 'SAFETY FIRST' : 'OUR RECOMMENDATION'}
       </Text>
-      <Text style={{ display: 'block', color: '#34415e', fontWeight: 'bold', fontSize: '24px', marginBottom: '8px' }}>
-        {isSafetyRecommendation ? '先照顾好自己的安全' : '一起寻找答案 ♡'}
+      <Text style={{ display: 'block', color: '#28282c', fontWeight: '500', fontSize: '24px', marginBottom: '8px' }}>
+        {isSafetyRecommendation ? '先照顾好自己的安全' : '一起寻找答案'}
       </Text>
-      <Text style={{ display: 'block', color: '#78849c', fontSize: '13px', lineHeight: '22px', marginBottom: '24px' }}>
+      <Text style={{ display: 'block', color: '#67666d', fontSize: '13px', lineHeight: '22px', marginBottom: '24px' }}>
         {isSafetyRecommendation
           ? '当描述中可能涉及人身安全、威胁或胁迫时，安全比作出共同选择更重要。'
           : '尊重双方的想法，寻找可行的共同选择，而不是评判谁对谁错。'}
       </Text>
 
-      <View style={{ borderRadius: '18px', backgroundColor: '#fff', padding: '24px 18px', marginBottom: '18px' }}>
+      <View style={{ borderRadius: '16px', backgroundColor: '#fff', padding: '24px 18px', marginBottom: '18px' }}>
         {loading ? (
-          <Text style={{ color: '#77849d', fontSize: '14px' }}>正在读取共同决策…</Text>
+          <Text style={{ color: '#626269', fontSize: '14px' }}>正在读取共同决策…</Text>
         ) : loadingError ? (
           <View>
-            <Text style={{ display: 'block', color: '#b3566e', marginBottom: '16px' }}>加载失败：{loadingError}</Text>
+            <Text style={{ display: 'block', color: '#a13f4b', marginBottom: '16px' }}>加载失败：{loadingError}</Text>
             <Button onClick={() => void readPage()}>重新加载</Button>
           </View>
         ) : decision ? (
           <View>
-            <Text style={{ display: 'block', color: '#96a0b4', fontSize: '12px', marginBottom: '6px' }}>本次共同决策</Text>
-            <Text style={{ display: 'block', color: '#34415e', fontWeight: 'bold', fontSize: '20px', marginBottom: '16px' }}>{decision.title}</Text>
-            <Text style={{ display: 'block', color: '#768198', fontSize: '13px', lineHeight: '22px' }}>
+            <Text style={{ display: 'block', color: '#77747a', fontSize: '12px', marginBottom: '6px' }}>本次共同决策</Text>
+            <Text style={{ display: 'block', color: '#28282c', fontWeight: '500', fontSize: '20px', marginBottom: '16px' }}>{decision.title}</Text>
+            <Text style={{ display: 'block', color: '#626269', fontSize: '13px', lineHeight: '22px' }}>
               {bothSubmitted ? '双方已经填写方案和理由。' : '还需要双方分别填写完整的方案和理由。'}
             </Text>
           </View>
@@ -253,57 +253,57 @@ export default function DecisionRecommendation() {
 
       {!loading && !loadingError && decision && (
         <View style={{
-          borderRadius: '18px',
+          borderRadius: '16px',
           padding: '24px 18px',
-          backgroundColor: isSafetyRecommendation ? '#fff0f1' : '#f2eafa',
+          backgroundColor: isSafetyRecommendation ? '#faeeee' : '#f3ebe6',
           marginBottom: '18px'
         }}>
           <Text style={{
             display: 'block',
-            fontWeight: 'bold',
-            color: isSafetyRecommendation ? '#854859' : '#434566',
+            fontWeight: '500',
+            color: isSafetyRecommendation ? '#8f3f4b' : '#38363b',
             fontSize: '17px',
             marginBottom: '14px'
           }}>
-            {isSafetyRecommendation ? '安全支持提示' : '♡ 共同决策建议'}
+            {isSafetyRecommendation ? '安全支持提示' : '共同决策建议'}
           </Text>
 
           {recommendation ? (
             <View>
               {randomDisplay ? (
                 <View>
-                  <Text style={{ display: 'block', color: '#34415e', fontSize: '18px', fontWeight: 'bold', lineHeight: '28px', marginBottom: '14px' }}>
-                    这次，我们试试这个选择 ♡
+                  <Text style={{ display: 'block', color: '#28282c', fontSize: '18px', fontWeight: '500', lineHeight: '28px', marginBottom: '14px' }}>
+                    这次，我们试试这个选择
                   </Text>
-                  <View style={{ backgroundColor: '#ffffff', borderRadius: '14px', padding: '18px 16px', marginBottom: '14px' }}>
-                    <Text style={{ display: 'block', color: '#8d97aa', fontSize: '12px', marginBottom: '8px' }}>
+                  <View style={{ backgroundColor: '#ffffff', borderRadius: '12px', padding: '18px 16px', marginBottom: '14px' }}>
+                    <Text style={{ display: 'block', color: '#77747a', fontSize: '12px', marginBottom: '8px' }}>
                       本次选中的方案
                     </Text>
-                    <Text style={{ display: 'block', color: '#34415e', fontSize: '21px', fontWeight: 'bold', lineHeight: '31px', marginBottom: selectedSource ? '10px' : '0' }}>
+                    <Text style={{ display: 'block', color: '#28282c', fontSize: '21px', fontWeight: '500', lineHeight: '31px', marginBottom: selectedSource ? '10px' : '0' }}>
                       {randomDisplay.optionText}
                     </Text>
                     {selectedSource && (
-                      <Text style={{ display: 'block', color: '#8794ad', fontSize: '12px' }}>
+                      <Text style={{ display: 'block', color: '#77747a', fontSize: '12px' }}>
                         来自{selectedSource}
                       </Text>
                     )}
                   </View>
-                  <Text style={{ display: 'block', color: '#67738b', fontSize: '13px', lineHeight: '23px', marginBottom: randomDisplay.reminder ? '16px' : '4px' }}>
+                  <Text style={{ display: 'block', color: '#626269', fontSize: '13px', lineHeight: '23px', marginBottom: randomDisplay.reminder ? '16px' : '4px' }}>
                     这是一次加权随机选出的讨论建议，不代表谁的想法更正确。最后仍由你们一起决定。
                   </Text>
                   {randomDisplay.reminder && (
                     <View style={{ padding: '14px', backgroundColor: '#ffffff', borderRadius: '12px', marginTop: '12px' }}>
-                      <Text style={{ display: 'block', color: '#596c89', fontWeight: 'bold', fontSize: '13px', marginBottom: '6px' }}>
-                        ♡ 小提醒
+                      <Text style={{ display: 'block', color: '#626269', fontWeight: '500', fontSize: '13px', marginBottom: '6px' }}>
+                        小提醒
                       </Text>
-                      <Text style={{ display: 'block', color: '#67738b', fontSize: '13px', lineHeight: '22px' }}>
+                      <Text style={{ display: 'block', color: '#626269', fontSize: '13px', lineHeight: '22px' }}>
                         {randomDisplay.reminder}
                       </Text>
                     </View>
                   )}
                 </View>
               ) : (
-                <Text style={{ display: 'block', fontSize: '15px', color: '#384360', lineHeight: '25px', marginBottom: '16px' }}>
+                <Text style={{ display: 'block', fontSize: '15px', color: '#38363b', lineHeight: '25px', marginBottom: '16px' }}>
                   {recommendation.recommendation}
                 </Text>
               )}
@@ -311,10 +311,10 @@ export default function DecisionRecommendation() {
               {/* 风险提醒需要保留解释，但普通用户不展示算法的概率、权重和规则版本。 */}
               {isSafetyRecommendation && (
                 <View>
-                  <Text style={{ display: 'block', fontWeight: 'bold', color: '#854859', marginBottom: '8px' }}>
+                  <Text style={{ display: 'block', fontWeight: '500', color: '#8f3f4b', marginBottom: '8px' }}>
                     为什么出现安全提醒？
                   </Text>
-                  <Text style={{ display: 'block', fontSize: '13px', color: '#67738b', lineHeight: '23px' }}>
+                  <Text style={{ display: 'block', fontSize: '13px', color: '#626269', lineHeight: '23px' }}>
                     {recommendation.recommendation_reason}
                   </Text>
                 </View>
@@ -322,13 +322,13 @@ export default function DecisionRecommendation() {
 
               {isSafetyRecommendation && (
                 <View style={{ backgroundColor: '#fff', borderRadius: '12px', padding: '16px 14px', marginTop: '18px' }}>
-                  <Text style={{ display: 'block', color: '#854859', fontWeight: 'bold', fontSize: '14px', marginBottom: '8px' }}>
+                  <Text style={{ display: 'block', color: '#8f3f4b', fontWeight: '500', fontSize: '14px', marginBottom: '8px' }}>
                     你不需要为了达成一致而忽略自己的安全
                   </Text>
-                  <Text style={{ display: 'block', color: '#67738b', fontSize: '13px', lineHeight: '22px' }}>
+                  <Text style={{ display: 'block', color: '#626269', fontSize: '13px', lineHeight: '22px' }}>
                     你可以停止这次讨论，不必继续提交共同决定或要求对方同意。如有现实危险，请优先前往安全地点，并联系当地紧急服务或可信赖的专业支持。
                   </Text>
-                  <Text style={{ display: 'block', color: '#9099aa', fontSize: '12px', lineHeight: '20px', marginTop: '10px' }}>
+                  <Text style={{ display: 'block', color: '#77747a', fontSize: '12px', lineHeight: '20px', marginTop: '10px' }}>
                     提醒：当前仅使用有限的文字规则识别风险，可能误报或漏报，不能作为事实判断，也不能替代专业援助。
                   </Text>
                 </View>
@@ -336,7 +336,7 @@ export default function DecisionRecommendation() {
 
               {isUnsupportedRecommendation && (
                 <View style={{ backgroundColor: '#fff', borderRadius: '12px', padding: '14px', marginTop: '18px' }}>
-                  <Text style={{ display: 'block', color: '#854859', fontSize: '13px', lineHeight: '22px' }}>
+                  <Text style={{ display: 'block', color: '#8f3f4b', fontSize: '13px', lineHeight: '22px' }}>
                     当前建议类型暂不受此版本页面支持，为避免错误跳转，请先刷新页面或联系维护人员。
                   </Text>
                 </View>
@@ -349,7 +349,7 @@ export default function DecisionRecommendation() {
                   onClick={() => void Taro.navigateTo({
                     url: `/pages/decision-outcome/index?caseId=${encodeURIComponent(caseId)}`
                   })}
-                  style={{ backgroundColor: '#7e9de7', color: '#ffffff', borderRadius: '14px', marginTop: '18px' }}
+                  style={{ backgroundColor: '#9b4d56', color: '#ffffff', borderRadius: '12px', marginTop: '18px' }}
                 >
                   继续：记录我们的最终决定
                 </Button>
@@ -357,20 +357,20 @@ export default function DecisionRecommendation() {
             </View>
           ) : canGenerate ? (
             <View>
-              <Text style={{ display: 'block', fontSize: '13px', color: '#67738b', lineHeight: '23px', marginBottom: '16px' }}>
+              <Text style={{ display: 'block', fontSize: '13px', color: '#626269', lineHeight: '23px', marginBottom: '16px' }}>
                 双方已填写，可以生成一份供你们讨论的建议。系统不会根据历史让步评判谁对谁错，遇到可能的安全风险时会显示安全提示。
               </Text>
               <Button
                 loading={generating}
                 disabled={generating}
                 onClick={() => void generate()}
-                style={{ backgroundColor: '#7e9de7', color: '#fff', borderRadius: '14px' }}
+                style={{ backgroundColor: '#9b4d56', color: '#fff', borderRadius: '12px' }}
               >
                 {generating ? '正在生成…' : '生成共同决策建议'}
               </Button>
             </View>
           ) : (
-            <Text style={{ display: 'block', color: '#67738b', lineHeight: '23px', fontSize: '13px' }}>
+            <Text style={{ display: 'block', color: '#626269', lineHeight: '23px', fontSize: '13px' }}>
               {decision.invitation_status !== 'accepted'
                 ? '另一半尚未接受本次决策邀请。'
                 : !bothSubmitted
@@ -383,7 +383,7 @@ export default function DecisionRecommendation() {
 
       <Button
         onClick={() => void Taro.navigateBack({ delta: 1 })}
-        style={{ borderRadius: '14px', backgroundColor: '#edf0f8', color: '#55647f' }}
+        style={{ borderRadius: '12px', backgroundColor: '#efebe6', color: '#58575d' }}
       >
         返回我的决策
       </Button>

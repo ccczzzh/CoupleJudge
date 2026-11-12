@@ -135,9 +135,9 @@ async function showInvitationPopup(invitation: DecisionResult, epoch: number): P
       title: '新的抉择邀请',
       content: `${invitation.title}\n\n由对方发起`,
       confirmText: '接受',
-      confirmColor: '#648FE3',
+      confirmColor: '#9b4d56',
       cancelText: '拒绝',
-      cancelColor: '#8B92A3'
+      cancelColor: '#77747A'
     })
 
     if (!isMonitorCurrent(epoch)) return
@@ -154,7 +154,7 @@ async function showInvitationPopup(invitation: DecisionResult, epoch: number): P
         content: `「${invitation.title}」将不再出现在待处理邀请中。`,
         confirmText: '确认拒绝',
         cancelText: '返回',
-        confirmColor: '#648FE3'
+        confirmColor: '#9b4d56'
       })
       if (!isMonitorCurrent(epoch)) return
 

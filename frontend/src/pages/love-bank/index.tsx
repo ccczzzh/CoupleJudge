@@ -86,21 +86,21 @@ async function loadLoveBank(coupleId: string) {
 
 const card = {
   backgroundColor: '#ffffff',
-  borderRadius: '18px',
+  borderRadius: '16px',
   padding: '20px 18px',
   marginBottom: '16px'
 }
 const muted = {
   display: 'block' as const,
-  color: '#77849d',
+  color: '#626269',
   fontSize: '13px',
   lineHeight: '23px'
 }
 const heading = {
   display: 'block' as const,
-  color: '#34415e',
+  color: '#28282c',
   fontSize: '17px',
-  fontWeight: 'bold' as const,
+  fontWeight: '500' as const,
   marginBottom: '12px'
 }
 
@@ -154,12 +154,12 @@ export default function LoveBank() {
   }
 
   return (
-    <View style={{ minHeight: '100vh', backgroundColor: '#f7f8fc', padding: '28px 20px 96px', boxSizing: 'border-box' }}>
-      <Text style={{ display: 'block', fontSize: '11px', letterSpacing: '2px', color: '#8da0c0', marginBottom: '8px' }}>
-        OUR LOVE BANK
+    <View style={{ minHeight: '100vh', backgroundColor: '#f7f5f2', padding: '28px 20px 96px', boxSizing: 'border-box' }}>
+      <Text style={{ display: 'block', fontSize: '11px', color: '#77747a', marginBottom: '8px' }}>
+        共同珍藏
       </Text>
-      <Text style={{ display: 'block', color: '#34415e', fontWeight: 'bold', fontSize: '25px', marginBottom: '8px' }}>
-        爱情银行 ♡
+      <Text style={{ display: 'block', color: '#28282c', fontWeight: '500', fontSize: '25px', marginBottom: '8px' }}>
+        爱情银行
       </Text>
       <Text style={{ ...muted, marginBottom: '24px' }}>
         记录彼此的理解与支持。每一次真正达成的共识，都值得被记住。
@@ -171,19 +171,19 @@ export default function LoveBank() {
         </View>
       ) : errorText ? (
         <View style={card}>
-          <Text style={{ ...heading, color: '#a45373' }}>暂时无法读取爱情银行</Text>
+          <Text style={{ ...heading, color: '#a13f4b' }}>暂时无法读取爱情银行</Text>
           <Text style={{ ...muted, marginBottom: '12px' }}>{errorText}</Text>
-          <Button onClick={() => void refresh()} style={{ backgroundColor: '#e9eefb', color: '#435c94', borderRadius: '12px' }}>
+          <Button onClick={() => void refresh()} style={{ backgroundColor: '#eae3dd', color: '#90434e', borderRadius: '12px' }}>
             重新加载
           </Button>
         </View>
       ) : summary ? (
         <>
-          <View style={{ ...card, backgroundColor: '#f0e9fb' }}>
-            <Text style={{ ...heading, marginBottom: '4px' }}>♡ 已珍藏的共同选择</Text>
-            <Text style={{ display: 'block', fontSize: '38px', fontWeight: 'bold', color: '#6f83c7', lineHeight: '56px' }}>
+          <View style={{ ...card, backgroundColor: '#f3ebe6' }}>
+            <Text style={{ ...heading, marginBottom: '4px' }}>已珍藏的共同选择</Text>
+            <Text style={{ display: 'block', fontSize: '38px', fontWeight: '500', color: '#9b4d56', lineHeight: '56px' }}>
               {summary.verified_decisions}
-              <Text style={{ color: '#77849d', fontSize: '14px', fontWeight: 'normal' }}> 次</Text>
+              <Text style={{ color: '#626269', fontSize: '14px', fontWeight: '400' }}> 次</Text>
             </Text>
             <Text style={muted}>双方都认可、且最终采用 A 或 B 方案的决策</Text>
           </View>
@@ -191,15 +191,15 @@ export default function LoveBank() {
           <View style={card}>
             <Text style={heading}>我们的共同选择</Text>
             <View style={{ display: 'flex', flexDirection: 'row', gap: '12px' }}>
-              <View style={{ flex: 1, backgroundColor: '#f6f8fe', padding: '14px 10px', borderRadius: '12px' }}>
+              <View style={{ flex: 1, backgroundColor: '#f4f0ec', padding: '14px 10px', borderRadius: '12px' }}>
                 <Text style={{ ...muted, fontSize: '12px' }}>采用 A 方方案</Text>
-                <Text style={{ display: 'block', fontSize: '25px', fontWeight: 'bold', color: '#5577b0', marginTop: '5px' }}>
+                <Text style={{ display: 'block', fontSize: '25px', fontWeight: '500', color: '#90434e', marginTop: '5px' }}>
                   {summary.partner_b_supported_a} 次
                 </Text>
               </View>
-              <View style={{ flex: 1, backgroundColor: '#fbf4fa', padding: '14px 10px', borderRadius: '12px' }}>
+              <View style={{ flex: 1, backgroundColor: '#f4f0ec', padding: '14px 10px', borderRadius: '12px' }}>
                 <Text style={{ ...muted, fontSize: '12px' }}>采用 B 方方案</Text>
-                <Text style={{ display: 'block', fontSize: '25px', fontWeight: 'bold', color: '#a1709c', marginTop: '5px' }}>
+                <Text style={{ display: 'block', fontSize: '25px', fontWeight: '500', color: '#90434e', marginTop: '5px' }}>
                   {summary.partner_a_supported_b} 次
                 </Text>
               </View>
@@ -215,7 +215,7 @@ export default function LoveBank() {
               {insights ? `共同认可的 A/B 方案：${insights.window_verified_decisions} 次` : '近期统计暂时不可用'}
             </Text>
             {insights && insights.insight_text ? (
-              <Text style={{ ...muted, color: '#946083', marginTop: '8px' }}>{insights.insight_text}</Text>
+              <Text style={{ ...muted, color: '#90434e', marginTop: '8px' }}>{insights.insight_text}</Text>
             ) : (
               <Text style={{ ...muted, marginTop: '6px', fontSize: '12px' }}>
                 重要的不是次数多少，而是你们愿意听见彼此。
@@ -224,7 +224,7 @@ export default function LoveBank() {
           </View>
 
           <View style={card}>
-            <Text style={heading}>♡ 共同决定的回忆</Text>
+            <Text style={heading}>共同决定的回忆</Text>
             {history.length === 0 ? (
               <>
                 <Text style={{ ...muted, marginBottom: '8px' }}>还没有符合记录条件的共同选择。</Text>
@@ -234,8 +234,8 @@ export default function LoveBank() {
               </>
             ) : (
               history.map((item, index) => (
-                <View key={`${item.case_id}-${item.confirmed_revision}`} style={{ padding: '14px 0', borderBottom: index === history.length - 1 ? 'none' : '1px solid #edf0f6' }}>
-                  <Text style={{ display: 'block', color: '#34415e', fontSize: '16px', fontWeight: 'bold', marginBottom: '6px' }}>
+                <View key={`${item.case_id}-${item.confirmed_revision}`} style={{ padding: '14px 0', borderBottom: index === history.length - 1 ? 'none' : '1px solid #e8e3df' }}>
+                  <Text style={{ display: 'block', color: '#28282c', fontSize: '16px', fontWeight: '500', marginBottom: '6px' }}>
                     {item.title}
                   </Text>
                   <Text style={muted}>
@@ -247,7 +247,7 @@ export default function LoveBank() {
                   <Button
                     size='mini'
                     onClick={() => void openDecision(item.case_id)}
-                    style={{ marginLeft: 0, backgroundColor: '#edf0f9', color: '#556ba0', borderRadius: '10px' }}
+                    style={{ marginLeft: 0, backgroundColor: '#efebe6', color: '#90434e', borderRadius: '10px' }}
                   >
                     查看这次决定
                   </Button>
@@ -261,7 +261,7 @@ export default function LoveBank() {
             )}
           </View>
 
-          <Button onClick={() => void refresh()} style={{ backgroundColor: '#edf0f8', color: '#59647f', borderRadius: '14px' }}>
+          <Button onClick={() => void refresh()} style={{ backgroundColor: '#efebe6', color: '#58575d', borderRadius: '12px' }}>
             刷新爱情银行
           </Button>
         </>

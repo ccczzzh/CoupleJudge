@@ -455,19 +455,19 @@ export default function DecisionOutcomePage() {
   }
 
   const card = {
-    backgroundColor: '#ffffff', borderRadius: '18px', padding: '22px 18px', marginBottom: '18px'
+    backgroundColor: '#ffffff', borderRadius: '16px', padding: '22px 18px', marginBottom: '18px'
   }
-  const muted = { display: 'block' as const, color: '#77849d', fontSize: '13px', lineHeight: '23px' }
-  const title = { display: 'block' as const, color: '#34415e', fontSize: '17px', fontWeight: 'bold' as const, marginBottom: '12px' }
-  const primaryButton = { backgroundColor: '#7e9de7', color: '#ffffff', borderRadius: '14px', marginTop: '14px' }
+  const muted = { display: 'block' as const, color: '#626269', fontSize: '13px', lineHeight: '23px' }
+  const title = { display: 'block' as const, color: '#28282c', fontSize: '17px', fontWeight: '500' as const, marginBottom: '12px' }
+  const primaryButton = { backgroundColor: '#9b4d56', color: '#ffffff', borderRadius: '12px', marginTop: '14px' }
 
   return (
-    <View style={{ minHeight: '100vh', backgroundColor: '#f7f8fc', padding: '28px 20px', boxSizing: 'border-box' }}>
-      <Text style={{ display: 'block', color: '#8da0c0', letterSpacing: '2px', fontSize: '11px', marginBottom: '8px' }}>
+    <View style={{ minHeight: '100vh', backgroundColor: '#f7f5f2', padding: '28px 20px', boxSizing: 'border-box' }}>
+      <Text style={{ display: 'block', color: '#77747a', fontSize: '11px', marginBottom: '8px' }}>
         OUR OUTCOME
       </Text>
-      <Text style={{ display: 'block', color: '#34415e', fontSize: '24px', fontWeight: 'bold', marginBottom: '8px' }}>
-        我们的最终决定 ♡
+      <Text style={{ display: 'block', color: '#28282c', fontSize: '24px', fontWeight: '500', marginBottom: '8px' }}>
+        我们的最终决定
       </Text>
       <Text style={{ ...muted, marginBottom: '24px' }}>
         不是判断谁赢谁输，而是记录双方一起认可的选择。
@@ -477,7 +477,7 @@ export default function DecisionOutcomePage() {
         <View style={card}><Text style={muted}>正在读取决策结果…</Text></View>
       ) : loadingError ? (
         <View style={card}>
-          <Text style={{ ...muted, color: '#b3566e', marginBottom: '12px' }}>加载失败：{loadingError}</Text>
+          <Text style={{ ...muted, color: '#a13f4b', marginBottom: '12px' }}>加载失败：{loadingError}</Text>
           <Button disabled={pageBusy} onClick={manualRefresh}>重新加载</Button>
         </View>
       ) : decision ? (
@@ -499,18 +499,18 @@ export default function DecisionOutcomePage() {
                   onClick={() => setChoice(item.value)}
                   style={{
                     textAlign: 'left', margin: '0 0 10px', padding: '10px 14px',
-                    backgroundColor: choice === item.value ? '#e5eafb' : '#f7f8fc',
-                    color: '#34415e', borderRadius: '12px', fontSize: '14px',
-                    border: choice === item.value ? '1px solid #7e9de7' : '1px solid #edf0f6',
+                    backgroundColor: choice === item.value ? '#f3e6e2' : '#f7f5f2',
+                    color: '#28282c', borderRadius: '12px', fontSize: '14px',
+                    border: choice === item.value ? '1px solid #9b4d56' : '1px solid #e8e3df',
                     lineHeight: '25px'
                   }}
                 >
                   <View style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                    <Text style={{ display: 'block', fontWeight: 'bold' }}>
+                    <Text style={{ display: 'block', fontWeight: '500' }}>
                       {choice === item.value ? '● ' : '○ '}{displayChoiceLabel(item.value, viewerSide)}
                     </Text>
                     {optionText(item.value, decision) !== null && (
-                      <Text style={{ display: 'block', fontSize: '12px', color: '#687792', lineHeight: '20px', marginTop: '4px', whiteSpace: 'normal', wordBreak: 'break-word' }}>
+                      <Text style={{ display: 'block', fontSize: '12px', color: '#626269', lineHeight: '20px', marginTop: '4px', whiteSpace: 'normal', wordBreak: 'break-word' }}>
                         {optionText(item.value, decision)}
                       </Text>
                     )}
@@ -524,7 +524,7 @@ export default function DecisionOutcomePage() {
                   maxlength={2000}
                   onInput={event => setOtherDetail(event.detail.value)}
                   placeholder='请写下你们共同讨论出的新方案'
-                  style={{ width: '100%', height: '125px', backgroundColor: '#f7f8fc', borderRadius: '12px', padding: '12px', boxSizing: 'border-box', fontSize: '14px', color: '#34415e' }}
+                  style={{ width: '100%', height: '125px', backgroundColor: '#f7f5f2', borderRadius: '12px', padding: '12px', boxSizing: 'border-box', fontSize: '14px', color: '#28282c' }}
                 />
               )}
               <Text style={{ ...muted, marginTop: '12px' }}>
@@ -536,7 +536,7 @@ export default function DecisionOutcomePage() {
                 loading={submittingOutcome}
                 disabled={confirmingOutcome || submittingOutcome || choice === null}
                 onClick={() => void proposeOutcome()}
-                style={{ ...primaryButton, backgroundColor: choice === null ? '#c4cde0' : '#7e9de7' }}
+                style={{ ...primaryButton, backgroundColor: choice === null ? '#c7c1bf' : '#9b4d56' }}
               >
                 {submittingOutcome ? '正在保存我的选择…' : confirmingOutcome ? '请在弹窗中确认…' : choice === null ? '请先选择一个结果' : '提交选择并计入我的确认'}
               </Button>
@@ -548,7 +548,7 @@ export default function DecisionOutcomePage() {
                 <Text style={{ ...muted, marginBottom: '8px' }}>
                   {displayChoiceLabel(outcome.final_choice, viewerSide)}
                 </Text>
-                <Text style={{ display: 'block', fontSize: '15px', color: '#34415e', lineHeight: '26px' }}>
+                <Text style={{ display: 'block', fontSize: '15px', color: '#28282c', lineHeight: '26px' }}>
                   {outcomeText(outcome)}
                 </Text>
                 <Text style={{ ...muted, marginTop: '12px' }}>
@@ -556,7 +556,7 @@ export default function DecisionOutcomePage() {
                 </Text>
               </View>
 
-              <View style={{ ...card, backgroundColor: '#f2eafa' }}>
+              <View style={{ ...card, backgroundColor: '#f3ebe6' }}>
                 <Text style={title}>双方确认进度</Text>
                 <Text style={{ ...muted, marginBottom: '10px' }}>{statusText(review)}</Text>
                 <Text style={muted}>
@@ -570,15 +570,15 @@ export default function DecisionOutcomePage() {
                   已确认人数：{review.confirmation_count}/2
                 </Text>
                 {review.disputed_count > 0 && (
-                  <Text style={{ ...muted, color: '#a45373', marginTop: '10px' }}>
+                  <Text style={{ ...muted, color: '#a13f4b', marginTop: '10px' }}>
                     {isReporter
                       ? '另一半提出了不同意见。你可以在下方修改最终选择，说明原因，再次邀请双方确认。'
                       : '你提出的不同意见已记录，请等待原结果提出者修改选择。新版本发布后你可以重新回应。'}
                   </Text>
                 )}
                 {review.mutually_confirmed ? (
-                  <Text style={{ display: 'block', color: '#348875', marginTop: '14px', fontWeight: 'bold' }}>
-                    ♡ 双方已共同认可这份结果
+                  <Text style={{ display: 'block', color: '#287451', marginTop: '14px', fontWeight: '500' }}>
+                    双方已共同认可这份结果
                   </Text>
                 ) : review.my_confirmation === null ? (
                   <>
@@ -598,7 +598,7 @@ export default function DecisionOutcomePage() {
                     <Button
                       disabled={submittingConfirmation}
                       onClick={() => void confirmForMyself('disputed')}
-                      style={{ backgroundColor: '#edf0f8', color: '#59647f', borderRadius: '14px', marginTop: '12px' }}
+                      style={{ backgroundColor: '#efebe6', color: '#58575d', borderRadius: '12px', marginTop: '12px' }}
                     >
                       我有不同意见（直接提交）
                     </Button>
@@ -641,18 +641,18 @@ export default function DecisionOutcomePage() {
                           onClick={() => setRevisionChoice(item.value)}
                           style={{
                             textAlign: 'left', margin: '0 0 10px', padding: '10px 14px',
-                            backgroundColor: revisionChoice === item.value ? '#e5eafb' : '#f7f8fc',
-                            color: '#34415e', borderRadius: '12px', fontSize: '14px',
-                            border: revisionChoice === item.value ? '1px solid #7e9de7' : '1px solid #edf0f6',
+                            backgroundColor: revisionChoice === item.value ? '#f3e6e2' : '#f7f5f2',
+                            color: '#28282c', borderRadius: '12px', fontSize: '14px',
+                            border: revisionChoice === item.value ? '1px solid #9b4d56' : '1px solid #e8e3df',
                             lineHeight: '25px'
                           }}
                         >
                           <View style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                            <Text style={{ display: 'block', fontWeight: 'bold' }}>
+                            <Text style={{ display: 'block', fontWeight: '500' }}>
                               {revisionChoice === item.value ? '● ' : '○ '}{displayChoiceLabel(item.value, viewerSide)}
                             </Text>
                             {optionText(item.value, decision) !== null && (
-                              <Text style={{ display: 'block', fontSize: '12px', color: '#687792', lineHeight: '20px', marginTop: '4px', whiteSpace: 'normal', wordBreak: 'break-word' }}>
+                              <Text style={{ display: 'block', fontSize: '12px', color: '#626269', lineHeight: '20px', marginTop: '4px', whiteSpace: 'normal', wordBreak: 'break-word' }}>
                                 {optionText(item.value, decision)}
                               </Text>
                             )}
@@ -666,7 +666,7 @@ export default function DecisionOutcomePage() {
                           maxlength={2000}
                           onInput={event => setRevisionDetail(event.detail.value)}
                           placeholder='写下你们商量出的新方案'
-                          style={{ width: '100%', height: '110px', backgroundColor: '#f7f8fc', borderRadius: '12px', padding: '12px', boxSizing: 'border-box', fontSize: '14px', color: '#34415e', marginBottom: '12px' }}
+                          style={{ width: '100%', height: '110px', backgroundColor: '#f7f5f2', borderRadius: '12px', padding: '12px', boxSizing: 'border-box', fontSize: '14px', color: '#28282c', marginBottom: '12px' }}
                         />
                       )}
                       <Text style={{ ...muted, marginTop: '12px', marginBottom: '8px' }}>
@@ -678,7 +678,7 @@ export default function DecisionOutcomePage() {
                         maxlength={1000}
                         onInput={event => setRevisionReason(event.detail.value)}
                         placeholder='例如：听取另一半的意见后，我们决定调整原方案。'
-                        style={{ width: '100%', height: '110px', backgroundColor: '#f7f8fc', borderRadius: '12px', padding: '12px', boxSizing: 'border-box', fontSize: '14px', color: '#34415e' }}
+                        style={{ width: '100%', height: '110px', backgroundColor: '#f7f5f2', borderRadius: '12px', padding: '12px', boxSizing: 'border-box', fontSize: '14px', color: '#28282c' }}
                       />
                       <Text style={{ ...muted, marginTop: '12px' }}>
                         提交会生成下一版结果并自动记录你的认可，不会替另一半确认，提交后不能直接撤回。
@@ -694,7 +694,7 @@ export default function DecisionOutcomePage() {
                       <Button
                         disabled={confirmingRevision || revising}
                         onClick={() => setShowRevisionForm(false)}
-                        style={{ backgroundColor: '#edf0f8', color: '#59647f', borderRadius: '14px', marginTop: '12px' }}
+                        style={{ backgroundColor: '#efebe6', color: '#58575d', borderRadius: '12px', marginTop: '12px' }}
                       >
                         暂不修改
                       </Button>
@@ -705,7 +705,7 @@ export default function DecisionOutcomePage() {
 
               {review.mutually_confirmed && (
                 <View style={card}>
-                  <Text style={title}>♡ 我的决策感受</Text>
+                  <Text style={title}>我的决策感受</Text>
                   <Text style={{ ...muted, marginBottom: '12px' }}>
                     双方已经共同认可这份选择。可以记录你自己的真实感受；另一半看不到你的个人评分。
                     反馈不会改变双方确认结果，也不会改变爱情银行统计。
@@ -713,7 +713,7 @@ export default function DecisionOutcomePage() {
 
                   {review.my_feedback !== null ? (
                     <View>
-                      <Text style={{ ...muted, color: '#348875', fontWeight: 'bold', marginBottom: '8px' }}>
+                      <Text style={{ ...muted, color: '#287451', fontWeight: '500', marginBottom: '8px' }}>
                         我的反馈已保存（当前版本不能重复提交）
                       </Text>
                       <Text style={muted}>满意度：{review.my_feedback.satisfaction_score} / 5 分</Text>
@@ -740,9 +740,9 @@ export default function DecisionOutcomePage() {
                             style={{
                               flex: '1', minWidth: '40px', margin: '0 5px 7px 0', padding: '4px 0',
                               borderRadius: '10px', fontSize: '14px',
-                              color: '#34415e',
-                              backgroundColor: feedbackScore === score ? '#dce7ff' : '#f5f6fa',
-                              border: feedbackScore === score ? '1px solid #7e9de7' : '1px solid #edf0f6'
+                              color: '#28282c',
+                              backgroundColor: feedbackScore === score ? '#f3e6e2' : '#f4f1ed',
+                              border: feedbackScore === score ? '1px solid #9b4d56' : '1px solid #e8e3df'
                             }}
                           >{score} 分</Button>
                         ))}
@@ -764,8 +764,8 @@ export default function DecisionOutcomePage() {
                             style={{
                               flex: '1', minWidth: '64px', margin: '0 6px 7px 0',
                               borderRadius: '10px', fontSize: '13px',
-                              color: '#34415e',
-                              backgroundColor: feedbackRepeat === item.value ? '#dce7ff' : '#f5f6fa'
+                              color: '#28282c',
+                              backgroundColor: feedbackRepeat === item.value ? '#f3e6e2' : '#f4f1ed'
                             }}
                           >{item.label}</Button>
                         ))}
@@ -783,8 +783,8 @@ export default function DecisionOutcomePage() {
                             onClick={() => setFeedbackResolved(feedbackResolved === item.value ? null : item.value)}
                             style={{
                               flex: '1', margin: '0 8px 0 0', borderRadius: '10px', fontSize: '14px',
-                              color: '#34415e',
-                              backgroundColor: feedbackResolved === item.value ? '#dce7ff' : '#f5f6fa'
+                              color: '#28282c',
+                              backgroundColor: feedbackResolved === item.value ? '#f3e6e2' : '#f4f1ed'
                             }}
                           >{item.label}</Button>
                         ))}
@@ -816,7 +816,7 @@ export default function DecisionOutcomePage() {
           <Button
             disabled={pageBusy}
             onClick={manualRefresh}
-            style={{ backgroundColor: '#edf0f8', color: '#59647f', borderRadius: '14px', marginBottom: '12px' }}
+            style={{ backgroundColor: '#efebe6', color: '#58575d', borderRadius: '12px', marginBottom: '12px' }}
           >
             刷新结果和确认状态
           </Button>
@@ -825,7 +825,7 @@ export default function DecisionOutcomePage() {
 
       <Button
         onClick={() => void Taro.navigateBack({ delta: 1 })}
-        style={{ borderRadius: '14px', backgroundColor: '#edf0f8', color: '#59647f' }}
+        style={{ borderRadius: '12px', backgroundColor: '#efebe6', color: '#58575d' }}
       >
         返回共同决策建议
       </Button>

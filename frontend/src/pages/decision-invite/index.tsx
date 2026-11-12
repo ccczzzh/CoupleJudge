@@ -16,11 +16,11 @@ export default function DecisionInvite() {
     <View className='invite-page'>
       <View className='invite-content'>
         <Text className='invite-tag'>
-          OUR DECISION
+          共同决定
         </Text>
 
         <Text className='invite-heading'>
-          收到共同决策邀请 ♡
+          收到共同决策邀请
         </Text>
 
         <Text className='invite-subtitle'>

@@ -133,11 +133,11 @@ export default function CoupleLink() {
 
         <View className='link-heading'>
           <Text className='link-tag'>
-            OUR CONNECTION
+            连接彼此
           </Text>
 
           <Text className='link-title'>
-            连接彼此，从这里开始 ♡
+            连接彼此，从这里开始
           </Text>
 
           <Text className='link-subtitle'>
@@ -146,7 +146,7 @@ export default function CoupleLink() {
         </View>
 
         <View className='link-card invite-card'>
-          <Text className='card-symbol'>♡</Text>
+          
 
           <Text className='card-title'>
             邀请你的另一半
@@ -170,14 +170,14 @@ export default function CoupleLink() {
               marginTop: '24px',
               padding: '20px',
               borderRadius: '16px',
-              backgroundColor: '#f4f3ff'
+              backgroundColor: '#f4f0ec'
             }}>
               <Text style={{
                 display: 'block',
                 textAlign: 'center',
-                color: '#34345c',
+                color: '#28282c',
                 fontSize: '26px',
-                fontWeight: 'bold',
+                fontWeight: '500',
                 letterSpacing: '3px'
               }}>
                 {createdCode}
@@ -187,7 +187,7 @@ export default function CoupleLink() {
                 display: 'block',
                 textAlign: 'center',
                 marginTop: '12px',
-                color: '#777891',
+                color: '#626269',
                 fontSize: '12px'
               }}>
                 邀请码有效期：{expiresIn} 分钟
@@ -253,9 +253,9 @@ export default function CoupleLink() {
               display: 'block',
               marginTop: '20px',
               textAlign: 'center',
-              color: '#398b72'
+              color: '#287451'
             }}>
-              ♡ 你们已经建立情侣关系
+              你们已经建立情侣关系
             </Text>
           ) : null}
         </View>
@@ -266,7 +266,7 @@ export default function CoupleLink() {
 
         <Text className='link-notice'>
           {connected
-            ? '连接成功！首页状态将在后续步骤同步。'
+            ? '连接成功，可以返回首页查看状态。'
             : '邀请码仅供你信任的另一半使用。'}
         </Text>
 
