@@ -14,14 +14,14 @@ export default defineAppConfig({
 
   window: {
     backgroundTextStyle: 'light',
-    navigationBarBackgroundColor: '#FFFFFF',
+    navigationBarBackgroundColor: '#F7F5F2',
     navigationBarTitleText: '之间',
     navigationBarTextStyle: 'black'
   },
 
   tabBar: {
-    color: '#96A0B4',
-    selectedColor: '#648FE3',
+    color: '#76716F',
+    selectedColor: '#9B4D56',
     backgroundColor: '#FFFFFF',
     borderStyle: 'white',
     list: [

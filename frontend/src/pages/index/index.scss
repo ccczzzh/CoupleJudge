@@ -1,211 +1,296 @@
-
 .home {
   min-height: 100vh;
-  background: #f9fafe;
+  background: #f7f5f2;
   box-sizing: border-box;
-  color: #29324a;
-  font-family: Arial, sans-serif;
+  color: #28282c;
 }
 
 .home-content {
-  max-width: 960px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 56px 44px 90px;
+  padding: 48px 36px 96px;
   box-sizing: border-box;
 }
 
 .header {
   display: flex;
   align-items: center;
-  gap: 24px;
-  margin-bottom: 56px;
+  gap: 20px;
+  margin-bottom: 48px;
 }
 
 .brand-icon {
-  width: 92px;
-  height: 92px;
-  border-radius: 30px;
-  overflow: hidden;
-  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  overflow: hidden;
 }
 
 .brand-logo {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .brand-name {
   display: block;
-  font-size: 44px;
-  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 500;
 }
 
 .brand-en {
   display: block;
-  font-size: 22px;
-  letter-spacing: 2px;
-  color: #8992a5;
-  margin-top: 6px;
+  font-size: 20px;
+  color: #64646b;
 }
 
 .hero {
-  position: relative;
-  overflow: hidden;
-  border-radius: 52px;
-  padding: 64px 48px 164px;
-  background: linear-gradient(135deg, #e1f2ff, #fce4ef);
+  padding: 48px 40px 40px;
+  background: #fffdfa;
+  border: 2px solid #e8e3df;
+  border-radius: 28px;
 }
 
 .hero-label {
   display: block;
-  font-size: 20px;
-  letter-spacing: 4px;
-  color: #7e8fa6;
-  margin-bottom: 40px;
+  color: #90434e;
+  font-size: 22px;
+  margin-bottom: 24px;
 }
 
 .hero-title {
   display: block;
   white-space: pre-line;
-  font-size: 50px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: #34445e;
+  font-size: 54px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #28282c;
 }
 
 .hero-desc {
   display: block;
-  white-space: pre-line;
-  margin-top: 28px;
   font-size: 26px;
-  line-height: 1.9;
-  color: #73829a;
+  line-height: 1.7;
+  color: #626269;
+  margin-top: 20px;
 }
 
-.hero-heart {
-  position: absolute;
-  right: 44px;
-  bottom: -76px;
-  font-size: 320px;
-  color: rgba(255, 255, 255, 0.65);
+.hero-visual {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 44px;
+}
+
+.hero-voice {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 12px;
+  background: #f5f2ee;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.voice-index {
+  display: block;
+  color: #90434e;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.voice-copy {
+  display: block;
+  color: #5d5c63;
+  font-size: 20px;
+  margin-top: 8px;
+}
+
+.hero-connection {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.connection-line {
+  flex: 1;
+  height: 2px;
+  background: #c8b9b6;
+}
+
+.connection-label {
+  font-size: 18px;
+  color: #84525a;
+  white-space: nowrap;
 }
 
 .couple-status {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 36px 8px;
-  font-size: 26px;
-  color: #76839a;
+  padding: 24px 8px 28px;
+  border-bottom: 2px solid #e8e3df;
 }
 
 .status-dot {
-  width: 16px;
-  height: 16px;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
   border-radius: 50%;
-  background: #edb1ba;
+  background: #9a958f;
+}
+
+.status-linked .status-dot { background: #2d795d; }
+.status-error .status-dot { background: #a9434e; }
+.status-unlinked .status-dot { background: #b9824b; }
+
+.status-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.status-title {
+  display: block;
+  color: #38383e;
+  font-size: 23px;
+}
+
+.status-detail {
+  display: block;
+  font-size: 20px;
+  color: #a13f4b;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .status-link {
-  margin-left: auto;
-  color: #648fd4;
-  font-weight: 600;
+  color: #90434e;
+  font-weight: 500;
+  font-size: 22px;
+  padding: 12px 0 12px 12px;
 }
 
 .section-heading {
-  font-size: 36px;
-  font-weight: 700;
-  margin: 36px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 48px 0 24px;
+}
+
+.section-title {
+  font-size: 35px;
+  font-weight: 500;
+  color: #28282c;
+}
+
+.section-note {
+  font-size: 22px;
+  color: #67666d;
 }
 
 .primary-button {
   display: flex;
   align-items: center;
-  gap: 30px;
-  padding: 44px;
-  border-radius: 40px;
-  background: linear-gradient(110deg, #72b5f9, #899de9);
-  box-shadow: 0 20px 48px rgba(100, 153, 228, 0.2);
-  color: white;
+  gap: 20px;
+  padding: 32px;
+  border-radius: 18px;
+  background: #9b4d56;
+  color: #ffffff;
 }
 
-.primary-icon {
-  font-size: 64px;
-  font-weight: 300;
+.primary-button:active { background: #87404a; }
+
+.primary-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .primary-title {
   display: block;
-  font-size: 36px;
-  font-weight: 700;
+  font-size: 31px;
+  font-weight: 500;
 }
 
 .primary-desc {
   display: block;
-  font-size: 24px;
-  margin-top: 12px;
-  opacity: 0.9;
+  font-size: 21px;
+  line-height: 1.5;
+  color: #fff5f4;
 }
 
-.primary-arrow {
-  margin-left: auto;
-  font-size: 48px;
-}
+.primary-arrow { font-size: 42px; }
 
 .feature-row {
   display: flex;
-  gap: 28px;
-  margin-top: 36px;
+  gap: 16px;
+  margin-top: 24px;
 }
 
 .feature-card {
+  position: relative;
   flex: 1;
   min-width: 0;
-  border-radius: 40px;
-  padding: 44px 34px;
   box-sizing: border-box;
+  padding: 28px 24px 32px;
+  border: 2px solid #e9e4df;
+  border-radius: 18px;
+  background: #fffdfa;
 }
 
-.love-card {
-  background: #fff0f4;
-}
+.feature-card:active { background: #f5f1ed; }
 
-.history-card {
-  background: #ebf4ff;
-}
-
-.feature-icon {
+.feature-eyebrow {
   display: block;
-  font-size: 60px;
-  margin-bottom: 34px;
-  color: #ec91ae;
-}
-
-.history-card .feature-icon {
-  color: #76a9e6;
+  color: #85616a;
+  font-size: 19px;
+  margin-bottom: 16px;
 }
 
 .feature-title {
   display: block;
-  font-size: 32px;
-  font-weight: 700;
+  color: #292a2e;
+  font-size: 27px;
+  font-weight: 500;
 }
 
 .feature-desc {
   display: block;
-  font-size: 22px;
-  margin-top: 14px;
-  color: #8792a4;
+  color: #686870;
+  font-size: 20px;
+  line-height: 1.5;
+  margin-top: 12px;
+  padding-right: 4px;
+}
+
+.feature-arrow {
+  display: block;
+  font-size: 25px;
+  color: #96525a;
+  margin-top: 20px;
 }
 
 .footer {
   display: block;
-  margin-top: 84px;
-  font-size: 22px;
-  color: #a3aaba;
   text-align: center;
+  font-size: 19px;
+  color: #77747a;
+  margin-top: 64px;
 }

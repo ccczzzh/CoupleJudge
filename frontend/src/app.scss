@@ -1,0 +1,12 @@
+/* 之间 · BTWN: warm neutral interface.
+   The frontend uses Taro's design-width px conversion for WeChat.
+   UI only: do not change application state or network behaviour here. */
+page {
+  background: #f7f5f2;
+  color: #28282c;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+button::after {
+  border: none;
+}

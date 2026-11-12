@@ -1,145 +1,134 @@
-
 .link-page {
   min-height: 100vh;
-  background: #f9fafe;
+  background: #f7f5f2;
   box-sizing: border-box;
-  color: #29324a;
+  color: #28282c;
 }
 
 .link-content {
-  max-width: 960px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 72px 44px 130px;
+  padding: 48px 36px 112px;
   box-sizing: border-box;
 }
 
-.link-heading {
-  margin-bottom: 50px;
-}
+.link-heading { margin-bottom: 32px; }
 
 .link-tag {
   display: block;
-  font-size: 20px;
-  letter-spacing: 4px;
-  color: #8ba0c0;
-  margin-bottom: 22px;
+  font-size: 21px;
+  color: #90434e;
+  margin-bottom: 12px;
 }
 
 .link-title {
   display: block;
-  font-size: 43px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: #34445e;
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .link-subtitle {
   display: block;
-  font-size: 25px;
-  line-height: 1.8;
-  color: #8792a4;
+  font-size: 24px;
+  line-height: 1.7;
+  color: #67666d;
   margin-top: 16px;
 }
 
 .link-card {
-  border-radius: 40px;
-  padding: 42px 36px;
+  border-radius: 20px;
+  padding: 32px;
   box-sizing: border-box;
+  border: 2px solid #e8e3df;
 }
 
-.invite-card {
-  background: linear-gradient(135deg, #e1f2ff, #fce4ef);
-}
-
-.accept-card {
-  background: #ffffff;
-  border: 2px solid #edf0f7;
-}
+.invite-card { background: #f5f0eb; }
+.accept-card { background: #fffdfa; }
 
 .card-symbol {
   display: block;
-  font-size: 80px;
-  color: #e58cab;
-  margin-bottom: 22px;
+  font-size: 58px;
+  color: #90434e;
+  margin-bottom: 20px;
 }
 
 .card-title {
   display: block;
-  font-size: 34px;
-  font-weight: 700;
-  color: #34445e;
+  font-size: 32px;
+  font-weight: 500;
+  color: #28282c;
 }
 
 .card-description {
   display: block;
   font-size: 24px;
-  color: #7f8ba0;
-  line-height: 1.8;
-  margin-top: 14px;
-  margin-bottom: 32px;
+  color: #67666d;
+  line-height: 1.7;
+  margin-top: 12px;
+  margin-bottom: 28px;
 }
 
 .invite-button,
 .accept-button {
   border: none;
-  border-radius: 24px;
+  border-radius: 12px;
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 500;
   height: 88px;
   line-height: 88px;
   margin: 0;
 }
 
-.invite-button {
-  background: linear-gradient(110deg, #72b5f9, #899de9);
-  color: white;
-}
+.invite-button { background: #9b4d56; color: #ffffff; }
+.invite-button:active { background: #87404a; }
 
 .accept-button {
-  background: #ebf2ff;
-  color: #6088d9;
+  background: #e9e2dd;
+  color: #39373a;
 }
 
 .link-divider {
   display: flex;
   align-items: center;
   gap: 24px;
-  margin: 34px 0;
-  color: #9ca6b6;
-  font-size: 24px;
+  margin: 32px 0;
+  color: #77747a;
+  font-size: 22px;
 }
 
 .divider-line {
   flex: 1;
   height: 2px;
-  background: #e8ebf2;
+  background: #dedbd8;
 }
 
 .invite-input {
-  height: 90px;
+  height: 88px;
   padding: 0 24px;
-  margin: 12px 0 28px;
-  border: 2px solid #e5eaf5;
-  border-radius: 20px;
-  background: #fafbff;
+  margin: 12px 0 24px;
+  border: 2px solid #dedbd8;
+  border-radius: 12px;
+  background: #ffffff;
   box-sizing: border-box;
-  font-size: 28px;
-  letter-spacing: 2px;
+  font-size: 27px;
+  letter-spacing: 1px;
 }
 
 .link-footer {
   display: block;
   text-align: center;
-  font-size: 23px;
-  color: #8996aa;
-  margin-top: 62px;
+  font-size: 22px;
+  line-height: 1.65;
+  color: #67666d;
+  margin-top: 48px;
 }
 
 .link-notice {
   display: block;
   text-align: center;
-  font-size: 20px;
-  line-height: 1.7;
-  color: #a5afbf;
-  margin-top: 22px;
+  font-size: 21px;
+  line-height: 1.65;
+  color: #77747a;
+  margin-top: 20px;
 }
