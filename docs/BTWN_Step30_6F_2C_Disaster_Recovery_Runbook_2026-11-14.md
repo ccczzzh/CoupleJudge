@@ -1,10 +1,14 @@
 # BTWN / CoupleJudge — STEP 30.6F-2C 数据库灾难恢复操作手册
 
-**版本：** v1.0 草案  
-**编制日期：** 2026-11-14（Europe/London）  
-**适用范围：** Windows 11 本地开发环境；SQLite；E 盘主数据库和计划备份；物理独立的 F 盘 USB 备份  
-**状态：** **文档已编制，真实故障恢复/服务切换未演练，不能标记为生产灾备验收 PASS**  
-**证据来源：** 用户提供的 Step 30.6A–F-2B.2 PowerShell 验收输出、当前项目代码与 GitHub 交接记录。
+**版本：** v1.1 草案（2026-11-14 追加备份自动化、监控及 ACL 安全验收证据）
+
+**编制日期：** 2026-11-14（Europe/London）
+
+**适用范围：** Windows 11 本地开发环境；SQLite；E 盘主数据库和计划备份；物理独立的 F 盘 USB 备份
+
+**状态：** **限定范围的自动备份、隔离恢复和权限加固验证已通过；真实故障恢复/服务切换未演练，不能标记为生产灾备验收 PASS**
+
+**证据来源：** 用户提供的 Step 30.6A–F-4D.2C PowerShell 验收输出、当前项目代码与 GitHub 交接记录。完整状态索引见 `docs/BTWN_Step30_6F_Handover_2026-11-14.md`。
 
 > **首要原则：先保全证据和数据，再判定恢复源，最后在隔离位置验证。不得直接覆盖活动 SQLite，不得在未审批情况下运行数据库迁移、`git reset`、强制推送、删除备份或更改生产连接。**
 
@@ -15,11 +19,14 @@
 | Step 30.6A–D | E/F 属不同物理磁盘；原 E 每日备份任务已检查；脚本 SHA256 核对通过 | 只证明当时配置状态 |
 | Step 30.6E-1 / E-3 | 将两组**有成功日志且 SHA256 一致**的 E 盘备份同步至 F；最终 `F_BACKUPS_PENDING: 0`、`F_LOGS_PENDING: 0` | 不包含缺少有效日志的 E 盘第三份备份 |
 | Step 30.6E-2R | F 盘备份的独立复制副本：`integrity_check=ok`、11 表、外键问题 0 | 不等于业务 API 验收 |
-| Step 30.6E-4B | 新 F 每日同步任务注册并显示 `Ready`，目标 20:30；原 E 任务 20:00 不变 | **首次无人值守运行 30.6E-4C 仍为 PENDING** |
+| Step 30.6E-4B / E-4C | F 每日20:30任务已注册；2026-11-14 20:00 E任务、20:30 F任务实际运行返回码均0，20:39监控 `BACKUP_HEALTH: PASS`，3/3有效备份-日志对同步完成 | **当次成功发生在 F盘 ACL 加固之前；加固后的下一次自动同步仍待验证** |
 | Step 30.6F-1A | E 备份 3、日志 3、partial 0；F 备份 2、日志 2、partial 0；两盘 Healthy | 仅为 2026-11-14 的空间/文件清单 |
 | Step 30.6F-2A | 项目、Python、持久化启动器、活动 SQLite、F 文件及恢复目录均存在；Git `main...origin/main` 干净 | 不是运行时服务验收 |
 | Step 30.6F-2B.1 | 在 F `Restore_Tests` 创建隔离副本；SHA256 匹配；SQLite `ok`；11/11 ORM 只读映射检查通过 | 不验证微信登录和业务写入 |
 | Step 30.6F-2B.2 | 使用该独立副本，FastAPI `TestClient` 5/5：health 200，未认证 GET 401，情侣/列表/详情 GET 200；测试后副本哈希不变 | **测试身份由依赖覆盖注入；没有真实微信认证、没有真实网络服务启动** |
+| Step 30.6F-3C / 3D | 独立健康监控器只读运行；2026-11-14 20:39:40 `CURRENT_CYCLE_E_BACKUP: PASS`、`CURRENT_CYCLE_F_SYNC: PASS`、`F_SUCCESSFUL_LOG_FOUND: True`，无待同步或 `.partial` | 不等于持续在线告警；次日仍需按正常周期验证 |
+| Step 30.6F-4A–4C | E/F BitLocker 管理员查询均 `Fully Decrypted`、`Protection Off`；F 根目录继承 `Everyone: FullControl` 风险确认 | 不等于加密保护已建立，F USB 仍长期在线 |
+| Step 30.6F-4D.2A–2C | 最新 ACL 回退快照覆盖12项；仅 `F:\Code\BTWN_Backups` 加固继承权限，显式保留 Cui/SYSTEM/Administrators；8/8文件哈希不变；非管理员 Cui `-CheckOnly` 和 Daily/Logs 写删探针 PASS | 目录权限验收 PASS，**下一次无人值守同步仍 PENDING** |
 
 **当前可依赖的结论：** 一份已验证的 F 盘 SQLite 备份可供当前开发版 ORM 与指定只读 HTTP 接口读取。**尚不可依赖的结论：** 完整服务故障恢复、真实授权、双账号所有数据隔离、RPO/RTO、真实断盘或生产切换成功。
 
@@ -44,9 +51,14 @@ F:\Code\BTWN_Backups\Restore_Tests\
 E 盘本地同步操作脚本（在 Git 仓库外）：
 E:\Code\Unity Hub\Code\CoupleJudge_local_archive\btwn-sync-to-f.ps1
 E:\Code\Unity Hub\Code\CoupleJudge_local_archive\btwn-f-daily-sync-runner.ps1
+E:\Code\Unity Hub\Code\CoupleJudge_local_archive\btwn-backup-health-check.ps1
 
 F 同步运行日志（仅实际 -Run 以后可能出现）：
 E:\Code\Unity Hub\Code\CoupleJudge_local_archive\f_drive_sync_logs\
+
+ACL 回退基线（Git 仓库外，禁止删除）：
+E:\Code\Unity Hub\Code\CoupleJudge_local_archive\btwn_f_acl_baseline_20261114T174057_cdbbb12d.txt
+E:\Code\Unity Hub\Code\CoupleJudge_local_archive\btwn_f_acl_pre_hardening_20261114T204351_157dc96a.txt
 
 项目原有启动/备份脚本：
 E:\Code\Unity Hub\Code\CoupleJudge\backend\start-local-persistent.ps1
@@ -148,11 +160,14 @@ $fBackup = "F:\Code\BTWN_Backups\Daily\btwn_auto_20261114T144542Z_78b2b9839f04.s
 
 ## 7. 剩余风险与待验收清单
 
-- [ ] Step 30.6E-4C：首次 20:30 自动同步实际执行的 `LastRunTime`、`LastTaskResult`、`FRESH_E_BACKUP_CONFIRMED`、`F_SYNC_POST_CHECK: PASS`、`RUN_STATUS: SUCCESS`、F pending=0。
+- [x] Step 30.6E-4C：首次 20:00 E/20:30 F 无人值守周期已于 2026-11-14 执行，两任务返回码0、20:39 `BACKUP_HEALTH: PASS`、3/3配对且 pending=0；单独逐行审阅全部原始运行日志标识尚未记录。
+- [x] Step 30.6F-4D.2B/2C：F专用备份目录 ACL 加固及非管理员账户普通读写探针通过，原始数据库和8个备份/日志文件内容哈希未变。
+- [ ] **ACL 加固后的下一次无人值守周期**：正常 20:00/20:30 任务执行后，再核对当日新备份、新成功日志、`BACKUP_HEALTH: PASS` 及 pending/partial=0。不能以加固前的自动任务 PASS 替代。
+- [ ] **历史 ACL 恢复可用性**：最新权限基线 `btwn_f_acl_pre_hardening_20261114T204351_157dc96a.txt` SHA256 `41369D7102F144EAB209FB4AFC6E5C8F3120AA55C1D418933878FF094AEBC3AC`；仅保存 DACL，不能据此声称完整回滚已演练。
 - [ ] Step 30.6F-1B：30 天 E / 90 天 F 的保留周期仅为**草案**；现阶段自动清理禁用，所有历史文件保留。
 - [ ] 定义实际 RPO/RTO；每日 20:00 E / 20:30 F 的计划不能保证每次都成功，更不能保证 F USB 离线时最新数据可恢复。
 - [ ] 正式恢复演练：停写/维护、独立环境启动、隔离用户认证、业务读写、回退、实际故障时长、负责人签核。
-- [ ] 安全与隐私：备份加密、密钥恢复、用户注销/删除后的备份保留、USB 离线存放与异地副本、有限权限和告警。
+- [ ] 安全与隐私：备份加密、密钥恢复、用户注销/删除后的备份保留、USB 离线存放与异地副本、持续 ACL 漂移监测和主动告警。F 专用目录 ACL 已加固，但 F 根目录仍存在其他历史权限配置；不要整体修改 F 根目录。
 - [ ] 时间/运行边界：延迟补跑、夏令时、账户注销登录、F 盘失联、原 E 任务失败的 fail-closed 结果。
 - [ ] 依赖告警：测试曾出现 `StarletteDeprecationWarning`；只作为依赖升级待办，不影响本次 5/5 测试结论。
 - [ ] 主项目 V1.0 P0：真实认证跨账号 IDOR、全流程双机 E2E、弱网/双 POST、SQLite→MySQL 迁移、正式部署/微信合规/隐私/内测/RC 均未完成。
@@ -187,4 +202,4 @@ OWNER_APPROVAL:
 1. **Step 30.6F-2B.2：PASS（限定 HTTP 读取测试）**。
 2. **Step 30.6F-2C：本操作手册已起草；尚未在真实事故中演练**。
 3. E 盘活动数据库、原 E 计划任务和已有 E/F 备份保持不变；仅记录已验证证据和后续操作规范。
-4. 下一阶段为 **Step 30.6F-3：故障处理与告警策略**。在没有自动删除、凭据泄露和实际盘符变化风险评估之前，不自动修改/删除任何历史备份。
+4. Step 30.6F-3 只读监控器与首轮联合验收已完成，**持续自动告警尚未部署**；后续先验收 ACL 加固后的下一次无人值守 E/F 周期，再按审批实施留存、加密、离线备份等改进。没有明确授权，不自动修改/删除任何历史备份。
