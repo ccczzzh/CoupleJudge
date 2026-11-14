@@ -1,3 +1,7 @@
+> **归档提示（2026-11-14）：** 本文件是 2026-10-30 的历史 TODO，内容已过期，不再作为当前开发状态或任务分配依据。当前唯一主 TODO 请查看 [`BTWN_Complete_Development_TODO_2026-11-14_revC.md`](../BTWN_Complete_Development_TODO_2026-11-14_revC.md)。最新开发验收证据见 [`Step 29 Handover`](../docs/BTWN_Step29_Handover_2026-11-13.md)。此文件保留用于追溯历史，不应继续按其中未勾选项目重复开发。
+
+---
+
 # 之间 · BTWN — TODOLIST（2026-10-29 收尾）
 
 ## 2026-10-30 最新进度增补
