@@ -167,3 +167,26 @@
 **本次Handover仅新增GitHub Markdown文档。** 未在这一操作中修改业务源码、数据库、计划任务、备份、Git全局配置或云部署；最新文档提交后，Windows本地`main`尚需经只读预检后安全fast-forward同步，**不要在已有未提交补丁的Worktree中误执行main合并**。
 
 **交接最终标签：** `STEP01_PASS | STEP02_SCOPE_APPROVED | STEP03_39_OF_39_PASS | STEP04_143_OF_143_PASS | STEP05C_92_OF_92_PASS | STEP05D1_83_OF_83_BEHAVIOR_OBSERVED | STEP05D2_POLICY_APPROVED_IMPLEMENTATION_PENDING | STEP05E_DOC_SYNC_PASS | STEP05D3A_13_OF_13_PASS | STEP05D3B_SPARSE_RECOVERY_PASS | STEP05D3B_R3_STOP_POWERSHELL_REGEX | SOURCE_PATCH_NOT_APPLIED | REAL_WECHAT_E2E_PENDING | MYSQL_MIGRATION_PENDING | G01_G05_PENDING | V1_0_NO_GO`.
+
+---
+
+## 10. 下一次对话的一句话接续入口（复制即可）
+
+### 10.1 在新的 ChatGPT 对话中，只发送下面这一句话
+
+> 继续我的 BTWN V1.0 / CoupleJudge 项目：请读取已连接 GitHub 私有仓库 \`ccczzzh/CoupleJudge\` 的 \`docs/BTWN_V1_0_Daily_Handover_2026-11-15.md\`（https://github.com/ccczzzh/CoupleJudge/blob/main/docs/BTWN_V1_0_Daily_Handover_2026-11-15.md），结合其中引用的主 TODO、功能冻结和 STEP05D 已批准隐私策略，从 STEP 05D.3B-R3 的 PowerShell 正则报错现场安全接续，先只读复核 Git 主仓库及独立 Sparse Worktree，再一次只推进一个验证步骤，保留所有既有安全约束，V1.0 继续 NO-GO。
+
+### 10.2 新对话的助手必须先完成的动作
+
+1. **先读文档，不靠模糊记忆。** 通过已连接的 GitHub 工具打开本 Handover，按需核对 `BTWN_Complete_Development_TODO_2026-11-15_revF.md`、`docs/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md` 和 `docs/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md`。确认 Github 当前实际 HEAD；若另有新提交，先核实差异，不假设 HEAD 仍为 `990e74c`。
+2. **认清真实停点：** 今日 R3 输出只有 `ORIGINAL_MAIN: CLEAN`、`GIT_BASELINE: PASS`，随后在 `-replace '\','/'` 的不完整 PowerShell 正则处报错。不得宣称权限补丁已应用、R3测试已执行、G01–G05已完成或用户已在 Windows 同步本 Handover 新提交。
+3. **下一步先只读检测：** 检查 Windows 普通 `ZHENGISMWORKPC\Cui`、主仓库 `E:\Code\Unity Hub\Code\CoupleJudge` 的 HEAD/status、之前创建的 `...\STEP05D3B_R2_d2cf589b0b14417fba32bb5adcbde5cf\wt` 隔离Worktree、detached HEAD、`backend`稀疏范围、9个目标文件及R3遗留文件状态。**只在实测核对后**给出修复PowerShell命令；不要直接重跑原R3长脚本。
+4. **再进行隔离修复及验收：** 修复路径转换的PowerShell写法（优先字符串`.Replace()`），在已验证的独立Worktree中精确应用9文件/10处权限补丁；只从合成源SQLite只读克隆新副本，运行83项状态矩阵；`paused`历史读6/6为200、业务写18/18为409；`unlinked`历史读6/6为404、业务写18/18为404，所有拒绝无数据库副作用。成功后仍需活跃/跨情侣IDOR/私人反馈/39项基线和其他受影响测试，审查后才考虑PR或合并。
+5. **永远不越过保护线：** 未经用户明确批准，不修改主仓库`main`业务源码、活动/开发真实SQLite、`F:\Code\BTWN_Backups`、E/F计划任务、ACL、生产配置或迁移锁；不清理既有TEMP证据/Worktree；不自动推送业务代码或宣称可上线。每次给**一个**可完整复制执行且可核验的安全步骤，收到用户真实输出再判PASS/STOP。
+6. **无法读取GitHub时：** 应说明需要连接对应GitHub账号（`ccczzzh`）或让用户提供该Handover文件，**不能凭一句话编造历史或测试结果**。
+
+### 10.3 下一次对话的期望回复格式
+
+简述已经从本文件恢复的**已确认事实**及**尚未确认的本地状态**；明确 `STEP05D.3B-R3 STOP（PowerShell regex）`、`SOURCE PATCH NOT APPLIED`、`V1.0 NO-GO`，随后提供第一个**只读**的安全检查步骤；不要求用户重述已写入本文件的项目背景或重新批准已经确认的暂停/解绑历史权限规则。
+
+**注意：** 这是一条“读取外部交接文件并继续”的接续指令，不是自动跨对话保留执行环境。GitHub连接授权及本地Windows实际状态仍须在新会话中重新核实。
