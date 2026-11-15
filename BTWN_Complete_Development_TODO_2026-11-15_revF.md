@@ -1,11 +1,11 @@
 # 之间 · BTWN / CoupleJudge — 全生命周期开发工作流与完整 TODO
 
 **日期：** 2026-11-15（Europe/London）
-**修订：** revF（11月15日 STEP 01 后 ACL 自动运行 PASS；STEP 02 的 F01–F12 / G01–G05 及延期清单经用户批准正式冻结；STEP 03 测试基线待开展）
+**修订：** revF（2026-11-15 增补 STEP 03 实测：STEP 01 本地备份 PASS，STEP 02 功能冻结/本地同步 PASS；STEP 03 受控隔离测试 39/39 PASS、文档已归档；本地再次同步待验，不代表全套测试或产品发布验收）
 **产品：** 之间 · BTWN（内部代码名 CoupleJudge）
 **使命：** 让理解比输赢更重要
 **范围：** 从立项 → 原型 → 前后端 → 双人结果 → 安全/测试 → 部署/微信审核 → V1.0 可发行 → V1.1–V2.1 未来功能。
-**状态来源：** revB 历史记录、`docs/BTWN_Step28D_Handover_2026-11-12.md`、`docs/BTWN_Step29_Handover_2026-11-13.md`、README/产品 Roadmap，以及截至 2026-11-14 可读取的 main 分支文件。**本 revF 在 revE 基础上新增 2026-11-15 STEP 01 完整验收和 STEP 02 用户批准的功能冻结；历史测试、隔离测试、只读真机观察不等于生产验收。**
+**状态来源：** revB 历史记录、`docs/BTWN_Step28D_Handover_2026-11-12.md`、`docs/BTWN_Step29_Handover_2026-11-13.md`、README/产品 Roadmap，以及截至 2026-11-14 可读取的 main 分支文件。**本 revF 在 revE 基础上新增 2026-11-15 STEP 01 完整验收和 STEP 02 用户批准的功能冻结；之后追加 STEP 03 受控隔离测试 39/39 的专项证据链接；历史测试、隔离测试、只读真机观察不等于生产验收。**
 
 > 使用原则：`[x]` = 有明确的代码、测试或真机**限定范围**证据；`[ ]` = 未完成，或者部分已做但发行验收没有闭环；`[-]` = 老计划已调整/被替代。**“完成了某项限定范围测试”绝不等于“生产发行已验收”。**
 
@@ -13,7 +13,7 @@
 
 ## 0. 总览仪表板：当前究竟完成多少？
 
-> **本文件为当前主 TODO（revF）。** revE 保留为历史快照。11月14日备份交接见 `docs/BTWN_Step30_6F_Handover_2026-11-14.md`；11月15日补充验收见 `docs/BTWN_V1_0_Step01_Backup_Acceptance_2026-11-15.md`；功能冻结见 `docs/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md`。 旧 `ss/TODOLIST.md` 是 2026-10-30 历史清单；旧日期版本仅作历史记录。最新专项证据以 Step 29 handover 为准。
+> **本文件为当前主 TODO（revF）。** revE 保留为历史快照。11月14日备份交接见 `docs/BTWN_Step30_6F_Handover_2026-11-14.md`；11月15日补充验收见 `docs/BTWN_V1_0_Step01_Backup_Acceptance_2026-11-15.md`；功能冻结见 `docs/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md`；STEP 03 测试基线见 `docs/BTWN_V1_0_Test_Baseline_2026-11-15.md`。旧 `ss/TODOLIST.md` 是 2026-10-30 历史清单；旧日期版本仅作历史记录。最新专项证据以 Step 29 handover 为准。
 
 | 指标 | 2026-11-15 当前口径 | 为什么这样估 |
 |---|---:|---|
@@ -29,8 +29,8 @@
 | **Step 29 开发环境** | **限定验收通过** | FastAPI `/health` 200、Tailscale tailnet-only 代理、Taro 构建及契约检查通过；不等于生产服务 |
 | **Step 30.6 E/F 备份** | **11月15日 ACL 加固后首次无人值守 E/F 同步 PASS；本地恢复、监控及 ACL 检查 PASS（限定范围）** | 11/15 E 20:00:01、F 20:30:01 两任务结果0；当日 E/F 数据库+日志 SHA256 一致，新文件 ACL 2/2 PASS；20:34 健康监控 PASS，4/4对同步、pending/partial=0；仅本地 SQLite，非生产灾备验收 |
 | **STEP 01/27 发布计划** | **PASS（2026-11-15）** | 已创建专项验收记录；最初只读验收包装脚本信息流捕获误判，经 01B-R 复核 PASS |
-| **STEP 02/27 功能范围冻结** | **APPROVED（文档已归档 GitHub；本地 Git 待同步）** | F01–F12 保留、G01–G05 发布前必需、未来7类玩法延期；仅冻结范围，相关实现及发布测试仍需完成 |
-| **STEP 03/27** | **PENDING** | 发布测试基线、隔离环境、双账号测试与可追溯矩阵尚未开始 |
+| **STEP 02/27 功能范围冻结** | **PASS（范围 APPROVED，文档及本地同步 PASS）** | Git fast-forward `ffd5ca3..7fcd997` 已由用户在普通 PowerShell 实测；F01–F12 保留、G01–G05 发布前必需，非发布级通过 |
+| **STEP 03/27** | **STEP 03A–03C.1 PASS；GitHub文档归档完成、本地同步待验** | 2026-11-15 用户实测7个测试文件39/39 PASS、0 FAIL；后端共36个测试文件；是真实隔离测试基线，不是完整套件、live双账号E2E或生产MySQL通过 |
 | **Step 29 handover 记录的验证 HEAD** | **596e6b9** | 以 `docs/BTWN_Step29_Handover_2026-11-13.md` 记录为准；本次仅更新 TODO 文档，不据此声称运行本地代码或重新测试 |
 | **Step 29 安全回归** | **限定通过** | 9 项隔离后端 HTTP 安全测试通过；4 项 live unauthenticated GET 返回 401；认证跨账号 IDOR 的 live 验证仍未完成 |
 | **新增未来功能** | **规划而非实现** | 手绘心意、双击轻提醒的中英文路线图和 PRD 已入 main |
@@ -168,10 +168,11 @@
 - [x] **STEP 02A 文件清点**：本地 Git `ffd5ca3`、工作区 clean、前端页面相关文件10、后端 Python 文件50、发布文档5/5；未修改代码/数据。
 - [x] **STEP 02B.1 源码注册核对**：前端实际注册9个页面、后端10个路由模块；账号自助解绑、注销、导出入口确认为缺口。
 - [x] **STEP 02B.2 用户批准功能冻结**：**F01–F12 V1 核心保留，G01–G05 发布前必须实现，未来7类玩法延期**。功能冻结不是功能发布级验收。
-- [x] **STEP 02C 正式文档入 GitHub**：`docs/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md` 与 `docs/BTWN_V1_0_Step01_Backup_Acceptance_2026-11-15.md` 已归档；**本地 Git pull --ff-only 仍需由用户验收**。
-- [ ] **STEP 03 发布测试基线与隔离环境**：核对源码/构建哈希、测试账号与数据库隔离、测试矩阵，再进入真实认证 IDOR；本地 E/F 备份验证不替代生产 MySQL 备份。
+- [x] **STEP 02C 正式文档入 GitHub及本地同步**：`docs/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md` 与 `docs/BTWN_V1_0_Step01_Backup_Acceptance_2026-11-15.md` 已归档；本地 `fetch` + `merge --ff-only` 到 `7fcd997`，HEAD=`origin/main`，工作区 clean，用户实测 PASS。
+- [x] **STEP 03A、03B.1–03B.6C、03C.1 隔离测试与基线**：Git HEAD `7fcd997`、普通 Cui/环境变量/临时路径/迁移锁校验 PASS；7个测试文件共39/39（离线URL7、模型1、情侣绑定10、HTTP IDOR14、重复请求4、并发写2、并发修订1）PASS；保护数据库文件元数据均未变、Git clean。完整36文件回归/真实微信双端/生产MySQL并未验收；文档 `docs/BTWN_V1_0_Test_Baseline_2026-11-15.md`。
+- [ ] **STEP 03C 文档本地同步最终验收**：本次 GitHub 文档新增后，用户仍需 `fetch` + `merge --ff-only`、确认 HEAD 和工作树；然后才能正式关闭 STEP 03/27。独立 P0-A 真实认证跨情侣 IDOR、弱网、双端 E2E 继续 PENDING。
 
-**功能冻结唯一新依据：** `docs/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md`；后续范围变更须获用户再次批准。本轮只做 GitHub 文档，不对活动 SQLite、F 备份、任务或生产环境写入。
+**功能冻结依据：** `docs/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md`；STEP 03 专项测试证据：`docs/BTWN_V1_0_Test_Baseline_2026-11-15.md`。后续范围变更须获用户再次批准；V1.0 仍 NO-GO，不对活动 SQLite、F 备份、任务或生产环境写入。
 
 ### Phase 6 — 2026-11-07：Git 安全归档与历史证据保存
 
