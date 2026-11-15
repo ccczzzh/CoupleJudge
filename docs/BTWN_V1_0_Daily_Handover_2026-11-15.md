@@ -190,3 +190,8 @@
 简述已经从本文件恢复的**已确认事实**及**尚未确认的本地状态**；明确 `STEP05D.3B-R3 STOP（PowerShell regex）`、`SOURCE PATCH NOT APPLIED`、`V1.0 NO-GO`，随后提供第一个**只读**的安全检查步骤；不要求用户重述已写入本文件的项目背景或重新批准已经确认的暂停/解绑历史权限规则。
 
 **注意：** 这是一条“读取外部交接文件并继续”的接续指令，不是自动跨对话保留执行环境。GitHub连接授权及本地Windows实际状态仍须在新会话中重新核实。
+
+
+### 10.4 开场直接输入
+
+继续我的 BTWN V1.0 / CoupleJudge 项目：请读取 GitHub 私有仓库 ccczzzh/CoupleJudge 中的 docs/BTWN_V1_0_Daily_Handover_2026-11-15.md，按照第10节的接续说明，从 STEP 05D.3B-R3 的错误现场继续开发，先进行安全检查，每次推进一个步骤，不要修改真实数据库或直接合并 main。
