@@ -1,7 +1,7 @@
 # 之间 · BTWN / CoupleJudge — 全生命周期开发工作流与完整 TODO
 
 **日期：** 2026-11-15（Europe/London）
-**修订：** revF（2026-11-15 STEP 01/02/03 正式验收 PASS；STEP 04 本地独立 HTTP 认证、跨情侣 IDOR、会话安全专项 143/143 PASS，GitHub文档归档完成、最新本地同步待验；V1.0 生产发行仍 NO-GO）
+**修订：** revF（2026-11-15 STEP 01–04 正式验收PASS，STEP 05A–05C.3B限定安全回归PASS；STEP 05D.1 83/83状态行为符合现状、发现解绑后历史直读风险；STEP 05D.2该策略已获用户批准，但源码未修改、发行阻断项仍开放；本轮新文档本地同步待验；V1.0 NO-GO）
 **产品：** 之间 · BTWN（内部代码名 CoupleJudge）
 **使命：** 让理解比输赢更重要
 **范围：** 从立项 → 原型 → 前后端 → 双人结果 → 安全/测试 → 部署/微信审核 → V1.0 可发行 → V1.1–V2.1 未来功能。
@@ -13,7 +13,7 @@
 
 ## 0. 总览仪表板：当前究竟完成多少？
 
-> **本文件为当前主 TODO（revF）。** revE 保留为历史快照。11月14日备份交接见 `docs/BTWN_Step30_6F_Handover_2026-11-14.md`；11月15日补充验收见 `docs/BTWN_V1_0_Step01_Backup_Acceptance_2026-11-15.md`；功能冻结见 `docs/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md`；STEP 03 测试基线见 `docs/BTWN_V1_0_Test_Baseline_2026-11-15.md`；STEP 04 专项安全验收见 `docs/BTWN_V1_0_Step04_Authenticated_IDOR_Acceptance_2026-11-15.md`。旧 `ss/TODOLIST.md` 是 2026-10-30 历史清单；旧日期版本仅作历史记录。最新专项证据以 Step 29 handover 为准。
+> **本文件为当前主 TODO（revF）。** revE 保留为历史快照。11月14日备份交接见 `docs/BTWN_Step30_6F_Handover_2026-11-14.md`；11月15日补充验收见 `docs/BTWN_V1_0_Step01_Backup_Acceptance_2026-11-15.md`；功能冻结见 `docs/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md`；STEP 03 测试基线见 `docs/BTWN_V1_0_Test_Baseline_2026-11-15.md`；STEP 04 专项安全验收见 `docs/BTWN_V1_0_Step04_Authenticated_IDOR_Acceptance_2026-11-15.md`；STEP 05D 数据访问策略见 `docs/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md`。旧 `ss/TODOLIST.md` 是 2026-10-30 历史清单；旧日期版本仅作历史记录。最新专项证据以 Step 29 handover 为准。
 
 | 指标 | 2026-11-15 当前口径 | 为什么这样估 |
 |---|---:|---|
@@ -31,7 +31,8 @@
 | **STEP 01/27 发布计划** | **PASS（2026-11-15）** | 已创建专项验收记录；最初只读验收包装脚本信息流捕获误判，经 01B-R 复核 PASS |
 | **STEP 02/27 功能范围冻结** | **PASS（范围 APPROVED，文档及本地同步 PASS）** | Git fast-forward `ffd5ca3..7fcd997` 已由用户在普通 PowerShell 实测；F01–F12 保留、G01–G05 发布前必需，非发布级通过 |
 | **STEP 03/27** | **PASS（包括03C.2本地同步）** | 7个测试文件39/39 PASS；本地 `main=origin/main=d890a9c`、工作区 clean、主TODO与基线文档均在；不是完整36文件测试套件、真实微信E2E或生产MySQL验收 |
-| **STEP 04/27 本地认证/IDOR 专项** | **04A–04E.1 限定范围 PASS；新文档已归档，本地同步待验** | 5批真实本地HTTP检查累计143/143 PASS；28次外情侣GET 404、36次跨情侣POST/PATCH 404且副本全部表逻辑记录未变；注销仅撤销对应会话；生产发布闸口P0-A仍未关闭 |
+| **STEP 04/27 本地认证/IDOR 专项** | **PASS（含04F本地同步）** | 5批本地真实HTTP检查143/143 PASS，跨情侣GET28/28拒绝、POST/PATCH36/36拒绝且副本未变、logout双会话有效；用户执行04F本地fast-forward至`2915838`、HEAD=origin/main且工作区clean；P0-A发行闸口仍开放 |
+| **STEP 05/27 API状态/隐私矩阵** | **进行中；05A/05B/05C.1/05C.2/05C.3A/05C.3B已按限定范围PASS；05D.1 PASS_WITH_OPEN_POLICY_RISK；05D.2 策略APPROVED但未实现** | STEP05已报175/175次本地HTTP检查（25+34+12+21+83），与STEP04合计318/318；25个已注册API端点各有至少一项专项本地HTTP证据。暂停后历史有限只读、解绑后旧共享历史直读必须撤销已获批准；现有unlinked直接GET仍200，G01–G05/P0-B必须开发并重测。**非STEP05整体PASS** |
 | **Step 29 handover 记录的验证 HEAD** | **596e6b9** | 以 `docs/BTWN_Step29_Handover_2026-11-13.md` 记录为准；本次仅更新 TODO 文档，不据此声称运行本地代码或重新测试 |
 | **Step 29 安全回归** | **限定通过** | 9 项隔离后端 HTTP 安全测试通过；4 项 live unauthenticated GET 返回 401；认证跨账号 IDOR 的 live 验证仍未完成 |
 | **新增未来功能** | **规划而非实现** | 手绘心意、双击轻提醒的中英文路线图和 PRD 已入 main |
@@ -173,9 +174,15 @@
 - [x] **STEP 03A、03B.1–03B.6C、03C.1 隔离测试与基线**：Git HEAD `7fcd997`、普通 Cui/环境变量/临时路径/迁移锁校验 PASS；7个测试文件共39/39（离线URL7、模型1、情侣绑定10、HTTP IDOR14、重复请求4、并发写2、并发修订1）PASS；保护数据库文件元数据均未变、Git clean。完整36文件回归/真实微信双端/生产MySQL并未验收；文档 `docs/BTWN_V1_0_Test_Baseline_2026-11-15.md`。
 - [x] **STEP 03C.2 文档本地同步最终验收**：用户 PowerShell 结果确认本地 `fetch` + `merge --ff-only` `7fcd997..d890a9c` PASS，HEAD=`origin/main`、工作区 clean，STEP 03/27 正式关闭；P0-A 更广权限/弱网/微信双端 E2E仍 PENDING。
 - [x] **STEP 04A–04E.1 受控本地认证/跨情侣权限专项**：2026-11-15，04A只读预检PASS，04B.1-R TEMP SQLite 11表、04B.2A-R 合成4用户/2情侣/2决策/4私人反馈及恢复核对PASS；04B.2B真实HTTP认证7/7、04C GET 67/67（28项跨情侣拒绝）、04D.1会话过期/撤销11/11、04D.2写入越权39/39（36项拒绝且全部表逻辑记录不变）、04E.1真实logout双会话19/19，共 **143/143**；每批服务停止、业务源码不变、受保护数据库元数据未变。证据 `docs/BTWN_V1_0_Step04_Authenticated_IDOR_Acceptance_2026-11-15.md`。**只对选定接口、合成数据、本地 SQLite 适用**。
-- [ ] **STEP 04F 专项文档本地同步验收**：本轮GitHub新增安全验收文档与revF更新后，仍需本地`fetch`+`merge --ff-only`、校验远程预期HEAD与工作区；P0-A 全 API、真机、弱网及真实认证环境仍未通过。
+- [x] **STEP 04F 专项文档本地同步验收**：用户普通PowerShell实测 `fetch origin main`、`merge --ff-only origin/main`至`2915838aa73e14c3a2194f83ab7b482f069e3ea8`，两份Markdown修改、验收报告+主TODO内容验证、HEAD=origin/main、工作区clean、DB/HTTP测试/迁移0次；STEP04/27正式关闭（仅限定范围）。
+- [x] **STEP 05A/B 路由与认证静态清点**：10个注册路由模块、25端点（GET11、POST12、PATCH2）、除公开微信登录以外24/24明确actor认证依赖；STEP04时19个端点已有专项证据，6个缺口定位完成。
+- [x] **STEP 05C.1–05C.3B 本地HTTP新补覆盖**：新独立TEMP SQLite副本，05C.1待邀请+推荐GET 25/25、05C.2情侣邀请码34/34、05C.3A未配置微信失败关闭12/12、05C.3B完全模拟微信成功登录/账户分离/登出21/21，合计92/92，累计25/25端点至少一项专项HTTP证据；**无真实微信请求**、所有子服务停止、原测试库SHA256未变化。
+- [x] **STEP 05D.1 非活跃状态矩阵**：C1=`paused`、C2=`unlinked`，83/83真实本地HTTP状态观察与源码预期一致；36/36非活跃业务写请求409、8/8活跃列表过滤、12/12历史详情/结果/评价直接GET仍200，副本记录未变化；状态为`PASS_WITH_OPEN_POLICY_RISK`，**不等于隐私策略已实现**。
+- [x] **STEP 05D.2 用户确认数据访问策略（仅产品规则）**：用户已明确确认“暂停后有限只读、解绑后撤销旧共同记录直接访问”。暂停允许历史共同决策/本人私人反馈有限只读，业务写入/爱情银行禁用；解绑后旧 `case_id`/`couple_id` 共同资源直接访问禁止，本人数据由未来安全导出机制提供；双方私人反馈永不互见。证据见 `docs/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md`。
+- [ ] **STEP 05D.3 / P0-B 实现和重测阻断**：现有 `unlinked` 历史详情/结果/评价仍HTTP200，需按已批准策略实现服务端拒绝、暂停历史只读路径、解绑后本人导出/保留/删除规则并重测；实施前不得擅自改动业务源码/活动数据。STEP05完整范围验收仍PENDING。
+- [ ] **STEP 05E 本地文档同步**：本次GitHub新增STEP05D政策规范并更新revF后，仍待用户本地安全fast-forward及clean工作区核对。
 
-**功能冻结依据：** `docs/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md`；STEP 03证据：`docs/BTWN_V1_0_Test_Baseline_2026-11-15.md`；STEP 04证据：`docs/BTWN_V1_0_Step04_Authenticated_IDOR_Acceptance_2026-11-15.md`。本轮GitHub仅变更Markdown；后续范围变更须获用户再次批准；V1.0 仍 NO-GO，不对活动 SQLite、F 备份、任务或生产环境写入。
+**功能冻结依据：** `docs/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md`；STEP03证据：`docs/BTWN_V1_0_Test_Baseline_2026-11-15.md`；STEP04证据：`docs/BTWN_V1_0_Step04_Authenticated_IDOR_Acceptance_2026-11-15.md`；STEP05D批准的规则：`docs/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md`。本轮GitHub仅变更Markdown；后续范围变更须获用户再次批准；V1.0 仍 NO-GO，不对活动 SQLite、F 备份、任务或生产环境写入。
 
 ### Phase 6 — 2026-11-07：Git 安全归档与历史证据保存
 
@@ -327,8 +334,8 @@
 
 ### P0-B｜账号生命周期、隐私与数据权利（预计 18–28 h）
 
-- [ ] **B01** 设计并实现账号注销、解绑、拒绝邀请、撤回/退出，定义解绑后共同数据所有权与双方知情边界。
-- [ ] **B02** 私人/共享数据分层：决策文本、个人反馈、修订记录、爱情银行、账号元数据；明确谁可查看/导出/删除。
+- [ ] **B01（05D.2产品规则已批准、实现仍缺）** 账号注销、解绑、拒绝邀请、撤回/退出；已确认`paused`旧共同历史有限只读、`unlinked`旧共享历史的直接GET禁止。现有`unlinked`旧`case_id`直接访问仍200，必须在G01/G02中落地权限撤销并真机重测。详见STEP05D政策规范。
+- [ ] **B02（政策已细化、数据权利实现未完成）** 个人反馈不得被前任或任何其他伴侣直接读取；暂停后本人可有限只读、解绑后只能经待实现的安全个人导出流程访问合规可导出数据；决策文本/结果/修订、爱情银行、元数据的导出/删除与保留审查仍需G03–G05完成。
 - [ ] **B03** 数据导出及删除 API、前端入口、服务端二次确认、保留期/可撤回权限与软删/硬删策略。
 - [ ] **B04（部分已合并）** 登录/会话状态失效、旧 Token 撤销与错误提示；PR #4 新增本人专属旧评分保护及 IDOR 测试已进入 main，但跨情侣 IDOR 全端点/角色/状态矩阵和合并后回归仍待完成。
 - [ ] **B05** 服务器日志/应用崩溃/监控敏感值脱敏；不用开发者截图泄露身份和 Token。
@@ -575,8 +582,8 @@ curl.exe --noproxy "*" -i --max-time 20 "https://<当次新域名>.trycloudflare
 7. 2026-11-08 同日此前会话：Step 6.80.64 Route A 27/27 PASS WITH KNOWN RISK、Step 6.80.65 预检；本轮不能替代这些会话中的原始控制台记录。
 8. **真实性约束**：本轮以用户提供的 Windows PowerShell 输出证明当时本地 main 已完成同步且工作区干净，但未直接访问本机 Windows 文件系统或重新执行代码/数据库测试。今日公网 `/health` HTTP 200 不等于 `/api/v1` 权限、微信真机或生产部署验收；百分比与工时均应后续滚动复核。
 
-**最新状态标签（2026-11-15）：** `STEP_28D_EXPECTED_REVISION_CONTRACT_PASS | STEP_29_DEV_VALIDATION_PASS | STEP_30_6_FIRST_UNATTENDED_RUN_PASS | STEP_30_6F_SQLITE_ORM_11_OF_11_PASS | STEP_30_6F_ISOLATED_FASTAPI_HTTP_5_OF_5_PASS | STEP_30_6F_BACKUP_HEALTH_PASS | STEP_30_6F_F_ACL_HARDENING_PASS | STEP_30_6F_NONADMIN_RW_PROBE_PASS | POST_ACL_UNATTENDED_RUN_20261115_PASS | STEP01_RELEASE_ROADMAP_PASS | STEP02_V1_SCOPE_FREEZE_APPROVED | STEP03_TEST_BASELINE_PASS | STEP04_SCOPED_LIVE_HTTP_AUTH_IDOR_143_OF_143_PASS | STEP04_DOCUMENT_LOCAL_SYNC_PENDING | ENCRYPTED_OFFLINE_THIRD_COPY_NOT_IMPLEMENTED | RETENTION_AUTO_DELETE_DISABLED | AUTHENTICATED_FULL_API_AND_REAL_WECHAT_IDOR_PENDING | FULL_DUAL_DEVICE_E2E_PENDING | MYSQL_MIGRATION_PENDING | PRODUCTION_RELEASE_NOT_APPROVED`.
+**最新状态标签（2026-11-15）：** `STEP_28D_EXPECTED_REVISION_CONTRACT_PASS | STEP_29_DEV_VALIDATION_PASS | STEP_30_6_FIRST_UNATTENDED_RUN_PASS | STEP_30_6F_SQLITE_ORM_11_OF_11_PASS | STEP_30_6F_ISOLATED_FASTAPI_HTTP_5_OF_5_PASS | STEP_30_6F_BACKUP_HEALTH_PASS | STEP_30_6F_F_ACL_HARDENING_PASS | STEP_30_6F_NONADMIN_RW_PROBE_PASS | POST_ACL_UNATTENDED_RUN_20261115_PASS | STEP01_RELEASE_ROADMAP_PASS | STEP02_V1_SCOPE_FREEZE_APPROVED | STEP03_TEST_BASELINE_PASS | STEP04_SCOPED_LIVE_HTTP_AUTH_IDOR_143_OF_143_PASS | STEP04_DOCUMENT_LOCAL_SYNC_PASS | STEP05_ALL_ENDPOINTS_HAVE_SCOPED_HTTP_EVIDENCE | STEP05_SCOPED_HTTP_175_OF_175_PASS | STEP05D1_INACTIVE_STATE_OBSERVED_83_OF_83 | STEP05D2_PRODUCT_POLICY_APPROVED_IMPLEMENTATION_PENDING | STEP05_POLICY_DOCUMENT_LOCAL_SYNC_PENDING | ENCRYPTED_OFFLINE_THIRD_COPY_NOT_IMPLEMENTED | RETENTION_AUTO_DELETE_DISABLED | AUTHENTICATED_FULL_API_AND_REAL_WECHAT_IDOR_PENDING | FULL_DUAL_DEVICE_E2E_PENDING | MYSQL_MIGRATION_PENDING | PRODUCTION_RELEASE_NOT_APPROVED`.
 
-**本次更新说明（2026-11-15 追加）：** revF 保留 revE 历史，依次补充STEP01本地备份、STEP02产品冻结、STEP03受控隔离测试39/39及本地Git同步、STEP04指定真实本地认证/IDOR专项143/143。仅修改/新增GitHub Markdown，不改业务代码、真实数据库、USB备份、ACL或Windows计划任务；本次新增文件及主TODO更新后仍需Windows本地fast-forward同步。所有`[x]`仅代表对应限定范围，不等于V1.0生产发行资格。
+**本次更新说明（2026-11-15 追加）：** revF保留历史，并补全STEP01–04验收与本地Git同步、STEP05A–05C的25端点专项HTTP证据、STEP05D.1非活跃状态83/83观察和STEP05D.2用户批准的历史数据权限策略。STEP05D.1揭示`unlinked`旧共同资源仍可直接读，**与已批准的目标政策冲突、仍属发布阻断项**；批准规则绝不等于实施完成。本次只在GitHub修改/新增Markdown；没有修改业务源码、真实/受保护数据库、E/F备份、ACL或Windows计划任务；最新文档仍待本地fast-forward同步。V1.0仍NO-GO。所有`[x]`仅代表对应限定范围，不等于V1.0生产发行资格。
 
 **文件名称：** `BTWN_Complete_Development_TODO_2026-11-15_revF.md`。
