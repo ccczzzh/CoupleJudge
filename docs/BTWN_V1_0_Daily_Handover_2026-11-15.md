@@ -174,7 +174,7 @@
 
 ### 10.1 在新的 ChatGPT 对话中，只发送下面这一句话
 
-> 继续我的 BTWN V1.0 / CoupleJudge 项目：请读取已连接 GitHub 私有仓库 \`ccczzzh/CoupleJudge\` 的 \`docs/BTWN_V1_0_Daily_Handover_2026-11-15.md\`（https://github.com/ccczzzh/CoupleJudge/blob/main/docs/BTWN_V1_0_Daily_Handover_2026-11-15.md），结合其中引用的主 TODO、功能冻结和 STEP05D 已批准隐私策略，从 STEP 05D.3B-R3 的 PowerShell 正则报错现场安全接续，先只读复核 Git 主仓库及独立 Sparse Worktree，再一次只推进一个验证步骤，保留所有既有安全约束，V1.0 继续 NO-GO。
+> 继续我的 BTWN V1.0 / CoupleJudge 项目：请读取已连接 GitHub 私有仓库 `ccczzzh/CoupleJudge` 的 `docs/BTWN_V1_0_Daily_Handover_2026-11-15.md`（https://github.com/ccczzzh/CoupleJudge/blob/main/docs/BTWN_V1_0_Daily_Handover_2026-11-15.md），结合其中引用的主 TODO、功能冻结和 STEP05D 已批准隐私策略，从 STEP 05D.3B-R3 的 PowerShell 正则报错现场安全接续，先只读复核 Git 主仓库及独立 Sparse Worktree，再一次只推进一个验证步骤，保留所有既有安全约束，V1.0 继续 NO-GO。
 
 ### 10.2 新对话的助手必须先完成的动作
 
