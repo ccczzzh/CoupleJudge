@@ -24,7 +24,47 @@ sys.path.insert(0,str(HERE.parent/"p1c2"))
 sys.path.insert(0,str(HERE.parent/"p1b4"))
 from maintenance_server import main as server_main, TARGET_NAME, BACKUP_NAME
 from native_ipc import NativeClient, NativeRefused
-from run_lab import worker as api_worker
+def api_worker(pipe, owner):
+    """One explicit native-IPC Worker; never import a previous run_lab."""
+    try:
+        address, family = pipe.recv()
+        client = NativeClient(address, family, owner)
+        client.register()
+        pipe.send({"ready":owner,"pid":os.getpid()})
+        grant = None
+        record = None
+        proof = None
+        while True:
+            command = pipe.recv()
+            try:
+                if command == "acquire":
+                    grant = client.request("acquire","api")
+                    record = __import__("secrets").token_hex(24)
+                    proof = client.request("physical_open",grant,record)
+                    client.request("checkout",grant,record)
+                    result = {"held":True}
+                elif command == "close":
+                    client.request("checkin",grant,record)
+                    client.request("physical_close",record,proof)
+                    client.request("release",grant)
+                    grant = None
+                    result = {"closed":True}
+                elif command == "ack":
+                    result = {"mode":client.ack()}
+                elif command == "stop":
+                    pipe.send({"stopped":True})
+                    break
+                else:
+                    raise RuntimeError("P1C3_API_UNKNOWN_COMMAND")
+                pipe.send({"ok":True,"value":result})
+            except (NativeRefused,OSError,RuntimeError) as exc:
+                pipe.send({"ok":False,"code":str(exc)[:120]})
+    except BaseException as exc:
+        try:pipe.send({"fatal":type(exc).__name__,"code":str(exc)[:160]})
+        except Exception:pass
+        raise
+    finally:
+        pipe.close()
 
 
 def original_baseline_actor(pipe,root):
