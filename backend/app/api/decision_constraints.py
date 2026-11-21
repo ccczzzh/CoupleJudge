@@ -2,6 +2,8 @@
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from app.services.couple_business_write import require_g01_business_write
+from app.services.couple_access import lock_g01_sqlite_transaction
 from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.schemas.decision_constraints import ConstraintInput, ConstraintResult, ConstraintsOverview
@@ -25,6 +27,8 @@ def update_own_constraints(case_id: UUID, payload: ConstraintInput,
                            actor: UUID = Depends(get_current_user_id), db: Session = Depends(get_db)):
     try:
         with db.begin():
+            lock_g01_sqlite_transaction(db)
+            require_g01_business_write(db, actor, case_id=case_id)
             row = submit_constraints(db, case_id=case_id, actor=actor, payload=payload)
             response = _result(row)
         return response

@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from app.api.decisions import create_decision, list_my_decisions
-from app.models import Base, Couple, Decision, User
+from app.models import Base, Couple, CurrentCoupleMembership, Decision, User
 from app.schemas.decisions import DecisionCreate
 
 
@@ -47,6 +47,22 @@ class TestDecisionCreationDates(unittest.TestCase):
             status="active",
         )
         self.db.add(self.couple)
+        self.db.flush()
+        # The old fixture created a Couple row without its G01 authoritative
+        # membership mapping. Keep the production fail-closed guard intact.
+        user_a.is_couple_linked = True
+        user_b.is_couple_linked = True
+        linked_at = datetime.now(timezone.utc).replace(tzinfo=None)
+        self.db.add_all((
+            CurrentCoupleMembership(
+                user_id=user_a.user_id, couple_id=self.couple.couple_id,
+                side="A", created_at=linked_at,
+            ),
+            CurrentCoupleMembership(
+                user_id=user_b.user_id, couple_id=self.couple.couple_id,
+                side="B", created_at=linked_at,
+            ),
+        ))
         self.db.commit()
 
     def tearDown(self):

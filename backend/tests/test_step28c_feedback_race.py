@@ -40,13 +40,14 @@ class TestStep28CFeedbackRace(unittest.TestCase):
         barrier = threading.Barrier(2, timeout=8)
         arrivals = []
         lock = threading.Lock()
-        original_now = review_service._utc_naive
+        import re
+        from sqlalchemy import event
 
-        def synchronized_now():
-            with lock:
-                arrivals.append(threading.current_thread().name)
-            barrier.wait()
-            return original_now()
+        def synchronized_pre_lock(_conn, _cursor, statement, _parameters, _context, _executemany):
+            if re.fullmatch(r"\s*BEGIN\s+IMMEDIATE\s*;?\s*", statement, re.IGNORECASE):
+                with lock:
+                    arrivals.append(threading.current_thread().name)
+                barrier.wait()
 
         payloads = (
             {
@@ -78,9 +79,8 @@ class TestStep28CFeedbackRace(unittest.TestCase):
                     f"{type(exc).__name__}: {exc}",
                 )
 
-        with patch.object(
-            review_service, "_utc_naive", synchronized_now
-        ):
+        event.listen(self.fixture.engine, "before_cursor_execute", synchronized_pre_lock)
+        try:
             with ThreadPoolExecutor(max_workers=2) as pool:
                 first = pool.submit(submit, payloads[0])
                 second = pool.submit(submit, payloads[1])
@@ -88,6 +88,8 @@ class TestStep28CFeedbackRace(unittest.TestCase):
                     first.result(timeout=20),
                     second.result(timeout=20),
                 ]
+        finally:
+            event.remove(self.fixture.engine, "before_cursor_execute", synchronized_pre_lock)
 
         with self.fixture.factory() as db:
             rows = db.query(OutcomeReview).filter(

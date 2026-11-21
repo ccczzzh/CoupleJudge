@@ -19,7 +19,7 @@ def require_bearer_token(authorization: str | None = Header(default=None)) -> st
         )
     token = authorization[7:]
     # tokens are URL-safe random strings of a fixed length, issued by this backend
-    if len(token) != 43 or not all(c.isalnum() or c in "-_" for c in token):
+    if len(token) != 43 or not token.isascii() or not all(c.isalnum() or c in "-_" for c in token):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="登录凭证无效",

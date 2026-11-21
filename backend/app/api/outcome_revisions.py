@@ -2,6 +2,8 @@
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from app.services.couple_business_write import require_g01_business_write
+from app.services.couple_access import lock_g01_sqlite_transaction
 from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.api.outcomes import _result
@@ -20,6 +22,8 @@ def revise_outcome(
 ):
     try:
         with db.begin():
+            lock_g01_sqlite_transaction(db)
+            require_g01_business_write(db, actor, case_id=case_id)
             decision = revise_disputed_outcome(db, case_id=case_id, actor=actor, data=payload)
             response = _result(decision, db, actor=actor)
         return response

@@ -25,6 +25,7 @@ from app.models import (
     Base,
     CompromiseRecord,
     Couple,
+    CurrentCoupleMembership,
     Decision,
     OutcomeReview,
     User,
@@ -58,6 +59,9 @@ class TestHttpIdor(unittest.TestCase):
             users = {name: User(user_name=f"Isolated tester {name}") for name in "ABCD"}
             db.add_all(users.values())
             db.flush()
+            # This synthetic pair is linked; preserve G01 fail-closed checks.
+            for user in users.values():
+                user.is_couple_linked = True
             self.user_ids = {name: user.user_id for name, user in users.items()}
 
             first = Couple(
@@ -74,6 +78,26 @@ class TestHttpIdor(unittest.TestCase):
             db.flush()
             self.couple_one_id = first.couple_id
             self.couple_two_id = second.couple_id
+
+            # Two authoritative members for each of two isolated couples.
+            db.add_all([
+                CurrentCoupleMembership(
+                    user_id=users["A"].user_id, couple_id=first.couple_id,
+                    side="A", created_at=now,
+                ),
+                CurrentCoupleMembership(
+                    user_id=users["B"].user_id, couple_id=first.couple_id,
+                    side="B", created_at=now,
+                ),
+                CurrentCoupleMembership(
+                    user_id=users["C"].user_id, couple_id=second.couple_id,
+                    side="A", created_at=now,
+                ),
+                CurrentCoupleMembership(
+                    user_id=users["D"].user_id, couple_id=second.couple_id,
+                    side="B", created_at=now,
+                ),
+            ])
 
             completed = Decision(
                 couple_id=first.couple_id,

@@ -9,6 +9,10 @@ from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.models import Couple
 from app.schemas.couples import CoupleResult, InviteCode, InviteCreate, InviteResult
+from app.services.couple_access import (
+    G01MembershipConflict, G01RelationshipUnavailable,
+    current_couple_for_read, lock_g01_sqlite_transaction,
+)
 from app.services.couple_linking import (
     accept_couple_invite, create_couple_invite, revoke_couple_invite,
 )
@@ -31,6 +35,7 @@ def create_invite(
 ):
     try:
         with db.begin():
+            lock_g01_sqlite_transaction(db)
             code = create_couple_invite(db, inviter_user_id=actor, ttl_minutes=payload.ttl_minutes)
         return InviteResult(code=code, expires_in_minutes=payload.ttl_minutes)
     except ValueError as exc:
@@ -45,6 +50,7 @@ def accept_invite(
 ):
     try:
         with db.begin():
+            lock_g01_sqlite_transaction(db)
             couple = accept_couple_invite(db, code=payload.code, acceptor_user_id=actor)
             result = _result(couple)
         return result
@@ -60,6 +66,7 @@ def revoke_invite(
 ):
     try:
         with db.begin():
+            lock_g01_sqlite_transaction(db)
             revoke_couple_invite(db, code=payload.code, actor_user_id=actor)
         return None
     except PermissionError as exc:
@@ -73,10 +80,13 @@ def my_couple(
     actor: UUID = Depends(get_current_user_id),
     db: Session = Depends(get_db),
 ):
-    couple = db.scalar(select(Couple).where(
-        Couple.status == "active",
-        or_(Couple.partner_a_id == actor, Couple.partner_b_id == actor),
-    ).limit(1))
+    try:
+        current = current_couple_for_read(db, actor)
+    except (G01MembershipConflict, G01RelationshipUnavailable) as exc:
+        raise HTTPException(status_code=404, detail="没有已绑定的情侣关系") from exc
+    if current.status != "active":
+        raise HTTPException(status_code=404, detail="没有已绑定的情侣关系")
+    couple = db.get(Couple, current.couple_id)
     if couple is None:
         raise HTTPException(status_code=404, detail="没有已绑定的情侣关系")
     return _result(couple)

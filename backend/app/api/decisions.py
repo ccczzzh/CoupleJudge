@@ -6,6 +6,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy import literal_column, or_, select
 from sqlalchemy.orm import Session
+from app.services.couple_business_write import require_g01_business_write
+from app.services.couple_access import (
+    G01MembershipConflict, G01RelationshipUnavailable, current_couple_for_read,
+    require_g01_shared_read, lock_g01_sqlite_transaction,
+)
 
 from app.database import get_db
 from app.dependencies import get_current_user_id
@@ -26,6 +31,12 @@ def _get_authorised_decision(db: Session, case_id: UUID, actor: UUID) -> Decisio
     if couple is None or actor not in (couple.partner_a_id, couple.partner_b_id):
         # Don't disclose existence of other couples' private records.
         raise HTTPException(status_code=404, detail="决策不存在")
+    if couple.status not in ("active", "paused"):
+        raise HTTPException(status_code=404, detail="决策不存在")
+    try:
+        require_g01_shared_read(db, actor, decision.couple_id, allow_paused=True)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="决策不存在") from exc
     return decision
 
 
@@ -47,8 +58,12 @@ def create_decision(
     db: Session = Depends(get_db),
 ):
     with db.begin():
+        lock_g01_sqlite_transaction(db)
+        require_g01_business_write(db, actor, couple_id=payload.couple_id)
         couple = db.get(Couple, payload.couple_id)
         if couple is None or actor not in (couple.partner_a_id, couple.partner_b_id):
+            raise HTTPException(status_code=404, detail="情侣关系不存在")
+        if couple.status == "unlinked":
             raise HTTPException(status_code=404, detail="情侣关系不存在")
         if couple.status != "active":
             raise HTTPException(status_code=409, detail="情侣关系不是活跃状态")
@@ -98,6 +113,17 @@ def list_my_decisions(
     actor: UUID = Depends(get_current_user_id),
     db: Session = Depends(get_db),
 ):
+    # Only the authoritative current active/paused pair can list prior decisions.
+    # Paused remains read-only: this endpoint never writes or grants access to
+    # recommendations, conditions, love-bank data, or private feedback.
+    # Never list by historical partner IDs alone.
+    try:
+        current = current_couple_for_read(db, actor)
+    except (G01MembershipConflict, G01RelationshipUnavailable):
+        return DecisionListResult(decisions=[], has_more=False, next_offset=None)
+    if current.status not in ("active", "paused"):
+        return DecisionListResult(decisions=[], has_more=False, next_offset=None)
+
     # Always use the authenticated user ID; never trust a client-supplied couple ID.
     # New decisions have a real UTC created_at; all historical rows on this
     # development SQLite database have NULL timestamps. Their SQLite rowid is
@@ -115,7 +141,8 @@ def list_my_decisions(
         select(Decision, Couple)
         .join(Couple, Decision.couple_id == Couple.couple_id)
         .where(
-            Couple.status == "active",
+            Couple.status == current.status,
+            Couple.couple_id == current.couple_id,
             or_(Couple.partner_a_id == actor, Couple.partner_b_id == actor),
         )
         .order_by(*order_columns)
@@ -170,6 +197,8 @@ def submit_proposal(
 ):
     try:
         with db.begin():
+            lock_g01_sqlite_transaction(db)
+            require_g01_business_write(db, actor, case_id=case_id)
             _get_authorised_decision(db, case_id, actor)
             side = submit_partner_proposal(
                 db, case_id=case_id, actor_user_id=actor,

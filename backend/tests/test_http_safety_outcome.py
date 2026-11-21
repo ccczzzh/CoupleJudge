@@ -26,6 +26,7 @@ from app.models import (
     Base,
     CompromiseRecord,
     Couple,
+    CurrentCoupleMembership,
     Decision,
     OutcomeReview,
     User,
@@ -61,6 +62,8 @@ class TestHttpSafetyOutcome(unittest.TestCase):
             partner = User(user_name="BTWN safety HTTP test B")
             db.add_all([actor, partner])
             db.flush()
+            actor.is_couple_linked = True
+            partner.is_couple_linked = True
             self.actor_id = actor.user_id
             self.couple = Couple(
                 partner_a_id=actor.user_id,
@@ -68,6 +71,11 @@ class TestHttpSafetyOutcome(unittest.TestCase):
                 status="active",
             )
             db.add(self.couple)
+            db.flush()
+            db.add_all([
+                CurrentCoupleMembership(user_id=actor.user_id, couple_id=self.couple.couple_id, side="A", created_at=now),
+                CurrentCoupleMembership(user_id=partner.user_id, couple_id=self.couple.couple_id, side="B", created_at=now),
+            ])
             db.add(
                 AuthSession(
                     user_id=actor.user_id,

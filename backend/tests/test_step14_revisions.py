@@ -1,4 +1,5 @@
 """Step 14: disputed result corrections, immutable history and migration safety."""
+from datetime import datetime, timezone
 from contextlib import closing
 from pathlib import Path
 import os
@@ -17,7 +18,7 @@ from sqlalchemy.pool import StaticPool
 from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.main import app
-from app.models import Base, Couple, Decision, OutcomeReview, OutcomeReviewArchive, OutcomeRevision, CompromiseRecord, User
+from app.models import Base, Couple, CurrentCoupleMembership, Decision, OutcomeReview, OutcomeReviewArchive, OutcomeRevision, CompromiseRecord, User
 
 BACKEND = Path(__file__).resolve().parents[1]
 
@@ -30,10 +31,15 @@ class TestStep14OutcomeRevisions(unittest.TestCase):
             conn.execute("PRAGMA foreign_keys=ON")
         Base.metadata.create_all(self.engine)
         with Session(self.engine) as db:
-            people = [User(user_name=n) for n in ("A", "B", "X")]
+            people = [User(user_name=n, is_couple_linked=(n != "X")) for n in ("A", "B", "X")]
             db.add_all(people); db.flush()
             couple = Couple(partner_a_id=people[0].user_id, partner_b_id=people[1].user_id, status="active")
             db.add(couple); db.flush()
+            now = datetime.now(timezone.utc).replace(tzinfo=None)
+            db.add_all([
+                CurrentCoupleMembership(user_id=people[0].user_id, couple_id=couple.couple_id, side="A", created_at=now),
+                CurrentCoupleMembership(user_id=people[1].user_id, couple_id=couple.couple_id, side="B", created_at=now),
+            ])
             case = Decision(created_by=people[0].user_id, couple_id=couple.couple_id, title="去哪儿", option_a="海边", option_b="公园", status="created")
             db.add(case); db.commit()
             self.a, self.b, self.x = [p.user_id for p in people]
@@ -55,8 +61,11 @@ class TestStep14OutcomeRevisions(unittest.TestCase):
         self.assertEqual(r.status_code, 201, r.text)
         return r
 
-    def confirm(self, value="confirmed"):
-        return self.client.post(self.url + "/confirmation", json={"confirmation": value})
+    def confirm(self, value="confirmed", *, version=None):
+        payload = {"confirmation": value}
+        if version is not None:
+            payload["expected_revision"] = version
+        return self.client.post(self.url + "/confirmation", json=payload)
 
     def feedback(self, score=4):
         return self.client.post(self.url + "/feedback", json={"satisfaction_score": score})
@@ -64,9 +73,9 @@ class TestStep14OutcomeRevisions(unittest.TestCase):
     def revise(self, choice="option_b", *, version=1, detail=None, reason="修正双方沟通结果"):
         return self.client.post(self.url + "/revision", json={"expected_revision": version, "final_choice": choice, "other_detail": detail, "reason": reason})
 
-    def dispute(self):
+    def dispute(self, *, version=None):
         self.actor = self.b
-        response = self.confirm("disputed")
+        response = self.confirm("disputed", version=version)
         self.assertEqual(response.status_code, 201, response.text)
         self.actor = self.a
 
@@ -110,9 +119,12 @@ class TestStep14OutcomeRevisions(unittest.TestCase):
     def test_reconfirmation_and_second_dispute_cycle(self):
         self.report(); self.dispute()
         self.assertEqual(self.revise().status_code, 200)
-        self.assertEqual(self.confirm().status_code, 201)
+        # V2+ rejects unversioned stale-page submissions, even after locking.
+        self.assertEqual(self.confirm().status_code, 409)
+        self.assertEqual(self.feedback().status_code, 409)
+        self.assertEqual(self.confirm(version=2).status_code, 201)
         self.actor = self.b
-        self.assertEqual(self.confirm().status_code, 201)
+        self.assertEqual(self.confirm(version=2).status_code, 201)
         self.assertTrue(self.client.get(self.url + "/reviews").json()["mutually_confirmed"])
         self.actor = self.a
         self.assertEqual(self.revise("option_a", version=2).status_code, 409)
@@ -120,7 +132,7 @@ class TestStep14OutcomeRevisions(unittest.TestCase):
     def test_repeated_disputes_keep_all_versions(self):
         self.report(); self.dispute()
         self.assertEqual(self.revise("option_b", version=1).status_code, 200)
-        self.dispute()
+        self.dispute(version=2)
         self.assertEqual(self.revise("other", version=2, detail="去博物馆").status_code, 200)
         with Session(self.engine) as db:
             self.assertEqual(db.get(Decision, self.case).outcome_revision, 3)

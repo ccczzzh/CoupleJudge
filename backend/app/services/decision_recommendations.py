@@ -15,6 +15,7 @@ from sqlalchemy import update
 from sqlalchemy.orm import Session
 
 from app.models import Couple, Decision
+from app.services.couple_access import require_g01_shared_read
 from app.services.decision_constraints import rows_for_case
 from app.services.keyword_weighted_random import (
     RULE_VERSION as KEYWORD_RULE_VERSION,
@@ -261,8 +262,11 @@ def require_recommendable_decision(db: Session, *, case_id: UUID, actor: UUID) -
     couple = db.get(Couple, decision.couple_id)
     if couple is None or actor not in (couple.partner_a_id, couple.partner_b_id):
         raise LookupError("决策不存在")
+    if couple.status == "unlinked":
+        raise LookupError("决策不存在")
     if couple.status != "active":
         raise ValueError("情侣关系不是活跃状态")
+    require_g01_shared_read(db, actor, decision.couple_id)
     return decision
 
 

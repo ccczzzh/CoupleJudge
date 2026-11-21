@@ -5,6 +5,11 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
+from app.services.couple_business_write import require_g01_business_write
+from app.services.couple_access import (
+    G01MembershipConflict, G01RelationshipUnavailable,
+    current_couple_for_read, lock_g01_sqlite_transaction,
+)
 
 from app.database import get_db
 from app.dependencies import get_current_user_id
@@ -18,9 +23,16 @@ router = APIRouter(prefix="/decisions", tags=["decision-invitations"])
 @router.get("/invitations/pending", response_model=PendingInvitations)
 def get_pending_invitations(actor: UUID = Depends(get_current_user_id),
                             db: Session = Depends(get_db)):
+    try:
+        current = current_couple_for_read(db, actor)
+    except (G01MembershipConflict, G01RelationshipUnavailable):
+        return PendingInvitations(invitations=[])
+    if current.status != "active":
+        return PendingInvitations(invitations=[])
     rows = db.scalars(
         select(Decision).join(Couple, Decision.couple_id == Couple.couple_id)
         .where(Couple.status == "active")
+        .where(Couple.couple_id == current.couple_id)
         .where((Couple.partner_a_id == actor) | (Couple.partner_b_id == actor))
         .where(Decision.created_by != actor)
         .where(Decision.invitation_status == "pending")
@@ -34,11 +46,15 @@ def respond_to_invitation(case_id: UUID, payload: InvitationRespond,
                           actor: UUID = Depends(get_current_user_id),
                           db: Session = Depends(get_db)):
     with db.begin():
+        lock_g01_sqlite_transaction(db)
+        require_g01_business_write(db, actor, case_id=case_id)
         decision = db.get(Decision, case_id)
         if decision is None:
             raise HTTPException(status_code=404, detail="决策邀请不存在")
         couple = db.get(Couple, decision.couple_id)
         if couple is None or actor not in (couple.partner_a_id, couple.partner_b_id):
+            raise HTTPException(status_code=404, detail="决策邀请不存在")
+        if couple.status == "unlinked":
             raise HTTPException(status_code=404, detail="决策邀请不存在")
         if couple.status != "active":
             raise HTTPException(status_code=409, detail="情侣关系不是活跃状态")

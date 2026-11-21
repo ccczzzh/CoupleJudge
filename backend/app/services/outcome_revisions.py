@@ -24,6 +24,8 @@ def revise_disputed_outcome(db: Session, *, case_id: UUID, actor: UUID, data: Re
     couple = db.get(Couple, decision.couple_id)
     if couple is None or actor not in (couple.partner_a_id, couple.partner_b_id):
         raise LookupError("决策不存在")
+    if couple.status == "unlinked":
+        raise LookupError("决策不存在")
     if couple.status != "active":
         raise ValueError("情侣关系未处于活跃状态")
     if not decision.outcome_submitted or not decision.final_choice:

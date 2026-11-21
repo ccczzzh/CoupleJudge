@@ -47,12 +47,29 @@ class TestUUIDModels(unittest.TestCase):
             'decision_constraints': ['constraint_id', 'case_id', 'submitted_by'],
             'auth_sessions': ['session_id', 'user_id'],
         }
-        for table, cols in refs.items():
+        # G01 adds four authoritative lifecycle tables. Preserve the legacy
+        # schema checks rather than silently dropping the old 11 tables.
+        g01_refs = {
+            'current_couple_memberships': ['user_id', 'couple_id'],
+            'couple_unlink_requests': [
+                'request_id', 'couple_id', 'requester_user_id', 'responder_user_id',
+            ],
+            'couple_lifecycle_events': [
+                'event_id', 'couple_id', 'actor_user_id', 'request_id',
+            ],
+            'couple_operation_idempotency': [
+                'record_id', 'couple_id', 'actor_user_id', 'result_request_id',
+            ],
+        }
+        self.assertEqual(len(refs), 11)
+        self.assertEqual(len(g01_refs), 4)
+        all_refs = {**refs, **g01_refs}
+        for table, cols in all_refs.items():
             for col in cols:
                 typ = Base.metadata.tables[table].c[col].type
                 self.assertIsInstance(typ, Uuid, f'{table}.{col} not UUID')
                 self.assertEqual(typ.compile(dialect=pg_dialect()), 'UUID')
-        self.assertEqual(set(inspect(self.engine).get_table_names()), set(refs))
+        self.assertEqual(set(inspect(self.engine).get_table_names()), set(all_refs))
 
     def test_ids_generated_and_relationship_data_saved(self):
         with Session(self.engine) as session:

@@ -10,8 +10,8 @@ This invokes real FastAPI endpoints + real bearer-token authentication against a
 fresh *temporary* file-backed SQLite database. Each HTTP request obtains its
 own SQLAlchemy session/connection, unlike in-memory StaticPool simulations.
 
-A two-party Barrier inside the existing business code forces both requests to
-pass the initial case-status checks before either finishes the write. The tests
+A two-party Barrier at the API pre-lock boundary lets both requests compete
+for BEGIN IMMEDIATE; the database serializes writes before state checks. The tests
 assert exactly one HTTP 201 and one HTTP 409, and a single durable result.
 Do not weaken the assertions if a race is reintroduced; investigate instead.
 
@@ -35,7 +35,7 @@ from sqlalchemy.orm import sessionmaker
 
 from app.database import get_db
 from app.main import app
-from app.models import AuthSession, Base, CompromiseRecord, Couple, Decision, OutcomeReview, User
+from app.models import AuthSession, Base, CompromiseRecord, Couple, CurrentCoupleMembership, Decision, OutcomeReview, User
 
 
 class TestHttpConcurrentWrites(unittest.TestCase):
@@ -65,10 +65,16 @@ class TestHttpConcurrentWrites(unittest.TestCase):
             a, b = User(user_name="probe A"), User(user_name="probe B")
             db.add_all((a, b))
             db.flush()
+            a.is_couple_linked = True
+            b.is_couple_linked = True
             couple = Couple(partner_a_id=a.user_id, partner_b_id=b.user_id, status="active")
             db.add(couple)
             db.flush()
             self.couple_id = couple.couple_id
+            db.add_all([
+                CurrentCoupleMembership(user_id=a.user_id, couple_id=couple.couple_id, side="A", created_at=now),
+                CurrentCoupleMembership(user_id=b.user_id, couple_id=couple.couple_id, side="B", created_at=now),
+            ])
             case = Decision(
                 couple_id=couple.couple_id, created_by=a.user_id,
                 title="并发测试：周末活动", description="普通日常选择，没有安全风险",
@@ -107,7 +113,7 @@ class TestHttpConcurrentWrites(unittest.TestCase):
         return {"Authorization": f"Bearer {self.tokens[side]}"}
 
     def race(self, *, path, payloads, critical_module, critical_name):
-        """Force both requests to meet inside a post-validation code path."""
+        """Synchronize both requests immediately before the G01 writer lock."""
         from importlib import import_module
         module = import_module(critical_module)
         real_fn = getattr(module, critical_name)
@@ -138,7 +144,7 @@ class TestHttpConcurrentWrites(unittest.TestCase):
                 results = (f_a.result(timeout=20), f_b.result(timeout=20))
 
         print("\n  Concurrent HTTP results:", results)
-        print("  Requests at synchronized critical point:", len(encountered))
+        print("  Requests at synchronized pre-lock boundary:", len(encountered))
         with self.factory() as diagnostic_db:
             state = diagnostic_db.get(Decision, self.case_id)
             print("  Persisted state:", {
@@ -165,8 +171,8 @@ class TestHttpConcurrentWrites(unittest.TestCase):
         self.race(
             path=f"/api/v1/decisions/{self.case_id}/recommendation",
             payloads={"A": None, "B": None},
-            critical_module="app.services.decision_recommendations",
-            critical_name="draw_recommendation",
+            critical_module="app.api.recommendations",
+            critical_name="lock_g01_sqlite_transaction",
         )
         with self.factory() as db:
             case = db.get(Decision, self.case_id)
@@ -198,8 +204,8 @@ class TestHttpConcurrentWrites(unittest.TestCase):
             path=f"/api/v1/decisions/{self.case_id}/outcome",
             payloads={"A": {"final_choice": "option_a"},
                       "B": {"final_choice": "option_b"}},
-            critical_module="app.services.decision_outcomes",
-            critical_name="safety_signal",
+            critical_module="app.api.outcomes",
+            critical_name="lock_g01_sqlite_transaction",
         )
         with self.factory() as db:
             case = db.get(Decision, self.case_id)

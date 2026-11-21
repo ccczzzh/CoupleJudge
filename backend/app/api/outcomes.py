@@ -3,6 +3,8 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from app.services.couple_business_write import require_g01_business_write
+from app.services.couple_access import lock_g01_sqlite_transaction, require_g01_shared_read
 
 from app.database import get_db
 from app.dependencies import get_current_user_id
@@ -21,6 +23,12 @@ def _visible_decision(db: Session, case_id: UUID, actor: UUID) -> Decision:
     couple = db.get(Couple, decision.couple_id)
     if couple is None or actor not in (couple.partner_a_id, couple.partner_b_id):
         raise HTTPException(status_code=404, detail="决策不存在")
+    if couple.status not in ("active", "paused"):
+        raise HTTPException(status_code=404, detail="决策不存在")
+    try:
+        require_g01_shared_read(db, actor, decision.couple_id, allow_paused=True)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="决策不存在") from exc
     return decision
 
 
@@ -50,6 +58,8 @@ def submit_outcome(
 ):
     try:
         with db.begin():
+            lock_g01_sqlite_transaction(db)
+            require_g01_business_write(db, actor, case_id=case_id)
             _visible_decision(db, case_id, actor)
             result = _result(report_outcome(db, case_id=case_id, actor=actor, data=payload), db, actor=actor)
         return result

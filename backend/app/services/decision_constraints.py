@@ -6,6 +6,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from app.models import Couple, Decision, DecisionConstraint
+from app.services.couple_access import require_g01_shared_read
 from app.schemas.decision_constraints import ConstraintInput
 
 
@@ -16,8 +17,11 @@ def require_case(db: Session, *, case_id: UUID, actor: UUID) -> tuple[Decision, 
     couple = db.get(Couple, decision.couple_id)
     if couple is None or actor not in (couple.partner_a_id, couple.partner_b_id):
         raise LookupError("决策不存在")
+    if couple.status == "unlinked":
+        raise LookupError("决策不存在")
     if couple.status != "active":
         raise ValueError("情侣关系不是活跃状态")
+    require_g01_shared_read(db, actor, decision.couple_id)
     return decision, "A" if actor == couple.partner_a_id else "B"
 
 

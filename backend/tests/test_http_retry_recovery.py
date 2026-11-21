@@ -34,6 +34,7 @@ from app.models import (
     Base,
     CompromiseRecord,
     Couple,
+    CurrentCoupleMembership,
     Decision,
     OutcomeReview,
     User,
@@ -68,6 +69,8 @@ class TestHttpRetryRecovery(unittest.TestCase):
             b = User(user_name="BTWN isolated retry test partner B")
             db.add_all([a, b])
             db.flush()
+            a.is_couple_linked = True
+            b.is_couple_linked = True
             couple = Couple(
                 partner_a_id=a.user_id, partner_b_id=b.user_id,
                 status="active",
@@ -75,6 +78,10 @@ class TestHttpRetryRecovery(unittest.TestCase):
             db.add(couple)
             db.flush()
             self.couple_id = couple.couple_id
+            db.add_all([
+                CurrentCoupleMembership(user_id=a.user_id, couple_id=couple.couple_id, side="A", created_at=now),
+                CurrentCoupleMembership(user_id=b.user_id, couple_id=couple.couple_id, side="B", created_at=now),
+            ])
             case = Decision(
                 couple_id=couple.couple_id,
                 created_by=a.user_id,

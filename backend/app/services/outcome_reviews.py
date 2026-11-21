@@ -29,6 +29,8 @@ def _require_active_outcome(db: Session, case_id: UUID, actor: UUID):
     couple = db.get(Couple, decision.couple_id)
     if couple is None or actor not in (couple.partner_a_id, couple.partner_b_id):
         raise LookupError("决策不存在")
+    if couple.status == "unlinked":
+        raise LookupError("决策不存在")
     if couple.status != "active":
         raise ValueError("情侣关系未处于活跃状态")
     if not decision.outcome_submitted or not decision.final_choice:
@@ -38,6 +40,10 @@ def _require_active_outcome(db: Session, case_id: UUID, actor: UUID):
 
 def submit_confirmation(db: Session, *, case_id: UUID, actor: UUID, payload: ConfirmationInput):
     decision, _ = _require_active_outcome(db, case_id, actor)
+    # V1 legacy calls without a version remain supported. A V2+ submission
+    # must explicitly bind the caller to the revision it actually viewed.
+    if payload.expected_revision is None and decision.outcome_revision > 1:
+        raise ValueError("结果版本已变化，请刷新后重试")
     if (
         payload.expected_revision is not None
         and payload.expected_revision != decision.outcome_revision
@@ -106,6 +112,10 @@ def submit_confirmation(db: Session, *, case_id: UUID, actor: UUID, payload: Con
 
 def submit_feedback(db: Session, *, case_id: UUID, actor: UUID, payload: FeedbackInput):
     decision, _ = _require_active_outcome(db, case_id, actor)
+    # V1 legacy calls without a version remain supported. A V2+ submission
+    # must explicitly bind the caller to the revision it actually viewed.
+    if payload.expected_revision is None and decision.outcome_revision > 1:
+        raise ValueError("结果版本已变化，请刷新后重试")
     if (
         payload.expected_revision is not None
         and payload.expected_revision != decision.outcome_revision

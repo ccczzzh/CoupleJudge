@@ -52,13 +52,14 @@ class TestStep28CConfirmationRace(unittest.TestCase):
         barrier = threading.Barrier(2, timeout=8)
         lock = threading.Lock()
         arrivals = []
-        original_now = review_service._utc_naive
+        import re
+        from sqlalchemy import event
 
-        def synchronized_now():
-            with lock:
-                arrivals.append(threading.current_thread().name)
-            barrier.wait()
-            return original_now()
+        def synchronized_pre_lock(_conn, _cursor, statement, _parameters, _context, _executemany):
+            if re.fullmatch(r"\s*BEGIN\s+IMMEDIATE\s*;?\s*", statement, re.IGNORECASE):
+                with lock:
+                    arrivals.append(threading.current_thread().name)
+                barrier.wait()
 
         def submit(value):
             try:
@@ -75,11 +76,8 @@ class TestStep28CConfirmationRace(unittest.TestCase):
                     f"{type(exc).__name__}: {exc}"
                 )
 
-        with patch.object(
-            review_service,
-            "_utc_naive",
-            synchronized_now
-        ):
+        event.listen(self.fixture.engine, "before_cursor_execute", synchronized_pre_lock)
+        try:
             with ThreadPoolExecutor(max_workers=2) as pool:
                 f1 = pool.submit(submit, "confirmed")
                 f2 = pool.submit(submit, "disputed")
@@ -87,6 +85,8 @@ class TestStep28CConfirmationRace(unittest.TestCase):
                     f1.result(timeout=20),
                     f2.result(timeout=20)
                 ]
+        finally:
+            event.remove(self.fixture.engine, "before_cursor_execute", synchronized_pre_lock)
 
         with self.fixture.factory() as db:
             rows = db.query(OutcomeReview).filter(

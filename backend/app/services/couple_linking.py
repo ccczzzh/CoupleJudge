@@ -19,6 +19,7 @@ from sqlalchemy import or_, select, update
 from sqlalchemy.orm import Session
 
 from app.models.couple import Couple
+from app.models.current_couple_membership import CurrentCoupleMembership
 from app.models.couple_invite import CoupleInvite
 from app.models.user import User
 
@@ -44,9 +45,34 @@ def _digest(code: str) -> str:
     return sha256(code.encode("ascii")).hexdigest()
 
 
+def _claim_f02_sqlite_write_lock(session: Session) -> None:
+    """Serialize F02 link/invite mutations against G01 SQLite unlink.
+
+    An UPDATE matching zero rows promotes even an already-open SQLite
+    transaction to a *writer* before any membership/status reads. Existing
+    direct-service callers may have an outer transaction; unlike a second
+    BEGIN IMMEDIATE, this also works in that case. It changes no user rows.
+    A failed lock promotion must fail closed and the caller must roll back.
+    Non-SQLite concurrency is unverified and deliberately unsupported.
+    """
+    if not isinstance(session, Session):
+        raise TypeError("F02 requires a SQLAlchemy Session")
+    if session.get_bind().dialect.name != "sqlite":
+        raise RuntimeError("STOP: F02 non-SQLite lock protocol unverified")
+    if session.in_nested_transaction():
+        raise RuntimeError("F02 write lock must precede nested transactions")
+    if session.new or session.dirty or session.deleted:
+        raise RuntimeError("F02 write lock must precede ORM changes")
+    session.connection().exec_driver_sql(
+        "UPDATE users SET is_couple_linked=is_couple_linked WHERE 0"
+    )
+    # No stale pre-lock user or current membership may influence decisions.
+    session.expire_all()
+
+
 def _active_couple_exists(session: Session, user_id: UUID) -> bool:
     return session.scalar(select(Couple.couple_id).where(
-        Couple.status == "active",
+        Couple.status.in_(("active", "paused")),
         or_(Couple.partner_a_id == user_id, Couple.partner_b_id == user_id),
     ).limit(1)) is not None
 
@@ -55,7 +81,9 @@ def _eligible(session: Session, user_id: UUID) -> User:
     user = session.get(User, user_id)
     if user is None:
         raise ValueError("用户不存在")
-    if user.is_couple_linked or _active_couple_exists(session, user_id):
+    current = session.get(CurrentCoupleMembership, user_id)
+    if (user.is_couple_linked or current is not None
+            or _active_couple_exists(session, user_id)):
         raise ValueError("该用户已绑定情侣")
     return user
 
@@ -83,6 +111,7 @@ def create_couple_invite(
     if type(ttl_minutes) is not int or not (5 <= ttl_minutes <= 1440):
         raise ValueError("邀请码有效期应为 5–1440 分钟")
     current = _utc_now(now)
+    _claim_f02_sqlite_write_lock(session)
     _eligible(session, inviter_user_id)
 
     session.execute(update(CoupleInvite).where(
@@ -124,6 +153,7 @@ def accept_couple_invite(
     if any(c not in _ALPHABET for c in normalized):
         raise ValueError("邀请码无效或不可使用")
 
+    _claim_f02_sqlite_write_lock(session)
     with session.begin_nested():
         invitation = session.scalar(select(CoupleInvite).where(
             CoupleInvite.code_hash == _digest(normalized)
@@ -165,6 +195,19 @@ def accept_couple_invite(
         )
         session.add(couple)
         session.flush()
+        # F02 must provision both authoritative current-membership rows in
+        # the SAME transaction as the invite CAS and both legacy flags.
+        session.add_all((
+            CurrentCoupleMembership(
+                user_id=a_id, couple_id=couple.couple_id, side="A",
+                created_at=current,
+            ),
+            CurrentCoupleMembership(
+                user_id=b_id, couple_id=couple.couple_id, side="B",
+                created_at=current,
+            ),
+        ))
+        session.flush()
     return couple
 
 
@@ -177,6 +220,7 @@ def revoke_couple_invite(
     code = code.strip().upper()
     if len(code) != _CODE_LENGTH or any(c not in _ALPHABET for c in code):
         raise ValueError("邀请码格式错误")
+    _claim_f02_sqlite_write_lock(session)
     invitation = session.scalar(select(CoupleInvite).where(
         CoupleInvite.code_hash == _digest(code)
     ))

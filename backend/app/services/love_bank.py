@@ -10,6 +10,7 @@ from uuid import UUID
 from sqlalchemy.orm import Session
 
 from app.models import CompromiseRecord, Couple, Decision, OutcomeReview
+from app.services.couple_access import require_g01_shared_read
 from app.schemas.love_bank import (
     LoveBankHistory, LoveBankHistoryItem, LoveBankInsights, LoveBankSummary,
 )
@@ -23,8 +24,11 @@ def _require_couple(db: Session, couple_id: UUID, actor: UUID) -> Couple:
     couple = db.get(Couple, couple_id)
     if couple is None or actor not in (couple.partner_a_id, couple.partner_b_id):
         raise LookupError("情侣关系不存在")
+    if couple.status == "unlinked":
+        raise LookupError("情侣关系不存在")
     if couple.status != "active":
         raise ValueError("情侣关系当前不允许查看爱情银行")
+    require_g01_shared_read(db, actor, couple_id)
     return couple
 
 

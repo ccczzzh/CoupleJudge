@@ -26,6 +26,8 @@ def report_outcome(db: Session, *, case_id: UUID, actor: UUID, data: OutcomeInpu
     couple = db.get(Couple, decision.couple_id)
     if couple is None or actor not in (couple.partner_a_id, couple.partner_b_id):
         raise LookupError("决策不存在")
+    if couple.status == "unlinked":
+        raise LookupError("决策不存在")
     if couple.status != "active":
         raise ValueError("当前情侣关系不可提交决策结果")
     if decision.invitation_status in ("pending", "declined"):

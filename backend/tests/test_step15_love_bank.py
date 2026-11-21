@@ -1,4 +1,5 @@
 """Step15: mutually confirmed support only; privacy, revisions and schema migrations."""
+from datetime import datetime, timezone
 from contextlib import closing
 import os
 from pathlib import Path
@@ -17,7 +18,7 @@ from sqlalchemy.pool import StaticPool
 from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.main import app
-from app.models import Base, CompromiseRecord, Couple, Decision, OutcomeReview, User
+from app.models import Base, CompromiseRecord, Couple, CurrentCoupleMembership, Decision, OutcomeReview, User
 
 BACKEND = Path(__file__).resolve().parents[1]
 
@@ -31,10 +32,16 @@ class TestLoveBankAPI(unittest.TestCase):
             conn.execute("PRAGMA foreign_keys=ON")
         Base.metadata.create_all(self.engine)
         with Session(self.engine) as db:
-            a, b, x = [User(user_name=n) for n in ("A", "B", "outsider")]
+            a, b, x = [User(user_name=n, is_couple_linked=(n != "outsider")) for n in ("A", "B", "outsider")]
             db.add_all([a,b,x]); db.flush()
             couple = Couple(partner_a_id=a.user_id, partner_b_id=b.user_id, status="active")
-            db.add(couple); db.commit()
+            db.add(couple); db.flush()
+            now = datetime.now(timezone.utc).replace(tzinfo=None)
+            db.add_all([
+                CurrentCoupleMembership(user_id=a.user_id, couple_id=couple.couple_id, side="A", created_at=now),
+                CurrentCoupleMembership(user_id=b.user_id, couple_id=couple.couple_id, side="B", created_at=now),
+            ])
+            db.commit()
             self.a, self.b, self.x = a.user_id, b.user_id, x.user_id
             self.couple = couple.couple_id
         self.actor = self.a
@@ -66,9 +73,11 @@ class TestLoveBankAPI(unittest.TestCase):
         r=self.client.post(self.url(cid), json=payload)
         self.assertEqual(r.status_code, 201, r.text)
 
-    def confirm(self, cid, who, value="confirmed"):
+    def confirm(self, cid, who, value="confirmed", *, version=None):
         self.actor=who
-        return self.client.post(self.url(cid)+"/confirmation", json={"confirmation":value})
+        payload={"confirmation":value}
+        if version is not None: payload["expected_revision"] = version
+        return self.client.post(self.url(cid)+"/confirmation", json=payload)
 
     def summary(self):
         return self.client.get(self.summary_url)
@@ -129,7 +138,10 @@ class TestLoveBankAPI(unittest.TestCase):
         response=self.client.post(self.url(cid)+"/revision",json={"expected_revision":1,"final_choice":"option_b","reason":"纠正结果"})
         self.assertEqual(response.status_code,200,response.text)
         self.assertEqual(self.summary().json()["verified_decisions"],0)
-        self.confirm(cid,self.a); self.confirm(cid,self.b)
+        # Version 2 requires an explicit revision; legacy unversioned V1 still works.
+        self.assertEqual(self.confirm(cid,self.a).status_code,409)
+        self.assertEqual(self.confirm(cid,self.a,version=2).status_code,201)
+        self.assertEqual(self.confirm(cid,self.b,version=2).status_code,201)
         self.assertEqual(self.summary().json()["partner_a_supported_b"],1)
         with Session(self.engine) as db:
             self.assertEqual(db.query(CompromiseRecord).one().confirmed_revision,2)

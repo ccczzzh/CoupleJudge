@@ -3,6 +3,8 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from app.services.couple_business_write import require_g01_business_write
+from app.services.couple_access import lock_g01_sqlite_transaction
 
 from app.database import get_db
 from app.dependencies import get_current_user_id
@@ -39,6 +41,8 @@ def confirm_reported_outcome(
 ):
     try:
         with db.begin():
+            lock_g01_sqlite_transaction(db)
+            require_g01_business_write(db, actor, case_id=case_id)
             submit_confirmation(db, case_id=case_id, actor=actor, payload=payload)
             result = _read_summary(db, case_id, actor)
         return result
@@ -56,6 +60,8 @@ def submit_personal_feedback(
 ):
     try:
         with db.begin():
+            lock_g01_sqlite_transaction(db)
+            require_g01_business_write(db, actor, case_id=case_id)
             submit_feedback(db, case_id=case_id, actor=actor, payload=payload)
             result = _read_summary(db, case_id, actor)
         return result

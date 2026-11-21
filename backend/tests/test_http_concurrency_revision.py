@@ -16,7 +16,7 @@ from sqlalchemy.orm import sessionmaker
 from app.database import get_db
 from app.main import app
 from app.models import (
-    AuthSession, Base, CompromiseRecord, Couple, Decision, OutcomeReview,
+    AuthSession, Base, CompromiseRecord, Couple, CurrentCoupleMembership, Decision, OutcomeReview,
     OutcomeReviewArchive, OutcomeRevision, User,
 )
 from app.services import outcome_revisions as revision_service
@@ -46,9 +46,15 @@ class TestConcurrentOutcomeRevision(unittest.TestCase):
             a, b = User(user_name="revision A"), User(user_name="revision B")
             db.add_all((a, b))
             db.flush()
+            a.is_couple_linked = True
+            b.is_couple_linked = True
             couple = Couple(partner_a_id=a.user_id, partner_b_id=b.user_id, status="active")
             db.add(couple)
             db.flush()
+            db.add_all([
+                CurrentCoupleMembership(user_id=a.user_id, couple_id=couple.couple_id, side="A", created_at=now),
+                CurrentCoupleMembership(user_id=b.user_id, couple_id=couple.couple_id, side="B", created_at=now),
+            ])
             decision = Decision(
                 couple_id=couple.couple_id, created_by=a.user_id,
                 title="测试修订并发", option_a="去公园", reason_a="散步",
@@ -103,13 +109,13 @@ class TestConcurrentOutcomeRevision(unittest.TestCase):
         barrier = threading.Barrier(2, timeout=8)
         arrivals = []
         guard = threading.Lock()
-        real_now = revision_service.utc_now
+        import re
 
-        def synchronized_now():
-            with guard:
-                arrivals.append(threading.current_thread().name)
-            barrier.wait()
-            return real_now()
+        def synchronized_pre_lock(_conn, _cursor, statement, _parameters, _context, _executemany):
+            if re.fullmatch(r"\s*BEGIN\s+IMMEDIATE\s*;?\s*", statement, re.IGNORECASE):
+                with guard:
+                    arrivals.append(threading.current_thread().name)
+                barrier.wait()
 
         payloads = [
             {"expected_revision": 1, "final_choice": "option_b", "reason": "更正为方案 B"},
@@ -123,10 +129,13 @@ class TestConcurrentOutcomeRevision(unittest.TestCase):
             except BaseException as exc:
                 return "EXCEPTION", f"{type(exc).__name__}: {exc}"
 
-        with patch.object(revision_service, "utc_now", synchronized_now):
+        event.listen(self.engine, "before_cursor_execute", synchronized_pre_lock)
+        try:
             with ThreadPoolExecutor(max_workers=2, thread_name_prefix="btwn-revision") as pool:
                 futures = [pool.submit(concurrent_post, payload) for payload in payloads]
                 results = [future.result(timeout=20) for future in futures]
+        finally:
+            event.remove(self.engine, "before_cursor_execute", synchronized_pre_lock)
 
         with self.factory() as db:
             decision = db.get(Decision, self.case_id)
@@ -138,7 +147,7 @@ class TestConcurrentOutcomeRevision(unittest.TestCase):
             print("Arrivals:", len(arrivals), "revision:", decision.outcome_revision,
                   "history:", len(revisions), "archives:", len(archives),
                   "bank:", bank_count)
-            self.assertEqual(len(arrivals), 2, "Both requests must reach post-validation sync point")
+            self.assertEqual(len(arrivals), 2, "Both requests must reach G01 pre-lock sync point")
             self.assertEqual(sorted(code for code, _ in results if isinstance(code, int)),
                              [200, 409], "Expected one successful revision and one HTTP 409")
             self.assertEqual(decision.outcome_revision, 2)
