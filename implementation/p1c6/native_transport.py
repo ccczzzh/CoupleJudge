@@ -295,6 +295,8 @@ class ServerTransport:
         k.WriteFile.restype=wintypes.BOOL
         k.DisconnectNamedPipe.argtypes=(wintypes.HANDLE,)
         k.DisconnectNamedPipe.restype=wintypes.BOOL
+        k.FlushFileBuffers.argtypes=(wintypes.HANDLE,)
+        k.FlushFileBuffers.restype=wintypes.BOOL
         k.CloseHandle.argtypes=(wintypes.HANDLE,)
         k.CloseHandle.restype=wintypes.BOOL
         handle=k.CreateNamedPipeW(
@@ -318,6 +320,10 @@ class ServerTransport:
             except (PeerError,ValueError,TypeError,RuntimeError) as exc:
                 value={"ok":False,"error":str(exc)[:100]}
             _response_send_windows(k,handle,value)
+            # Windows can discard unread bytes on DisconnectNamedPipe.
+            # Flush the response before closing even for denied requests.
+            if not k.FlushFileBuffers(handle):
+                raise PeerError("WINDOWS_PIPE_RESPONSE_FLUSH_FAILED")
         finally:
             k.DisconnectNamedPipe(handle)
             k.CloseHandle(handle)
