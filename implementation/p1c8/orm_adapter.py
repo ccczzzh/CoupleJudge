@@ -9,6 +9,7 @@ This is NOT a generic ORM transaction or production admission scheme.
 """
 from __future__ import annotations
 
+from contextvars import ContextVar
 from types import SimpleNamespace
 
 from fastapi import HTTPException
@@ -16,6 +17,18 @@ from app.models import CoupleInvite
 from p1c7_orm_adapter import (
     RemoteReadonlySession, UnsupportedRemoteORM, _exact_equal,
 )
+
+# This value is set once per request by a disposable ASGI wrapper,
+# BEFORE FastAPI hops between asynchronous and synchronous worker threads.
+# Session captures it on creation, never relies on a mutable global user_id.
+# Production workers do not import this test-only module.
+request_auth_digest = ContextVar("p1c8c_request_auth_digest", default=None)
+
+
+def _is_digest(value):
+    return (type(value) is str and len(value) == 64
+            and all(c in "0123456789abcdef" for c in value))
+
 
 def _match_invite(statement):
     try:
@@ -49,6 +62,8 @@ class _OneWriteTransaction:
         session = self.session
         if session.closed or session.role != "api" or session._tx_active:
             raise UnsupportedRemoteORM("P1C8_NESTED_OR_INVALID_TRANSACTION")
+        if not _is_digest(session._auth_digest):
+            raise HTTPException(status_code=503, detail="请求认证上下文缺失")
         session._tx_active = True
         session.events.append("p1c8-begin")
         return session
@@ -73,6 +88,7 @@ class RemoteInviteRevokeSession(RemoteReadonlySession):
         self._tx_active = False
         self._staged = None
         self._flushed = False
+        self._auth_digest = request_auth_digest.get() if self.role == "api" else None
 
     def begin(self):
         return _OneWriteTransaction(self)
@@ -155,7 +171,9 @@ class RemoteInviteRevokeSession(RemoteReadonlySession):
         packet = {
             "op": "revoke_invite_atomic",
             "digest": self._staged["digest"],
-            "user_id": self._staged["actor"],
+            # Only an opaque digest of the request's original bearer is
+            # transported. The service, not this process, derives user_id.
+            "auth_digest": self._auth_digest,
         }
         result = self._request(packet)
         if result != "REVOKED":
