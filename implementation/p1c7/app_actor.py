@@ -35,7 +35,7 @@ UID="11111111-1111-4111-8111-111111111111"
 CID="33333333-3333-4333-8333-333333333333"
 
 def marker(name,payload):
-    p=ROOT/name
+    p=ROOT/"signals"/name
     with p.open("x",encoding="utf8") as f:
         json.dump(payload,f,sort_keys=True)
         f.flush()
@@ -44,7 +44,7 @@ def marker(name,payload):
 def await_signal(name,timeout=15):
     until=time.monotonic()+timeout
     while time.monotonic()<until:
-        if (ROOT/name).is_file():return
+        if (ROOT/"signals"/name).is_file():return
         time.sleep(.08)
     raise RuntimeError("P1C7_SUPERVISOR_SIGNAL_TIMEOUT")
 
