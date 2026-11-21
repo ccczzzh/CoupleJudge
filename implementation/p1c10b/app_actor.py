@@ -303,8 +303,17 @@ def actor():
                 check("THREE_SERVICE_PRECOMMIT_FAULTS_DENIED",
                       all(x==503 for x in error_status.values()))
                 good=accept(GOOD)
-                check("ACTUAL_ORIGINAL_FASTAPI_ACCEPT_200",
-                      good.status_code==200)
+                if good.status_code!=200:
+                    # CI-only error and operation markers; do not expose
+                    # bearer, idempotency key, or raw one-time grant.
+                    view=rpc({
+                        "op":"p1c10b_view","digest":digest(GOOD),
+                        "auth_digest":handoff[GOOD]["grant"]})
+                    raise RuntimeError(
+                        "P1C10B_ORIGINAL_HTTP_NOT_200_"+
+                        str(good.status_code)+":body="+good.text[:130]+
+                        ":view="+str(view.get("error","ok"))[:100]+
+                        ":events="+repr(events[-25:]))
                 result=good.json()
                 check("ORIGINAL_RESPONSE_MATCHES_SERVICE_ID",
                       result=={
