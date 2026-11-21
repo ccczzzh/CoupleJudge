@@ -272,19 +272,50 @@ def verify_backup(root: Path, backup: Path) -> dict:
     return actual
 
 
-def restore_backup(root: Path, backup: Path, *, restore_id: str|None=None) -> Path:
-    """Restore into a separate new synthetic file, never overwrite active DB."""
+RESTORED_NAME = re.compile(r"^synthetic_restored_synthetic_snapshot_([0-9a-f]{24})\.sqlite3$")
+
+
+def restore_preflight(root: Path) -> Path:
+    folder=assert_restore_dir(root)
+    for file in folder.iterdir():
+        guarded_path(root,file)
+        if file.name.endswith((".restore.partial",".restore.intent.json")):
+            raise Refused("R19_UNFINISHED_RESTORE_REQUIRES_MANUAL_REVIEW")
+        if not (RESTORED_NAME.fullmatch(file.name) or
+                (file.name.endswith(".restored.verified.json") and
+                 RESTORED_NAME.fullmatch(file.name[:-len(".restored.verified.json")]))):
+            raise Refused("R19_UNKNOWN_RESTORE_ARTIFACT")
+        if not file.is_file():
+            raise Refused("R19_NON_REGULAR_RESTORE_ARTIFACT")
+    return folder
+
+
+def restore_backup(root: Path, backup: Path, *, restore_id: str|None=None,
+                   failpoint: Callable[[str],None]|None=None) -> Path:
+    """Restore into a separate new synthetic file; never overwrite active DB.
+
+    Intent stays on a crash, including after rename but before verification.
+    """
     root=root_guard(root)
     expected=verify_backup(root,backup)
-    folder=assert_restore_dir(root)
+    folder=restore_preflight(root)
     ident=restore_id or secrets.token_hex(12)
     name="synthetic_restored_"+_backup_name(ident)
     final=guarded_path(root,folder/name,allow_missing_leaf=True)
     partial=guarded_path(root,folder/(name+".restore.partial"),allow_missing_leaf=True)
-    if final.exists() or partial.exists():
+    intent=guarded_path(root,folder/(name+".restore.intent.json"),allow_missing_leaf=True)
+    stamp=guarded_path(root,folder/(name+".restored.verified.json"),
+                       allow_missing_leaf=True)
+    if any(p.exists() or p.is_symlink() for p in (final,partial,intent,stamp)):
         raise Refused("R19_RESTORE_WOULD_OVERWRITE")
-    with partial.open("xb"):
-        pass
+    def stage(name):
+        if failpoint is not None: failpoint(name)
+    json_exclusive(intent,{"kind":"synthetic_restore_intent",
+                           "id":name,"mode":"SYNTHETIC_ONLY",
+                           "expected_digest":expected["row_digest"]})
+    stage("after_restore_intent")
+    with partial.open("xb"):pass
+    stage("after_restore_reserve")
     try:
         with closing(_connection(backup,immutable=True)) as src:
             with closing(sqlite3.connect(partial,timeout=4)) as dst:
@@ -292,13 +323,23 @@ def restore_backup(root: Path, backup: Path, *, restore_id: str|None=None) -> Pa
                 dst.commit()
     except sqlite3.DatabaseError as exc:
         raise Refused("R19_RESTORE_API_FAILED") from exc
+    stage("after_restore_copy")
     sync_file(partial)
+    stage("after_restore_sync")
     if inspect_sqlite(root,partial,immutable=True)!=expected:
         raise Refused("R19_RESTORED_CONTENT_MISMATCH")
     if final.exists():
         raise Refused("R19_RESTORE_WOULD_OVERWRITE")
     os.rename(partial,final)
     sync_parent_if_supported(final)
+    stage("after_restore_rename")
     if inspect_sqlite(root,final,immutable=True)!=expected:
         raise Refused("R19_RESTORED_FINAL_MISMATCH")
+    json_exclusive(stamp,{"kind":"synthetic_verified_restore",
+                          "id":name,"mode":"SYNTHETIC_ONLY",
+                          "sha256":hash_file(final),
+                          "row_digest":expected["row_digest"]})
+    stage("after_restore_manifest")
+    intent.unlink()
+    sync_parent_if_supported(intent)
     return final
