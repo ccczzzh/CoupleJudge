@@ -1,0 +1,32 @@
+{
+  "step": "R15",
+  "result": "PASS_SYNTHETIC_WORKER_LIFECYCLE_ONLY_WITH_OPEN_GATES",
+  "started_utc": "2026-11-21T12:55:52.022581+00:00",
+  "finished_utc": "2026-11-21T12:56:49.515016+00:00",
+  "mode": "local-synthetic-fixture-only",
+  "real_main_source_verified": false,
+  "main_g01_windows_pin_checked": false,
+  "real_database_access": false,
+  "real_production_owners_verified": false,
+  "real_os_identity_attestation": false,
+  "migration_authorized": false,
+  "release_enabled": false,
+  "open_release_gates": 9,
+  "overall_development_estimate_pct": 82,
+  "unit_tests_passed": 18,
+  "scenario_checks_passed": 34,
+  "phases_cleaned": 4,
+  "negative_identity_proof": {
+    "fake_pid_accepted": true,
+    "os_pid_authentication_proven": false,
+    "multi_instance_per_role_supported": false,
+    "real_application_owner_verified": false
+  },
+  "scenario_names": [
+    "normal",
+    "worker_crash",
+    "held_connection",
+    "controller_outage"
+  ],
+  "temp_fixture_cleaned": true
+}
