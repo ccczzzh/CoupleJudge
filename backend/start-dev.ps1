@@ -3,7 +3,10 @@
 # 自动加载微信登录和数据库配置
 # 不输出 AppSecret 或数据库连接地址
 
+# P1C-1 ORIGINAL ENTRYPOINT: deny before config, DB, filesystem, or Uvicorn.
+# No bypass exists until independent OS-maintenance authorization is approved.
 $ErrorActionPreference = "Stop"
+throw "BTWN_P1C_ENTRYPOINT_DENIED_NO_APPROVED_COORDINATOR: dev_reload_startup"
 
 # 自动进入 backend 文件夹
 Set-Location -LiteralPath $PSScriptRoot
