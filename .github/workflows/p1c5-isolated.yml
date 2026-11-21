@@ -1,0 +1,62 @@
+name: P1C-5 independent database-service identity and compulsory OS file ACL (TEMP)
+
+on:
+  push:
+    branches:
+      - implementation/p1c5-dedicated-db-account-storage-isolation
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dedicated-service-storage:
+    name: P1C5 service-owned SQLite inaccessible to same-app-account (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    env:
+      PYTHONNOUSERSITE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      COUPLEJUDGE_DATABASE_URL: 'sqlite:///P1C5_MUST_NOT_CREATE.sqlite3'
+    steps:
+      - name: Checkout isolated P1C5 source, full pinned history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check fixed-operation actor rejects arbitrary SQL and non-TEMP paths
+        run: python -m unittest discover -s implementation/p1c5 -p test_actor_policy.py -v
+      - name: Run actual OS service and app identities against private TEMP SQLite
+        run: python -m unittest discover -s implementation/p1c5 -p test_service_accounts.py -v
+      - name: Preserve original 16 real CLI PowerShell Docker Alembic denials
+        run: python -m unittest discover -s implementation/p1c1 -p test_original_entrypoints.py -v
+      - name: Preserve actual original PowerShell TEMP-only maintenance flow
+        run: python -B implementation/p1c4/run_lab.py
+      - name: Audit seven staging-only files and protected Main G01
+        run: python -B implementation/p1c5/audit.py
+      - name: Install pinned actual app framework for default-deny and native IPC regressions
+        run: python -m pip install --disable-pip-version-check --no-cache-dir SQLAlchemy==2.0.50 fastapi==0.128.2 starlette==0.50.0 httpx==0.28.1
+      - name: Preserve real app default-deny tests
+        run: python -m unittest discover -s implementation/p1b -p test_admission.py -v
+      - name: Preserve native Linux peer and Windows pipe negative identity tests
+        run: python -m unittest discover -s implementation/p1b4 -p test_native_peer.py -v
+      - name: Prove no persistent database touched and no TEMP artifacts left
+        shell: python
+        run: |
+          from pathlib import Path
+          for name in ('P1C5_MUST_NOT_CREATE.sqlite3','SERVICE_ONLY.sqlite3','P1C2_SYNTHETIC.sqlite3','P1C2_BACKUP.sqlite3'):
+              assert not list(Path('.').rglob(name)), name
+          print('P1C5_PRODUCTION_SQLITE_OR_BACKUP_TOUCHED=FALSE')
+          print('P1C5_LOCAL_G01_0009_EXECUTED=FALSE')
+          print('P1C5_PRIVILEGED_OR_SAME_SERVICE_UID_ADVERSARY_BLOCKED=NOT_PROVEN')
+          print('P1C5_NATIVE_RPC_SERVICE_INTEGRATED=FALSE')
+          print('P1C5_RELEASE_GATES_OPEN=9')
+          print('P1C5_V1_0=NO-GO')
