@@ -119,7 +119,7 @@ def audit():
     required(".github/workflows/p1c9c-isolated.yml",(
         "windows-latest, ubuntu-latest",
         "implementation/p1c9c/run_lab.py",
-        "implementation/p1c9c/test_accept_contract.py",
+        "-p test_accept_contract.py",
         "implementation/p1c9b/run_lab.py",
         "implementation/p1c9a/run_lab.py",
         "implementation/p1c8/run_lab.py",
