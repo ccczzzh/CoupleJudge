@@ -135,7 +135,7 @@ class MaintenancePolicy(unittest.TestCase):
                        self.server.secret_registry["api-worker"][1],grant)
 
     def test_12_extra_schema_rejected(self):
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db:
             db.execute("CREATE TABLE unapproved_data (id INTEGER)")
         self.lockout()
         self.deny(lambda:self.invoke("maintenance_probe"),
