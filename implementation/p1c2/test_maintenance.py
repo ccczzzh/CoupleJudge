@@ -5,6 +5,7 @@ the MaintenanceServer policy is exercised directly to prove LOCKOUT, target
 confinement, backup immutability and denial of all real migration actions.
 """
 from __future__ import annotations
+from contextlib import closing
 import hashlib
 import os
 from pathlib import Path
@@ -25,7 +26,7 @@ class MaintenancePolicy(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory(prefix="BTWN_P1B4_P1C2_")
         self.root=Path(self.tmp.name)
         self.db=self.root/TARGET_NAME
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db:
             db.execute("CREATE TABLE events (id INTEGER PRIMARY KEY, note TEXT NOT NULL)")
             db.execute("INSERT INTO events(note) VALUES ('SYNTHETIC')")
             db.commit()
@@ -104,7 +105,7 @@ class MaintenancePolicy(unittest.TestCase):
         self.assertEqual(result["rows"],1)
         self.assertEqual(result["sha256"],hashlib.sha256(backup.read_bytes()).hexdigest())
         self.assertIs(result["release_authorized"],False)
-        with sqlite3.connect(backup) as db:
+        with closing(sqlite3.connect(backup)) as db:
             self.assertEqual(db.execute("SELECT count(*) FROM events").fetchone()[0],1)
 
     def test_09_backup_replay_denied(self):
