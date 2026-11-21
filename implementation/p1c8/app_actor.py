@@ -6,6 +6,7 @@ revoke_couple_invite() function execute unchanged. Nothing is deployed.
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 import os
@@ -24,14 +25,49 @@ from sqlalchemy import select
 from app import database, dependencies, main, maintenance_admission as admission
 from app.models import User
 from native_transport import request, endpoint_for
-from orm_adapter import session_factory
+from orm_adapter import session_factory, request_auth_digest
 
 TOKEN_A = "A" * 43
 TOKEN_B = "B" * 43
 INVITE = "ABCDEFGHJKLM"
 FAIL_INVITE = "WXYZ23456789"
+RACE_INVITE = "HJKLMNPQRSTU"
+EXPIRED_TOKEN = "D" * 43
+REVOKED_TOKEN = "E" * 43
 INVITER = "11111111-1111-4111-8111-111111111111"
 OTHER = "22222222-2222-4222-8222-222222222222"
+
+
+class _DisposableRequestAuthScope:
+    """Supply the ORIGINAL request bearer digest to downstream worker threads.
+
+    This wrapper exists ONLY in the ephemeral TestClient process: it does not
+    change, patch or register any middleware in Main's production ASGI app.
+    Every request has an independent ContextVar value, including concurrent
+    requests and FastAPI's async-to-sync worker thread hops.
+    """
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        candidates = [value for key, value in scope.get("headers", ())
+                      if key.lower() == b"authorization"]
+        token = None
+        if len(candidates) == 1 and candidates[0].startswith(b"Bearer "):
+            candidate = candidates[0][7:]
+            if (len(candidate) == 43 and all(
+                    48 <= c <= 57 or 65 <= c <= 90 or 97 <= c <= 122
+                    or c in (45, 95) for c in candidate)):
+                token = candidate
+        value = sha256(token).hexdigest() if token else None
+        bound = request_auth_digest.set(value)
+        try:
+            return await self.app(scope, receive, send)
+        finally:
+            request_auth_digest.reset(bound)
 
 
 def emit(name, result):
@@ -88,7 +124,8 @@ def run():
          patch.object(dependencies, "_session_factory", return_value=factory), \
          patch.object(database, "create_engine", side_effect=AssertionError(
              "P1C8_FORBID_REAL_ENGINE")):
-        with TestClient(main.app, raise_server_exceptions=False) as client:
+        with TestClient(_DisposableRequestAuthScope(main.app),
+                        raise_server_exceptions=False) as client:
             def revoke(code, token=TOKEN_A):
                 headers = {"Authorization": "Bearer " + token} if token else {}
                 return client.post("/api/v1/couples/invites/revoke",
@@ -100,8 +137,11 @@ def run():
 
             anonymous = revoke(INVITE, None)
             unknown = revoke(INVITE, "C" * 43)
-            if (anonymous.status_code, unknown.status_code) != (401, 401):
-                raise RuntimeError("P1C8_UNAUTHENTICATED_WRITE_NOT_DENIED")
+            expired = revoke(FAIL_INVITE, EXPIRED_TOKEN)
+            revoked = revoke(FAIL_INVITE, REVOKED_TOKEN)
+            if (anonymous.status_code, unknown.status_code,
+                    expired.status_code, revoked.status_code) != (401, 401, 401, 401):
+                raise RuntimeError("P1C8C_INVALID_SESSION_MAIN_NOT_DENIED")
 
             good = revoke(INVITE)
             if good.status_code != 204:
@@ -129,16 +169,69 @@ def run():
             if read_route.status_code != 200:
                 raise RuntimeError("P1C8_P1C7_READONLY_REGRESSION")
 
-            direct_wrong_actor = request(endpoint_for(ROOT), {
-                "op": "revoke_invite_atomic", "digest": digest(FAIL_INVITE),
-                "user_id": OTHER})
-            if direct_wrong_actor.get("ok") is not False:
-                raise RuntimeError("P1C8_SERVICE_OWNER_CHECK_BYPASSED")
-            raw_sql = request(endpoint_for(ROOT), {
-                "op": "revoke_invite_atomic", "digest": digest(FAIL_INVITE),
-                "user_id": INVITER, "sql": "DELETE FROM users"})
-            if raw_sql.get("ok") is not False:
-                raise RuntimeError("P1C8_SQL_TEXT_ACCEPTED")
+            # Native app-account IPC may claim any user_id. The dedicated
+            # service must NOT accept those claims; it derives actor from a
+            # live, non-revoked auth_sessions row inside BEGIN IMMEDIATE.
+            invalid_packets = {
+                "forged_user_id": {
+                    "op": "revoke_invite_atomic",
+                    "digest": digest(FAIL_INVITE), "user_id": INVITER},
+                "other_users_bearer": {
+                    "op": "revoke_invite_atomic",
+                    "digest": digest(FAIL_INVITE),
+                    "auth_digest": digest(TOKEN_B)},
+                "expired_session": {
+                    "op": "revoke_invite_atomic",
+                    "digest": digest(FAIL_INVITE),
+                    "auth_digest": digest(EXPIRED_TOKEN)},
+                "revoked_session": {
+                    "op": "revoke_invite_atomic",
+                    "digest": digest(FAIL_INVITE),
+                    "auth_digest": digest(REVOKED_TOKEN)},
+                "unknown_session": {
+                    "op": "revoke_invite_atomic",
+                    "digest": digest(FAIL_INVITE),
+                    "auth_digest": digest("C" * 43)},
+                "invalid_hash": {
+                    "op": "revoke_invite_atomic",
+                    "digest": digest(FAIL_INVITE),
+                    "auth_digest": "not-a-digest"},
+                "sql_injection_field": {
+                    "op": "revoke_invite_atomic",
+                    "digest": digest(FAIL_INVITE),
+                    "auth_digest": digest(TOKEN_A),
+                    "sql": "DELETE FROM users"},
+                "role_spoof": {
+                    "op": "revoke_invite_atomic",
+                    "digest": digest(FAIL_INVITE),
+                    "auth_digest": digest(TOKEN_A),
+                    "role": "supervisor"},
+                "actor_spoof_with_valid_token": {
+                    "op": "revoke_invite_atomic",
+                    "digest": digest(FAIL_INVITE),
+                    "auth_digest": digest(TOKEN_B), "user_id": INVITER},
+            }
+            for label, packet in invalid_packets.items():
+                result = request(endpoint_for(ROOT), packet)
+                if result.get("ok") is not False:
+                    raise RuntimeError("P1C8C_SERVICE_AUTH_BYPASS:" + label)
+
+            # Two concurrent original Main API requests race to revoke one
+            # untouched synthetic invite. The service serializes writes;
+            # exactly one request may return 204, irrespective of an
+            # intervening lookup/commit gap in the application process.
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                futures = [pool.submit(revoke, RACE_INVITE) for _ in range(2)]
+                race_status = [future.result(timeout=14).status_code
+                               for future in futures]
+            if (race_status.count(204) != 1
+                    or not all(code in (204, 400, 503)
+                               for code in race_status)):
+                raise RuntimeError("P1C8C_CONCURRENT_DOUBLE_REVOKE:" +
+                                   repr(race_status))
+            race_replay = revoke(RACE_INVITE)
+            if race_replay.status_code != 400:
+                raise RuntimeError("P1C8C_RACE_REPLAY_ACCEPTED")
 
             with admission.admitted_session("api"):
                 with factory() as db:
@@ -170,7 +263,10 @@ def run():
 
             emit("p1c8.before.json", {
                 "original_main_revoke": 204, "non_owner": 403,
-                "anonymous": 401, "unknown_token": 401, "duplicate": 400,
+                "anonymous": 401, "unknown_token": 401,
+                "expired_session": 401, "revoked_session": 401,
+                "concurrent_single_commit": True,
+                "service_auth_rejects_9_spoofs": True, "duplicate": 400,
                 "precommit_failure": 503, "rollback_pending": True,
                 "original_read_route": 200, "real_engine": False,
                 "direct_sqlite_denied": True, "sql_and_unknown_orm_denied": True,
