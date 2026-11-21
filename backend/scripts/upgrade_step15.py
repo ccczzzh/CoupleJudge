@@ -2,6 +2,10 @@
 
 Never touches a cloud URL; never backfills historical compromises as verified.
 """
+# P1C-1: enforced at the ORIGINAL entrypoint before DB/FS/migration imports.
+from p1c_gate import require_entrypoint as _p1c_require_entrypoint
+_p1c_require_entrypoint("upgrade_step15")
+
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
