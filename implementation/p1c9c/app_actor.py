@@ -43,6 +43,21 @@ def receipt(code,grant):
     return call({"op":"p1c9c_receipt","digest":digest(code),
                  "auth_digest":grant})
 
+def race_accept(code,grant):
+    # The OS-native Windows server exposes one named-pipe instance at a
+    # time. A second client may get WINDOWS_PIPE_UNAVAILABLE before a
+    # request reaches the service. Only that known pre-connection error
+    # is retryable; no business denial, response-loss, or ambiguous
+    # post-COMMIT outcome is ever blindly replayed.
+    for attempt in range(8):
+        try:
+            return accept(code,grant)
+        except PeerError as exc:
+            if str(exc)!="WINDOWS_PIPE_UNAVAILABLE":
+                raise
+            time.sleep(.06*(attempt+1))
+    raise RuntimeError("P1C9C_NATIVE_RACE_PIPE_CONNECT_EXHAUSTED")
+
 def marker(name,value):
     with (ROOT/"signals"/name).open("x",encoding="utf8") as f:
         json.dump(value,f,sort_keys=True)
@@ -148,8 +163,8 @@ def main():
     # Two DIFFERENT pending invites contend for the SAME acceptor user.
     # The service serializes both original business invariants in one BEGIN.
     with ThreadPoolExecutor(max_workers=2) as pool:
-        a=pool.submit(accept,RACE_ONE,grants[RACE_ONE])
-        b=pool.submit(accept,RACE_TWO,grants[RACE_TWO])
+        a=pool.submit(race_accept,RACE_ONE,grants[RACE_ONE])
+        b=pool.submit(race_accept,RACE_TWO,grants[RACE_TWO])
         result_a,result_b=a.result(timeout=15),b.result(timeout=15)
     results={RACE_ONE:result_a,RACE_TWO:result_b}
     winners=[code for code,result in results.items()
