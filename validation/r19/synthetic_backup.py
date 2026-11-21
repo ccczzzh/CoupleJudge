@@ -30,7 +30,10 @@ BACKUP_NAME = re.compile(r"^synthetic_snapshot_([0-9a-f]{24})\.sqlite3$")
 MAGIC = "R19_SYNTHETIC_TEST_ONLY_V1"
 
 def sync_file(path: Path) -> None:
-    with path.open("rb") as stream:
+    # Windows FlushFileBuffers may reject a read-only handle.
+    # This only opens a freshly created synthetic R19 test file.
+    with path.open("rb+") as stream:
+        stream.flush()
         os.fsync(stream.fileno())
 
 
