@@ -14,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 import os
+import subprocess
 from pathlib import Path
 import sys
 import time
@@ -180,6 +181,13 @@ def main_actor():
                 len(item["grant"])!=64):
             raise RuntimeError("P1C10A_GRANT_HANDOFF_INVALID")
     grants={code:item["grant"] for code,item in handoff.items()}
+    probe=subprocess.run(
+        [sys.executable,"-B",str(ROOT/"grant_probe.py"),
+         str(ROOT),digest(GOOD)],
+        input=grants[GOOD],text=True,stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,timeout=12,check=False)
+    require("SAME_ACCOUNT_OTHER_PID_GRANT_STOLEN_DENIED",
+            probe.returncode==0 and probe.stdout.strip()=="DENIED")
     events=[]
     leases=[]
 
@@ -316,6 +324,7 @@ def main_actor():
             emit("p1c10a.before.json",{
                 "real_original_main_accept_status":200,
                 "original_business_function_executed":True,
+                "other_app_pid_cannot_redeem_grant":True,
                 "real_auth_401":True,"extra_body_422":True,
                 "swapped_roles":True,"two_invites_single_winner":True,
                 "racing_winner":winners[0],
