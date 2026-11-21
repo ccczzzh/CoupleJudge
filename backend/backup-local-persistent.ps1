@@ -1,11 +1,28 @@
 param(
     [switch]$CheckOnly,
-    [switch]$Backup
+    [switch]$Backup,
+    [switch]$P1C4TempOnly,
+    [string]$P1C4Root
 )
 
-# P1C-1 ORIGINAL ENTRYPOINT: deny before config, DB, filesystem, or Uvicorn.
-# No bypass exists until independent OS-maintenance authorization is approved.
+# P1C-4: EXCLUSIVELY a disposable, CI-supervised test dispatch.
+# There is NO pathway from the TEMP bridge to the legacy persistent backup.
+# Without this explicit test-only branch, the original script STILL DENIES.
 $ErrorActionPreference = "Stop"
+if ($P1C4TempOnly.IsPresent) {
+    if ($CheckOnly.IsPresent -eq $Backup.IsPresent) {
+        throw "BTWN_P1C4_TEMP_EXPECTS_EXACTLY_ONE_MODE"
+    }
+    $labSource = [System.IO.Path]::GetFullPath(
+        "$PSScriptRoot/../implementation/p1c4/ps_temp_actor.py"
+    )
+    $labMode = if ($Backup) { "backup" } else { "check" }
+    & python -B $labSource $P1C4Root $labMode
+    if ($LASTEXITCODE -ne 0) {
+        throw "BTWN_P1C4_TEMP_ONLY_FAILED"
+    }
+    exit 0
+}
 throw "BTWN_P1C_ENTRYPOINT_DENIED_NO_APPROVED_COORDINATOR: backup_local_persistent"
 
 if ($CheckOnly.IsPresent -eq $Backup.IsPresent) {
