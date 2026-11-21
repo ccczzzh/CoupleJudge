@@ -105,7 +105,7 @@ def audit():
         "request_accept_context.set(ctx)",
         "Idempotency-Key",
         "valid_request_key",
-        "SAME_ACCOUNT_OTHER_PID",
+        "CROSS_PID_GRANT_THEFT_DENIED",
         "p1c10b_recover",
         "client_discarded_success_reply",
         "p1c10b.first.done.json",
@@ -118,7 +118,7 @@ def audit():
         "print(\"DENIED\"",
     ))
     require("implementation/p1c10b/run_lab.py",(
-        "P1C10B_REUSED", # replaced below if stage audit wording changes
+        "REUSED_REQUEST_KEY_DIFFERENT_TARGET_FORBIDDEN",
         "REPLACEMENT_APP_WORKER_HAS_NEW_REAL_PID",
         "NEW_PID_HTTP_RETRY_RETURNS_ORIGINAL_200_RESULT",
         "WRONG_HTTP_BEARER_OR_KEY_DENIED",
@@ -129,8 +129,8 @@ def audit():
     ))
     require("implementation/p1c10b/README.md",(
         "Idempotency-Key",
-        "not a production", # case-insensitive guard replaced below
-        "not a real distributed",
+        "not a production authenticated HTTP ingress",
+        "not a distributed SQLAlchemy SAVEPOINT",
         "nine authoritative production gates remain OPEN",
         "V1.0 NO-GO",
     ))
