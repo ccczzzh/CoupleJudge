@@ -44,9 +44,16 @@ def audit():
     original_script=(ROOT/"backend/scripts/baseline_existing_db.py").read_text(encoding="utf-8")
     tree=ast.parse(original_script)
     statements=list(tree.body)
-    if isinstance(statements[0],ast.Expr):
+    if (statements and isinstance(statements[0],ast.Expr)
+        and isinstance(statements[0].value,ast.Constant)
+        and isinstance(statements[0].value.value,str)):
         statements.pop(0)
-    if (not isinstance(statements[0],ast.ImportFrom)
+    # Python legally requires __future__ imports before the security gate.
+    while (statements and isinstance(statements[0],ast.ImportFrom)
+           and statements[0].module=="__future__"):
+        statements.pop(0)
+    if (len(statements)<2
+        or not isinstance(statements[0],ast.ImportFrom)
         or statements[0].module!="p1c_gate"
         or not isinstance(statements[1],ast.Expr)):
         raise Refused("ACTUAL_ORIGINAL_BASELINE_ENTRYPOINT_NOT_GUARDED")
