@@ -1,6 +1,7 @@
 """R19 synthetic SQLite backup/restore negative tests. NO original project DB."""
 from __future__ import annotations
 import json
+from contextlib import closing
 import os
 from pathlib import Path
 import sqlite3
@@ -182,18 +183,20 @@ class R19Contracts(unittest.TestCase):
         self.denied(lambda:create_backup(self.root),
                     "R19_UNFINISHED_BACKUP_REQUIRES_MANUAL_REVIEW")
     def test_reject_broken_foreign_key(self):
-        with sqlite3.connect(self.source) as db:
+        with closing(sqlite3.connect(self.source)) as db:
             db.execute("PRAGMA foreign_keys=OFF")
             db.execute("INSERT INTO couples(id,user_id,value) VALUES(999,999,'synthetic_bad')")
+            db.commit()
         self.denied(lambda:inspect_sqlite(self.root,self.source),
                     "R19_SQLITE_FOREIGN_KEY_FAILURE")
     def test_reject_wrong_schema(self):
-        with sqlite3.connect(self.source) as db:
+        with closing(sqlite3.connect(self.source)) as db:
             db.execute("CREATE TABLE synthetic_unexpected(id INTEGER)")
+            db.commit()
         self.denied(lambda:inspect_sqlite(self.root,self.source),
                     "R19_SYNTHETIC_SCHEMA_MISMATCH")
     def test_no_real_user_data_fixture(self):
-        with sqlite3.connect(self.source) as db:
+        with closing(sqlite3.connect(self.source)) as db:
             contents=[row[0] for row in db.execute("SELECT value FROM users")]
         self.assertTrue(all(x.startswith(MAGIC) for x in contents))
     def test_source_symlink_refused_if_available(self):
