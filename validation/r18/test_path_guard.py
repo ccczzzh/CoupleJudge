@@ -64,7 +64,7 @@ class R18PathUnit(unittest.TestCase):
 
     def test_parent_file_not_directory(self):
         self.denied(lambda: self.gate.inspect(self.file / "child"),
-                    "R18_MISSING_OR_UNREADABLE_COMPONENT")
+                    "R18_PARENT_NOT_DIRECTORY")
 
     def test_directory_not_regular_file(self):
         self.denied(lambda: self.gate.inspect(self.root / "safe"),
