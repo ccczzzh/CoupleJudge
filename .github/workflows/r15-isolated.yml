@@ -1,0 +1,33 @@
+name: R15 Offline Evidence Gate (no production access)
+
+on:
+  push:
+    branches:
+      - validation/r15-worker-lifecycle-isolated
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-r15-contract:
+    name: Offline R15 evidence and protected-source review
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout read-only branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run offline contract regressions (no app import, no DB)
+        run: python -m unittest discover -s validation/r15 -p "test_review.py" -v
+      - name: Verify synthetic evidence and pinned Main source delta
+        run: python validation/r15/review.py
