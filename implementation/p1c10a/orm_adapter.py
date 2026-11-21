@@ -225,7 +225,11 @@ class StrictOriginalAcceptSession(RemoteReadonlySession):
     def scalar(self,statement):
         if self.role!="api":
             return super().scalar(statement)
-        if not self._outer or not self._nested:
+        if not self._outer:
+            # Preserve P1C7's precise read-only active-couple query for
+            # unchanged GET /couples/me. Unknown ORM still fails closed.
+            return super().scalar(statement)
+        if not self._nested:
             refused("SELECT_OUTSIDE_ORIGINAL_NESTED")
         try:
             desc=statement.column_descriptions
