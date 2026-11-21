@@ -30,7 +30,7 @@ if spec is None or spec.loader is None:
     raise RuntimeError("P1C9A_MISSING_PINNED_P1C8_TEST_RUNNER")
 lab=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lab)
-from native_transport import request, endpoint_for
+from native_transport import PeerError, request, endpoint_for
 from windows_process import start_as
 
 TOKEN_A="A"*43
@@ -167,6 +167,9 @@ def scenario(ids,crash):
         ):
             yes(label,before[key] is True)
         status=lab.lab.check_supervisor(root,"status")
+        actual_service_pid=status.get("test_service_pid")
+        yes("NATIVE_SERVICE_ACTUAL_PID_ATTESTED",
+            type(actual_service_pid) is int and actual_service_pid>1)
         yes("ONLY_ONE_TEST_INVITE_REVOKED",
             status["test_invite_counts"]=={"pending":2,"revoked":1})
         counts=request(endpoint_for(root),{"op":"p1c9a_grant_status"})
@@ -177,11 +180,40 @@ def scenario(ids,crash):
             counts["value"]["pending"]==0)
 
         if crash:
+            # A Linux sudo launcher may exit before its real nobody child
+            # dies. Attest service-owned PID and executable BEFORE killing,
+            # then ensure the actual DB service is absent (not only sudo).
+            if sys.platform.startswith("linux"):
+                proc=Path("/proc")/str(actual_service_pid)
+                yes("ACTUAL_SERVICE_EXECUTABLE_AND_UID_VERIFIED",
+                    proc.is_dir() and
+                    proc.stat().st_uid==ids.account_ids["service"] and
+                    str(root/"service_server.py").encode() in
+                    (proc/"cmdline").read_bytes())
             service.kill()
             yes("SERVICE_KILLED_WITH_UNUSED_GRANT",
                 service.wait(8) is not None)
             service.close()
             service=None
+            if sys.platform.startswith("linux"):
+                proc=Path("/proc")/str(actual_service_pid)
+                if proc.is_dir():
+                    # The recorded PID was kernel-verified above and is
+                    # confined to this disposable CI-owned service.
+                    if str(root/"service_server.py").encode() in (proc/"cmdline").read_bytes():
+                        subprocess.run(["sudo","-n","kill","-KILL",
+                                        str(actual_service_pid)],
+                                       capture_output=True,timeout=5,
+                                       check=False)
+            gone=False
+            for _ in range(12):
+                try:
+                    request(endpoint_for(root),{"op":"status"},timeout=.5)
+                except (OSError,ValueError,PeerError):
+                    gone=True
+                    break
+                time.sleep(.12)
+            yes("ACTUAL_OS_DB_SERVICE_UNREACHABLE",gone)
             (root/"signals"/"p1c9a.fence.json").write_text(
                 '{"kind":"crash"}',encoding="utf8")
             after=read_marker(root,"p1c9a.after.json",actor)
