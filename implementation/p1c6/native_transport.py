@@ -195,7 +195,7 @@ def _parse(raw):
     try:packet=json.loads(raw.decode("utf8"))
     except (ValueError,UnicodeError) as exc:
         raise PeerError("INVALID_JSON") from exc
-    if (type(packet) is not dict or not set(packet).issubset({"op","role","sql","digest","user_id"})
+    if (type(packet) is not dict or not set(packet).issubset({"op","role","sql","digest","user_id","auth_digest"})
         or type(packet.get("op")) is not str or len(packet)>3):
         raise PeerError("INVALID_PACKET")
     return packet
@@ -295,6 +295,8 @@ class ServerTransport:
         k.WriteFile.restype=wintypes.BOOL
         k.DisconnectNamedPipe.argtypes=(wintypes.HANDLE,)
         k.DisconnectNamedPipe.restype=wintypes.BOOL
+        k.FlushFileBuffers.argtypes=(wintypes.HANDLE,)
+        k.FlushFileBuffers.restype=wintypes.BOOL
         k.CloseHandle.argtypes=(wintypes.HANDLE,)
         k.CloseHandle.restype=wintypes.BOOL
         handle=k.CreateNamedPipeW(
@@ -318,6 +320,10 @@ class ServerTransport:
             except (PeerError,ValueError,TypeError,RuntimeError) as exc:
                 value={"ok":False,"error":str(exc)[:100]}
             _response_send_windows(k,handle,value)
+            # Windows can discard unread bytes on DisconnectNamedPipe.
+            # Flush the response before closing even for denied requests.
+            if not k.FlushFileBuffers(handle):
+                raise PeerError("WINDOWS_PIPE_RESPONSE_FLUSH_FAILED")
         finally:
             k.DisconnectNamedPipe(handle)
             k.CloseHandle(handle)
