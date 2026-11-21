@@ -7,6 +7,7 @@ from __future__ import annotations
 from pathlib import Path
 import sys
 import unittest
+import importlib.util
 from uuid import UUID
 
 HERE = Path(__file__).resolve().parent
@@ -15,6 +16,17 @@ sys.path.insert(0, str(ROOT / "backend"))
 sys.path.insert(0, str(ROOT / "implementation" / "p1c6"))
 sys.path.insert(0, str(ROOT / "implementation" / "p1c7"))
 sys.path.insert(0, str(HERE))
+
+# CI unit tests run outside the disposable actor root, so the P1C-7
+# renamed alias does not exist as a file here. Load the exact pinned
+# read-only adapter under the same alias without modifying either module.
+source = ROOT / "implementation" / "p1c7" / "orm_adapter.py"
+spec = importlib.util.spec_from_file_location("p1c7_orm_adapter", source)
+if spec is None or spec.loader is None:
+    raise RuntimeError("P1C8_MISSING_PINNED_READONLY_ADAPTER")
+p1c7 = importlib.util.module_from_spec(spec)
+sys.modules["p1c7_orm_adapter"] = p1c7
+spec.loader.exec_module(p1c7)
 
 from sqlalchemy import select
 from app.models import CoupleInvite, Couple, User
