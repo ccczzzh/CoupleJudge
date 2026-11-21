@@ -175,8 +175,21 @@ class RemoteInviteRevokeSession(RemoteReadonlySession):
             # transported. The service, not this process, derives user_id.
             "auth_digest": self._auth_digest,
         }
-        result = self._request(packet)
-        if result != "REVOKED":
+        # Retain the typed service refusal code in disposable CI events.
+        # Never return backend internals to the HTTP client or print tokens.
+        try:
+            from p1c7_orm_adapter import request, endpoint_for, PeerError
+            response = request(endpoint_for(self.root), packet, timeout=5)
+        except (PeerError, OSError, ValueError) as exc:
+            self.events.append("p1c8c-write-transport-unavailable")
+            raise HTTPException(status_code=503,
+                                detail="独立数据库服务不可用") from exc
+        if response.get("ok") is not True:
+            self.events.append("p1c8c-write-refused:" +
+                               str(response.get("error", "unknown"))[:90])
+            raise HTTPException(status_code=503,
+                                detail="数据库服务拒绝操作")
+        if response.get("value") != "REVOKED":
             raise HTTPException(status_code=503, detail="事务提交状态异常")
         self.events.append("p1c8-service-atomic-commit")
 
