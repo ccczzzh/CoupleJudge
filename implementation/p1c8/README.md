@@ -49,10 +49,10 @@ read-only original FastAPI/auth compatibility slice. The selected operation is
    LOCKOUT, retains successful commit, denies writes after restart.
 8. Windows SID/Named Pipe and Ubuntu UID/SO_PEERCRED integration, plus P1C-7,
    P1C-6, P1C-1 and P1B regression suites.
-9. Source audit finds exactly eight new isolated P1C-8 files; Main SHA,
-   original service, production default-DENY and migrations are unchanged.
+9. Source audit finds exactly eight new isolated P1C-8 files plus a strictly\n   allowlisted Windows-only response-flush fix in P1C-6 native transport; Main SHA,
+   original business/auth service, production default-DENY and migrations are unchanged.
 
-CI: `.github/workflows/p1c8-isolated.yml`.
+CI: `.github/workflows/p1c8-isolated.yml`. A draft PR targets the isolated\nP1C-7 branch to expose both native OS matrix job results without merging.\nDuring P1C-8B Windows verification, an intermittent legacy P1C-6\n`WINDOWS_PIPE_RESPONSE_DENIED` failure was traced to immediate pipe disconnect\nfollowing the service reply. The minimal P1C-6 native transport change adds\n`FlushFileBuffers(handle)` before disconnect. It is explicitly audited as an\nadditive-only six-line change. A new full dual-OS CI run must verify it.
 Standalone AST check:
 `python -m unittest discover -s implementation/p1c8 -p test_write_contract.py -v`.
 Native cross-account integration **must run only on ephemeral GitHub Actions**
