@@ -1,0 +1,39 @@
+name: R18 Windows symlink-junction-TOCTOU (synthetic files only)
+
+on:
+  push:
+    branches:
+      - validation/r18-windows-reparse-toctou
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  r18-reparse-and-race:
+    name: R18 real TEMP filesystem primitives (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    timeout-minutes: 10
+    env:
+      PYTHONNOUSERSITE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout pinned Main descendant in isolated branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Read-only six-entrypoint Git pin and protected-source audit
+        run: python -B validation/r18/source_audit.py
+      - name: Run synthetic path guard unit tests
+        run: python -m unittest discover -s validation/r18 -p test_path_guard.py -v
+      - name: Exercise real symlink, Windows junction, hardlink and race substitution in TEMP
+        run: python -B validation/r18/real_fs_probe.py
