@@ -19,8 +19,9 @@ import time
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"p1b4"))
+sys.path.insert(0,str(HERE.parent/"p1c2"))
 from native_ipc import NativeClient, NativeRefused, temp_root
-from maintenance_names import TARGET_NAME
+from maintenance_server import TARGET_NAME
 
 
 class TempRefused(RuntimeError):
