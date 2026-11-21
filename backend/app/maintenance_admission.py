@@ -51,6 +51,23 @@ def _release_to_coordinator(grant: AdmissionGrant) -> None:
     raise _unavailable()
 
 
+def _verify_with_coordinator(grant: AdmissionGrant) -> None:
+    """Only a separately authenticated coordinator may validate a live lease.
+
+    This function remains default-DENY. P1B-2's TEMP process harness
+    temporarily injects an isolated test broker; no production opt-in exists.
+    """
+    raise _unavailable()
+
+
+def _checkout_to_coordinator(grant: AdmissionGrant, record_id: str) -> None:
+    raise _unavailable()
+
+
+def _checkin_to_coordinator(grant: AdmissionGrant, record_id: str) -> None:
+    raise _unavailable()
+
+
 def _validate_grant(grant: AdmissionGrant, role: str) -> None:
     if (
         not isinstance(grant, AdmissionGrant)
@@ -72,6 +89,9 @@ def require_active_session_grant() -> AdmissionGrant:
     _validate_grant(grant, grant.role)
     if grant.role not in _VALID_ROLES:
         raise _unavailable()
+    # Structural grant fields are NOT sufficient for authorization.
+    # The broker must still confirm current lease / epoch on every use.
+    _verify_with_coordinator(grant)
     return grant
 
 
