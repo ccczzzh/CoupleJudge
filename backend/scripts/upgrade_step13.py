@@ -3,6 +3,10 @@
 Run inside backend/: python -m scripts.upgrade_step13
 Never deletes business data or connects to a cloud database.
 """
+# P1C-1: enforced at the ORIGINAL entrypoint before DB/FS/migration imports.
+from p1c_gate import require_entrypoint as _p1c_require_entrypoint
+_p1c_require_entrypoint("upgrade_step13")
+
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
