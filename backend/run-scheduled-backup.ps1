@@ -3,7 +3,10 @@ param(
     [switch]$Run
 )
 
+# P1C-1 ORIGINAL ENTRYPOINT: deny before config, DB, filesystem, or Uvicorn.
+# No bypass exists until independent OS-maintenance authorization is approved.
 $ErrorActionPreference = "Stop"
+throw "BTWN_P1C_ENTRYPOINT_DENIED_NO_APPROVED_COORDINATOR: scheduled_backup"
 
 if ($CheckOnly.IsPresent -eq $Run.IsPresent) {
     throw "Specify exactly one mode: -CheckOnly or -Run."
