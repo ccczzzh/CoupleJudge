@@ -189,9 +189,14 @@ def run():
                 for owner,ch in zip(owners,channels):
                     ch.send((broker,credentials[owner],str(dbpath),synthetic_token))
                 for owner,ch,p in zip(owners,channels,processes):
+                    if not ch.poll(15):
+                        raise RuntimeError("P1B2_CHILD_READY_TIMEOUT_"+owner)
+                    reply=ch.recv()
+                    if "fatal" in reply:
+                        raise RuntimeError("P1B2_CHILD_BOOT_FAIL_"+owner+":"+
+                                           reply["fatal"]+":"+reply.get("detail",""))
                     C.yes("CHILD_READY_"+owner,
-                          ch.poll(15) and (lambda x:x.get("ready")==owner and
-                                          x.get("pid")==p.pid)(ch.recv()))
+                          reply.get("ready")==owner and reply.get("pid")==p.pid)
                 C.yes("COORDINATOR_THREE_REGISTERED",
                       len(broker.snapshot()["registered"])==3)
                 def send(index,action):
