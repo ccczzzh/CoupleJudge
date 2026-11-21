@@ -122,9 +122,14 @@ def grant_context(grant: AdmissionGrant) -> Iterator[AdmissionGrant]:
     when a generator is resumed in a different FastAPI thread later.
     """
     _validate_grant(grant, grant.role)
-    if _CURRENT.get() is not None:
+    active = _CURRENT.get()
+    if active is not None and active != grant:
         raise _unavailable()
     _verify_with_coordinator(grant)
+    if active == grant:
+        # Same-lease re-entry during SQLAlchemy's call stack is safe.
+        yield grant
+        return
     marker = _CURRENT.set(grant)
     try:
         yield grant
