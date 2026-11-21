@@ -110,7 +110,11 @@ class Server:
         self.secret_registry={
             owner:(pid,secrets.token_hex(32)) for owner,pid in registry.items()
         }
-        self.broker=SupervisedBroker(self.root,self.secret_registry)
+        # P1B-3 broker itself is TEMP-only and requires a BTWN_P1B2_ name.
+        # Keep that guarantee intact inside this new BTWN_P1B4_ root.
+        self.broker_root=self.root/"BTWN_P1B2_native_broker"
+        self.broker_root.mkdir(mode=0o700)
+        self.broker=SupervisedBroker(self.broker_root,self.secret_registry)
         self.expected={owner:capture(pid) for owner,pid in registry.items()}
         self.family="AF_PIPE" if sys.platform=="win32" else "AF_UNIX"
         if self.family=="AF_UNIX" and not sys.platform.startswith("linux"):
