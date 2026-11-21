@@ -307,14 +307,18 @@ class DurableHttpAcceptService(OriginalMainAcceptService):
     def _recover_http(self,identity,pid,generation,packet):
         self._app_peer(identity,pid,generation)
         self._strict(packet,{"op","digest","auth_digest"})
-        target=_sha256_digest(packet["digest"],"P1C10B_RECOVER_TARGET")
+        # For replay, the packet digest is the ORIGINAL bearer digest,
+        # not an app-supplied target. Grant already pins the invite target.
+        # This enforces bearer/session binding with the existing 3-field
+        # native IPC protocol; wrong-bearer probes do not consume grants.
+        bearer=_sha256_digest(packet["digest"],"P1C10B_REPLAY_BEARER_DIGEST")
         token=_sha256_digest(packet["auth_digest"],"P1C10B_RECOVER_GRANT")
         key=_sha(token)
         grant=self._grants.get(key)
         if (grant is None or grant.get("http_kind")!="replay" or
                 grant.get("route")!="original_main" or
                 grant["pid"]!=pid or grant["generation"]!=generation or
-                grant["digest"]!=target or grant["op"]!=OP or
+                grant["auth_digest"]!=bearer or grant["op"]!=OP or
                 grant["used"] or time.monotonic()>=grant["expires"]):
             raise Refused("P1C10B_REPLAY_GRANT_INVALID_OR_EXPIRED")
         with closing(sqlite3.connect(self.db.as_uri()+"?mode=ro",
@@ -323,7 +327,7 @@ class DurableHttpAcceptService(OriginalMainAcceptService):
             if actor!=grant["actor"]:
                 raise Refused("P1C10B_REPLAY_AUTH_CHANGED")
             value=self._stored(
-                db,grant["http_request_hash"],target,actor,
+                db,grant["http_request_hash"],grant["digest"],actor,
                 grant["auth_digest"])
             if value is None:
                 raise Refused("P1C10B_NO_COMMITTED_REQUEST")
