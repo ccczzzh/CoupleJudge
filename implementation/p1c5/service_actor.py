@@ -23,12 +23,21 @@ def fixture_root(arg):
     path=Path(os.path.abspath(str(arg)))
     try:
         resolved=path.resolve(strict=True)
-        temporary=Path(tempfile.gettempdir()).resolve(strict=True)
+        allowed={Path(tempfile.gettempdir()).resolve(strict=True)}
+        # The different Windows logon accounts have different per-user TEMP
+        # paths. The *only* common root permitted is Windows system TEMP,
+        # and only on this exact ephemeral hosted test runner.
+        if (os.name=="nt" and
+            os.environ.get("GITHUB_ACTIONS")=="true" and
+            os.environ.get("GITHUB_REPOSITORY")=="ccczzzh/CoupleJudge" and
+            os.environ.get("RUNNER_OS")=="Windows"):
+            allowed.add((Path(os.environ.get("SystemRoot",r"C:\Windows"))/
+                         "Temp").resolve(strict=True))
         info=path.lstat()
     except (OSError,ValueError,RuntimeError) as exc:
         raise RuntimeError("P1C5_TEMP_ROOT_MISSING") from exc
     if (not path.name.startswith("BTWN_P1C5_")
-        or temporary not in resolved.parents or
+        or resolved.parent not in allowed or
         path.is_symlink() or not stat.S_ISDIR(info.st_mode)):
         raise RuntimeError("P1C5_TEMP_ROOT_ONLY")
     return path
