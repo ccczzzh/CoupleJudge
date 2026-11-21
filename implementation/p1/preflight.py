@@ -56,6 +56,7 @@ def load(path=DATA):
     return doc
 
 def validate(doc):
+    require(type(doc) is dict,"MANIFEST_IS_NOT_OBJECT")
     exact={
         "schema":"BTWN_P1_PRODUCTION_ENTRYPOINT_REVIEW_V1",
         "pinned_main":PIN,
