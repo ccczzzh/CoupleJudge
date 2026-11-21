@@ -2,7 +2,10 @@ param(
     [switch]$CheckOnly
 )
 
+# P1C-1 ORIGINAL ENTRYPOINT: deny before config, DB, filesystem, or Uvicorn.
+# No bypass exists until independent OS-maintenance authorization is approved.
 $ErrorActionPreference = "Stop"
+throw "BTWN_P1C_ENTRYPOINT_DENIED_NO_APPROVED_COORDINATOR: persistent_startup"
 
 $project = [System.IO.Path]::GetFullPath(
     (Join-Path $PSScriptRoot "..")
