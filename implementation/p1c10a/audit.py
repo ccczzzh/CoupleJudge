@@ -80,7 +80,7 @@ def audit():
         '"route"]="original_main"',
         "grant.get(\"route\")!=\"original_main\"",
         "P1C10A_VIEW_WORKER_SESSION_TARGET_NOT_AUTHORIZED",
-        "grant[\"auth_digest\"]!=bearer",
+        "authorized_bearer_digest",
         "P1C10A_OLD_UNRESERVED_ACCEPT_DENIED",
         'couple_id=grant["reserved_couple_id"]',
         "UPDATE couple_invites SET status='accepted'",
