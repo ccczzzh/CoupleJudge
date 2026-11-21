@@ -167,7 +167,7 @@ class _DisposableScopedReplay:
                     pass
                 # Never let the original route reinterpret the consumed
                 # invitation as a *new* request and accidentally write.
-                fail=b'{"detail":"独立数据库服务拒绝操作"}'
+                fail='{"detail":"独立数据库服务拒绝操作"}'.encode("utf8")
                 await send({
                     "type":"http.response.start","status":503,
                     "headers":[(b"content-type",b"application/json"),
