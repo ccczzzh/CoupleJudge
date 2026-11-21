@@ -66,7 +66,7 @@ def scenario(ids, crash):
         initial = lab.wait_ready(service, root)
         yes("SEPARATE_OS_SERVICE_ACTIVE",
             initial["mode"] == "OPEN"
-            and initial["test_invite_counts"] == {"pending": 2, "revoked": 0})
+            and initial["test_invite_counts"] == {"pending": 3, "revoked": 0})
         yes("NO_PRODUCTION_MIGRATION",
             initial["approved"] is False
             and initial["migration_authorized"] is False)
@@ -86,6 +86,12 @@ def scenario(ids, crash):
             before["non_owner"] == 403)
         yes("AUTHENTICATION_401",
             before["anonymous"] == before["unknown_token"] == 401)
+        yes("EXPIRED_AND_REVOKED_SESSIONS_DENIED",
+            before["expired_session"] == before["revoked_session"] == 401)
+        yes("SERVICE_REJECTS_APP_USER_ID_SPOOFING",
+            before["service_auth_rejects_9_spoofs"] is True)
+        yes("ORIGINAL_API_CONCURRENT_SINGLE_WINNER",
+            before["concurrent_single_commit"] is True)
         yes("REPLAY_REJECTED_400",
             before["duplicate"] == 400)
         yes("INJECTED_ERROR_503_ROLLBACK",
@@ -99,7 +105,7 @@ def scenario(ids, crash):
             and before["real_engine"] is False)
         current = lab.check_supervisor(root, "status")
         yes("SERVICE_COMMITTED_ONLY_ONE_INVITE",
-            current["test_invite_counts"] == {"pending": 1, "revoked": 1})
+            current["test_invite_counts"] == {"pending": 1, "revoked": 2})
 
         if crash:
             service.kill()
