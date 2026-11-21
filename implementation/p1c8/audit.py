@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MAIN_SHA = "527eb915b20258047a8a9d4bfec2f2ef3599db8d"
 P1C7_SHA = "70c7190bb35c8422737e32c9e86c1f4e857c98f1"
 EXPECTED = {
+    "implementation/p1c6/native_transport.py",
     ".github/workflows/p1c8-isolated.yml",
     "implementation/p1c8/README.md",
     "implementation/p1c8/audit.py",
@@ -52,6 +53,25 @@ def audit():
         if path.endswith(".py"):
             ast.parse((ROOT / path).read_text(encoding="utf8"),
                       filename=path)
+    # One historical P1C-6 Windows pipe regression is fixed in-place, but
+    # ONLY by appending these six carefully reviewed lines. No deletion of
+    # earlier identity, ACL, packet, error or service checks is permissible.
+    change = git("diff", "--unified=0", P1C7_SHA, "HEAD", "--",
+                 "implementation/p1c6/native_transport.py")
+    added = [line[1:].strip() for line in change.splitlines()
+             if line.startswith("+") and not line.startswith("+++")]
+    removed = [line for line in change.splitlines()
+               if line.startswith("-") and not line.startswith("---")]
+    expected_added = [
+        "k.FlushFileBuffers.argtypes=(wintypes.HANDLE,)",
+        "k.FlushFileBuffers.restype=wintypes.BOOL",
+        "# Windows can discard unread bytes on DisconnectNamedPipe.",
+        "# Flush the response before closing even for denied requests.",
+        'if not k.FlushFileBuffers(handle):',
+        'raise PeerError("WINDOWS_PIPE_RESPONSE_FLUSH_FAILED")',
+    ]
+    if removed or added != expected_added:
+        raise AuditDenied("P1C8_UNAUTHORIZED_NATIVE_TRANSPORT_CHANGE")
 
     original_route = (ROOT / "backend/app/api/couples.py").read_text(
         encoding="utf8")
@@ -84,7 +104,7 @@ def audit():
         if text not in adapter:
             raise AuditDenied("P1C8_ADAPTER_ALLOWLIST_REGRESSION:" + text)
 
-    print("P1C8_ISOLATED_DELTA=8/8_ALLOWED_NEW_FILES")
+    print("P1C8_ISOLATED_DELTA=8_NEW_FILES_1_NATIVE_RESPONSE_FLUSH_FIX")
     print("P1C8_PROTECTED_MAIN_SHA_UNCHANGED=TRUE")
     print("P1C8_ORIGINAL_ROUTE_AUTH_BUSINESS_SOURCE_MODIFIED=FALSE")
     print("P1C8_P1C7_SOURCE_MODIFIED=FALSE")
