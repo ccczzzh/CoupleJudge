@@ -195,7 +195,7 @@ def _parse(raw):
     try:packet=json.loads(raw.decode("utf8"))
     except (ValueError,UnicodeError) as exc:
         raise PeerError("INVALID_JSON") from exc
-    if (type(packet) is not dict or not set(packet).issubset({"op","role","sql","digest","user_id"})
+    if (type(packet) is not dict or not set(packet).issubset({"op","role","sql","digest","user_id","auth_digest"})
         or type(packet.get("op")) is not str or len(packet)>3):
         raise PeerError("INVALID_PACKET")
     return packet
