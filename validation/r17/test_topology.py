@@ -7,6 +7,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from sqlalchemy import text
+from sqlalchemy.exc import DBAPIError
 from inert_driver import DBAPI, InertOperationalError, METER
 from topology import Topology, Refused
 
@@ -83,8 +84,9 @@ class R17Contract(unittest.TestCase):
         with self.g.scope("api:1") as t:
             e=self.g.bind_engine()
             with e.connect() as cn:
-                with self.assertRaises(InertOperationalError):
+                with self.assertRaises(DBAPIError) as raised:
                     cn.execute(text("DELETE FROM users"))
+                self.assertIsInstance(raised.exception.orig,InertOperationalError)
         self.g.finish(t)
     def test_outstanding_pool_blocks_finish(self):
         self.g.register("api:1")
