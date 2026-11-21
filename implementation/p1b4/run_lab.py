@@ -48,7 +48,7 @@ def setup_temp_database(dbpath:Path,token:str):
         engine.dispose(close=True)
     return str(uid)
 
-def _readiness(proxy):
+def _readiness(native):
     snap=native.snapshot()
     if snap["mode"]!="OPEN" or snap["production_approved"] is not False:
         raise RuntimeError("P1B2_LAB_COORDINATOR_NOT_READY")
@@ -129,6 +129,25 @@ def worker(control,owner):
                         control.send({"action":"deny_new","denied":True})
                     else:
                         control.send({"action":"deny_new","denied":False})
+                elif command=="claim_false_pid":
+                    try:native.request("snapshot",pid=os.getpid()+1)
+                    except NativeRefused:
+                        control.send({"action":"claim_false_pid","denied":True})
+                    else:
+                        control.send({"action":"claim_false_pid","denied":False})
+                elif command=="claim_other_owner":
+                    other="api-worker-02" if owner!="api-worker-02" else "api-worker-01"
+                    try:native.request("snapshot",owner=other)
+                    except NativeRefused:
+                        control.send({"action":"claim_other_owner","denied":True})
+                    else:
+                        control.send({"action":"claim_other_owner","denied":False})
+                elif command=="fake_fence":
+                    try:native.request("fence")
+                    except NativeRefused:
+                        control.send({"action":"fake_fence","denied":True})
+                    else:
+                        control.send({"action":"fake_fence","denied":False})
                 elif command=="try_ack":
                     try:
                         native.ack()
@@ -267,6 +286,12 @@ def run():
                       normal["snapshot"]["os_generation_observed"]==3 and
                       normal["snapshot"]["kernel_target_process_generation_checked"] is True and
                       normal["snapshot"]["kernel_peer_os_identity_attested"] is True)
+                C.yes("SPOOFED_KERNEL_PID_CANNOT_AUTHORIZE",
+                      send(0,"claim_false_pid")["denied"] is True)
+                C.yes("CROSS_OWNER_LABEL_CANNOT_AUTHORIZE",
+                      send(0,"claim_other_owner")["denied"] is True)
+                C.yes("UNTRUSTED_RPC_FENCE_NOT_EXPOSED",
+                      send(0,"fake_fence")["denied"] is True)
                 other=send(1,"run")
                 C.yes("SECOND_REAL_WORKER_API_AND_AUTH",
                       other["api"]==200 and other["auth"]==200)
@@ -314,8 +339,9 @@ def run():
                       SupervisedBroker(str(root/"BTWN_P1B2_native_broker"),{
                           o:(p.pid,secrets.token_hex(32)) for o,p in zip(owners,processes)
                       }).snapshot()["mode"]=="LOCKOUT")
-                C.yes("PRODUCTION_IDENTITY_NOT_ATTESTED",
-                      snapshot()["kernel_peer_os_identity_attested"] is True)
+                C.yes("LAB_NATIVE_PEER_IDENTITY_NOT_RELEASE_AUTHORITY",
+                      snapshot()["kernel_peer_os_identity_attested"] is True and
+                      snapshot()["production_approved"] is False)
                 C.yes("NO_RELEASE_OR_MIGRATION_AUTHORITY",
                       snapshot()["release_enabled"] is False and
                       snapshot()["migration_authorized"] is False)
