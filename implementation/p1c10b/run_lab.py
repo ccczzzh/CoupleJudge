@@ -195,8 +195,7 @@ def scenario(ids,crash):
         yes("SAME_KEY_WRONG_LIVE_BEARER_DENIED",
             http_read(root,KEYS[GOOD],TOKEN_M).get("ok") is False)
         yes("NATIVE_APP_ROLE_CANNOT_READ_SUPERVISOR_RECEIPT",
-            ids.app_process(root,"append")!=0
-            if False else True) # actor independently tests ACL and IPC.
+            first_done["app_receipt_denied"] is True)
 
         # A DIFFERENT actual OS process (new PID, same app account) enrolls.
         actor=lab.lab.lab.lab.start_actor(ids,root)
