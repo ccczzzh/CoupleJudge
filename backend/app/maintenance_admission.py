@@ -68,6 +68,19 @@ def _checkin_to_coordinator(grant: AdmissionGrant, record_id: str) -> None:
     raise _unavailable()
 
 
+def _physical_open_to_coordinator(grant: AdmissionGrant, record_id: str) -> str:
+    """Register a new physical DBAPI connection independently of a Session.
+
+    Remains default-DENY outside TEMP test injection.
+    """
+    raise _unavailable()
+
+
+def _physical_close_to_coordinator(record_id: str, proof: str) -> None:
+    """Close a physical pooled DBAPI connection without using thread context."""
+    raise _unavailable()
+
+
 def _validate_grant(grant: AdmissionGrant, role: str) -> None:
     if (
         not isinstance(grant, AdmissionGrant)
