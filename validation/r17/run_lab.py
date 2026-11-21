@@ -171,13 +171,21 @@ def restart(C):
                 replacement.snapshot()["release_authorized"] is False)
 
 def main():
+    # Override any inherited URL BEFORE the pinned Main source can read it.
+    # The only permitted backend is our completely inert dialect.
+    previous=os.environ.get("COUPLEJUDGE_DATABASE_URL")
+    os.environ["COUPLEJUDGE_DATABASE_URL"]="r17inert://"
     c=Checks()
-    for name,func in (("NORMAL",normal),("RETAINED",retained),
-                      ("RAW_BYPASS",bypass),("UNKNOWN",unknown),
-                      ("RESTART",restart)):
-        before=len(c.labels)
-        func(c)
-        print("R17_SCENARIO_"+name+"="+str(len(c.labels)-before)+" PASS",flush=True)
+    try:
+        for name,func in (("NORMAL",normal),("RETAINED",retained),
+                          ("RAW_BYPASS",bypass),("UNKNOWN",unknown),
+                          ("RESTART",restart)):
+            before=len(c.labels)
+            func(c)
+            print("R17_SCENARIO_"+name+"="+str(len(c.labels)-before)+" PASS",flush=True)
+    finally:
+        if previous is None:os.environ.pop("COUPLEJUDGE_DATABASE_URL",None)
+        else:os.environ["COUPLEJUDGE_DATABASE_URL"]=previous
     print("R17_RUNTIME_CHECKS="+str(len(c.labels))+" PASSED="+str(len(c.labels))+" FAILED=0")
     print("R17_REAL_SQLALCHEMY_FRAMEWORK=TRUE")
     print("R17_REAL_DBAPI_OR_SQLITE_ACCESS=FALSE")
