@@ -193,6 +193,19 @@ if __name__ == "__main__":
     try:
         run()
     except Exception as exc:
+        # Cross-account Windows subprocesses do not inherit console output.
+        # Expose an error marker ONLY in this disposable CI signals folder,
+        # never inside the protected service vault or user data.
+        try:
+            import traceback
+            error = traceback.format_exc(limit=9)
+            path = ROOT / "signals" / "p1c8.error.txt"
+            with path.open("x", encoding="utf8") as stream:
+                stream.write(error[:3500])
+                stream.flush()
+                os.fsync(stream.fileno())
+        except (OSError, ValueError):
+            pass
         print("P1C8_APP_ACTOR_FAIL=" + str(exc)[:170], file=sys.stderr,
               flush=True)
         raise SystemExit(94)
