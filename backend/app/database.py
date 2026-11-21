@@ -54,6 +54,28 @@ def _session_factory():
 
     engine = create_engine(url, pool_pre_ping=True)
 
+    @event.listens_for(engine.pool, "connect")
+    def _p1b3_physical_dbapi_opened(dbapi_connection, connection_record):
+        # SQLAlchemy can keep a physical connection open after a Session ends.
+        # This record must survive until explicit pool disposal/driver close.
+        grant = admission.require_active_session_grant()
+        key = secrets.token_hex(24)
+        proof = admission._physical_open_to_coordinator(grant, key)
+        connection_record.info["p1b3_physical_id"] = key
+        connection_record.info["p1b3_physical_proof"] = proof
+
+    @event.listens_for(engine.pool, "close")
+    def _p1b3_physical_dbapi_closed(dbapi_connection, connection_record):
+        # This event may happen without any request ContextVar. Use the token
+        # registered on opening and never infer a new requester from the thread.
+        key = connection_record.info.get("p1b3_physical_id")
+        proof = connection_record.info.get("p1b3_physical_proof")
+        if not key or not proof:
+            raise admission._unavailable()
+        admission._physical_close_to_coordinator(key, proof)
+        connection_record.info.pop("p1b3_physical_id", None)
+        connection_record.info.pop("p1b3_physical_proof", None)
+
     @event.listens_for(engine.pool, "checkout")
     def _p1b_checkout_requires_active_lease(dbapi_connection, connection_record, proxy):
         # Connection identity is tracked independently of Engine caching.
