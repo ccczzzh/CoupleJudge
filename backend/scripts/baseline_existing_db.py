@@ -6,6 +6,10 @@ online SQLite backup, then records the Alembic revision marker.
 """
 from __future__ import annotations
 
+
+# P1C-1: enforced at the ORIGINAL entrypoint before DB/FS/migration imports.
+from p1c_gate import require_entrypoint as _p1c_require_entrypoint
+_p1c_require_entrypoint("baseline_existing_db")
 from datetime import datetime, timezone
 from contextlib import closing
 from pathlib import Path
