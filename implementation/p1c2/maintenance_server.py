@@ -12,6 +12,7 @@ NOT production authorization; NOT power-loss or TOCTOU proof.
 """
 from __future__ import annotations
 
+from contextlib import closing
 import hashlib
 import json
 import os
@@ -76,8 +77,8 @@ class MaintenanceServer(Server):
         return real
 
     def _integrity(self,source):
-        with sqlite3.connect(source.as_uri()+"?mode=ro",uri=True,
-                             timeout=3) as db:
+        with closing(sqlite3.connect(source.as_uri()+"?mode=ro",uri=True,
+                                        timeout=3)) as db:
             db.execute("PRAGMA query_only=ON")
             verdict=db.execute("PRAGMA integrity_check").fetchone()[0]
             if verdict!="ok":
@@ -121,12 +122,13 @@ class MaintenanceServer(Server):
         fd=os.open(partial,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
         os.close(fd)
         try:
-            with sqlite3.connect(src.as_uri()+"?mode=ro",uri=True,timeout=3) as read:
-                with sqlite3.connect(str(partial),timeout=3) as write:
+            with closing(sqlite3.connect(src.as_uri()+"?mode=ro",uri=True,timeout=3)) as read:
+                with closing(sqlite3.connect(str(partial),timeout=3)) as write:
                     read.backup(write,pages=0)
+                    write.commit()
             # _integrity is deliberately name-strict. Verify the backup by
             # immutable schema and data checks through a read-only SQLite URI.
-            with sqlite3.connect(partial.as_uri()+"?mode=ro",uri=True,timeout=3) as verify:
+            with closing(sqlite3.connect(partial.as_uri()+"?mode=ro",uri=True,timeout=3)) as verify:
                 if verify.execute("PRAGMA integrity_check").fetchone()[0]!="ok":
                     raise NativeRefused("BACKUP_INTEGRITY_FAILURE")
                 rows=verify.execute("SELECT count(*) FROM events").fetchone()[0]
