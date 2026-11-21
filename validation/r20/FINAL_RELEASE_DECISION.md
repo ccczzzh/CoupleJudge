@@ -32,7 +32,7 @@
 ## 三、R20 审查程序与防误判措施
 
 - `evidence_manifest.json`：记录五次受验证的 GitHub Actions Run ID、完整 SHA、闸口名称与来源分类。
-- `decision.py`：严格核对 9 个闸口 OPEN、13 项生产权限/真实性 False 标识、Main/G01 固定基线及 Main 的 8 个迁移文件；对比 R15–R19 各提交和 R20 当前分支，确保差异只在验证文件夹。
+- `decision.py`：严格核对 9 个闸口 OPEN、11 项生产权限/真实性 False 标识、Main/G01 固定基线及 Main 的 8 个迁移文件；对比 R15–R19 各提交和 R20 当前分支，确保差异只在验证文件夹。
 - `remote_verify.py`：只读调用 GitHub Actions REST API，确认五次 Run 的原始提交、工作流、分支、`push` 事件、`SUCCESS` 与各自 **Windows+Ubuntu 两个成功 Job**。任何缺失、运行变更或权限不足均 FAIL_CLOSED。
 - `test_decision.py`：负向检查篡改 SHA、谎称 GO、丢失闸口、伪造 `0009` 审批、失去 OS 验证等情况。即使所有历史合成测试成功，也**不得**返回 GO。
 - GitHub Actions：Python 3.11 标准库、Windows/Linux 双 Runner；仅读取 GitHub 历史、仓库固定提交，不运行原始备份、应用、数据库、迁移或 G01；在 Runner 的临时目录生成审查决定文件。
