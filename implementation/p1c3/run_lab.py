@@ -202,7 +202,7 @@ def run():
             check("ORIGINAL_BASELINE_PROCESS_ZERO_EXIT",
                   maintenance.exitcode==0)
             check("API_CLEAN_STOP",
-                  child_action(0,"stop")["value"]["stopped"] is True)
+                  child_action(0,"stop").get("stopped") is True)
             api.join(timeout=7)
             check("API_PROCESS_CLEAN_EXIT",api.exitcode==0)
             check("NO_0009_OR_PRODUCTION_AUTHORITY",
