@@ -19,6 +19,9 @@ EXPECTED = {
     "implementation/p1c8/run_lab.py",
     "implementation/p1c8/test_write_contract.py",
     "implementation/p1c8/test_service_auth.py",
+    "implementation/p1c8/P1C8D_ACCEPTANCE.md",
+    "implementation/p1c8/P1C8D_RISK_REGISTER.md",
+    "implementation/p1c8/P1C8D_NEXT_STAGE_GATES.md",
 }
 
 
@@ -119,7 +122,46 @@ def audit():
             or 'actor = _uuid(packet.get("user_id"))' in server):
         raise AuditDenied("P1C8C_UNTRUSTED_APP_USER_ID_REINTRODUCED")
 
-    print("P1C8C_ISOLATED_DELTA=9_P1C8_FILES_1_STRICT_NATIVE_AUTH_DIGEST_AND_FLUSH_FIX")
+    # Stage D archives a fixed evidence baseline rather than claiming
+    # production-readiness from a synthetic CI run. All links and explicit
+    # denial decisions are required on both operating systems.
+    document_contract = {
+        "P1C8D_ACCEPTANCE.md": (
+            "44936492312",
+            "85a50f92127b46c3eb3528fe667777fd64e291be",
+            "136944129506", "136944129898",
+            "10/10 PASS", "20/20 PASS", "22/22 PASS", "23/23 PASS",
+            "19/19 PASS", "41/41 PASS",
+            "P1C8_ISOLATED_ACCEPTANCE=PASS",
+            "P1C8_PRODUCTION_APPROVAL=DENIED",
+            "P1C8_PR8_MERGE=BLOCKED",
+            "P1C8_RELEASE_GATES_OPEN=9",
+            "P1C8_V1_0=NO-GO",
+        ),
+        "P1C8D_RISK_REGISTER.md": (
+            "R-01", "R-02", "R-03", "R-04", "R-05", "R-06",
+            "R-07", "R-08", "R-09", "R-10", "R-11",
+            "unassigned", "bearer-equivalent", "NO-GO",
+            "P1C8_RELEASE_GATES_OPEN=9",
+        ),
+        "P1C8D_NEXT_STAGE_GATES.md": (
+            "proposed", "not authorize", "P1C8_PR8_MERGE=BLOCKED",
+            "P1C8_PRODUCTION_APPROVAL=DENIED",
+            "P1C8_RELEASE_GATES_OPEN=9",
+            "P1C8_V1_0=NO-GO",
+            "Official P1C-9 scope",
+        ),
+    }
+    for filename, required in document_contract.items():
+        report = (ROOT / "implementation/p1c8" / filename).read_text(
+            encoding="utf8")
+        for marker in required:
+            if marker not in report:
+                raise AuditDenied("P1C8D_EVIDENCE_OR_NO_GO_MISSING:"
+                                  + filename + ":" + marker)
+
+    print("P1C8D_THREE_SIGNOFF_DOCS_SOURCE_AUDITED=PASS")
+    print("P1C8D_ISOLATED_DELTA=12_P1C8_FILES_1_STRICT_NATIVE_IPC_FIX")
     print("P1C8_PROTECTED_MAIN_SHA_UNCHANGED=TRUE")
     print("P1C8_ORIGINAL_ROUTE_AUTH_BUSINESS_SOURCE_MODIFIED=FALSE")
     print("P1C8_P1C7_SOURCE_MODIFIED=FALSE")
