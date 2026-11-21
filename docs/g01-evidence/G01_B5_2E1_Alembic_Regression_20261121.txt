@@ -1,0 +1,19 @@
+G01_B52D_PREFLIGHT_PASS: pinned source and disabled CLI/public migration
+G01_B52D_SCOPE: exclusive NEW synthetic temporary SQLite files ONLY
+PASS: D01_ACTUAL_ALEMBIC_DELETE
+PASS: D02_ACTUAL_ALEMBIC_WAL
+PASS: D03_ROLLBACK_FIRST_DDL
+PASS: D04_ROLLBACK_LATER_DDL
+PASS: D05_ROLLBACK_BACKFILL
+PASS: D06_ROLLBACK_ALEMBIC_STAMP
+PASS: D07_DUPLICATE_OLD_MEMBER
+PASS: D08_FLAG_CONFLICT
+PASS: D09_MISSING_USER
+PASS: D10_WRITER_LOCK
+PASS: D11_BACKUP_RESTORE_DELETE
+PASS: D12_BACKUP_RESTORE_WAL
+PASS: D13_REPEAT_REFUSED
+PASS: D14_PARTIAL_SCHEMA_REFUSED
+PASS: D15_WRONG_VERSION_REFUSED
+G01_B52E1_D_REPORT_JSON={"elapsed_seconds": 3.454, "environment": "new synthetic file SQLite ONLY, test code owns all targets", "not_proven": ["production launcher", "normal Alembic env.py or alembic CLI", "real existing-database migration", "multi-process quiescence", "physical crash and power-loss recovery", "Windows handle-bound reparse / TOCTOU protection", "MySQL", "production backup/restore", "full ORM parity", "actual G01 router activation", "release approval"], "ordinary_cli": "DISABLED", "public_0009_upgrade": "DISABLED", "results": {"D01_ACTUAL_ALEMBIC_DELETE": {"elapsed_seconds": 0.25, "status": "PASS"}, "D02_ACTUAL_ALEMBIC_WAL": {"elapsed_seconds": 0.141, "status": "PASS"}, "D03_ROLLBACK_FIRST_DDL": {"elapsed_seconds": 0.234, "status": "PASS"}, "D04_ROLLBACK_LATER_DDL": {"elapsed_seconds": 0.266, "status": "PASS"}, "D05_ROLLBACK_BACKFILL": {"elapsed_seconds": 0.234, "status": "PASS"}, "D06_ROLLBACK_ALEMBIC_STAMP": {"elapsed_seconds": 0.25, "status": "PASS"}, "D07_DUPLICATE_OLD_MEMBER": {"elapsed_seconds": 0.235, "status": "PASS"}, "D08_FLAG_CONFLICT": {"elapsed_seconds": 0.203, "status": "PASS"}, "D09_MISSING_USER": {"elapsed_seconds": 0.187, "status": "PASS"}, "D10_WRITER_LOCK": {"elapsed_seconds": 0.391, "status": "PASS"}, "D11_BACKUP_RESTORE_DELETE": {"elapsed_seconds": 0.266, "status": "PASS"}, "D12_BACKUP_RESTORE_WAL": {"elapsed_seconds": 0.156, "status": "PASS"}, "D13_REPEAT_REFUSED": {"elapsed_seconds": 0.234, "status": "PASS"}, "D14_PARTIAL_SCHEMA_REFUSED": {"elapsed_seconds": 0.203, "status": "PASS"}, "D15_WRONG_VERSION_REFUSED": {"elapsed_seconds": 0.204, "status": "PASS"}}, "review_head": "7ba7ba7", "stage": "G01-B5.2E1 repaired constraint naming, controlled Alembic regression", "status": "PASS_SCOPED", "test_count": 15}
+G01_B52E1_D_PASS_SCOPED

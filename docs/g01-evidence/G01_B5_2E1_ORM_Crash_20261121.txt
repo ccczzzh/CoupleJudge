@@ -1,0 +1,13 @@
+G01_B52E1_PREFLIGHT_PASS: pinned clean branch; public 0009 and CLI disabled
+G01_B52E1_SCOPE: NEW synthetic temporary SQLite ONLY
+PASS: E01_FULL_CHAIN_REAL_0001_TO_0008
+PASS: E02_REAL_ORM_SCHEMA_AND_READONLY_QUERIES
+PASS: E03_ORM_SCHEMA_DRIFT_FAIL_CLOSED
+PASS: E04_CRASH_UNCOMMITTED_DDL_DELETE
+PASS: E05_CRASH_UNCOMMITTED_VERSION_DELETE
+PASS: E06_CRASH_UNCOMMITTED_VERSION_WAL
+PASS: E07_CRASH_AFTER_COMMIT_DELETE
+PASS: E08_CRASH_AFTER_COMMIT_WAL
+PASS: E09_OWN_SYNTHETIC_FILE_SUBSTITUTION_REFUSED
+G01_B52E1_REPORT_JSON={"cases": {"E01_FULL_CHAIN_REAL_0001_TO_0008": {"elapsed_seconds": 0.188, "status": "PASS"}, "E02_REAL_ORM_SCHEMA_AND_READONLY_QUERIES": {"elapsed_seconds": 0.296, "status": "PASS"}, "E03_ORM_SCHEMA_DRIFT_FAIL_CLOSED": {"elapsed_seconds": 0.219, "status": "PASS"}, "E04_CRASH_UNCOMMITTED_DDL_DELETE": {"elapsed_seconds": 0.953, "status": "PASS"}, "E05_CRASH_UNCOMMITTED_VERSION_DELETE": {"elapsed_seconds": 0.938, "status": "PASS"}, "E06_CRASH_UNCOMMITTED_VERSION_WAL": {"elapsed_seconds": 0.937, "status": "PASS"}, "E07_CRASH_AFTER_COMMIT_DELETE": {"elapsed_seconds": 0.985, "status": "PASS"}, "E08_CRASH_AFTER_COMMIT_WAL": {"elapsed_seconds": 0.906, "status": "PASS"}, "E09_OWN_SYNTHETIC_FILE_SUBSTITUTION_REFUSED": {"elapsed_seconds": 0.0, "status": "PASS"}}, "database_scope": "program-created exclusive files in disposable private temporary directory", "elapsed_seconds": 5.422, "not_proven": ["existing dev/production DB migration", "physical power loss / OS kernel crash", "Windows handle-bound reparse/TOCTOU protection", "multi-worker maintenance quiescence", "normal Alembic env.py or CLI", "MySQL compatibility", "production backup/restore", "all business ORM queries", "live route activation", "release approval"], "ordinary_cli": "DISABLED", "public_0009_upgrade": "DISABLED", "review_head": "7ba7ba7", "stage": "G01-B5.2E1 - corrected CHECK names, real ORM, synthetic process termination", "status": "PASS_SCOPED", "test_count": 9}
+G01_B52E1_PASS_SCOPED
