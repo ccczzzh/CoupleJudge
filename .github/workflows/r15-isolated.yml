@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   offline-r15-contract:
-    name: Offline R15 evidence and protected-source review
+    name: Offline R15 evidence and OS subprocess probe
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -31,3 +31,5 @@ jobs:
         run: python -m unittest discover -s validation/r15 -p "test_review.py" -v
       - name: Verify synthetic evidence and pinned Main source delta
         run: python validation/r15/review.py
+      - name: Exercise independent OS subprocess identity consistency
+        run: python -B validation/r15/process_probe.py
