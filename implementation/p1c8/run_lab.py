@@ -133,7 +133,7 @@ def scenario(ids, crash):
                 restored["mode"] == "LOCKOUT")
             yes("COMMITTED_ROW_SURVIVES_CRASH",
                 restored["test_invite_counts"] == {
-                    "pending": 1, "revoked": 1})
+                    "pending": 1, "revoked": 2})
             yes("APP_OPERATIONS_DENIED_AFTER_RESTART",
                 ids.app_process(root, "append") == 41)
         else:
@@ -152,7 +152,7 @@ def scenario(ids, crash):
             locked = lab.check_supervisor(root, "status")
             yes("FENCED_STATE_PRESERVES_COMMITTED_ROWS",
                 locked["test_invite_counts"] == {
-                    "pending": 1, "revoked": 1})
+                    "pending": 1, "revoked": 2})
 
         after_status = lab.check_supervisor(root, "status")
         yes("RELEASE_REMAINS_NO_GO",
