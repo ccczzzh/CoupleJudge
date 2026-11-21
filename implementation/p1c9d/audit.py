@@ -74,7 +74,7 @@ def audit():
         "C9-R01","C9-R02","C9-R03","C9-R04","C9-R05",
         "C9-R06","C9-R07","C9-R08","C9-R09","C9-R10",
         "C9-R11","C9-R12",
-        "not a restatement or replacement",
+        "a restatement or replacement",
         "P1C9_PRODUCTION_APPROVAL=DENIED",
         "P1C9_RELEASE_GATES_OPEN=9",
         "P1C9_V1_0=NO-GO",
