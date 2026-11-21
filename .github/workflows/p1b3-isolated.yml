@@ -1,0 +1,53 @@
+name: P1B-3 OS generation and physical pool drain (TEMP only)
+
+on:
+  push:
+    branches:
+      - implementation/p1b3-worker-generation-pool-drain
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-worker-generation:
+    name: P1B3 supervisor and real Main TEMP SQLite (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      PYTHONNOUSERSITE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      COUPLEJUDGE_DATABASE_URL: 'sqlite:///P1B3_MUST_NOT_APPEAR.sqlite3'
+    steps:
+      - name: Checkout isolated implementation branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Use Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install fixed FastAPI and SQLAlchemy only
+        run: python -m pip install --disable-pip-version-check --no-cache-dir SQLAlchemy==2.0.50 fastapi==0.128.2 starlette==0.50.0 httpx==0.28.1
+      - name: Check P1B1 real app default-deny regressions
+        run: python -m unittest discover -s implementation/p1b -p test_admission.py -v
+      - name: Check P1B2 broker regressions
+        run: python -m unittest discover -s implementation/p1b2 -p test_broker.py -v
+      - name: Check P1B3 OS generations and actual killed subprocess orphan lockout
+        run: python -m unittest discover -s implementation/p1b3 -p test_supervised.py -v
+      - name: Exercise actual Main API Auth SQLAlchemy pooled connections with three TEMP workers
+        run: python -B implementation/p1b3/run_lab.py
+      - name: Verify protected Main and staging-only source difference
+        run: python -B implementation/p1b3/audit.py
+      - name: Verify no test DB in repository
+        shell: python
+        run: |
+          from pathlib import Path
+          assert not list(Path('.').rglob('P1B3_MUST_NOT_APPEAR.sqlite3'))
+          assert not list(Path('.').rglob('ONLY_SYNTHETIC.sqlite3'))
+          print('P1B3_USER_OR_REPO_DB_ACCESS=FALSE')
