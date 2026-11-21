@@ -134,7 +134,7 @@ class MaintenanceServer(Server):
                 rows=verify.execute("SELECT count(*) FROM events").fetchone()[0]
                 if rows!=proof["rows"]:
                     raise NativeRefused("BACKUP_ROW_COUNT_CHANGED")
-            with partial.open("rb") as fp:
+            with partial.open("r+b") as fp:
                 os.fsync(fp.fileno())
             os.rename(partial,dest)
             self.backup_performed=True
