@@ -45,7 +45,15 @@ def run_native(argv,timeout=15):
     return r.stdout
 
 def root_fixture():
-    td=tempfile.TemporaryDirectory(prefix="BTWN_P1C5_")
+    # Use the system TEMP on ephemeral Windows runners so truly separate
+    # logon accounts can resolve the same directory. Never on a user PC.
+    shared=None
+    if (sys.platform=="win32" and
+        os.environ.get("GITHUB_ACTIONS")=="true" and
+        os.environ.get("GITHUB_REPOSITORY")=="ccczzzh/CoupleJudge" and
+        os.environ.get("RUNNER_OS")=="Windows"):
+        shared=str(Path(os.environ.get("SystemRoot",r"C:\Windows"))/"Temp")
+    td=tempfile.TemporaryDirectory(prefix="BTWN_P1C5_",dir=shared)
     root=Path(td.name)
     vault=root/"vault"
     vault.mkdir()
