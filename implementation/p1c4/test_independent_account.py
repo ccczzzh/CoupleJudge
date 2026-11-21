@@ -81,20 +81,18 @@ def _spawn_logon(username,password,public,protected):
     kernel.CloseHandle.restype=wintypes.BOOL
 
     code=(
-        "import os,sys;"
-        "pub,db=sys.argv[1:];"
-        "try:\\n"
-        " with open(pub,'rb') as f:f.read(1)\\n"
-        "except BaseException:sys.exit(82)\\n"
-        "try:\\n"
-        " h=os.open(db,os.O_RDWR)\\n"
-        "except PermissionError:sys.exit(77)\\n"
-        "except BaseException:sys.exit(83)\\n"
-        "else:\\n"
-        " os.close(h);sys.exit(84)\\n"
+        "import os,sys\n"
+        "pub,db=sys.argv[1:]\n"
+        "try:\n"
+        " with open(pub,'rb') as f:f.read(1)\n"
+        "except BaseException:sys.exit(82)\n"
+        "try:\n"
+        " h=os.open(db,os.O_RDWR)\n"
+        "except PermissionError:sys.exit(77)\n"
+        "except BaseException:sys.exit(83)\n"
+        "else:\n"
+        " os.close(h);sys.exit(84)\n"
     )
-    # Interpret escaped newline sequences as actual Python source lines.
-    code=code.replace("\\n","\n")
     command=subprocess.list2cmdline([sys.executable,"-B","-c",code,
                                      str(public),str(protected)])
     cmd_buffer=ctypes.create_unicode_buffer(command)
