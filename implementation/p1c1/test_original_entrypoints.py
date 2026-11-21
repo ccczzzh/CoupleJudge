@@ -73,6 +73,9 @@ class P1CActualOriginalEntrypoints(unittest.TestCase):
         # text on Ubuntu. Remove ONLY presentation formatting. The exact
         # denial content, process return code and no-I/O requirements remain.
         rendered=re.sub(r"\x1b\[[0-9;]*m","",cp.stdout+cp.stderr)
+        # PowerShell's native error formatter inserts a separate '|' gutter
+        # before the wrapped payload. Remove the presentation gutter only.
+        rendered=re.sub(r"\s*\|\s*"," ",rendered)
         rendered=re.sub(r"\s+"," ",rendered)
         self.assertIn(DENIAL+": "+label,rendered)
         self.assertFalse((self.root/"NEVER_CREATED.sqlite3").exists())
