@@ -244,8 +244,7 @@ def main_actor():
                 # secrets. The service refuses with a fixed public error.
                 probe=rpc({
                     "op":"p1c10a_view","digest":digest(GOOD),
-                    "auth_digest":grants[GOOD],
-                    "bearer_digest":digest(TOKEN_F)})
+                    "auth_digest":grants[GOOD]})
                 raise RuntimeError(
                     "P1C10A_ORIGINAL_MAIN_API_STATUS_"+
                     str(good.status_code)+":body="+good.text[:170]+
