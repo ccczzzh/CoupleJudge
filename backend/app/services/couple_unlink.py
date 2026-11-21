@@ -45,6 +45,7 @@ class UnlinkServiceResult:
     unlinked_at: datetime | None = None
     method: str | None = None
     replayed: bool = False
+    requester_is_me: bool | None = None  # Populated only by the authenticated pending reader.
 
 
 def _utc(now: datetime | None) -> datetime:
@@ -228,7 +229,8 @@ def read_pending_unlink_request(session: Session, *, actor: UUID,
         return None
     _verify_pending_members(session, ctx=ctx, row=row)
     return UnlinkServiceResult(status="pending", couple_id=ctx.couple_id,
-        request_id=row.request_id, expires_at=row.expires_at)
+        request_id=row.request_id, expires_at=row.expires_at,
+        requester_is_me=(row.requester_user_id == actor))
 
 
 def _finish_request(session: Session, *, row: CoupleUnlinkRequest,

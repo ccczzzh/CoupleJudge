@@ -25,7 +25,9 @@ from app.services.couple_access import (
     G01MembershipConflict, G01RelationshipUnavailable,
     lock_g01_sqlite_transaction,
 )
-from app.services.couple_unlink import G01Conflict, create_unlink_request
+from app.services.couple_unlink import (
+    G01Conflict, create_unlink_request, read_pending_unlink_request,
+)
 from app.services.g01_recent_auth import (
     exchange_g01_wechat_proof, require_g01_recent_auth,
 )
@@ -90,3 +92,42 @@ def create_unlink_request_http_draft(
         # Service validation errors are not permitted to echo an auth secret.
         raise HTTPException(status_code=400, detail="解绑申请参数无效") from exc
     return response
+
+
+@draft_router.get(
+    "/unlink/requests/pending", response_model=UnlinkRequestResult | None,
+)
+def get_pending_unlink_request_http_draft(
+    actor: UUID = Depends(get_current_user_id),
+    _bearer: str = Depends(require_bearer_token),
+    db: Session = Depends(get_db),
+) -> UnlinkRequestResult | None:
+    """Current couple's pending request only. Still NOT registered in app.main.
+
+    The authenticated Bearer resolves actor server-side. No client-supplied
+    couple/request ID or fresh WeChat code is needed for this read. The current
+    SQLite service contract requires a writer lock even for this lookup;
+    replace only after independently reviewing a read-only concurrency model.
+
+    A missing/expired request returns 200/null; an unlinked or inconsistent
+    membership returns 404 without revealing historical request identifiers.
+    """
+    try:
+        with db.begin():
+            lock_g01_sqlite_transaction(db)
+            pending = read_pending_unlink_request(db, actor=actor)
+            if pending is None:
+                return None
+            if (pending.status != "pending" or pending.request_id is None
+                    or pending.expires_at is None
+                    or type(pending.requester_is_me) is not bool):
+                raise RuntimeError("STOP: invalid G01 pending-read service result")
+            return UnlinkRequestResult(
+                request_id=pending.request_id,
+                status="pending",
+                expires_at=pending.expires_at,
+                requester_is_me=pending.requester_is_me,
+                can_respond=not pending.requester_is_me,
+            )
+    except (G01RelationshipUnavailable, G01MembershipConflict) as exc:
+        raise HTTPException(status_code=404, detail="当前情侣关系不存在") from exc
