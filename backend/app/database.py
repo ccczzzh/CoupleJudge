@@ -25,12 +25,23 @@ class _P1BGuardedSession(Session):
     """
 
     def __init__(self, *args, **kwargs):
-        admission.require_active_session_grant()
+        self._p1b2_grant = admission.require_active_session_grant()
         super().__init__(*args, **kwargs)
 
     def get_bind(self, *args, **kwargs):
-        admission.require_active_session_grant()
-        return super().get_bind(*args, **kwargs)
+        # Explicit Session-bound grant survives FastAPI thread hops.
+        with admission.grant_context(self._p1b2_grant):
+            return super().get_bind(*args, **kwargs)
+
+    def _connection_for_bind(self, *args, **kwargs):
+        # Pool checkout may happen in a thread different from dependency entry.
+        with admission.grant_context(self._p1b2_grant):
+            return super()._connection_for_bind(*args, **kwargs)
+
+    def close(self):
+        # Pool checkin is attributed to the lease stored on connection_record.
+        with admission.grant_context(self._p1b2_grant):
+            return super().close()
 
 
 @lru_cache(maxsize=1)
@@ -80,9 +91,15 @@ def _session_factory():
 
 
 def get_db():
-    # Hold a distinct business/API scope through Session.close(), including
-    # exceptional generator-finalization paths. The broker is not installed.
-    with admission.admitted_session("api"):
-        factory = _session_factory()
-        with factory() as session:
+    # FastAPI may resume a sync generator dependency in a different thread:
+    # the lease must live on the Session, not on a ContextVar Token spanning
+    # the yield boundary. The short-lived context is set/reset in one thread.
+    grant = admission.begin_session("api")
+    try:
+        with admission.grant_context(grant):
+            factory = _session_factory()
+            session = factory()
+        with session:
             yield session
+    finally:
+        admission.end_session(grant)
