@@ -210,7 +210,7 @@ def run():
                   "('UNENROLLED_WRITER_BYPASSED_LOCKOUT',));db.commit();db.close()")
             cp=subprocess.run([sys.executable,"-B","-c",code,str(target)],
                               capture_output=True,text=True,timeout=12,check=False)
-            with sqlite3.connect(target) as db:
+            with closing(sqlite3.connect(target)) as db:
                 count=db.execute("SELECT count(*) FROM events").fetchone()[0]
             yes("UNENROLLED_RAW_SQLITE_WRITER_BYPASS_PROVEN",
                 cp.returncode==0 and count==2 and
