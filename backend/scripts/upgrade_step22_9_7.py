@@ -1,4 +1,8 @@
 """Safe 0007 -> 0008 SQLite migration, preserving old data and taking a backup."""
+# P1C-1: enforced at ORIGINAL entrypoint before DB/FS/migration imports.
+from p1c_gate import require_entrypoint as _p1c_require_entrypoint
+_p1c_require_entrypoint("upgrade_step22_9_7")
+
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
