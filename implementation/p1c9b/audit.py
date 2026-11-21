@@ -102,8 +102,8 @@ def audit():
         "P1C9B_V1_0=NO-GO",
     ))
     check_source("implementation/p1c9b/README.md",(
-        "CLIENT-SIDE simulated loss",
-        "not a general exactly-once API contract",
+        "simulated lost client reply",
+        "a general exactly-once API contract",
         "All 9 production release gates remain OPEN",
         "V1.0=NO-GO",
     ))
