@@ -1,0 +1,36 @@
+name: R16 External Entry-Point Interlock Lab (no production operations)
+
+on:
+  push:
+    branches:
+      - validation/r16-external-entrypoint-interlocks
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  r16-synthetic-offline:
+    name: R16 synthetic guard + pinned source (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    timeout-minutes: 10
+    steps:
+      - name: Checkout isolated branch and pinned history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Python 3.11 only
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify pinned Main external source anchors and branch delta (READ ONLY)
+        run: python -B validation/r16/source_inventory.py
+      - name: Run TEMP-only coordinator unit tests
+        run: python -m unittest discover -s validation/r16 -p test_guard.py -v
+      - name: Run independent inert external entrypoint subprocess laboratory
+        run: python -B validation/r16/run_lab.py
