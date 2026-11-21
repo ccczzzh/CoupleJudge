@@ -1,0 +1,39 @@
+name: R19 Synthetic SQLite Backup Restore Crash Lab (no live data)
+
+on:
+  push:
+    branches:
+      - validation/r19-synthetic-backup-restore-durability
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  r19-temporary-sqlite-crash-rehearsal:
+    name: R19 SQLite synthetic backup/crash (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    timeout-minutes: 12
+    env:
+      PYTHONNOUSERSITE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout isolated branch and pinned Main Git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Python 3.11 standard library only
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify immutable Main backup and migration source anchors (read-only)
+        run: python -B validation/r19/source_audit.py
+      - name: Run synthetic SQLite backup and restore negative unit regressions
+        run: python -m unittest discover -s validation/r19 -p test_synthetic_backup.py -v
+      - name: Run actual synthetic backup restore subprocess crash and kill scenarios
+        run: python -B validation/r19/run_lab.py
