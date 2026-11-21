@@ -61,7 +61,7 @@ def audit():
         '"actor": actor',
         '"op": "couple.invite.revoke"',
         '"expires": now +',
-        '"used": True',
+        'grant["used"] = True',
         'self._consumed.add(token_hash)',
         'grant["pid"] != pid',
         'grant["generation"] != generation',
