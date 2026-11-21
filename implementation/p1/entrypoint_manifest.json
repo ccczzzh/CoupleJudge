@@ -1,0 +1,338 @@
+{
+  "schema": "BTWN_P1_PRODUCTION_ENTRYPOINT_REVIEW_V1",
+  "date": "2026-11-21",
+  "pinned_main": "527eb915b20258047a8a9d4bfec2f2ef3599db8d",
+  "pinned_g01_base": "990e74c417698ce2e8f616a88c51a94f881d805f",
+  "review_mode": "GIT_OBJECT_READ_ONLY",
+  "production_execution_authorized": false,
+  "g01_uncommitted_content_available": false,
+  "g01_0009_authorized": false,
+  "real_interlock_deployed": false,
+  "original_entrypoints_unchanged": true,
+  "release_status": "NO-GO",
+  "open_release_gates": 9,
+  "source_surfaces": [
+    {
+      "path": "backend/app/main.py",
+      "sha": "abb8f498700e862ca08ce3723af44380a9f2e981",
+      "anchors": [
+        "app.include_router(auth_router",
+        "@app.get(\"/health\""
+      ],
+      "kind": "ASGI_APP_PROCESS",
+      "critical": [
+        "real worker lifespan",
+        "multi-worker reloader",
+        "FENCE admission"
+      ],
+      "gate": [
+        1,
+        2
+      ]
+    },
+    {
+      "path": "backend/app/database.py",
+      "sha": "78f270b07d3e45aa616aeab1d1771ee4f6def4fd",
+      "anchors": [
+        "def _session_factory():",
+        "engine = create_engine(url, pool_pre_ping=True)",
+        "def get_db():"
+      ],
+      "kind": "BUSINESS_ENGINE_AND_API_SESSION",
+      "critical": [
+        "pool checkout/checkin",
+        "request lease",
+        "deny raw engine bypass"
+      ],
+      "gate": [
+        1,
+        2
+      ]
+    },
+    {
+      "path": "backend/app/dependencies.py",
+      "sha": "6cc5e8e88d775123de131ce6b627763729a6ff0e",
+      "anchors": [
+        "def get_current_user_id(",
+        "with factory() as db:"
+      ],
+      "kind": "INDEPENDENT_AUTH_SESSION",
+      "critical": [
+        "separate auth lease",
+        "no implicit business lease reuse"
+      ],
+      "gate": [
+        2,
+        3
+      ]
+    },
+    {
+      "path": "backend/backup-local-persistent.ps1",
+      "sha": "9fe7064b10b4fa5da85769f3b7ea58abf62adb8a",
+      "anchors": [
+        "src.backup(dst, pages=0)",
+        "os.rename(partial, final)"
+      ],
+      "kind": "DIRECT_ONLINE_BACKUP",
+      "critical": [
+        "enter maintenance gate BEFORE opening SQLite",
+        "handle-drain",
+        "durable intent and path anti-reparse"
+      ],
+      "gate": [
+        2,
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "path": "backend/run-scheduled-backup.ps1",
+      "sha": "fae2662319b85d89dc32f64d88936cc3260fa2fb",
+      "anchors": [
+        "& $backupScript -Backup",
+        "Assert-NotReparsePoint"
+      ],
+      "kind": "SCHEDULED_BACKUP",
+      "critical": [
+        "block scheduled bypass",
+        "fence admission",
+        "lock ownership"
+      ],
+      "gate": [
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "path": "backend/start-local-persistent.ps1",
+      "sha": "3b9d2d7acced13b340ad8fb9e1aebc0fead46d8a",
+      "anchors": [
+        "sqlite3.connect(uri, uri=True, timeout=10)",
+        "& $python -B -m uvicorn app.main:app"
+      ],
+      "kind": "PERSISTENT_STARTUP",
+      "critical": [
+        "pre-database admission",
+        "worker lifecycle registration",
+        "windowed shutdown"
+      ],
+      "gate": [
+        1,
+        4,
+        7
+      ]
+    },
+    {
+      "path": "backend/start-dev.ps1",
+      "sha": "c0ba2ffdb1cfbe6926b1151649405b0e75403afd",
+      "anchors": [
+        "--reload",
+        "uvicorn"
+      ],
+      "kind": "DEV_RELOAD_STARTUP",
+      "critical": [
+        "parent/reloader and child registrations",
+        "never infer production from synthetic PID"
+      ],
+      "gate": [
+        1,
+        2
+      ]
+    },
+    {
+      "path": "backend/Dockerfile",
+      "sha": "26439fee5287575a7aa1c8e896fc91a6b0b0f596",
+      "anchors": [
+        "CMD [\"sh\", \"-c\"",
+        "uvicorn"
+      ],
+      "kind": "CONTAINER_STARTUP",
+      "critical": [
+        "PID1/child identity",
+        "container startup interlock"
+      ],
+      "gate": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "path": "backend/migrations/env.py",
+      "sha": "1af2bcd60f25571cb9d56c7f7e4c5015e1cc3cf5",
+      "anchors": [
+        "def run_migrations_online()",
+        "context.run_migrations()"
+      ],
+      "kind": "ALEMBIC_SQLITE",
+      "critical": [
+        "guard BEFORE engine construction",
+        "online AND offline migrations",
+        "no release authorization"
+      ],
+      "gate": [
+        5,
+        9
+      ]
+    },
+    {
+      "path": "backend/migrations_mysql/env.py",
+      "sha": "1733c6a29a68cf0bf12ce71eb07945162c7f055a",
+      "anchors": [
+        "raise RuntimeError(",
+        "Database connections and migrations are not permitted."
+      ],
+      "kind": "ALEMBIC_MYSQL_RAISE_ONLY",
+      "critical": [
+        "retain raise-only",
+        "no mutable override"
+      ],
+      "gate": [
+        5,
+        9
+      ]
+    },
+    {
+      "path": "backend/scripts/init_local_db.py",
+      "sha": "98f62eaeb5ced74055ef4a892cd3e70256636d13",
+      "anchors": [
+        "Base.metadata.create_all(engine)",
+        "create_engine("
+      ],
+      "kind": "DATABASE_INITIALIZER",
+      "critical": [
+        "guard before file creation",
+        "deny unapproved initialization"
+      ],
+      "gate": [
+        5,
+        9
+      ]
+    },
+    {
+      "path": "backend/scripts/baseline_existing_db.py",
+      "sha": "f911b1cdf4df142328c8f3ee07c49297a7588a00",
+      "anchors": [
+        "create_engine(",
+        "sqlite3.connect("
+      ],
+      "kind": "DATABASE_BASELINER",
+      "critical": [
+        "no non-guarded read or write",
+        "read-only evidence first"
+      ],
+      "gate": [
+        5,
+        9
+      ]
+    },
+    {
+      "path": "backend/scripts/upgrade_step12.py",
+      "sha": "b926597a917df187736925d44c78c779892cfb49",
+      "anchors": [
+        "command.upgrade("
+      ],
+      "kind": "LEGACY_UPGRADE",
+      "critical": [
+        "never bypass Alembic interlock"
+      ],
+      "gate": [
+        5,
+        9
+      ]
+    },
+    {
+      "path": "backend/scripts/upgrade_step13.py",
+      "sha": "c6f9cbd8fc339101753ec5c2b47113d3490aaaa0",
+      "anchors": [
+        "command.upgrade("
+      ],
+      "kind": "LEGACY_UPGRADE",
+      "critical": [
+        "never bypass Alembic interlock"
+      ],
+      "gate": [
+        5,
+        9
+      ]
+    },
+    {
+      "path": "backend/scripts/upgrade_step14.py",
+      "sha": "44e6938fdf5b7a0a641f249fad803e468ca867af",
+      "anchors": [
+        "command.upgrade("
+      ],
+      "kind": "LEGACY_UPGRADE",
+      "critical": [
+        "never bypass Alembic interlock"
+      ],
+      "gate": [
+        5,
+        9
+      ]
+    },
+    {
+      "path": "backend/scripts/upgrade_step15.py",
+      "sha": "fb0eb0b54886cc7ec54d2af68a789ca31c777e92",
+      "anchors": [
+        "command.upgrade("
+      ],
+      "kind": "LEGACY_UPGRADE",
+      "critical": [
+        "never bypass Alembic interlock"
+      ],
+      "gate": [
+        5,
+        9
+      ]
+    },
+    {
+      "path": "backend/scripts/upgrade_step18.py",
+      "sha": "f0132aa22e78765b5355e461ea0d40065b9e7a78",
+      "anchors": [
+        "command.upgrade("
+      ],
+      "kind": "LEGACY_UPGRADE",
+      "critical": [
+        "never bypass Alembic interlock"
+      ],
+      "gate": [
+        5,
+        9
+      ]
+    },
+    {
+      "path": "backend/scripts/upgrade_step22_8.py",
+      "sha": "bceafd6cde45fc79bf2de06fcaa4afbe03c5bee2",
+      "anchors": [
+        "command.upgrade("
+      ],
+      "kind": "LEGACY_UPGRADE",
+      "critical": [
+        "never bypass Alembic interlock"
+      ],
+      "gate": [
+        5,
+        9
+      ]
+    },
+    {
+      "path": "backend/scripts/upgrade_step22_9_7.py",
+      "sha": "91f9672c92c0b0f38da33f82cb9388c1642a25c1",
+      "anchors": [
+        "command.upgrade("
+      ],
+      "kind": "LEGACY_UPGRADE",
+      "critical": [
+        "never bypass Alembic interlock"
+      ],
+      "gate": [
+        5,
+        9
+      ]
+    }
+  ],
+  "g01_0009_worktree_source_reviewed": false
+}
