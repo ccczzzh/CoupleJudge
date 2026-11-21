@@ -21,7 +21,9 @@ import time
 
 from p1c10a_base_server import (
     OriginalMainAcceptService, AtomicAcceptService, Refused, PeerError,
-    _sha, _sha256_digest, _authenticated_actor, OP, utcnow
+    _sha, _sha256_digest, _authenticated_actor, OP, utcnow,
+    REPLAY_SECONDS, FAIL_AFTER_INVITE, FAIL_AFTER_USER,
+    FAIL_AFTER_COUPLE,
 )
 
 SCHEMA=(
