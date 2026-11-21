@@ -45,7 +45,7 @@ def _match_couple(statement):
     desc=statement.column_descriptions
     if len(desc)!=1 or desc[0].get("entity") is not Couple:
         raise UnsupportedRemoteORM("UNSUPPORTED_API_ORM_ENTITY")
-    if not statement._limit_clause or statement._limit_clause.value!=1:
+    if statement._limit_clause is None or statement._limit_clause.value!=1:
         raise UnsupportedRemoteORM("COUPLE_QUERY_MUST_LIMIT_ONE")
     where=statement.whereclause
     if not isinstance(where,BooleanClauseList) or where.operator is not operators.and_:
