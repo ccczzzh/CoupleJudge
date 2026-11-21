@@ -58,7 +58,7 @@ class R17Contract(unittest.TestCase):
         self.denied(lambda:self.g.register("cli:rogue"),"UNKNOWN_WRITER_RECORDED")
         self.assertEqual(self.g.snapshot()["unknown"],["cli:rogue"])
     def test_unregistered_scope_denied(self):
-        self.denied(lambda:next(iter(self.g.scope("api:1"))),"WRITER_NOT_REGISTERED")
+        self.denied(lambda:self.g.scope("api:1").__enter__(),"WRITER_NOT_REGISTERED")
     def test_scope_creates_durable_lease(self):
         self.g.register("api:1")
         with self.g.scope("api:1") as t:
@@ -113,7 +113,7 @@ class R17Contract(unittest.TestCase):
         self.denied(self.g.fence,"ALREADY_FENCED")
     def test_fenced_scope_refused(self):
         self.both();self.g.fence()
-        self.denied(lambda:next(iter(self.g.scope("api:1"))),"NEW_LEASE_FENCED")
+        self.denied(lambda:self.g.scope("api:1").__enter__(),"NEW_LEASE_FENCED")
     def test_ack_before_fence_denied(self):
         self.both()
         self.denied(lambda:self.g.ack("api:1"),"FENCE_REQUIRED")
