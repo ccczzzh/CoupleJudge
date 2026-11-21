@@ -8,6 +8,7 @@ without instantiating the privileged OS-account transport in unit tests.
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 import sqlite3
 from pathlib import Path
 import sys
@@ -43,7 +44,7 @@ class AtomicServiceAuth(unittest.TestCase):
         ctx = tempfile.TemporaryDirectory(prefix="BTWN_P1C8C_UNIT_")
         self.addCleanup(ctx.cleanup)
         self.db = Path(ctx.name) / "DISPOSABLE_ONLY.sqlite3"
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db:
             db.execute("CREATE TABLE users (user_id TEXT PRIMARY KEY)")
             db.execute("CREATE TABLE auth_sessions ("
                        "token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL,"
@@ -65,6 +66,7 @@ class AtomicServiceAuth(unittest.TestCase):
                 (_sha(FAIL_CODE), INVITER, "pending"),
                 (_sha(RACE_CODE), INVITER, "pending"),
             ])
+            db.commit()
         # Skip privileged service initialization. Every mutation still runs
         # through the exact real P1C-8 AtomicInviteService.dispatch() code.
         service = AtomicInviteService.__new__(AtomicInviteService)
@@ -85,7 +87,7 @@ class AtomicServiceAuth(unittest.TestCase):
             generation)
 
     def status(self, code=RACE_CODE):
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db:
             return db.execute(
                 "SELECT status FROM couple_invites WHERE code_hash=?",
                 (_sha(code),)).fetchone()[0]
@@ -128,11 +130,12 @@ class AtomicServiceAuth(unittest.TestCase):
         self.assertEqual(self.status(), "pending")
 
     def test_08_session_for_nonexistent_user_denied(self):
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db:
             db.execute("INSERT INTO auth_sessions VALUES (?,?,?,NULL)", (
                 _sha("F" * 43),
                 "44444444-4444-4444-8444-444444444444",
                 "2099-01-01T00:00:00"))
+            db.commit()
         with self.assertRaisesRegex(Refused, "AUTH_SESSION_NOT_LIVE"):
             self.dispatch(self.packet(token="F" * 43))
         self.assertEqual(self.status(), "pending")
