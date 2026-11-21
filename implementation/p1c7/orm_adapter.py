@@ -20,7 +20,7 @@ from uuid import UUID
 
 from fastapi import HTTPException
 from sqlalchemy.sql import operators
-from sqlalchemy.sql.elements import BinaryExpression,BooleanClauseList
+from sqlalchemy.sql.elements import BinaryExpression,BooleanClauseList,Grouping
 from app import maintenance_admission as admission
 from app.models import AuthSession,User,Couple
 from native_transport import request,endpoint_for,PeerError
@@ -57,6 +57,10 @@ def _match_couple(statement):
     if status!="active":
         raise UnsupportedRemoteORM("COUPLE_STATUS_NOT_ACTIVE")
     clause=ands[1]
+    # SQLAlchemy 2.x groups OR under an enclosing AND with a Grouping
+    # node. Unwrap exactly one syntactic parenthesis, not arbitrary SQL.
+    if isinstance(clause,Grouping):
+        clause=clause.element
     if (not isinstance(clause,BooleanClauseList) or
         clause.operator is not operators.or_):
         raise UnsupportedRemoteORM("COUPLE_OR_REQUIRED")
