@@ -1,0 +1,74 @@
+name: P1C-9A trusted supervisor OS worker-bound single-use grant laboratory
+
+on:
+  push:
+    branches:
+      - implementation/p1c9a-worker-bound-single-use-grants
+  pull_request:
+    branches:
+      - implementation/p1c8-real-invite-revoke-atomic-ipc
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  os-worker-bound-grant:
+    name: P1C9A actual OS bound grant / rollback (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 34
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    env:
+      PYTHONNOUSERSITE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      COUPLEJUDGE_DATABASE_URL: 'sqlite:///P1C9A_FORBIDDEN_PRODUCTION.sqlite3'
+    steps:
+      - name: Checkout isolated P1C9A branch with no persisted auth
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Use pinned Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audited P1C8C Python compatibility packages
+        run: python -m pip install --disable-pip-version-check --no-cache-dir SQLAlchemy==2.0.50 fastapi==0.128.2 starlette==0.50.0 httpx==0.28.1
+      - name: P1C9A grant abuse, PID/generation and one-time policy unit tests
+        run: python -m unittest discover -s implementation/p1c9a -p test_grant_contract.py -v
+      - name: P1C9A actual OS-account supervisor grant issuance, app worker redemption and crash
+        run: python -B implementation/p1c9a/run_lab.py
+      - name: P1C8C original Main route, auth and single-row atomic IPC regression
+        run: python -B implementation/p1c8/run_lab.py
+      - name: P1C8C service-owned auth security unit regression
+        run: python -m unittest discover -s implementation/p1c8 -p test_service_auth.py -v
+      - name: P1C8 exact SQLAlchemy ORM denial regression
+        run: python -m unittest discover -s implementation/p1c8 -p test_write_contract.py -v
+      - name: P1C7 real Main read-only API regression
+        run: python -B implementation/p1c7/run_lab.py
+      - name: P1C6 real Windows SID and Linux UID/PID native transport regression
+        run: python -B implementation/p1c6/run_lab.py
+      - name: Preserve original external entrypoint default deny
+        run: python -m unittest discover -s implementation/p1c1 -p test_original_entrypoints.py -v
+      - name: Preserve original Main backend admission default deny
+        run: python -m unittest discover -s implementation/p1b -p test_admission.py -v
+      - name: Audit protected Main, pinned P1C8D, and only eight isolated additions
+        run: python -B implementation/p1c9a/audit.py
+      - name: Assert no synthetic or production SQLite artifact in repository checkout
+        shell: python
+        run: |
+          from pathlib import Path
+          forbidden = (
+              'P1C9A_FORBIDDEN_PRODUCTION.sqlite3',
+              'P1C8_MUST_NOT_CREATE.sqlite3',
+              'SERVICE_ONLY.sqlite3',
+              'P1C2_SYNTHETIC.sqlite3',
+          )
+          for name in forbidden:
+              assert not list(Path('.').rglob(name)), name
+          print('P1C9A_NO_PRODUCTION_DB_OR_MIGRATION=TRUE')
+          print('P1C9A_RELEASE_GATES_OPEN=9')
+          print('P1C9A_V1_0=NO-GO')
