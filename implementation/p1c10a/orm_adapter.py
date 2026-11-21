@@ -292,7 +292,7 @@ class StrictOriginalAcceptSession(RemoteReadonlySession):
         try:
             view=self._view
             clauses=list(getattr(statement,"_where_criteria",()))
-            if statement.table is CoupleInvite.__table__:
+            if statement.table.compare(CoupleInvite.__table__):
                 if self._staged:
                     refused("INVITE_UPDATE_OUT_OF_ORDER")
                 if len(clauses)!=3:
@@ -313,7 +313,7 @@ class StrictOriginalAcceptSession(RemoteReadonlySession):
                 self._staged.append("invite")
                 self.events.append("p1c10a-original-invite-conditional-update")
                 return SimpleNamespace(rowcount=1)
-            if statement.table is User.__table__:
+            if statement.table.compare(User.__table__):
                 if self._staged not in (["invite"],["invite","user"]):
                     refused("USER_CLAIM_OUT_OF_ORDER")
                 if len(clauses)!=2:
