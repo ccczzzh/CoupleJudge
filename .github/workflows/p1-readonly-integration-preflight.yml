@@ -1,0 +1,34 @@
+name: P1 read-only original-entrypoint integration preflight (NO-GO)
+
+on:
+  push:
+    branches:
+      - implementation/p1-readonly-integration-preflight
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  p1-source-only:
+    name: P1 read-only 19-entrypoint inventory (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout pinned Main descendant without token persistence
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fail-closed G01 and production-authority review regression tests
+        run: python -m unittest discover -s implementation/p1 -p test_preflight.py -v
+      - name: Read original 19 pinned source Git blobs and verify no Main delta
+        run: python -B implementation/p1/preflight.py
