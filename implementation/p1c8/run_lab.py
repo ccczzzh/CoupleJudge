@@ -13,6 +13,15 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+# Pin the import name "run_lab" to P1C-6's native OS-account helper.
+# P1C-7 imports from that exact module. Without preloading, Python would
+# recursively import this P1C-8 script as "run_lab" and fail before CI begins.
+P1C6 = ROOT / "implementation" / "p1c6"
+sys.path.insert(0, str(P1C6))
+import run_lab as p1c6_ci_support
+
+if Path(p1c6_ci_support.__file__).resolve() != (P1C6 / "run_lab.py").resolve():
+    raise RuntimeError("P1C8_WRONG_NATIVE_TEST_HELPER")
 P1C7 = ROOT / "implementation" / "p1c7"
 spec = importlib.util.spec_from_file_location("p1c7_ci_support", P1C7 / "run_lab.py")
 if spec is None or spec.loader is None:
