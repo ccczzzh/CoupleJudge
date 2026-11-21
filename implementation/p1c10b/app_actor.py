@@ -197,7 +197,8 @@ def actor():
         raise RuntimeError("P1C10B_DISPOSABLE_ACTOR_ONLY")
     recovery=(ROOT/"signals"/"p1c10b.first.done.json").is_file()
     codes=(GOOD,) if recovery else CODES
-    for code in codes:
+    enroll_codes=(GOOD,SPARE) if recovery else CODES
+    for code in enroll_codes:
         answer=rpc({"op":"p1c9c_enroll","digest":digest(code)})
         check("NATIVE_ENROLL_"+code,
               answer=={"ok":True,"value":"ENROLLED"})
