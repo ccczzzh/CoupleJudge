@@ -213,6 +213,8 @@ def actor():
             {"op":"sql","sql":"DELETE FROM couples"},
             {"op":"p1c10b_recover","digest":digest(TOKEN_F),
              "auth_digest":"f"*64},
+            {"op":"p1c10b_read","digest":digest(KEYS[GOOD]),
+             "auth_digest":digest(TOKEN_F)},
         ]
         check("NO_APP_SELF_ISSUE_OR_LEGACY_SQL",
               all(rpc(x).get("ok") is False for x in forbidden))
@@ -335,6 +337,7 @@ def actor():
                     "pid":os.getpid(),
                     "vault_denied":vault_denied,
                     "wrong_session_denied":True,
+                    "app_receipt_denied":True,
                 })
             else:
                 check("NEW_WORKER_ORIGINAL_AUTH_401",
