@@ -45,7 +45,19 @@ class AcceptanceContract(unittest.TestCase):
         service=real.AtomicAcceptService.__new__(real.AtomicAcceptService)
         service.__dict__.update(old.__dict__)
         self.s=service
+        # P1C9B's tiny unit fixture had no couples table (its native
+        # fixture did). Supply the exact P1C7 base fixture shape before
+        # applying the SAME P1C9C test-only upgrade used by native CI.
         with closing(sqlite3.connect(self.path,isolation_level=None)) as db:
+            db.execute(
+                "CREATE TABLE couples (couple_id TEXT PRIMARY KEY,"
+                "partner_a_id TEXT NOT NULL,partner_b_id TEXT NOT NULL,"
+                "status TEXT NOT NULL)")
+            db.execute(
+                "INSERT INTO couples VALUES (?,?,?,'active')",
+                ("33333333-3333-4333-8333-333333333333",
+                 "11111111-1111-4111-8111-111111111111",
+                 "22222222-2222-4222-8222-222222222222"))
             real.AtomicAcceptService._upgrade_fixture(db)
 
     def call(self,packet,identity=APP,pid=PID,generation=GEN):
