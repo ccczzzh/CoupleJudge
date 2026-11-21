@@ -64,10 +64,10 @@ def audit():
     removed = [line[1:].strip() for line in change.splitlines()
                if line.startswith("-") and not line.startswith("---")]
     expected_removed = [
-        'or not set(packet).issubset({"op","role","sql","digest","user_id"})'
+        'if (type(packet) is not dict or not set(packet).issubset({"op","role","sql","digest","user_id"})'
     ]
     expected_added = [
-        'or not set(packet).issubset({"op","role","sql","digest","user_id","auth_digest"})',
+        'if (type(packet) is not dict or not set(packet).issubset({"op","role","sql","digest","user_id","auth_digest"})',
         "k.FlushFileBuffers.argtypes=(wintypes.HANDLE,)",
         "k.FlushFileBuffers.restype=wintypes.BOOL",
         "# Windows can discard unread bytes on DisconnectNamedPipe.",
