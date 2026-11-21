@@ -95,6 +95,43 @@ def require_active_session_grant() -> AdmissionGrant:
     return grant
 
 
+def begin_session(role: str) -> AdmissionGrant:
+    """Open a standalone lease not bound to a particular thread's ContextVar.
+
+    FastAPI sync generator dependencies may enter and leave on different
+    threads. A lease is retained by the guarded Session object, not a
+    ContextVar token spanning its entire generator yield.
+    """
+    if role not in _VALID_ROLES:
+        raise _unavailable()
+    grant = _acquire_from_coordinator(role)
+    _validate_grant(grant, role)
+    return grant
+
+
+def end_session(grant: AdmissionGrant) -> None:
+    _validate_grant(grant, grant.role)
+    _release_to_coordinator(grant)
+
+
+@contextmanager
+def grant_context(grant: AdmissionGrant) -> Iterator[AdmissionGrant]:
+    """Activate a lease only for a single synchronous operation/call stack.
+
+    ContextVar.set/reset happen in the SAME executing thread/context, even
+    when a generator is resumed in a different FastAPI thread later.
+    """
+    _validate_grant(grant, grant.role)
+    if _CURRENT.get() is not None:
+        raise _unavailable()
+    _verify_with_coordinator(grant)
+    marker = _CURRENT.set(grant)
+    try:
+        yield grant
+    finally:
+        _CURRENT.reset(marker)
+
+
 @contextmanager
 def admitted_session(role: str) -> Iterator[AdmissionGrant]:
     """Separates API, auth and background scopes, holding lease through close.
