@@ -22,8 +22,15 @@ def _match_invite(statement):
         entities = statement.column_descriptions
         if len(entities) != 1 or entities[0].get("entity") is not CoupleInvite:
             raise UnsupportedRemoteORM("P1C8_UNEXPECTED_INVITE_ENTITY")
-        if getattr(statement, "_limit_clause", None) is not None:
-            raise UnsupportedRemoteORM("P1C8_UNEXPECTED_INVITE_LIMIT")
+        if (getattr(statement, "_limit_clause", None) is not None
+                or getattr(statement, "_offset_clause", None) is not None
+                or getattr(statement, "_distinct", False)
+                or getattr(statement, "_setup_joins", ())
+                or getattr(statement, "_order_by_clauses", ())
+                or getattr(statement, "_group_by_clauses", ())
+                or getattr(statement, "_having_criteria", ())
+                or getattr(statement, "_for_update_arg", None) is not None):
+            raise UnsupportedRemoteORM("P1C8_UNEXPECTED_INVITE_QUERY_SHAPE")
         value = _exact_equal(
             statement.whereclause, CoupleInvite.__table__.c.code_hash)
     except (AttributeError, TypeError, KeyError, ValueError) as exc:
