@@ -15,7 +15,7 @@ if len(secret)!=64 or any(ch not in "0123456789abcdef" for ch in secret):
 try:
     view=request(endpoint_for(root),{
         "op":"p1c10a_view","digest":sys.argv[2],
-        "auth_digest":secret,"bearer_digest":"a"*64,
+        "auth_digest":secret,
     },timeout=5)
     commit=request(endpoint_for(root),{
         "op":"p1c10a_commit","digest":sys.argv[2],
