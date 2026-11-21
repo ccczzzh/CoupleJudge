@@ -131,7 +131,9 @@ def _windows_other_account(root,db,public):
         or os.environ.get("RUNNER_OS")!="Windows"):
         raise RuntimeError("ALTERNATE_ACCOUNT_TEST_REQUIRES_EPHEMERAL_GITHUB_RUNNER")
     user="p1c4"+secrets.token_hex(4)
-    password=secrets.token_urlsafe(24)+"Ab1!"
+    # net.exe prompts interactively for passwords longer than 14 characters
+    # on some Windows runners. Use a randomized 12-character test-only secret.
+    password="Aa1!"+secrets.token_hex(4)
     created=False
     try:
         _run(["net","user",user,password,"/add","/active:yes"],timeout=20)
