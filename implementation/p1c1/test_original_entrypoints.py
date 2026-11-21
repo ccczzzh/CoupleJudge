@@ -148,7 +148,7 @@ class P1CActualOriginalEntrypoints(unittest.TestCase):
         # Unix GitHub Runner can directly run the original shell command.
         # Windows verifies the identical Python guard rather than
         # launching WSL/Docker or touching a running container.
-        if shutil.which("sh"):
+        if sys.platform != "win32" and shutil.which("sh"):
             self.refused(["sh","-c",cmd[2]],"container_startup")
         else:
             self.refused([sys.executable,"-B","-c",
