@@ -19,13 +19,17 @@ import ctypes
 import json
 import os
 from pathlib import Path
-import pwd as _pwd_if_posix
 import secrets
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+
+if sys.platform.startswith("linux"):
+    import pwd as _pwd_if_posix
+else:
+    _pwd_if_posix=None
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -55,7 +59,10 @@ class LinuxChild:
         except subprocess.TimeoutExpired:return None
     def kill(self):
         if self.poll() is None:
-            self.p.kill()
+            # sudo may be a supervisor for the real service child. Kill
+            # the dedicated test process group, not only the wrapper PID.
+            import signal
+            os.killpg(self.p.pid,signal.SIGKILL)
             self.p.wait(timeout=5)
     def close(self):pass
 
@@ -188,7 +195,8 @@ class Identities:
         p=subprocess.Popen(["sudo","-n","-u","nobody",*args],
                            stdin=subprocess.DEVNULL,
                            stdout=subprocess.DEVNULL,
-                           stderr=subprocess.DEVNULL)
+                           stderr=subprocess.DEVNULL,
+                           start_new_session=True)
         return LinuxChild(p)
 
     def app_process(self,root,op):
@@ -264,6 +272,14 @@ def scenario(ids,checks,forced_crash):
             checks.yes("SERVICE_FORCE_KILLED_WHILE_OPEN",
                        service.wait(5) is not None)
             service.close();service=None
+            if sys.platform.startswith("linux"):
+                import stat
+                sock=root/"ipc"/"service.sock"
+                if not stat.S_ISSOCK(sock.lstat().st_mode):
+                    raise RuntimeError("P1C6_CRASH_RECOVERY_NOT_A_SOCKET")
+                # Explicit privileged TEMP-only stale socket cleanup.
+                # This is NOT automatic or production crash recovery.
+                command(["sudo","-n","rm","--",str(sock)])
             again=ids.start_service(root)
             service=again
             recovered=wait_ready(service,root)
