@@ -3,6 +3,10 @@
 Usage from backend/: python -m scripts.init_local_db
 This script never connects to Supabase/PostgreSQL or creates test users.
 """
+# P1C-1: enforced at the ORIGINAL entrypoint before DB/FS/migration imports.
+from p1c_gate import require_entrypoint as _p1c_require_entrypoint
+_p1c_require_entrypoint("init_local_db")
+
 from pathlib import Path
 from sqlalchemy import create_engine, event, inspect
 from app.models import Base  # Imports all model metadata.
