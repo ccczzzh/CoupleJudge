@@ -1,0 +1,160 @@
+{
+  "schema": "BTWN_R20_RELEASE_GATE_EVIDENCE_V1",
+  "repository": "ccczzzh/CoupleJudge",
+  "pinned_main": "527eb915b20258047a8a9d4bfec2f2ef3599db8d",
+  "g01_detached_base": "990e74c417698ce2e8f616a88c51a94f881d805f",
+  "review_date": "2026-11-21",
+  "review_scope": "READ_ONLY_PINNED_GIT_AND_GITHUB_ACTIONS; NO_G01_UNCOMMITTED_WORKTREE",
+  "r15_r19_verified_github_actions": [
+    {
+      "stage": "R15",
+      "run_id": 44906628728,
+      "head_sha": "0d2491389f904181fdbf21b60604e72cd85e126e",
+      "branch": "validation/r15-worker-lifecycle-isolated",
+      "workflow": ".github/workflows/r15-isolated.yml",
+      "claim": "Synthetic worker lifecycle and OS-subprocess consistency only"
+    },
+    {
+      "stage": "R16",
+      "run_id": 44907367557,
+      "head_sha": "58c9fb3c2c05f015fdf98d24d871dfad3482cdbb",
+      "branch": "validation/r16-external-entrypoint-interlocks",
+      "workflow": ".github/workflows/r16-isolated.yml",
+      "claim": "Inert external entrypoint interlock rehearsal only"
+    },
+    {
+      "stage": "R17",
+      "run_id": 44908225403,
+      "head_sha": "6f24087fd332e0b4f19876b068b89de1ab68f599",
+      "branch": "validation/r17-writer-connection-topology",
+      "workflow": ".github/workflows/r17-isolated.yml",
+      "claim": "Inert SQLAlchemy topology using pinned Main get_db and synthetic DBAPI only"
+    },
+    {
+      "stage": "R18",
+      "run_id": 44909697734,
+      "head_sha": "277becee24c5c57c002dafb171f8393dee1755ab",
+      "branch": "validation/r18-windows-reparse-toctou",
+      "workflow": ".github/workflows/r18-isolated.yml",
+      "claim": "Real GitHub-hosted Windows TEMP filesystem primitives; no production handle proof"
+    },
+    {
+      "stage": "R19",
+      "run_id": 44921869911,
+      "head_sha": "641617f36b56dcb3d3fab14de2f13fedc9838485",
+      "branch": "validation/r19-synthetic-backup-restore-durability",
+      "workflow": ".github/workflows/r19-isolated.yml",
+      "claim": "New synthetic SQLite backup/restore and subprocess kills; no physical power interruption"
+    }
+  ],
+  "r1_r14_historical": "User-supplied PowerShell logs/previous discussion only. Not independent GitHub R20 attestations.",
+  "r14_last_user_windows_log": {
+    "package_hashes": "29/29 MATCH",
+    "unit_tests": "48/48 PASS",
+    "unified_process_checks": "47/47 PASS",
+    "stage_checks": "18/18 PASS",
+    "main_g01_unchanged": "TRUE",
+    "g01_0009_disabled": "TRUE",
+    "source": "USER_SUBMITTED_LOG_NOT_REEXECUTED_IN_R20"
+  },
+  "pinned_main_migrations": [
+    "0001",
+    "0002",
+    "0003",
+    "0004",
+    "0005",
+    "0006",
+    "0007",
+    "0008"
+  ],
+  "pinned_main_public_0009_present": false,
+  "g01_uncommitted_0009_independently_inspected_in_r20": false,
+  "real_production_db_access": false,
+  "real_backup_restore_access": false,
+  "real_os_worker_owner_attested": false,
+  "real_external_interlock_deployed": false,
+  "real_windows_r2_r3_original_replay": false,
+  "real_powerloss_durability_proven": false,
+  "migration_authorized": false,
+  "release_authorized": false,
+  "unreviewed_g01_approved_for_execution": false,
+  "remaining_open_gates": 9,
+  "gates": [
+    {
+      "number": 1,
+      "id": "REAL_APP_WORKER_LIFECYCLE_NOT_INSTRUMENTED",
+      "status": "OPEN",
+      "release_blocking": true,
+      "production_proof_supplied": false,
+      "required_proof": "Deploy and independently observe real API/auth/background workers, including reloader, multi-instance lifecycle and OS-provenance after approved rollout"
+    },
+    {
+      "number": 2,
+      "id": "RUNTIME_ALL_WRITER_AND_DB_HANDLE_TOPOLOGY_NOT_ATTESTED",
+      "status": "OPEN",
+      "release_blocking": true,
+      "production_proof_supplied": false,
+      "required_proof": "Attest every runtime Engine/Pool/DBAPI and external writer through authorized topology capture; prove bypass attempts refused"
+    },
+    {
+      "number": 3,
+      "id": "INDEPENDENT_AUTH_SESSION_ADMISSION_NOT_IMPLEMENTED",
+      "status": "OPEN",
+      "release_blocking": true,
+      "production_proof_supplied": false,
+      "required_proof": "Implement and verify separate auth-session admissions and drain accounting against real application integration"
+    },
+    {
+      "number": 4,
+      "id": "PERSISTENT_STARTUP_AND_SCHEDULED_BACKUP_MAINTENANCE_INTERLOCK_NOT_IMPLEMENTED",
+      "status": "OPEN",
+      "release_blocking": true,
+      "production_proof_supplied": false,
+      "required_proof": "Install and prove hard interlocks at original persistent/startup and scheduled backup commands with owner crash recovery"
+    },
+    {
+      "number": 5,
+      "id": "CLI_AND_ALEMBIC_ENTRYPOINTS_NOT_INTERLOCKED",
+      "status": "OPEN",
+      "release_blocking": true,
+      "production_proof_supplied": false,
+      "required_proof": "Enforce maintenance admission directly in the real CLI/SQLite/MySQL Alembic/init/legacy upgrade launchers"
+    },
+    {
+      "number": 6,
+      "id": "G01_UNCOMMITTED_RUNTIME_CHANGES_NOT_APPROVED_FOR_EXECUTION",
+      "status": "OPEN",
+      "release_blocking": true,
+      "production_proof_supplied": false,
+      "required_proof": "Independent human review of 46 local G01 changed files and approval for isolated integration; do not execute unreviewed code"
+    },
+    {
+      "number": 7,
+      "id": "WINDOWS_R2_R3_SYMLINK_GATE_OPEN",
+      "status": "OPEN",
+      "release_blocking": true,
+      "production_proof_supplied": false,
+      "required_proof": "Replay exact R2/R3 original scenario on authorized Windows and prove native handle-anchored reparse/TOCTOU protections"
+    },
+    {
+      "number": 8,
+      "id": "BACKUP_RESTORE_AND_POWER_LOSS_DURABILITY_NOT_PROVEN",
+      "status": "OPEN",
+      "release_blocking": true,
+      "production_proof_supplied": false,
+      "required_proof": "Independent authorized real backup/restore dry-run and storage-level power-loss/durability assessment with recoverability"
+    },
+    {
+      "number": 9,
+      "id": "G01_0009_RAISE_ONLY_AND_RELEASE_NO_GO",
+      "status": "OPEN",
+      "release_blocking": true,
+      "production_proof_supplied": false,
+      "required_proof": "Review local public 0009 raise-only upgrade/downgrade and obtain explicit owner/approver release signoffs before any migration"
+    }
+  ],
+  "planning_estimate_pct": 82,
+  "planning_estimate_not_release_readiness": true,
+  "release_decision": "NO-GO",
+  "decision_reason": "Nine independent production release gates remain open; synthetic and hosted CI passes are not production authorization."
+}
