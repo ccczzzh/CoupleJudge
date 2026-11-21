@@ -124,7 +124,6 @@ class MaintenanceServer(Server):
             with sqlite3.connect(src.as_uri()+"?mode=ro",uri=True,timeout=3) as read:
                 with sqlite3.connect(str(partial),timeout=3) as write:
                     read.backup(write,pages=0)
-            copied=self._integrity(partial) if False else None
             # _integrity is deliberately name-strict. Verify the backup by
             # immutable schema and data checks through a read-only SQLite URI.
             with sqlite3.connect(partial.as_uri()+"?mode=ro",uri=True,timeout=3) as verify:
