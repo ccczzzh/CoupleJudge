@@ -4,6 +4,10 @@ Run from backend/: python -m scripts.upgrade_step12
 Checks baseline, creates online backup, upgrades via Alembic, verifies records.
 Does not touch cloud/production databases, and does not delete data.
 """
+# P1C-1: enforced at the ORIGINAL entrypoint before DB/FS/migration imports.
+from p1c_gate import require_entrypoint as _p1c_require_entrypoint
+_p1c_require_entrypoint("upgrade_step12")
+
 from contextlib import closing
 from datetime import datetime, timezone
 import os
