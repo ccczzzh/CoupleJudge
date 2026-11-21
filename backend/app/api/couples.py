@@ -84,8 +84,6 @@ def my_couple(
         current = current_couple_for_read(db, actor)
     except (G01MembershipConflict, G01RelationshipUnavailable) as exc:
         raise HTTPException(status_code=404, detail="没有已绑定的情侣关系") from exc
-    if current.status != "active":
-        raise HTTPException(status_code=404, detail="没有已绑定的情侣关系")
     couple = db.get(Couple, current.couple_id)
     if couple is None:
         raise HTTPException(status_code=404, detail="没有已绑定的情侣关系")
