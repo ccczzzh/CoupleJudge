@@ -46,6 +46,7 @@ FAIL_AFTER_USER = "FGHJKLMNPQRS"
 FAIL_AFTER_COUPLE = "GHJKLMNPQRST"
 EXPIRED = "JKLMNPQRSTUV"
 SELF = "KLMNPQRSTUVW"
+SPARE = "LMNPQRSTUVWX"
 MALE = {"male", "m", "男", "男生", "男性"}
 FEMALE = {"female", "f", "女", "女生", "女性"}
 RECEIPT_SCHEMA = (
@@ -126,6 +127,7 @@ class AtomicAcceptService(DurableRevokeService):
                     (FAIL_AFTER_USER,INVITER_M),
                     (FAIL_AFTER_COUPLE,INVITER_M),
                     (EXPIRED,INVITER_M), (SELF,ACCEPTOR_F),
+                    (SPARE,INVITER_M),
                 ]
                 db.executemany(
                     "INSERT INTO couple_invites "
