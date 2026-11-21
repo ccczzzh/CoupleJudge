@@ -4,6 +4,10 @@ We deliberately do not reuse COUPLEJUDGE_DATABASE_URL: a production URL
 must never be used accidentally when running the Step 11 migration commands.
 A temporary SQLite target can be specified for testing via the path override.
 """
+# P1C-1: enforced at the ORIGINAL entrypoint before DB/FS/migration imports.
+from p1c_gate import require_entrypoint as _p1c_require_entrypoint
+_p1c_require_entrypoint("sqlite_alembic_env")
+
 from logging.config import fileConfig
 from pathlib import Path
 import os
