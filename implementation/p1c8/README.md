@@ -1,7 +1,21 @@
-# P1C-8C — Authenticated, service-owned single-row write (isolated laboratory)
+# P1C-8 — Isolated authenticated invite-revoke milestone (B/C/D)
 
 **P1C-8B** reached verified Windows and Ubuntu CI PASS in run
-`44935465172` (2026-11-21). **P1C-8C** builds on it without any deployment.
+`44935465172` (2026-11-21). **P1C-8C** passed both operating systems in
+[run 44936492312](https://github.com/ccczzzh/CoupleJudge/actions/runs/44936492312)
+on pinned commit `85a50f92127b46c3eb3528fe667777fd64e291be`.
+**P1C-8D** archives the evidence, residual risks and next-stage entry rules
+without deployment or relaxation of any production safety gate.
+
+### P1C-8D evidence handoff
+
+- [Formal isolated acceptance and evidence matrix](P1C8D_ACCEPTANCE.md)
+- [Open risk register with proposed closure proof](P1C8D_RISK_REGISTER.md)
+- [Next-stage entry and production NO-GO contract](P1C8D_NEXT_STAGE_GATES.md)
+
+**Stage outcome:** B/C technical isolated acceptance **PASS**. D archival
+requires a fresh two-OS CI pass at its own final commit before being marked
+complete. **Production remains NO-GO.**
 This remains a **synthetic temporary-lab implementation only**. P1C-8C cannot
 enable a production release, a production auth worker, or a SQLAlchemy gateway.
 
@@ -102,8 +116,10 @@ workstation**: it creates/removes real local test OS accounts. CI workflow:
   `implementation/p1c6/native_transport.py` is preserved and strictly
   allowlisted by `implementation/p1c8/audit.py`.
 
-**P1C-8C completes only if the new 10+20 unit tests, OS-native Windows/Ubuntu
-two-scenario integration and all previous regression suites succeed in a
-recorded CI run.** Until then it is an implementation under test.
+**B/C acceptance evidence:** 10+20 unit cases, Windows/Ubuntu OS-native
+FENCE and crash integration, and all previous regressions passed in run
+`44936492312`. That passing tested commit is separately identified above.
+The P1C-8D document-only commit must also pass its source audit and CI
+before archival closure; a previous green run does not validate a new SHA.
 
 **All nine production release gates OPEN. CoupleJudge V1.0 remains NO-GO.**
