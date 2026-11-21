@@ -101,7 +101,7 @@ def _review_only_upgrade_blueprint() -> None:
         sa.Column("couple_id", sa.Uuid(), sa.ForeignKey("couples.couple_id"), nullable=False),
         sa.Column("side", sa.String(1), nullable=False),
         sa.Column("created_at", sa.DateTime(), nullable=False),
-        sa.CheckConstraint("side IN ('A','B')", name="ck_current_membership_side"),
+        sa.CheckConstraint("side IN ('A','B')", name=op.f("ck_current_couple_memberships_ck_current_membership_side")),
         sa.UniqueConstraint("couple_id", "side", name="uq_current_membership_couple_side"),
     )
     op.create_index(
@@ -122,16 +122,16 @@ def _review_only_upgrade_blueprint() -> None:
         sa.Column("version", sa.Integer(), nullable=False),
         sa.CheckConstraint(
             "status IN ('pending','accepted','rejected','cancelled','expired','superseded')",
-            name="ck_unlink_request_status",
+            name=op.f("ck_couple_unlink_requests_ck_unlink_request_status"),
         ),
         sa.CheckConstraint(
             "(status = 'pending' AND pending_slot IS NOT NULL AND pending_slot = 1) OR "
             "(status <> 'pending' AND pending_slot IS NULL)",
-            name="ck_unlink_request_pending_slot",
+            name=op.f("ck_couple_unlink_requests_ck_unlink_request_pending_slot"),
         ),
-        sa.CheckConstraint("requester_user_id <> responder_user_id", name="ck_unlink_request_distinct_users"),
-        sa.CheckConstraint("expires_at > created_at", name="ck_unlink_request_expiry"),
-        sa.CheckConstraint("version >= 0", name="ck_unlink_request_version"),
+        sa.CheckConstraint("requester_user_id <> responder_user_id", name=op.f("ck_couple_unlink_requests_ck_unlink_request_distinct_users")),
+        sa.CheckConstraint("expires_at > created_at", name=op.f("ck_couple_unlink_requests_ck_unlink_request_expiry")),
+        sa.CheckConstraint("version >= 0", name=op.f("ck_couple_unlink_requests_ck_unlink_request_version")),
         sa.UniqueConstraint("couple_id", "pending_slot", name="uq_unlink_request_one_pending"),
     )
     op.create_index("ix_couple_unlink_requests_couple_id", "couple_unlink_requests", ["couple_id"])
@@ -147,7 +147,7 @@ def _review_only_upgrade_blueprint() -> None:
         sa.CheckConstraint(
             "event_type IN ('unlink_requested','unlink_accepted','unlink_rejected',"
             "'unlink_cancelled','unlink_expired','unlink_superseded','safety_exit')",
-            name="ck_couple_lifecycle_event_type",
+            name=op.f("ck_couple_lifecycle_events_ck_couple_lifecycle_event_type"),
         ),
     )
     op.create_index("ix_couple_lifecycle_events_couple_id", "couple_lifecycle_events", ["couple_id"])
@@ -169,7 +169,7 @@ def _review_only_upgrade_blueprint() -> None:
         ),
         sa.CheckConstraint(
             "operation IN ('create_request','respond','cancel','safety_exit')",
-            name="ck_couple_operation_idempotency_operation",
+            name=op.f("ck_couple_operation_idempotency_ck_couple_operation_idempotency_operation"),
         ),
     )
 
