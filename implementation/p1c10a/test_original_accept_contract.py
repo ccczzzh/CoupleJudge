@@ -9,6 +9,7 @@ from datetime import datetime
 from hashlib import sha256
 from pathlib import Path
 import sys
+import importlib.util
 import unittest
 from uuid import UUID
 
@@ -16,6 +17,16 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 sys.path.insert(0,str(ROOT/"backend"))
 sys.path.insert(0,str(HERE))
+# The actual native fixture stages this pinned module at the TEMP root.
+# Unit tests load the SAME unchanged P1C-7 file without creating OS users.
+sys.path.insert(0,str(ROOT/"implementation"/"p1c6"))
+base_spec=importlib.util.spec_from_file_location(
+    "p1c7_orm_adapter",ROOT/"implementation"/"p1c7"/"orm_adapter.py")
+if base_spec is None or base_spec.loader is None:
+    raise RuntimeError("P1C10A_PINNED_P1C7_ORM_ADAPTER_MISSING")
+base_adapter=importlib.util.module_from_spec(base_spec)
+sys.modules["p1c7_orm_adapter"]=base_adapter
+base_spec.loader.exec_module(base_adapter)
 from fastapi import HTTPException
 from sqlalchemy import select,update
 from app.models import Couple, CoupleInvite, User
