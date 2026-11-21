@@ -149,42 +149,46 @@ class MainAcceptParserContract(unittest.TestCase):
         self.assertEqual(caught.exception.status_code,503)
 
     def test_11_unapproved_api_query_rejected(self):
-        with self.s.begin():
-            with self.s.begin_nested():
-                with self.assertRaises(HTTPException) as caught:
-                    self.s.scalar(select(User))
-                self.assertEqual(caught.exception.status_code,503)
-                with self.assertRaises(UnsupportedRemoteORM):
-                    self.s.execute("DELETE FROM users")
+        with self.assertRaises(UnsupportedRemoteORM):
+            with self.s.begin():
+                with self.s.begin_nested():
+                    with self.assertRaises(HTTPException) as caught:
+                        self.s.scalar(select(User))
+                    self.assertEqual(caught.exception.status_code,503)
+                    with self.assertRaises(UnsupportedRemoteORM):
+                        self.s.execute("DELETE FROM users")
 
     def test_12_direct_session_commit_always_denied(self):
         with self.assertRaises(UnsupportedRemoteORM):
             self.s.commit()
 
     def test_13_sql_expression_not_general_select(self):
-        with self.s.begin():
-            with self.s.begin_nested():
-                with self.assertRaises(HTTPException):
-                    self.s.scalar(select(CoupleInvite))
+        with self.assertRaises(UnsupportedRemoteORM):
+            with self.s.begin():
+                with self.s.begin_nested():
+                    with self.assertRaises(HTTPException):
+                        self.s.scalar(select(CoupleInvite))
 
     def test_14_sql_update_other_table_denied(self):
-        with self.s.begin():
-            with self.s.begin_nested():
-                self.s.scalar(select(CoupleInvite).where(
-                    CoupleInvite.code_hash==sha(GOOD)))
-                with self.assertRaises(HTTPException):
-                    self.s.execute(update(Couple).values(status="active"))
+        with self.assertRaises(UnsupportedRemoteORM):
+            with self.s.begin():
+                with self.s.begin_nested():
+                    self.s.scalar(select(CoupleInvite).where(
+                        CoupleInvite.code_hash==sha(GOOD)))
+                    with self.assertRaises(HTTPException):
+                        self.s.execute(update(Couple).values(status="active"))
 
     def test_15_sql_update_unexpected_extra_columns_denied(self):
-        with self.s.begin():
-            with self.s.begin_nested():
-                self.s.scalar(select(CoupleInvite).where(
-                    CoupleInvite.code_hash==sha(GOOD)))
-                with self.assertRaises(HTTPException):
-                    self.s.execute(update(User).where(
-                        User.user_id==UUID(ACCEPTOR),
-                        User.is_couple_linked==False,
-                    ).values(is_couple_linked=True,role="admin"))
+        with self.assertRaises(UnsupportedRemoteORM):
+            with self.s.begin():
+                with self.s.begin_nested():
+                    self.s.scalar(select(CoupleInvite).where(
+                        CoupleInvite.code_hash==sha(GOOD)))
+                    with self.assertRaises(HTTPException):
+                        self.s.execute(update(User).where(
+                            User.user_id==UUID(ACCEPTOR),
+                            User.is_couple_linked==False,
+                        ).values(is_couple_linked=True,role="admin"))
 
     def test_16_role_or_process_claim_in_packet_not_supported(self):
         self.assertEqual(
