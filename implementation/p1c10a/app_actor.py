@@ -238,6 +238,17 @@ def main_actor():
             require("ORIGINAL_REQUEST_SCHEMA_EXTRA_FORBIDDEN",
                     extra.status_code==422)
 
+            # Test pre-COMMIT failures before linking GOOD's inviter;
+            # otherwise original eligibility legitimately rejects an
+            # already-linked inviter and faults cannot be reached.
+            faults={}
+            for code in (FAIL_AFTER_INVITE,FAIL_AFTER_USER,
+                         FAIL_AFTER_COUPLE):
+                result=accept(code)
+                faults[code]=result.status_code==503
+            require("THREE_ORIGINAL_ROUTE_PRECOMMIT_FAILURES",
+                    all(faults.values()))
+
             good=accept(GOOD)
             if good.status_code!=200:
                 # CI-only diagnostics: never print bearer, grant or session
@@ -267,14 +278,6 @@ def main_actor():
                     swapped.json().get("partner_b_id")==INVITER_F and
                     swapped.json().get("couple_id")==
                     handoff[SWAP]["reserved_couple_id"])
-
-            faults={}
-            for code in (FAIL_AFTER_INVITE,FAIL_AFTER_USER,
-                         FAIL_AFTER_COUPLE):
-                result=accept(code)
-                faults[code]=result.status_code==503
-            require("THREE_ORIGINAL_ROUTE_PRECOMMIT_FAILURES",
-                    all(faults.values()))
 
             # Two different original HTTP requests compete for one user;
             # no SQL is sent from app and server makes the final claim.
