@@ -48,7 +48,7 @@ def stage(root,ids):
     lab.stage(root,ids)
     # Pin the full unchanged C9C service for subclass inheritance.
     shutil.copyfile(root/"service_server.py",root/"p1c9c_base_server.py")
-    for name in ("service_server.py","orm_adapter.py","app_actor.py"):
+    for name in ("service_server.py","orm_adapter.py","app_actor.py","grant_probe.py"):
         shutil.copyfile(HERE/name,root/name)
         if sys.platform!="win32":
             os.chmod(root/name,0o644)
@@ -158,6 +158,8 @@ def scenario(ids,crash):
         before=read_marker(root,"p1c10a.before.json",actor)
         yes("ORIGINAL_FASTAPI_ACCEPT_ROUTE_ACTUALLY_RESPONDS_200",
             before["real_original_main_accept_status"]==200)
+        yes("OTHER_APP_PID_CANNOT_REDEEM_GRANT",
+            before["other_app_pid_cannot_redeem_grant"] is True)
         yes("UNCHANGED_ORIGINAL_BUSINESS_FUNCTION_EXECUTES",
             before["original_business_function_executed"] is True)
         yes("MAIN_AUTH_401_AND_EXTRA_BODY_422",
