@@ -93,10 +93,13 @@ def lookup_windows_sid(account):
     if sys.platform!="win32":raise PeerError("WINDOWS_ONLY")
     a=ctypes.WinDLL("advapi32",use_last_error=True)
     k=ctypes.WinDLL("kernel32",use_last_error=True)
+    # LookupAccountNameW has SEVEN arguments: system, account, SID,
+    # SID size, domain, domain size, SID type. Omission of the account
+    # argument would misinterpret a username as a server address.
     a.LookupAccountNameW.argtypes=(
-        wintypes.LPCWSTR,ctypes.c_void_p,ctypes.POINTER(wintypes.DWORD),
-        wintypes.LPWSTR,ctypes.POINTER(wintypes.DWORD),
-        ctypes.POINTER(wintypes.DWORD))
+        wintypes.LPCWSTR,wintypes.LPCWSTR,ctypes.c_void_p,
+        ctypes.POINTER(wintypes.DWORD),wintypes.LPWSTR,
+        ctypes.POINTER(wintypes.DWORD),ctypes.POINTER(wintypes.DWORD))
     a.LookupAccountNameW.restype=wintypes.BOOL
     a.ConvertSidToStringSidW.argtypes=(ctypes.c_void_p,ctypes.POINTER(wintypes.LPWSTR))
     a.ConvertSidToStringSidW.restype=wintypes.BOOL
