@@ -8,6 +8,7 @@ policy after LOCKOUT. This is a release BLOCKER, not a production success.
 """
 from __future__ import annotations
 
+from contextlib import closing
 import hashlib
 import multiprocessing as mp
 import os
@@ -88,7 +89,7 @@ def run():
     with tempfile.TemporaryDirectory(prefix="BTWN_P1B4_P1C2_") as temp:
         root=Path(temp)
         target=root/TARGET_NAME
-        with sqlite3.connect(target) as db:
+        with closing(sqlite3.connect(target)) as db:
             db.execute("CREATE TABLE events (id INTEGER PRIMARY KEY, note TEXT NOT NULL)")
             db.execute("INSERT INTO events(note) VALUES ('P1C2_TEST_ONLY')")
             db.commit()
@@ -197,7 +198,7 @@ def run():
             yes("ONE_TIME_BACKUP_REPLAY_DENIED",
                 not send(2,{"cmd":"request","op":"maintenance_backup",
                             "args":[str(target)]})["ok"])
-            with sqlite3.connect(copied) as restored:
+            with closing(sqlite3.connect(copied)) as restored:
                 yes("BACKUP_FIXTURE_STILL_HAS_ONE_ROW",
                     restored.execute("SELECT count(*) FROM events").fetchone()[0]==1)
 
@@ -214,7 +215,7 @@ def run():
             yes("UNENROLLED_RAW_SQLITE_WRITER_BYPASS_PROVEN",
                 cp.returncode==0 and count==2 and
                 boss("snapshot")["mode"]=="LOCKOUT")
-            with sqlite3.connect(copied) as db:
+            with closing(sqlite3.connect(copied)) as db:
                 yes("PRE_BYPASS_BACKUP_REMAINS_UNMODIFIED",
                     db.execute("SELECT count(*) FROM events").fetchone()[0]==1)
             yes("RELEASE_AND_MIGRATION_STILL_DENIED",
