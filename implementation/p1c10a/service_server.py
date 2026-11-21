@@ -45,15 +45,13 @@ class OriginalMainAcceptService(AtomicAcceptService):
 
     def _view(self,identity,pid,generation,packet):
         self._app_peer(identity,pid,generation)
-        self._strict(packet,{"op","digest","auth_digest","bearer_digest"})
+        self._strict(packet,{"op","digest","auth_digest"})
         digest=_sha256_digest(packet["digest"],"P1C10A_TARGET_REQUIRED")
         token=_sha256_digest(packet["auth_digest"],"P1C10A_GRANT_REQUIRED")
-        bearer=_sha256_digest(packet["bearer_digest"],"P1C10A_BEARER_REQUIRED")
         grant=self._grants.get(_sha(token))
         if (grant is None or grant.get("route")!="original_main" or
                 grant["pid"]!=pid or grant["generation"]!=generation or
                 grant["digest"]!=digest or grant["op"]!=OP or grant["used"] or
-                grant["auth_digest"]!=bearer or
                 time.monotonic()>=grant["expires"]):
             raise Refused("P1C10A_VIEW_WORKER_SESSION_TARGET_NOT_AUTHORIZED")
         with closing(sqlite3.connect(self.db.as_uri()+"?mode=ro",
@@ -89,6 +87,7 @@ class OriginalMainAcceptService(AtomicAcceptService):
         return {"ok":True,"value":{
             "actor":actor,
             "digest":digest,
+            "authorized_bearer_digest":grant["auth_digest"],
             "invite":{
                 "invite_id":str(uuid5(NAMESPACE_URL,"P1C10A:"+digest)),
                 "code_hash":digest,
