@@ -4,6 +4,7 @@ A database URL must be explicitly configured. App startup neither creates nor
 migrates schemas. WeChat authentication remains fail-closed until implemented.
 """
 import os
+import secrets
 from functools import lru_cache
 
 from fastapi import HTTPException
@@ -44,7 +45,24 @@ def _session_factory():
 
     @event.listens_for(engine.pool, "checkout")
     def _p1b_checkout_requires_active_lease(dbapi_connection, connection_record, proxy):
-        admission.require_active_session_grant()
+        # Connection identity is tracked independently of Engine caching.
+        # A grant is authenticated before any DBAPI connection is handed out.
+        grant = admission.require_active_session_grant()
+        record_id = connection_record.info.setdefault("p1b2_record_id",
+                                                       secrets.token_hex(24))
+        admission._checkout_to_coordinator(grant, record_id)
+        connection_record.info["p1b2_live_grant"] = grant
+
+    @event.listens_for(engine.pool, "checkin")
+    def _p1b_checkin_returns_the_original_lease(dbapi_connection, connection_record):
+        # Do not guess the owner from this thread's ContextVar: FastAPI may
+        # close the Session on a different worker thread than it opened it.
+        grant = connection_record.info.get("p1b2_live_grant")
+        record_id = connection_record.info.get("p1b2_record_id")
+        if grant is None or record_id is None:
+            raise admission._unavailable()
+        admission._checkin_to_coordinator(grant, record_id)
+        connection_record.info.pop("p1b2_live_grant", None)
 
     # SQLite disables foreign-key checks by default, unlike PostgreSQL.
     # Enforce them for the local development database as well.
