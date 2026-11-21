@@ -50,6 +50,7 @@ class MainAcceptParserContract(unittest.TestCase):
         self.s=s
         self.record={
             "actor":ACCEPTOR,"digest":sha(GOOD),
+            "authorized_bearer_digest":sha("K"*43),
             "invite":{
                 "invite_id":"99999999-9999-4999-8999-999999999999",
                 "code_hash":sha(GOOD),"inviter_user_id":INVITER,
