@@ -6,7 +6,7 @@ from pathlib import Path
 PINNED = "527eb915b20258047a8a9d4bfec2f2ef3599db8d"
 SOURCE = {
     "backend/backup-local-persistent.ps1":
-        ("9fe7064b10b4fa5da85769f3b7ea58abf62adb8a",("sqlite3.connect(", "source.backup(dst)")),
+        ("9fe7064b10b4fa5da85769f3b7ea58abf62adb8a",("sqlite3.connect(", "src.backup(dst")),
     "backend/run-scheduled-backup.ps1":
         ("fae2662319b85d89dc32f64d88936cc3260fa2fb",("$expectedBackupHash", "& $backupScript -Backup")),
     "backend/start-dev.ps1":
