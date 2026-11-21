@@ -3,7 +3,10 @@ param(
     [switch]$Backup
 )
 
+# P1C-1 ORIGINAL ENTRYPOINT: deny before config, DB, filesystem, or Uvicorn.
+# No bypass exists until independent OS-maintenance authorization is approved.
 $ErrorActionPreference = "Stop"
+throw "BTWN_P1C_ENTRYPOINT_DENIED_NO_APPROVED_COORDINATOR: backup_local_persistent"
 
 if ($CheckOnly.IsPresent -eq $Backup.IsPresent) {
     throw "Specify exactly one mode: -CheckOnly or -Backup."
