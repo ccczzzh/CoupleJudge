@@ -18,6 +18,7 @@ EXPECTED = {
     "implementation/p1c8/app_actor.py",
     "implementation/p1c8/run_lab.py",
     "implementation/p1c8/test_write_contract.py",
+    "implementation/p1c8/test_service_auth.py",
 }
 
 
@@ -100,11 +101,21 @@ def audit():
             raise AuditDenied("P1C8_SERVICE_ATOMICITY_REGRESSION:" + text)
     for text in ("NO_GENERIC_EXECUTE", "NO_GENERIC_ADD",
                  "NO_DIRECT_COMMIT", "NO_REMOTE_SAVEPOINTS",
-                 "revoke_invite_atomic", "P1C8_ONLY_PENDING_TO_REVOKED"):
+                 "revoke_invite_atomic", "P1C8_ONLY_PENDING_TO_REVOKED",
+                 "request_auth_digest = ContextVar",
+                 '"auth_digest": self._auth_digest'):
         if text not in adapter:
             raise AuditDenied("P1C8_ADAPTER_ALLOWLIST_REGRESSION:" + text)
+    for text in ('INNER JOIN users AS u', 'a.revoked_at IS NULL',
+                 'a.expires_at > ?', 'actor = _authenticated_actor(db, auth_digest)',
+                 '{"op", "digest", "auth_digest"}', "BEGIN IMMEDIATE"):
+        if text not in server:
+            raise AuditDenied("P1C8C_SERVICE_AUTH_PROVENANCE_REGRESSION:" + text)
+    if ('"user_id": self._staged["actor"]' in adapter
+            or 'actor = _uuid(packet.get("user_id"))' in server):
+        raise AuditDenied("P1C8C_UNTRUSTED_APP_USER_ID_REINTRODUCED")
 
-    print("P1C8_ISOLATED_DELTA=8_NEW_FILES_1_NATIVE_RESPONSE_FLUSH_FIX")
+    print("P1C8C_ISOLATED_DELTA=9_P1C8_FILES_1_NATIVE_RESPONSE_FLUSH_FIX")
     print("P1C8_PROTECTED_MAIN_SHA_UNCHANGED=TRUE")
     print("P1C8_ORIGINAL_ROUTE_AUTH_BUSINESS_SOURCE_MODIFIED=FALSE")
     print("P1C8_P1C7_SOURCE_MODIFIED=FALSE")
