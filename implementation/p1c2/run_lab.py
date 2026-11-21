@@ -186,15 +186,15 @@ def run():
             probe=send(2,{"cmd":"request","op":"maintenance_probe",
                           "args":[str(target)]})
             yes("AUTHORIZED_TEMP_READ_ONLY_PREFLIGHT",
-                probe["ok"] and probe["value"]["rows"]==1 and
-                probe["value"]["release_authorized"] is False)
+                probe["ok"] and probe["value"]["answer"]["rows"]==1 and
+                probe["value"]["answer"]["release_authorized"] is False)
             backup=send(2,{"cmd":"request","op":"maintenance_backup",
                            "args":[str(target)]})
             copied=root/BACKUP_NAME
             yes("AUTHORIZED_TEMP_BACKUP_VALIDATED",
                 backup["ok"] and copied.is_file() and
-                backup["value"]["rows"]==1 and
-                backup["value"]["sha256"]==hashlib.sha256(copied.read_bytes()).hexdigest())
+                backup["value"]["answer"]["rows"]==1 and
+                backup["value"]["answer"]["sha256"]==hashlib.sha256(copied.read_bytes()).hexdigest())
             yes("ONE_TIME_BACKUP_REPLAY_DENIED",
                 not send(2,{"cmd":"request","op":"maintenance_backup",
                             "args":[str(target)]})["ok"])
@@ -222,7 +222,7 @@ def run():
                 snap["release_enabled"] is False and
                 snap["migration_authorized"] is False)
             for i,name in enumerate(names):
-                yes("CHILD_STOP_"+name,send(i,"stop")["value"]["stopped"])
+                yes("CHILD_STOP_"+name,send(i,"stop").get("stopped") is True)
             for p in workers:p.join(timeout=6)
             yes("ALL_WORKERS_CLEAN_EXIT",all(p.exitcode==0 for p in workers))
         finally:
