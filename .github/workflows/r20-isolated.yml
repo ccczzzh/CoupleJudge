@@ -1,0 +1,49 @@
+name: R20 Final Release Gate Evidence Review (ALWAYS NO-GO)
+
+on:
+  push:
+    branches:
+      - validation/r20-final-release-no-go-review
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  r20-final-no-go:
+    name: R20 nine-gate review (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    env:
+      PYTHONNOUSERSITE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout isolated R20 branch (all git history, no persisted token)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python 3.11 standard library only
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fail-closed offline evidence and negative release tests
+        run: python -m unittest discover -s validation/r20 -p test_decision.py -v
+      - name: Re-query the five pinned GitHub Actions runs and 10 OS jobs (read-only)
+        run: python -B validation/r20/remote_verify.py
+        env:
+          R20_GH_READ_TOKEN: ${{ github.token }}
+      - name: Issue strict NO-GO decision and write temp-only review result
+        run: python -B validation/r20/decision.py --output "${{ runner.temp }}/R20_RELEASE_DECISION.json"
+      - name: Upload R20 review evidence (not a production release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: r20-no-go-review-${{ matrix.os }}
+          path: ${{ runner.temp }}/R20_RELEASE_DECISION.json
+          if-no-files-found: error
+          retention-days: 30
