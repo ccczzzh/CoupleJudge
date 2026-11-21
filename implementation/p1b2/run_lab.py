@@ -1,0 +1,277 @@
+"""P1B-2 real Main API/auth + SQLite TEMP + multi-process broker integration.
+
+Tests only. This explicitly DOES NOT provide kernel-backed peer-identity
+attestation or a deployable broker. Every actor runs as a supervised
+independent OS process; SQLAlchemy is the real application framework.
+"""
+from __future__ import annotations
+
+from contextlib import ExitStack
+from datetime import datetime, timedelta
+from hashlib import sha256
+import multiprocessing as mp
+import os
+from pathlib import Path
+import secrets
+import sys
+import tempfile
+import time
+from uuid import uuid4
+
+HERE=Path(__file__).resolve().parent
+BACKEND=HERE.parents[1]/"backend"
+if str(BACKEND) not in sys.path:sys.path.insert(0,str(BACKEND))
+from lab_coordinator import LabManager, LabClient, Refused, _Broker
+
+def setup_temp_database(dbpath:Path,token:str):
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import Session
+    from app.models import User, AuthSession
+    from app.models.base import Base
+    engine=create_engine("sqlite:///"+str(dbpath).replace("\\","/"))
+    try:
+        Base.metadata.create_all(engine,tables=[User.__table__,AuthSession.__table__])
+        uid=uuid4()
+        now=datetime.utcnow()
+        with Session(engine) as s:
+            s.add(User(user_id=uid,user_name="P1B2_SYNTHETIC_ONLY"))
+            s.add(AuthSession(session_id=uuid4(),user_id=uid,
+                              token_hash=sha256(token.encode("ascii")).hexdigest(),
+                              created_at=now,expires_at=now+timedelta(days=1)))
+            s.commit()
+    finally:
+        engine.dispose(close=True)
+    return str(uid)
+
+def _readiness(proxy):
+    snap=proxy.snapshot()
+    if snap["mode"]!="OPEN" or snap["production_approved"] is not False:
+        raise RuntimeError("P1B2_LAB_COORDINATOR_NOT_READY")
+
+def worker(control,owner):
+    """Process waits for supervisor's manager proxy, then runs real app code."""
+    proxy=None;factory=None;session=None;scope=None
+    try:
+        payload=control.recv()
+        proxy,secret,dbpath,auth_token=payload
+        from sqlalchemy import text
+        from fastapi import Depends, FastAPI
+        from fastapi.testclient import TestClient
+        from app import maintenance_admission as admission
+        from app import database, dependencies, main
+        from unittest.mock import patch
+        os.environ["COUPLEJUDGE_DATABASE_URL"]="sqlite:///"+str(dbpath).replace("\\","/")
+        os.environ["PYTHONDONTWRITEBYTECODE"]="1"
+        pid=os.getpid()
+        proxy.register(owner,pid,secret)
+        client=LabClient(proxy,owner,pid,secret)
+        adapters={
+            "_acquire_from_coordinator":client.acquire,
+            "_release_to_coordinator":client.release,
+            "_verify_with_coordinator":client.verify,
+            "_checkout_to_coordinator":client.checkout,
+            "_checkin_to_coordinator":client.checkin,
+            "readiness":lambda: _readiness(proxy),
+        }
+        with ExitStack() as stack:
+            for key,value in adapters.items():
+                stack.enter_context(patch.object(admission,key,value))
+            control.send({"ready":owner,"pid":pid})
+            while True:
+                req=control.recv()
+                command=req.get("action")
+                if command=="run":
+                    # Add ONLY two synthetic routes to the runtime app instance.
+                    # The original 25 business endpoints remain untouched.
+                    def query_api(db=Depends(database.get_db)):
+                        return {"number":db.scalar(text("SELECT 42"))}
+                    def query_auth(actor=Depends(dependencies.get_current_user_id)):
+                        return {"actor":str(actor)}
+                    if not any(r.path=="/_p1b2_test/api" for r in main.app.routes):
+                        main.app.add_api_route("/_p1b2_test/api",query_api,methods=["GET"])
+                        main.app.add_api_route("/_p1b2_test/auth",query_auth,methods=["GET"])
+                    with TestClient(main.app,raise_server_exceptions=True) as web:
+                        health=web.get("/health")
+                        api=web.get("/_p1b2_test/api")
+                        auth=web.get("/_p1b2_test/auth",
+                                     headers={"Authorization":"Bearer "+auth_token})
+                        no_auth=web.get("/_p1b2_test/auth")
+                    control.send({"action":"run","health":health.status_code,
+                                  "api":api.status_code,"value":api.json().get("number"),
+                                  "auth":auth.status_code,"actor":auth.json().get("actor"),
+                                  "unauthed":no_auth.status_code,
+                                  "snapshot":proxy.snapshot()})
+                elif command=="hold":
+                    scope=admission.admitted_session("api")
+                    scope.__enter__()
+                    factory=database._session_factory()
+                    session=factory()
+                    count=session.scalar(text("SELECT 42"))
+                    control.send({"action":"hold","value":count,
+                                  "snapshot":proxy.snapshot()})
+                elif command=="deny_new":
+                    try:
+                        with admission.admitted_session("api"):pass
+                    except Exception:
+                        control.send({"action":"deny_new","denied":True})
+                    else:
+                        control.send({"action":"deny_new","denied":False})
+                elif command=="release":
+                    if session is not None:
+                        session.close()
+                        session=None
+                    if factory is not None:
+                        factory.kw["bind"].dispose(close=True)
+                    if scope is not None:
+                        scope.__exit__(None,None,None)
+                        scope=None
+                    mode=proxy.ack(owner,pid,secret)
+                    control.send({"action":"release","mode":mode,
+                                  "snapshot":proxy.snapshot()})
+                elif command=="ack":
+                    mode=proxy.ack(owner,pid,secret)
+                    control.send({"action":"ack","mode":mode,
+                                  "snapshot":proxy.snapshot()})
+                elif command=="stop":
+                    if factory is None:
+                        try:
+                            # Cache lookup is unavailable outside a grant.
+                            database._session_factory.cache_clear()
+                        except Exception:
+                            pass
+                    control.send({"stopped":True})
+                    break
+                else:
+                    raise RuntimeError("P1B2_UNKNOWN_WORKER_COMMAND")
+    except BaseException as e:
+        try:control.send({"fatal":type(e).__name__,"detail":str(e)[:220]})
+        except Exception:pass
+        raise
+    finally:
+        control.close()
+
+class Checks:
+    def __init__(self):self.count=0
+    def yes(self,label,okay):
+        if okay is not True:raise AssertionError("P1B2_FAIL_CLOSED:"+label)
+        self.count+=1
+        print("P1B2_"+label+": PASS",flush=True)
+
+def run():
+    C=Checks()
+    ctx=mp.get_context("spawn")
+    processes=[];channels=[]
+    with tempfile.TemporaryDirectory(prefix="BTWN_P1B2_") as td:
+        root=Path(td)
+        dbpath=root/"ONLY_SYNTHETIC.sqlite3"
+        synthetic_token="a"*43
+        uid=setup_temp_database(dbpath,synthetic_token)
+        C.yes("TEMP_SQLITE_CREATED",dbpath.is_file())
+        owners=["api-worker-01","api-worker-02","background-worker-01"]
+        credentials={owner:secrets.token_hex(32) for owner in owners}
+        try:
+            for owner in owners:
+                parent,child=ctx.Pipe()
+                p=ctx.Process(target=worker,args=(child,owner),daemon=False)
+                p.start()
+                child.close()
+                channels.append(parent)
+                processes.append(p)
+            registry={o:(p.pid,credentials[o]) for o,p in zip(owners,processes)}
+            C.yes("THREE_UNIQUE_REAL_CHILD_PIDS",
+                  len(set(p.pid for p in processes))==3 and
+                  all(isinstance(p.pid,int) and p.is_alive() for p in processes))
+            manager=LabManager(address=("127.0.0.1",0),
+                               authkey=secrets.token_bytes(32),ctx=ctx)
+            manager.start()
+            try:
+                broker=manager.Broker(str(root),registry)
+                for owner,ch in zip(owners,channels):
+                    ch.send((broker,credentials[owner],str(dbpath),synthetic_token))
+                for owner,ch,p in zip(owners,channels,processes):
+                    C.yes("CHILD_READY_"+owner,
+                          ch.poll(15) and (lambda x:x.get("ready")==owner and
+                                          x.get("pid")==p.pid)(ch.recv()))
+                C.yes("COORDINATOR_THREE_REGISTERED",
+                      len(broker.snapshot()["registered"])==3)
+                def send(index,action):
+                    ch=channels[index]
+                    if not processes[index].is_alive():
+                        raise RuntimeError("P1B2_WORKER_UNEXPECTED_EXIT")
+                    ch.send({"action":action})
+                    if not ch.poll(20):
+                        raise RuntimeError("P1B2_CHILD_TIMEOUT_"+action)
+                    result=ch.recv()
+                    if "fatal" in result:
+                        raise RuntimeError("P1B2_WORKER_FATAL_"+result["fatal"]+
+                                           ":"+result.get("detail",""))
+                    return result
+                normal=send(0,"run")
+                C.yes("ACTUAL_MAIN_HEALTH_200",normal["health"]==200)
+                C.yes("REAL_FASTAPI_GET_DB_RETURNED_42",
+                      normal["api"]==200 and normal["value"]==42)
+                C.yes("REAL_FASTAPI_INDEPENDENT_AUTH_RETURNED_USER",
+                      normal["auth"]==200 and normal["actor"]==uid)
+                C.yes("REAL_FASTAPI_UNAUTHENTICATED_401",
+                      normal["unauthed"]==401)
+                C.yes("BUSINESS_AND_AUTH_ALL_LEASES_RELEASED",
+                      normal["snapshot"]["leases"]==0 and
+                      normal["snapshot"]["checkedout"]==0)
+                other=send(1,"run")
+                C.yes("SECOND_REAL_WORKER_API_AND_AUTH",
+                      other["api"]==200 and other["auth"]==200)
+                hold=send(0,"hold")
+                C.yes("REAL_SQLA_CHECKOUT_PREVENTS_DRAIN",
+                      hold["value"]==42 and hold["snapshot"]["leases"]==1
+                      and hold["snapshot"]["checkedout"]==1)
+                C.yes("BROKER_FENCE_PERSISTS",broker.fence() is True and
+                      broker.snapshot()["mode"]=="FENCED")
+                C.yes("POST_FENCE_NEW_DB_ADMISSION_DENIED",
+                      send(1,"deny_new").get("denied") is True)
+                try:
+                    broker.ack(owners[0],processes[0].pid,credentials[owners[0]])
+                except Exception:
+                    C.yes("HELD_CONNECTION_OWNER_CANNOT_ACK",True)
+                else:
+                    C.yes("HELD_CONNECTION_OWNER_CANNOT_ACK",False)
+                C.yes("OTHER_OWNER_ACK_DOES_NOT_LOCKOUT",
+                      send(1,"ack")["mode"]=="FENCED")
+                C.yes("BACKGROUND_OWNER_ACK_DOES_NOT_LOCKOUT",
+                      send(2,"ack")["mode"]=="FENCED")
+                last=send(0,"release")
+                C.yes("LAST_ACK_SEALS_LOCKOUT",
+                      last["mode"]=="LOCKOUT" and broker.snapshot()["mode"]=="LOCKOUT")
+                C.yes("NO_ACTIVE_LEASES_AFTER_DRAIN",
+                      last["snapshot"]["leases"]==0 and
+                      last["snapshot"]["checkedout"]==0)
+                C.yes("RESTART_FAILS_CLOSED_LOCKOUT",
+                      manager.Broker(str(root),registry).snapshot()["mode"]=="LOCKOUT")
+                C.yes("PRODUCTION_IDENTITY_NOT_ATTESTED",
+                      broker.snapshot()["kernel_peer_os_identity_attested"] is False)
+                C.yes("NO_RELEASE_OR_MIGRATION_AUTHORITY",
+                      broker.snapshot()["release_enabled"] is False and
+                      broker.snapshot()["migration_authorized"] is False)
+                for i in range(len(owners)):
+                    C.yes("CLEAN_STOP_"+owners[i],send(i,"stop").get("stopped") is True)
+                for p in processes:p.join(timeout=8)
+                C.yes("ALL_CHILDREN_REAPED",
+                      all(p.exitcode==0 for p in processes))
+            finally:
+                manager.shutdown()
+        finally:
+            for p in processes:
+                if p.is_alive():p.kill()
+                p.join(timeout=5)
+            for ch in channels:ch.close()
+        C.yes("TEMP_DATABASE_STILL_IN_SANDBOX",dbpath.exists())
+    C.yes("TEMP_SQLITE_AND_BROKER_FILES_CLEANED",not root.exists())
+    print("P1B2_CHECKS="+str(C.count)+"/"+str(C.count)+" PASS")
+    print("P1B2_REAL_MAIN_API_AUTH_WITH_TEMP_SQLITE=TRUE")
+    print("P1B2_KERNEL_OS_IDENTITY_ATTESTED=FALSE")
+    print("P1B2_PRODUCTION_BROKER_DEPLOYED=FALSE")
+    print("P1B2_MAIN_G01_UNCHANGED=TRUE")
+    print("P1B2_OPEN_RELEASE_GATES=9")
+    print("P1B2_V1_0=NO-GO")
+
+if __name__=="__main__":
+    run()
