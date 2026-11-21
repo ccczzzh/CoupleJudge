@@ -239,7 +239,18 @@ def main_actor():
                     extra.status_code==422)
 
             good=accept(GOOD)
-            require("ORIGINAL_MAIN_API_ACCEPT_200",good.status_code==200)
+            if good.status_code!=200:
+                # CI-only diagnostics: never print bearer, grant or session
+                # secrets. The service refuses with a fixed public error.
+                probe=rpc({
+                    "op":"p1c10a_view","digest":digest(GOOD),
+                    "auth_digest":grants[GOOD],
+                    "bearer_digest":digest(TOKEN_F)})
+                raise RuntimeError(
+                    "P1C10A_ORIGINAL_MAIN_API_STATUS_"+
+                    str(good.status_code)+":body="+good.text[:170]+
+                    ":typed_view="+str(probe.get("error","ok"))[:120]+
+                    ":events="+repr(events[-26:]))
             one=good.json()
             require("ORIGINAL_MAIN_RESPONSE_MATCHES_SERVICE_RESERVATION",
                     one=={
