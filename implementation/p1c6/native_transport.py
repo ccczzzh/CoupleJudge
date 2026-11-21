@@ -107,10 +107,24 @@ def lookup_windows_sid(account):
     sid_size=wintypes.DWORD(ctypes.sizeof(sid))
     domain_size=wintypes.DWORD(256)
     kind=wintypes.DWORD()
-    if not a.LookupAccountNameW(
-        account,sid,ctypes.byref(sid_size),domain,
-        ctypes.byref(domain_size),ctypes.byref(kind)):
-        raise PeerError("WINDOWS_ACCOUNT_SID_LOOKUP_FAILED:"+str(ctypes.get_last_error()))
+    # Hosted Windows runner accounts can be local SAM names even when their
+    # machine prefix is not resolvable through the LSA provider. Query
+    # the local SAM first, then fail closed if neither resolves.
+    candidates=[account.rsplit("\\",1)[-1]]
+    if account not in candidates:candidates.append(account)
+    found=False
+    failure=0
+    for candidate in candidates:
+        sid_size=wintypes.DWORD(ctypes.sizeof(sid))
+        domain_size=wintypes.DWORD(256)
+        if a.LookupAccountNameW(
+                None,candidate,sid,ctypes.byref(sid_size),domain,
+                ctypes.byref(domain_size),ctypes.byref(kind)):
+            found=True
+            break
+        failure=ctypes.get_last_error()
+    if not found:
+        raise PeerError("WINDOWS_ACCOUNT_SID_LOOKUP_FAILED:"+str(failure))
     value=wintypes.LPWSTR()
     if not a.ConvertSidToStringSidW(sid,ctypes.byref(value)):
         raise PeerError("WINDOWS_SID_CONVERSION_FAILED")
