@@ -1,8 +1,8 @@
 # 之间 · BTWN — G01-B5.2A 受控迁移与恢复方案（设计稿）
 
-**日期：** 2026-11-21  
-**状态：** DESIGN / REVIEW ONLY / NO-GO  
-**已验证工作基线：** 用户本机 Git `review/g01-b1-recovery-20261121`，HEAD `7a8d2e0`，工作区 clean；`main` 保持 `527eb915b20258047a8a9d4bfec2f2ef3599db8d`。上述结论依据用户提交的终端输出，不代表本文可直接访问 Windows 实时目录。  
+**日期：** 2026-11-21
+**状态：** DESIGN / REVIEW ONLY / NO-GO
+**已验证工作基线：** 用户本机 Git `review/g01-b1-recovery-20261121`，HEAD `7a8d2e0`，工作区 clean；`main` 保持 `527eb915b20258047a8a9d4bfec2f2ef3599db8d`。上述结论依据用户提交的终端输出，不代表本文可直接访问 Windows 实时目录。
 **本机静态审查：** `G01_B5_1_STATIC_SAFETY_HOLDS_PASS`，表示预期的路由/迁移禁用状态保持，**不是**迁移测试或上线批准。
 
 ## 1. 实际代码核对
