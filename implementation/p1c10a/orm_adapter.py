@@ -238,9 +238,9 @@ class StrictOriginalAcceptSession(RemoteReadonlySession):
                 view=self._request({
                     "op":"p1c10a_view","digest":digest,
                     "auth_digest":ctx["grant"],
-                    "bearer_digest":ctx["auth_digest"],
                 })
                 if (view.get("digest")!=digest or
+                        view.get("authorized_bearer_digest")!=ctx["auth_digest"] or
                         type(view.get("users")) is not dict or
                         type(view.get("invite")) is not dict):
                     refused("SERVICE_VIEW_INVALID")
