@@ -52,6 +52,13 @@ def worker(control,owner):
     """Process waits for supervisor's manager proxy, then runs real app code."""
     proxy=None;factory=None;session=None;scope=None
     try:
+        # Unpickling a manager proxy uses the child's multiprocessing
+        # authentication key. Pass the lab-only ephemeral manager key over
+        # the already inherited private pipe BEFORE transferring the proxy.
+        key=control.recv()
+        if type(key) is not bytes or len(key)!=32:
+            raise RuntimeError("P1B2_PRIVATE_MANAGER_KEY_REQUIRED")
+        mp.current_process().authkey=key
         payload=control.recv()
         proxy,secret,dbpath,auth_token=payload
         from sqlalchemy import text
@@ -187,6 +194,7 @@ def run():
             try:
                 broker=manager.Broker(str(root),registry)
                 for owner,ch in zip(owners,channels):
+                    ch.send(bytes(manager._authkey))
                     ch.send((broker,credentials[owner],str(dbpath),synthetic_token))
                 for owner,ch,p in zip(owners,channels,processes):
                     if not ch.poll(15):
