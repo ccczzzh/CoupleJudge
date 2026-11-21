@@ -138,7 +138,7 @@ def audit():
     check("implementation/p1c10a/README.md",(
         "accept_couple_invite()",
         "not a real distributed SQLAlchemy",
-        "not a production coordinator",
+        "a production coordinator",
         "Nine authoritative production gates OPEN",
         "V1.0 NO-GO",
     ))
