@@ -24,6 +24,7 @@ if str(BACKEND) not in sys.path:sys.path.insert(0,str(BACKEND))
 # Reuse the actual P1B-2 fixture and worker sources but switch to OS-generation
 # supervised, physical-pool-counting P1B-3 broker in a distinct TEMP lab.
 sys.path.insert(0,str(HERE.parent/"p1b2"))
+sys.path.insert(0,str(HERE.parent/"p1b3"))
 from lab_coordinator import Refused
 from supervised_broker import SupervisedBroker
 from native_ipc import NativeClient, NativeAdmission, server_main, NativeRefused
