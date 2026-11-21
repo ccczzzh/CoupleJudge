@@ -67,12 +67,24 @@ def start_actor(ids,root):
     return p1c6.LinuxChild(p)
 
 def read_marker(root,name,actor):
-    try:
-        return lab.lab.wait_file(root,name,actor,timeout=28)
-    except Exception as exc:
-        error=root/"signals"/"p1c9a.error.txt"
-        details=error.read_text(encoding="utf8")[:2000] if error.is_file() else "NO_ACTOR_ERROR_MARKER"
-        raise RuntimeError("P1C9A_NATIVE_APP_FAILED:"+details) from exc
+    # Unlike the P1C7 reader, check the durable marker FIRST. The P1C9A
+    # actor writes its final marker and immediately exits successfully.
+    # Observing exit(0) before checking the already-written marker would
+    # incorrectly report an OS process failure on fast Linux runners.
+    target=root/"signals"/name
+    deadline=time.monotonic()+28
+    while time.monotonic()<deadline:
+        if target.is_file() and not target.is_symlink():
+            return json.loads(target.read_text(encoding="utf8"))
+        exitcode=actor.poll()
+        if exitcode is not None:
+            error=root/"signals"/"p1c9a.error.txt"
+            details=(error.read_text(encoding="utf8")[:2000]
+                     if error.is_file() else "NO_ACTOR_ERROR_MARKER")
+            raise RuntimeError("P1C9A_NATIVE_APP_EXIT_"+
+                               str(exitcode)+":"+details)
+        time.sleep(.06)
+    raise RuntimeError("P1C9A_NATIVE_APP_MARKER_TIMEOUT_"+name)
 
 def issue(root,code,token,short=False):
     op="p1c9a_issue_short" if short else "p1c9a_issue"
