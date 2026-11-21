@@ -25,8 +25,11 @@ def assert_lab_root(root: Path) -> Path:
     raw = Path(root)
     if raw.is_symlink():
         raise Refused("R16_ROOT_SYMLINK_DENIED")
-    resolved = raw.resolve(strict=True)
-    temp = Path(tempfile.gettempdir()).resolve(strict=True)
+    try:
+        resolved = raw.resolve(strict=True)
+        temp = Path(tempfile.gettempdir()).resolve(strict=True)
+    except (OSError, RuntimeError) as exc:
+        raise Refused("R16_ROOT_INVALID") from exc
     if temp not in resolved.parents or not resolved.name.startswith("BTWN_R16_"):
         raise Refused("R16_TEMP_ONLY_ROOT_REQUIRED")
     if not resolved.is_dir() or resolved.is_symlink():
@@ -54,7 +57,11 @@ class Coordinator:
             raise Refused("R16_OWNER_ROSTER_INVALID")
         for name in expected:
             role,sep,inst = name.partition(":")
-            if not sep or owner_id(role, inst) != name:
+            try:
+                good = sep and owner_id(role, inst) == name
+            except Refused:
+                good = False
+            if not good:
                 raise Refused("R16_OWNER_ROSTER_INVALID")
         with c._lock():
             if c.path.exists():
