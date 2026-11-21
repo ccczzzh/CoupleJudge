@@ -71,76 +71,82 @@ class AtomicAcceptService(DurableRevokeService):
         super()._initialize()
         if self.mode != "OPEN":
             return
-        # Rebuild only a BRAND NEW synthetic fixture table because P1C-8
-        # historically checked status IN ('pending','revoked'). This is NOT
-        # an alembic migration or any user data transformation.
+        # Test-only: upgrade only a fresh synthetic fixture. Unit tests call
+        # this exact helper on a separate disposable DB, never production.
         with closing(sqlite3.connect(self.db.as_uri()+"?mode=rw",
-                                     uri=True, timeout=4,
+                                     uri=True,timeout=4,
                                      isolation_level=None)) as db:
-            db.execute("BEGIN IMMEDIATE")
-            try:
-                db.execute(
-                    "ALTER TABLE users ADD COLUMN sex TEXT")
-                db.execute(
-                    "ALTER TABLE users ADD COLUMN "
-                    "is_couple_linked INTEGER NOT NULL DEFAULT 0 "
-                    "CHECK(is_couple_linked IN (0,1))")
-                db.execute("ALTER TABLE couples ADD COLUMN linked_date TEXT")
-                db.execute(
-                    "CREATE TABLE couple_invites_new ("
-                    "code_hash TEXT PRIMARY KEY, "
-                    "inviter_user_id TEXT NOT NULL, "
-                    "status TEXT NOT NULL CHECK(status IN "
-                    "('pending','accepted','revoked')), "
-                    "expires_at TEXT NOT NULL, "
-                    "accepted_by_user_id TEXT, used_at TEXT)")
-                db.execute(
-                    "INSERT INTO couple_invites_new "
-                    "(code_hash,inviter_user_id,status,expires_at) "
-                    "SELECT code_hash,inviter_user_id,status,"
-                    "'2099-01-01T00:00:00' FROM couple_invites")
-                db.execute("DROP TABLE couple_invites")
-                db.execute("ALTER TABLE couple_invites_new RENAME TO couple_invites")
-                db.execute(RECEIPT_SCHEMA)
-                users = [
-                    (INVITER_M, "male"), (ACCEPTOR_F, "female"),
-                    (INVITER_F, "female"), (ACCEPTOR_M, "male"),
-                    (RACE_INVITER_M, "male"),
-                    (RACE_ACCEPTOR_F, "female"),
-                    (RACE_INVITER_F, "female"),
-                ]
-                db.executemany("INSERT INTO users(user_id,sex) VALUES (?,?)",
-                               users)
-                db.executemany(
-                    "INSERT INTO auth_sessions "
-                    "(token_hash,user_id,expires_at,revoked_at) "
-                    "VALUES (?,?,?,NULL)",
-                    [
-                        (_sha(TOKEN_ACCEPT_F),ACCEPTOR_F,"2099-01-01T00:00:00"),
-                        (_sha(TOKEN_ACCEPT_M),ACCEPTOR_M,"2099-01-01T00:00:00"),
-                        (_sha(TOKEN_RACE_F),RACE_ACCEPTOR_F,"2099-01-01T00:00:00"),
-                    ])
-                invitations = [
-                    (GOOD,INVITER_M), (RACE_ONE,RACE_INVITER_M),
-                    (RACE_TWO,RACE_INVITER_F), (SWAP,INVITER_F),
-                    (FAIL_AFTER_INVITE,INVITER_M),
-                    (FAIL_AFTER_USER,INVITER_M),
-                    (FAIL_AFTER_COUPLE,INVITER_M),
-                    (EXPIRED,INVITER_M), (SELF,ACCEPTOR_F),
-                    (SPARE,INVITER_M),
-                ]
-                db.executemany(
-                    "INSERT INTO couple_invites "
-                    "(code_hash,inviter_user_id,status,expires_at) "
-                    "VALUES (?,?,'pending',?)",
-                    [(_sha(code),owner,
-                      "2000-01-01T00:00:00" if code==EXPIRED
-                      else "2099-01-01T00:00:00")
-                     for code,owner in invitations])
-                db.commit()
-            except BaseException:
-                db.rollback()
-                raise
+            self._upgrade_fixture(db)
+
+    @staticmethod
+    def _upgrade_fixture(db):
+        # The P1C8 fixture allowed only pending/revoked. Rebuild in TEMP
+        # with accepted status and expiry while keeping its original rows.
+        db.execute("BEGIN IMMEDIATE")
+        try:
+            db.execute(
+                "ALTER TABLE users ADD COLUMN sex TEXT")
+            db.execute(
+                "ALTER TABLE users ADD COLUMN "
+                "is_couple_linked INTEGER NOT NULL DEFAULT 0 "
+                "CHECK(is_couple_linked IN (0,1))")
+            db.execute("ALTER TABLE couples ADD COLUMN linked_date TEXT")
+            db.execute(
+                "CREATE TABLE couple_invites_new ("
+                "code_hash TEXT PRIMARY KEY, "
+                "inviter_user_id TEXT NOT NULL, "
+                "status TEXT NOT NULL CHECK(status IN "
+                "('pending','accepted','revoked')), "
+                "expires_at TEXT NOT NULL, "
+                "accepted_by_user_id TEXT, used_at TEXT)")
+            db.execute(
+                "INSERT INTO couple_invites_new "
+                "(code_hash,inviter_user_id,status,expires_at) "
+                "SELECT code_hash,inviter_user_id,status,"
+                "'2099-01-01T00:00:00' FROM couple_invites")
+            db.execute("DROP TABLE couple_invites")
+            db.execute("ALTER TABLE couple_invites_new RENAME TO couple_invites")
+            db.execute(RECEIPT_SCHEMA)
+            users = [
+                (INVITER_M, "male"), (ACCEPTOR_F, "female"),
+                (INVITER_F, "female"), (ACCEPTOR_M, "male"),
+                (RACE_INVITER_M, "male"),
+                (RACE_ACCEPTOR_F, "female"),
+                (RACE_INVITER_F, "female"),
+            ]
+            db.executemany("INSERT INTO users(user_id,sex) VALUES (?,?)",
+                           users)
+            db.executemany(
+                "INSERT INTO auth_sessions "
+                "(token_hash,user_id,expires_at,revoked_at) "
+                "VALUES (?,?,?,NULL)",
+                [
+                    (_sha(TOKEN_ACCEPT_F),ACCEPTOR_F,"2099-01-01T00:00:00"),
+                    (_sha(TOKEN_ACCEPT_M),ACCEPTOR_M,"2099-01-01T00:00:00"),
+                    (_sha(TOKEN_RACE_F),RACE_ACCEPTOR_F,"2099-01-01T00:00:00"),
+                ])
+            invitations = [
+                (GOOD,INVITER_M), (RACE_ONE,RACE_INVITER_M),
+                (RACE_TWO,RACE_INVITER_F), (SWAP,INVITER_F),
+                (FAIL_AFTER_INVITE,INVITER_M),
+                (FAIL_AFTER_USER,INVITER_M),
+                (FAIL_AFTER_COUPLE,INVITER_M),
+                (EXPIRED,INVITER_M), (SELF,ACCEPTOR_F),
+                (SPARE,INVITER_M),
+            ]
+            db.executemany(
+                "INSERT INTO couple_invites "
+                "(code_hash,inviter_user_id,status,expires_at) "
+                "VALUES (?,?,'pending',?)",
+                [(_sha(code),owner,
+                  "2000-01-01T00:00:00" if code==EXPIRED
+                  else "2099-01-01T00:00:00")
+                 for code,owner in invitations])
+            db.commit()
+        except BaseException:
+            db.rollback()
+            raise
+
 
     def _count(self):
         with closing(sqlite3.connect(self.db.as_uri()+"?mode=rw",
