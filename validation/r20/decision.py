@@ -155,11 +155,16 @@ def validate_manifest(doc: dict) -> dict:
 
 
 def git(repo: Path, *args: str) -> str:
+    # git show may contain Chinese UTF-8 source text. Windows cp1252 must NOT
+    # implicitly decode subprocess pipes; accept only valid UTF-8 Git bytes.
     cp = subprocess.run(["git", "-C", str(repo), *args],
-                        capture_output=True, text=True, timeout=30, check=False)
+                        capture_output=True, timeout=30, check=False)
     if cp.returncode != 0:
         raise Refused("R20_GIT_READ_FAILED")
-    return cp.stdout.strip()
+    try:
+        return cp.stdout.decode("utf-8-sig").strip()
+    except UnicodeDecodeError as exc:
+        raise Refused("R20_GIT_SOURCE_NOT_UTF8") from exc
 
 
 def check_git(repo: Path = ROOT) -> dict:
