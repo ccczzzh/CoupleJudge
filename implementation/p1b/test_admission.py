@@ -155,6 +155,7 @@ class P1BDefaultDeny(unittest.TestCase):
             events.append("release:"+grant.role)
         with patch.object(admission,"_acquire_from_coordinator",side_effect=issue), \
              patch.object(admission,"_release_to_coordinator",side_effect=release), \
+             patch.object(admission,"_verify_with_coordinator",return_value=None), \
              patch.object(database,"_session_factory",return_value=_DummyFactory(events)):
             gen=database.get_db()
             session=next(gen)
