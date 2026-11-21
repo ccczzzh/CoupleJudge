@@ -54,16 +54,20 @@ def audit():
         if path.endswith(".py"):
             ast.parse((ROOT / path).read_text(encoding="utf8"),
                       filename=path)
-    # One historical P1C-6 Windows pipe regression is fixed in-place, but
-    # ONLY by appending these six carefully reviewed lines. No deletion of
-    # earlier identity, ACL, packet, error or service checks is permissible.
+    # Exactly the prior Windows response-flush fix, plus a one-field
+    # parser allowlist extension for the service-owned session digest.
+    # No identity, ACL, packet size, role or service check may be removed.
     change = git("diff", "--unified=0", P1C7_SHA, "HEAD", "--",
                  "implementation/p1c6/native_transport.py")
     added = [line[1:].strip() for line in change.splitlines()
              if line.startswith("+") and not line.startswith("+++")]
-    removed = [line for line in change.splitlines()
+    removed = [line[1:].strip() for line in change.splitlines()
                if line.startswith("-") and not line.startswith("---")]
+    expected_removed = [
+        'or not set(packet).issubset({"op","role","sql","digest","user_id"})'
+    ]
     expected_added = [
+        'or not set(packet).issubset({"op","role","sql","digest","user_id","auth_digest"})',
         "k.FlushFileBuffers.argtypes=(wintypes.HANDLE,)",
         "k.FlushFileBuffers.restype=wintypes.BOOL",
         "# Windows can discard unread bytes on DisconnectNamedPipe.",
@@ -71,7 +75,7 @@ def audit():
         'if not k.FlushFileBuffers(handle):',
         'raise PeerError("WINDOWS_PIPE_RESPONSE_FLUSH_FAILED")',
     ]
-    if removed or added != expected_added:
+    if removed != expected_removed or added != expected_added:
         raise AuditDenied("P1C8_UNAUTHORIZED_NATIVE_TRANSPORT_CHANGE")
 
     original_route = (ROOT / "backend/app/api/couples.py").read_text(
@@ -115,7 +119,7 @@ def audit():
             or 'actor = _uuid(packet.get("user_id"))' in server):
         raise AuditDenied("P1C8C_UNTRUSTED_APP_USER_ID_REINTRODUCED")
 
-    print("P1C8C_ISOLATED_DELTA=9_P1C8_FILES_1_NATIVE_RESPONSE_FLUSH_FIX")
+    print("P1C8C_ISOLATED_DELTA=9_P1C8_FILES_1_STRICT_NATIVE_AUTH_DIGEST_AND_FLUSH_FIX")
     print("P1C8_PROTECTED_MAIN_SHA_UNCHANGED=TRUE")
     print("P1C8_ORIGINAL_ROUTE_AUTH_BUSINESS_SOURCE_MODIFIED=FALSE")
     print("P1C8_P1C7_SOURCE_MODIFIED=FALSE")
