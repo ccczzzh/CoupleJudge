@@ -69,7 +69,12 @@ class P1CActualOriginalEntrypoints(unittest.TestCase):
                           capture_output=True,text=True,encoding="utf-8",
                           errors="replace",timeout=15,check=False)
         self.assertNotEqual(cp.returncode,0,(argv,cp.stdout,cp.stderr))
-        self.assertIn(DENIAL+": "+label,cp.stdout+cp.stderr)
+        # PowerShell 7 inserts ANSI colors and line wraps long exception
+        # text on Ubuntu. Remove ONLY presentation formatting. The exact
+        # denial content, process return code and no-I/O requirements remain.
+        rendered=re.sub(r"\x1b\[[0-9;]*m","",cp.stdout+cp.stderr)
+        rendered=re.sub(r"\s+"," ",rendered)
+        self.assertIn(DENIAL+": "+label,rendered)
         self.assertFalse((self.root/"NEVER_CREATED.sqlite3").exists())
         return cp
     def test_01_source_first_executable_is_guard(self):
