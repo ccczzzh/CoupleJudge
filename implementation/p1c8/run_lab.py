@@ -72,7 +72,14 @@ def scenario(ids, crash):
             and initial["migration_authorized"] is False)
 
         actor = lab.start_actor(ids, root)
-        before = lab.wait_file(root, "p1c8.before.json", actor)
+        try:
+            before = lab.wait_file(root, "p1c8.before.json", actor)
+        except Exception as exc:
+            diagnosis = root / "signals" / "p1c8.error.txt"
+            details = (diagnosis.read_text(encoding="utf8")[:2400]
+                       if diagnosis.is_file() else "NO_ACTOR_EXCEPTION_MARKER")
+            raise RuntimeError("P1C8_ISOLATED_APP_CHILD_DIAGNOSTIC: " +
+                               details) from exc
         yes("ORIGINAL_FASTAPI_BUSINESS_WRITE_204",
             before["original_main_revoke"] == 204)
         yes("ORIGINAL_AUTH_OWNER_403",
