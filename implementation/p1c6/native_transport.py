@@ -44,7 +44,7 @@ def temp_root(raw):
 def endpoint_for(root):
     root=temp_root(root)
     if sys.platform.startswith("linux"):
-        return str(root/"service.sock")
+        return str(root/"ipc"/"service.sock")
     if sys.platform=="win32":
         # Deterministic lab endpoint name, no client-supplied arbitrary pipe.
         return r"\\.\pipe\BTWN_P1C6_"+root.name[len("BTWN_P1C6_"):]
