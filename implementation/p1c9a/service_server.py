@@ -12,6 +12,7 @@ explicitly reserved for P1C-9B.
 from __future__ import annotations
 
 from contextlib import closing
+import os
 import secrets
 import sqlite3
 import sys
@@ -56,6 +57,13 @@ class WorkerBoundGrantService(AtomicInviteService):
 
     def dispatch(self, identity, pid, packet, generation):
         op = packet["op"]
+        # Only the kernel-verified native supervisor may see the actual
+        # disposable service PID for crash-test liveness attestation.
+        if op == "status":
+            value = super().dispatch(identity, pid, packet, generation)
+            if identity == self.supervisor_id and value.get("ok") is True:
+                value["value"]["test_service_pid"] = os.getpid()
+            return value
         # P1C-8C's bearer-hash write is deliberately prohibited in
         # this new isolated service, even when the app knows the hash.
         if op == "revoke_invite_atomic":
