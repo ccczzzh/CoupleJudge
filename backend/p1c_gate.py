@@ -33,4 +33,17 @@ def require_entrypoint(entrypoint: str) -> None:
     """
     if type(entrypoint) is not str or entrypoint not in ENTRYPOINTS:
         raise EntrypointDenied(DENIAL + ": UNKNOWN_ENTRYPOINT")
+    # P1C-3: isolated TEMP runner can exercise the REAL original
+    # scripts.baseline_existing_db entrypoint under a supervisor-installed
+    # in-memory test bridge. This is NOT an environment / CLI allow flag:
+    # bridge is absent in ordinary processes and the original entrypoint
+    # still denies before touching any persistent database.
+    # The bridge must NEVER return normally; it exits the module before
+    # its legacy initialization, baseline, or migration code can run.
+    if entrypoint == "baseline_existing_db":
+        import sys
+        bridge = sys.modules.get("_p1c3_lab_bridge")
+        if bridge is not None:
+            bridge.run_from_original_entrypoint(entrypoint)
+            raise EntrypointDenied(DENIAL + ": BRIDGE_RETURNED_UNSAFE")
     raise EntrypointDenied(DENIAL + ": " + entrypoint)
