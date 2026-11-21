@@ -126,7 +126,7 @@ class Topology:
             def checkout(dbapi_conn, record, proxy):
                 with self.mu:
                     current,owner=self._active_owner()
-                    if owner!=who or current not in self.leases:
+                    if owner not in self.owners or current not in self.leases:
                         raise Refused("ENGINE_OWNER_OR_LEASE_MISMATCH")
                     self.checkedout[id(record)]=(who,current)
                     self._persist()
