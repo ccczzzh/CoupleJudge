@@ -143,10 +143,22 @@ def run():
                     expired.status_code, revoked.status_code) != (401, 401, 401, 401):
                 raise RuntimeError("P1C8C_INVALID_SESSION_MAIN_NOT_DENIED")
 
+            # Direct service preflight must verify the valid original
+            # session hash, yet rollback this synthetic fault fixture.
+            preflight = request(endpoint_for(ROOT), {
+                "op": "revoke_invite_atomic",
+                "digest": digest(FAIL_INVITE),
+                "auth_digest": digest(TOKEN_A),
+            })
+            if preflight.get("error") != "P1C8_SYNTHETIC_PRECOMMIT_FAILURE":
+                raise RuntimeError("P1C8C_SERVICE_OWNER_PREFLIGHT_FAILED:" +
+                                   str(preflight)[:140])
             good = revoke(INVITE)
             if good.status_code != 204:
                 raise RuntimeError("P1C8_REAL_MAIN_REVOKE_FAILED:" +
-                                   str(good.status_code) + ":" + good.text[:100])
+                                   str(good.status_code) + ":" +
+                                   good.text[:100] +
+                                   ":event_suffix=" + repr(events[-14:]))
 
             repeat = revoke(INVITE)
             if repeat.status_code != 400:
