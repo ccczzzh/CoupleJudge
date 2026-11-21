@@ -107,9 +107,11 @@ class P1BDefaultDeny(unittest.TestCase):
         self.assert_unavailable(lambda:admission.admitted_session("auth").__enter__())
     def test_15_health_cannot_lie_when_broker_missing(self):
         self.assert_unavailable(main.health)
-    def test_16_health_http_request_returns_503(self):
-        with TestClient(main.app,raise_server_exceptions=False) as client:
-            self.fail("unreachable: startup must refuse")
+    def test_16_real_app_lifespan_fails_before_serving_http(self):
+        with self.assertRaises(HTTPException) as caught:
+            with TestClient(main.app):
+                self.fail("unreachable: startup must refuse")
+        self.assertEqual(caught.exception.status_code,503)
     def test_17_lifespan_startup_denied(self):
         async def activate():
             async with main._p1b_lifespan(main.app):
