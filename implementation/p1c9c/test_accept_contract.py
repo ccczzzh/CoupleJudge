@@ -305,14 +305,15 @@ class AcceptanceContract(unittest.TestCase):
 
     def test_30_no_old_revoke_grant_can_be_used_to_accept(self):
         # Cross-operation grant from P1C9B must fail OP binding.
-        self.enroll()
+        legacy_code="ABCDEFGHJKLM"
+        self.call({"op":"p1c9a_enroll","digest":_sha(legacy_code)})
         old=self.call({
-            "op":"p1c9a_issue","digest":_sha(real.GOOD),
+            "op":"p1c9a_issue","digest":_sha(legacy_code),
             "auth_digest":_sha("A"*43),
         },identity=SUP,pid=9001,generation=3741)
         self.assertTrue(old.get("ok"))
         with self.assertRaisesRegex(Refused,"WORKER_OR_OPERATION_BINDING"):
-            self.accept(old["value"])
+            self.accept(old["value"],code=legacy_code)
         self.assertEqual(self.snapshot()["accept_receipts"],0)
 
 if __name__=="__main__":
