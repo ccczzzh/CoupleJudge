@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - implementation/p1c8-real-invite-revoke-atomic-ipc
+  pull_request:
+    branches:
+      - implementation/p1c7-real-main-auth-api-adapter
   workflow_dispatch:
 
 permissions:
