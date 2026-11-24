@@ -9,6 +9,7 @@ from app.services.couple_access import lock_g01_sqlite_transaction
 from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.schemas.recommendations import RecommendationResult
+from app.services.decision_visibility import proposals_revealed
 from app.services.decision_recommendations import (
     detect_category, safety_signal, generate_recommendation,
     require_recommendable_decision,
@@ -56,6 +57,10 @@ def get_recommendation(
 ):
     try:
         decision = require_recommendable_decision(db, case_id=case_id, actor=actor)
+        # Defense in depth for inconsistent legacy rows: never serve a saved
+        # suggestion derived from incomplete/undisclosed partner proposals.
+        if not proposals_revealed(decision):
+            raise HTTPException(status_code=409, detail="双方须先提交完整方案和理由")
         if decision.recommendation is None or decision.recommendation_reason is None:
             raise HTTPException(status_code=404, detail="尚未生成建议")
         # Persisted V2/V1 metadata must be replayed verbatim. Legacy V1 has no

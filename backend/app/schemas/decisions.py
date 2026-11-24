@@ -42,6 +42,8 @@ class DecisionResult(BaseModel):
     reason_a: str | None
     option_b: str | None
     reason_b: str | None
+    # False: other partner's saved text is redacted from this response.
+    proposals_revealed: bool = False
 
 
 class ProposalResult(BaseModel):

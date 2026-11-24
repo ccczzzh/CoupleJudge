@@ -116,9 +116,16 @@ export default function LoveBank() {
     const version = ++requestVersion.current
     setLoading(true)
     setErrorText('')
+    // Clear previously displayed protected values before checking current membership.
+    setSummary(null)
+    setHistory([])
+    setInsights(null)
 
     try {
       const couple = await getMyCouple()
+      if (couple.status === 'paused') {
+        throw new Error('情侣关系已暂停，爱情银行暂不可用')
+      }
       if (couple.status !== 'active') {
         throw new Error('请先完成情侣绑定，再查看爱情银行')
       }

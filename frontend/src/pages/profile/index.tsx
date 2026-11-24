@@ -7,7 +7,7 @@ import { getAuthSession, clearAuthSession } from '../../services/auth-session'
 import { API_BASE_URL } from '../../services/api-config'
 import logo from '../../assets/couplejudge-logo.png'
 
-type CoupleStatus = 'loading' | 'linked' | 'unlinked' | 'error' | 'signed_out'
+type CoupleStatus = 'loading' | 'linked' | 'paused' | 'unlinked' | 'error' | 'signed_out'
 
 const pageStyle = {
   minHeight: '100vh',
@@ -73,6 +73,9 @@ export default function Profile() {
       if (couple.status === 'active') {
         setCoupleId(couple.couple_id)
         setStatus('linked')
+      } else if (couple.status === 'paused') {
+        setCoupleId(couple.couple_id)
+        setStatus('paused')
       } else {
         setStatus('error')
         setErrorText('情侣关系状态异常，请稍后刷新')
@@ -238,6 +241,14 @@ export default function Profile() {
             ) : null}
             <Button style={secondaryButtonStyle} onClick={openLoveBank}>查看爱情银行</Button>
           </>
+        ) : status === 'paused' ? (
+          <>
+            <Text style={{ display: 'block', color: '#a36c28', fontSize: '15px', fontWeight: 'bold', marginBottom: '6px' }}>
+              情侣关系已暂停
+            </Text>
+            <Text style={mutedStyle}>你可以只读查看当前关系的共同历史和本人反馈；不能创建、编辑或确认决策，爱情银行也暂不可用。</Text>
+            <Button style={secondaryButtonStyle} onClick={openDecisions}>查看共同历史（只读）</Button>
+          </>
         ) : status === 'unlinked' ? (
           <>
             <Text style={mutedStyle}>目前尚未绑定伴侣，可以通过邀请码建立连接。</Text>
@@ -260,8 +271,10 @@ export default function Profile() {
 
       <View style={cardStyle}>
         <Text style={sectionTitleStyle}>常用功能</Text>
-        <Button style={secondaryButtonStyle} onClick={openDecisions}>我的共同决策</Button>
-        <Button style={secondaryButtonStyle} onClick={openLoveBank}>爱情银行与记录</Button>
+        <Button style={secondaryButtonStyle} disabled={status !== 'linked' && status !== 'paused'} onClick={openDecisions}>
+          {status === 'paused' ? '我的共同历史（只读）' : '我的共同决策'}
+        </Button>
+        <Button style={secondaryButtonStyle} disabled={status !== 'linked'} onClick={openLoveBank}>爱情银行与记录</Button>
       </View>
 
       <View style={cardStyle}>

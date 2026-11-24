@@ -12,7 +12,7 @@ export interface CoupleResult {
   couple_id: string
   partner_a_id: string
   partner_b_id: string
-  status: string
+  status: 'active' | 'paused' | 'unlinked'
 }
 
 // A：创建情侣邀请码

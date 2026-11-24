@@ -208,6 +208,13 @@ def accept_couple_invite(
             ),
         ))
         session.flush()
+        # Close any other one-time invitations issued by EITHER new partner.
+        # In particular, a previously unused invite must not become valid
+        # again after this relationship ends. This is the same transaction.
+        session.execute(update(CoupleInvite).where(
+            CoupleInvite.inviter_user_id.in_((a_id, b_id)),
+            CoupleInvite.status == "pending",
+        ).values(status="revoked"))
     return couple
 
 

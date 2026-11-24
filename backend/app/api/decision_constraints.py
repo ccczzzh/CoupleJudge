@@ -8,6 +8,7 @@ from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.schemas.decision_constraints import ConstraintInput, ConstraintResult, ConstraintsOverview
 from app.services.decision_constraints import require_case, rows_for_case, submit_constraints
+from app.services.decision_visibility import proposals_revealed
 
 router = APIRouter(prefix="/decisions", tags=["decision-constraints"])
 
@@ -44,12 +45,16 @@ def update_own_constraints(case_id: UUID, payload: ConstraintInput,
 def get_constraints(case_id: UUID, actor: UUID = Depends(get_current_user_id),
                     db: Session = Depends(get_db)):
     try:
-        decision, _ = require_case(db, case_id=case_id, actor=actor)
+        decision, side = require_case(db, case_id=case_id, actor=actor)
         rows = rows_for_case(db, case_id)
+        reveal = proposals_revealed(decision)
         return ConstraintsOverview(
             case_id=case_id,
-            partner_a=_result(rows["A"]) if "A" in rows else None,
-            partner_b=_result(rows["B"]) if "B" in rows else None,
+            # Share submission flags, not the partner's private condition values.
+            partner_a_saved="A" in rows,
+            partner_b_saved="B" in rows,
+            partner_a=_result(rows["A"]) if "A" in rows and (side == "A" or reveal) else None,
+            partner_b=_result(rows["B"]) if "B" in rows and (side == "B" or reveal) else None,
             editable=(decision.invitation_status not in ("pending", "declined")
                       and decision.status == "created" and not decision.outcome_submitted
                       and decision.recommendation is None),

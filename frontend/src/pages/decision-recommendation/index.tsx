@@ -73,30 +73,15 @@ export default function DecisionRecommendation() {
   // A/B 是情侣绑定角色，不是决策的邀请发起人。
   // 仅在已核实当前微信会话与情侣关系时，展示‘我的/另一半的方案’。
   const [viewerSide, setViewerSide] = useState<'A' | 'B' | null>(null)
+  const [relationshipMode, setRelationshipMode] = useState<'checking' | 'active' | 'paused' | 'unavailable'>('checking')
   const generationLock = useRef(false)
   const requestVersion = useRef(0)
-
-  const loadViewerSide = async (version: number, expectedCoupleId: string) => {
-    try {
-      const couple = await getMyCouple()
-      if (version !== requestVersion.current) return
-      const session = getAuthSession()
-      const userId = session?.userId.toLowerCase()
-      if (!userId || couple.couple_id !== expectedCoupleId || couple.status !== 'active') return
-      if (userId === couple.partner_a_id.toLowerCase()) {
-        setViewerSide('A')
-      } else if (userId === couple.partner_b_id.toLowerCase()) {
-        setViewerSide('B')
-      }
-    } catch {
-      // 身份辅助标签查询失败不能阻断推荐数据读取。
-    }
-  }
 
   const readPage = async () => {
     const version = ++requestVersion.current
     setLoading(true)
     setLoadingError('')
+    setRelationshipMode('checking')
     setRecommendation(null)
     setDecision(null)
     setViewerSide(null)
@@ -110,11 +95,21 @@ export default function DecisionRecommendation() {
     try {
       const detail = await getDecisionDetail(caseId)
       if (version !== requestVersion.current) return
+      // 先核实情侣关系，避免直达页面时在校验完成前显示「生成」入口。
+      const couple = await getMyCouple()
+      if (version !== requestVersion.current) return
+      const userId = getAuthSession()?.userId.toLowerCase()
+      if (!userId || couple.couple_id.toLowerCase() !== detail.couple_id.toLowerCase() ||
+        (couple.status !== 'active' && couple.status !== 'paused') ||
+        (userId !== couple.partner_a_id.toLowerCase() && userId !== couple.partner_b_id.toLowerCase())) {
+        throw new Error('当前情侣关系无法核实，请从「我的决策」重新进入')
+      }
+      setRelationshipMode(couple.status)
+      setViewerSide(userId === couple.partner_a_id.toLowerCase() ? 'A' : 'B')
       setDecision(detail)
 
-      // 独立读取真实登录账号身份，不延迟推荐内容加载。
-      // 如果无法确认身份，就只显示方案正文，不推断它属于谁。
-      void loadViewerSide(version, detail.couple_id)
+      // Paused 的后端禁止读取建议 GET（409）；不发起已知会被拒绝的请求。
+      if (couple.status === 'paused') return
 
       // 已生成的建议必须从服务器读取，不得重复 POST 或在前端重新推断策略。
       if (
@@ -131,6 +126,9 @@ export default function DecisionRecommendation() {
       const message = error instanceof Error
         ? error.message
         : '读取共同决策失败，请稍后再试'
+      setRelationshipMode('unavailable')
+      setDecision(null)
+      setRecommendation(null)
       setLoadingError(message)
     } finally {
       if (version === requestVersion.current) setLoading(false)
@@ -147,7 +145,7 @@ export default function DecisionRecommendation() {
     Boolean(decision.option_b && decision.option_b.trim()) &&
     Boolean(decision.reason_b && decision.reason_b.trim())
 
-  const canGenerate = decision !== null &&
+  const canGenerate = relationshipMode === 'active' && !loading && !loadingError && decision !== null &&
     decision.invitation_status === 'accepted' &&
     decision.status === 'created' &&
     bothSubmitted &&
@@ -186,6 +184,16 @@ export default function DecisionRecommendation() {
     generationLock.current = true
     setGenerating(true)
     try {
+      // 弹窗期间关系可能已暂停；POST 之前必须再查一次。
+      const current = await getMyCouple()
+      const userId = getAuthSession()?.userId.toLowerCase()
+      if (!decision || !userId || current.status !== 'active' ||
+        current.couple_id.toLowerCase() !== decision.couple_id.toLowerCase() ||
+        (userId !== current.partner_a_id.toLowerCase() && userId !== current.partner_b_id.toLowerCase())) {
+        await readPage()
+        Taro.showToast({ title: '当前关系无法写入，请先刷新', icon: 'none' })
+        return
+      }
       const result = await createDecisionRecommendation(caseId)
       setRecommendation(result)
       setDecision(previous => previous
@@ -268,7 +276,11 @@ export default function DecisionRecommendation() {
             {isSafetyRecommendation ? '安全支持提示' : '♡ 共同决策建议'}
           </Text>
 
-          {recommendation ? (
+          {relationshipMode === 'paused' ? (
+            <Text style={{ display: 'block', color: '#67738b', lineHeight: '23px', fontSize: '13px' }}>
+              情侣关系已暂停。共同建议当前不可读取或重新生成；可返回「我的决策」查看服务器允许的只读历史。
+            </Text>
+          ) : recommendation ? (
             <View>
               {randomDisplay ? (
                 <View>
@@ -344,7 +356,7 @@ export default function DecisionRecommendation() {
 
               {/* 只有服务端明确标记为普通策略才可以进入最终决定页。
                   安全提示不是双方应当折中或继续确认的建议。 */}
-              {isOrdinaryRecommendation && (
+              {relationshipMode === 'active' && isOrdinaryRecommendation && (
                 <Button
                   onClick={() => void Taro.navigateTo({
                     url: `/pages/decision-outcome/index?caseId=${encodeURIComponent(caseId)}`

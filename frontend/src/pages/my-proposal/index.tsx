@@ -37,6 +37,8 @@ interface ConditionsOverview {
   case_id: string
   partner_a: ConditionRow | null
   partner_b: ConditionRow | null
+  partner_a_saved?: boolean
+  partner_b_saved?: boolean
   editable: boolean
 }
 
@@ -127,6 +129,7 @@ export default function MyProposal() {
   const [option, setOption] = useState('')
   const [reason, setReason] = useState('')
   const [decision, setDecision] = useState<DecisionResult | null>(null)
+  const [relationshipMode, setRelationshipMode] = useState<'checking' | 'active' | 'paused' | 'unavailable'>('checking')
   const [mySide, setMySide] = useState<Side | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -157,6 +160,16 @@ export default function MyProposal() {
     const version = ++requestVersion.current
     setLoading(true)
     setError('')
+    // Clear stale pair-specific state before rechecking server membership.
+    setRelationshipMode('checking')
+    setDecision(null)
+    setMySide(null)
+    setOption('')
+    setReason('')
+    setSubmittedSide(null)
+    setMyConditionsSaved(false)
+    setPartnerConditionsSaved(false)
+    setConditionsEditable(false)
     setConditionsLoaded(false)
     setConditionsError('')
     setSaveNotice('')
@@ -165,10 +178,14 @@ export default function MyProposal() {
       const detail = await getDecisionDetail(caseId)
       const couple = await getMyCouple()
       if (version !== requestVersion.current) return
-      const userId = getAuthSession()?.userId
-      const side: Side | null = userId === couple.partner_a_id ? 'A'
-        : userId === couple.partner_b_id ? 'B' : null
-      if (!side) throw new Error('无法确认当前账户的情侣身份，请重新登录')
+      const userId = getAuthSession()?.userId.toLowerCase()
+      const side: Side | null = userId === couple.partner_a_id.toLowerCase() ? 'A'
+        : userId === couple.partner_b_id.toLowerCase() ? 'B' : null
+      if (!side || couple.couple_id.toLowerCase() !== detail.couple_id.toLowerCase() ||
+        (couple.status !== 'active' && couple.status !== 'paused')) {
+        throw new Error('当前情侣关系无法核实，请从「我的决策」重新进入')
+      }
+      setRelationshipMode(couple.status)
       setMySide(side)
       setDecision(detail)
       const myOption = side === 'A' ? detail.option_a : detail.option_b
@@ -176,6 +193,8 @@ export default function MyProposal() {
       setOption(myOption || '')
       setReason(myReason || '')
       setSubmittedSide(myOption?.trim() && myReason?.trim() ? side : null)
+      // Constraints GET is Active-only. Never query it when Paused.
+      if (couple.status === 'paused') return
 
       // 条件读取失败不阻断“普通文字方案”，但不可盲目覆盖未知条件。
       try {
@@ -184,7 +203,10 @@ export default function MyProposal() {
         const ownRow = side === 'A' ? overview.partner_a : overview.partner_b
         const partnerRow = side === 'A' ? overview.partner_b : overview.partner_a
         setMyConditionsSaved(Boolean(ownRow))
-        setPartnerConditionsSaved(Boolean(partnerRow))
+        // The partner's values may be deliberately hidden until both complete.
+        // Read only the submitted flag, not the presence of a visible row.
+        const partnerSaved = side === 'A' ? overview.partner_b_saved : overview.partner_a_saved
+        setPartnerConditionsSaved(partnerSaved === true || Boolean(partnerRow))
         setConditionsEditable(overview.editable)
         setConditionsLoaded(true)
         setStructuredEnabled(Boolean(ownRow))
@@ -206,6 +228,7 @@ export default function MyProposal() {
       if (version !== requestVersion.current) return
       setDecision(null)
       setMySide(null)
+      setRelationshipMode('unavailable')
       setError(caught instanceof Error ? caught.message : '无法读取决策信息')
     } finally {
       if (version === requestVersion.current) setLoading(false)
@@ -217,6 +240,7 @@ export default function MyProposal() {
   })
 
   const canSubmit = isDemo || (
+    relationshipMode === 'active' && !loading && !error &&
     !!decision && !!mySide && decision.invitation_status === 'accepted' &&
     decision.status === 'created'
   )
@@ -374,6 +398,9 @@ export default function MyProposal() {
         <Text className='proposal-tag'>MY PROPOSAL</Text>
         <Text className='proposal-title'>说说你的想法 ♡</Text>
         <Text className='proposal-subtitle'>认真表达自己的期待，也是理解彼此的第一步。</Text>
+        {!isDemo && relationshipMode === 'paused' && (
+          <Text className='proposal-partner-status'>情侣关系已暂停：只能查看本人已保存的方案，不能提交或修改。</Text>
+        )}
 
         <View className='proposal-topic-card'>
           <Text className='proposal-topic-label'>{isDemo ? '决策主题 · 演示数据' : '真实共同决策'}</Text>

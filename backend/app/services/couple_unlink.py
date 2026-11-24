@@ -20,7 +20,7 @@ from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from app.models import (
-    Couple, CoupleLifecycleEvent, CoupleOperationIdempotency,
+    Couple, CoupleInvite, CoupleLifecycleEvent, CoupleOperationIdempotency,
     CoupleUnlinkRequest, CurrentCoupleMembership, User,
 )
 from app.services.couple_access import (
@@ -270,6 +270,12 @@ def _finalize_unlink(session: Session, *, ctx, actor: UUID,
     ).values(is_couple_linked=False))
     if cleared.rowcount != 2:
         raise G01MembershipConflict("解除旧绑定标志失败")
+    # Revoke pre-existing pending invite codes, including legacy codes issued
+    # before a binding that predated this safeguard. Keep it atomic with unlink.
+    session.execute(update(CoupleInvite).where(
+        CoupleInvite.inviter_user_id.in_((ctx.partner_a_id, ctx.partner_b_id)),
+        CoupleInvite.status == "pending",
+    ).values(status="revoked"))
     _event(session, couple_id=ctx.couple_id, actor=actor,
            event_type="unlink_accepted" if method == "mutual" else "safety_exit", at=at)
 

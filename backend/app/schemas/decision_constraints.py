@@ -46,4 +46,7 @@ class ConstraintsOverview(BaseModel):
     case_id: UUID
     partner_a: ConstraintResult | None
     partner_b: ConstraintResult | None
+    # Status indicators remain visible even when the other's values are hidden.
+    partner_a_saved: bool = False
+    partner_b_saved: bool = False
     editable: bool

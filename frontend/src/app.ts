@@ -3,6 +3,7 @@ import Taro, { useDidHide, useDidShow, useLaunch } from '@tarojs/taro'
 
 import { getAuthSession } from './services/auth-session'
 import { loginWithWechat } from './services/wechat-login'
+import { getMyCouple } from './services/couple-api'
 import {
   getPendingDecisionInvitations,
   respondToDecisionInvitation
@@ -182,6 +183,17 @@ async function checkPendingInvitations(): Promise<void> {
   const epoch = monitorEpoch
   polling = true
   try {
+    // 每次轮询前核实当前情侣关系。Paused / Unlinked 不可继续查待处理邀请；
+    // 解除绑定时 /couples/me 可能返回 404，不能持续请求 /invitations/pending。
+    const couple = await getMyCouple()
+    if (!isMonitorCurrent(epoch)) return
+    if (couple.status !== 'active' ||
+      (session.userId.toLowerCase() !== couple.partner_a_id.toLowerCase() &&
+       session.userId.toLowerCase() !== couple.partner_b_id.toLowerCase())) {
+      stopInvitationMonitor()
+      return
+    }
+
     const result = await getPendingDecisionInvitations()
     if (!isMonitorCurrent(epoch) || !Array.isArray(result.invitations)) return
 
@@ -195,7 +207,9 @@ async function checkPendingInvitations(): Promise<void> {
       await showInvitationPopup(invitation, epoch)
     }
   } catch {
-    // 断网期间静默等待下次检查；不连续弹网络错误窗口。
+    // 当前关系或网络状态无法核实时禁止邀请操作，停止本轮前台轮询。
+    // 下次小程序重新进入前台时会重新核实关系并恢复监测（如已 Active）。
+    if (isMonitorCurrent(epoch)) stopInvitationMonitor()
   } finally {
     polling = false
   }

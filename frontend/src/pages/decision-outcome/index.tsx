@@ -35,6 +35,7 @@ const choices: { value: FinalChoice; label: string }[] = [
 ]
 
 type ViewerSide = 'A' | 'B' | null
+type RelationshipMode = 'checking' | 'active' | 'paused' | 'unavailable'
 
 // 刷新结果需要区分「已确认查到结果」与「服务器暂时不可达」。
 // HTTP 409、网络超时后均只执行 GET，不自动补发任何 POST。
@@ -80,6 +81,7 @@ export default function DecisionOutcomePage() {
 
   const [decision, setDecision] = useState<DecisionResult | null>(null)
   const [viewerSide, setViewerSide] = useState<ViewerSide>(null)
+  const [relationshipMode, setRelationshipMode] = useState<RelationshipMode>('checking')
   const [outcome, setOutcome] = useState<DecisionOutcomeResult | null>(null)
   const [review, setReview] = useState<OutcomeReviewSummary | null>(null)
   const [loading, setLoading] = useState(true)
@@ -103,25 +105,11 @@ export default function DecisionOutcomePage() {
   const writeLock = useRef(false)
   const requestVersion = useRef(0)
 
-  // 身份只能来自当前微信会话及服务器情侣记录，不能根据决策创建人推断。
-  // 辅助标签加载失败时保留中性的 A/B 名称，绝不猜测谁是“我”。
-  const loadViewerSide = async (version: number, expectedCoupleId: string) => {
-    try {
-      const couple = await getMyCouple()
-      if (version !== requestVersion.current) return
-      const userId = getAuthSession()?.userId.toLowerCase()
-      if (!userId || couple.couple_id !== expectedCoupleId || couple.status !== 'active') return
-      if (userId === couple.partner_a_id.toLowerCase()) setViewerSide('A')
-      else if (userId === couple.partner_b_id.toLowerCase()) setViewerSide('B')
-    } catch {
-      // 仅影响辅助文案，不影响结果查询、确认或反馈功能。
-    }
-  }
-
   const readPage = async (): Promise<PageReadResult> => {
     const version = ++requestVersion.current
     setLoading(true)
     setLoadingError('')
+    setRelationshipMode('checking')
     setDecision(null)
     setOutcome(null)
     setReview(null)
@@ -129,6 +117,7 @@ export default function DecisionOutcomePage() {
     // 每次重新进入/刷新，要求用户重新主动选择；避免沿用上一次未提交的选项。
     setChoice(null)
     setOtherDetail('')
+    setShowRevisionForm(false)
 
     if (!caseId) {
       setLoadingError('缺少决策编号，请从「我的决策」重新进入')
@@ -139,9 +128,18 @@ export default function DecisionOutcomePage() {
     try {
       const detail = await getDecisionDetail(caseId)
       if (version !== requestVersion.current) return { kind: 'failed' }
+      // 必须先核实当前关系，再呈现任何写入入口。GET 成功不代表可写。
+      const couple = await getMyCouple()
+      if (version !== requestVersion.current) return { kind: 'failed' }
+      const userId = getAuthSession()?.userId.toLowerCase()
+      if (!userId || couple.couple_id.toLowerCase() !== detail.couple_id.toLowerCase() ||
+        (couple.status !== 'active' && couple.status !== 'paused') ||
+        (userId !== couple.partner_a_id.toLowerCase() && userId !== couple.partner_b_id.toLowerCase())) {
+        throw new Error('当前情侣关系无法核实，请从「我的决策」重新进入')
+      }
+      setRelationshipMode(couple.status)
+      setViewerSide(userId === couple.partner_a_id.toLowerCase() ? 'A' : 'B')
       setDecision(detail)
-      // 不阻塞主要页面的读取；已登录的双方会得到各自正确的身份标签。
-      void loadViewerSide(version, detail.couple_id)
 
       // 避免把“还没有上报结果”的 404 误当作网络错误。
       if (detail.status === 'completed') {
@@ -156,6 +154,10 @@ export default function DecisionOutcomePage() {
       return { kind: 'not-submitted' }
     } catch (error) {
       if (version !== requestVersion.current) return { kind: 'failed' }
+      setRelationshipMode('unavailable')
+      setDecision(null)
+      setOutcome(null)
+      setReview(null)
       setLoadingError(error instanceof Error ? error.message : '读取最终决定失败，请稍后重试')
       return { kind: 'failed' }
     } finally {
@@ -168,7 +170,8 @@ export default function DecisionOutcomePage() {
     if (!writeLock.current) void readPage()
   })
 
-  const canPropose = decision !== null &&
+  const canWrite = relationshipMode === 'active' && !loading && !loadingError
+  const canPropose = canWrite && decision !== null &&
     (decision.status === 'recommended' || decision.status === 'awaiting_outcome') &&
     decision.invitation_status === 'accepted' &&
     !outcome
@@ -178,6 +181,25 @@ export default function DecisionOutcomePage() {
   const displayedChoices = viewerSide === 'B'
     ? [choices[1], choices[0], choices[2], choices[3]]
     : choices
+
+  // 即使页面仍显示旧的 Active 状态，弹窗确认后也要重新核实关系。
+  // 服务端仍负责最后的事务级权限判断。
+  const verifyWritableNow = async (): Promise<boolean> => {
+    try {
+      const couple = await getMyCouple()
+      const userId = getAuthSession()?.userId.toLowerCase()
+      if (!decision || !userId || couple.status !== 'active' ||
+        couple.couple_id.toLowerCase() !== decision.couple_id.toLowerCase() ||
+        (userId !== couple.partner_a_id.toLowerCase() && userId !== couple.partner_b_id.toLowerCase())) {
+        throw new Error('当前关系不能继续写入')
+      }
+      return true
+    } catch {
+      await readPage()
+      Taro.showToast({ title: '关系状态无法核实，请刷新后再操作', icon: 'none' })
+      return false
+    }
+  }
 
   const proposeOutcome = async () => {
     if (!canPropose || !caseId || writeLock.current) return
@@ -222,6 +244,7 @@ export default function DecisionOutcomePage() {
         cancelText: '再检查'
       })
       if (!confirmation.confirm) return
+      if (!(await verifyWritableNow())) return
 
       startedWrite = true
       setSubmittingOutcome(true)
@@ -278,7 +301,7 @@ export default function DecisionOutcomePage() {
   }
 
   const confirmForMyself = async (answer: OutcomeConfirmation) => {
-    if (!caseId || !outcome || !review || review.my_confirmation !== null ||
+    if (!canWrite || !caseId || !outcome || !review || review.my_confirmation !== null ||
       review.mutually_confirmed || writeLock.current) return
 
     // 用户点击本人「认可」或「有异议」即视为明确表态，不再弹出第二次确认。
@@ -287,6 +310,7 @@ export default function DecisionOutcomePage() {
     writeLock.current = true
     setSubmittingConfirmation(true)
     try {
+      if (!(await verifyWritableNow())) return
       const updated = await submitMyOutcomeConfirmation(caseId, answer, expectedRevision)
       setReview(updated)
       Taro.showToast({ title: agreeing ? '已记录你的确认' : '已记录你的不同意见', icon: 'none' })
@@ -309,7 +333,7 @@ export default function DecisionOutcomePage() {
   // 异议修订仅允许原结果提出者操作。提交前先展示完整影响，取消则不写入。
   // 修订与本人确认是两个独立请求；失败时先读取服务器，不盲目重试。
   const submitRevision = async () => {
-    if (!caseId || !outcome || !review || !isReporter ||
+    if (!canWrite || !caseId || !outcome || !review || !isReporter ||
       review.disputed_count === 0 || review.mutually_confirmed ||
       !revisionChoice || writeLock.current) return
 
@@ -363,6 +387,7 @@ export default function DecisionOutcomePage() {
         cancelText: '再检查'
       })
       if (!confirmation.confirm) return
+      if (!(await verifyWritableNow())) return
 
       startedWrite = true
       setRevising(true)
@@ -410,13 +435,14 @@ export default function DecisionOutcomePage() {
   // 本人的主观反馈只在双方已共同认可后提交。
   // 发送失败时先读服务器状态，防止响应丢失而重复写入。
   const saveMyFeedback = async () => {
-    if (!caseId || !outcome || !review || !review.mutually_confirmed ||
+    if (!canWrite || !caseId || !outcome || !review || !review.mutually_confirmed ||
       review.my_feedback !== null || feedbackScore === null || writeLock.current) return
 
     const expectedRevision = outcome.outcome_revision
     writeLock.current = true
     setSubmittingFeedback(true)
     try {
+      if (!(await verifyWritableNow())) return
       const updated = await submitMyOutcomeFeedback(
         caseId, feedbackScore, feedbackRepeat, feedbackResolved, expectedRevision
       )
@@ -456,6 +482,16 @@ export default function DecisionOutcomePage() {
     void readPage()
   }
 
+  // 无论从列表进入还是通过外部参数直达，均安全返回决策 Tab；
+  // Paused 下不得误进入仅限 Active 的共同建议页。
+  const returnToDecisions = async () => {
+    try {
+      await Taro.switchTab({ url: '/pages/decisions/index' })
+    } catch {
+      Taro.showToast({ title: '返回失败，请点击底部「决策」', icon: 'none' })
+    }
+  }
+
   const card = {
     backgroundColor: '#ffffff', borderRadius: '18px', padding: '22px 18px', marginBottom: '18px'
   }
@@ -475,6 +511,12 @@ export default function DecisionOutcomePage() {
         不是判断谁赢谁输，而是记录双方一起认可的选择。
       </Text>
 
+      {relationshipMode === 'paused' && !loading && !loadingError && (
+        <View style={{ ...card, backgroundColor: '#f2eafa' }}>
+          <Text style={muted}>情侣关系已暂停：此页仅可查看已保存的结果、确认进度和本人反馈，不能提交或修改。</Text>
+        </View>
+      )}
+
       {loading ? (
         <View style={card}><Text style={muted}>正在读取决策结果…</Text></View>
       ) : loadingError ? (
@@ -487,7 +529,7 @@ export default function DecisionOutcomePage() {
           <View style={card}>
             <Text style={{ ...muted, marginBottom: '6px' }}>本次共同决策</Text>
             <Text style={{ ...title, fontSize: '20px' }}>{decision.title}</Text>
-            <Text style={muted}>提交一次最终选择，就计入你本人的确认；另一半需要独立表态。</Text>
+            <Text style={muted}>{canWrite ? '提交一次最终选择，就计入你本人的确认；另一半需要独立表态。' : '当前仅显示服务器允许查看的历史内容。'}</Text>
           </View>
 
           {canPropose ? (
@@ -574,7 +616,7 @@ export default function DecisionOutcomePage() {
                 {review.disputed_count > 0 && (
                   <Text style={{ ...muted, color: '#a45373', marginTop: '10px' }}>
                     {isReporter
-                      ? '另一半提出了不同意见。你可以在下方修改最终选择，说明原因，再次邀请双方确认。'
+                      ? (canWrite ? '另一半提出了不同意见。你可以在下方修改最终选择，说明原因，再次邀请双方确认。' : '另一半提出了不同意见；关系暂停期间不能修订。')
                       : '你提出的不同意见已记录，请等待原结果提出者修改选择。新版本发布后你可以重新回应。'}
                   </Text>
                 )}
@@ -582,7 +624,7 @@ export default function DecisionOutcomePage() {
                   <Text style={{ display: 'block', color: '#348875', marginTop: '14px', fontWeight: 'bold' }}>
                     ♡ 双方已共同认可这份结果
                   </Text>
-                ) : review.my_confirmation === null ? (
+                ) : review.my_confirmation === null && canWrite ? (
                   <>
                     <Text style={{ ...muted, marginTop: '14px' }}>
                       {isReporter
@@ -607,12 +649,12 @@ export default function DecisionOutcomePage() {
                   </>
                 ) : (
                   <Text style={{ ...muted, marginTop: '14px' }}>
-                    你的回应已经保存，当前版本不能重复表态。
+                    {review.my_confirmation === null ? '当前关系仅允许查看，不能提交确认或异议。' : '你的回应已经保存，当前版本不能重复表态。'}
                   </Text>
                 )}
               </View>
 
-              {review.disputed_count > 0 && isReporter && !review.mutually_confirmed && (
+              {canWrite && review.disputed_count > 0 && isReporter && !review.mutually_confirmed && (
                 <View style={card}>
                   <Text style={title}>根据不同意见，修订最终选择</Text>
                   <Text style={{ ...muted, marginBottom: '12px' }}>
@@ -730,7 +772,7 @@ export default function DecisionOutcomePage() {
                           ? '是' : review.my_feedback.resolved === false ? '否' : '未填写'}
                       </Text>
                     </View>
-                  ) : (
+                  ) : canWrite ? (
                     <View>
                       <Text style={{ ...muted, marginBottom: '8px' }}>这次决定，你有多满意？（必选）</Text>
                       <View style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', marginBottom: '14px' }}>
@@ -802,6 +844,8 @@ export default function DecisionOutcomePage() {
                         style={primaryButton}
                       >{submittingFeedback ? '正在保存反馈…' : '保存我的反馈'}</Button>
                     </View>
+                  ) : (
+                    <Text style={muted}>当前关系仅允许查看，暂不能填写新的个人反馈。</Text>
                   )}
                 </View>
               )}
@@ -810,7 +854,9 @@ export default function DecisionOutcomePage() {
             <View style={card}>
               <Text style={title}>暂不能提出最终结果</Text>
               <Text style={muted}>
-                请先完成双方方案填写和共同建议；如已提交结果，请刷新页面查看当前状态。
+                {relationshipMode === 'paused'
+                  ? '关系暂停期间无法提出新的最终结果；如有已保存的结果，刷新页面查看。'
+                  : '请先完成双方方案填写和共同建议；如已提交结果，请刷新页面查看当前状态。'}
               </Text>
             </View>
           )}
@@ -826,10 +872,10 @@ export default function DecisionOutcomePage() {
       ) : null}
 
       <Button
-        onClick={() => void Taro.navigateBack({ delta: 1 })}
+        onClick={() => void returnToDecisions()}
         style={{ borderRadius: '14px', backgroundColor: '#edf0f8', color: '#59647f' }}
       >
-        返回共同决策建议
+        返回我的决策
       </Button>
     </View>
   )

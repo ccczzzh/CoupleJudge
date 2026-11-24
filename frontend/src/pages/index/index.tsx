@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Taro, { useDidShow } from '@tarojs/taro'
 import { View, Text, Image } from '@tarojs/components'
 
@@ -12,6 +12,7 @@ type CoupleStatus =
   | 'loading'
   | 'unlinked'
   | 'linked'
+  | 'paused'
   | 'error'
 
 export default function Index() {
@@ -19,9 +20,11 @@ export default function Index() {
     useState<CoupleStatus>('loading')
 
   const [statusError, setStatusError] = useState('')
+  const requestVersion = useRef(0)
 
   // 查询当前用户的真实情侣关系
   const loadCoupleStatus = async () => {
+    const version = ++requestVersion.current
     setCoupleStatus('loading')
     setStatusError('')
 
@@ -32,9 +35,12 @@ export default function Index() {
       // 3. 请求情侣关系
       // 4. HTTP 401 时重新登录并重试 GET
       const couple = await getMyCouple()
+      if (version !== requestVersion.current) return
 
       if (couple.status === 'active') {
         setCoupleStatus('linked')
+      } else if (couple.status === 'paused') {
+        setCoupleStatus('paused')
       } else {
         setCoupleStatus('error')
         setStatusError(
@@ -43,6 +49,7 @@ export default function Index() {
       }
 
     } catch (error) {
+      if (version !== requestVersion.current) return
       const message =
         error instanceof Error
           ? error.message
@@ -186,6 +193,11 @@ export default function Index() {
             </Text>
           )}
 
+          {/* 暂停：保留当前关系历史只读入口，不视为网络错误 */}
+          {coupleStatus === 'paused' && (
+            <Text>情侣关系已暂停 · 仅可查看共同历史</Text>
+          )}
+
           {/* 网络或登录错误 */}
           {coupleStatus === 'error' && (
             <>
@@ -221,33 +233,33 @@ export default function Index() {
         {/* 共同决策标题 */}
         <View className='section-heading'>
           <Text>
-            今天，我们一起决定
+            {coupleStatus === 'paused' ? '我们的共同历史' : '今天，我们一起决定'}
           </Text>
         </View>
 
-        {/* 发起共同决策 */}
-        <View
+        {/* 关系未知、已解绑或查询失败时隐藏操作入口 */}
+        {(coupleStatus === 'linked' || coupleStatus === 'paused') && <View
           className='primary-button'
           onClick={openDecisions}
         >
           <Text className='primary-icon'>
-            ＋
+            {coupleStatus === 'paused' ? '◷' : '＋'}
           </Text>
 
           <View>
             <Text className='primary-title'>
-              发起共同决策
+              {coupleStatus === 'paused' ? '查看共同历史（只读）' : '发起共同决策'}
             </Text>
 
             <Text className='primary-desc'>
-              说出想法，一起寻找答案
+              {coupleStatus === 'paused' ? '暂停期间不能创建或提交决策' : '说出想法，一起寻找答案'}
             </Text>
           </View>
 
           <Text className='primary-arrow'>
             →
           </Text>
-        </View>
+        </View>}
 
         {/* 下方功能卡片 */}
         <View className='feature-row'>
@@ -255,7 +267,7 @@ export default function Index() {
           {/* 爱情银行：跳转到已实现的统计和历史页面 */}
           <View
             className='feature-card love-card'
-            onClick={openLoveBank}
+            onClick={coupleStatus === 'linked' ? openLoveBank : undefined}
           >
             <Text className='feature-icon'>
               ♡
@@ -266,14 +278,14 @@ export default function Index() {
             </Text>
 
             <Text className='feature-desc'>
-              看见彼此的支持
+              {coupleStatus === 'linked' ? '看见彼此的支持' : coupleStatus === 'paused' ? '暂停期间不可用' : '关系确认后可用'}
             </Text>
           </View>
 
           {/* 决策记录：进入包含历史列表的决策 Tab */}
           <View
             className='feature-card history-card'
-            onClick={openDecisions}
+            onClick={coupleStatus === 'linked' || coupleStatus === 'paused' ? openDecisions : undefined}
           >
             <Text className='feature-icon'>
               ◷

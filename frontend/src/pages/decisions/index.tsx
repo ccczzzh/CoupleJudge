@@ -2,20 +2,33 @@ import { useRef, useState } from 'react'
 import Taro, { useDidShow } from '@tarojs/taro'
 import { View, Text, Input, Button } from '@tarojs/components'
 
+import { getMyCouple } from '../../services/couple-api'
+
 import {
   createDecisionInvite,
   getDecisionDetail,
+  getDecisionOutcome,
   getMyDecisions,
   getOutcomeReviewSummary,
   respondToDecisionInvitation
 } from '../../services/decision-api'
 
 import type {
+  DecisionResult,
+  DecisionOutcomeResult,
   MyDecisionListItem,
   OutcomeReviewSummary
 } from '../../services/decision-api'
 
 import './index.scss'
+
+type RelationshipMode = 'checking' | 'active' | 'paused' | 'unavailable'
+
+type PausedHistorySnapshot = {
+  detail: DecisionResult
+  outcome: DecisionOutcomeResult | null
+  review: OutcomeReviewSummary | null
+}
 
 type DecisionProgress = {
   title: string
@@ -124,6 +137,10 @@ function displayDate(value: string | null): string {
 }
 
 export default function Decisions() {
+  const [relationshipMode, setRelationshipMode] = useState<RelationshipMode>('checking')
+  const [pausedHistory, setPausedHistory] = useState<Record<string, PausedHistorySnapshot>>({})
+  const [pausedHistoryLoading, setPausedHistoryLoading] = useState<Record<string, boolean>>({})
+  const [pausedHistoryError, setPausedHistoryError] = useState<Record<string, string>>({})
   const [topic, setTopic] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [showCreateForm, setShowCreateForm] = useState(false)
@@ -170,13 +187,29 @@ export default function Decisions() {
 
   const loadMyDecisionList = async () => {
     const currentVersion = ++listRequestVersion.current
+    // Invalidate old relationship data before async verification; never show stale rows.
+    setRelationshipMode('checking')
+    setMyDecisions([])
+    setHasMoreDecisions(false)
+    setNextOffset(null)
+    setExpandedCaseId(null)
+    setPausedHistory({})
+    setPausedHistoryError({})
+    setPausedHistoryLoading({})
+    setShowCreateForm(false)
     setLoadingDecisions(true)
     setDecisionListError('')
     setReviewByCase({})
     try {
+      const current = await getMyCouple()
+      if (currentVersion !== listRequestVersion.current) return
+      if (current.status !== 'active' && current.status !== 'paused') {
+        throw new Error('当前关系不可访问，请刷新后重试')
+      }
       const response = await getMyDecisions(20, 0)
       if (!Array.isArray(response.decisions)) throw new Error('决策列表数据格式异常')
       if (currentVersion !== listRequestVersion.current) return
+      setRelationshipMode(current.status)
       setMyDecisions(response.decisions)
       setHasMoreDecisions(response.has_more === true)
       setNextOffset(typeof response.next_offset === 'number' ? response.next_offset : null)
@@ -184,6 +217,7 @@ export default function Decisions() {
     } catch (error) {
       if (currentVersion !== listRequestVersion.current) return
       setDecisionListError(error instanceof Error ? error.message : '决策列表加载失败')
+      setRelationshipMode('unavailable')
       setMyDecisions([])
       setHasMoreDecisions(false)
       setNextOffset(null)
@@ -193,6 +227,7 @@ export default function Decisions() {
   }
 
   const loadMoreDecisions = async () => {
+    if (relationshipMode !== 'active' && relationshipMode !== 'paused') return
     if (loadingDecisions || loadingMore || !hasMoreDecisions || nextOffset === null) return
     const currentVersion = listRequestVersion.current
     setLoadingMore(true)
@@ -222,7 +257,7 @@ export default function Decisions() {
   })
 
   const handleCreateDecisionInvite = async () => {
-    if (submitting) return
+    if (relationshipMode !== 'active' || submitting) return
     const title = topic.trim()
     if (!title) {
       Taro.showToast({ title: '请先填写决策主题', icon: 'none' })
@@ -247,7 +282,7 @@ export default function Decisions() {
 
   // 填写前先向后端核对邀请已经被接受；不根据前端按钮状态推断权限。
   const openRealProposal = async (caseId: string) => {
-    if (checkingCaseId !== null) return
+    if (relationshipMode !== 'active' || checkingCaseId !== null) return
     setCheckingCaseId(caseId)
     try {
       const detail = await getDecisionDetail(caseId)
@@ -273,7 +308,7 @@ export default function Decisions() {
 
   // 待我回应的邀请也在同一张时间排序列表内；不再在页面下方重复出现。
   const handleRespondToInvitation = async (caseId: string, action: 'accept' | 'decline') => {
-    if (respondingLock.current) return
+    if (relationshipMode !== 'active' || respondingLock.current) return
     respondingLock.current = true
     try {
       if (action === 'decline') {
@@ -308,15 +343,57 @@ export default function Decisions() {
   }
 
   const openRecommendation = (caseId: string) => {
+    if (relationshipMode !== 'active') return
     void Taro.navigateTo({
       url: `/pages/decision-recommendation/index?caseId=${encodeURIComponent(caseId)}`
     })
   }
 
   const openOutcome = (caseId: string) => {
+    // 已完成结果允许在 Paused 下只读访问；结果页会再次核对当前情侣关系。
+    if (relationshipMode !== 'active' && relationshipMode !== 'paused') return
     void Taro.navigateTo({
       url: `/pages/decision-outcome/index?caseId=${encodeURIComponent(caseId)}`
     })
+  }
+
+  const showHistory = async (caseId: string) => {
+    if (relationshipMode !== 'paused') return
+    const version = listRequestVersion.current
+    setPausedHistoryLoading(previous => ({ ...previous, [caseId]: true }))
+    setPausedHistoryError(previous => ({ ...previous, [caseId]: '' }))
+    try {
+      const detail = await getDecisionDetail(caseId)
+      if (version !== listRequestVersion.current) return
+      // Paused: 仅调用后端允许的只读详情/结果/本人反馈。
+      // 建议 GET 会返回 409，不应请求后静默当作「无建议」。
+      // 可读取的结果若发生网络错误，应提示错误而不是伪装为 null。
+      const [outcome, review] = await Promise.all([
+        detail.status === 'completed'
+          ? getDecisionOutcome(caseId) : Promise.resolve(null),
+        detail.status === 'completed'
+          ? getOutcomeReviewSummary(caseId) : Promise.resolve(null)
+      ])
+      if (version !== listRequestVersion.current) return
+      setPausedHistory(previous => ({ ...previous, [caseId]: { detail, outcome, review } }))
+    } catch (error) {
+      if (version !== listRequestVersion.current) return
+      setPausedHistoryError(previous => ({
+        ...previous, [caseId]: error instanceof Error ? error.message : '历史详情读取失败'
+      }))
+    } finally {
+      if (version === listRequestVersion.current) {
+        setPausedHistoryLoading(previous => ({ ...previous, [caseId]: false }))
+      }
+    }
+  }
+
+  const toggleHistory = (caseId: string) => {
+    const opening = expandedCaseId !== caseId
+    setExpandedCaseId(opening ? caseId : null)
+    if (opening && relationshipMode === 'paused' && !pausedHistory[caseId]) {
+      void showHistory(caseId)
+    }
   }
 
   const subtleText = { display: 'block' as const, color: '#8591a9', fontSize: '12px', lineHeight: '20px' }
@@ -327,16 +404,19 @@ export default function Decisions() {
         <Text className='decision-tag'>OUR DECISION</Text>
         <Text className='decision-title'>我们的共同决策</Text>
         <Text className='decision-subtitle'>最近发起的邀请和决策排在最前面，点击「查看详情」继续处理。</Text>
+        {relationshipMode === 'paused' && (
+          <Text className='waiting-note'>情侣关系已暂停：仅可查看共同历史与本人反馈，不能提交、编辑或使用爱情银行。</Text>
+        )}
 
-        <Button
+        {relationshipMode === 'active' && <Button
           className='decision-button'
           onClick={() => setShowCreateForm(previous => !previous)}
           style={{ marginBottom: '16px' }}
         >
           {showCreateForm ? '收起新决策表单' : '＋ 发起新的共同决策'}
-        </Button>
+        </Button>}
 
-        {showCreateForm && (
+        {showCreateForm && relationshipMode === 'active' && (
           <View className='decision-card'>
             <Text className='partner-heading'>发起决策邀请</Text>
             <Text className='field-label'>这次想一起决定什么？</Text>
@@ -423,7 +503,7 @@ export default function Decisions() {
                       <View style={{ width: '72px' }}>
                         <Button
                           size='mini'
-                          onClick={() => setExpandedCaseId(previous => previous === item.case_id ? null : item.case_id)}
+                          onClick={() => toggleHistory(item.case_id)}
                           style={{
                             margin: '0', padding: '5px 5px', width: '72px',
                             lineHeight: '23px', fontSize: '12px', borderRadius: '9px',
@@ -451,7 +531,39 @@ export default function Decisions() {
                           </Text>
                         )}
 
-                        {waitingForMyInvitationReply && (
+                        {relationshipMode === 'paused' && (
+                          <View>
+                            {pausedHistoryLoading[item.case_id] && (
+                              <Text style={subtleText}>正在加载只读历史详情…</Text>
+                            )}
+                            {pausedHistoryError[item.case_id] && (
+                              <Text style={subtleText}>读取失败：{pausedHistoryError[item.case_id]}</Text>
+                            )}
+                            {pausedHistory[item.case_id] && (
+                              <View>
+                                <Text style={subtleText}>方案 A：{pausedHistory[item.case_id].detail.option_a || (pausedHistory[item.case_id].detail.proposals_revealed === false ? '未填写或暂未公开' : '尚未填写')}</Text>
+                                <Text style={subtleText}>A 的理由：{pausedHistory[item.case_id].detail.reason_a || '无'}</Text>
+                                <Text style={subtleText}>方案 B：{pausedHistory[item.case_id].detail.option_b || (pausedHistory[item.case_id].detail.proposals_revealed === false ? '未填写或暂未公开' : '尚未填写')}</Text>
+                                <Text style={subtleText}>B 的理由：{pausedHistory[item.case_id].detail.reason_b || '无'}</Text>
+                                {['recommended', 'awaiting_outcome', 'completed'].includes(pausedHistory[item.case_id].detail.status) && (
+                                  <Text style={subtleText}>已保存的共同建议在关系暂停期间不可读取。</Text>
+                                )}
+                                {pausedHistory[item.case_id].outcome && (
+                                  <Text style={subtleText}>最终选择：{pausedHistory[item.case_id].outcome?.final_decision || pausedHistory[item.case_id].outcome?.final_choice}</Text>
+                                )}
+                                {pausedHistory[item.case_id].review && (
+                                  <View>
+                                    <Text style={subtleText}>已确认人数：{pausedHistory[item.case_id].review?.confirmation_count}/2</Text>
+                                    <Text style={subtleText}>我的确认：{pausedHistory[item.case_id].review?.my_confirmation || '尚未确认'}</Text>
+                                    <Text style={subtleText}>我的满意度：{pausedHistory[item.case_id].review?.my_feedback?.satisfaction_score ?? '未填写'}</Text>
+                                  </View>
+                                )}
+                              </View>
+                            )}
+                          </View>
+                        )}
+
+                        {relationshipMode === 'active' && waitingForMyInvitationReply && (
                           <View style={{ display: 'flex', flexDirection: 'row', gap: '10px' }}>
                             <Button
                               className='decision-button'
@@ -471,7 +583,7 @@ export default function Decisions() {
                           </View>
                         )}
 
-                        {progress.canWrite && (
+                        {relationshipMode === 'active' && progress.canWrite && (
                           <Button
                             className='decision-button'
                             loading={checkingCaseId === item.case_id}
@@ -480,15 +592,15 @@ export default function Decisions() {
                           >填写我的方案和理由</Button>
                         )}
 
-                        {readyForRecommendation && (
+                        {relationshipMode === 'active' && readyForRecommendation && (
                           <Button className='decision-button' onClick={() => openRecommendation(item.case_id)}>
                             {item.status === 'created' ? '生成共同决策建议' : '查看共同决策建议 / 记录最终选择'}
                           </Button>
                         )}
 
-                        {item.status === 'completed' && (
+                        {(relationshipMode === 'active' || relationshipMode === 'paused') && item.status === 'completed' && (
                           <Button className='decision-button' onClick={() => openOutcome(item.case_id)}>
-                            查看最终结果与双方确认
+                            {relationshipMode === 'paused' ? '查看完整结果（只读）' : '查看最终结果与双方确认'}
                           </Button>
                         )}
                       </View>
@@ -522,7 +634,7 @@ export default function Decisions() {
         </View>
 
         {/* 原有演示页面入口保留，但默认收起，避免在真实决策下方堆叠大量说明。 */}
-        <View className='decision-card'>
+        {relationshipMode === 'active' && <View className='decision-card'>
           <Button
             onClick={() => setShowDemo(previous => !previous)}
             style={{ backgroundColor: '#edf0f8', color: '#59647f', borderRadius: '12px' }}
@@ -542,7 +654,7 @@ export default function Decisions() {
               <Text style={subtleText}>真实流程：发起邀请 → 双方独立填写 → 生成建议 → 双方确认 → 爱情银行。</Text>
             </View>
           )}
-        </View>
+        </View>}
       </View>
     </View>
   )
