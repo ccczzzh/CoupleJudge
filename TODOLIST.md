@@ -1,52 +1,37 @@
 # 之间 · BTWN / CoupleJudge — 最新开发 TODO 与进度
 
-更新：2026-11-25（Europe/London） · main · [今日交接](docs/BTWN_V1_0_Daily_Handover_2026-11-25.md)  
-**V1 整体工程开发进度：约 86%（保守主观估算）**  
-**核心业务 F01–F12：约 93%（含候选成果）**  
-**对外发布：NO-GO。G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN（正式关闭待审核） | V1_NO_GO。**
+更新：2026-11-26（Europe/London） · main · [今日交接](docs/BTWN_V1_0_Daily_Handover_2026-11-26.md)  
+**V1 整体约 86% / 核心 F01–F12 约 93%：沿用 11-25 主观历史估算，今日不重新量化。**  
+**正式发布：NO-GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN。**
 
-本次提交仅更新 Markdown 与旧 TODO 归档。Stage 与测试通过不等于业务代码已合并到 main、正式数据库迁移或生产部署。
+本次仅 Markdown 提交。今晚本机修复未提交；早期 B4 隔离候选及本机开发构建的测试证据不可混用。
 
-## 0. 明天第一优先：B4.9B6C-R1
+## 0. 明天第一优先（2026-11-27）
 
-当前实测检查点 **B4_9B6B_R1_LOCAL_RUNTIME_GATE PASS**，B4.9B6C-R1 脚本已交付、尚无执行日志。开机后启动 Docker Desktop，核对候选及 SHA256，运行 [handover 第 3 节](docs/BTWN_V1_0_Daily_Handover_2026-11-25.md) 指定的完整脚本。不要重复复制 node_modules、重新跑已通过的 Taro 或 TCP 单项测试。失败时保留日志，不跳过门禁。
+- [ ] 保全 5 个本机修复文件及独立产物，git fetch/status/diff，核对远端文档提交，不 reset/clean 或盲目覆盖。
+- [ ] 启动原开发后端、核对数据库/测试栈及 health；确认同一精确修复候选。
+- [ ] **iPhone/Android 双真机、双账号复验 C3.8 正向及独立冲突提醒、Quick Decision、结果持久化和身份显示。** 详见 [handover 第 3 节](docs/BTWN_V1_0_Daily_Handover_2026-11-26.md)。如需移植至 B4 候选，受控整合并复验；禁止将本地模拟器通过当作 B4 真机通过。
 
-## 1. 进度口径
+## 1. 已完成（限定证据）
 
-| 维度 | 昨日 | 今日 | 说明 |
-|---|---:|---:|---|
-| 整体 V1 工程开发（含本地候选） | 约 82% | **约 86%** | 30 路由整体保护、监督入口、前端隐私与解绑 UI、真实构建及 TCP 联合验收均取得新证据；仍保留正式发布任务 |
-| F01–F12 核心功能（含候选） | 约 91% | **约 93%** | 业务实现、候选联调和前端真实构建更完整，真机、弱网及边界仍未完成 |
-| 对外发布准备度 | 历史约 75% | 暂不重新量化 | 缺少完整发布门禁计量；旧 75% 仅作历史参考 |
-| 正式发行 | NO-GO | **NO-GO** | P0 未关闭 |
+- [x] 继承 11-25 B4.1–B4.9B6B-R1 候选验证，见[旧 TODO](archive/todolist/TODOLIST_2026-11-26_pre-C3_8_parser_fix.md)。
+- [x] B4.9B6C-R1 隔离 HTTPS 联合验收；B4.9B6D 私有网络、MySQL 候选迁移、业务栈、真实微信认证准备；C1–C3.7 已有分阶段限定证据（[复用索引](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md)）。
+- [x] C3.8 本地只读结构化审计；定位正向提醒丢失、尾文截断；Parser 最小修复和 15 项测试。
+- [x] Runtime process 未定义根因确认，构建显式模式、API env 静态替换、缺失提前失败；隔离及本地 3.18.0/3.18.1 首页启动。
+- [x] 前端 20/20、相关后端 31/31；本机 typecheck 97→96、0 新增诊断，仍非 PASS。
+- [x] 开发环境合法域名调试、8000 端口恢复、health 200、微信登录和情侣状态恢复。
+- [x] Structured 历史 B 案例模拟器 7/7、用户确认提醒符合条件；Quick Decision 模拟器 8/8。
+- [x] 仅文档更新及归档；不代表业务源码合并或部署。
 
-百分比沿用历史主观工程里程碑估算，不是按 PASS 数、任务数或工时自动计算；本次约 +4 个百分点是基于新增候选开发与联合验收的保守调整，非客观精确值，不表示只剩 14% 时间或能立即上线。main 的业务代码未安装这些 B4 候选补丁。V2+（如猫咪法庭）不纳入 V1 口径。
+## 2. 本轮后续与发布优先级
 
-## 2. 已完成的限定工作（候选 / 测试证据）
-
-- [x] F01–F12 既有核心闭环：微信会话、邀请/绑定、提案/条件、建议、高风险分流、结果、确认/反馈/修订、爱情银行及历史读取（既有实现与限定测试）。
-- [x] B4.1–3：源码恢复审查、SQLite/MySQL 迁移 0001–0009、CLI、隔离备份恢复；生产未执行。
-- [x] B4.4：F02 绑定锁顺序、9 类业务写、G01 首次/终态 HTTP 认证及幂等重试。
-- [x] B4.5–6：Safe Send 及 30 个实际 Main 路由（12 GET + 9 业务写 + 5 账户/邀请 + 4 解绑写）整合；锁保护、撤销/解绑/重绑拒绝、提交后响应重检。
-- [x] B4.7：全 30 路由连续业务及并发终态重试真实 MySQL PASS。
-- [x] B4.8A/B：非合作式发送及事件循环卡死的独立 Supervisor；受监督 Uvicorn 入口和父进程死亡保护通过候选测试。
-- [x] B4.9A：真实 TCP 残留诊断完成；复现已发送数据晚于解绑抵达。诊断不等于安全门禁关闭。
-- [x] B4.9B1/2：origin 禁缓存及 Nginx 独立容器 fixture 通过。
-- [x] B4.9B3A-R2/B3B：关系 Header/Privacy Manager、API Client、Session、旧响应/跨会话重试保护。
-- [x] B4.9B4/B5：八实际页面的生命周期保护、前台轮询、五种自助解绑操作及 UI 候选；模拟验收。
-- [x] B4.9B6A-R2：真实 TypeScript 5.9.3、Taro 4.3.0 编译退出 0；9 页、测试 endpoint、源码/产物哈希核验。
-- [x] B4.9B6B-R1：实际前端 Service 经 TCP 与真实候选 Backend/MySQL 联合验收；终态、非终态 Header，5 种解绑及获知解绑后的延迟响应拒绝均 PASS。
-- [x] CJ-STD-001 E 盘开发文件管理规范已提交 main；本地隔离候选、历史证据和补丁未自动提交。
-
-## 3. 当前优先级及剩余验收
-
-| 优先 | 任务 | 状态与完成判据 |
+| 优先级 | 任务 | 判据 |
 |---|---|---|
-| 1 P0 | **B4.9B6C-R1 Docker/Nginx/HTTPS** | [ ] 已准备未运行；实际镜像构建、镜像源码核验、TLS 信任/主机名及拒绝不受信证书、权限隔离、解绑/重绑/登出、停止 upstream 后安全响应，测试资源清理 |
-| 2 P0 | B4.9B6D 双设备/真实微信 | [ ] 真实测试 AppID、合法测试域名与 HTTPS、真实 code 交换、两个微信账户完整流程、实际八页清理与过时响应/弹窗阻断、网络/后台/冷启动 |
-| 3 P0 | B4.9B7 标准及证据 | [ ] 将已确认的服务器授权/客户端获知解绑边界归档，明确不能撤回已离开控制范围的数据；整理可追溯的证据与风险审核 |
-| 4 P0 | B4.10 最终整合及回归 | [ ] 精确候选全量回归、迁移/部署审查、权限/并发/安全/负载/故障、依赖锁定、日志与敏感数据扫描，批准后业务代码正式合并；不得自动部署 |
-| 5 P0 | 全局 V1 发布工作 | [ ] 下节 G02–G05、正式迁移恢复、弱网、合规运维及审核全部闭环后才 GO |
+| P0 / 下一步 | C3.8 修复后双端真机 | 同一候选、双账号、正向与独立冲突案例、只读记录一致性；旧 C3.8 FAIL 不自动关闭 |
+| P0 | B4.9B6D 剩余 E2E | 精确候选的完整安全/解绑/重绑/旧响应/弹窗/后台/弱网等门禁；早期限定 PASS 不替代 |
+| P0 | B4.9B7 隐私边界审核 | 明确已离开控制范围的数据不可撤回；前台轮询非实时；保留证据及风险签核 |
+| P0 | B4.10 最终整合与回归 | 审核 Parser/Runtime 移植及 96 条 TS 诊断；全量前后端、安全/负载/故障/迁移/依赖与部署候选复验；批准后提交代码 |
+| P0 | 正式发布 | 下列全局门禁全部关闭；真实生产 API/HTTPS 合法域名、RC 与 GO/NO-GO |
 
 ## 4. 全局 P0 发布阻塞（继承旧 TODO，不因 B4 通过而删除）
 
@@ -78,12 +63,12 @@
 - [ ] 生产 HTTPS、域名、网络隔离、Secrets 管理、日志脱敏、监控告警、容量、成本及依赖版本锁定。
 - [ ] 微信平台资质/备案（适用时）、真实审核、灰度内测、回滚演练、RC 精确哈希、CI、风险签核及最终 GO/NO-GO。全部 P0 闭环前不得发布。
 
-## 5. 约束与证据入口
 
-- [今日 handover（2026-11-25）](docs/BTWN_V1_0_Daily_Handover_2026-11-25.md)：精确 E 盘路径、当前 PASS 及下一步脚本 hash。
-- [CJ-STD-001 文件管理规范](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)：所有新开发及测试文件存 E 盘规定目录，旧版本保留；原有 Temp 测试依赖不擅自搬迁。
-- [旧 TODO 原文归档](archive/todolist/TODOLIST_2026-11-25_pre-B4_9B6C.md)；[归档索引](archive/todolist/README.md)；[昨日 handover](docs/BTWN_V1_0_Daily_Handover_2026-11-24.md)。
-- [G01 GO/NO-GO 矩阵](docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md)；[功能范围冻结](docs/ss/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md)；[数据访问策略](docs/ss/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md)。
-- 本次仅文档提交；Windows 本机状态以用户实测输出为准。无真实 DB、真实凭证、生产部署或自动业务源码合并。保留失败日志、不放宽安全断言。
+## 5. 证据及管理
 
-**2026-11-25 收工：B4.9B6B-R1 PASS | B4.9B6C-R1 PENDING | G02_S2_P0_OPEN | V1_NO_GO。整体约 86%。**
+- [今日交接](docs/BTWN_V1_0_Daily_Handover_2026-11-26.md)；[昨日交接](docs/BTWN_V1_0_Daily_Handover_2026-11-25.md)；[旧 TODO 原文](archive/todolist/TODOLIST_2026-11-26_pre-C3_8_parser_fix.md)；[归档索引](archive/todolist/README.md)。
+- [CJ-STD-001](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)；[G01 矩阵](docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md)；[功能范围](docs/ss/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md)；[数据访问策略](docs/ss/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md)。
+- [复用资产库](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md)：新增通用参考按 candidate，明日导入本机真实新增源码前先脱敏、核验。
+- 不提交真实数据库、用户数据、凭证、私钥、node_modules 或 dist；不自动部署。进度以精确版本及实际验收记录为准。
+
+**2026-11-26 收工：Parser/Runtime 本地模拟器 PASS | 修复后双真机 PENDING | G02_S2_P0_OPEN | V1_NO_GO。**
