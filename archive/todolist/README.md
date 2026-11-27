@@ -70,3 +70,5 @@
 - 2026-11-27 22:32：[E5D.5A mock 通过更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-async-mock-pass.md)，原 blob `357b4855d6b882a36d148f39aa002b96ce2b700a`；14/14 mock PASS，页面与缓存待核验。
 
 - 2026-11-27 22:37：[E5D.5B 静态扫描通过更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-page-cache-audit-pass.md)，原 blob `8f39b314b90331be56bcf998546abe186a41eee3`；6/6 PASS，Profile 差异及真机检查待核对。
+
+- 2026-11-27 22:39：[E5D.5B Profile 差异取证更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-profile-diff-capture-pass.md)，原 blob `436c5cc7545fb52f237842881f50c88097d1fd30`；取证 PASS，三组 auth 变更待语义审阅。
