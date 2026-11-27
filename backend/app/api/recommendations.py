@@ -4,6 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Body, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.services.couple_business_write import business_write_scope
 from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.schemas.recommendations import RecommendationResult
@@ -25,7 +26,6 @@ def _result(decision, draft) -> RecommendationResult:
     )
 
 
-@router.post("/{case_id}/recommendation", response_model=RecommendationResult, status_code=201)
 def create_recommendation(
     case_id: UUID,
     actor: UUID = Depends(get_current_user_id),
@@ -33,7 +33,7 @@ def create_recommendation(
     payload: None = Body(default=None),  # Client must not supply actor or rule parameters.
 ):
     try:
-        with db.begin():
+        with business_write_scope(db, actor, case_id=case_id):
             draft = generate_recommendation(db, case_id=case_id, actor=actor)
             decision = require_recommendable_decision(db, case_id=case_id, actor=actor)
             result = _result(decision, draft)
@@ -44,7 +44,6 @@ def create_recommendation(
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
-@router.get("/{case_id}/recommendation", response_model=RecommendationResult)
 def get_recommendation(
     case_id: UUID,
     actor: UUID = Depends(get_current_user_id),

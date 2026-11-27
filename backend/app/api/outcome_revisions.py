@@ -2,6 +2,7 @@
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from app.services.couple_business_write import business_write_scope
 from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.api.outcomes import _result
@@ -12,14 +13,13 @@ from app.services.outcome_revisions import revise_disputed_outcome
 router = APIRouter(prefix="/decisions", tags=["outcome-revisions"])
 
 
-@router.post("/{case_id}/outcome/revision", response_model=OutcomeResult)
 def revise_outcome(
     case_id: UUID, payload: RevisionInput,
     actor: UUID = Depends(get_current_user_id),
     db: Session = Depends(get_db),
 ):
     try:
-        with db.begin():
+        with business_write_scope(db, actor, case_id=case_id):
             decision = revise_disputed_outcome(db, case_id=case_id, actor=actor, data=payload)
             response = _result(decision, db, actor=actor)
         return response

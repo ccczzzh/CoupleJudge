@@ -28,3 +28,5 @@
 - 2026-11-25 最新主 TODO：[TODOLIST.md](../../TODOLIST.md)；[当日收工交接](../../docs/BTWN_V1_0_Daily_Handover_2026-11-25.md)。截至 B4.9B6B-R1 PASS，B4.9B6C-R1 已准备、未运行。旧根 TODO 的原始 blob SHA：`8019ec3ba70a9f277df8cd8f211241c3ce2d56c8`，本次直接复用该 blob。
 
 - 2026-11-26 归档：[11-25 收工原版 TODO](./TODOLIST_2026-11-26_pre-C3_8_parser_fix.md)，直接复用 blob `a1114e425808d155f76f8959016733a3f09ede40`，不改原文。当前 [TODOLIST](../../TODOLIST.md) 与 [11-26 handover](../../docs/BTWN_V1_0_Daily_Handover_2026-11-26.md)。
+
+- 2026-11-27: [2026-11-26 TODO snapshot](./TODOLIST_2026-11-27_pre-B4-unified.md) preserved from base commit `1dc533f86e8a5fd5a0bb6ab7ef500b8ad3227e77`. See [2026-11-27 handover](../../docs/BTWN_V1_0_Daily_Handover_2026-11-27.md).

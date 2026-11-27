@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react'
-import Taro, { useDidShow, useRouter } from '@tarojs/taro'
+import { privacyPage, PrivacyPageProps } from '../../components/privacy-page'
+import { useRef, useState, useEffect } from 'react'
+import Taro, { useRouter } from '@tarojs/taro'
 import { View, Text, Button } from '@tarojs/components'
 
 import {
@@ -53,12 +54,15 @@ function readSavedRandomDisplay(
   if (!content.slice(matched[0].length).startsWith(optionText)) return null
 
   const remainder = content.slice(matched[0].length + optionText.length)
-  const reminder = /^。提醒：([^。]+。)/.exec(remainder)?.[1] ?? null
+  // 必须确认完整方案的结束边界；新格式无法确认时回退显示原始推荐。
+  if (remainder && !remainder.startsWith('。')) return null
+  // 正向条件提醒没有‘提醒：’前缀。保留全部尾文，避免新格式或多句提醒丢失。
+  const reminder = remainder.slice(1).replace(/^提醒[：:]/, '').trim() || null
 
   return { side, optionText, reminder }
 }
 
-export default function DecisionRecommendation() {
+function DecisionRecommendation({ guard }: PrivacyPageProps) {
   const router = useRouter()
   const caseId = typeof router.params.caseId === 'string'
     ? router.params.caseId
@@ -78,7 +82,10 @@ export default function DecisionRecommendation() {
 
   const loadViewerSide = async (version: number, expectedCoupleId: string) => {
     try {
-      const couple = await getMyCouple()
+    if (!guard.current()) return
+
+    try {
+      const couple = await guard.run(() => getMyCouple())
       if (version !== requestVersion.current) return
       const session = getAuthSession()
       const userId = session?.userId.toLowerCase()
@@ -89,11 +96,21 @@ export default function DecisionRecommendation() {
         setViewerSide('B')
       }
     } catch {
+      if (!guard.current()) return
+
       // 身份辅助标签查询失败不能阻断推荐数据读取。
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
   const readPage = async () => {
+    try {
+    if (!guard.current()) return
+
     const version = ++requestVersion.current
     setLoading(true)
     setLoadingError('')
@@ -108,7 +125,7 @@ export default function DecisionRecommendation() {
     }
 
     try {
-      const detail = await getDecisionDetail(caseId)
+      const detail = await guard.run(() => getDecisionDetail(caseId))
       if (version !== requestVersion.current) return
       setDecision(detail)
 
@@ -122,11 +139,13 @@ export default function DecisionRecommendation() {
         detail.status === 'awaiting_outcome' ||
         detail.status === 'completed'
       ) {
-        const saved = await getDecisionRecommendation(caseId)
+        const saved = await guard.run(() => getDecisionRecommendation(caseId))
         if (version !== requestVersion.current) return
         setRecommendation(saved)
       }
     } catch (error) {
+      if (!guard.current()) return
+
       if (version !== requestVersion.current) return
       const message = error instanceof Error
         ? error.message
@@ -135,11 +154,16 @@ export default function DecisionRecommendation() {
     } finally {
       if (version === requestVersion.current) setLoading(false)
     }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
+    }
   }
 
-  useDidShow(() => {
+  useEffect(() => {
     void readPage()
-  })
+  }, [])
 
   const bothSubmitted = decision !== null &&
     Boolean(decision.option_a && decision.option_a.trim()) &&
@@ -173,48 +197,60 @@ export default function DecisionRecommendation() {
     : null
 
   const generate = async () => {
+    try {
+    if (!guard.current()) return
+
     if (!canGenerate || generating || generationLock.current || !caseId) return
 
-    const confirmation = await Taro.showModal({
+    const confirmation = await guard.run(() => Taro.showModal({
       title: '生成共同决策建议？',
       content: '将根据双方的方案和理由生成一次讨论建议。遇到可能的安全风险会改为安全提示。每份决策只生成一次。',
       confirmText: '生成建议',
       cancelText: '再想想'
-    })
+    }))
     if (!confirmation.confirm || generationLock.current) return
 
     generationLock.current = true
     setGenerating(true)
     try {
-      const result = await createDecisionRecommendation(caseId)
+      const result = await guard.run(() => createDecisionRecommendation(caseId))
       setRecommendation(result)
       setDecision(previous => previous
         ? { ...previous, status: result.status }
         : previous)
-      Taro.showToast({ title: '结果已生成', icon: 'success' })
+      guard.fire(() => Taro.showToast({ title: '结果已生成', icon: 'success' }))
     } catch (error) {
+      if (!guard.current()) return
+
       const message = error instanceof Error ? error.message : '生成建议失败'
       // 另一部手机可能已经生成过。只尝试 GET，不会重复 POST。
       if (message.includes('已生成建议') || message.includes('重复推荐')) {
         try {
-          const saved = await getDecisionRecommendation(caseId)
+          const saved = await guard.run(() => getDecisionRecommendation(caseId))
           setRecommendation(saved)
           setDecision(previous => previous
             ? { ...previous, status: saved.status }
             : previous)
           return
         } catch {
+      if (!guard.current()) return
+
           // 保留原来的具体业务错误，用户可选择刷新。
         }
       }
-      Taro.showModal({
+      guard.fire(() => Taro.showModal({
         title: '暂时无法生成建议',
         content: message,
         showCancel: false
-      })
+      }))
     } finally {
       generationLock.current = false
       setGenerating(false)
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
@@ -346,9 +382,9 @@ export default function DecisionRecommendation() {
                   安全提示不是双方应当折中或继续确认的建议。 */}
               {isOrdinaryRecommendation && (
                 <Button
-                  onClick={() => void Taro.navigateTo({
+                  onClick={() => void guard.fire(() => Taro.navigateTo({
                     url: `/pages/decision-outcome/index?caseId=${encodeURIComponent(caseId)}`
-                  })}
+                  }))}
                   style={{ backgroundColor: '#7e9de7', color: '#ffffff', borderRadius: '14px', marginTop: '18px' }}
                 >
                   继续：记录我们的最终决定
@@ -382,7 +418,7 @@ export default function DecisionRecommendation() {
       )}
 
       <Button
-        onClick={() => void Taro.navigateBack({ delta: 1 })}
+        onClick={() => void guard.fire(() => Taro.navigateBack({ delta: 1 }))}
         style={{ borderRadius: '14px', backgroundColor: '#edf0f8', color: '#55647f' }}
       >
         返回我的决策
@@ -390,3 +426,5 @@ export default function DecisionRecommendation() {
     </View>
   )
 }
+
+export default privacyPage(DecisionRecommendation)

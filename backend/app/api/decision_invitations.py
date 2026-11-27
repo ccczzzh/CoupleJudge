@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
+from app.services.couple_business_write import business_write_scope
 from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.models import Couple, Decision
@@ -15,12 +16,11 @@ from app.api.decisions import _result
 router = APIRouter(prefix="/decisions", tags=["decision-invitations"])
 
 
-@router.get("/invitations/pending", response_model=PendingInvitations)
 def get_pending_invitations(actor: UUID = Depends(get_current_user_id),
-                            db: Session = Depends(get_db)):
+                            db: Session = Depends(get_db), *, locked_couple_id: UUID):
     rows = db.scalars(
         select(Decision).join(Couple, Decision.couple_id == Couple.couple_id)
-        .where(Couple.status == "active")
+        .where(Couple.status == "active", Couple.couple_id == locked_couple_id)
         .where((Couple.partner_a_id == actor) | (Couple.partner_b_id == actor))
         .where(Decision.created_by != actor)
         .where(Decision.invitation_status == "pending")
@@ -29,11 +29,10 @@ def get_pending_invitations(actor: UUID = Depends(get_current_user_id),
     return PendingInvitations(invitations=[_result(item) for item in rows])
 
 
-@router.post("/{case_id}/invitation/respond", response_model=InvitationResponse)
 def respond_to_invitation(case_id: UUID, payload: InvitationRespond,
                           actor: UUID = Depends(get_current_user_id),
                           db: Session = Depends(get_db)):
-    with db.begin():
+    with business_write_scope(db, actor, case_id=case_id):
         decision = db.get(Decision, case_id)
         if decision is None:
             raise HTTPException(status_code=404, detail="决策邀请不存在")

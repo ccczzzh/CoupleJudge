@@ -20,3 +20,13 @@ __all__.append("DecisionConstraint")
 
 from .auth_session import AuthSession
 __all__.append("AuthSession")
+
+# G01 data models are additive; migration and endpoints are not yet enabled.
+from .current_couple_membership import CurrentCoupleMembership
+from .couple_unlink_request import CoupleUnlinkRequest
+from .couple_lifecycle_event import CoupleLifecycleEvent
+from .couple_operation_idempotency import CoupleOperationIdempotency
+__all__ += [
+    "CurrentCoupleMembership", "CoupleUnlinkRequest",
+    "CoupleLifecycleEvent", "CoupleOperationIdempotency",
+]

@@ -4,6 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.services.couple_business_write import business_write_scope
 from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.models import Couple
@@ -22,7 +23,6 @@ def _read_summary(db: Session, case_id: UUID, actor: UUID) -> ReviewSummary:
     return summary(db, decision=decision, couple=couple, actor=actor)
 
 
-@router.get("/{case_id}/outcome/reviews", response_model=ReviewSummary)
 def get_review_summary(
     case_id: UUID,
     actor: UUID = Depends(get_current_user_id),
@@ -31,14 +31,13 @@ def get_review_summary(
     return _read_summary(db, case_id, actor)
 
 
-@router.post("/{case_id}/outcome/confirmation", response_model=ReviewSummary, status_code=201)
 def confirm_reported_outcome(
     case_id: UUID, payload: ConfirmationInput,
     actor: UUID = Depends(get_current_user_id),
     db: Session = Depends(get_db),
 ):
     try:
-        with db.begin():
+        with business_write_scope(db, actor, case_id=case_id):
             submit_confirmation(db, case_id=case_id, actor=actor, payload=payload)
             result = _read_summary(db, case_id, actor)
         return result
@@ -48,14 +47,13 @@ def confirm_reported_outcome(
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
-@router.post("/{case_id}/outcome/feedback", response_model=ReviewSummary, status_code=201)
 def submit_personal_feedback(
     case_id: UUID, payload: FeedbackInput,
     actor: UUID = Depends(get_current_user_id),
     db: Session = Depends(get_db),
 ):
     try:
-        with db.begin():
+        with business_write_scope(db, actor, case_id=case_id):
             submit_feedback(db, case_id=case_id, actor=actor, payload=payload)
             result = _read_summary(db, case_id, actor)
         return result

@@ -1,3 +1,4 @@
+import { privacyPage, PrivacyPageProps } from '../../components/privacy-page'
 
 import { useState } from 'react'
 import Taro from '@tarojs/taro'
@@ -10,7 +11,7 @@ import {
 
 import './index.scss'
 
-export default function CoupleLink() {
+function CoupleLink({ guard }: PrivacyPageProps) {
   const [inviteCode, setInviteCode] = useState('')
   const [createdCode, setCreatedCode] = useState('')
   const [expiresIn, setExpiresIn] = useState(30)
@@ -21,109 +22,139 @@ export default function CoupleLink() {
 
   // 创建情侣邀请码
   const createInvite = async () => {
+    try {
+    if (!guard.current()) return
+
     if (creating || connected) return
 
     setCreating(true)
     setCreatedCode('')
 
     try {
-      const result = await createCoupleInvite()
+      const result = await guard.run(() => createCoupleInvite())
 
       setCreatedCode(result.code)
       setExpiresIn(result.expires_in_minutes)
 
-      Taro.showToast({
+      guard.fire(() => Taro.showToast({
         title: '邀请码创建成功',
         icon: 'success'
-      })
+      }))
     } catch (error) {
+      if (!guard.current()) return
+
       const message = error instanceof Error
         ? error.message
         : '创建失败，请稍后重试'
 
-      Taro.showToast({
+      guard.fire(() => Taro.showToast({
         title: message.slice(0, 16),
         icon: 'none'
-      })
+      }))
     } finally {
       setCreating(false)
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
   // 复制邀请码
   const copyInvite = async () => {
+    try {
+    if (!guard.current()) return
+
     if (!createdCode) return
 
     try {
-      await Taro.setClipboardData({
+      await guard.run(() => Taro.setClipboardData({
         data: createdCode
-      })
+      }))
 
-      Taro.showToast({
+      guard.fire(() => Taro.showToast({
         title: '邀请码已复制',
         icon: 'success'
-      })
+      }))
     } catch {
-      Taro.showToast({
+      if (!guard.current()) return
+
+      guard.fire(() => Taro.showToast({
         title: '复制失败，请重试',
         icon: 'none'
-      })
+      }))
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
   // 接受另一半的情侣邀请
   const acceptInvite = async () => {
+    try {
+    if (!guard.current()) return
+
     if (accepting || connected) return
 
     const code = inviteCode.trim().toUpperCase()
 
     if (code.length !== 12) {
-      Taro.showToast({
+      guard.fire(() => Taro.showToast({
         title: '请输入完整的12位邀请码',
         icon: 'none'
-      })
+      }))
       return
     }
 
     // 排除易混淆的 O、0、I、1
     if (!/^[A-HJ-NP-Z2-9]{12}$/.test(code)) {
-      Taro.showToast({
+      guard.fire(() => Taro.showToast({
         title: '邀请码包含无效字符',
         icon: 'none'
-      })
+      }))
       return
     }
 
     setAccepting(true)
 
     try {
-      const result = await acceptCoupleInvite(code)
+      const result = await guard.run(() => acceptCoupleInvite(code))
 
       if (result.status === 'active') {
         setConnected(true)
         setCreatedCode('')
 
-        Taro.showToast({
+        guard.fire(() => Taro.showToast({
           title: '情侣连接成功',
           icon: 'success'
-        })
+        }))
       } else {
-        Taro.showToast({
+        guard.fire(() => Taro.showToast({
           title: '连接状态异常，请重试',
           icon: 'none'
-        })
+        }))
       }
     } catch (error) {
+      if (!guard.current()) return
+
       const message = error instanceof Error
         ? error.message
         : '连接失败，请稍后重试'
 
-      Taro.showToast({
+      guard.fire(() => Taro.showToast({
         title: message.slice(0, 16),
         icon: 'none'
-      })
+      }))
     } finally {
       setAccepting(false)
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
@@ -274,3 +305,5 @@ export default function CoupleLink() {
     </View>
   )
 }
+
+export default privacyPage(CoupleLink)

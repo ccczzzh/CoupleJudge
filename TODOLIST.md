@@ -1,37 +1,49 @@
-# 之间 · BTWN / CoupleJudge — 最新开发 TODO 与进度
+# BTWN / CoupleJudge - Development TODO
 
-更新：2026-11-26（Europe/London） · main · [今日交接](docs/BTWN_V1_0_Daily_Handover_2026-11-26.md)  
-**V1 整体约 86% / 核心 F01–F12 约 93%：沿用 11-25 主观历史估算，今日不重新量化。**  
-**正式发布：NO-GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN。**
+Updated: 2026-11-27 (Europe/London).
 
-本次仅 Markdown 提交。今晚本机修复未提交；早期 B4 隔离候选及本机开发构建的测试证据不可混用。
+**B4 unified integration: 11/13 (84.6%).**
+**Release: V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN.**
 
-## 0. 明天第一优先（2026-11-27）
+The historical overall V1 estimate of approximately 86%
+and F01-F12 estimate of approximately 93% are retained
+only as historical estimates, not new measurements.
 
-- [ ] 保全 5 个本机修复文件及独立产物，git fetch/status/diff，核对远端文档提交，不 reset/clean 或盲目覆盖。
-- [ ] 启动原开发后端、核对数据库/测试栈及 health；确认同一精确修复候选。
-- [ ] **iPhone/Android 双真机、双账号复验 C3.8 正向及独立冲突提醒、Quick Decision、结果持久化和身份显示。** 详见 [handover 第 3 节](docs/BTWN_V1_0_Daily_Handover_2026-11-26.md)。如需移植至 B4 候选，受控整合并复验；禁止将本地模拟器通过当作 B4 真机通过。
+## 1. B4 unified integration
 
-## 1. 已完成（限定证据）
+- [x] U01-U05: Environment, dependency and source integration.
+- [x] U06: Frontend privacy and runtime validation.
+- [x] U07: Backend and isolated MySQL regression.
+- [x] U08: TypeScript noEmit, zero diagnostics in validated candidate.
+- [x] U09: Frozen WeChat build and private HTTPS test stack.
+- [x] U10: Business workflow acceptance.
+- [x] U11: Two-device controlled persistence acceptance.
+- [ ] U12: Candidate Git integration.
+  - [x] U12A: Inventory.
+  - [x] U12B-C: Separate candidate worktree and source integration.
+  - [x] U12D: Git content verification; documented whitespace exception.
+  - [ ] U12E: Handover documentation final review.
+  - [ ] U12F: Authorized candidate commit and push.
+- [ ] U13: Reusable asset and development-standard archival.
 
-- [x] 继承 11-25 B4.1–B4.9B6B-R1 候选验证，见[旧 TODO](archive/todolist/TODOLIST_2026-11-26_pre-C3_8_parser_fix.md)。
-- [x] B4.9B6C-R1 隔离 HTTPS 联合验收；B4.9B6D 私有网络、MySQL 候选迁移、业务栈、真实微信认证准备；C1–C3.7 已有分阶段限定证据（[复用索引](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md)）。
-- [x] C3.8 本地只读结构化审计；定位正向提醒丢失、尾文截断；Parser 最小修复和 15 项测试。
-- [x] Runtime process 未定义根因确认，构建显式模式、API env 静态替换、缺失提前失败；隔离及本地 3.18.0/3.18.1 首页启动。
-- [x] 前端 20/20、相关后端 31/31；本机 typecheck 97→96、0 新增诊断，仍非 PASS。
-- [x] 开发环境合法域名调试、8000 端口恢复、health 200、微信登录和情侣状态恢复。
-- [x] Structured 历史 B 案例模拟器 7/7、用户确认提醒符合条件；Quick Decision 模拟器 8/8。
-- [x] 仅文档更新及归档；不代表业务源码合并或部署。
+## 2. Next priorities
 
-## 2. 本轮后续与发布优先级
+- Review and save the candidate branch. No main merge or deployment.
+- Finish U13, preserving historical scripts and failed audit revisions.
+- Investigate U10-BUG-001 simulator identity/role discrepancy.
+- Review unbound-state repeated HTTP 404 requests.
+- Complete remaining release-grade security and privacy acceptance.
+- Maintain all G02-G05 and F5C2 release gates.
 
-| 优先级 | 任务 | 判据 |
-|---|---|---|
-| P0 / 下一步 | C3.8 修复后双端真机 | 同一候选、双账号、正向与独立冲突案例、只读记录一致性；旧 C3.8 FAIL 不自动关闭 |
-| P0 | B4.9B6D 剩余 E2E | 精确候选的完整安全/解绑/重绑/旧响应/弹窗/后台/弱网等门禁；早期限定 PASS 不替代 |
-| P0 | B4.9B7 隐私边界审核 | 明确已离开控制范围的数据不可撤回；前台轮询非实时；保留证据及风险签核 |
-| P0 | B4.10 最终整合与回归 | 审核 Parser/Runtime 移植及 96 条 TS 诊断；全量前后端、安全/负载/故障/迁移/依赖与部署候选复验；批准后提交代码 |
-| P0 | 正式发布 | 下列全局门禁全部关闭；真实生产 API/HTTPS 合法域名、RC 与 GO/NO-GO |
+## 3. Evidence boundaries
+
+- 89/89 earlier manual checkpoints were user-reported.
+- R11 verified 14 completed-case checks and 9 post-exit checks.
+- Five decision records and two Love Bank records were retained.
+- Current relationship memberships were cleared.
+- R11 recommendation digests matched before and after safety exit.
+- Earlier reopen checks do not establish cross-run text identity.
+- H5, production deployment and final release are outside this PASS.
 
 ## 4. 全局 P0 发布阻塞（继承旧 TODO，不因 B4 通过而删除）
 
@@ -64,11 +76,17 @@
 - [ ] 微信平台资质/备案（适用时）、真实审核、灰度内测、回滚演练、RC 精确哈希、CI、风险签核及最终 GO/NO-GO。全部 P0 闭环前不得发布。
 
 
-## 5. 证据及管理
 
-- [今日交接](docs/BTWN_V1_0_Daily_Handover_2026-11-26.md)；[昨日交接](docs/BTWN_V1_0_Daily_Handover_2026-11-25.md)；[旧 TODO 原文](archive/todolist/TODOLIST_2026-11-26_pre-C3_8_parser_fix.md)；[归档索引](archive/todolist/README.md)。
-- [CJ-STD-001](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)；[G01 矩阵](docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md)；[功能范围](docs/ss/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md)；[数据访问策略](docs/ss/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md)。
-- [复用资产库](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md)：新增通用参考按 candidate，明日导入本机真实新增源码前先脱敏、核验。
-- 不提交真实数据库、用户数据、凭证、私钥、node_modules 或 dist；不自动部署。进度以精确版本及实际验收记录为准。
+## 5. Evidence and management
 
-**2026-11-26 收工：Parser/Runtime 本地模拟器 PASS | 修复后双真机 PENDING | G02_S2_P0_OPEN | V1_NO_GO。**
+- [2026-11-27 handover](docs/BTWN_V1_0_Daily_Handover_2026-11-27.md)
+- [2026-11-26 handover](docs/BTWN_V1_0_Daily_Handover_2026-11-26.md)
+- [Previous TODO snapshot](archive/todolist/TODOLIST_2026-11-27_pre-B4-unified.md)
+- [Archive index](archive/todolist/README.md)
+- [CJ-STD-001](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)
+
+All local test artifacts remain in their original directories.
+Do not commit raw logs, credentials, user data, databases,
+private configuration, node_modules or dist.
+
+**Release gate: V1_NO_GO.**

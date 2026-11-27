@@ -1,6 +1,6 @@
 
 import Taro from '@tarojs/taro'
-import { saveAuthSession } from './auth-session'
+import { saveAuthSession, authGeneration, getAuthSession } from './auth-session'
 import { API_BASE_URL } from './api-config'
 
 interface LoginResponse {
@@ -13,7 +13,10 @@ interface LoginResponse {
 let pendingLogin: Promise<void> | null = null
 
 async function performWechatLogin(): Promise<void> {
+  getAuthSession()
+  const generation = authGeneration()
   const loginResult = await Taro.login()
+  if (generation !== authGeneration()) throw new Error('登录状态已变化')
 
   if (!loginResult.code) {
     throw new Error('未能获取微信登录凭证')
@@ -50,15 +53,16 @@ if (
     access_token: data.access_token,
     user_id: data.user_id,
     expires_in: data.expires_in
-  })
+  }, generation)
 }
 
 // 供应用启动、首页重试等场景调用
 export function loginWithWechat(): Promise<void> {
   if (!pendingLogin) {
-    pendingLogin = performWechatLogin().finally(() => {
-      pendingLogin = null
-    })
+    pendingLogin = performWechatLogin().then(
+      () => { pendingLogin = null },
+      error => { pendingLogin = null; throw error }
+    )
   }
 
   return pendingLogin

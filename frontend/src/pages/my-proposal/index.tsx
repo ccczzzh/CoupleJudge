@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react'
-import Taro, { useDidShow, useRouter } from '@tarojs/taro'
+import { privacyPage, PrivacyPageProps } from '../../components/privacy-page'
+import { useRef, useState, useEffect } from 'react'
+import Taro, { useRouter } from '@tarojs/taro'
 import { View, Text, Input, Textarea, Button } from '@tarojs/components'
 
 import { getDecisionDetail, submitMyProposal } from '../../services/decision-api'
@@ -119,7 +120,7 @@ async function saveConditions(caseId: string, payload: ConditionValues): Promise
   )
 }
 
-export default function MyProposal() {
+function MyProposal({ guard }: PrivacyPageProps) {
   const router = useRouter()
   const caseId = typeof router.params?.caseId === 'string' ? router.params.caseId : ''
   const isDemo = !caseId
@@ -153,6 +154,9 @@ export default function MyProposal() {
   const [saveNotice, setSaveNotice] = useState('')
 
   const loadDecision = async () => {
+    try {
+    if (!guard.current()) return
+
     if (isDemo) return
     const version = ++requestVersion.current
     setLoading(true)
@@ -162,8 +166,8 @@ export default function MyProposal() {
     setSaveNotice('')
     try {
       // 独立登录身份确定 A/B，绝不能用“谁发起邀请”推断归属。
-      const detail = await getDecisionDetail(caseId)
-      const couple = await getMyCouple()
+      const detail = await guard.run(() => getDecisionDetail(caseId))
+      const couple = await guard.run(() => getMyCouple())
       if (version !== requestVersion.current) return
       const userId = getAuthSession()?.userId
       const side: Side | null = userId === couple.partner_a_id ? 'A'
@@ -179,7 +183,7 @@ export default function MyProposal() {
 
       // 条件读取失败不阻断“普通文字方案”，但不可盲目覆盖未知条件。
       try {
-        const overview = await readConditions(caseId)
+        const overview = await guard.run(() => readConditions(caseId))
         if (version !== requestVersion.current) return
         const ownRow = side === 'A' ? overview.partner_a : overview.partner_b
         const partnerRow = side === 'A' ? overview.partner_b : overview.partner_a
@@ -198,11 +202,15 @@ export default function MyProposal() {
         setRequiredFeatures(ownRow?.required_features || [])
         setOfferedFeatures(ownRow?.offered_features || [])
       } catch (caught) {
+      if (!guard.current()) return
+
         if (version !== requestVersion.current) return
         setConditionsError(caught instanceof Error ? caught.message : '暂时无法读取附加条件')
         setConditionsLoaded(false)
       }
     } catch (caught) {
+      if (!guard.current()) return
+
       if (version !== requestVersion.current) return
       setDecision(null)
       setMySide(null)
@@ -210,11 +218,16 @@ export default function MyProposal() {
     } finally {
       if (version === requestVersion.current) setLoading(false)
     }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
+    }
   }
 
-  useDidShow(() => {
+  useEffect(() => {
     if (!isDemo) void loadDecision()
-  })
+  }, [])
 
   const canSubmit = isDemo || (
     !!decision && !!mySide && decision.invitation_status === 'accepted' &&
@@ -235,26 +248,29 @@ export default function MyProposal() {
   }
 
   const handleSubmit = async () => {
+    try {
+    if (!guard.current()) return
+
     if (submitting || writeLock.current || confirmationLock.current) return
     const cleanedOption = option.trim()
     const cleanedReason = reason.trim()
     if (!cleanedOption || !cleanedReason) {
-      Taro.showToast({ title: '请填写方案和理由', icon: 'none' })
+      guard.fire(() => Taro.showToast({ title: '请填写方案和理由', icon: 'none' }))
       return
     }
     if (isDemo) {
-      Taro.showToast({ title: '演示模式，不会保存', icon: 'none', duration: 2500 })
+      guard.fire(() => Taro.showToast({ title: '演示模式，不会保存', icon: 'none', duration: 2500 }))
       return
     }
     if (!canSubmit) {
-      Taro.showToast({ title: '邀请未接受或已进入推荐阶段', icon: 'none' })
+      guard.fire(() => Taro.showToast({ title: '邀请未接受或已进入推荐阶段', icon: 'none' }))
       return
     }
 
     let conditionPayload: ConditionValues | null = null
     if (structuredEnabled) {
       if (!conditionsLoaded) {
-        Taro.showToast({ title: '请先确认已有条件', icon: 'none' })
+        guard.fire(() => Taro.showToast({ title: '请先确认已有条件', icon: 'none' }))
         return
       }
       try {
@@ -279,22 +295,24 @@ export default function MyProposal() {
           throw new Error('填写可用时间时，请同时填写自己方案的预计耗时')
         }
       } catch (caught) {
-        Taro.showModal({
+      if (!guard.current()) return
+
+        guard.fire(() => Taro.showModal({
           title: '附加条件需要检查',
           content: caught instanceof Error ? caught.message : '请检查附加条件',
           showCancel: false
-        })
+        }))
         return
       }
       if (!myConditionsSaved) {
         confirmationLock.current = true
         let agreed = false
         try {
-          const answer = await Taro.showModal({
+          const answer = await guard.run(() => Taro.showModal({
             title: '启用条件比较？',
             content: '启用后，另一半也必须保存自己的条件记录，才能生成结构化建议。当前版本没有撤销条件模式的入口。',
             confirmText: '确认启用', cancelText: '再想想'
-          })
+          }))
           agreed = answer.confirm
         } finally {
           confirmationLock.current = false
@@ -307,7 +325,7 @@ export default function MyProposal() {
     setSubmitting(true)
     setSaveNotice('')
     try {
-      const result = await submitMyProposal(caseId, cleanedOption, cleanedReason)
+      const result = await guard.run(() => submitMyProposal(caseId, cleanedOption, cleanedReason))
       setSubmittedSide(result.side)
       setDecision(result.decision)
 
@@ -315,23 +333,25 @@ export default function MyProposal() {
         setSaveNotice(partnerConditionsSaved
           ? '方案已保存。另一半已启用条件比较；你也需要参与条件填写才能生成 V2 建议。'
           : '方案和理由已保存。')
-        Taro.showToast({ title: '我的想法已保存', icon: 'success' })
+        guard.fire(() => Taro.showToast({ title: '我的想法已保存', icon: 'success' }))
         return
       }
 
       // 第二次写入只发生在用户主动启用结构化条件时。
       // 两次 PATCH 不是同一个事务，必须区分“方案已保存”和“条件已确认”。
       try {
-        await saveConditions(caseId, conditionPayload)
+        await guard.run(() => saveConditions(caseId, conditionPayload))
         setMyConditionsSaved(true)
         setConditionsLoaded(true)
         setSaveNotice('方案及结构化条件均已由服务器确认保存。请等待另一半填写条件。')
-        Taro.showToast({ title: '方案与条件已保存', icon: 'success' })
+        guard.fire(() => Taro.showToast({ title: '方案与条件已保存', icon: 'success' }))
       } catch (caught) {
+      if (!guard.current()) return
+
         // 只使用 GET 核查是否已保存；绝不因超时自动重发 PATCH。
         let confirmed = false
         try {
-          const overview = await readConditions(caseId)
+          const overview = await guard.run(() => readConditions(caseId))
           const own = result.side === 'A' ? overview.partner_a : overview.partner_b
           confirmed = !!own && matchesConditions(own, conditionPayload)
           if (confirmed) {
@@ -339,32 +359,41 @@ export default function MyProposal() {
             setConditionsLoaded(true)
           }
         } catch {
+      if (!guard.current()) return
+
           // 保留不确定状态，交由用户后续刷新确认。
         }
         if (confirmed) {
           setSaveNotice('方案和条件均已保存，已从服务器重新核对。')
-          Taro.showToast({ title: '方案与条件已保存', icon: 'success' })
+          guard.fire(() => Taro.showToast({ title: '方案与条件已保存', icon: 'success' }))
         } else {
           setSaveNotice('文字方案已保存；附加条件是否成功尚未确认。请刷新核对，勿连续重复提交。')
-          await Taro.showModal({
+          await guard.run(() => Taro.showModal({
             title: '文字方案已保存',
             content: '附加条件未获得成功确认。请返回或刷新本页查看状态，确认后再决定是否手动重试。\n\n详情：' +
               (caught instanceof Error ? caught.message : '网络异常'),
             showCancel: false
-          })
+          }))
         }
       }
     } catch (caught) {
+      if (!guard.current()) return
+
       // 文字方案 PATCH 未获得成功响应时，不自动重发写入。
       setSaveNotice('方案提交未获得成功确认，请重新进入本页核对服务器状态后再操作。')
-      await Taro.showModal({
+      await guard.run(() => Taro.showModal({
         title: '请检查方案状态',
         content: caught instanceof Error ? caught.message : '提交失败，请刷新确认',
         showCancel: false
-      })
+      }))
     } finally {
       writeLock.current = false
       setSubmitting(false)
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
@@ -454,7 +483,7 @@ export default function MyProposal() {
                 onClick={() => {
                   if (!structuredInputsEnabled || (!isDemo && !conditionsLoaded)) return
                   if (myConditionsSaved && structuredEnabled) {
-                    Taro.showToast({ title: '已保存的条件模式暂不可撤销', icon: 'none' })
+                    guard.fire(() => Taro.showToast({ title: '已保存的条件模式暂不可撤销', icon: 'none' }))
                     return
                   }
                   setStructuredEnabled(previous => !previous)
@@ -578,3 +607,5 @@ export default function MyProposal() {
     </View>
   )
 }
+
+export default privacyPage(MyProposal)

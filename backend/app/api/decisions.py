@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from sqlalchemy import literal_column, or_, select
 from sqlalchemy.orm import Session
 
+from app.services.couple_business_write import business_write_scope
 from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.models import Couple, Decision
@@ -40,13 +41,12 @@ def _result(decision: Decision) -> DecisionResult:
     )
 
 
-@router.post("", response_model=DecisionResult, status_code=201)
 def create_decision(
     payload: DecisionCreate,
     actor: UUID = Depends(get_current_user_id),
     db: Session = Depends(get_db),
 ):
-    with db.begin():
+    with business_write_scope(db, actor, couple_id=payload.couple_id):
         couple = db.get(Couple, payload.couple_id)
         if couple is None or actor not in (couple.partner_a_id, couple.partner_b_id):
             raise HTTPException(status_code=404, detail="情侣关系不存在")
@@ -91,12 +91,12 @@ def _has_complete_proposal(option: str | None, reason: str | None) -> bool:
     return bool(option and option.strip() and reason and reason.strip())
 
 
-@router.get("", response_model=DecisionListResult)
 def list_my_decisions(
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
     actor: UUID = Depends(get_current_user_id),
     db: Session = Depends(get_db),
+    *, locked_couple_id: UUID,
 ):
     # Always use the authenticated user ID; never trust a client-supplied couple ID.
     # New decisions have a real UTC created_at; all historical rows on this
@@ -116,6 +116,7 @@ def list_my_decisions(
         .join(Couple, Decision.couple_id == Couple.couple_id)
         .where(
             Couple.status == "active",
+            Couple.couple_id == locked_couple_id,
             or_(Couple.partner_a_id == actor, Couple.partner_b_id == actor),
         )
         .order_by(*order_columns)
@@ -152,7 +153,6 @@ def list_my_decisions(
     )
 
 
-@router.get("/{case_id}", response_model=DecisionResult)
 def read_decision(
     case_id: UUID,
     actor: UUID = Depends(get_current_user_id),
@@ -161,7 +161,6 @@ def read_decision(
     return _result(_get_authorised_decision(db, case_id, actor))
 
 
-@router.patch("/{case_id}/proposal", response_model=ProposalResult)
 def submit_proposal(
     case_id: UUID,
     payload: ProposalInput,
@@ -169,7 +168,7 @@ def submit_proposal(
     db: Session = Depends(get_db),
 ):
     try:
-        with db.begin():
+        with business_write_scope(db, actor, case_id=case_id):
             _get_authorised_decision(db, case_id, actor)
             side = submit_partner_proposal(
                 db, case_id=case_id, actor_user_id=actor,

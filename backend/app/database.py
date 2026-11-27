@@ -18,7 +18,15 @@ def _session_factory():
     if not url:
         raise HTTPException(status_code=503, detail="数据库连接尚未配置")
 
-    engine = create_engine(url, pool_pre_ping=True)
+    engine = (
+        create_engine(
+            url,
+            pool_pre_ping=True,
+            isolation_level="READ COMMITTED",
+        )
+        if make_url(url).get_backend_name() == "mysql"
+        else create_engine(url, pool_pre_ping=True)
+    )
 
     # SQLite disables foreign-key checks by default, unlike PostgreSQL.
     # Enforce them for the local development database as well.

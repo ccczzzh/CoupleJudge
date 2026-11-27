@@ -4,8 +4,16 @@ import devConfig from './dev'
 import prodConfig from './prod'
 
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
-export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
+export default defineConfig<'webpack5'>(async (merge, { command }) => {
+  // Taro 在加载配置前读取当前 mode 的 .env 文件；缺失时不能生成会白屏的产物。
+  const apiBaseUrl = process.env.TARO_APP_API_BASE_URL
+  if (command === 'build' && !apiBaseUrl?.trim()) {
+    throw new Error('TARO_APP_API_BASE_URL is required. Set it in the selected .env mode or build environment.')
+  }
   const baseConfig: UserConfigExport<'webpack5'> = {
+    env: {
+      TARO_APP_API_BASE_URL: JSON.stringify(apiBaseUrl ?? '')
+    },
     projectName: 'frontend',
     date: '2026-10-14',
     designWidth: 750,

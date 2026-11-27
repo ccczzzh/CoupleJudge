@@ -1,13 +1,17 @@
-import { useRef, useState } from 'react'
-import Taro, { useDidShow } from '@tarojs/taro'
+import { UnlinkPanel } from '../../components/unlink-panel'
+import { ApiError } from '../../services/api-client'
+import { privacyPage, PrivacyPageProps } from '../../components/privacy-page'
+import { useRef, useState, useEffect } from 'react'
+import Taro from '@tarojs/taro'
 import { View, Text, Button, Image } from '@tarojs/components'
 
 import { getMyCouple } from '../../services/couple-api'
 import { getAuthSession, clearAuthSession } from '../../services/auth-session'
+import { loginWithWechat } from '../../services/wechat-login'
 import { API_BASE_URL } from '../../services/api-config'
 import logo from '../../assets/couplejudge-logo.png'
 
-type CoupleStatus = 'loading' | 'linked' | 'unlinked' | 'error' | 'signed_out'
+type CoupleStatus = 'loading' | 'linked' | 'paused' | 'unlinked' | 'error' | 'signed_out'
 
 const pageStyle = {
   minHeight: '100vh',
@@ -46,7 +50,7 @@ const secondaryButtonStyle = {
   fontSize: '14px'
 }
 
-export default function Profile() {
+function Profile({ guard }: PrivacyPageProps) {
   const [status, setStatus] = useState<CoupleStatus>('loading')
   const [userId, setUserId] = useState('')
   const [coupleId, setCoupleId] = useState('')
@@ -58,6 +62,9 @@ export default function Profile() {
 
   // 读取现有微信会话及服务端情侣关系，不在前端猜测绑定状态。
   const refresh = async () => {
+    try {
+    if (!guard.current()) return
+
     if (logoutLock.current) return
     const version = ++requestVersion.current
     setStatus('loading')
@@ -66,7 +73,8 @@ export default function Profile() {
 
     try {
       // 统一 API 客户端会在需要时通过微信登录恢复本应用的会话。
-      const couple = await getMyCouple()
+      if (!getAuthSession()) { setStatus('signed_out'); return }
+      const couple = await guard.run(() => getMyCouple())
       if (version !== requestVersion.current) return
 
       setUserId(getAuthSession()?.userId || '')
@@ -78,39 +86,51 @@ export default function Profile() {
         setErrorText('情侣关系状态异常，请稍后刷新')
       }
     } catch (error) {
+      if (!guard.current()) return
+
       if (version !== requestVersion.current) return
       const message = error instanceof Error ? error.message : '读取账户状态失败'
       setUserId(getAuthSession()?.userId || '')
 
       // 尚未绑定是正常业务状态，不是网络故障。
-      if (message.includes('没有已绑定的情侣关系')) {
+      if (error instanceof ApiError && error.statusCode === 409) {
+        setStatus('paused')
+      } else if (error instanceof ApiError && error.statusCode === 404) {
         setStatus('unlinked')
       } else {
         setErrorText(message)
         setStatus('error')
       }
     }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
+    }
   }
 
-  useDidShow(() => {
+  useEffect(() => {
     void refresh()
-  })
+  }, [])
 
   const openCoupleLink = () => {
-    void Taro.navigateTo({ url: '/pages/couple-link/index' })
+    void guard.fire(() => Taro.navigateTo({ url: '/pages/couple-link/index' }))
   }
 
   const openLoveBank = () => {
-    void Taro.switchTab({ url: '/pages/love-bank/index' })
+    void guard.fire(() => Taro.switchTab({ url: '/pages/love-bank/index' }))
   }
 
   const openDecisions = () => {
-    void Taro.switchTab({ url: '/pages/decisions/index' })
+    void guard.fire(() => Taro.switchTab({ url: '/pages/decisions/index' }))
   }
 
   // 退出的是 CoupleJudge 服务器会话，不会退出手机微信账号。
   // 不调用 authenticatedRequest：它会在无会话 / 401 时自动重新登录。
   const logout = async () => {
+    try {
+    if (!guard.current()) return
+
     if (logoutLock.current) return
 
     const session = getAuthSession()
@@ -118,20 +138,20 @@ export default function Profile() {
       setUserId('')
       setCoupleId('')
       setStatus('signed_out')
-      await Taro.showModal({
+      await guard.run(() => Taro.showModal({
         title: '当前没有有效会话',
-        content: '本地登录状态已经失效。再次访问需要账户的功能时，小程序将使用当前微信账号自动登录。',
+        content: '本地登录状态已经失效。请在我的页面主动重新登录。',
         showCancel: false
-      })
+      }))
       return
     }
 
-    const confirmation = await Taro.showModal({
+    const confirmation = await guard.run(() => Taro.showModal({
       title: '退出当前登录？',
-      content: '这会使当前 CoupleJudge 登录会话失效，不会解绑伴侣或删除记录，也不会退出微信。再次使用时会自动用当前微信账号登录。',
+      content: '这会使当前 CoupleJudge 登录会话失效，不会解绑伴侣或删除记录，也不会退出微信。再次使用时请主动重新登录。',
       confirmText: '退出登录',
       cancelText: '取消'
-    })
+    }))
     if (!confirmation.confirm || logoutLock.current) return
 
     logoutLock.current = true
@@ -140,11 +160,11 @@ export default function Profile() {
     let shouldRefresh = false
 
     try {
-      const response = await Taro.request({
+      const response = await guard.run(() => Taro.request({
         url: `${API_BASE_URL}/api/v1/auth/logout`,
         method: 'POST',
         header: { Authorization: `Bearer ${session.accessToken}` }
-      })
+      }))
 
       // 204：服务端已撤销该会话；401：原令牌已不可用。
       if (response.statusCode !== 204 && response.statusCode !== 401) {
@@ -162,19 +182,21 @@ export default function Profile() {
       setStatus('signed_out')
       setErrorText('')
 
-      await Taro.showModal({
+      await guard.run(() => Taro.showModal({
         title: response.statusCode === 204 ? '已退出当前会话' : '原登录已失效',
-        content: '不会删除情侣关系或历史决策。重新进入需要账户的页面时，小程序将自动用当前微信账号登录。',
+        content: '不会删除情侣关系或历史决策。请在我的页面主动重新登录。',
         showCancel: false
-      })
+      }))
     } catch (error) {
+      if (!guard.current()) return
+
       const message = error instanceof Error ? error.message : '网络异常'
       // 服务器撤销结果不明时不假装“退出成功”，保留本地状态以便核对。
-      await Taro.showModal({
+      await guard.run(() => Taro.showModal({
         title: '退出状态尚未确认',
         content: `${message}。请检查网络后再试。`,
         showCancel: false
-      })
+      }))
       shouldRefresh = true
     } finally {
       logoutLock.current = false
@@ -182,6 +204,11 @@ export default function Profile() {
       if (shouldRefresh) {
         void refresh()
       }
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
@@ -238,6 +265,8 @@ export default function Profile() {
             ) : null}
             <Button style={secondaryButtonStyle} onClick={openLoveBank}>查看爱情银行</Button>
           </>
+        ) : status === 'paused' ? (
+          <Text style={mutedStyle}>当前关系已暂停，普通共同数据不可访问，但仍可处理解绑或安全退出。</Text>
         ) : status === 'unlinked' ? (
           <>
             <Text style={mutedStyle}>目前尚未绑定伴侣，可以通过邀请码建立连接。</Text>
@@ -246,7 +275,7 @@ export default function Profile() {
         ) : status === 'signed_out' ? (
           <>
             <Text style={mutedStyle}>本应用会话已退出；需要时可重新登录。</Text>
-            <Button style={secondaryButtonStyle} onClick={() => void refresh()}>重新登录并查看</Button>
+            <Button style={secondaryButtonStyle} onClick={() => guard.fire(async () => { try { await loginWithWechat() } catch { guard.fire(() => Taro.showToast({title:'登录失败，请重试',icon:'none'})) } })}>重新登录并查看</Button>
           </>
         ) : (
           <>
@@ -256,6 +285,7 @@ export default function Profile() {
             <Button style={secondaryButtonStyle} onClick={() => void refresh()}>重新检查</Button>
           </>
         )}
+        {(status === 'linked' || status === 'paused') && <UnlinkPanel guard={guard} />}
       </View>
 
       <View style={cardStyle}>
@@ -270,7 +300,7 @@ export default function Profile() {
           双方方案与理由属于私人决策记录；只有双方共同认可后，符合条件的选择才会计入爱情银行。
         </Text>
         <Text style={{ ...mutedStyle, marginTop: '10px' }}>
-          个人反馈应仅对本人可见。当前开发版尚未提供自助解绑、账户删除或数据导出入口；这些能力需要后续开发和验收。
+          个人反馈应仅对本人可见。自助解绑可在情侣关系中操作。账户删除与数据导出仍待开发和验收。
         </Text>
       </View>
 
@@ -305,3 +335,5 @@ export default function Profile() {
     </View>
   )
 }
+
+export default privacyPage(Profile)

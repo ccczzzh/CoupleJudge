@@ -2,6 +2,7 @@
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from app.services.couple_business_write import business_write_scope
 from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.schemas.decision_constraints import ConstraintInput, ConstraintResult, ConstraintsOverview
@@ -20,11 +21,10 @@ def _result(row) -> ConstraintResult:
     })
 
 
-@router.patch("/{case_id}/constraints", response_model=ConstraintResult)
 def update_own_constraints(case_id: UUID, payload: ConstraintInput,
                            actor: UUID = Depends(get_current_user_id), db: Session = Depends(get_db)):
     try:
-        with db.begin():
+        with business_write_scope(db, actor, case_id=case_id):
             row = submit_constraints(db, case_id=case_id, actor=actor, payload=payload)
             response = _result(row)
         return response
@@ -36,7 +36,6 @@ def update_own_constraints(case_id: UUID, payload: ConstraintInput,
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
-@router.get("/{case_id}/constraints", response_model=ConstraintsOverview)
 def get_constraints(case_id: UUID, actor: UUID = Depends(get_current_user_id),
                     db: Session = Depends(get_db)):
     try:

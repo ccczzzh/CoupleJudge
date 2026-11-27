@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react'
-import Taro, { useDidShow, useRouter } from '@tarojs/taro'
+import { privacyPage, PrivacyPageProps } from '../../components/privacy-page'
+import { useRef, useState, useEffect } from 'react'
+import Taro, { useRouter } from '@tarojs/taro'
 import { View, Text, Button, Textarea } from '@tarojs/components'
 import { getAuthSession } from '../../services/auth-session'
 import { getMyCouple } from '../../services/couple-api'
@@ -74,7 +75,7 @@ function statusText(review: OutcomeReviewSummary): string {
   return `等待双方确认（${review.confirmation_count}/2）`
 }
 
-export default function DecisionOutcomePage() {
+function DecisionOutcomePage({ guard }: PrivacyPageProps) {
   const router = useRouter()
   const caseId = typeof router.params.caseId === 'string' ? router.params.caseId : ''
 
@@ -107,18 +108,31 @@ export default function DecisionOutcomePage() {
   // 辅助标签加载失败时保留中性的 A/B 名称，绝不猜测谁是“我”。
   const loadViewerSide = async (version: number, expectedCoupleId: string) => {
     try {
-      const couple = await getMyCouple()
+    if (!guard.current()) return
+
+    try {
+      const couple = await guard.run(() => getMyCouple())
       if (version !== requestVersion.current) return
       const userId = getAuthSession()?.userId.toLowerCase()
       if (!userId || couple.couple_id !== expectedCoupleId || couple.status !== 'active') return
       if (userId === couple.partner_a_id.toLowerCase()) setViewerSide('A')
       else if (userId === couple.partner_b_id.toLowerCase()) setViewerSide('B')
     } catch {
+      if (!guard.current()) return
+
       // 仅影响辅助文案，不影响结果查询、确认或反馈功能。
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
   const readPage = async (): Promise<PageReadResult> => {
+    try {
+    if (!guard.current()) return { kind: 'failed' }
+
     const version = ++requestVersion.current
     setLoading(true)
     setLoadingError('')
@@ -137,7 +151,7 @@ export default function DecisionOutcomePage() {
     }
 
     try {
-      const detail = await getDecisionDetail(caseId)
+      const detail = await guard.run(() => getDecisionDetail(caseId))
       if (version !== requestVersion.current) return { kind: 'failed' }
       setDecision(detail)
       // 不阻塞主要页面的读取；已登录的双方会得到各自正确的身份标签。
@@ -145,9 +159,9 @@ export default function DecisionOutcomePage() {
 
       // 避免把“还没有上报结果”的 404 误当作网络错误。
       if (detail.status === 'completed') {
-        const savedOutcome = await getDecisionOutcome(caseId)
+        const savedOutcome = await guard.run(() => getDecisionOutcome(caseId))
         if (version !== requestVersion.current) return { kind: 'failed' }
-        const savedReview = await getOutcomeReviewSummary(caseId)
+        const savedReview = await guard.run(() => getOutcomeReviewSummary(caseId))
         if (version !== requestVersion.current) return { kind: 'failed' }
         setOutcome(savedOutcome)
         setReview(savedReview)
@@ -155,18 +169,25 @@ export default function DecisionOutcomePage() {
       }
       return { kind: 'not-submitted' }
     } catch (error) {
+      if (!guard.current()) return { kind: 'failed' }
+
       if (version !== requestVersion.current) return { kind: 'failed' }
       setLoadingError(error instanceof Error ? error.message : '读取最终决定失败，请稍后重试')
       return { kind: 'failed' }
     } finally {
       if (version === requestVersion.current) setLoading(false)
     }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return { kind: 'failed' }
+    }
   }
 
-  useDidShow(() => {
+  useEffect(() => {
     // 防止页面重新显示时的自动刷新清空正在提交的快照。
     if (!writeLock.current) void readPage()
-  })
+  }, [])
 
   const canPropose = decision !== null &&
     (decision.status === 'recommended' || decision.status === 'awaiting_outcome') &&
@@ -180,9 +201,12 @@ export default function DecisionOutcomePage() {
     : choices
 
   const proposeOutcome = async () => {
+    try {
+    if (!guard.current()) return
+
     if (!canPropose || !caseId || writeLock.current) return
     if (choice === null) {
-      Taro.showToast({ title: '请先主动选择一个结果', icon: 'none' })
+      guard.fire(() => Taro.showToast({ title: '请先主动选择一个结果', icon: 'none' }))
       return
     }
 
@@ -190,94 +214,63 @@ export default function DecisionOutcomePage() {
     const selectedChoice = choice
     const cleanDetail = otherDetail.trim()
     if (selectedChoice === 'other' && !cleanDetail) {
-      Taro.showToast({ title: '请填写共同提出的新方案', icon: 'none' })
+      guard.fire(() => Taro.showToast({ title: '请填写共同提出的新方案', icon: 'none' }))
       return
     }
     if (selectedChoice === 'other' && cleanDetail.length > 2000) {
-      Taro.showToast({ title: '新方案不能超过2000字', icon: 'none' })
+      guard.fire(() => Taro.showToast({ title: '新方案不能超过2000字', icon: 'none' }))
       return
     }
-
-    const selectedLabel = displayChoiceLabel(selectedChoice, viewerSide)
-    const selectedText = selectedChoice === 'other'
-      ? cleanDetail
-      : decision ? optionText(selectedChoice, decision) : null
-    const preview = selectedText
-      ? `\n方案内容：${selectedText.length > 80 ? `${selectedText.slice(0, 80)}…` : selectedText}`
-      : ''
-    const consequence = selectedChoice === 'undecided'
-      ? '这会把「暂时不决定」作为本次正式记录，并计入你本人对该记录的确认。'
-      : '确认后将正式保存这次选择，并计入你本人的确认。'
 
     // 弹窗显示期间也锁住操作；取消时绝不发送任何写请求。
     writeLock.current = true
     setConfirmingOutcome(true)
-    let outcomeSaved = false
     let startedWrite = false
     try {
-      const confirmation = await Taro.showModal({
+      const confirmation = await guard.run(() => Taro.showModal({
         title: '确认提交最终选择？',
-        content: `你选择了「${selectedLabel}」。${preview}\n${consequence}另一半仍需独立确认。提交后不能直接撤回。`,
+        content: '请先核对页面上的选择及填写内容。提交后不能直接撤回，另一半仍需独立确认。',
         confirmText: '确认提交',
         cancelText: '再检查'
-      })
+      }))
       if (!confirmation.confirm) return
 
       startedWrite = true
       setSubmittingOutcome(true)
       // 第一步：只保存一次结果，失败时绝不自动重复 POST。
-      const submittedOutcome = await submitDecisionOutcome(caseId, selectedChoice, selectedChoice === 'other' ? cleanDetail : '')
-      outcomeSaved = true
+      const submittedOutcome = await guard.run(() => submitDecisionOutcome(caseId, selectedChoice, selectedChoice === 'other' ? cleanDetail : ''))
 
       // 第二步：自动记录此次明确提交者的确认；不能代另一半表态。
       // 两次请求非同一事务；若第二步失败，使用已有的单独补记入口。
-      await submitMyOutcomeConfirmation(caseId, 'confirmed', submittedOutcome.outcome_revision)
-      Taro.showToast({ title: '已记录你的选择（1/2）', icon: 'none' })
-      await readPage()
+      await guard.run(() => submitMyOutcomeConfirmation(caseId, 'confirmed', submittedOutcome.outcome_revision))
+      guard.fire(() => Taro.showToast({ title: '已记录你的选择（1/2）', icon: 'none' }))
+      await guard.run(() => readPage())
     } catch (error) {
+      if (!guard.current()) return
+
       if (!startedWrite) {
-        Taro.showToast({ title: '确认窗口暂时无法打开', icon: 'none' })
+        guard.fire(() => Taro.showToast({ title: '确认窗口暂时无法打开', icon: 'none' }))
         return
       }
       // 409 / 超时 / 响应丢失：只读取真实状态，绝不再次 POST。
-      const refreshed = await readPage()
-      const message = error instanceof Error ? error.message : '网络异常，请检查当前状态'
-      if (refreshed.kind === 'saved') {
-        const currentId = getAuthSession()?.userId.toLowerCase()
-        const submittedByMe = !!currentId &&
-          refreshed.outcome.reported_by.toLowerCase() === currentId
-        const mine = refreshed.review.my_confirmation
-        const confirmInfo = mine === 'confirmed'
-          ? '你对当前版本的认可也已记录。'
-          : mine === 'disputed'
-            ? '你对当前版本的不同意见已记录。'
-            : '你尚未确认当前版本；如结果是你提交的，可以点击「补记我的认可」。'
-        await Taro.showModal({
-          title: submittedByMe ? '已查到你提交的结果' : '已查到另一半提交的结果',
-          content: `服务器已保存一份最终结果（V${refreshed.outcome.outcome_revision}）。${confirmInfo}请以刷新后的页面为准，不要重复提交。详情：${message}`,
-          showCancel: false
-        })
-      } else if (refreshed.kind === 'not-submitted') {
-        await Taro.showModal({
-          title: '目前尚未查到最终结果',
-          content: `刚才重新读取了服务器，但目前未查到已提交结果。请求可能仍在处理中，请稍后再次点击「刷新结果和确认状态」，不要立即重复提交。详情：${message}`,
-          showCancel: false
-        })
-      } else {
-        await Taro.showModal({
-          title: outcomeSaved ? '结果已收到成功响应' : '暂时无法核实是否已保存',
-          content: `目前无法从服务器成功读取最新结果。请在网络恢复后先手动刷新，再决定下一步；不要盲目重复提交。详情：${message}`,
-          showCancel: false
-        })
-      }
+      await guard.run(() => readPage())
+      guard.fire(() => Taro.showModal({ title: '请核对结果状态', content: '已尝试刷新，请以当前页面为准；若无法核实，恢复网络后先刷新，不要重复提交。', showCancel: false }))
     } finally {
       writeLock.current = false
       setSubmittingOutcome(false)
       setConfirmingOutcome(false)
     }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
+    }
   }
 
   const confirmForMyself = async (answer: OutcomeConfirmation) => {
+    try {
+    if (!guard.current()) return
+
     if (!caseId || !outcome || !review || review.my_confirmation !== null ||
       review.mutually_confirmed || writeLock.current) return
 
@@ -287,28 +280,32 @@ export default function DecisionOutcomePage() {
     writeLock.current = true
     setSubmittingConfirmation(true)
     try {
-      const updated = await submitMyOutcomeConfirmation(caseId, answer, expectedRevision)
+      const updated = await guard.run(() => submitMyOutcomeConfirmation(caseId, answer, expectedRevision))
       setReview(updated)
-      Taro.showToast({ title: agreeing ? '已记录你的确认' : '已记录你的不同意见', icon: 'none' })
+      guard.fire(() => Taro.showToast({ title: agreeing ? '已记录你的确认' : '已记录你的不同意见', icon: 'none' }))
     } catch (error) {
+      if (!guard.current()) return
+
       // 必须先 GET；如果 POST 成功但响应丢失，不允许诱导用户重新确认。
-      const refreshed = await readPage()
-      const message = error instanceof Error ? error.message : '确认状态暂时无法核实'
-      const result = refreshed.kind === 'saved' && refreshed.review.my_confirmation !== null
-        ? `服务器已记录你的回应：${refreshed.review.my_confirmation === 'confirmed' ? '我已认可' : '我有不同意见'}。请勿重复提交。`
-        : refreshed.kind === 'failed'
-          ? '网络暂时不可用，未能核实是否已保存；恢复网络后先刷新。'
-          : '尚未查到你的确认记录，请稍后刷新，避免重复提交。'
-      await Taro.showModal({ title: '请核对确认状态', content: `${result}详情：${message}`, showCancel: false })
+      await guard.run(() => readPage())
+      guard.fire(() => Taro.showModal({ title: '请核对确认状态', content: '请以当前页面为准；若无法核实，恢复网络后先刷新，不要重复提交。', showCancel: false }))
     } finally {
       writeLock.current = false
       setSubmittingConfirmation(false)
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
   // 异议修订仅允许原结果提出者操作。提交前先展示完整影响，取消则不写入。
   // 修订与本人确认是两个独立请求；失败时先读取服务器，不盲目重试。
   const submitRevision = async () => {
+    try {
+    if (!guard.current()) return
+
     if (!caseId || !outcome || !review || !isReporter ||
       review.disputed_count === 0 || review.mutually_confirmed ||
       !revisionChoice || writeLock.current) return
@@ -319,15 +316,15 @@ export default function DecisionOutcomePage() {
     const reason = revisionReason.trim()
     const detail = revisionDetail.trim()
     if (!reason || reason.length > 1000) {
-      Taro.showToast({ title: '请填写1至1000字的修改原因', icon: 'none' })
+      guard.fire(() => Taro.showToast({ title: '请填写1至1000字的修改原因', icon: 'none' }))
       return
     }
     if (selectedChoice === 'other' && !detail) {
-      Taro.showToast({ title: '请填写新的共同方案', icon: 'none' })
+      guard.fire(() => Taro.showToast({ title: '请填写新的共同方案', icon: 'none' }))
       return
     }
     if (selectedChoice === 'other' && detail.length > 2000) {
-      Taro.showToast({ title: '新方案不能超过2000字', icon: 'none' })
+      guard.fire(() => Taro.showToast({ title: '新方案不能超过2000字', icon: 'none' }))
       return
     }
 
@@ -336,80 +333,69 @@ export default function DecisionOutcomePage() {
         : selectedChoice === 'other' ? detail : null
     if (selectedChoice === outcome.final_choice &&
       candidate === outcome.final_decision) {
-      Taro.showToast({ title: '新结果必须与上一版不同', icon: 'none' })
+      guard.fire(() => Taro.showToast({ title: '新结果必须与上一版不同', icon: 'none' }))
       return
     }
-
-    const selectedLabel = displayChoiceLabel(selectedChoice, viewerSide)
-    const contentPreview = selectedChoice === 'other' ? detail
-      : selectedChoice === 'undecided' ? '暂时不决定'
-        : (decision ? optionText(selectedChoice, decision) : null)
-    const shortPreview = contentPreview
-      ? `${contentPreview.slice(0, 80)}${contentPreview.length > 80 ? '…' : ''}`
-      : '无'
-    const shortReason = `${reason.slice(0, 80)}${reason.length > 80 ? '…' : ''}`
 
     // 用户点击确认之前不调用任何写入接口，也不改变现有结果。
     // writeLock 在弹窗出现前锁定，避免连续点击打开多个确认框。
     writeLock.current = true
     setConfirmingRevision(true)
     let startedWrite = false
-    let revisionSaved = false
     try {
-      const confirmation = await Taro.showModal({
+      const confirmation = await guard.run(() => Taro.showModal({
         title: '确认提交修订？',
-        content: `当前结果版本：V${expectedRevision} → V${expectedRevision + 1}\n新选择：${selectedLabel}\n方案：${shortPreview}\n修改原因：${shortReason}\n\n确认后将保存新版本、归档旧版确认，并记录你对新版本的认可；另一半仍需重新确认。提交后不能直接撤回。`,
+        content: '请核对页面上的新选择及修改原因。提交后将保存新版本，双方需要重新确认。',
         confirmText: '确认修订',
         cancelText: '再检查'
-      })
+      }))
       if (!confirmation.confirm) return
 
       startedWrite = true
       setRevising(true)
       // 后端依据 expected_revision 阻止旧页面覆盖更新后的结果。
-      const revisedOutcome = await reviseDecisionOutcome(
+      const revisedOutcome = await guard.run(() => reviseDecisionOutcome(
         caseId, expectedRevision, selectedChoice, reason,
         selectedChoice === 'other' ? detail : ''
-      )
-      revisionSaved = true
+      ))
 
       // 本人提交修订后，单独记录对新版本的确认；不能代替另一半确认。
-      await submitMyOutcomeConfirmation(caseId, 'confirmed', revisedOutcome.outcome_revision)
+      await guard.run(() => submitMyOutcomeConfirmation(caseId, 'confirmed', revisedOutcome.outcome_revision))
       setShowRevisionForm(false)
       setRevisionChoice(null)
       setRevisionReason('')
       setRevisionDetail('')
-      await readPage()
-      Taro.showToast({ title: '新版本已保存，等待另一半回应', icon: 'none' })
+      await guard.run(() => readPage())
+      guard.fire(() => Taro.showToast({ title: '新版本已保存，等待另一半回应', icon: 'none' }))
     } catch (error) {
+      if (!guard.current()) return
+
       if (!startedWrite) {
-        Taro.showToast({ title: '确认窗口暂时无法打开', icon: 'none' })
+        guard.fire(() => Taro.showToast({ title: '确认窗口暂时无法打开', icon: 'none' }))
         return
       }
       // 修订响应丢失后先核实结果版本与确认状态；不重复 POST。
-      const refreshed = await readPage()
+      await guard.run(() => readPage())
       setShowRevisionForm(false)
-      const message = error instanceof Error ? error.message : '网络异常，请刷新状态'
-      const revisionState = refreshed.kind === 'failed'
-        ? '网络暂时不可用，未能核实最新版本；请恢复网络后刷新，勿重复提交。'
-        : refreshed.kind === 'saved' && refreshed.outcome.outcome_revision > expectedRevision
-          ? `服务器已有新版本 V${refreshed.outcome.outcome_revision}。${refreshed.review.my_confirmation === null ? '你的认可尚未记录，可使用「补记我的认可」。' : '你的回应也已记录。'}`
-          : '服务器尚未查到新版本，请稍后手动刷新，勿立即重复提交。'
-      await Taro.showModal({
-        title: revisionSaved ? '修订请求已成功响应' : '请核对修订结果',
-        content: `${revisionState}详情：${message}`,
-        showCancel: false
-      })
+      guard.fire(() => Taro.showModal({ title: '请核对修订状态', content: '请以当前页面为准；若无法核实，恢复网络后先刷新，不要重复提交。', showCancel: false }))
     } finally {
       writeLock.current = false
       setRevising(false)
       setConfirmingRevision(false)
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
   // 本人的主观反馈只在双方已共同认可后提交。
   // 发送失败时先读服务器状态，防止响应丢失而重复写入。
   const saveMyFeedback = async () => {
+    try {
+    if (!guard.current()) return
+
     if (!caseId || !outcome || !review || !review.mutually_confirmed ||
       review.my_feedback !== null || feedbackScore === null || writeLock.current) return
 
@@ -417,27 +403,24 @@ export default function DecisionOutcomePage() {
     writeLock.current = true
     setSubmittingFeedback(true)
     try {
-      const updated = await submitMyOutcomeFeedback(
+      const updated = await guard.run(() => submitMyOutcomeFeedback(
         caseId, feedbackScore, feedbackRepeat, feedbackResolved, expectedRevision
-      )
+      ))
       setReview(updated)
-      Taro.showToast({ title: '个人反馈已保存', icon: 'success' })
+      guard.fire(() => Taro.showToast({ title: '个人反馈已保存', icon: 'success' }))
     } catch (error) {
-      const refreshed = await readPage()
-      const message = error instanceof Error ? error.message : '请检查反馈是否已保存'
-      const status = refreshed.kind === 'saved' && refreshed.review.my_feedback !== null
-        ? '服务器已记录你的个人反馈，不要重复提交。'
-        : refreshed.kind === 'failed'
-          ? '网络暂时不可用，未能核实反馈是否保存；恢复网络后请先刷新。'
-          : '尚未查到你的个人反馈，请稍后刷新后再决定下一步。'
-      await Taro.showModal({
-        title: '请核对反馈状态',
-        content: `${status}详情：${message}`,
-        showCancel: false
-      })
+      if (!guard.current()) return
+
+      await guard.run(() => readPage())
+      guard.fire(() => Taro.showModal({ title: '请核对反馈状态', content: '请以当前页面为准；若无法核实，恢复网络后先刷新，不要重复提交。', showCancel: false }))
     } finally {
       writeLock.current = false
       setSubmittingFeedback(false)
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
@@ -450,7 +433,7 @@ export default function DecisionOutcomePage() {
     confirmingRevision || revising || submittingFeedback
   const manualRefresh = () => {
     if (writeLock.current) {
-      Taro.showToast({ title: '正在处理当前操作，请稍候', icon: 'none' })
+      guard.fire(() => Taro.showToast({ title: '正在处理当前操作，请稍候', icon: 'none' }))
       return
     }
     void readPage()
@@ -826,7 +809,7 @@ export default function DecisionOutcomePage() {
       ) : null}
 
       <Button
-        onClick={() => void Taro.navigateBack({ delta: 1 })}
+        onClick={() => void guard.fire(() => Taro.navigateBack({ delta: 1 }))}
         style={{ borderRadius: '14px', backgroundColor: '#edf0f8', color: '#59647f' }}
       >
         返回共同决策建议
@@ -834,3 +817,5 @@ export default function DecisionOutcomePage() {
     </View>
   )
 }
+
+export default privacyPage(DecisionOutcomePage)

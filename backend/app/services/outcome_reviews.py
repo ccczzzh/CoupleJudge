@@ -7,6 +7,7 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.orm import Session
 
 from app.models import Couple, Decision, OutcomeReview
+from app.services.couple_business_write import require_g01_business_write
 from app.schemas.outcome_reviews import ConfirmationInput, FeedbackInput, MyFeedback, ReviewSummary
 
 
@@ -20,6 +21,22 @@ def _get_user_review(db: Session, case_id: UUID, actor: UUID) -> OutcomeReview:
         row = OutcomeReview(case_id=case_id, user_id=actor)
         db.add(row)
     return row
+
+
+def _ensure_review_row(db: Session, case_id: UUID, actor: UUID) -> None:
+    dialect = db.get_bind().dialect.name
+    if dialect == "sqlite":
+        db.execute(sqlite_insert(OutcomeReview).values(case_id=case_id, user_id=actor)
+                   .on_conflict_do_nothing(index_elements=["case_id", "user_id"]))
+    elif dialect == "mysql":
+        # No INSERT IGNORE: genuine database failures must not be swallowed.
+        # The pair-exclusive scope serializes all participating writers.
+        require_g01_business_write(db, actor, case_id=case_id)
+        if db.get(OutcomeReview, (case_id, actor)) is None:
+            db.add(OutcomeReview(case_id=case_id, user_id=actor))
+            db.flush()
+    else:
+        raise RuntimeError("STOP: unsupported review dialect")
 
 
 def _require_active_outcome(db: Session, case_id: UUID, actor: UUID):
@@ -45,22 +62,13 @@ def submit_confirmation(db: Session, *, case_id: UUID, actor: UUID, payload: Con
         raise ValueError("\u7ed3\u679c\u7248\u672c\u5df2\u53d8\u5316\uff0c\u8bf7\u5237\u65b0\u540e\u91cd\u8bd5")
     expected_revision = decision.outcome_revision
 
-    if db.get_bind().dialect.name != "sqlite":
-        raise RuntimeError("Atomic confirmation currently supports SQLite only")
 
     # Timestamp is obtained before the database write.
     # Also serves as the regression test synchronization point.
     timestamp = _utc_naive()
 
     # Safely create the review row if it does not exist.
-    insert_stmt = (
-        sqlite_insert(OutcomeReview)
-        .values(case_id=case_id, user_id=actor)
-        .on_conflict_do_nothing(
-            index_elements=["case_id", "user_id"]
-        )
-    )
-    db.execute(insert_stmt)
+    _ensure_review_row(db, case_id, actor)
 
     # Check the outcome revision in the same SQL statement
     # that claims the confirmation or private feedback.
@@ -113,22 +121,13 @@ def submit_feedback(db: Session, *, case_id: UUID, actor: UUID, payload: Feedbac
         raise ValueError("\u7ed3\u679c\u7248\u672c\u5df2\u53d8\u5316\uff0c\u8bf7\u5237\u65b0\u540e\u91cd\u8bd5")
     expected_revision = decision.outcome_revision
 
-    if db.get_bind().dialect.name != "sqlite":
-        raise RuntimeError("Atomic feedback currently supports SQLite only")
 
     # Obtain timestamp before writing. This also supports the
     # synchronized concurrency regression test.
     timestamp = _utc_naive()
 
     # Create the per-user review row only when missing.
-    insert_stmt = (
-        sqlite_insert(OutcomeReview)
-        .values(case_id=case_id, user_id=actor)
-        .on_conflict_do_nothing(
-            index_elements=["case_id", "user_id"]
-        )
-    )
-    db.execute(insert_stmt)
+    _ensure_review_row(db, case_id, actor)
 
     # Check the outcome revision in the same SQL statement
     # that claims the confirmation or private feedback.

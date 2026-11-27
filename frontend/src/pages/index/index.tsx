@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import Taro, { useDidShow } from '@tarojs/taro'
+import { privacyPage, PrivacyPageProps } from '../../components/privacy-page'
+import { useState, useEffect } from 'react'
+import Taro from '@tarojs/taro'
 import { View, Text, Image } from '@tarojs/components'
 
 import { getMyCouple } from '../../services/couple-api'
@@ -14,7 +15,7 @@ type CoupleStatus =
   | 'linked'
   | 'error'
 
-export default function Index() {
+function Index({ guard }: PrivacyPageProps) {
   const [coupleStatus, setCoupleStatus] =
     useState<CoupleStatus>('loading')
 
@@ -22,6 +23,9 @@ export default function Index() {
 
   // 查询当前用户的真实情侣关系
   const loadCoupleStatus = async () => {
+    try {
+    if (!guard.current()) return
+
     setCoupleStatus('loading')
     setStatusError('')
 
@@ -31,7 +35,7 @@ export default function Index() {
       // 2. 必要时自动微信登录
       // 3. 请求情侣关系
       // 4. HTTP 401 时重新登录并重试 GET
-      const couple = await getMyCouple()
+      const couple = await guard.run(() => getMyCouple())
 
       if (couple.status === 'active') {
         setCoupleStatus('linked')
@@ -43,6 +47,8 @@ export default function Index() {
       }
 
     } catch (error) {
+      if (!guard.current()) return
+
       const message =
         error instanceof Error
           ? error.message
@@ -58,12 +64,17 @@ export default function Index() {
       setCoupleStatus('error')
       setStatusError(message)
     }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
+    }
   }
 
   // 每次进入首页或从其他页面返回时重新查询
-  useDidShow(() => {
+  useEffect(() => {
     void loadCoupleStatus()
-  })
+  }, [])
 
   // 重试情侣状态查询
   const retryCoupleStatus = () => {
@@ -77,23 +88,23 @@ export default function Index() {
 
   // 打开情侣连接页面
   const openCoupleLink = () => {
-    Taro.navigateTo({
+    guard.fire(() => Taro.navigateTo({
       url: '/pages/couple-link/index'
-    })
+    }))
   }
 
   // 进入共同决策页面及其历史记录列表
   const openDecisions = () => {
-    Taro.switchTab({
+    guard.fire(() => Taro.switchTab({
       url: '/pages/decisions/index'
-    })
+    }))
   }
 
   // 进入已经实现的爱情银行 Tab
   const openLoveBank = () => {
-    Taro.switchTab({
+    guard.fire(() => Taro.switchTab({
       url: '/pages/love-bank/index'
-    })
+    }))
   }
 
   return (
@@ -299,3 +310,5 @@ export default function Index() {
     </View>
   )
 }
+
+export default privacyPage(Index)

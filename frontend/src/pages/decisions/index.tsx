@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react'
-import Taro, { useDidShow } from '@tarojs/taro'
+import { privacyPage, PrivacyPageProps } from '../../components/privacy-page'
+import { useRef, useState, useEffect } from 'react'
+import Taro from '@tarojs/taro'
 import { View, Text, Input, Button } from '@tarojs/components'
 
 import {
@@ -123,7 +124,7 @@ function displayDate(value: string | null): string {
   return value ? value.slice(0, 10) : '日期未知'
 }
 
-export default function Decisions() {
+function Decisions({ guard }: PrivacyPageProps) {
   const [topic, setTopic] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [showCreateForm, setShowCreateForm] = useState(false)
@@ -147,18 +148,21 @@ export default function Decisions() {
 
   // 每批最多查询 4 条历史结果，全部为只读 GET；绝不重抽建议或写入确认。
   const loadCompletedReviews = async (items: MyDecisionListItem[], version: number) => {
+    try {
+    if (!guard.current()) return
+
     const completed = items.filter(item => item.status === 'completed')
     for (let i = 0; i < completed.length; i += 4) {
       if (version !== listRequestVersion.current) return
       const group = completed.slice(i, i + 4)
-      const results = await Promise.all(group.map(async item => {
+      const results = await guard.run(() => Promise.all(group.map(async item => {
         try {
-          const review = await getOutcomeReviewSummary(item.case_id)
+          const review = await guard.run(() => getOutcomeReviewSummary(item.case_id))
           return [item.case_id, review] as const
         } catch {
           return [item.case_id, null] as const
         }
-      }))
+      })))
       if (version !== listRequestVersion.current) return
       setReviewByCase(previous => {
         const next = { ...previous }
@@ -166,15 +170,23 @@ export default function Decisions() {
         return next
       })
     }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
+    }
   }
 
   const loadMyDecisionList = async () => {
+    try {
+    if (!guard.current()) return
+
     const currentVersion = ++listRequestVersion.current
     setLoadingDecisions(true)
     setDecisionListError('')
     setReviewByCase({})
     try {
-      const response = await getMyDecisions(20, 0)
+      const response = await guard.run(() => getMyDecisions(20, 0))
       if (!Array.isArray(response.decisions)) throw new Error('决策列表数据格式异常')
       if (currentVersion !== listRequestVersion.current) return
       setMyDecisions(response.decisions)
@@ -182,6 +194,8 @@ export default function Decisions() {
       setNextOffset(typeof response.next_offset === 'number' ? response.next_offset : null)
       void loadCompletedReviews(response.decisions, currentVersion)
     } catch (error) {
+      if (!guard.current()) return
+
       if (currentVersion !== listRequestVersion.current) return
       setDecisionListError(error instanceof Error ? error.message : '决策列表加载失败')
       setMyDecisions([])
@@ -190,14 +204,22 @@ export default function Decisions() {
     } finally {
       if (currentVersion === listRequestVersion.current) setLoadingDecisions(false)
     }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
+    }
   }
 
   const loadMoreDecisions = async () => {
+    try {
+    if (!guard.current()) return
+
     if (loadingDecisions || loadingMore || !hasMoreDecisions || nextOffset === null) return
     const currentVersion = listRequestVersion.current
     setLoadingMore(true)
     try {
-      const response = await getMyDecisions(20, nextOffset)
+      const response = await guard.run(() => getMyDecisions(20, nextOffset))
       if (!Array.isArray(response.decisions)) throw new Error('决策列表数据格式异常')
       if (currentVersion !== listRequestVersion.current) return
       setMyDecisions(previous => {
@@ -208,115 +230,152 @@ export default function Decisions() {
       setNextOffset(typeof response.next_offset === 'number' ? response.next_offset : null)
       void loadCompletedReviews(response.decisions, currentVersion)
     } catch (error) {
-      Taro.showToast({
+      if (!guard.current()) return
+
+      guard.fire(() => Taro.showToast({
         title: (error instanceof Error ? error.message : '加载更多失败').slice(0, 18),
         icon: 'none'
-      })
+      }))
     } finally {
       setLoadingMore(false)
     }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
+    }
   }
 
-  useDidShow(() => {
+  useEffect(() => {
     void loadMyDecisionList()
-  })
+  }, [])
 
   const handleCreateDecisionInvite = async () => {
+    try {
+    if (!guard.current()) return
+
     if (submitting) return
     const title = topic.trim()
     if (!title) {
-      Taro.showToast({ title: '请先填写决策主题', icon: 'none' })
+      guard.fire(() => Taro.showToast({ title: '请先填写决策主题', icon: 'none' }))
       return
     }
     setSubmitting(true)
     try {
-      await createDecisionInvite(title)
+      await guard.run(() => createDecisionInvite(title, guard))
       setTopic('')
       setShowCreateForm(false)
       setExpandedCaseId(null)
-      Taro.showToast({ title: '邀请已发出', icon: 'success' })
+      guard.fire(() => Taro.showToast({ title: '邀请已发出', icon: 'success' }))
       // 列表 GET 使用后端真实数据；最新创建的邀请将排到第一行。
       void loadMyDecisionList()
     } catch (error) {
+      if (!guard.current()) return
+
       const message = error instanceof Error ? error.message : '创建失败，请稍后重试'
-      Taro.showToast({ title: message.slice(0, 18), icon: 'none', duration: 2500 })
+      guard.fire(() => Taro.showToast({ title: message.slice(0, 18), icon: 'none', duration: 2500 }))
     } finally {
       setSubmitting(false)
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
   // 填写前先向后端核对邀请已经被接受；不根据前端按钮状态推断权限。
   const openRealProposal = async (caseId: string) => {
+    try {
+    if (!guard.current()) return
+
     if (checkingCaseId !== null) return
     setCheckingCaseId(caseId)
     try {
-      const detail = await getDecisionDetail(caseId)
+      const detail = await guard.run(() => getDecisionDetail(caseId))
       if (detail.invitation_status !== 'accepted') {
-        Taro.showToast({
+        guard.fire(() => Taro.showToast({
           title: (detail.invitation_status === 'pending'
             ? '等待另一半接受邀请'
             : '当前决策暂不能填写').slice(0, 18),
           icon: 'none'
-        })
+        }))
         return
       }
-      await Taro.navigateTo({
+      await guard.run(() => Taro.navigateTo({
         url: `/pages/my-proposal/index?caseId=${encodeURIComponent(caseId)}`
-      })
+      }))
     } catch (error) {
+      if (!guard.current()) return
+
       const message = error instanceof Error ? error.message : '无法读取决策，请稍后重试'
-      Taro.showToast({ title: message.slice(0, 18), icon: 'none', duration: 2500 })
+      guard.fire(() => Taro.showToast({ title: message.slice(0, 18), icon: 'none', duration: 2500 }))
     } finally {
       setCheckingCaseId(null)
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
   // 待我回应的邀请也在同一张时间排序列表内；不再在页面下方重复出现。
   const handleRespondToInvitation = async (caseId: string, action: 'accept' | 'decline') => {
+    try {
+    if (!guard.current()) return
+
     if (respondingLock.current) return
     respondingLock.current = true
     try {
       if (action === 'decline') {
-        const confirmation = await Taro.showModal({
+        const confirmation = await guard.run(() => Taro.showModal({
           title: '暂不参与这次决策？',
           content: '确认后，这份邀请将标记为已婉拒。',
           confirmText: '确认',
           cancelText: '返回'
-        })
+        }))
         if (!confirmation.confirm) return
       }
       setRespondingCaseId(caseId)
-      const result = await respondToDecisionInvitation(caseId, action)
+      const result = await guard.run(() => respondToDecisionInvitation(caseId, action))
       const expected = action === 'accept' ? 'accepted' : 'declined'
       if (result.invitation_status !== expected) throw new Error('邀请状态异常，请刷新查看')
       void loadMyDecisionList()
       if (action === 'accept') {
-        await Taro.navigateTo({
+        await guard.run(() => Taro.navigateTo({
           url: `/pages/my-proposal/index?caseId=${encodeURIComponent(caseId)}`
-        })
+        }))
       } else {
-        Taro.showToast({ title: '已选择暂不参与', icon: 'success' })
+        guard.fire(() => Taro.showToast({ title: '已选择暂不参与', icon: 'success' }))
       }
     } catch (error) {
+      if (!guard.current()) return
+
       const message = error instanceof Error ? error.message : '操作失败，请稍后重试'
-      Taro.showToast({ title: message.slice(0, 18), icon: 'none', duration: 2500 })
+      guard.fire(() => Taro.showToast({ title: message.slice(0, 18), icon: 'none', duration: 2500 }))
       void loadMyDecisionList()
     } finally {
       setRespondingCaseId(null)
       respondingLock.current = false
     }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
+    }
   }
 
   const openRecommendation = (caseId: string) => {
-    void Taro.navigateTo({
+    void guard.fire(() => Taro.navigateTo({
       url: `/pages/decision-recommendation/index?caseId=${encodeURIComponent(caseId)}`
-    })
+    }))
   }
 
   const openOutcome = (caseId: string) => {
-    void Taro.navigateTo({
+    void guard.fire(() => Taro.navigateTo({
       url: `/pages/decision-outcome/index?caseId=${encodeURIComponent(caseId)}`
-    })
+    }))
   }
 
   const subtleText = { display: 'block' as const, color: '#8591a9', fontSize: '12px', lineHeight: '20px' }
@@ -531,11 +590,11 @@ export default function Decisions() {
           </Button>
           {showDemo && (
             <View>
-              <View style={{ padding: '14px 0' }} onClick={() => void Taro.navigateTo({ url: '/pages/decision-invite/index' })}>
+              <View style={{ padding: '14px 0' }} onClick={() => void guard.fire(() => Taro.navigateTo({ url: '/pages/decision-invite/index' }))}>
                 <Text className='field-label'>预览收到的邀请（演示） →</Text>
                 <Text style={subtleText}>仅供查看，不能代替另一半接受真实邀请。</Text>
               </View>
-              <View style={{ padding: '14px 0' }} onClick={() => void Taro.navigateTo({ url: '/pages/my-proposal/index' })}>
+              <View style={{ padding: '14px 0' }} onClick={() => void guard.fire(() => Taro.navigateTo({ url: '/pages/my-proposal/index' }))}>
                 <Text className='field-label'>预览填写我的方案和理由（演示） →</Text>
                 <Text style={subtleText}>演示页面不会保存真实方案。</Text>
               </View>
@@ -547,3 +606,5 @@ export default function Decisions() {
     </View>
   )
 }
+
+export default privacyPage(Decisions)

@@ -17,6 +17,8 @@
     "jsx": "react-jsx",
     "allowJs": true,
     "resolveJsonModule": true,
+    "types": ["node", "react", "webpack-env"],
+    "skipLibCheck": true,
     "typeRoots": [
       "node_modules/@types"
     ],

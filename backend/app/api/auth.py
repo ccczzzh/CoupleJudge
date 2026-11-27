@@ -22,7 +22,6 @@ def _utc_now() -> datetime:
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
-@router.post("/wechat/login", response_model=WechatLoginResult)
 def wechat_login(payload: WechatLoginInput, db: Session = Depends(get_db)):
     # Exchange outside the database transaction; never treat code as an openid.
     openid = exchange_wechat_code(payload.code)
@@ -51,7 +50,6 @@ def wechat_login(payload: WechatLoginInput, db: Session = Depends(get_db)):
     return WechatLoginResult(access_token=token, expires_in=SESSION_TTL_SECONDS, user_id=uid)
 
 
-@router.post("/logout", status_code=204)
 def logout(
     token: str = Depends(require_bearer_token),
     actor=Depends(get_current_user_id),

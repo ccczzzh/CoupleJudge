@@ -1,6 +1,8 @@
 
 import { authenticatedRequest } from './api-client'
 import { getMyCouple } from './couple-api'
+import { PagePrivacyLease } from './page-privacy'
+import { relationshipPrivacy } from './relationship-privacy'
 
 // 后端完整决策信息
 export interface DecisionResult {
@@ -52,7 +54,7 @@ function validateCaseId(caseId: string): void {
 
 // 1. 创建真实共同决策邀请
 export async function createDecisionInvite(
-  topic: string
+  topic: string, guard: PagePrivacyLease
 ): Promise<DecisionInviteResult> {
   const title = topic.trim()
 
@@ -60,7 +62,10 @@ export async function createDecisionInvite(
     throw new Error('请先填写决策主题')
   }
 
-  const couple = await getMyCouple()
+  const ticket = relationshipPrivacy.ticket()
+  const couple = await guard.run(() => getMyCouple())
+  guard.assert()
+  if (!relationshipPrivacy.current(ticket)) throw new Error('关系已变化，请重新操作')
 
   if (couple.status !== 'active') {
     throw new Error('请先完成情侣绑定')

@@ -18,7 +18,6 @@ def _handle_error(exc: Exception):
     raise exc
 
 
-@router.get("/{couple_id}/love-bank", response_model=LoveBankSummary)
 def get_love_bank(couple_id: UUID, actor: UUID = Depends(get_current_user_id), db: Session = Depends(get_db)):
     try:
         return read_love_bank(db, couple_id=couple_id, actor=actor)
@@ -26,7 +25,6 @@ def get_love_bank(couple_id: UUID, actor: UUID = Depends(get_current_user_id), d
         _handle_error(exc)
 
 
-@router.get("/{couple_id}/love-bank/insights", response_model=LoveBankInsights)
 def get_love_bank_insights(
     couple_id: UUID,
     days: int = Query(30, ge=7, le=90),
@@ -40,7 +38,6 @@ def get_love_bank_insights(
         _handle_error(exc)
 
 
-@router.get("/{couple_id}/love-bank/history", response_model=LoveBankHistory)
 def get_love_bank_history(
     couple_id: UUID,
     limit: int = Query(10, ge=1, le=20),

@@ -4,6 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.services.couple_business_write import business_write_scope
 from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.models import Couple, Decision
@@ -41,7 +42,6 @@ def _result(decision: Decision, db: Session, *, actor: UUID) -> OutcomeResult:
     )
 
 
-@router.post("/{case_id}/outcome", response_model=OutcomeResult, status_code=201)
 def submit_outcome(
     case_id: UUID,
     payload: OutcomeInput,
@@ -49,7 +49,7 @@ def submit_outcome(
     db: Session = Depends(get_db),
 ):
     try:
-        with db.begin():
+        with business_write_scope(db, actor, case_id=case_id):
             _visible_decision(db, case_id, actor)
             result = _result(report_outcome(db, case_id=case_id, actor=actor, data=payload), db, actor=actor)
         return result
@@ -59,7 +59,6 @@ def submit_outcome(
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
-@router.get("/{case_id}/outcome", response_model=OutcomeResult)
 def read_outcome(
     case_id: UUID,
     actor: UUID = Depends(get_current_user_id),

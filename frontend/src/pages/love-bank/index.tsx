@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react'
-import Taro, { useDidShow } from '@tarojs/taro'
+import { privacyPage, PrivacyPageProps } from '../../components/privacy-page'
+import { useRef, useState, useEffect } from 'react'
+import Taro from '@tarojs/taro'
 import { View, Text, Button } from '@tarojs/components'
 
 import { authenticatedRequest } from '../../services/api-client'
@@ -49,15 +50,15 @@ interface DisplayHistoryItem extends LoveBankHistoryItem {
 
 // 本页面只读取后端已验证的记录，不会凭前端状态添加爱情银行次数。
 // 后端目前只对双方共同认可且最终选择为 A / B 的决策记录一次支持事件。
-async function loadLoveBank(coupleId: string) {
+async function loadLoveBank(coupleId: string, guard: PrivacyPageProps['guard']) {
   const root = `/api/v1/couples/${encodeURIComponent(coupleId)}/love-bank`
-  const [summary, history, insights] = await Promise.all([
+  const [summary, history, insights] = await guard.run(() => Promise.all([
     authenticatedRequest<LoveBankSummary>(root, 'GET'),
     authenticatedRequest<LoveBankHistory>(`${root}/history?limit=10`, 'GET'),
     // 近期分析是补充信息：读取失败不能妨碍主记录展示。
     authenticatedRequest<LoveBankInsight>(`${root}/insights?days=30`, 'GET')
       .catch(() => null)
-  ])
+  ]))
 
   if (
     summary.couple_id !== coupleId ||
@@ -70,16 +71,16 @@ async function loadLoveBank(coupleId: string) {
 
   // 历史接口不返回决策标题，逐条读取有权限访问的原决策作为标题。
   // 单条决策标题加载失败时仍保留这条已验证记录。
-  const items: DisplayHistoryItem[] = await Promise.all(
+  const items: DisplayHistoryItem[] = await guard.run(() => Promise.all(
     history.items.map(async item => {
       try {
-        const detail = await getDecisionDetail(item.case_id)
+        const detail = await guard.run(() => getDecisionDetail(item.case_id))
         return { ...item, title: detail.title || '一次共同完成的决策' }
       } catch {
         return { ...item, title: '一次共同完成的决策' }
       }
     })
-  )
+  ))
 
   return { summary, items, insights }
 }
@@ -104,7 +105,7 @@ const heading = {
   marginBottom: '12px'
 }
 
-export default function LoveBank() {
+function LoveBank({ guard }: PrivacyPageProps) {
   const [summary, setSummary] = useState<LoveBankSummary | null>(null)
   const [history, setHistory] = useState<DisplayHistoryItem[]>([])
   const [insights, setInsights] = useState<LoveBankInsight | null>(null)
@@ -113,21 +114,26 @@ export default function LoveBank() {
   const requestVersion = useRef(0)
 
   const refresh = async () => {
+    try {
+    if (!guard.current()) return
+
     const version = ++requestVersion.current
     setLoading(true)
     setErrorText('')
 
     try {
-      const couple = await getMyCouple()
+      const couple = await guard.run(() => getMyCouple())
       if (couple.status !== 'active') {
         throw new Error('请先完成情侣绑定，再查看爱情银行')
       }
-      const data = await loadLoveBank(couple.couple_id)
+      const data = await guard.run(() => loadLoveBank(couple.couple_id, guard))
       if (version !== requestVersion.current) return
       setSummary(data.summary)
       setHistory(data.items)
       setInsights(data.insights)
     } catch (error) {
+      if (!guard.current()) return
+
       if (version !== requestVersion.current) return
       setSummary(null)
       setHistory([])
@@ -136,20 +142,35 @@ export default function LoveBank() {
     } finally {
       if (version === requestVersion.current) setLoading(false)
     }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
+    }
   }
 
   // 从其他 Tab 返回时读取后端最新数据，避免显示旧的计数。
-  useDidShow(() => {
+  useEffect(() => {
     void refresh()
-  })
+  }, [])
 
   const openDecision = async (caseId: string) => {
     try {
-      await Taro.navigateTo({
+    if (!guard.current()) return
+
+    try {
+      await guard.run(() => Taro.navigateTo({
         url: `/pages/decision-outcome/index?caseId=${encodeURIComponent(caseId)}`
-      })
+      }))
     } catch {
-      Taro.showToast({ title: '暂时无法打开决策详情', icon: 'none' })
+      if (!guard.current()) return
+
+      guard.fire(() => Taro.showToast({ title: '暂时无法打开决策详情', icon: 'none' }))
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
     }
   }
 
@@ -269,3 +290,5 @@ export default function LoveBank() {
     </View>
   )
 }
+
+export default privacyPage(LoveBank)

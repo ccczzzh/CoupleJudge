@@ -15,7 +15,7 @@ depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
     # Alembic batch mode accommodates SQLite check/FK constraints safely.
-    with op.batch_alter_table("decisions", recreate="always") as batch:
+    with op.batch_alter_table("decisions", recreate="never" if op.get_context().dialect.name == "mysql" else "always") as batch:
         batch.add_column(sa.Column("final_choice", sa.String(20), nullable=True))
         batch.add_column(sa.Column("outcome_reported_by", sa.Uuid(), nullable=True))
         batch.create_check_constraint(
