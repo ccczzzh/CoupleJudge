@@ -64,3 +64,5 @@
 - 2026-11-27：[E5D 双端认证 GET 更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-authenticated-AB-pass.md)，原 blob `942e2c500c6fa1add92eacc9508dbff9fd91d6de`；双端42/42已报告，待复核与冻结。
 
 - 2026-11-27 22:27：[E5D 权限测试后数据复核更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-post-access-preservation-pass.md)，原 blob `bd5d7e1a45a83c72de1ccf1ee61fb0cdc18218e9`；复核27/27 PASS，projection 一致，证据冻结待执行。
+
+- 2026-11-27 22:29：[E5D.4 冻结通过更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-access-freeze-pass.md)，原 blob `fb59377daf2f5eb8765919f280b3c1b1703534d2`；E5D.4 evidence freeze PASS，E5D.5 mock 待执行。
