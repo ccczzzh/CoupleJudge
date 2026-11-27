@@ -1,0 +1,299 @@
+"""P8F6I Stage-only ASGI /couples/me send guard experiment.
+
+NOT production middleware. This uses synchronous SQLAlchemy inside an
+async boundary and is limited to short, non-streaming JSON responses.
+It is intentionally NOT installed in app.main or any production router.
+"""
+
+import json
+from datetime import datetime, timezone
+from hashlib import sha256
+from uuid import UUID
+
+from fastapi.responses import JSONResponse
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.models import AuthSession
+from app.services.couple_access import (
+    G01MembershipConflict,
+    G01RelationshipUnavailable,
+)
+from app.services.g01_mysql_read_scope_v1 import mysql_current_read_scope
+
+
+class _BadResponse(RuntimeError):
+    pass
+
+
+class _InvalidSession(RuntimeError):
+    pass
+
+
+def _utc_now():
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+def _bearer(scope):
+    values = [
+        value
+        for name, value in scope.get("headers", [])
+        if isinstance(name, bytes)
+        and name.lower() == b"authorization"
+    ]
+
+    if len(values) != 1 or not isinstance(values[0], bytes):
+        return None
+
+    raw = values[0]
+
+    if not raw.startswith(b"Bearer "):
+        return None
+
+    token = raw[7:]
+
+    if len(token) != 43:
+        return None
+
+    if not all(
+        (65 <= value <= 90)
+        or (97 <= value <= 122)
+        or (48 <= value <= 57)
+        or value in (45, 95)
+        for value in token
+    ):
+        return None
+
+    return sha256(token).hexdigest()
+
+
+def _check_buffer(messages):
+    if not (2 <= len(messages) <= 16):
+        raise _BadResponse("Unsupported response message count")
+
+    start = messages[0]
+
+    if start.get("type") != "http.response.start":
+        raise _BadResponse("Missing response-start")
+
+    if type(start.get("status")) is not int:
+        raise _BadResponse("Invalid HTTP status")
+
+    bodies = messages[1:]
+
+    for index, message in enumerate(bodies):
+        if message.get("type") != "http.response.body":
+            raise _BadResponse("Unexpected ASGI message")
+
+        if not isinstance(message.get("body", b""), bytes):
+            raise _BadResponse("Non-byte response body")
+
+        more = message.get("more_body", False)
+
+        if type(more) is not bool:
+            raise _BadResponse("Invalid more_body flag")
+
+        if more != (index < len(bodies) - 1):
+            raise _BadResponse("Incomplete response body")
+
+    return (
+        start,
+        b"".join(
+            message.get("body", b"")
+            for message in bodies
+        ),
+    )
+
+
+async def _deny(scope, receive, send, status, detail):
+    response = JSONResponse(
+        status_code=status,
+        content={"detail": detail},
+        headers=(
+            {"WWW-Authenticate": "Bearer"}
+            if status == 401
+            else None
+        ),
+    )
+    await response(scope, receive, send)
+
+
+class StageCoupleMeSendGuard:
+    """Revalidate Bearer and relationship while holding send locks."""
+
+    def __init__(self, inner_app, *, session_factory):
+        if not callable(inner_app) or not callable(session_factory):
+            raise TypeError("ASGI app and Session factory required")
+
+        self.inner_app = inner_app
+        self.session_factory = session_factory
+
+    async def __call__(self, scope, receive, send):
+        if not (
+            scope.get("type") == "http"
+            and scope.get("method") == "GET"
+            and scope.get("path") == "/api/v1/couples/me"
+        ):
+            return await self.inner_app(scope, receive, send)
+
+        buffered = []
+        total_body = 0
+
+        async def collect(message):
+            nonlocal total_body
+
+            if (
+                not isinstance(message, dict)
+                or message.get("type") not in (
+                    "http.response.start",
+                    "http.response.body",
+                )
+            ):
+                raise _BadResponse("Unsupported ASGI response event")
+
+            if len(buffered) >= 16:
+                raise _BadResponse("Response message limit")
+
+            piece = message.get("body", b"")
+
+            if not isinstance(piece, bytes):
+                raise _BadResponse("Non-byte response body")
+
+            total_body += len(piece)
+
+            if total_body > 65536:
+                raise _BadResponse("Response body size limit")
+
+            buffered.append(dict(message))
+
+        try:
+            await self.inner_app(scope, receive, collect)
+            start, body = _check_buffer(buffered)
+        except _BadResponse:
+            return await _deny(
+                scope, receive, send,
+                503, "响应格式不可用",
+            )
+
+        if start["status"] != 200:
+            for message in buffered:
+                await send(message)
+            return
+
+        digest = _bearer(scope)
+
+        if digest is None:
+            return await _deny(
+                scope, receive, send,
+                401, "登录凭证无效",
+            )
+
+        try:
+            data = json.loads(body.decode("utf-8"))
+
+            if not isinstance(data, dict):
+                raise ValueError("Couple DTO must be an object")
+
+        except (ValueError, UnicodeError):
+            return await _deny(
+                scope, receive, send,
+                503, "响应格式不可用",
+            )
+
+        started_send = False
+
+        try:
+            # Initial lookup is NOT final authorization.
+            with self.session_factory() as lookup:
+                if (
+                    not isinstance(lookup, Session)
+                    or lookup.get_bind().dialect.name != "mysql"
+                ):
+                    raise RuntimeError(
+                        "STOP: Stage guard requires MySQL"
+                    )
+
+                actor = lookup.scalar(
+                    select(AuthSession.user_id)
+                    .where(
+                        AuthSession.token_hash == digest,
+                        AuthSession.revoked_at.is_(None),
+                        AuthSession.expires_at > _utc_now(),
+                    )
+                    .limit(1)
+                )
+
+            if not isinstance(actor, UUID):
+                raise _InvalidSession()
+
+            with self.session_factory() as db:
+                if (
+                    not isinstance(db, Session)
+                    or db.get_bind().dialect.name != "mysql"
+                ):
+                    raise RuntimeError(
+                        "STOP: Stage guard requires MySQL"
+                    )
+
+                with mysql_current_read_scope(
+                    db, actor
+                ) as current:
+
+                    # This shared AuthSession row lock prevents
+                    # a concurrent logout update from completing
+                    # before the guarded send exits.
+                    auth_id = db.scalar(
+                        select(AuthSession.session_id)
+                        .where(
+                            AuthSession.token_hash == digest,
+                            AuthSession.user_id == actor,
+                            AuthSession.revoked_at.is_(None),
+                            AuthSession.expires_at > _utc_now(),
+                        )
+                        .with_for_update(read=True)
+                        .limit(1)
+                    )
+
+                    if auth_id is None:
+                        raise _InvalidSession()
+
+                    expected = {
+                        "couple_id": str(current.couple_id),
+                        "partner_a_id": str(current.partner_a_id),
+                        "partner_b_id": str(current.partner_b_id),
+                        "status": current.status,
+                    }
+
+                    # Exact DTO comparison prevents forwarding
+                    # stale or unexpectedly extended private data.
+                    if data != expected:
+                        raise G01RelationshipUnavailable(
+                            "Buffered response is not authorized"
+                        )
+
+                    # A send exception or CancelledError unwinds
+                    # both context managers and releases locks.
+                    for message in buffered:
+                        started_send = True
+                        await send(message)
+
+        except _InvalidSession:
+            if started_send:
+                raise
+
+            return await _deny(
+                scope, receive, send,
+                401, "登录已失效，请重新登录",
+            )
+
+        except (
+            G01RelationshipUnavailable,
+            G01MembershipConflict,
+        ):
+            if started_send:
+                raise
+
+            return await _deny(
+                scope, receive, send,
+                404, "没有已绑定的情侣关系",
+            )

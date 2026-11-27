@@ -1,0 +1,292 @@
+"""P8F6I Stage-only Couple /me ASGI guard, worker-bridge V2.
+
+NOT production-ready and NOT registered in app.main.
+
+MySQL authentication and relationship locks live in one AnyIO worker
+thread. ASGI sends execute on the event loop through from_thread.run().
+The waiting request must never abandon a still-locking worker.
+"""
+
+import json
+import time
+from uuid import UUID
+
+from anyio import fail_after, from_thread, to_thread
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.models import AuthSession
+from app.services.couple_access import (
+    G01MembershipConflict,
+    G01RelationshipUnavailable,
+)
+from app.services.g01_mysql_read_scope_v1 import (
+    mysql_current_read_scope,
+)
+from app.services.g01_asgi_couple_me_send_guard_stage_v1 import (
+    _BadResponse,
+    _InvalidSession,
+    _bearer,
+    _check_buffer,
+    _deny,
+    _utc_now,
+)
+
+
+async def _send_with_limit(send, message, seconds):
+    """Run the downstream ASGI sender with a finite time budget."""
+    with fail_after(seconds):
+        await send(message)
+
+
+class StageCoupleMeSendGuardV2:
+    """Experimental nonblocking MySQL guard for one private GET."""
+
+    def __init__(
+        self,
+        inner_app,
+        *,
+        session_factory,
+        send_window_seconds=5.0,
+    ):
+        if not callable(inner_app) or not callable(session_factory):
+            raise TypeError("ASGI app and session factory required")
+
+        if (
+            type(send_window_seconds) not in (int, float)
+            or not (0.1 <= send_window_seconds <= 10.0)
+        ):
+            raise ValueError("Invalid bounded send window")
+
+        self.inner_app = inner_app
+        self.session_factory = session_factory
+        self.send_window_seconds = float(send_window_seconds)
+
+    def _locked_forward(self, digest, data, buffered, send):
+        """Synchronous worker: auth, shared locks, then bridged sends."""
+        started_send = False
+
+        try:
+            with self.session_factory() as lookup:
+                if (
+                    not isinstance(lookup, Session)
+                    or lookup.get_bind().dialect.name != "mysql"
+                ):
+                    raise RuntimeError(
+                        "STOP: Guard V2 requires MySQL"
+                    )
+
+                actor = lookup.scalar(
+                    select(AuthSession.user_id)
+                    .where(
+                        AuthSession.token_hash == digest,
+                        AuthSession.revoked_at.is_(None),
+                        AuthSession.expires_at > _utc_now(),
+                    )
+                    .limit(1)
+                )
+
+            if not isinstance(actor, UUID):
+                raise _InvalidSession()
+
+            with self.session_factory() as db:
+                if (
+                    not isinstance(db, Session)
+                    or db.get_bind().dialect.name != "mysql"
+                ):
+                    raise RuntimeError(
+                        "STOP: Guard V2 requires MySQL"
+                    )
+
+                with mysql_current_read_scope(
+                    db, actor
+                ) as current:
+
+                    # Hold the credential row's shared lock together
+                    # with the relationship's shared locks.
+                    credential = db.scalar(
+                        select(AuthSession.session_id)
+                        .where(
+                            AuthSession.token_hash == digest,
+                            AuthSession.user_id == actor,
+                            AuthSession.revoked_at.is_(None),
+                            AuthSession.expires_at > _utc_now(),
+                        )
+                        .with_for_update(read=True)
+                        .limit(1)
+                    )
+
+                    if credential is None:
+                        raise _InvalidSession()
+
+                    expected = {
+                        "couple_id": str(current.couple_id),
+                        "partner_a_id": str(current.partner_a_id),
+                        "partner_b_id": str(current.partner_b_id),
+                        "status": current.status,
+                    }
+
+                    if data != expected:
+                        raise G01RelationshipUnavailable(
+                            "Stale or unapproved couple DTO"
+                        )
+
+                    # Bound the total time spent forwarding buffered
+                    # response events while shared locks are held.
+                    deadline = (
+                        time.monotonic()
+                        + self.send_window_seconds
+                    )
+
+                    for message in buffered:
+                        remaining = deadline - time.monotonic()
+
+                        if remaining <= 0:
+                            raise TimeoutError(
+                                "Guard V2 send budget exceeded"
+                            )
+
+                        started_send = True
+
+                        # This runs the async callback on the original
+                        # event loop, not inside the database worker.
+                        # The worker stays alive until send returns,
+                        # fails or is cancelled.
+                        from_thread.run(
+                            _send_with_limit,
+                            send,
+                            message,
+                            remaining,
+                        )
+
+            return None
+
+        except _InvalidSession:
+            if started_send:
+                raise
+            return 401
+
+        except (
+            G01RelationshipUnavailable,
+            G01MembershipConflict,
+        ):
+            if started_send:
+                raise
+            return 404
+
+    async def __call__(self, scope, receive, send):
+        if not (
+            scope.get("type") == "http"
+            and scope.get("method") == "GET"
+            and scope.get("path") == "/api/v1/couples/me"
+        ):
+            return await self.inner_app(scope, receive, send)
+
+        buffered = []
+        total_body = 0
+
+        async def collect(message):
+            nonlocal total_body
+
+            if (
+                not isinstance(message, dict)
+                or message.get("type") not in (
+                    "http.response.start",
+                    "http.response.body",
+                )
+            ):
+                raise _BadResponse(
+                    "Unsupported ASGI response event"
+                )
+
+            if len(buffered) >= 16:
+                raise _BadResponse(
+                    "Response event limit exceeded"
+                )
+
+            chunk = message.get("body", b"")
+
+            if not isinstance(chunk, bytes):
+                raise _BadResponse(
+                    "Non-byte ASGI response"
+                )
+
+            total_body += len(chunk)
+
+            if total_body > 65536:
+                raise _BadResponse(
+                    "ASGI response exceeds buffer limit"
+                )
+
+            buffered.append(dict(message))
+
+        try:
+            await self.inner_app(
+                scope, receive, collect
+            )
+            start, body = _check_buffer(buffered)
+
+        except _BadResponse:
+            return await _deny(
+                scope, receive, send,
+                503, "响应格式不可用",
+            )
+
+        if start["status"] != 200:
+            for message in buffered:
+                await send(message)
+            return
+
+        digest = _bearer(scope)
+
+        if digest is None:
+            return await _deny(
+                scope, receive, send,
+                401, "登录凭证无效",
+            )
+
+        try:
+            data = json.loads(
+                body.decode("utf-8")
+            )
+
+            if not isinstance(data, dict):
+                raise ValueError("Expected JSON object")
+
+        except (ValueError, UnicodeError):
+            return await _deny(
+                scope, receive, send,
+                503, "响应格式不可用",
+            )
+
+        # Every blocking SQL call and transaction context is moved
+        # into the worker thread.
+        #
+        # IMPORTANT: abandon_on_cancel=False ensures the request
+        # waits for the worker to finish rather than abandoning a
+        # thread that might still be holding database locks.
+        denial = await to_thread.run_sync(
+            self._locked_forward,
+            digest,
+            data,
+            buffered,
+            send,
+            abandon_on_cancel=False,
+        )
+
+        if denial == 401:
+            return await _deny(
+                scope, receive, send,
+                401, "登录已失效，请重新登录",
+            )
+
+        if denial == 404:
+            return await _deny(
+                scope, receive, send,
+                404, "没有已绑定的情侣关系",
+            )
+
+        if denial is not None:
+            raise RuntimeError(
+                "Unexpected Guard V2 authorization result"
+            )
