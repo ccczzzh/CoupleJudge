@@ -38,3 +38,5 @@
 - 2026-11-27 21:25： [R4 闭环更新前 TODO 原文](./TODOLIST_2026-11-27_pre-device-prep-R4-close.md)，复用原 blob `e864512c2486aec87d63533fcc74a2f5cd1337c6`，基线 commit `7f55625edb98a1670055f3ca78b53e4b2b655341`。主 TODO 记录 R2 FAIL、R3-DIAG PASS、R4 PASS；真实 A/B API NOT_TESTED，V1_NO_GO。
 
 - 2026-11-27 21:39： [R5 A/B 核心验收更新前 TODO](./TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)，复用原 blob `4b9119cbef0a1738a24539cd2cf15634b74780ed`，基线 commit `f38c3e9ae81b3cb3b9cc037cf8d6ac860089cb2d`。R4 A 首次 FAIL、契约诊断与 R5 准备 PASS、A/B 核心 GET 6/6 PASS；全量 E5C 未签核，V1_NO_GO。
+
+- 2026-11-27：[扩展 A/B 36/36 验收更新前 TODO](./TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)，原 blob `62027298652eee4bd35fe74dc7a71de2c850c81f`，基线 commit `c9e63df0cfd9dc1aa0e5d4bb8d7e17993be4cb85`；扩展契约、准备及双端实测 PASS，最终复核与 E5C Gate 尚未完成。
