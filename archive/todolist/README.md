@@ -58,3 +58,5 @@
 - 2026-11-27：[E5D.3 R2 PASS 更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-post-rebind-R2-pass.md)，原 blob `2144f34ae12657054327222ac99be3726fd8d1ac`；R2 27/27、E5D.4 待执行。
 
 - 2026-11-27：[E5D ACCESS-CONTRACT 更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-access-contract-pass.md)，原 blob `f1642eb0f41c4d839474a26e8cb13f38270b0027`；契约 PASS，双端准备待执行。
+
+- 2026-11-27：[E5D DEVICE-PREP 更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-device-prep-pass.md)，原 blob `1b9328f61590f7392b659be29c30c0970a1c1e3f`；准备 PASS，真实双端 GET 待执行。
