@@ -52,3 +52,5 @@
 - 2026-11-27：[E5D.3 首次 DB FAIL 更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-post-rebind-db-fail.md)，原 blob `8028dc5a97ec63e2d9caacfb932d3ef802508264`；26/27，单项邀请断言待诊断。
 
 - 2026-11-27：[E5D 邀请方向诊断更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-invite-direction-diag.md)，原 blob `87e43474d65cb49be33e07388c7ff261996dc851`；诊断取证 PASS，原断言仍 FAIL，实际方向待核实。
+
+- 2026-11-27：[E5D 邀请方向更正前 TODO](./TODOLIST_2026-11-27_pre-E5D-direction-correction.md)，原 blob `be426fda0f0c78e097482120d9c914d75904e112`；用户确认 B→A，R2 待实测，保留原失败。
