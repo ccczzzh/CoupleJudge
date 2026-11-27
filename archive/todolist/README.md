@@ -48,3 +48,5 @@
 - 2026-11-27 22:02：[E5D 基线更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)，原 blob `ed9ac9dd2e7428f73e7d2148fc927db73408474b`，基线 commit `27b13edb1a1157d92c48360b1582dabcd268d148`；E5D.1 PASS，实际重绑未执行，V1_NO_GO。
 
 - 2026-11-27：[E5D 重绑 UI 更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)，原 blob `d266eb417f6e0049a3bb47f6afe7b730ac30e84a`，基线 commit `31ceff346e5753f368ce4b436dd5822a16c72bfd`；E5D.2 用户报告 10/10，E5D.3 待实测。
+
+- 2026-11-27：[E5D.3 首次 DB FAIL 更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-post-rebind-db-fail.md)，原 blob `8028dc5a97ec63e2d9caacfb932d3ef802508264`；26/27，单项邀请断言待诊断。

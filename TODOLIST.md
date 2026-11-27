@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-11-27（Europe/London），截至 B5.2E5D-REBIND-UI 用户报告 10/10 PASS；E5D.1 基线已冻结，E5D.2 重绑 UI 已通过，E5D.3 新关系数据库逐行比较待执行。
+更新：2026-11-27（Europe/London），截至 B5.2E5D-REBIND-UI 用户报告 10/10 PASS；E5D.1 基线已冻结，E5D.2 重绑 UI 已通过，E5D.3 首次实测 26/27，整体 FAIL（22:09）；新邀请断言待诊断。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -185,7 +185,8 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](docs/BTWN_
 - [x] E5D.1 前置检查：E5C Gate SHA256 `4f19dc8a88b5a124d02f02b1ad108705c57af3a18c2d3e5d1d00fd9dc28132c8` 匹配；ACCESS-API-PRECHECK-R2 实测 PASS（`B5_2E5C_ACCESS_API_PRECHECK_R2_20261127_215916_87a18d3f`），DB 29/29，原关系 unlinked，Session/Case 保持，容器及 Serve unchanged。
 - [x] E5D.1 PRE-REBIND-BASELINE 实测 PASS（`B5_2E5D_PRE_REBIND_BASELINE_20261127_220215_08356022/B5_2E5D_PRE_REBIND_BASELINE.json`），SHA256 `1b6e01407b751eab211fbc3420d343dbaba90bf5fd0e15a76ac3f820c7254041`；7/7 自测、2 次一致只读 witness、15 表 50 行哈希覆盖，原关系范围 PASS、旧 Case 2/2，REBINDED NO、FORMAL_E5D_GATE_CREATED NO、DB_WRITES NO、APP_CODE_CHANGES NO、exit 0。全局行数：auth_sessions 16、couple_invites 4、couple_lifecycle_events 5、couple_operation_idempotency 5、couple_unlink_requests 2、couples 4、current_couple_memberships 4、decisions 4、users 6、其余六表 0。本地证据不上传。
 - [x] E5D.2 受控实际重绑：用户报告 10/10 UI PASS，备注未填写；尚不代表新关系数据库独立或服务端旧数据隔离已验收。
-- [ ] E5D.3 POST-REBIND-DB 比较已准备：复用只读候选环境检查，核对 15 表行哈希、新关系与两条成员新增、A/B 标记变化、邀请接受/允许的 pending→revoked 转换、旧关系及全局历史记录保留。Windows 实测未执行；若继承探针或契约不符则 FAIL，区分测试脚本和业务问题。
+- [!] E5D.3 POST-REBIND-DB 首次实测 FAIL（`B5_2E5D_POST_REBIND_DB_20261127_220907_0e229cf8`），26/27，唯一 DB 失败 `ONE_NEW_ACCEPTED_INVITE_A_TO_B`；继承 host gate FAIL（Verifying read-only preservation / RuntimeError），但源/冻结/容器/Serve/DB projection 检查 PASS，2 次 witness 一致。全局 54 行、精确新增关系 1、成员 2、邀请 1；旧关系、Case、Session、历史记录及无关行通过比较。DB_WRITES NO、exit 1；不判定业务 BUG，保留失败证据。
+- [ ] E5D.3 DIAG 已准备：拆分邀请数量、状态、身份、时间顺序与时间相等断言，读取时间字段类型/精度及相对时间差；不输出原始 ID/邀请/Token，不修改原判定。编译与模拟自测 13/13 PASS，Windows 实测待执行。
 - [ ] E5D.3–E5D.7：新关系 ID/成员与原关系独立；按冻结契约及基线验证新旧 Case、邀请、Love Bank、旧异步响应及缓存隔离、新 Case 功能、逐行数据保护及正式签核；双方同账户重绑与跨账户隔离按契约覆盖。保留旧关系数据，不做物理删除。
 - [ ] E5E 最终回归：未绑定/绑定/paused/解绑/重绑状态机、前后台刷新、设备切换、会话撤销、真实账户身份一致性、双方 Case 操作；完成 E4C 限定事项。审查 BUG-001 根因或有效防护范围，OBS-001 正常无绑定契约与 UI 处理；复现/负向证据和不能证明的事项分开，独立签核两问题。
 - [ ] G01 其他终态：拒绝、取消、过期、安全退出、重复 accept/终态重放、冲突 idempotency key、并发申请/响应、身份复验过期/失效及恢复；明确 120 秒等时效以批准契约为准，不把单次接受成功当作全路径 PASS。
@@ -264,6 +265,6 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - README / 早期 handover 的日期与阶段为历史快照，最新状态以本主 TODO 为准；后续文档同步时统一日期与 gate。
 - 保存脚本至 Development/Patches 或 Testing/Scripts，执行证据至 Testing/Runs、Reports、Evidence；Downloads/Temp 非最终存储。旧失败及原始文件不可覆盖，敏感本地证据不进入 Git。
 - 本轮仅更新主 TODO、旧版原文归档和索引；未修改应用代码、未合并 B5、未运行数据库/微信/API、未部署。跨对话部分证据未完全恢复，后续补录不能倒填 PASS。
-- 下一次 E5D.3：执行 POST-REBIND-DB 只读逐行比较；通过前不创建 Case、不重复重绑、不退出、不访问生产。随后 E5D.4 真实认证 GET 隔离。
+- 下一次 E5D.3：执行 POST-REBIND-DB-DIAG 定位单项失败，不放宽验收；通过前不创建 Case、不重复重绑、不退出、不访问生产。随后 E5D.4 真实认证 GET 隔离。
 
-**当前：B5_2E5B_R2_PASS | E5C_DB_CORE_PASS | ACCESS_PREFLIGHT_R2_PASS | DEVICE_PREP_R5_PASS | AUTHENTICATED_A_B_CORE_GET_6_OF_6_PASS | EXTENDED_A_B_36_OF_36_PASS | FINAL_PRESERVATION_PASS | EVIDENCE_FREEZE_PASS | UI_FINAL_8_OF_8_USER_REPORTED_PASS | E5C_PASS_WITH_EXPLICIT_LIMITS | E5D_PRE_REBIND_BASELINE_PASS | E5D_REBIND_UI_10_OF_10_USER_REPORTED_PASS | E5D_POST_REBIND_DB_PENDING | V1_NO_GO.**
+**当前：B5_2E5B_R2_PASS | E5C_DB_CORE_PASS | ACCESS_PREFLIGHT_R2_PASS | DEVICE_PREP_R5_PASS | AUTHENTICATED_A_B_CORE_GET_6_OF_6_PASS | EXTENDED_A_B_36_OF_36_PASS | FINAL_PRESERVATION_PASS | EVIDENCE_FREEZE_PASS | UI_FINAL_8_OF_8_USER_REPORTED_PASS | E5C_PASS_WITH_EXPLICIT_LIMITS | E5D_PRE_REBIND_BASELINE_PASS | E5D_REBIND_UI_10_OF_10_USER_REPORTED_PASS | E5D_POST_REBIND_DB_26_OF_27_FAIL | INVITE_DIAGNOSTIC_PENDING | V1_NO_GO.**
