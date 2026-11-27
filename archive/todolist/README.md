@@ -76,3 +76,5 @@
 - 2026-11-27：[E5D.5B Profile 前端语义审阅更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-profile-semantic-review.md)，原 blob `dae2525a12f34db62527d0b4812938ffbb96c094`；三处身份加固已审阅，冻结 logout 后端契约及真机检查待核对。
 
 - 2026-11-27 22:42：[E5D.5B Logout 静态契约更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-logout-contract-review.md)，原 blob `583afe5ec818a10bec00b861bdff63da62685bd2`；候选身份检查调用链通过，真实 POST 与 UI/存储验收仍待执行。
+
+- 2026-11-27：[E5D.5C 双端 UI 验收更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-page-ui-pass.md)，原 blob `36d44fd8d6e3852fac1229ca64bf6a8813cef349`；UI 16/16 已报告，存储键验收待执行。

@@ -1,0 +1,289 @@
+# 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
+
+更新：2026-11-27（Europe/London），截至 B5.2E5D-REBIND-UI 用户报告 10/10 PASS；E5D.1 基线已冻结，E5D.2 重绑 UI 已通过，E5D.3 首次实测 26/27，整体 FAIL（22:09）；DIAG 已定位冻结身份标签下邀请 B→A（原 UI 及脚本预期 A→B）；用户已确认手机 B 发起、电脑 A 接受；R2 实测 27/27 PASS（22:13），E5D.3 完成，E5D.4 ACCESS-CONTRACT 实测 PASS（22:15）、ACCESS-DEVICE-PREP 实测 PASS（22:19），真实双端 GET 用户提交完整脱敏报告 42/42 PASS，测试后数据库复核实测 PASS（22:27），E5D.4 证据冻结实测 PASS（22:29）；E5D.5A ASYNC-ISOLATION 实测14/14 PASS（22:32），E5D.5B PAGE-CACHE-AUDIT 实测6/6 PASS（22:37），Profile 差异取证 PASS（22:39），三组 auth 相关前端变更已完成语义审阅；冻结候选 logout expected-user 静态调用链核查通过（22:42），真实设备 UI/存储尚未测试。
+状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
+
+> 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
+> 证据分类：PASS = 指定范围实际或已记录测试通过；UI PASS = 用户报告；PASS_WITH_EXPLICIT_LIMITS = 限定范围；PREPARED = 已交付但未有执行结果；FAIL = 该次运行失败；OPEN / NOT_TESTED = 未签核；N/A = 有依据的不适用。旧失败报告不可覆盖。跨对话部分细节仅恢复到阶段级，缺失证据留待核对，不能推定 PASS。
+
+## 1. 当前状态与最短恢复路径
+
+| 指标 | 截止状态 |
+|---|---|
+| B4 unified U01–U13 | 13/13，限定整合闭环 |
+| B5.1 baseline A/B/C | PASS |
+| B5.2D1–D5C | 已有冻结/隔离 HTTPS 验收证据 |
+| B5.2E1–E4C | 已有真实导入、账户、绑定、Case、会话限定证据；个别子步未恢复 |
+| B5.2E5A-R2 / E5B-R2 | UI 10/10 / 正式 Pending Gate PASS |
+| B5.2E5C / E5C-DB-R2 | UI 10/10 / DB core 29/29 PASS |
+| E5C-ACCESS UI | 历史 4/8 已报告、两项旧入口详情 N/A；最终补充双端 UI 8/8 USER_REPORTED_PASS（非自动化测试） |
+| E5C ACCESS API | 匿名 2/2 PASS；R5 核心 6/6 PASS；扩展真实 A/B 36/36 PASS（12 类 GET + 身份反向控制，客户端解码响应契约）；最终复核及证据冻结 PASS |
+| DEVICE-PREP | 初次 FAIL；错误恢复 PASS；R2 FAIL；R3-DIAG PASS；R4 PASS；契约诊断 PASS；R5 PASS（协议修正准备） |
+| E5C 正式 Gate | PASS_WITH_EXPLICIT_LIMITS；本地 Gate 已生成 |
+| E5D.1 重绑前基线 | PASS；15 表、两次一致的只读逐行哈希取证 |
+| E5D.2 重绑 UI | 10/10 USER_REPORTED_PASS；数据库与授权隔离未签核 |
+| BUG-001 / OBS-001 | OPEN，B5.2 未正式关闭 |
+| 全局 V1 release | NO-GO，不能对外发布 |
+
+历史 V1 工程约 86%、F01–F12 约 93%，仅保留旧估算；旧 B5 16%、B5.2 60%、B5.2D 80% 已滞后于今日实测，不作为当前量化。没有新的权重测算，也不能由通过次数推算发行日期。
+
+**下一操作（P0）：**
+- [x] DEVICE-PREP-R4 实际通过：两个旧 Case 哈希、冻结/设备 common.js、HTTPS origin、会话存储键全部匹配；生成本地 A/B GET 脚本。
+- [x] R5 A（开发者工具）/ B（OnePlus 真机 AppService）已执行核心 GET；B 真机 log 未显示报告，改为 Promise 返回同一脱敏报告，结果已取得。
+- [x] 已取得 A/B R5 脱敏 FINAL REPORT，各 current relation 204 + unbound + 空体、两条旧 Case 404 + 无 X-CJ 关系元数据；列表各 404 仅观察。两端 error null、GET_ONLY true、formalGate NOT_FINALIZED。
+- [x] 冻结 GET registry、expected-user guard（非认证来源）、拒绝 body/header/status 契约已核对；真实 A/B 扩展 GET 各 18/18 PASS，列表正式 404，身份正反控制及客户端解码拒绝体符合契约。禁止输出 Token、旧 ID、原始私密响应。
+- [x] 扩展测试后最终 DB/Session/环境复核及脱敏证据冻结 PASS。
+- [x] 最终 UI 补充双端 8/8 用户报告 PASS：未绑定状态、Case/Love Bank 无旧私密数据、无异常加载/崩溃；OBS-001 暂未复现，仍待 E5E 回归。
+- [x] E5C 正式 Gate PASS_WITH_EXPLICIT_LIMITS，6/6 冻结指纹复核通过；只读已有证据，无实时重验。
+- [x] E5C 取证期间保持 A/B 已登录且 unlinked，未重绑。
+- [x] E5D.2 用户报告 10/10：A 新邀请、B 接受，双方已绑定且伴侣正确，旧 Case 未恢复、无异常加载/报错、未退出或切换账户。
+- [ ] E5D.4 真实认证 GET 隔离验收完成前不得再次重绑、新建 Case、退出、删除历史或重启容器。禁止把 Token 或邀请凭证复制到聊天、日志、GitHub。
+
+## 2. 今日已完成：B4 整合、Git 与归档
+
+- [x] U01–U05：环境、依赖和源代码整合。
+- [x] U06：前端隐私与运行时验证。
+- [x] U07：后端 / 隔离 MySQL 回归（U07B-R3 PASS；U07C-R2 30/30 API routes、184/184 supervisor leases）。
+- [x] U08：TypeScript noEmit，候选零诊断。
+- [x] U09：冻结微信构建及私有 HTTPS 测试栈；U09B4 88/88 HTTP 契约；56 文件冻结 payload。
+- [x] U10：业务流程验收（历史 U10/U11 89/89 用户报告检查，BUG-001 仍 OPEN）。
+- [x] U11：双设备受控持久化验收；U11I-R11 14/14 completed-case、9/9 post-exit；关系 3 条保留、活跃 1→0、解绑 2→3、成员 2→0、decision 5→5、Love Bank 2→2；本次运行内推荐/理由摘要一致，不推断跨运行摘要一致。
+- [x] U12A–F：清单、独立 worktree、内容验证、交接、授权 commit/push。B4 handover 记录 139 整合源文件 + 3 工具 + 1 Nginx = 143 候选资产，111 byte-exact、32 EOL-only；9 个继承额外文件保留，26 处空白已审查。
+- [x] U13：可复用资产和开发规范归档；独立工具验收 NOT_EXECUTED，不把归档等同于工具验收。
+- [x] B4 业务候选 `2629a28217bb3ff14bc64809ac3908a7afe1f718` 已 fast-forward main（以 main 原 TODO 为准，早期候选未合并描述已过时）。早期基线 `1dc533f86e8a5fd5a0bb6ab7ef500b8ad3227e77`。通用资产仓库 `ccczzzh/Reusable-tools-and-code-files` 的归档记录为 `8a5ea64a1056f31f7bc35fc1dfc5845dc7a44ffd`（跨对话记录，未在本轮独立核验）。
+- [x] 四批 append-only 历史归档及本地 reconciliation；434/434 原文件哈希、361/361 引用文件用户报告核验；370 added archive/management files，262 exact originals、21 redacted refs、12 partial ZIP refs、139 local-only；20 outside-review entries、146 skipped subtrees 排除，非完整备份。
+- [x] 本地 main 曾 fast-forward 至 `906f1381890eabad132d8f4bb9019f1788bc4d9c`（用户报告）；本次文档更新前远端 main 为 `d3de80d9e684aeca6fe9805a03956e08429f4029`。
+- [ ] B5 业务变更仍在隔离本地 worktree/Stage，不因本 TODO 上传而合并、部署或关闭全局 P0。B5 后续合并时须协调本地与远端 TODO。
+
+B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-27.md) 和 [archive status](archive/development/ARCHIVE_STATUS_2026-11-27.md)。R6 不完整重绑、R7 条件捕获时序、R8 错字段、R9/R10 合法完成状态、R11 正确验证均属历史证据，不重复计入新进度。
+
+## 3. 今日已完成：B5.1 与 B5.2A–D
+
+- [x] B5.1A/B/C：发布准备基线。
+- [x] B5.2A：U10-BUG-001（模拟器角色不一致）本地诊断，原始事件根因未证实。
+- [x] B5.2B：Expected-user consistency guard，防止错误账户响应进入当前上下文；它不是独立身份认证。
+- [x] B5.2C：OBS-001 未绑定状态响应契约及客户端处理；历史 404 问题须在真实双端闭环后正式关闭。
+- [x] D1：冻结源代码 140/140。
+- [x] D2：独立合成 MySQL/API/proxy runtime。
+- [x] D3：真实 loopback HTTP 合成会话 105/105（原 TODO）；pause 6/6 历史通过，不强制真实账户进入 paused。
+- [x] D4：TypeScript/Taro 编译及 56/56 冻结微信 payload。
+- [x] D5A：私有 HTTPS 隔离测试栈（原计划 8444；本轮无完整端口/配置细节，不推定所有环境相同）。
+- [x] D5B：受控测试微信凭证注入及环境 ownership；仅隔离测试，不上传凭证或访问生产。
+- [x] D5C：HTTPS contract regression 109/109，后续重复核验 D1 140/140、payload 56/56、running backend 73/73；重复核验不是额外功能数。
+- [ ] 在 B5 最终发布候选独立重验上述集成；此处 PASS 仅对冻结测试范围有效。
+
+## 4. 今日已完成：B5.2E1–E4C（实机及会话）
+
+| 阶段 | 已记录结果 | 边界 |
+|---|---|---|
+| E1 | PASS：真机项目导入 | 冻结 payload 与后端源完整性 |
+| E2B | PASS：真实账户数据库验证 | E2A 独立报告待补核 |
+| E3B-R4 | PASS：情侣绑定 | E3A、R1–R3、E3C/D 精确报告待补核，保留旧失败 |
+| E3E | PASS：A/B 分别创建并接受 Case | 两条独立 accepted Case，无 proposals；不代表 F01–F12 全链重验 |
+| E4A | PASS：会话撤销/重新登录/轮换证据 | 旧 Token 实际重放未在 E4C 执行 |
+| E4B | 20/20 PASS：Mock 账户切换与旧响应隔离 | Mock 不代替真实微信账户切换 |
+| E4C | PASS_WITH_EXPLICIT_LIMITS：会话证据闭环 | 真机账户切换、E4A 旧 Token 重放、三项 POST 观察仍未验证 |
+| 历史拒绝与暴露凭证 | 9/9，R2 2/2 HTTP 与 HTTPS DENIED | 不等于对当前有效账户的解绑后授权测试 |
+
+双方会话统计各 total 5、active 1、revoked 4、expired_unrevoked 0。在 E5B/E5C 各次查询中保持不变。
+
+- [ ] 补齐 E2A/E3A/E3B-R1–R3/E3C/E3D 的准确结果、修订原因及证据路径（跨对话检索未返回完整原始报告，不将未恢复子步标为 FAIL 或 PASS）。
+- [ ] 补实际微信账号切换，撤销后的旧 Token 对 HTTP/HTTPS 拒绝，三个 POST 观察的受控验收；禁止泄露或重复使用已暴露凭证；按原 E4C 证据限定逐项签核。
+
+## 5. 今日已完成：E5A–E5B-R2（申请、撤销与正式 Pending）
+
+- [x] E5A 原真机 10/10 UI PASS：A 发起，B 收到，微信复验，角色/接受拒绝可见，关系和两条 Case 可用。
+- [!] E5B 初次 FAIL：Pending 10 项仅 4 项通过、Scope 22/24；并非已证实业务故障。原 gate 要求单条 Pending，实际申请已被用户主动撤销。
+- [x] R1.1 inventory、R1.2 原 predicate、R1.3 query mechanics 通过；R1.4 首次诊断数据传递失败，R1.4-R2 在只读事务内修正诊断传递，数据库/容器/Serve 状态保持。
+- [x] R1.5：用户确认主动点过撤销；第一次申请 20:20:15 创建、20:20:32 cancelled，version 1、slot NULL；历史事件 A unlink_requested/unlink_cancelled，历史幂等 create_request pending / cancel cancelled。原 E5B FAIL 保留，不补写/删除 DB。
+- [x] R1.6：冻结历史 Cancelled 基线 PASS（仅诊断，E5B 未重验）；逐行哈希覆盖 scoped/global：request 1/1、lifecycle 2/3、idempotency 2/3。
+- [x] E5A-R2：真机再次发起，10/10 用户报告；A 未撤销、B 未接受/拒绝。
+- [x] E5B-R2：正式 Pending Gate PASS（3.83s, exit 0）；Pending 10/10、Scope 24/24、42 项 R2 检查全部 true。新申请 20:47:27 创建、11-30 20:47:27 到期、pending slot 1、version 0、responded_at NULL。新旧 request key 不同。相对 R1.6 全局仅 request/event/idempotency 各 +1；其他表指纹、Session、Case、关系及账户投影不变；旧逐行哈希保留。正式 B5_PENDING_UNLINK_GATE.json 已生成。
+- [ ] 撤销操作存在正向实测证据，但拒绝、到期、终态幂等重放及其他写入路径仍需独立测试，不因本轮 Pending PASS 提前关闭。
+
+## 6. 今日已完成与未完成：E5C 双方解绑
+
+### 6.1 业务终态 / 数据库验收
+
+- [x] E5C 真实 A/B：用户报告 10/10，B 接受且双方 UI 显示解除成功；未退出/重绑。
+- [!] E5C-DB 初次 26/29，三项 lifecycle 检查 FAIL。原因：测试脚本误要求每条事件都有 Request Key，实际关系级 unlink_accepted 没有 request_id；不是已证实的业务缺陷。
+- [x] 冻结 `backend/app/services/couple_unlink.py` _finalize_unlink 282–283 行与 respond_unlink_request 329–332 行支持实际行为；接受事件 B/unlink_accepted/NULL 与回应幂等 B/respond/unlinked/新 request id 分别验证。仅允许精确符合终态契约的 NULL，不放宽任意记录。
+- [x] E5C-DB-R2：29/29 PASS，EXACT_TERMINAL_LEDGER_CONTRACT PASS，3.83s exit 0；状态 unlinked/mutual、解绑与回应时间 20:53:54、bound flags 0/0、成员 2→0，申请 pending→accepted、version 0→1、slot NULL。
+- [x] 相对 E5B 全局生命周期 +1、幂等 +1、current memberships -2；其他表行数不变。旧 Cancelled 行、历史 ledger 逐行哈希、无关表指纹、Session、两条 Case 投影保存；查询前后稳定、容器/Serve 未改变。
+- [x] E5C 正式 Gate 已生成，授权隔离、最终复核及补充 UI 已通过。部分合法变更表缺少完整解除前逐行快照，不声称所有未观测字段绝对不变。
+
+### 6.2 权限隔离 / 当前阻塞
+
+- [x] A/B 真机旧 Case 列表不可见（用户报告 4/8；两个不存在入口的详情项 N/A；其他未勾选项尚未确认）。
+- [x] 匿名 HTTPS GET /api/v1/couples/me 与 /api/v1/decisions 各 401。
+- [!] ACCESS-API-PRECHECK 初次 FAIL：Route inventory unavailable；原异常报告不足。
+- [x] ACCESS-API-PRECHECK-R2 PASS（4.17s）：73 Python 文件无解析错误，前置 DB 29/29、匿名 2/2 及查询稳定；仅静态声明和客户端/D5C 线索，完整解析出的后端路由仅 /health，不能称所有有效路由/授权契约已解析。
+- [!] ACCESS-DEVICE-PREP 初次 FAIL：INHERITED_READ_ONLY_PREFLIGHT_FAILED；脚本把内部失败详情隐藏。
+- [x] DEVICE PREP ERROR RECOVERY：只读 PowerShell 恢复继承运行 `B5_2E5C_ACCESS_API_PRECHECK_R2_20261127_211119_1392bacd`，在 terminal DB witness → docker → cmd → need 失败；具体 DB error 已脱敏，原因尚未确认。
+- [!] ACCESS-DEVICE-PREP-R2 实测 FAIL：继承 DB 与 API 预检 PASS、退出码 0；LOCAL_CASE_HASH_COLUMN_NOT_UNIQUE match_count 0，FROZEN_TEST_ORIGIN_NOT_CONFIRMED。两者为准备工具问题，非已证实业务缺陷。
+- [x] R3-DIAG 实测 PASS：decisions 主键 case_id，两个原始 32 位无连字符 UUID 字符串，原契约 hashlib.sha256(str(case_id).encode()).hexdigest() 精确匹配 2/2；R2 格式限制错误。冻结 payload 及设备 dist 的 common.js 精确匹配预期 HTTPS origin（8444），冻结前端源无该完整地址；诊断前后稳定，仅诊断 PASS。
+- [x] R4 实测 PASS：原始 32 HEX 用于 DB 哈希，36 位带连字符 UUID 用于 API；两份 common.js SHA256 一致、Auth Session 源哈希及存储键确认，前置 DB/预检 PASS，DB_WRITES NO，exit 0；A/B JS 本地生成，不提交 Git。完整 E5C 和真实 A/B API 尚未签核。
+- [!] R4 A 首次 API 测试：本地身份匹配，/couples/me 404（预期 204），脚本 fail closed，其他 GET 未执行；历史失败保留。
+- [x] ACCESS-CONTRACT-DIAG PASS：冻结客户端 api-client.ts 第 38 行发送 X-CJ-Relationship-Probe: 1；后端仅对符合条件的已认证 /me probe 返回 204 + X-CJ-Relationship-Status: unbound + 空响应体；不带 probe 的 404 不能当成新契约通过。R4 遗漏专用请求头。继承 DB/预检 PASS。
+- [x] DEVICE-PREP-R5 实测 PASS，冻结契约哈希、两条旧 Case 哈希、origin、会话键一致，DB_WRITES NO，exit 0。R5 保留 204 标准，增加 unbound 回执/空体检查及旧 Case 响应头检查。
+- [x] R5 A 真实开发者工具会话，B OnePlus 真实手机 AppService 会话，分别 3/3 核心 GET PASS（共 6/6）；当前关系 204、unboundReceipt/emptyBody true；两条旧 Case 各 404、noRelationMetadata true；列表各 404，pass null（观察，不计正式 PASS）。本地身份 LOCAL_STORED_ACCOUNT_MATCH；error null；GET_ONLY true。B 通过 PromiseResult 返回报告，未改变请求/断言。
+- [ ] R5 仅覆盖上述四个 GET/账户；完整服务端身份核验、拒绝响应体无泄露、列表契约和其他私密 GET 尚未签核。
+- [x] EXTENDED-CONTRACT 实测 PASS：冻结 12 类私密 GET；Bearer 解析为权威身份，单一 expected-user UUID 必须与 actor 一致；正确 hint + /me probe 返回 204 + unbound + 空体；错误 hint 401；通用拒绝 JSON 仅 detail=Unavailable；no-store，无 X-CJ 元数据，401 Bearer challenge。诊断无真实账户请求。
+- [x] EXTENDED-PREP 实测 PASS：两条旧 Case、旧关系目标、冻结 origin/common.js、存储键和源契约已核对；每账户计划 18 GET，本地 JS 生成，DB_WRITES NO、exit 0。
+- [x] A（Windows 开发者工具）与 B（OnePlus 真机）完整脱敏 PromiseResult：各 18/18、总 36/36 PASS；各 1 个 204、16 个 404、1 个 401；每账户覆盖当前关系、列表、两个 pending、两条旧 Case 各五路由、旧 Love Bank 三路由、错误 expected-user。36/36 no-store，34/34 通用拒绝体及无 X-CJ 元数据，2/2 204 unbound 空体、2/2 401 Bearer challenge；GET_ONLY true、error null、formalGate NOT_FINALIZED。身份一致性为 Bearer 与已冻结账号 hint 正反控制，不等于另行身份认证；仅客户端解码响应，非原始字节或时序侧信道审计。
+- [ ] A 初次提交日志及截断报告不能单独签核；之后已收到完整 A 报告。仅保留脱敏证据，不上传原始 Console URL/ID/凭证。本次 36 项与 R5 核心测试重叠，不计为 42 个独立接口。
+- [ ] 若 B 手机无法使用调试工具，设计受控可重复的设备测试方案；不擅自读取或导出 Token、不以假身份或模拟账户冒充真实测试。只记录状态码、结构/无泄露断言、身份匹配布尔及脱敏摘要；拒绝响应不得泄露旧 ID/标题/私人信息。
+- [x] 扩展 GET 后最终 ACCESS-API-PRECHECK-R2 实测 PASS，29/29 DB、Session/Case projection、D1 140/140、frozen payload 56/56、D5C 109/109、running source 73/73、containers/Serve unchanged、exit 0；匿名 401 2/2；该脚本自身不执行真实 A/B GET，不否定独立 36/36 证据。E5B predecessor 为读取旧 PASS，不重新验收。
+- [x] EVIDENCE-FREEZE 实测 PASS（21:54）：A/B 各 18/18；最终 preservation PASS_RECORDED_LOCAL_REPORT；3 个源报告与 3 个冻结文件 SHA256 记录；来源 USER_SUBMITTED_COMPLETE_PROMISE_RESULTS_TRANSCRIBED_NOT_RAW_CAPTURE；本地文件归档，无 DB 写入、网络请求或业务代码变更，exit 0。UI_SCOPE PARTIALLY_CONFIRMED_REMAINDER_OPEN，FORMAL_E5C_GATE_CREATED NO。
+- [x] UI-FINAL 用户报告 8/8 PASS，A/B 各个人中心未绑定、Case 与 Love Bank 无旧数据、无异常加载/持续加载/崩溃。原检查中不存在的旧入口仍 N/A；不把补充检查当作原清单逐项重跑。异常备注未填写。
+- [x] FINAL-GATE 实测 PASS：B5_2E5C_GATE PASS_WITH_EXPLICIT_LIMITS，FORMAL_E5C_GATE_CREATED YES，FROZEN_EVIDENCE_HASHES 6/6 PASS，UI_FINAL 8/8 USER_REPORTED_PASS，AUTHENTICATED_EXTENDED_GETS 36/36 RECORDED_PASS，FINAL_PRESERVATION RECORDED_PASS，LIVE_REVALIDATION NO；无 DB 写入、网络请求、业务代码改动，exit 0。BUG-001 OPEN_E5E，OBS-001 OPEN_E5E_REGRESSION，E5D NOT_STARTED，V1_NO_GO。
+
+## 7. 本日关键证据定位（本地，不上传原始敏感日志）
+
+以下均为本地 `Testing/Runs/` 相对目录。Git 文档只记录经审查的阶段信息及文件哈希，不含原始账号、Token、Case ID 或数据库内容。
+
+| 阶段 | Run / evidence |
+|---|---|
+| E5B 初次 FAIL | B5_2E5B_20261127_202411_e75adb5c |
+| R1.4-R2 | B5_2E5B_R1_4_R2_20261127_203649_7acad48a |
+| R1.6 | B5_2E5B_R1_6_20261127_204325_8711ab10/B5_CANCELLED_HISTORY_BASELINE.json |
+| E5B-R2 | B5_2E5B_R2_20261127_205104_0501b1ba/B5_PENDING_UNLINK_GATE.json |
+| E5C-DB 初次 FAIL | B5_2E5C_DB_20261127_205707_212a6f1e |
+| E5C-DB-R2 | B5_2E5C_DB_R2_20261127_210002_94691ecc |
+| ACCESS-PRECHECK 初次 FAIL | B5_2E5C_ACCESS_API_PRECHECK_20261127_210539_b7e625e0 |
+| ACCESS-PRECHECK-R2 | B5_2E5C_ACCESS_API_PRECHECK_R2_20261127_210749_8acf99b8 |
+| DEVICE-PREP 继承失败 | B5_2E5C_ACCESS_API_PRECHECK_R2_20261127_211119_1392bacd |
+| DEVICE-PREP-R3-DIAG PASS | B5_2E5C_ACCESS_DEVICE_PREP_R3_DIAG_20261127_212334_a2b2908d |
+| DEVICE-PREP-R4 PASS | B5_2E5C_ACCESS_DEVICE_PREP_R4_20261127_212517_4c49fd01/RESULTS.json（同目录两份本地 JS，不上传） |
+| ACCESS-CONTRACT-DIAG PASS | B5_2E5C_ACCESS_CONTRACT_DIAG_20261127_213157_1d0fa262 |
+| DEVICE-PREP-R5 PASS | B5_2E5C_ACCESS_DEVICE_PREP_R5_20261127_213329_90b0c849/RESULTS.json（本地 JS，不上传） |
+| EXTENDED-CONTRACT PASS | B5_2E5C_ACCESS_EXTENDED_CONTRACT_20261127_214117_7d3a760a/RESULTS.json |
+| EXTENDED-PREP PASS | B5_2E5C_ACCESS_EXTENDED_PREP_20261127_214308_7d31c9c8/RESULTS.json（本地 JS，不上传） |
+| EXTENDED A/B 36/36 PASS | 用户提交的两份完整脱敏 PromiseResult；已本地冻结转录 |
+| 最终 preservation PASS | B5_2E5C_ACCESS_API_PRECHECK_R2_20261127_214952_5d57585a |
+| EVIDENCE-FREEZE PASS | B5_2E5C_EVIDENCE_FREEZE_20261127_215401_19dcc4aa（本地证据，不上传） |
+| E5C FINAL-GATE PASS_WITH_EXPLICIT_LIMITS | B5_2E5C_FINAL_GATE_20261127_215710_87f88d75（本地 Gate，不上传） |
+| A/B R5 核心 GET | 11-27 用户提交脱敏 Console FINAL REPORT；B 真机 21:39 PromiseResult；尚需本地归档与最终复验 |
+
+- R1.6 baseline SHA256: `72b0942a04ed8bd7d8e4e1fee4e5cf56d5ef0d9c3a5cea5f32e858cadd86b3fd`
+- E5B-R2 gate SHA256: `a60a4ecfc0ea802b9136fb0b3a39132b788b574ffa16c35f585291d56bc7c377`
+- E5C-DB-R2 predecessor report SHA256（后续预检记录）: `f0ca1caff05cf8414e1e4852f605f77f4238bd73ccb00c87541f20f503fbefb2`
+- 原 E5B runner: Development/Patches/BTWN_B5_2E5B_20261127_202411_ec0a2a77.py；失败与修订各自保留。
+- 核对以本地 RESULTS.json / FINAL_REPORT.txt / gate 文件及原始 runner 为准；本次文档提交未连接真实数据库、未执行脚本、未验证本地文件实际存在性。
+
+## 8. 距离 V1.0 发行仍需做什么（既有阶段不重编号）
+
+下列为可执行验收/开发设计拆解。P0 = 发布阻塞；P1 = 发布前质量/运维事项，未经风险签核不能擅自延期；V2+ 不纳入。部分任务已有候选或历史测试，不代表需要从零重写；先审查最终代码及证据，再决定修改范围。
+
+### P0 — B5.2 剩余闭环：E5C → E5D → E5E
+
+- [x] E5C-ACCESS-DEVICE-PREP-R4 真实运行通过（§6）。
+- [x] R5 A/B 核心 GET 6/6（限定范围，列表观察不计数）。
+- [x] 扩展私密 GET、列表正式断言、客户端解码拒绝响应无额外数据、服务端身份正反控制 A/B 36/36 PASS。
+- [x] 最终 DB/Session/源/冻结构建/容器/Serve 复核与脱敏证据冻结 PASS（§6）。
+- [x] 补充 UI 8/8 USER_REPORTED_PASS 及 E5C 正式 Gate PASS_WITH_EXPLICIT_LIMITS（§6）。
+- [x] E5D.1 前置检查：E5C Gate SHA256 `4f19dc8a88b5a124d02f02b1ad108705c57af3a18c2d3e5d1d00fd9dc28132c8` 匹配；ACCESS-API-PRECHECK-R2 实测 PASS（`B5_2E5C_ACCESS_API_PRECHECK_R2_20261127_215916_87a18d3f`），DB 29/29，原关系 unlinked，Session/Case 保持，容器及 Serve unchanged。
+- [x] E5D.1 PRE-REBIND-BASELINE 实测 PASS（`B5_2E5D_PRE_REBIND_BASELINE_20261127_220215_08356022/B5_2E5D_PRE_REBIND_BASELINE.json`），SHA256 `1b6e01407b751eab211fbc3420d343dbaba90bf5fd0e15a76ac3f820c7254041`；7/7 自测、2 次一致只读 witness、15 表 50 行哈希覆盖，原关系范围 PASS、旧 Case 2/2，REBINDED NO、FORMAL_E5D_GATE_CREATED NO、DB_WRITES NO、APP_CODE_CHANGES NO、exit 0。全局行数：auth_sessions 16、couple_invites 4、couple_lifecycle_events 5、couple_operation_idempotency 5、couple_unlink_requests 2、couples 4、current_couple_memberships 4、decisions 4、users 6、其余六表 0。本地证据不上传。
+- [x] E5D.2 受控实际重绑：用户报告 10/10 UI PASS，备注未填写；尚不代表新关系数据库独立或服务端旧数据隔离已验收。
+- [!] E5D.3 POST-REBIND-DB 首次实测 FAIL（`B5_2E5D_POST_REBIND_DB_20261127_220907_0e229cf8`），26/27，唯一 DB 失败 `ONE_NEW_ACCEPTED_INVITE_A_TO_B`；继承 host gate FAIL（Verifying read-only preservation / RuntimeError），但源/冻结/容器/Serve/DB projection 检查 PASS，2 次 witness 一致。全局 54 行、精确新增关系 1、成员 2、邀请 1；旧关系、Case、Session、历史记录及无关行通过比较。DB_WRITES NO、exit 1；不判定业务 BUG，保留失败证据。
+- [x] E5D.3 DIAG 取证成功（`B5_2E5D_POST_REBIND_DB_DIAG_20261127_221054_0c03d427`）：13/13 自测，DIAGNOSTIC_CAPTURE PASS；一条 accepted 新邀请，冻结标签 B 发起、A 接受，原 A→B 断言 false。used_at=linked_date、创建早 27 秒、剩余有效期 1773 秒，时间列均 datetime(0)。原 DB 26/27 与 host gate FAIL、exit 1 保留；两次 witness 一致，冻结身份检查通过，其他 26 项继续 PASS。DIAG projection 文件增加诊断字段，整文件 SHA 不可直接与首次文件 SHA 比较判定 DB 漂移。
+- [x] E5D.3 用户明确更正：实际操作为手机生成邀请码、电脑接受（B→A），与 DIAG 冻结身份方向一致；原 E5D.2 UI 报告前两项方向填反，其他八项原报告保留。原 26/27 FAIL 不覆盖。当前证据支持测试预期错误，不是已确认业务 BUG。
+- [ ] POST-REBIND-DB-R2 已交付准备：只将邀请组合断言改为明确 B→A，保留 27 项检查、时间契约、冻结身份及继承 host 门禁；新证据目录，报告标注方向更正及来源。Python 编译 PASS，18/18 本地模拟自测（含原10项与实际嵌入谓词8项）；反方向/错误接受人/pending/时间不符/过期/创建晚于接受/重复邀请均拒绝。脚本 SHA256 `571e1bec525825029cdc7e22f04d59362a498e5a3c21cbfb4316188412d79400`。Windows 实测未执行，不预先签核。
+- [x] E5D.3 POST-REBIND-DB-R2 实测 PASS（`B5_2E5D_POST_REBIND_DB_R2_20261127_221342_68aa1b52`），18/18 自测、27/27 DB、2 次一致只读 witness；继承 host PASS（D1 140/140、frozen 56/56、D5C 109/109、running 73/73、DB stable、containers/Serve unchanged）；B→A 精确断言通过、54 行、旧关系与历史数据保留、新关系独立且无 Case。projection SHA256 `ee5bb6ad647e9bd843d3a59d0bf65bc1605083d9e1002e67f23772f0703135be`；原失败记录保留，DB_WRITES NO、APP_CODE_CHANGES NO、exit 0；AUTHENTICATED_ACCESS NOT_TESTED、FORMAL_E5D_GATE_CREATED NO、V1_NO_GO。
+- [x] E5D.4 ACCESS-CONTRACT 实测 PASS（`B5_2E5D_ACCESS_CONTRACT_20261127_221553_568b90bc`），27/27 DB、两次稳定 witness、R2 projection SHA256 完全一致 `ee5bb6ad647e9bd843d3a59d0bf65bc1605083d9e1002e67f23772f0703135be`、frozen bound contract capture PASS、host PASS、exit 0；REAL_AUTHENTICATED_REQUESTS 0，AUTHENTICATED_ACCESS NOT_TESTED。冻结 header 契约 no-store/new couple ID/version 0/active，list/pending 按当前关系过滤；旧 Case 与旧 Love Bank 目标锁验证；正向 DTO 结构已提取。
+- [x] E5D.4 ACCESS-DEVICE-PREP 已交付准备（脚本 SHA256 `ac178517572ff030b27349bf956a6b9857f539a7f9bbbe4e8c7c3722941a6fb7`）：复核原 R2 projection、冻结源哈希、common.js/origin/auth storage 与两次只读 local ID scope；生成双端本地 JS，不上传 ID 或凭证。每账户 21 GET（7 正向 200 + 13 旧对象 404 + 1 wrong expected user 401）；严格新关系 receipt、DTO 空/零值、generic denial、no-store。Python 编译与继承18/18 自测，local scope 2/2、Node mock 10/10（1 正向、9 负向拒绝）通过；真实 Windows 准备已实测 PASS；真实设备 GET 未执行。
+- [x] E5D.4 ACCESS-DEVICE-PREP 实测 PASS（`B5_2E5D_ACCESS_DEVICE_PREP_20261127_221912_060ad66b`），27/27 DB、继承 host PASS、R2 projection match PASS、bound contract capture PASS、local scope/storage/origin PASS、2 次 local witness、PREP_ERROR null、exit 0；每账户计划21 GET，REAL_AUTHENTICATED_REQUESTS 0、AUTHENTICATED_ACCESS NOT_TESTED。两个本地 JS 已生成，不上传文件或原始 ID/凭证；A SHA256 `f2539a1325ce785c194975460a32fe40da2664165368f0e06a2aa4261aa79454`，B SHA256 `524cb3fedcf4e42b795dae04b1834ae34af8c79f79a34ace9592c7a9e912c8c5`。
+- [x] E5D.4C/D：A 电脑 AppService 与 B 手机真机 AppService 分别提交完整脱敏 PromiseResult，各21/21 PASS，合计42/42；identity LOCAL_STORED_ACCOUNT_MATCH、error null、GET_ONLY true、formalGate NOT_FINALIZED。14/14 正向200、新关系 receipt 与 expectedBody true；26/26 旧对象404（20 Case + 6 Love Bank）；2/2 wrong expected user 401 Bearer challenge；42/42 no-store、28/28 拒绝响应 genericDenialBody/noRelationMetadata true。来源 USER_SUBMITTED_COMPLETE_PROMISE_RESULTS，非原始 wire capture；无独立时间戳、网络时序或生产验证，不宣称 E5D 正式完成。
+- [x] E5D.4E 测试后数据库复核实测 PASS（`B5_2E5D_POST_REBIND_DB_R2_20261127_222708_d6d2d77f`），27/27、host PASS、2 次一致只读 witness、54 行、原 R2 projection SHA256 完全相同 `ee5bb6ad647e9bd843d3a59d0bf65bc1605083d9e1002e67f23772f0703135be`；DB_WRITES NO、APP_CODE_CHANGES NO、exit 0。此脚本 AUTHENTICATED_ACCESS NOT_TESTED 是自身范围，不否定独立双端42/42报告。
+- [x] E5D.4E ACCESS-EVIDENCE-FREEZE 脚本准备完成（SHA256 `bcd7079250123d590768823417e6a592d23e78e41a0d1c5da3131e0af4344c7a`，编译 PASS、12/12 模拟自测）；核对4份本地报告、4份 projection、E5C Gate、pre-rebind baseline、两份本地 JS 的既有指纹（8 个固定输入哈希）及双端完整报告转录，冻结三份脱敏文件与 manifest；真实 Windows 文件校验已实测 PASS。无 DB/网络请求，不复制 JS/原始 ID/凭证，不声称原始抓包或 E5D 正式签核。
+- [x] E5D.4 ACCESS-EVIDENCE-FREEZE 实测 PASS（`B5_2E5D_ACCESS_EVIDENCE_FREEZE_20261127_222909_f8ce937c`）：scope E5D_4_GET_ACCESS_AND_PRESERVATION_ONLY，12/12 自测，8/8 pinned input，42/42 recorded GET、27/27 recorded preservation、projection match PASS；Manifest SHA256 `12e3c07bce738766d7fd4670fb02b9b280f9c1f014fca6c4e99424087a49af32`；frozen A `404438373165e9d793093534cd5a64100a14b9aa4465a9ef78879d636dd1f4da`，B `bc8b781b3b95d47db0fedfa95333b96c58a405e5e681da44317e21197be97306`，preservation `70f856470a97727d25075ce856ef913ec3ec252451a07fbd799261c2849f9a82`。双端报告为用户提交完整 PromiseResult 转录，非原始抓包；无 live revalidation/DB write/network/app change，exit 0。E5D.5/6 NOT_STARTED、正式 E5D Gate NO、BUG-001/OBS-001 仍 OPEN、V1_NO_GO。
+- [x] E5D.5 ASYNC-ISOLATION 离线模块测试准备：脚本 SHA256 `020e5bfd8d204962e6dc2fd2729e7447792b977f89f7b393211891d0c5df8124`；核验冻结 manifest 及3份文件、匹配已知 frozen api-client/auth-session SHA256 与主分支 relationship-privacy/page-privacy Git blob（允许明确记录 LF 换行归一化），排除工作树，使用本地 TypeScript/Node 和 mock Taro，不联网或触碰 DB/真实账户。计划14项，包括迟到旧响应、错误 relation/version/status、过时 probe、旧 terminal receipt、账户/令牌变化、页面 lease。Python 编译、辅助自测2/2、Node 语法通过；已运行匹配指纹的候选源码离线 mock；React 页面渲染/持久缓存/真机时序另行验证，不提前签核。
+- [x] E5D.5A ASYNC-ISOLATION 实测 PASS（`B5_2E5D_ASYNC_ISOLATION_20261127_223227_efd873aa/RESULTS.json`，SHA256 `0ba6bd9c0f820a0558a5bf848e8089951863219ed5d369024f43727580b03280`）：14/14 mock，冻结证据4/4，四个模块 SHA256 已记录，两份 matching source copies，relationship-privacy/page-privacy Git blob exact，exit 0；迟到旧 GET、错 relation/version/status、旧401/200、失效 lease、旧 probe/terminal、同用户新 token 均按模拟契约拒绝，正向通过。scope E5D_5_PINNED_SERVICE_MODULES_OFFLINE_MOCK_ONLY，跨账户仅 synthetic mock，真实设备 async timing 与 React render/persisted cache NOT_TESTED；无 DB write/network/app changes，E5D.5 gate NOT_FINALIZED、V1_NO_GO。
+- [x] E5D.5B PAGE-CACHE-AUDIT 静态清单准备（脚本 SHA256 `0f2b89fbd5a0af1d23e82d0ff4334549bbf583219cdd4910c4a6386408c17aa1`，Python 编译/辅助自测6/6 PASS）：核对5份历史证据指纹、4个模块 pin、冻结阶段九条页面路径、HOC Git blob、八业务页面 wrapper/guard、演示邀请页参考 blob、显式存储符号清单；记录各页 SHA256 和 main blob 差异（不声称全页独立 D1 pin）。只读源码，无 DB/网络/代码改动；实际 Windows 静态扫描已 PASS。后续真实双端前后台刷新 UI/存储键检查，真实网络时序与动态缓存仍须独立证据，不由静态扫描替代。
+- [x] E5D.5B PAGE-CACHE-AUDIT 实测 PASS（`B5_2E5D_PAGE_CACHE_AUDIT_20261127_223710_50bb163b/RESULTS.json`，SHA256 `54c5be964f9144271342e983140a21ddd8dce9ded5f952766429d659fa3a9970`）：静态6/6、自测6/6、历史证据5/5、模块4/4、24个文件、9页路由、8业务页 wrapper/guard、225个调用位置（非独立测试数）、HOC exact、演示页 LF normalized；显式存储符号仅 auth-session 3处，非预期0。Profile SHA256 `59e9e22c7c3b14e46794fcd894c01ef59a36e180f84db39c88d26a614ebfdf87`，main blob `5b87d319872961b0b86c3ee093df16cb71349db2`，DIFFERENT_REVIEW；其余7页 exact，演示页 LF normalized。页面为扫描时哈希，非独立 D1 pin；真实 React render/storage/async NOT_TESTED，动态存储/native cache NOT_PROVEN。DB/网络/代码改动均无，exit 0。
+- [x] E5D.5B 补充 PROFILE-DIFF 取证准备：实际差异需审阅，不计已确认 BUG；本地只读取证脚本 SHA256 `a4235af06323416293915e2c6d3c9335395efa0d30ad7647db68e736f0af1c0c`，Python 编译与5/5辅助自测 PASS，验证 audit 与候选 profile 指纹、本地 git cat-file 精确 main blob（不主动 fetch），仅本地保存完整 diff、输出脱敏变更范围/类别。Windows 实测 PASS；差异捕获不等于语义审阅或签核。
+- [x] PROFILE-DIFF 实测 PASS（`B5_2E5D_PROFILE_DIFF_20261127_223910_21212bbc`），5/5 自测、audit hash PASS、candidate SHA256 `59e9e22c7c3b14e46794fcd894c01ef59a36e180f84db39c88d26a614ebfdf87`、reference blob `5b87d319872961b0b86c3ee093df16cb71349db2`、local diff SHA256 `f6eada34bca2154a126332bf7b65b073a9e01e68f6b9002db8b0622dcc0ab51c`。三组变更：candidate 156–157 插入、168/178 替换，均 auth_related；非纯空白或换行。main 对应退出确认、logout 请求 Authorization header、清除会话前身份判断；候选实际变更文本未审阅。SEMANTIC_REVIEW NOT_PERFORMED，DB/网络/代码改动均无、exit 0；E5D.5 gate NOT_FINALIZED。
+- [x] PROFILE 前端静态语义审阅：用户提交经本地 SHA256 验证的完整三组 diff。退出确认后重新核对 confirmedSession.userId/accessToken；logout 请求增加 X-CJ-Expected-User-Id: session.userId；清本地会话前同时比较 current.userId/accessToken。三处为正向身份加固，无修改原 guard 的证据；不等于实际 logout/并发测试。main `backend/app/services/g01_account_invite_boundary_candidate.py` 的 `_forward` 按有效 Bearer digest 解析 actor、按 actor+digest 撤销当前会话，但该文件未见显式 expected-user 检查；不能以 main 代替冻结候选，也不能把 GET 的错身份401当作 POST logout 的证据。
+- [x] E5D.5B 补充：冻结 D1 stage account/invite boundary 静态调用链核查 PASS，用户提交 PowerShell 源码节选与 SHA256 `d5507fccc3819496ec4edb53418dbeb4cc7f886e6e23be45ceb3640f42907f4a`（报告值，未独立比对 D1 单文件清单）。第15行导入 expected_user_header/expected_actor_matches；第57行 _forward expected 参数；第70–71行从有效 Bearer digest 解析 actor 并比较 expected，失败401，早于第72–76行 logout mutation，更新限定 actor+digest+未撤销+未过期；第116行 worker 传递 expected_user_header(scope)。前端三处加固与候选后端调用链匹配，不需回退。main 缺少此边界显式检查的差异仍需后续合并审阅；helper 完整实现未在本次节选重审，真实错误身份 POST/实际 logout/账户切换及并发时序未测试，E4C/E5E 未验收事项保留。无新增确认 BUG，不修改候选。
+- [ ] E5D.5C 双端真实页面前后台刷新及存储键检查，随后按证据范围签核，保留真机异步时序及动态/原生缓存限制。
+- [ ] E5D.5–E5D.7：新关系 ID/成员与原关系独立；按冻结契约及基线验证新旧 Case、邀请、Love Bank、旧异步响应及缓存隔离、新 Case 功能、逐行数据保护及正式签核；双方同账户重绑与跨账户隔离按契约覆盖。保留旧关系数据，不做物理删除。
+- [ ] E5E 最终回归：未绑定/绑定/paused/解绑/重绑状态机、前后台刷新、设备切换、会话撤销、真实账户身份一致性、双方 Case 操作；完成 E4C 限定事项。审查 BUG-001 根因或有效防护范围，OBS-001 正常无绑定契约与 UI 处理；复现/负向证据和不能证明的事项分开，独立签核两问题。
+- [ ] G01 其他终态：拒绝、取消、过期、安全退出、重复 accept/终态重放、冲突 idempotency key、并发申请/响应、身份复验过期/失效及恢复；明确 120 秒等时效以批准契约为准，不把单次接受成功当作全路径 PASS。
+- [ ] 前端缓存/状态：真实双端解绑、登出、账户切换后立即清理本地私密 UI 和过期异步响应，后台恢复与刷新，提示不暴露私密标题；轮询不等同实时推送，已发送/复制的数据不可撤回。
+- [ ] B5.2 正式闭环，生成精确证据索引；未执行测试保持 OPEN。
+
+### P0 — B5.3 隐私传输、锁资源、弱网与写入幂等
+
+- [ ] 统一 F02/G01 锁顺序、事务、授权、ASGI 响应生命周期与 supervisor；以最终精确候选审查 12 私密 GET、9 私密写（以原 TODO 计数为基线，最终路由矩阵需核对），覆盖 pause/unlink/rebind、旧 ID、私人反馈、不同会话/关系的竞态。
+- [ ] 真传输层断连、慢客户端/发送超时、非合作取消、ASGI 等锁取消、worker/连接池耗尽、反向代理/TLS、操作系统退出和 supervisor 故障；验证取消任务与锁清理、无迟到私密响应、无事件循环阻塞；确定单 worker 容量及是否支持多 worker。不能声称网络字节送达和事务提交具有原子性。
+- [ ] 原 18766 双 POST/ACK 丢失：真实弱网、断网/重连、重复点击、请求落库但响应丢失、重复 payload/不同 payload key；覆盖创建决策/提案/建议/结果/确认/异议/修订/反馈/解绑等适用写路径。确保无重复状态或 Love Bank 计数，UI 正确恢复，明确幂等键持久化、重试与冲突规则。
+- [ ] 输入验证、错误状态、安全分流、限流、IDOR、异常恢复；针对私密响应不泄露信息的回归。
+- [ ] 由独立审计正式签核 G02_S2_P0_OPEN / F5C2_READ_TIMING_RISK_OPEN；先前隔离候选测试不是最终安装及生产接受。
+
+### P0 — B5.4 共同账户/数据生命周期设计（先设计再实现）
+
+- [ ] 建立数据目录及所有权/可见性矩阵：用户身份、会话、关系、邀请、Case、双方提案/约束、推荐、结果、确认/异议/修订、私人反馈、爱情银行、审计/幂等记录、缓存及备份。
+- [ ] 定义 active/paused/unlinked/rebound/deletion-requested/deleted 等实际产品状态下的本人权利、共享记录的保留/匿名化/删除/导出、伴侣权益、例外与错误行为；区分解绑、退出登录、注销。
+- [ ] 明确关系终止后旧数据访问规则与重绑隔离；私人反馈仅本人可见、不计入推荐权重；定义冲突/并发、权限校验、迁移、审计与 UI 通知。明确用户数据权利与可实现的保留策略，先审批契约。
+
+### P0 — B5.5 G02 账户注销（不是 G02-S2）
+
+- [ ] 设计真实用户可发现的注销入口、近期身份复验、不可逆/可恢复边界、二次确认与防误触。
+- [ ] 实现服务端授权、注销状态机、撤销所有适用会话、禁止旧 Bearer/旧账号上下文继续访问、与活跃关系/待处理申请/并发写入的终止策略。
+- [ ] 设计伴侣通知与共享记录策略、异常/中断/重试及最小审计证据；不替用户删除其伴侣数据，具体以 B5.4 签核为准。
+- [ ] 前后端 + schema migration + 隔离 MySQL 及双端实机验收，覆盖跨账号、旧令牌、幂等、并发、重新登录和恢复限制。
+
+### P0 — B5.6 G03 本人数据导出
+
+- [ ] 定义导出范围、字段格式（机器可读、适用时可读说明）、版本、近期认证及授权；只含本人有权取得的数据，不泄露伴侣私人满意度/反馈/身份秘密。
+- [ ] 实现受控生成、下载、有效期、失败重试、访问控制和临时文件清除；明确离线/注销并发的行为。
+- [ ] 验证空数据、历史关系、两次重绑、双方交叉导出、泄露扫描、备份与日志最小化，实机 UI 及正式流程。
+
+### P0 — B5.7 G04 删除、匿名化、留存
+
+- [ ] 依据 B5.4 设计记录级保留矩阵、触发条件、明确期限、共同数据例外及备份恢复后的再次执行；解绑不等于物理删除。
+- [ ] 实现受控删除/匿名化任务或实际批准机制、最小权限、幂等、失败/重试、记录完整性和审计，不泄露被删除内容。
+- [ ] 数据库约束、缓存/导出副本、审计记录、备份轮换及恢复防复活演练；检查无孤儿行、权限泄露、误删伴侣数据。正式 MySQL schema 和 migration 单独批准。
+
+### P0 — B5.8 G05 隐私政策、协议及产品告知
+
+- [ ] 中文用户协议、隐私政策、数据收集/用途/第三方/保留期限/权利/注销/导出/投诉渠道，按实际功能及目标平台核实；需要时专业合规审核。
+- [ ] 微信登录授权、近期认证、解绑/安全退出、私密反馈、推荐与 safety_support 的限制；不把规则推荐描述为专业判断或 AI 裁定。
+- [ ] 首次使用/设置/注销/导出入口的用户告知、授权撤回和政策版本管理；核对实际实现与声明一致、最小化收集、微信平台要求。已发送信息不可撤回边界明确。
+
+### P0 — B5.9 最终功能集成与真实 E2E
+
+- [ ] F01–F12 按正式原始需求/验收表逐项核对，不根据历史约 93% 推定通过。真实双微信双设备：登录/邀请/绑定、独立提案/理由/约束、随机建议与 safety_support、结果、双方确认/异议、修订、反馈保密、Love Bank、历史读取、退出/解绑/重绑、注销/导出/删除。
+- [ ] 区分 completed 与 mutually_confirmed；仅当前双方确认结果计入 Love Bank 一次；修订 CAS/反馈归档/建议仅一次持久化；并发、弱网、越权、边界输入、无绑定、过期凭证、恢复及回归。
+- [ ] 真机跨系统/前后台/低网速、错误/加载/空状态、无障碍与小屏体验，检查日志泄露、接口延迟/资源阈值、构建可复现、数据库一致性。测试失败须原样归档，修正后独立重验。
+- [ ] 独立审查 B5 各证据的准确范围、签核条件与剩余风险；冻结 RC 源码、依赖、迁移和 payload 哈希。
+
+### P0 — B5.10 Git、资产归档与候选版本发布准备
+
+- [ ] B5 完成后独立审查 worktree/候选 diff、与 main 当前文档协调、秘密扫描、未追踪数据隔离、CI、授权 commit/push；分离业务源、文档、可复用工具、敏感本地证据。
+- [ ] 按 CJ-STD-001 保存版本/脚本/日志/输入与哈希，附证据索引和受限说明；将批准的可复用工具归档到资产库，独立接受验证仍需执行。不得覆盖旧 R1/R2/失败运行。
+- [ ] 仅在得到授权且最终候选/回归通过后合并业务代码；不以更新 TODO 当作代码合并、迁移或发行授权。
+
+### P0 — 跨 B5 的生产基础设施、迁移与上线签核
+
+以下为继承的全局发布门禁，和 B5 工作并行规划，但未恢复正式后续里程碑编号，不自行命名 B6 等。
+
+- [ ] 确认生产架构（历史候选微信云托管 FastAPI + MySQL 8.0），域名/TLS、网络隔离、认证/密钥轮换、环境分离、最小权限、日志脱敏、CI/CD 权限和构建/依赖锁定；容量及成本，告警/监控/健康探针及应急手册。
+- [ ] 最终 MySQL schema/约束、READ COMMITTED、Alembic/migration CLI、镜像及运行模式审查；0009 迁移启用必须单独批准，确认旧保护和正式 API 注册状态。真实数据迁移适用时 SQLite→MySQL，记录数/哈希/约束校验、停写及流量隔离、恢复/回滚计划、备份加密及实际灾备演练。
+- [ ] 发行版本与候选环境一一对应，生产等价 staging 真实 HTTPS 全量回归；生产变更审批前不得接触正式数据库；发布后最小健康检查、故障回滚与数据不丢失演练。
+- [ ] 微信平台资质/备案（适用时）、隐私及合规审查、合法测试账号、真实审核、内测/灰度、版本号与发布说明、客服/投诉及安全事件渠道；审批与运行手册。
+- [ ] 最终 GO/NO-GO：全部 P0 关闭，精确 commit/build/migration/配置/测试清单、剩余 P1 风险明确签核、恢复与回滚可执行、发布责任人批准。未满足任何 P0 一律 NO-GO。
+
+## 9. 发行范围与优先级
+
+V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全优先。优先处理 P0 真实权限隔离 → E5D/E5E → B5.3 → B5.4–B5.8 → B5.9 → B5.10 / 生产及平台门禁；可并行准备设计，不提前改动当前冻结测试环境。P1 产品体验、文案、无障碍、运维和可维护性按最终风险签核安排。猫咪法庭、挑战、情侣空间、照片墙、订阅/买断均 V2+，不为 V1 追加范围。
+
+## 10. 证据管理与同步
+
+- [原 TODO 逐字归档](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md) / [归档索引](archive/todolist/README.md) / [11-27 早期交接](docs/BTWN_V1_0_Daily_Handover_2026-11-27.md) / [11-26 交接](docs/BTWN_V1_0_Daily_Handover_2026-11-26.md) / [CJ-STD-001](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)。
+- README / 早期 handover 的日期与阶段为历史快照，最新状态以本主 TODO 为准；后续文档同步时统一日期与 gate。
+- 保存脚本至 Development/Patches 或 Testing/Scripts，执行证据至 Testing/Runs、Reports、Evidence；Downloads/Temp 非最终存储。旧失败及原始文件不可覆盖，敏感本地证据不进入 Git。
+- 本轮仅更新主 TODO、旧版原文归档和索引；未修改应用代码、未合并 B5、未运行数据库/微信/API、未部署。跨对话部分证据未完全恢复，后续补录不能倒填 PASS。
+- 下一次 E5D.5C：Profile 前端及冻结 logout 后端静态调用链核查完成；执行双端正常页面/前后台刷新 UI 16 项及脱敏 storage-key 检查。真机异步网络时序及原生缓存限制保留。不重复14项 mock、E5D.4 GET 或 DB 查询。保持新关系无 Case、不重复重绑、不退出、不访问生产。
+
+**当前：B5_2E5B_R2_PASS | E5C_DB_CORE_PASS | ACCESS_PREFLIGHT_R2_PASS | DEVICE_PREP_R5_PASS | AUTHENTICATED_A_B_CORE_GET_6_OF_6_PASS | EXTENDED_A_B_36_OF_36_PASS | FINAL_PRESERVATION_PASS | EVIDENCE_FREEZE_PASS | UI_FINAL_8_OF_8_USER_REPORTED_PASS | E5C_PASS_WITH_EXPLICIT_LIMITS | E5D_PRE_REBIND_BASELINE_PASS | E5D_REBIND_UI_10_OF_10_USER_REPORTED_PASS | E5D_POST_REBIND_DB_26_OF_27_FAIL | INVITE_DIRECTION_MISMATCH_CONFIRMED | USER_CONFIRMED_B_TO_A | POST_REBIND_DB_R2_27_OF_27_PASS | E5D_ACCESS_CONTRACT_PASS | E5D_DEVICE_PREP_PASS | E5D_AUTHENTICATED_AB_42_OF_42_RECORDED_PASS | E5D_POST_ACCESS_PRESERVATION_PASS | E5D_ACCESS_EVIDENCE_FREEZE_PASS | E5D_4_COMPLETE_WITH_RECORDED_LIMITS | E5D_5_MOCK_14_OF_14_PASS | E5D_5_PAGE_CACHE_AUDIT_6_OF_6_PASS | PROFILE_DIFF_CAPTURE_PASS | PROFILE_FRONTEND_SEMANTIC_REVIEW_PASS | FROZEN_LOGOUT_EXPECTED_USER_STATIC_CALL_PATH_PASS | E5D_5_REAL_DEVICE_CHECK_PENDING | V1_NO_GO.**
