@@ -1,9 +1,9 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-11-27（Europe/London），截至 B5.2E5C-ACCESS-DEVICE-PREP-R2 已准备、尚未收到运行结果。
+更新：2026-11-27（Europe/London），截至 B5.2E5C-ACCESS-DEVICE-PREP-R4 实测 PASS（21:25），真实 A/B API 验收尚未执行。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
-> 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。
+> 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)。
 > 证据分类：PASS = 指定范围实际或已记录测试通过；UI PASS = 用户报告；PASS_WITH_EXPLICIT_LIMITS = 限定范围；PREPARED = 已交付但未有执行结果；FAIL = 该次运行失败；OPEN / NOT_TESTED = 未签核；N/A = 有依据的不适用。旧失败报告不可覆盖。跨对话部分细节仅恢复到阶段级，缺失证据留待核对，不能推定 PASS。
 
 ## 1. 当前状态与最短恢复路径
@@ -18,7 +18,7 @@
 | B5.2E5C / E5C-DB-R2 | UI 10/10 / DB core 29/29 PASS |
 | E5C-ACCESS UI | 双方旧 Case 不可见；4/8 已报告，两项旧入口详情 N/A，其余未勾选未确认 |
 | E5C ACCESS API | 匿名 2/2 PASS；静态预检 R2 PASS；真实 A/B NOT_TESTED |
-| DEVICE-PREP | 初次 FAIL；错误恢复 PASS；R2 PREPARED |
+| DEVICE-PREP | 初次 FAIL；错误恢复 PASS；R2 FAIL；R3-DIAG PASS；R4 PASS（设备准备闭环） |
 | E5C 正式 Gate | NOT_FINALIZED |
 | BUG-001 / OBS-001 | OPEN，B5.2 未正式关闭 |
 | 全局 V1 release | NO-GO，不能对外发布 |
@@ -26,8 +26,9 @@
 历史 V1 工程约 86%、F01–F12 约 93%，仅保留旧估算；旧 B5 16%、B5.2 60%、B5.2D 80% 已滞后于今日实测，不作为当前量化。没有新的权重测算，也不能由通过次数推算发行日期。
 
 **下一操作（P0）：**
-- [ ] 运行已交付的 `BTWN_B5_2E5C_ACCESS_DEVICE_PREP_R2.py`，与 `BTWN_B5_2E5C_ACCESS_API_PRECHECK_R2.py` 同目录；若仍在 Downloads，运行后按 CJ-STD-001 归档脚本至项目相应目录。PowerShell：`py -3 "$HOME\Downloads\BTWN_B5_2E5C_ACCESS_DEVICE_PREP_R2.py"`。
-- [ ] 收集完整 `B5.2E5C-ACCESS-DEVICE-PREP-R2 FINAL REPORT`；若失败，先读取脱敏数据库错误/编号与失败阶段，不盲目改业务代码。若成功，核对旧 Case 标识与冻结哈希、测试 origin 和会话存储契约；在本地保留设备脚本，不上传含标识的 JS。
+- [x] DEVICE-PREP-R4 实际通过：两个旧 Case 哈希、冻结/设备 common.js、HTTPS origin、会话存储键全部匹配；生成本地 A/B GET 脚本。
+- [ ] 在 A 当前已登录的微信开发者工具 AppService Console 运行 `DEVICE_A_GET_TEST.js`，再在 B 实际手机会话可用的真机调试 AppService Console 运行 `DEVICE_B_GET_TEST.js`；不可用则记录 BLOCKED，不改用模拟 B 冒充真实手机。不要上传脚本、凭证或 Network 请求头。
+- [ ] 收集 A/B 各自脱敏 `B5.2E5C-ACCESS-DEVICE FINAL REPORT`：当前关系 204、旧 Case 详情各 404；列表仅观察（200 时记录空列表及已识别格式），不提前认定全 API 隔离通过。脚本身份校验仅本地存储匹配，后续核对真实服务端身份、拒绝响应无泄露及其他受保护 GET；测试前后数据库/会话/环境复核后才能正式签核 E5C。
 - [ ] 保持当前 A（电脑）/ B（手机）已登录、关系 unlinked；不要重绑、新建 Case、删除历史、退出或重启容器，直到 E5C 取证完毕。禁止把 Token 复制到聊天、日志、GitHub。
 
 ## 2. 今日已完成：B4 整合、Git 与归档
@@ -111,7 +112,10 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](docs/BTWN_
 - [x] ACCESS-API-PRECHECK-R2 PASS（4.17s）：73 Python 文件无解析错误，前置 DB 29/29、匿名 2/2 及查询稳定；仅静态声明和客户端/D5C 线索，完整解析出的后端路由仅 /health，不能称所有有效路由/授权契约已解析。
 - [!] ACCESS-DEVICE-PREP 初次 FAIL：INHERITED_READ_ONLY_PREFLIGHT_FAILED；脚本把内部失败详情隐藏。
 - [x] DEVICE PREP ERROR RECOVERY：只读 PowerShell 恢复继承运行 `B5_2E5C_ACCESS_API_PRECHECK_R2_20261127_211119_1392bacd`，在 terminal DB witness → docker → cmd → need 失败；具体 DB error 已脱敏，原因尚未确认。
-- [ ] ACCESS-DEVICE-PREP-R2（PREPARED）：疑似新增 SQL 假设 decisions 主键 decision_id；改为按 E5B 冻结 Case SHA256 匹配实际字段并拒绝歧义；改进脱敏错误编号和内部异常传递；本地语法/模拟检查仅为此前交付记录，真实环境未运行。
+- [!] ACCESS-DEVICE-PREP-R2 实测 FAIL：继承 DB 与 API 预检 PASS、退出码 0；LOCAL_CASE_HASH_COLUMN_NOT_UNIQUE match_count 0，FROZEN_TEST_ORIGIN_NOT_CONFIRMED。两者为准备工具问题，非已证实业务缺陷。
+- [x] R3-DIAG 实测 PASS：decisions 主键 case_id，两个原始 32 位无连字符 UUID 字符串，原契约 hashlib.sha256(str(case_id).encode()).hexdigest() 精确匹配 2/2；R2 格式限制错误。冻结 payload 及设备 dist 的 common.js 精确匹配预期 HTTPS origin（8444），冻结前端源无该完整地址；诊断前后稳定，仅诊断 PASS。
+- [x] R4 实测 PASS：原始 32 HEX 用于 DB 哈希，36 位带连字符 UUID 用于 API；两份 common.js SHA256 一致、Auth Session 源哈希及存储键确认，前置 DB/预检 PASS，DB_WRITES NO，exit 0；A/B JS 本地生成，不提交 Git。完整 E5C 和真实 A/B API 尚未签核。
+- [ ] R4 设备脚本实际执行范围：每账户四个 GET（当前关系、列表观察、两个旧 Case 详情）。本地存储身份匹配不等于独立服务端身份核验；现脚本不检查拒绝响应内容或其他私密路由，须后续补齐。
 - [ ] 真实 A/B 已登录 GET 权限测试：仅在已核对隔离 HTTPS origin、身份和冻结路由后运行；当前情侣 GET 204；双方对两条已冻结旧 Case 的直接 GET 预期 404，精确路径/状态以 D5C 与冻结实现核对为准；列表验证精确 schema 及无旧数据，覆盖其他受保护 GET（推荐、结果、reviews、constraints、Love Bank 等实际存在路径）。匿名 401 不能替代有效凭证授权测试。
 - [ ] 若 B 手机无法使用调试工具，设计受控可重复的设备测试方案；不擅自读取或导出 Token、不以假身份或模拟账户冒充真实测试。只记录状态码、结构/无泄露断言、身份匹配布尔及脱敏摘要；拒绝响应不得泄露旧 ID/标题/私人信息。
 - [ ] 测试前后复核 DB projection、Session、源文件、frozen payload、容器与 Serve；不允许 POST/写入/生产访问。完成后单独生成正式 E5C gate，保留证据与限制。
@@ -131,6 +135,8 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](docs/BTWN_
 | ACCESS-PRECHECK 初次 FAIL | B5_2E5C_ACCESS_API_PRECHECK_20261127_210539_b7e625e0 |
 | ACCESS-PRECHECK-R2 | B5_2E5C_ACCESS_API_PRECHECK_R2_20261127_210749_8acf99b8 |
 | DEVICE-PREP 继承失败 | B5_2E5C_ACCESS_API_PRECHECK_R2_20261127_211119_1392bacd |
+| DEVICE-PREP-R3-DIAG PASS | B5_2E5C_ACCESS_DEVICE_PREP_R3_DIAG_20261127_212334_a2b2908d |
+| DEVICE-PREP-R4 PASS | B5_2E5C_ACCESS_DEVICE_PREP_R4_20261127_212517_4c49fd01/RESULTS.json（同目录两份本地 JS，不上传） |
 
 - R1.6 baseline SHA256: `72b0942a04ed8bd7d8e4e1fee4e5cf56d5ef0d9c3a5cea5f32e858cadd86b3fd`
 - E5B-R2 gate SHA256: `a60a4ecfc0ea802b9136fb0b3a39132b788b574ffa16c35f585291d56bc7c377`
@@ -144,7 +150,8 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](docs/BTWN_
 
 ### P0 — B5.2 剩余闭环：E5C → E5D → E5E
 
-- [ ] E5C-ACCESS-DEVICE-PREP-R2 真实运行；真实 A/B 读授权测试及完整 E5C Gate（§6）。
+- [x] E5C-ACCESS-DEVICE-PREP-R4 真实运行通过（§6）。
+- [ ] 真实 A/B 读授权测试、补全其他私密 GET、拒绝响应无泄露、独立身份及查询前后状态证据；完整 E5C Gate（§6）。
 - [ ] E5D 重绑隔离：完成 E5C 证据冻结后，授权受控重绑；确认新关系 ID/成员与原关系独立，旧 Case、旧邀请、旧关系 API、旧异步响应及旧缓存不会被新关系恢复；双方同账户重绑与跨账户隔离按契约覆盖。保留旧关系数据，不做物理删除。
 - [ ] E5E 最终回归：未绑定/绑定/paused/解绑/重绑状态机、前后台刷新、设备切换、会话撤销、真实账户身份一致性、双方 Case 操作；完成 E4C 限定事项。审查 BUG-001 根因或有效防护范围，OBS-001 正常无绑定契约与 UI 处理；复现/负向证据和不能证明的事项分开，独立签核两问题。
 - [ ] G01 其他终态：拒绝、取消、过期、安全退出、重复 accept/终态重放、冲突 idempotency key、并发申请/响应、身份复验过期/失效及恢复；明确 120 秒等时效以批准契约为准，不把单次接受成功当作全路径 PASS。
@@ -223,6 +230,6 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - README / 早期 handover 的日期与阶段为历史快照，最新状态以本主 TODO 为准；后续文档同步时统一日期与 gate。
 - 保存脚本至 Development/Patches 或 Testing/Scripts，执行证据至 Testing/Runs、Reports、Evidence；Downloads/Temp 非最终存储。旧失败及原始文件不可覆盖，敏感本地证据不进入 Git。
 - 本轮仅更新主 TODO、旧版原文归档和索引；未修改应用代码、未合并 B5、未运行数据库/微信/API、未部署。跨对话部分证据未完全恢复，后续补录不能倒填 PASS。
-- 下一次先检查 DEVICE-PREP-R2 FINAL REPORT；在 E5C 正式闭环前保持现有测试环境，拒绝未授权生产访问。
+- 下一次先执行 A/B 已生成的本地 GET 脚本，收集脱敏结果；在 E5C 正式闭环前保持现有测试环境，拒绝未授权生产访问。
 
-**当前：B5_2E5B_R2_PASS | E5C_DB_CORE_PASS | ACCESS_PREFLIGHT_R2_PASS | DEVICE_PREP_R2_PREPARED | AUTHENTICATED_A_B_NOT_TESTED | E5C_NOT_FINALIZED | V1_NO_GO.**
+**当前：B5_2E5B_R2_PASS | E5C_DB_CORE_PASS | ACCESS_PREFLIGHT_R2_PASS | DEVICE_PREP_R4_PASS | AUTHENTICATED_A_B_NOT_TESTED | E5C_NOT_FINALIZED | V1_NO_GO.**
