@@ -1,9 +1,9 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-11-27（Europe/London），截至 B5.2E5C-FINAL-GATE 实测 PASS_WITH_EXPLICIT_LIMITS（21:57），E5C 正式签核完成；E5D 重绑隔离尚未开始。
+更新：2026-11-27（Europe/London），截至 B5.2E5D-PRE-REBIND-BASELINE 实测 PASS（22:02），E5C 正式签核完成；E5D.1 重绑前基线已冻结，实际重绑尚未执行。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
-> 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)。
+> 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)。
 > 证据分类：PASS = 指定范围实际或已记录测试通过；UI PASS = 用户报告；PASS_WITH_EXPLICIT_LIMITS = 限定范围；PREPARED = 已交付但未有执行结果；FAIL = 该次运行失败；OPEN / NOT_TESTED = 未签核；N/A = 有依据的不适用。旧失败报告不可覆盖。跨对话部分细节仅恢复到阶段级，缺失证据留待核对，不能推定 PASS。
 
 ## 1. 当前状态与最短恢复路径
@@ -19,7 +19,8 @@
 | E5C-ACCESS UI | 历史 4/8 已报告、两项旧入口详情 N/A；最终补充双端 UI 8/8 USER_REPORTED_PASS（非自动化测试） |
 | E5C ACCESS API | 匿名 2/2 PASS；R5 核心 6/6 PASS；扩展真实 A/B 36/36 PASS（12 类 GET + 身份反向控制，客户端解码响应契约）；最终复核及证据冻结 PASS |
 | DEVICE-PREP | 初次 FAIL；错误恢复 PASS；R2 FAIL；R3-DIAG PASS；R4 PASS；契约诊断 PASS；R5 PASS（协议修正准备） |
-| E5C 正式 Gate | PASS_WITH_EXPLICIT_LIMITS；本地 Gate 已生成；E5D NOT_STARTED |
+| E5C 正式 Gate | PASS_WITH_EXPLICIT_LIMITS；本地 Gate 已生成 |
+| E5D.1 重绑前基线 | PASS；15 表、两次一致的只读逐行哈希取证；实际重绑未执行 |
 | BUG-001 / OBS-001 | OPEN，B5.2 未正式关闭 |
 | 全局 V1 release | NO-GO，不能对外发布 |
 
@@ -33,7 +34,8 @@
 - [x] 扩展测试后最终 DB/Session/环境复核及脱敏证据冻结 PASS。
 - [x] 最终 UI 补充双端 8/8 用户报告 PASS：未绑定状态、Case/Love Bank 无旧私密数据、无异常加载/崩溃；OBS-001 暂未复现，仍待 E5E 回归。
 - [x] E5C 正式 Gate PASS_WITH_EXPLICIT_LIMITS，6/6 冻结指纹复核通过；只读已有证据，无实时重验。
-- [ ] 保持当前 A（电脑）/ B（手机）已登录、关系 unlinked；不要重绑、新建 Case、删除历史、退出或重启容器，直到 E5C 取证完毕。禁止把 Token 复制到聊天、日志、GitHub。
+- [x] E5C 取证期间保持 A/B 已登录且 unlinked，未重绑。
+- [ ] E5D.2 仅在已冻结基线的隔离候选测试环境，由 A 发出一次新绑定邀请、B 接受一次；记录双端 UI；不得重复点击、重用旧邀请、新建 Case、退出、删除历史或重启容器，直到 E5D.3 检查完成。禁止把 Token 或邀请凭证复制到聊天、日志、GitHub。
 
 ## 2. 今日已完成：B4 整合、Git 与归档
 
@@ -178,7 +180,10 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](docs/BTWN_
 - [x] 扩展私密 GET、列表正式断言、客户端解码拒绝响应无额外数据、服务端身份正反控制 A/B 36/36 PASS。
 - [x] 最终 DB/Session/源/冻结构建/容器/Serve 复核与脱敏证据冻结 PASS（§6）。
 - [x] 补充 UI 8/8 USER_REPORTED_PASS 及 E5C 正式 Gate PASS_WITH_EXPLICIT_LIMITS（§6）。
-- [ ] E5D 重绑隔离：完成 E5C 证据冻结后，授权受控重绑；确认新关系 ID/成员与原关系独立，旧 Case、旧邀请、旧关系 API、旧异步响应及旧缓存不会被新关系恢复；双方同账户重绑与跨账户隔离按契约覆盖。保留旧关系数据，不做物理删除。
+- [x] E5D.1 前置检查：E5C Gate SHA256 `4f19dc8a88b5a124d02f02b1ad108705c57af3a18c2d3e5d1d00fd9dc28132c8` 匹配；ACCESS-API-PRECHECK-R2 实测 PASS（`B5_2E5C_ACCESS_API_PRECHECK_R2_20261127_215916_87a18d3f`），DB 29/29，原关系 unlinked，Session/Case 保持，容器及 Serve unchanged。
+- [x] E5D.1 PRE-REBIND-BASELINE 实测 PASS（`B5_2E5D_PRE_REBIND_BASELINE_20261127_220215_08356022/B5_2E5D_PRE_REBIND_BASELINE.json`），SHA256 `1b6e01407b751eab211fbc3420d343dbaba90bf5fd0e15a76ac3f820c7254041`；7/7 自测、2 次一致只读 witness、15 表 50 行哈希覆盖，原关系范围 PASS、旧 Case 2/2，REBINDED NO、FORMAL_E5D_GATE_CREATED NO、DB_WRITES NO、APP_CODE_CHANGES NO、exit 0。全局行数：auth_sessions 16、couple_invites 4、couple_lifecycle_events 5、couple_operation_idempotency 5、couple_unlink_requests 2、couples 4、current_couple_memberships 4、decisions 4、users 6、其余六表 0。本地证据不上传。
+- [ ] E5D.2 受控实际重绑：A 新邀请、B 接受；双端 UI 记录，先不创建 Case。
+- [ ] E5D.3–E5D.7：新关系 ID/成员与原关系独立；按冻结契约及基线验证新旧 Case、邀请、Love Bank、旧异步响应及缓存隔离、新 Case 功能、逐行数据保护及正式签核；双方同账户重绑与跨账户隔离按契约覆盖。保留旧关系数据，不做物理删除。
 - [ ] E5E 最终回归：未绑定/绑定/paused/解绑/重绑状态机、前后台刷新、设备切换、会话撤销、真实账户身份一致性、双方 Case 操作；完成 E4C 限定事项。审查 BUG-001 根因或有效防护范围，OBS-001 正常无绑定契约与 UI 处理；复现/负向证据和不能证明的事项分开，独立签核两问题。
 - [ ] G01 其他终态：拒绝、取消、过期、安全退出、重复 accept/终态重放、冲突 idempotency key、并发申请/响应、身份复验过期/失效及恢复；明确 120 秒等时效以批准契约为准，不把单次接受成功当作全路径 PASS。
 - [ ] 前端缓存/状态：真实双端解绑、登出、账户切换后立即清理本地私密 UI 和过期异步响应，后台恢复与刷新，提示不暴露私密标题；轮询不等同实时推送，已发送/复制的数据不可撤回。
@@ -256,6 +261,6 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - README / 早期 handover 的日期与阶段为历史快照，最新状态以本主 TODO 为准；后续文档同步时统一日期与 gate。
 - 保存脚本至 Development/Patches 或 Testing/Scripts，执行证据至 Testing/Runs、Reports、Evidence；Downloads/Temp 非最终存储。旧失败及原始文件不可覆盖，敏感本地证据不进入 Git。
 - 本轮仅更新主 TODO、旧版原文归档和索引；未修改应用代码、未合并 B5、未运行数据库/微信/API、未部署。跨对话部分证据未完全恢复，后续补录不能倒填 PASS。
-- 下一次进入 E5D：先核对 E5C Gate 指纹、现有未绑定状态及旧关系/Case/Session 基线，再准备受控重绑验收；预检通过前不重绑、不退出、不访问生产。
+- 下一次 E5D.2：前置检查及基线已 PASS；仅在隔离候选环境，由 A 新建一次绑定邀请、B 接受一次，记录实际 UI。未完成 E5D.3 新关系及数据库核验前不创建 Case、不退出、不访问生产。
 
-**当前：B5_2E5B_R2_PASS | E5C_DB_CORE_PASS | ACCESS_PREFLIGHT_R2_PASS | DEVICE_PREP_R5_PASS | AUTHENTICATED_A_B_CORE_GET_6_OF_6_PASS | EXTENDED_A_B_36_OF_36_PASS | FINAL_PRESERVATION_PASS | EVIDENCE_FREEZE_PASS | UI_FINAL_8_OF_8_USER_REPORTED_PASS | E5C_PASS_WITH_EXPLICIT_LIMITS | E5D_NOT_STARTED | V1_NO_GO.**
+**当前：B5_2E5B_R2_PASS | E5C_DB_CORE_PASS | ACCESS_PREFLIGHT_R2_PASS | DEVICE_PREP_R5_PASS | AUTHENTICATED_A_B_CORE_GET_6_OF_6_PASS | EXTENDED_A_B_36_OF_36_PASS | FINAL_PRESERVATION_PASS | EVIDENCE_FREEZE_PASS | UI_FINAL_8_OF_8_USER_REPORTED_PASS | E5C_PASS_WITH_EXPLICIT_LIMITS | E5D_PRE_REBIND_BASELINE_PASS | REBIND_NOT_EXECUTED | V1_NO_GO.**

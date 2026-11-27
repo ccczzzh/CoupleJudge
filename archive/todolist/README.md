@@ -44,3 +44,5 @@
 - 2026-11-27 21:54：[E5C 证据冻结更新前 TODO](./TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)，原 blob `5363c04832c6e299687d7810ad4ffda4a75be435`，基线 commit `eb1a0efd7c91fa8745189f456de843cea15cca72`；最终复核与证据冻结 PASS，剩余 UI 及正式 Gate 未完成。
 
 - 2026-11-27 21:57：[E5C 正式签核更新前 TODO](./TODOLIST_2026-11-27_pre-E5C-final-gate.md)，原 blob `72851bacad16b8673a985a6075cefaf30fd27cee`，基线 commit `844fc4dc4dd18e553db360cefd089fdaa0e19f96`；E5C PASS_WITH_EXPLICIT_LIMITS，E5D NOT_STARTED，V1_NO_GO。
+
+- 2026-11-27 22:02：[E5D 基线更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)，原 blob `ed9ac9dd2e7428f73e7d2148fc927db73408474b`，基线 commit `27b13edb1a1157d92c48360b1582dabcd268d148`；E5D.1 PASS，实际重绑未执行，V1_NO_GO。
