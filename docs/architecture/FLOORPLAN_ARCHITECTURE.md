@@ -1,128 +1,249 @@
-# 之间 · BTWN（CoupleJudge）架构图
+# 之间 · BTWN（CoupleJudge）— Repository Floorplan
 
-> 版本：初版架构基线｜生成日期：2026-11-27  
-> 分析依据：GitHub `main` 分支可读取的 README、前端入口与 package.json、后端 FastAPI 入口候选、数据库字典及当前 TODO。  
-> **重要边界：** 这是基于仓库可见源码和文档的静态架构视图，不代表所有候选代码已注册、部署或获准发布。README 当前标记 V1.0 为 NO-GO；后端 `backend/app/main.py` 文件头也明确标注为受限候选入口、非发布入口。
+> **Snapshot:** 2026-11-27 · **Branch:** `main`  
+> **Scope:** Static source-grounded floorplan of the repository. This is not a live Floorplan/AST scan and does not claim runtime deployment or release approval.  
+> **Release warning:** The repository README marks V1.0 as **NO-GO**. `backend/app/main.py` identifies itself as a restricted B4.5B candidate and explicitly says it is **not a release entrypoint**.
 
-## 1. 系统上下文图
+## How to read this floorplan
+
+- **L1 — System map:** users, mini-program, API, persistence and trust boundaries.
+- **L2 — Module map:** concrete frontend routes/services and backend API/service/model packages.
+- **L3 — Critical paths:** source-level request and business flows.
+- Solid boxes represent modules/files present on `main`; dashed boxes are candidate or not-yet-enabled components. Presence in the repository is not proof of production activation.
+
+## L1. System map
 
 ```mermaid
 flowchart TB
-  U["伴侣用户 A / B"]
-  WX["微信客户端 / 小程序容器"]
-  subgraph FE["BTWN 前端｜frontend/"]
-    T["Taro 4 + React + TypeScript"]
-    P["页面与交互层"]
-    S["services：登录、会话、关系隐私、业务请求"]
-    L["本地会话状态 / 页面状态"]
-    T --> P
-    P --> S
-    S <--> L
+  A["Partner A"] --> WX["WeChat Mini Program"]
+  B["Partner B"] --> WX
+  subgraph CLIENT["Frontend · frontend/"]
+    APP["Taro 4 · React 18 · TypeScript"]
+    PAGES["Pages + shared components"]
+    CLIENT_SVC["Services: auth · privacy · API clients"]
+    APP --> PAGES --> CLIENT_SVC
   end
-  subgraph BE["后端｜backend/"]
-    API["FastAPI /api/v1"]
-    AUTH["认证与 Bearer Session"]
-    COUPLE["情侣关系 / 邀请 / 绑定"]
-    DEC["决策、提案、条件与推荐"]
-    OUT["结果、双方确认、异议与修订"]
-    BANK["爱情银行 / 历史统计"]
-    GUARD["访问控制、隐私与安全发送边界"]
-    API --> GUARD
-    GUARD --> AUTH
-    GUARD --> COUPLE
-    GUARD --> DEC
-    GUARD --> OUT
-    GUARD --> BANK
+  WX --> APP
+  CLIENT_SVC <-->|"HTTPS · JSON · Bearer token"| API["FastAPI · /api/v1"]
+  subgraph SERVER["Backend · backend/app/"]
+    ROUTERS["API routers"]
+    GUARDS["Authentication · couple membership · write scopes"]
+    DOMAIN["Business services"]
+    SCHEMAS["Pydantic schemas"]
+    ROUTERS --> GUARDS
+    GUARDS --> DOMAIN
+    DOMAIN --> SCHEMAS
   end
-  subgraph DATA["持久化层"]
-    ORM["SQLAlchemy ORM"]
-    MIG["Alembic migrations"]
-    DB[("SQLite：本地开发 / 历史验证")]
-    MYSQL[("MySQL 8：目标/隔离验证；生产未验收")]
-    ORM --> DB
-    ORM -. "目标数据库配置" .-> MYSQL
-    MIG --> DB
-    MIG -. "迁移目标" .-> MYSQL
-  end
-  U --> WX --> FE
-  S -->|"HTTPS JSON + Bearer Session"| API
-  AUTH --> ORM
-  COUPLE --> ORM
-  DEC --> ORM
-  OUT --> ORM
-  BANK --> ORM
+  API --> ROUTERS
+  DOMAIN --> ORM["SQLAlchemy models / ORM"]
+  ORM --> DB[("Configured database URL")]
+  MIG["Alembic migrations"] -. "schema lifecycle" .-> DB
+  DB -. "local development / historical validation" .-> SQLITE[("SQLite")]
+  DB -. "target / stage only; not production sign-off" .-> MYSQL[("MySQL 8")]
 ```
 
-## 2. 主要业务链路
+**Runtime boundary:** the database module requires an explicit `COUPLEJUDGE_DATABASE_URL`; application startup does not create or migrate schemas. The repository's candidate entrypoint has a restricted Safe Send boundary and must not be presented as a production-ready deployment.
+
+## L2. Frontend floorplan
+
+### App shell and navigation
+
+Source: `frontend/src/app.config.ts`, `frontend/src/app.ts`.
+
+| Route | Screen / responsibility | Source |
+|---|---|---|
+| `pages/index/index` | Home; checks current couple status and routes to core areas | `pages/index/index.tsx` |
+| `pages/decisions/index` | Decision list, invitation response and progress summary | `pages/decisions/index.tsx` |
+| `pages/love-bank/index` | Verified support history, summary and optional insights | `pages/love-bank/index.tsx` |
+| `pages/profile/index` | Account/session and relationship status; unlink panel | `pages/profile/index.tsx` |
+| `pages/couple-link/index` | Create or accept a couple invite code | `pages/couple-link/index.tsx` |
+| `pages/decision-invite/index` | **Demo-only screen**; current buttons report that real login integration is unavailable | `pages/decision-invite/index.tsx` |
+| `pages/my-proposal/index` | Submit the current user's proposal and constraints | `pages/my-proposal/index.tsx` |
+| `pages/decision-recommendation/index` | Read/generate server-side recommendation | `pages/decision-recommendation/index.tsx` |
+| `pages/decision-outcome/index` | Report result, independent confirmation, feedback and dispute revision | `pages/decision-outcome/index.tsx` |
+
+### Frontend service map
 
 ```mermaid
-flowchart TD
-  A["微信登录"] --> B["后端兑换应用 Bearer Session"]
-  B --> C["建立 / 验证情侣关系"]
-  C --> D["创建一项共同决策"]
-  D --> E["Partner A、B 独立提交方案与理由"]
-  E --> F["双方提交结构化条件（可选）"]
-  F --> G["规则与模板生成建议"]
-  G --> H["一方上报实际结果"]
-  H --> I["A、B 分别确认或提出异议"]
-  I -->|双方确认同一版本| J["mutually_confirmed = true"]
-  I -->|存在异议| K["原上报人按版本条件修订"]
-  K --> I
-  J --> L["符合 A/B 支持条件时生成爱情银行记录"]
-  L --> M["双方查看共享统计；私人反馈仍隔离"]
+flowchart TB
+  subgraph ROUTES["Pages"]
+    HOME["home"]
+    LIST["decisions"]
+    LINK["couple-link"]
+    PROPOSAL["my-proposal"]
+    RECOMMEND["decision-recommendation"]
+    OUTCOME["decision-outcome"]
+    BANK["love-bank"]
+    PROFILE["profile"]
+  end
+  subgraph SHARED["Shared UI / service layer"]
+    PRIVPAGE["components/privacy-page"]
+    UNLINKUI["components/unlink-panel"]
+    APICLIENT["services/api-client"]
+    DECAPI["services/decision-api"]
+    COUPLEAPI["services/couple-api"]
+    UNLINKAPI["services/unlink-api"]
+    LOGIN["services/wechat-login"]
+    SESSION["services/auth-session"]
+    REL["services/relationship-privacy"]
+    LEASE["services/page-privacy"]
+    FORE["services/foreground-privacy"]
+  end
+  HOME --> COUPLEAPI
+  LIST --> DECAPI
+  LINK --> COUPLEAPI
+  PROPOSAL --> DECAPI
+  RECOMMEND --> DECAPI
+  OUTCOME --> DECAPI
+  BANK --> APICLIENT
+  PROFILE --> COUPLEAPI
+  PROFILE --> UNLINKAPI
+  ROUTES --> PRIVPAGE
+  PRIVPAGE --> LEASE
+  PRIVPAGE --> REL
+  APICLIENT --> SESSION
+  APICLIENT --> LOGIN
+  APICLIENT --> REL
+  DECAPI --> APICLIENT
+  COUPLEAPI --> APICLIENT
+  UNLINKAPI --> APICLIENT
+  FORE --> REL
 ```
 
-## 3. 前端模块视图
+**Privacy lifecycle:** `privacy-page.tsx` wraps protected pages with a `PagePrivacyLease`. Hide/show and relationship/session changes invalidate the lease; stale page instances must not continue using previously loaded relationship context. `api-client.ts` attaches the Bearer token, checks the current session and relationship ticket, and treats failed/ambiguous writes as unconfirmed rather than silently retrying a POST.
 
-- **运行框架：** Taro 4.3、React 18、TypeScript；目标平台包括微信小程序，仓库也配置 H5 构建。
-- **应用入口：** `frontend/src/app.ts`。
-- **认证启动：** 小程序启动时检查本地应用会话；符合条件时调用微信登录流程。
-- **隐私生命周期：** 前后台切换时启动/停止前台隐私监控；隐藏时使关系隐私上下文失效。
-- **服务层：** 从入口可确认使用 `auth-session`、`wechat-login`、`relationship-privacy`、`foreground-privacy`。具体业务服务和页面归属应继续按目录与 import 关系补全。
+## L2. Backend floorplan
 
-## 4. 后端模块视图
+### API routers
 
-当前可见的 FastAPI 路由模块（以 `backend/app/main.py` 中的 import / include_router 为准）：
+All listed routers are imported by the current candidate entrypoint; this does not mean the candidate is an approved release entrypoint.
 
-| 模块 | 路由模块 | 业务职责 |
+| API module | Main responsibility | Domain service |
 |---|---|---|
-| 认证 | `auth` | 微信登录、应用会话、登出 |
-| 情侣 | `couples` | 当前关系及情侣资料 |
-| 决策 | `decisions` | 决策创建、列表、提案 |
-| 推荐 | `recommendations` | 规则/模板建议 |
-| 条件 | `decision_constraints` | 双方结构化条件 |
-| 邀请 | `decision_invitations` | 决策邀请流程 |
-| 结果 | `outcomes` | 结果上报与查询 |
-| 确认/反馈 | `outcome_reviews` | 双方确认、异议与独立反馈 |
-| 修订 | `outcome_revisions` | 版本化结果修订 |
-| 爱情银行 | `love_bank` | 已验证支持记录与只读统计 |
-| 解绑候选 | `g01_unlink_candidate` | G01 解绑候选路由；发布状态须以当前门禁为准 |
+| `api/auth.py` | App session / authentication | `services/wechat_auth.py` and session dependencies |
+| `api/couples.py` | Couple status and invite/link lifecycle | `couple_linking.py`, `couple_access.py` |
+| `api/decisions.py` | Decision create/read/list and partner proposal | `decision_proposals.py` |
+| `api/decision_invitations.py` | Decision invitation inbox and response | invitation/business logic |
+| `api/decision_constraints.py` | Partner constraints | `decision_constraints.py` |
+| `api/recommendations.py` | Persisted recommendation | `decision_recommendations.py` |
+| `api/outcomes.py` | Final outcome report/read | `decision_outcomes.py` |
+| `api/outcome_reviews.py` | Independent confirmation and private feedback | `outcome_reviews.py` |
+| `api/outcome_revisions.py` | Revision after dispute | `outcome_revisions.py` |
+| `api/love_bank.py` | Verified support records, history and insights | `love_bank.py` |
+| `api/g01_unlink_candidate.py` | Candidate unlink endpoint | candidate lifecycle services |
 
-安全边界还包括 Bearer 身份验证、情侣成员授权、关系隐私失效、私密 GET 与业务写入的发送/并发保护。不能把隔离 Stage 测试通过等同于正式生产入口已启用。
+### Backend layers
 
-## 5. 数据层视图
+```mermaid
+flowchart TB
+  ROUTE["FastAPI routers · app/api/"]
+  DEP["dependencies.py · authenticated actor"]
+  SCOPE["couple_business_write.py · scoped write boundary"]
+  SERVICE["Domain services · app/services/"]
+  SCHEMA["Pydantic schemas · app/schemas/"]
+  MODEL["SQLAlchemy models · app/models/"]
+  DB["database.py · session factory"]
+  ROUTE --> DEP
+  ROUTE --> SCOPE
+  ROUTE --> SERVICE
+  SERVICE --> SCHEMA
+  SERVICE --> MODEL
+  MODEL --> DB
+```
 
-- ORM：SQLAlchemy。
-- Schema 版本管理：Alembic。
-- 本地开发数据库：SQLite。
-- MySQL：已用于指定隔离测试；生产迁移、灾备与全链路验收仍是发布门禁。
-- 领域实体覆盖用户、情侣关系、决策、结构化条件、结果确认/反馈、结果修订/归档、支持记录等。准确表结构以 `backend/app/models/` 与 Alembic revisions 为准；不要仅凭历史数据字典推断当前生产 schema。
+**Model groups found in `backend/app/models/`:**
+- Identity/session: `User`, `AuthSession`.
+- Relationship: `Couple`, `CoupleInvite`, current membership and lifecycle/unlink records.
+- Decision: `Decision`, `DecisionConstraint`, `Notification`.
+- Outcome integrity: `OutcomeReview`, `OutcomeRevision`, `OutcomeReviewArchive`.
+- Verified support: `CompromiseRecord`.
 
-## 6. 关键架构约束
+The model package itself comments that the G01 lifecycle/idempotency models are additive and that their migrations/endpoints are not yet enabled. Treat these as candidate scope until migration, route and deployment evidence says otherwise.
 
-1. A/B 是关系成员角色，不代表性别、对错或先后顺序。
-2. 结果已上报不等于双方同意；只有双方确认同一结果版本且无异议才可视为共同确认。
-3. 私人满意度与反馈不得泄露给伴侣；爱情银行统计不应反向影响推荐。
-4. 前端隐藏按钮不是授权边界；后端必须按认证身份和有效情侣关系校验。
-5. 解绑、登出、重绑与私密响应发送存在竞态风险，必须以当前 P0 门禁和实际回归证据为准。
-6. 本图不把 V2+ 的猫咪法庭、情侣空间、照片墙、订阅/买断等规划功能画成已实现模块。
+## L3. Critical business flow
 
-## 7. Floorplan 下一步自动化建议
+```mermaid
+sequenceDiagram
+  participant A as Partner A
+  participant B as Partner B
+  participant UI as Mini-program
+  participant API as FastAPI
+  participant DB as Database
+  A->>UI: Create decision invitation
+  UI->>API: POST /decisions
+  API->>DB: Create decision (pending)
+  B->>UI: Accept invitation
+  UI->>API: POST invitation/respond
+  A->>UI: Submit own proposal + reason
+  UI->>API: PATCH proposal (actor determines A/B)
+  B->>UI: Submit own proposal + reason
+  UI->>API: PATCH proposal
+  API->>DB: Persist both proposals / constraints
+  UI->>API: POST recommendation
+  API->>DB: Generate and persist server-side recommendation
+  A->>UI: Report final outcome
+  UI->>API: POST outcome
+  B->>UI: Independently confirm or dispute
+  UI->>API: POST outcome review
+  alt Both confirm same revision
+    API->>DB: Record verified support event when eligible
+  else Dispute
+    A->>UI: Submit revision
+    UI->>API: POST outcome revision
+    B->>UI: Independently review revised outcome
+  end
+```
 
-可在本地 Claude Code / Codex 中安装 Floorplan，再对仓库运行：
+### Non-negotiable domain invariants
+
+1. **A/B are fixed couple-member roles**, not gender, inviter/invitee, or winner/loser.
+2. Proposal text is independently submitted. A list/status response must not expose the partner's private proposal text.
+3. A reported outcome is not the same as mutual agreement. Only two explicit confirmations for the same current revision establish mutual confirmation.
+4. Private satisfaction/feedback is visible only to its owner; it must not leak to the partner through outcome or Love Bank endpoints.
+5. A Love Bank event is recorded only for an eligible A/B outcome after both members confirm; it is not a scoring mechanism and must not feed back into recommendation generation.
+6. Authorization and couple scoping are server-side responsibilities. Hiding a button in the frontend is not access control.
+7. An uncertain network result is not proof that a write failed or succeeded. Refresh/read the server state before any manual retry.
+
+## Repository map (high-signal paths)
 
 ```text
-Make me a floorplan of this app.
+frontend/
+  src/
+    app.ts
+    app.config.ts
+    components/
+      privacy-page.tsx
+      unlink-panel.tsx
+    pages/
+      index/ · decisions/ · love-bank/ · profile/
+      couple-link/ · decision-invite/ · my-proposal/
+      decision-recommendation/ · decision-outcome/
+    services/
+      api-client.ts · auth-session.ts · wechat-login.ts
+      relationship-privacy.ts · foreground-privacy.ts · page-privacy.ts
+      couple-api.ts · decision-api.ts · unlink-api.ts
+backend/
+  app/
+    main.py · supervised_entry.py · database.py · dependencies.py
+    api/ · schemas/ · models/ · services/
+docs/
+  architecture/
+    FLOORPLAN_ARCHITECTURE.md
+    CoupleJudge_Case_Data_Storage_Design_v1.md
 ```
 
-然后重点核对：页面到 services 的真实调用链、每个 service 对应的 API endpoint、endpoint 到 router/service/model 的调用链、数据库表之间的外键关系，以及哪些候选路由尚未进入正式入口。自动生成结果应与本文件的人工架构基线交叉检查。
+## What this floorplan does not claim
+
+- It does not claim that the restricted candidate entrypoint is production deployed or release-approved.
+- It does not claim that the MySQL target is production-ready; the database URL must be configured and migrations/operational gates must be separately verified.
+- It does not treat `decision-invite` demo UI, G01 candidate files, archived snapshots, backups or experimental recommendation variants as active production paths.
+- It is a manually compiled source map from the current GitHub tree and selected source files. For an actual interactive Floorplan dependency graph, run the Floorplan tool in a local coding-agent environment against a checked-out repository and compare its discovered imports/call graph with this baseline.
+
+## Suggested next scan
+
+Run the Floorplan command from the repository root in the supported local coding agent, then validate:
+1. Actual imports and call edges for every page → service → API router → domain service → model.
+2. Dead/duplicate code, especially backup and candidate modules.
+3. Route registration and the effective ASGI entrypoint.
+4. Migration coverage against the model package.
+5. Test coverage and release gates for each critical business path.
