@@ -56,3 +56,5 @@
 - 2026-11-27：[E5D 邀请方向更正前 TODO](./TODOLIST_2026-11-27_pre-E5D-direction-correction.md)，原 blob `be426fda0f0c78e097482120d9c914d75904e112`；用户确认 B→A，R2 待实测，保留原失败。
 
 - 2026-11-27：[E5D.3 R2 PASS 更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-post-rebind-R2-pass.md)，原 blob `2144f34ae12657054327222ac99be3726fd8d1ac`；R2 27/27、E5D.4 待执行。
+
+- 2026-11-27：[E5D ACCESS-CONTRACT 更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-access-contract-pass.md)，原 blob `f1642eb0f41c4d839474a26e8cb13f38270b0027`；契约 PASS，双端准备待执行。
