@@ -50,3 +50,5 @@
 - 2026-11-27：[E5D 重绑 UI 更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)，原 blob `d266eb417f6e0049a3bb47f6afe7b730ac30e84a`，基线 commit `31ceff346e5753f368ce4b436dd5822a16c72bfd`；E5D.2 用户报告 10/10，E5D.3 待实测。
 
 - 2026-11-27：[E5D.3 首次 DB FAIL 更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-post-rebind-db-fail.md)，原 blob `8028dc5a97ec63e2d9caacfb932d3ef802508264`；26/27，单项邀请断言待诊断。
+
+- 2026-11-27：[E5D 邀请方向诊断更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-invite-direction-diag.md)，原 blob `87e43474d65cb49be33e07388c7ff261996dc851`；诊断取证 PASS，原断言仍 FAIL，实际方向待核实。
