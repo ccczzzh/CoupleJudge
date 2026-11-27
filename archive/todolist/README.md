@@ -36,3 +36,5 @@
 - 2026-11-27 晚间： [E5C 权限验收更新前主 TODO 原文](./TODOLIST_2026-11-27_pre-E5C-access-update.md)，直接复用 Git blob `59552cb9a4c655f66f7093fe6f3a1217f7bc2d15`，基线 commit `d3de80d9e684aeca6fe9805a03956e08429f4029`。最新 [主 TODO](../../TODOLIST.md) 汇总 B5.2D5–E5C 与发行路线；仅文档更新，B5 业务代码未合并，V1_NO_GO。
 
 - 2026-11-27 21:25： [R4 闭环更新前 TODO 原文](./TODOLIST_2026-11-27_pre-device-prep-R4-close.md)，复用原 blob `e864512c2486aec87d63533fcc74a2f5cd1337c6`，基线 commit `7f55625edb98a1670055f3ca78b53e4b2b655341`。主 TODO 记录 R2 FAIL、R3-DIAG PASS、R4 PASS；真实 A/B API NOT_TESTED，V1_NO_GO。
+
+- 2026-11-27 21:39： [R5 A/B 核心验收更新前 TODO](./TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)，复用原 blob `4b9119cbef0a1738a24539cd2cf15634b74780ed`，基线 commit `f38c3e9ae81b3cb3b9cc037cf8d6ac860089cb2d`。R4 A 首次 FAIL、契约诊断与 R5 准备 PASS、A/B 核心 GET 6/6 PASS；全量 E5C 未签核，V1_NO_GO。
