@@ -1,0 +1,121 @@
+{
+  "source_project": "ccczzzh/CoupleJudge",
+  "source_commit": "2629a28217bb3ff14bc64809ac3908a7afe1f718",
+  "purpose": "Manual content review before reusable archival",
+  "approval": "NOT_APPROVED_FOR_GITHUB_UPLOAD",
+  "included": [
+    {
+      "name": "b4_regression_r02_20261127_150334_1037ed18.py",
+      "source_path": "Development/Patches/b4_regression_r02_20261127_150334_1037ed18.py",
+      "sha256": "b376cc95e826790407d5f3c4ef782cff8ad585f2fe429c53895af1ae9c603924",
+      "category": "file-integrity",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u5c_r1_20261127_112602_dc141966.py",
+      "source_path": "Development/Patches/b4_unified_u5c_r1_20261127_112602_dc141966.py",
+      "sha256": "3a6c682cddd5a1c142b018f6d5088cd8e54e56b0ec52a1c7ae7048d30ee15a3e",
+      "category": "environment",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u6d_r1_20261127_112416_e28cee7f.py",
+      "source_path": "Development/Patches/b4_unified_u6d_r1_20261127_112416_e28cee7f.py",
+      "sha256": "18203c11953238772443452227c55a43cc789faf242906bd240e5121e5849fa7",
+      "category": "testing",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u7a_r1_20261127_115246_821686f5.py",
+      "source_path": "Development/Patches/b4_unified_u7a_r1_20261127_115246_821686f5.py",
+      "sha256": "914683770b7137630bd1578d1a2df9d5f2d958672e3a4be03912f3b140601771",
+      "category": "testing",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u7b_r3_probe_20261127_120316_3dba7411.py",
+      "source_path": "Development/Patches/b4_unified_u7b_r3_probe_20261127_120316_3dba7411.py",
+      "sha256": "a4e6c4854ed48de716cdfd356701487f6e84b0cca1c82350c31af08b0749c994",
+      "category": "security",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u8_r1_20261127_121059_b596286b.py",
+      "source_path": "Development/Patches/b4_unified_u8_r1_20261127_121059_b596286b.py",
+      "sha256": "86465d7d7ff609f2ed3cc0eb634f6115b7dd3f4c3c2ebe7a3252d722f270001e",
+      "category": "environment",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u9b1_r1_20261127_122111_dcaefa13.py",
+      "source_path": "Development/Patches/b4_unified_u9b1_r1_20261127_122111_dcaefa13.py",
+      "sha256": "137aa67ee6312a28ed1ca3f8a8596f8582fc033303e6cf98e625594bc37d029a",
+      "category": "deployment",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u9b2a_r2_20261127_131809_322d6f65.py",
+      "source_path": "Development/Patches/b4_unified_u9b2a_r2_20261127_131809_322d6f65.py",
+      "sha256": "9c4f17378c42e4ad56350a7223647f40f3fe591bc43503815018d92101e1039e",
+      "category": "deployment",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u9b4_r1_20261127_135310_89f463d4.py",
+      "source_path": "Development/Patches/b4_unified_u9b4_r1_20261127_135310_89f463d4.py",
+      "sha256": "f5ff0c87965a86d8e5f4047107045eeca01f93bda9a6c92796c5c35e3088a992",
+      "category": "deployment",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u10a_r1_20261127_135440_6012dd87.py",
+      "source_path": "Development/Patches/b4_unified_u10a_r1_20261127_135440_6012dd87.py",
+      "sha256": "d5ad5a9e20c4bf37a428fe0ee9eda1ebcd1dd55b7d92f02b985c7cccda4d319b",
+      "category": "testing",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u11i_r11_20261127_155828_42d5dcff.py",
+      "source_path": "Development/Patches/b4_unified_u11i_r11_20261127_155828_42d5dcff.py",
+      "sha256": "d1d8e100b080e8a33514b07aa9634f1b0909ad07449151702da0aaec690a7578",
+      "category": "testing",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u12a_20261127_160206_fbd6e4e0.py",
+      "source_path": "Development/Patches/b4_unified_u12a_20261127_160206_fbd6e4e0.py",
+      "sha256": "6750899eb63621fe568c47ab7ab2b957cb6e101fdea4192ae722a8d299014044",
+      "category": "file-integrity",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u12bc_20261127_160345_c231b376.py",
+      "source_path": "Development/Patches/b4_unified_u12bc_20261127_160345_c231b376.py",
+      "sha256": "db3bb23b830f4f540833d171248f702f1c9a5c5e3d411bf9ddf36b9e79cd2821",
+      "category": "file-integrity",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u12d_r2_20261127_160630_30ba34a5.py",
+      "source_path": "Development/Patches/b4_unified_u12d_r2_20261127_160630_30ba34a5.py",
+      "sha256": "87cdb79a8cbe91069ec2950ad19f063a836d713ebc8efc9a3f89a9379a934992",
+      "category": "file-integrity",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u12de_20261127_160844_fbf92803.py",
+      "source_path": "Development/Patches/b4_unified_u12de_20261127_160844_fbf92803.py",
+      "sha256": "d07a2cd4cd9984fc0d02cc193be0c13f16ae10ac6a87046e6bfe6f7b38dae3b3",
+      "category": "file-integrity",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    },
+    {
+      "name": "b4_unified_u12f_r2_20261127_161149_dc4dfef9.py",
+      "source_path": "Development/Patches/b4_unified_u12f_r2_20261127_161149_dc4dfef9.py",
+      "sha256": "2635424daa5d995b13fe87149d6067ed77996744ce144018ca2971356f00caf8",
+      "category": "file-integrity",
+      "status": "PROJECT_SPECIFIC_CANDIDATE"
+    }
+  ],
+  "excluded": []
+}
