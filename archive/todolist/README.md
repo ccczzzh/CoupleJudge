@@ -54,3 +54,5 @@
 - 2026-11-27：[E5D 邀请方向诊断更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-invite-direction-diag.md)，原 blob `87e43474d65cb49be33e07388c7ff261996dc851`；诊断取证 PASS，原断言仍 FAIL，实际方向待核实。
 
 - 2026-11-27：[E5D 邀请方向更正前 TODO](./TODOLIST_2026-11-27_pre-E5D-direction-correction.md)，原 blob `be426fda0f0c78e097482120d9c914d75904e112`；用户确认 B→A，R2 待实测，保留原失败。
+
+- 2026-11-27：[E5D.3 R2 PASS 更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-post-rebind-R2-pass.md)，原 blob `2144f34ae12657054327222ac99be3726fd8d1ac`；R2 27/27、E5D.4 待执行。

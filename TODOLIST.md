@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-11-27（Europe/London），截至 B5.2E5D-REBIND-UI 用户报告 10/10 PASS；E5D.1 基线已冻结，E5D.2 重绑 UI 已通过，E5D.3 首次实测 26/27，整体 FAIL（22:09）；DIAG 已定位冻结身份标签下邀请 B→A（原 UI 及脚本预期 A→B）；用户已确认手机 B 发起、电脑 A 接受；R2 更正预期方向，待 Windows 重验。
+更新：2026-11-27（Europe/London），截至 B5.2E5D-REBIND-UI 用户报告 10/10 PASS；E5D.1 基线已冻结，E5D.2 重绑 UI 已通过，E5D.3 首次实测 26/27，整体 FAIL（22:09）；DIAG 已定位冻结身份标签下邀请 B→A（原 UI 及脚本预期 A→B）；用户已确认手机 B 发起、电脑 A 接受；R2 实测 27/27 PASS（22:13），E5D.3 完成，E5D.4 权限隔离未执行。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -37,7 +37,7 @@
 - [x] E5C 正式 Gate PASS_WITH_EXPLICIT_LIMITS，6/6 冻结指纹复核通过；只读已有证据，无实时重验。
 - [x] E5C 取证期间保持 A/B 已登录且 unlinked，未重绑。
 - [x] E5D.2 用户报告 10/10：A 新邀请、B 接受，双方已绑定且伴侣正确，旧 Case 未恢复、无异常加载/报错、未退出或切换账户。
-- [ ] E5D.3 检查完成前不得再次重绑、新建 Case、退出、删除历史或重启容器。禁止把 Token 或邀请凭证复制到聊天、日志、GitHub。
+- [ ] E5D.4 真实认证 GET 隔离验收完成前不得再次重绑、新建 Case、退出、删除历史或重启容器。禁止把 Token 或邀请凭证复制到聊天、日志、GitHub。
 
 ## 2. 今日已完成：B4 整合、Git 与归档
 
@@ -189,7 +189,8 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](docs/BTWN_
 - [x] E5D.3 DIAG 取证成功（`B5_2E5D_POST_REBIND_DB_DIAG_20261127_221054_0c03d427`）：13/13 自测，DIAGNOSTIC_CAPTURE PASS；一条 accepted 新邀请，冻结标签 B 发起、A 接受，原 A→B 断言 false。used_at=linked_date、创建早 27 秒、剩余有效期 1773 秒，时间列均 datetime(0)。原 DB 26/27 与 host gate FAIL、exit 1 保留；两次 witness 一致，冻结身份检查通过，其他 26 项继续 PASS。DIAG projection 文件增加诊断字段，整文件 SHA 不可直接与首次文件 SHA 比较判定 DB 漂移。
 - [x] E5D.3 用户明确更正：实际操作为手机生成邀请码、电脑接受（B→A），与 DIAG 冻结身份方向一致；原 E5D.2 UI 报告前两项方向填反，其他八项原报告保留。原 26/27 FAIL 不覆盖。当前证据支持测试预期错误，不是已确认业务 BUG。
 - [ ] POST-REBIND-DB-R2 已交付准备：只将邀请组合断言改为明确 B→A，保留 27 项检查、时间契约、冻结身份及继承 host 门禁；新证据目录，报告标注方向更正及来源。Python 编译 PASS，18/18 本地模拟自测（含原10项与实际嵌入谓词8项）；反方向/错误接受人/pending/时间不符/过期/创建晚于接受/重复邀请均拒绝。脚本 SHA256 `571e1bec525825029cdc7e22f04d59362a498e5a3c21cbfb4316188412d79400`。Windows 实测未执行，不预先签核。
-- [ ] E5D.3–E5D.7：新关系 ID/成员与原关系独立；按冻结契约及基线验证新旧 Case、邀请、Love Bank、旧异步响应及缓存隔离、新 Case 功能、逐行数据保护及正式签核；双方同账户重绑与跨账户隔离按契约覆盖。保留旧关系数据，不做物理删除。
+- [x] E5D.3 POST-REBIND-DB-R2 实测 PASS（`B5_2E5D_POST_REBIND_DB_R2_20261127_221342_68aa1b52`），18/18 自测、27/27 DB、2 次一致只读 witness；继承 host PASS（D1 140/140、frozen 56/56、D5C 109/109、running 73/73、DB stable、containers/Serve unchanged）；B→A 精确断言通过、54 行、旧关系与历史数据保留、新关系独立且无 Case。projection SHA256 `ee5bb6ad647e9bd843d3a59d0bf65bc1605083d9e1002e67f23772f0703135be`；原失败记录保留，DB_WRITES NO、APP_CODE_CHANGES NO、exit 0；AUTHENTICATED_ACCESS NOT_TESTED、FORMAL_E5D_GATE_CREATED NO、V1_NO_GO。
+- [ ] E5D.4–E5D.7：新关系 ID/成员与原关系独立；按冻结契约及基线验证新旧 Case、邀请、Love Bank、旧异步响应及缓存隔离、新 Case 功能、逐行数据保护及正式签核；双方同账户重绑与跨账户隔离按契约覆盖。保留旧关系数据，不做物理删除。
 - [ ] E5E 最终回归：未绑定/绑定/paused/解绑/重绑状态机、前后台刷新、设备切换、会话撤销、真实账户身份一致性、双方 Case 操作；完成 E4C 限定事项。审查 BUG-001 根因或有效防护范围，OBS-001 正常无绑定契约与 UI 处理；复现/负向证据和不能证明的事项分开，独立签核两问题。
 - [ ] G01 其他终态：拒绝、取消、过期、安全退出、重复 accept/终态重放、冲突 idempotency key、并发申请/响应、身份复验过期/失效及恢复；明确 120 秒等时效以批准契约为准，不把单次接受成功当作全路径 PASS。
 - [ ] 前端缓存/状态：真实双端解绑、登出、账户切换后立即清理本地私密 UI 和过期异步响应，后台恢复与刷新，提示不暴露私密标题；轮询不等同实时推送，已发送/复制的数据不可撤回。
@@ -267,6 +268,6 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - README / 早期 handover 的日期与阶段为历史快照，最新状态以本主 TODO 为准；后续文档同步时统一日期与 gate。
 - 保存脚本至 Development/Patches 或 Testing/Scripts，执行证据至 Testing/Runs、Reports、Evidence；Downloads/Temp 非最终存储。旧失败及原始文件不可覆盖，敏感本地证据不进入 Git。
 - 本轮仅更新主 TODO、旧版原文归档和索引；未修改应用代码、未合并 B5、未运行数据库/微信/API、未部署。跨对话部分证据未完全恢复，后续补录不能倒填 PASS。
-- 下一次 E5D.3：运行 POST-REBIND-DB-R2，按用户确认的 B→A 精确方向重验全部 27 项及继承门禁；通过前不创建 Case、不重复重绑、不退出、不访问生产。
+- 下一次 E5D.4：核对冻结候选的 bound GET 正向响应与旧关系拒绝契约，再准备真实 A/B GET 测试；不得复用 unbound 204 预期。保持新关系无 Case、不重复重绑、不退出、不访问生产。
 
-**当前：B5_2E5B_R2_PASS | E5C_DB_CORE_PASS | ACCESS_PREFLIGHT_R2_PASS | DEVICE_PREP_R5_PASS | AUTHENTICATED_A_B_CORE_GET_6_OF_6_PASS | EXTENDED_A_B_36_OF_36_PASS | FINAL_PRESERVATION_PASS | EVIDENCE_FREEZE_PASS | UI_FINAL_8_OF_8_USER_REPORTED_PASS | E5C_PASS_WITH_EXPLICIT_LIMITS | E5D_PRE_REBIND_BASELINE_PASS | E5D_REBIND_UI_10_OF_10_USER_REPORTED_PASS | E5D_POST_REBIND_DB_26_OF_27_FAIL | INVITE_DIRECTION_MISMATCH_CONFIRMED | USER_CONFIRMED_B_TO_A | POST_REBIND_DB_R2_PENDING | V1_NO_GO.**
+**当前：B5_2E5B_R2_PASS | E5C_DB_CORE_PASS | ACCESS_PREFLIGHT_R2_PASS | DEVICE_PREP_R5_PASS | AUTHENTICATED_A_B_CORE_GET_6_OF_6_PASS | EXTENDED_A_B_36_OF_36_PASS | FINAL_PRESERVATION_PASS | EVIDENCE_FREEZE_PASS | UI_FINAL_8_OF_8_USER_REPORTED_PASS | E5C_PASS_WITH_EXPLICIT_LIMITS | E5D_PRE_REBIND_BASELINE_PASS | E5D_REBIND_UI_10_OF_10_USER_REPORTED_PASS | E5D_POST_REBIND_DB_26_OF_27_FAIL | INVITE_DIRECTION_MISMATCH_CONFIRMED | USER_CONFIRMED_B_TO_A | POST_REBIND_DB_R2_27_OF_27_PASS | E5D_AUTHENTICATED_ACCESS_NOT_TESTED | V1_NO_GO.**
