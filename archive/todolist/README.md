@@ -82,3 +82,5 @@
 - 2026-11-27：[E5D.5C 存储检查更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-storage-pass.md)，原 blob `416a01654e279f218e906082778b9ac7c9ae20e7`；双端存储2/2已报告，限定证据签核待执行。
 
 - 2026-11-27 22:49：[E5D.5 限定签核更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-isolation-gate-pass.md)，原 blob `e35bd8cf053aa17460c69fba0dce77e893d7f85e`；限定签核通过，E5D.6A 基线待执行。
+
+- 2026-11-27 日终：[EOD handover 前 TODO](./TODOLIST_2026-11-27_pre-EOD-handover.md)，原 blob `e3444412ee167b27b900bf206466d76a165c3e31`；E5D.5 限定签核通过，E5D.6A 次日恢复。最新交接见 [EOD handover](../../docs/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md)。
