@@ -32,3 +32,5 @@
 - 2026-11-27: [2026-11-26 TODO snapshot](./TODOLIST_2026-11-27_pre-B4-unified.md) preserved from base commit `1dc533f86e8a5fd5a0bb6ab7ef500b8ad3227e77`. See [2026-11-27 handover](../../docs/BTWN_V1_0_Daily_Handover_2026-11-27.md).
 
 - 2026-11-27: [Pre-main-sync-close TODO](./TODOLIST_2026-11-27_pre-main-sync-close.md) preserved byte-for-byte from `906f1381890eabad132d8f4bb9019f1788bc4d9c`; root TODO updated for scoped B4 closure, B5 progress and historical archive reconciliation. Release remains V1_NO_GO.
+
+- 2026-11-27 晚间： [E5C 权限验收更新前主 TODO 原文](./TODOLIST_2026-11-27_pre-E5C-access-update.md)，直接复用 Git blob `59552cb9a4c655f66f7093fe6f3a1217f7bc2d15`，基线 commit `d3de80d9e684aeca6fe9805a03956e08429f4029`。最新 [主 TODO](../../TODOLIST.md) 汇总 B5.2D5–E5C 与发行路线；仅文档更新，B5 业务代码未合并，V1_NO_GO。
