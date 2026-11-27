@@ -80,3 +80,5 @@
 - 2026-11-27：[E5D.5C 双端 UI 验收更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-page-ui-pass.md)，原 blob `36d44fd8d6e3852fac1229ca64bf6a8813cef349`；UI 16/16 已报告，存储键验收待执行。
 
 - 2026-11-27：[E5D.5C 存储检查更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-storage-pass.md)，原 blob `416a01654e279f218e906082778b9ac7c9ae20e7`；双端存储2/2已报告，限定证据签核待执行。
+
+- 2026-11-27 22:49：[E5D.5 限定签核更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-isolation-gate-pass.md)，原 blob `e35bd8cf053aa17460c69fba0dce77e893d7f85e`；限定签核通过，E5D.6A 基线待执行。
