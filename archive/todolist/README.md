@@ -46,3 +46,5 @@
 - 2026-11-27 21:57：[E5C 正式签核更新前 TODO](./TODOLIST_2026-11-27_pre-E5C-final-gate.md)，原 blob `72851bacad16b8673a985a6075cefaf30fd27cee`，基线 commit `844fc4dc4dd18e553db360cefd089fdaa0e19f96`；E5C PASS_WITH_EXPLICIT_LIMITS，E5D NOT_STARTED，V1_NO_GO。
 
 - 2026-11-27 22:02：[E5D 基线更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)，原 blob `ed9ac9dd2e7428f73e7d2148fc927db73408474b`，基线 commit `27b13edb1a1157d92c48360b1582dabcd268d148`；E5D.1 PASS，实际重绑未执行，V1_NO_GO。
+
+- 2026-11-27：[E5D 重绑 UI 更新前 TODO](./TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)，原 blob `d266eb417f6e0049a3bb47f6afe7b730ac30e84a`，基线 commit `31ceff346e5753f368ce4b436dd5822a16c72bfd`；E5D.2 用户报告 10/10，E5D.3 待实测。
