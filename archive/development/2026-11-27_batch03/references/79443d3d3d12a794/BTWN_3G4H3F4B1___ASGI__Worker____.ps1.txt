@@ -1,0 +1,288 @@
+# BTWN 3G-4H-3F4-B1: Actual copied CoupleJudge ASGI route, fail-closed stage-only.
+# Windows PowerShell 5.1. No Docker/MySQL. Never modifies Review/main/production.
+$ErrorActionPreference = 'Stop'
+$root = '<USER_HOME>\AppData\Local\Temp\CoupleJudge_P8F6I_Stage_567cb68e7134'
+$sourceStage = Join-Path $root 'P8F6I_3G4H3E1_dc7e3c1e2652\backend'
+$review = '<PROJECT_ROOT>_G01_B1_Review'
+$python = '<USER_HOME>\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Scripts\python.exe'
+$expectedHead = '753222b3924304ed81acc4727dad2d91eb131602'
+$expectedGuard = 'EA2D74FBE6FCC470BD260604F3983FE4FBF514FACA807E4EACE7140019291CB9'
+$expectedRunner = 'D80C5EE53A236032949B3CFBF27E7BF3841B93FB9BC76E08DB693AAD43FB2B20'
+$work = Join-Path $root ('P8F6I_3G4H3F4B1_STAGE_' + [guid]::NewGuid().ToString('N').Substring(0,12))
+$copy = Join-Path $work 'backend'
+$runner = Join-Path $work 'probe_3f4b1_real_asgi.py'
+$runDir = Join-Path $work 'run'
+$stdoutFile = Join-Path $work 'probe_stdout.txt'
+$stderrFile = Join-Path $work 'probe_stderr.txt'
+$report = Join-Path $work 'full_report.txt'
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+$success = $false
+$originalHashes = @{}
+$testProcess = $null
+
+function Test-ReviewBaseline {
+    $head = ((& git -C $review rev-parse HEAD) -join '').Trim()
+    $rc1 = $LASTEXITCODE
+    $branch = ((& git -C $review branch --show-current) -join '').Trim()
+    $rc2 = $LASTEXITCODE
+    $status = @(& git -C $review status --porcelain=v1 -uall)
+    $rc3 = $LASTEXITCODE
+    return ($rc1 -eq 0 -and $rc2 -eq 0 -and $rc3 -eq 0 -and
+        $head -eq $expectedHead -and
+        $branch -eq 'review/g01-b1-recovery-20261121' -and
+        $status.Count -eq 0)
+}
+
+Write-Host '===== 3G-4H-3F4-B1 REAL ASGI STAGE INTEGRATION ====='
+try {
+    if (-not (Test-ReviewBaseline)) { throw 'REVIEW_BASELINE_MISMATCH' }
+    Write-Host 'PASS: REVIEW_BASELINE'
+
+    foreach ($name in @('DATABASE_URL', 'COUPLEJUDGE_DATABASE_URL', 'SQLALCHEMY_DATABASE_URL')) {
+        if ([Environment]::GetEnvironmentVariable($name, 'Process')) {
+            throw ('APPLICATION_DATABASE_VARIABLE_PRESENT: ' + $name)
+        }
+    }
+    Write-Host 'PASS: NO_APPLICATION_DATABASE_CONFIGURATION'
+
+    if (-not (Test-Path -LiteralPath $python -PathType Leaf)) { throw 'PYTHON_VENV_MISSING' }
+    if (-not (Test-Path -LiteralPath $sourceStage -PathType Container)) { throw 'V4_SOURCE_STAGE_MISSING' }
+
+    $guard = Join-Path $sourceStage 'app\services\g01_asgi_couple_me_send_guard_stage_v4.py'
+    if (-not (Test-Path -LiteralPath $guard -PathType Leaf)) { throw 'V4_GUARD_MISSING' }
+    if ((Get-FileHash -LiteralPath $guard -Algorithm SHA256).Hash -ne $expectedGuard) {
+        throw 'V4_GUARD_SHA256_MISMATCH'
+    }
+    Write-Host 'PASS: V4_GUARD_SHA256'
+
+    $all = @(Get-ChildItem -LiteralPath $sourceStage -Recurse -Force)
+    foreach ($entry in $all) {
+        if (($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+            throw ('REPARSE_POINT_REFUSED: ' + $entry.FullName)
+        }
+    }
+    $files = @($all | Where-Object { -not $_.PSIsContainer } | Sort-Object FullName)
+    if ($files.Count -ne 182) { throw ('STAGE_FILE_COUNT_NOT_182: ' + $files.Count) }
+    Write-Host 'PASS: ORIGINAL_V4_STAGE_182_FILES'
+
+    if (Test-Path -LiteralPath $work) { throw 'OUTPUT_ALREADY_EXISTS' }
+    New-Item -ItemType Directory -Path $copy -Force | Out-Null
+    foreach ($file in $files) {
+        $relative = $file.FullName.Substring($sourceStage.Length).TrimStart([char[]]@('\','/'))
+        $dest = Join-Path $copy $relative
+        $parent = Split-Path $dest -Parent
+        if (-not (Test-Path -LiteralPath $parent)) {
+            New-Item -ItemType Directory -Path $parent -Force | Out-Null
+        }
+        $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+        Copy-Item -LiteralPath $file.FullName -Destination $dest
+        if ((Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -ne $hash) {
+            throw ('COPIED_SOURCE_HASH_MISMATCH: ' + $relative)
+        }
+        $originalHashes[$relative] = $hash
+    }
+    Write-Host 'PASS: ISOLATED_STAGE_COPY_182_HASH_MATCHED'
+
+    $payload = @'
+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
+'@
+    $gzipBytes = [Convert]::FromBase64String(($payload -replace '\s', ''))
+    $memory = New-Object System.IO.MemoryStream(,$gzipBytes)
+    $zipstream = New-Object System.IO.Compression.GzipStream($memory, [IO.Compression.CompressionMode]::Decompress)
+    $out = New-Object System.IO.MemoryStream
+    try {
+        $zipstream.CopyTo($out)
+        $runnerBytes = $out.ToArray()
+    } finally {
+        $out.Dispose()
+        $zipstream.Dispose()
+        $memory.Dispose()
+    }
+    [IO.File]::WriteAllBytes($runner, $runnerBytes)
+    if ((Get-FileHash -LiteralPath $runner -Algorithm SHA256).Hash -ne $expectedRunner) {
+        throw 'EMBEDDED_B1_RUNNER_SHA256_MISMATCH'
+    }
+    Write-Host 'PASS: EMBEDDED_REAL_ASGI_RUNNER_SHA256'
+
+    # Syntax validation via actual Python file, not a quoted -c expression.
+    $previousPreference = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $syntaxOutput = @(& $python -I -B -X utf8 -m py_compile $runner 2>&1)
+        $syntaxExit = [int]$LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $previousPreference
+    }
+    if ($syntaxExit -ne 0) {
+        throw ('STAGE_RUNNER_SYNTAX_ERROR: ' + (($syntaxOutput | Out-String).Trim()))
+    }
+    Write-Host 'PASS: REAL_ASGI_RUNNER_SYNTAX'
+
+    $argList = @(
+        '-I', '-B', '-X', 'utf8', '-u', ('"' + $runner + '"'),
+        '--stage', ('"' + $copy + '"'),
+        '--workdir', ('"' + $runDir + '"')
+    )
+    Write-Host 'START: ISOLATED_REAL_ASGI_STAGE_PROBE'
+    $testProcess = Start-Process -FilePath $python -ArgumentList $argList -WorkingDirectory $work -NoNewWindow -PassThru -RedirectStandardOutput $stdoutFile -RedirectStandardError $stderrFile
+    $finished = $testProcess.WaitForExit(90000)
+    if (-not $finished) {
+        & taskkill.exe /PID $testProcess.Id /T /F | Out-Null
+        $null = $testProcess.WaitForExit(7000)
+        throw 'REAL_ASGI_TEST_WATCHDOG_90_SECONDS'
+    }
+    $testProcess.Refresh()
+    $exitCode = $testProcess.ExitCode
+    if ($null -eq $exitCode) { throw 'PROBE_EXIT_CODE_UNAVAILABLE' }
+    $probeText = [IO.File]::ReadAllText($stdoutFile)
+    $probeError = [IO.File]::ReadAllText($stderrFile)
+    Write-Host $probeText
+    if ($probeError.Trim()) { Write-Host 'PROBE_STDERR:'; Write-Host $probeError }
+    [IO.File]::WriteAllText($report,
+        ('EXIT_CODE: ' + $exitCode + [Environment]::NewLine + $probeText + [Environment]::NewLine + $probeError),
+        $utf8)
+    Write-Host ('PYTHON_PROBE_EXIT_CODE: ' + $exitCode)
+    if ($exitCode -ne 0) { throw ('PROBE_RETURNED_NONZERO_' + $exitCode) }
+
+    $markers = @(
+        'PASS: REAL_COPIED_ASGI_APP_AND_COUPLE_GET_ROUTE_IMPORTED',
+        'PASS: REAL_ASGI_IMPORT_ORIGIN_VERIFIED',
+        'PASS: REAL_ASGI_HEALTH_VIA_STAGE_GATEWAY',
+        'PASS: REAL_COUPLE_ME_UNAUTHENTICATED_401',
+        'PASS: REAL_COUPLE_ME_NO_DATABASE_503',
+        'PASS: UNRECOGNIZED_BEARER_NOT_FORWARDED_TO_WORKER',
+        'PASS: ALL_OTHER_PRIVATE_AND_WRITE_ROUTES_DISABLED',
+        'PASS: REAL_ASGI_HEALTH_DURING_PRIVATE_WORKER_STALL',
+        'PASS: PROTECTED_CONCURRENCY_LIMIT_FAIL_CLOSED',
+        'PASS: HUNG_WORKER_BOUNDED_504',
+        'PASS: FRESH_ACTUAL_ASGI_PROTECTED_GET_AFTER_HARD_STOP',
+        'PASS: NO_OWNED_WORKER_LEFT_RUNNING',
+        'P8_F6I_3G4H3F4B1_REAL_ASGI_STAGE_FAIL_CLOSED_PROBE_PASS'
+    )
+    foreach ($marker in $markers) {
+        if (-not $probeText.Contains($marker)) { throw ('B1_EVIDENCE_MISSING: ' + $marker) }
+    }
+    $resultPath = Join-Path $runDir 'result.json'
+    if (-not (Test-Path -LiteralPath $resultPath -PathType Leaf)) { throw 'ATOMIC_RESULT_MISSING' }
+    $proof = [IO.File]::ReadAllText($resultPath) | ConvertFrom-Json
+    if ($proof.protocol -ne 'BTWN_3G4H3F4B1_REAL_ASGI_STAGE_V1' -or
+        $proof.status -ne 'PASS' -or
+        $proof.actual_asgi_app -ne $true -or
+        $proof.actual_couples_get -ne $true -or
+        $proof.fail_closed_only -ne $true -or
+        $proof.real_mysql_tested -ne $false -or
+        $proof.private_200_tested -ne $false -or
+        $proof.production_supervisor_installed -ne $false) {
+        throw 'ATOMIC_STAGE_PROBE_RESULT_INVALID'
+    }
+    Write-Host 'PASS: VERIFIED_ATOMIC_REAL_ASGI_STAGE_RESULT'
+
+    foreach ($pair in $originalHashes.GetEnumerator()) {
+        $orig = Join-Path $sourceStage $pair.Key
+        $dst = Join-Path $copy $pair.Key
+        if ((Get-FileHash -LiteralPath $orig -Algorithm SHA256).Hash -ne $pair.Value -or
+            (Get-FileHash -LiteralPath $dst -Algorithm SHA256).Hash -ne $pair.Value) {
+            throw ('STAGE_SOURCE_OR_COPY_CHANGED: ' + $pair.Key)
+        }
+    }
+    if (-not (Test-ReviewBaseline)) { throw 'REVIEW_CHANGED' }
+    Write-Host 'PASS: ORIGINAL_STAGE_COPY_AND_REVIEW_UNCHANGED'
+    $success = $true
+} catch {
+    Write-Host ('STOP: ' + $_.Exception.Message) -ForegroundColor Red
+} finally {
+    if ($testProcess -ne $null -and -not $testProcess.HasExited) {
+        try {
+            & taskkill.exe /PID $testProcess.Id /T /F | Out-Null
+        } catch { Write-Host ('WARN: TEST_PROCESS_TERMINATION: ' + $_.Exception.Message) }
+    }
+    if ($success) {
+        Write-Host 'P8_F6I_3G4H3F4B1_WINDOWS_REAL_ASGI_FAIL_CLOSED_PASS'
+    } else {
+        Write-Host 'P8_F6I_3G4H3F4B1_NOT_CONCLUSIVE'
+    }
+    Write-Host ('TEST_DIRECTORY: ' + $work)
+    Write-Host 'REAL_MYSQL: NOT_TESTED'
+    Write-Host 'AUTHORIZED_PRIVATE_HTTP_200: NOT_TESTED'
+    Write-Host 'REAL_NETWORK_DISCONNECT: NOT_TESTED'
+    Write-Host 'PRODUCTION_SUPERVISOR: NOT_CONFIGURED'
+    Write-Host 'NO_PRODUCTION_OR_REVIEW_CODE_MODIFIED'
+    Write-Host 'G02_S2_P0_OPEN'
+    Write-Host 'V1_NO_GO'
+    if (Test-Path -LiteralPath $report -PathType Leaf) { Write-Host ('FULL_REPORT: ' + $report) }
+    Write-Host '===== END ====='
+}
+if (-not $success) { exit 2 }

@@ -1,0 +1,317 @@
+& {
+  $ErrorActionPreference = 'Stop'
+  $root = '<USER_HOME>\AppData\Local\Temp\CoupleJudge_P8F6I_Stage_567cb68e7134'
+  $original = Join-Path $root 'P8F6I_3G4H3E1_dc7e3c1e2652\backend'
+  $review = '<PROJECT_ROOT>_G01_B1_Review'
+  $python = '<USER_HOME>\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Scripts\python.exe'
+  $out = Join-Path $root ('P8F6I_3G4H3F2_PROTOTYPE_' + [guid]::NewGuid().ToString('N').Substring(0,12))
+  $dest = Join-Path $out 'backend'
+  $report = Join-Path $out 'full_report.txt'
+  $evidence = New-Object 'System.Collections.Generic.List[string]'
+  $inputs = @{}
+  $ok = $false
+
+  function Log([string]$m) {
+    Write-Host $m
+    [void]$evidence.Add($m)
+  }
+
+  function CheckReview {
+    $h = ((& git -C $review rev-parse HEAD) -join '').Trim(); $he = $LASTEXITCODE
+    $b = ((& git -C $review branch --show-current) -join '').Trim(); $be = $LASTEXITCODE
+    $s = @(& git -C $review status --porcelain=v1 -uall); $se = $LASTEXITCODE
+    return ($he -eq 0 -and $be -eq 0 -and $se -eq 0 -and
+      $h -eq '753222b3924304ed81acc4727dad2d91eb131602' -and
+      $b -eq 'review/g01-b1-recovery-20261121' -and $s.Count -eq 0)
+  }
+
+  try {
+    Log '===== 3F2 V5 ISOLATED FAIL-STOP PROTOTYPE ====='
+    if (-not (CheckReview)) { throw 'REVIEW_BASELINE_MISMATCH' }
+    Log 'PASS: REVIEW_BASELINE'
+    foreach ($name in @('DATABASE_URL','COUPLEJUDGE_DATABASE_URL','SQLALCHEMY_DATABASE_URL')) {
+      if ([Environment]::GetEnvironmentVariable($name,'Process')) {
+        throw "APPLICATION_DATABASE_CONFIGURATION_DETECTED: $name"
+      }
+    }
+    Log 'PASS: NO_APPLICATION_DB_CONFIGURATION'
+    if (-not (Test-Path -LiteralPath $python -PathType Leaf)) { throw 'PYTHON_MISSING' }
+    if (-not (Test-Path -LiteralPath $original -PathType Container)) { throw 'STAGE_MISSING' }
+    $items = @(Get-ChildItem -LiteralPath $original -Force -Recurse)
+    foreach ($item in $items) {
+      if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+        throw "REPARSE_POINT_REFUSED: $($item.FullName)"
+      }
+    }
+    $files = @($items | Where-Object { -not $_.PSIsContainer })
+    if ($files.Count -ne 182) { throw "STAGE_EXPECTED_182_FILES_GOT_$($files.Count)" }
+    foreach ($item in $files) {
+      $inputs[$item.FullName] = (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash
+    }
+    $guard = Join-Path $original 'app\services\g01_asgi_couple_me_send_guard_stage_v4.py'
+    if ((Get-FileHash -LiteralPath $guard -Algorithm SHA256).Hash -ne
+      'EA2D74FBE6FCC470BD260604F3983FE4FBF514FACA807E4EACE7140019291CB9') {
+      throw 'V4_GUARD_SHA256_MISMATCH'
+    }
+    Log 'PASS: V4_182_FILE_STAGE_HASHED'
+    if (Test-Path -LiteralPath $out) { throw 'OUTPUT_ALREADY_EXISTS' }
+    New-Item -ItemType Directory -Path $out | Out-Null
+    Copy-Item -LiteralPath $original -Destination $dest -Recurse -Force
+    foreach ($item in $files) {
+      $relative = $item.FullName.Substring($original.Length).TrimStart('\')
+      $copy = Join-Path $dest $relative
+      if (-not (Test-Path -LiteralPath $copy -PathType Leaf)) { throw "COPY_MISSING: $relative" }
+      if ((Get-FileHash -LiteralPath $copy -Algorithm SHA256).Hash -ne $inputs[$item.FullName]) {
+        throw "COPY_SHA256_MISMATCH: $relative"
+      }
+    }
+    Log 'PASS: SOURCE_COPIED_WITH_SHA256_VERIFICATION'
+    $encoding = New-Object System.Text.UTF8Encoding($false)
+    $payload = @'
+"""STAGE-ONLY P8-F6I 3F2 process fail-stop deadline prototype.
+
+A timeout terminates the *entire Python process*, not an individual ASGI
+request. Never install in an ordinary shared Uvicorn process. This is only
+for isolated child-process experiments with an external supervisor.
+"""
+import math
+import os
+import threading
+
+
+class ProcessFailStopDeadline:
+    """Proof-of-mechanism: independent wall-clock fail-stop, never cancellation."""
+
+    def __init__(self, seconds):
+        if type(seconds) not in (int, float) or not math.isfinite(seconds):
+            raise ValueError("Finite numeric hard deadline required")
+        if not (0.1 <= float(seconds) <= 30.0):
+            raise ValueError("Prototype deadline must be 0.1..30 seconds")
+        self.seconds = float(seconds)
+        self._finished = threading.Event()
+        self._mutex = threading.Lock()
+        self._armed = False
+
+    def __enter__(self):
+        with self._mutex:
+            if self._armed:
+                raise RuntimeError("Deadline instance cannot be reused")
+            self._armed = True
+
+        def hard_watch():
+            if self._finished.wait(self.seconds):
+                return
+            with self._mutex:
+                if not self._finished.is_set():
+                    # Deliberately no finally handler: the process is killed.
+                    # Active DB connections must be reclaimed by MySQL once
+                    # its TCP connection closes. Test this independently.
+                    os._exit(79)
+
+        threading.Thread(
+            target=hard_watch,
+            name="BTWN_STAGE_ONLY_PROCESS_FAIL_STOP",
+            daemon=True,
+        ).start()
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        with self._mutex:
+            self._finished.set()
+        return False
+'@
+    $path = Join-Path $dest 'app\services\g01_process_failstop_deadline_stage_v1.py'
+    [IO.File]::WriteAllText($path,$payload,$encoding)
+    $payload = @'
+"""V5 STAGE PROTOTYPE ONLY. NOT installed in app.main, NOT production-safe.
+
+Current Dockerfile uses one Uvicorn process. A hard deadline kills that entire
+process, including unrelated requests, and leaves the container unhealthy.
+A real deployment requires separately supervised isolated execution and a
+verified stop/recovery and DB-lock-reacquire protocol.
+"""
+import os
+
+from app.services.g01_asgi_couple_me_send_guard_stage_v4 import (
+    StageCoupleMeSendGuardV4,
+)
+from app.services.g01_process_failstop_deadline_stage_v1 import (
+    ProcessFailStopDeadline,
+)
+
+
+class StageCoupleMeSendGuardV5(StageCoupleMeSendGuardV4):
+    def __init__(
+        self,
+        inner_app,
+        *,
+        session_factory,
+        send_window_seconds=5.0,
+        hard_request_seconds=8.0,
+        enable_isolated_child_experiment=False,
+    ):
+        if (enable_isolated_child_experiment is not True or
+                os.environ.get("BTWN_V5_ISOLATED_CHILD_ONLY") != "YES"):
+            raise RuntimeError(
+                "V5 stage prototype requires an explicitly isolated "
+                "disposable child process; do not install into app.main"
+            )
+        if type(hard_request_seconds) not in (int, float) or not (
+            float(send_window_seconds) < float(hard_request_seconds) <= 30.0
+        ):
+            raise ValueError("Hard deadline must exceed V2 send window")
+        self.hard_request_seconds = float(hard_request_seconds)
+        super().__init__(
+            inner_app,
+            session_factory=session_factory,
+            send_window_seconds=send_window_seconds,
+        )
+
+    async def __call__(self, scope, receive, send):
+        if not (
+            scope.get("type") == "http"
+            and scope.get("method") == "GET"
+            and scope.get("path") == "/api/v1/couples/me"
+        ):
+            return await super().__call__(scope, receive, send)
+
+        # Stage-only process-wide kill switch. The watchdog starts BEFORE
+        # the V4 path, and ends only once its complete worker handshake ends.
+        # On a hard timeout it prevents any later sending from THIS process
+        # but also interrupts all unrelated requests in that process.
+        with ProcessFailStopDeadline(self.hard_request_seconds):
+            return await super().__call__(scope, receive, send)
+'@
+    $path = Join-Path $dest 'app\services\g01_asgi_couple_me_send_guard_stage_v5.py'
+    [IO.File]::WriteAllText($path,$payload,$encoding)
+    $payload = @'
+"""Independent child-process proof of the V5 fail-stop *mechanism* only.
+
+No MySQL used. Do NOT interpret this as V5 full security/regression PASS.
+"""
+import asyncio
+import pathlib
+import subprocess
+import sys
+
+
+def _load(stage):
+    sys.path.insert(0, str(stage))
+    from app.services.g01_process_failstop_deadline_stage_v1 import (
+        ProcessFailStopDeadline,
+    )
+    return ProcessFailStopDeadline
+
+
+async def child(mode, stage):
+    limit = _load(stage)
+    if mode == "child-normal":
+        with limit(0.35):
+            await asyncio.sleep(0.02)
+        await asyncio.sleep(0.55)
+        print("PASS: NORMAL_DEADLINE_DISARMED", flush=True)
+    elif mode == "child-hung":
+        with limit(0.35):
+            print("PASS: HUNG_CHILD_ENTERED", flush=True)
+            await asyncio.Event().wait()
+        raise RuntimeError("Non-cooperative wait unexpectedly returned")
+    else:
+        raise ValueError(mode)
+
+
+def run_parent(stage):
+    for mode, expected in (("child-normal", 0), ("child-hung", 79)):
+        cmd = [sys.executable, "-I", "-B", "-u", __file__, mode, str(stage)]
+        result = subprocess.run(cmd, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace", timeout=7)
+        print("MODE:", mode, "CHILD_EXIT_CODE:", result.returncode, flush=True)
+        if result.stdout:
+            print(result.stdout, end="", flush=True)
+        if result.stderr:
+            print("STDERR:", result.stderr, flush=True)
+        if result.returncode != expected:
+            raise RuntimeError("Unexpected child exit for " + mode)
+        if mode == "child-normal" and "PASS: NORMAL_DEADLINE_DISARMED" not in result.stdout:
+            raise RuntimeError("Normal guard did not cleanly disarm")
+        if mode == "child-hung" and "PASS: HUNG_CHILD_ENTERED" not in result.stdout:
+            raise RuntimeError("Child was not observed entering hung wait")
+    print("PASS: V5_STAGED_FAILSTOP_MECHANISM_PROBE", flush=True)
+    print("MYSQL_LOCK_RECOVERY: NOT_TESTED", flush=True)
+    print("ASGI_V4_INTEGRATION: NOT_TESTED", flush=True)
+    print("PRODUCTION_INSTALLATION: NONE", flush=True)
+    print("P8_F6I_3G4H3F2_V5_FAILSTOP_PROTOTYPE_ONLY_PASS", flush=True)
+
+
+def main():
+    if len(sys.argv) < 2:
+        raise ValueError("Missing stage argument")
+    if sys.argv[1].startswith("child-"):
+        if len(sys.argv) != 3:
+            raise ValueError("Missing child stage")
+        asyncio.run(child(sys.argv[1], pathlib.Path(sys.argv[2])))
+    else:
+        if len(sys.argv) != 2:
+            raise ValueError("Expected stage path")
+        run_parent(pathlib.Path(sys.argv[1]))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print("STOP:", repr(exc), flush=True)
+        sys.exit(2)
+'@
+    $path = Join-Path $out 'test_v5_failstop_probe.py'
+    [IO.File]::WriteAllText($path,$payload,$encoding)
+    Log 'PASS: V5_STAGE_ONLY_FILES_WRITTEN'
+    $probe = Join-Path $out 'test_v5_failstop_probe.py'
+    $p = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+      $results = @(& $python -I -B -u $probe $dest 2>&1)
+      $exit = [int]$LASTEXITCODE
+    } finally {
+      $ErrorActionPreference = $p
+    }
+    foreach ($line in $results) { Log ([string]$line) }
+    Log "PYTHON_PROBE_EXIT_CODE: $exit"
+    if ($exit -ne 0) { throw 'FAILSTOP_CHILD_PROBE_FAILED' }
+    if (-not (($results -join "`n").Contains('P8_F6I_3G4H3F2_V5_FAILSTOP_PROTOTYPE_ONLY_PASS'))) {
+      throw 'PROBE_SUCCESS_MARKER_MISSING'
+    }
+    $ok = $true
+  } catch {
+    Log "STOP: $($_.Exception.Message)"
+  } finally {
+    $unchanged = $true
+    foreach ($source in $inputs.Keys) {
+      if (-not (Test-Path -LiteralPath $source -PathType Leaf) -or
+        (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ne $inputs[$source]) {
+        $unchanged = $false
+        Log "STOP: ORIGINAL_CHANGED: $source"
+      }
+    }
+    $reviewOK = CheckReview
+    Log "Original Stage unchanged: $unchanged"
+    Log "Review unchanged: $reviewOK"
+    if ($ok -and $unchanged -and $reviewOK) {
+      Log '3F2_V5_FAILSTOP_SUBPROCESS_PROTOTYPE_PASS'
+    } else {
+      Log '3F2_V5_PROTOTYPE_NOT_PASSED'
+    }
+    Log "TEST_DIRECTORY: $out"
+    Log 'REAL_MYSQL: NOT_TESTED'
+    Log 'ASGI_V4_INTEGRATION: NOT_TESTED'
+    Log 'PROCESS_SUPERVISOR: NOT_CONFIGURED'
+    Log 'PRODUCTION_INSTALLATION: NONE'
+    Log 'G02_S2_P0_OPEN'
+    Log 'V1_NO_GO'
+    Log '===== END ====='
+    if (Test-Path -LiteralPath $out) {
+      [IO.File]::WriteAllText($report,($evidence -join [Environment]::NewLine),
+        (New-Object System.Text.UTF8Encoding($false)))
+      Write-Host "FULL_REPORT: $report"
+    }
+  }
+}
