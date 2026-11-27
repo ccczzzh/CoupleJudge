@@ -1,0 +1,12 @@
+{
+  "scope": [
+    "frontend/src/pages/decision-recommendation/index.tsx",
+    "frontend/tests/test_saved_random_display.cjs",
+    "frontend/config/index.ts",
+    "frontend/scripts/build-weapp-isolated.cjs",
+    "frontend/tests/test_build_environment.cjs"
+  ],
+  "findings": [],
+  "manual_review": "No secret values or real-user fixtures found. Loopback URL and synthetic user IDs are test fixtures. Not a whole-repository clearance.",
+  "excluded": "Development, Testing history, .env, dist, databases, logs and dependencies are NOT approved for staging."
+}

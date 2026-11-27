@@ -1,0 +1,62 @@
+{
+  "remote_head": "30f5940b1de4f8a2103dc8bbc4610c654b149d68",
+  "assets": [
+    {
+      "path": "categories/client/candidate/CoupleJudge/20261126_PARSER_RUNTIME/parse-saved-result.cjs",
+      "blob": "d351648c2d587dc5c9c0c2ba18ee24958b421837",
+      "sha256": "6ecc0d877f009d6185a9be49e4d10fc36863a4823facba16e2ad5eb14072c98a",
+      "matches_proposed_files": [],
+      "bytes": 1045
+    },
+    {
+      "path": "categories/client/candidate/CoupleJudge/20261126_PARSER_RUNTIME/test-parse-saved-result.cjs",
+      "blob": "0879c96bdd69d720bb6e86a6f89c217d4cf23090",
+      "sha256": "e1f5fa7fde55b9939ba6b7465d8bb3edcd6e9e2a8f7066820b0889265d802d6c",
+      "matches_proposed_files": [],
+      "bytes": 1317
+    },
+    {
+      "path": "categories/client/candidate/CoupleJudge/B4_20261125/extracted_latest_patch_definitions/frontend/src/pages/decision-recommendation/index.tsx",
+      "blob": "5dd6478b655a7883891b6bb73655c8c2bf4723ec",
+      "sha256": "4ffe5d770981dc9ad33b602a7b98d189f7661650966a6c84308eebb44ee8dfd6",
+      "matches_proposed_files": [],
+      "bytes": 18595
+    },
+    {
+      "path": "categories/client/reference/CoupleJudge/frontend/config/index.ts",
+      "blob": "3070718aaef1006e725c28b41343be080bd8465b",
+      "sha256": "f75af83e6f0f96a7d9f68a61f3c110af262422258a7afde242064a976f086ac8",
+      "matches_proposed_files": [],
+      "bytes": 2668
+    },
+    {
+      "path": "categories/testing/reference/CoupleJudge/frontend/tests/test_step28d_version_contract.cjs",
+      "blob": "235f705ec0f1bf88dcceed2efca9f91a6a0fb505",
+      "sha256": "ce49e9c6b33aa1c85ecf3427e097f8f155c5017739f3eb16e4d2fbdfbbf6acae",
+      "matches_proposed_files": [],
+      "bytes": 4432
+    },
+    {
+      "path": "sources/CoupleJudge/main/frontend/config/index.ts",
+      "blob": "3070718aaef1006e725c28b41343be080bd8465b",
+      "sha256": "f75af83e6f0f96a7d9f68a61f3c110af262422258a7afde242064a976f086ac8",
+      "matches_proposed_files": [],
+      "bytes": 2668
+    },
+    {
+      "path": "sources/CoupleJudge/main/frontend/tests/test_step28d_version_contract.cjs",
+      "blob": "235f705ec0f1bf88dcceed2efca9f91a6a0fb505",
+      "sha256": "ce49e9c6b33aa1c85ecf3427e097f8f155c5017739f3eb16e4d2fbdfbbf6acae",
+      "matches_proposed_files": [],
+      "bytes": 4432
+    },
+    {
+      "path": "sources/CoupleJudge/stage/extracted_latest_patch_definitions/frontend/src/pages/decision-recommendation/index.tsx",
+      "blob": "5dd6478b655a7883891b6bb73655c8c2bf4723ec",
+      "sha256": "4ffe5d770981dc9ad33b602a7b98d189f7661650966a6c84308eebb44ee8dfd6",
+      "matches_proposed_files": [],
+      "bytes": 18595
+    }
+  ],
+  "decision": "Generic English sample v0.1 and Chinese production parser have different protocols/interfaces; retain both. Existing config reference is a version predecessor but compatibility/dependency review is required before any archive move. No import or archive performed."
+}

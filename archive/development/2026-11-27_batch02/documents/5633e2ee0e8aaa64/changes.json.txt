@@ -1,0 +1,5 @@
+{
+  "migrations/versions/0001_initial_initial_six_table_schema.py": "00ab0755d536b502a1e17d3d25f7d2e183ffd8b1686a29d64c5a6fb9ccbe258c",
+  "migrations/versions/0002_outcomes_add_final_choice_and_reporter.py": "5d52a7a09a4e5f7d6c94ba7966d44284d4040c7730b5b11c08d2e2ca67268bc8",
+  "migrations/versions/0008_wechat_auth_sessions.py": "7f7ece9ff4244c08976d9a91919d5025057add0a0d4aec2c154ff5e287c207d8"
+}

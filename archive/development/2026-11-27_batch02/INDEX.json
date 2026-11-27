@@ -1,0 +1,198 @@
+{
+  "base": "1a3b0cbf565bf395baebed9e46801494ce290881",
+  "scope": "Historical documents and evidence copies; not release approval",
+  "files": [
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/01837c57b3b4050b/build_sha256.json.txt",
+      "sha256": "01837c57b3b4050b94f2926b3557aa954b27dbafa0b73575d0462466e80ad006",
+      "bytes": 12861,
+      "original_paths": [
+        "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/build_sha256.json"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/157196836518695d/sensitive_scan.json.txt",
+      "sha256": "157196836518695d5250a0a096079f421214d2a6d82d242e38d9a40c85079cca",
+      "bytes": 571,
+      "original_paths": [
+        "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/sensitive_scan.json"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/16da6f0fa43d85b7/audit_summary.json.txt",
+      "sha256": "16da6f0fa43d85b7f54e686bdccdb268206c02cb9e6899642d8c7ea859098442",
+      "bytes": 2300,
+      "original_paths": [
+        "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/audit_summary.json"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/2e5f014fe8375a66/reuse_comparison.json.txt",
+      "sha256": "2e5f014fe8375a665641d107b304ce3292b2e7c77d088592b0d65db8518deddd",
+      "bytes": 2963,
+      "original_paths": [
+        "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/reuse_comparison.json"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/2ff1d44148d3ff3f/INTEGRATION_GATE.json.txt",
+      "sha256": "2ff1d44148d3ff3f02d98b683ba150192988e0b6e956c18ef5829a53cb2b4a8d",
+      "bytes": 741,
+      "original_paths": [
+        "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/INTEGRATION_GATE.json"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/3243dba1a37177a2/source_manifest.json.txt",
+      "sha256": "3243dba1a37177a2aafe8e002b2d520f944a7610661a7d1306346aa5f0907c96",
+      "bytes": 5676,
+      "original_paths": [
+        "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/source_manifest.json"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/48820905e2308e0b/RDC-STD-001.md.txt",
+      "sha256": "48820905e2308e0ba8f7f9d1dc8c588a9f4e6324f80deed888d762d99121bd4d",
+      "bytes": 4314,
+      "original_paths": [
+        "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/RDC-STD-001.md"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/50552933acaee90d/baseline.json.txt",
+      "sha256": "50552933acaee90d4d683fdec636efec044c5129ce13554ecde71fda0fdfda95",
+      "bytes": 6498,
+      "original_paths": [
+        "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/baseline.json"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/50c7d3989afd2f96/requirements.txt.txt",
+      "sha256": "50c7d3989afd2f96a9a459bb7cef2da50e3da294b9f3b23cca3d72feb5526b19",
+      "bytes": 163,
+      "original_paths": [
+        "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/requirements.txt"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/562d61e03ea0be37/remote_docs_diff.txt.txt",
+      "sha256": "562d61e03ea0be373d092d2e9a8cfb327f9d48e39e9cb9167b7125ce8f0695c5",
+      "bytes": 976,
+      "original_paths": [
+        "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/remote_docs_diff.txt"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/5633e2ee0e8aaa64/changes.json.txt",
+      "sha256": "5633e2ee0e8aaa64f1ef90cf1a465937a82d4eb20d944a784c03d3d3686ea5ba",
+      "bytes": 398,
+      "original_paths": [
+        "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/changes.json"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/6c64305a992d0744/SOURCE_SHA256.json.txt",
+      "sha256": "6c64305a992d07441dd1c8e10a10870040fa058484a76145c3a467340873a35f",
+      "bytes": 29935,
+      "original_paths": [
+        "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/SOURCE_SHA256.json"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/6f12100fe9971344/PRECOMMIT_REVIEW.md.txt",
+      "sha256": "6f12100fe997134420178d133c87763d277bd4fc775e7f1279b324b0cb81b3b3",
+      "bytes": 9630,
+      "original_paths": [
+        "Testing/Reports/POST_DEVICE_REVIEW_20261127_R1_af2cd450/PRECOMMIT_REVIEW.md"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/85d07615d2f42d9f/RDC-STD-002.md.txt",
+      "sha256": "85d07615d2f42d9fe5a30ae98dcdfdab03a38848004cc6bc0af0b0bb0c8799f5",
+      "bytes": 4944,
+      "original_paths": [
+        "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/RDC-STD-002.md"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/9369c71ec53073b8/RDC_ARCHIVE_REGISTRY.md.txt",
+      "sha256": "9369c71ec53073b85fc67cdf032895570890ce14112878d6c1650d10efa20b1f",
+      "bytes": 1821,
+      "original_paths": [
+        "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/RDC_ARCHIVE_REGISTRY.md"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/9e60146453e228d7/DEVICE_ACCEPTANCE.md.txt",
+      "sha256": "9e60146453e228d7864d2ead5a60d0a438f4fe7c8bfbd15ce5b9d55079c5ef93",
+      "bytes": 1682,
+      "original_paths": [
+        "Testing/Reports/POST_DEVICE_REVIEW_20261127_R1_af2cd450/DEVICE_ACCEPTANCE.md"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/a0eb8c12ac3995e4/device_build_provenance.json.txt",
+      "sha256": "a0eb8c12ac3995e47320acea29ab682ab2f91fc56a4a14cf59c6b6f96bd7b4a6",
+      "bytes": 1250,
+      "original_paths": [
+        "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/device_build_provenance.json"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/a13f1a6ce736a09c/CONFIG_DIFF.json.txt",
+      "sha256": "a13f1a6ce736a09c1776473ed985f415681963c76ff0d6889b2ee4f23c4e84e3",
+      "bytes": 5401,
+      "original_paths": [
+        "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/CONFIG_DIFF.json"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/c1b75061f1ed6354/BUILD_SHA256.json.txt",
+      "sha256": "c1b75061f1ed63545d0bac5b59462b8835aadba52141a367c022d46740d72940",
+      "bytes": 11641,
+      "original_paths": [
+        "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/BUILD_SHA256.json"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/cb4e3efe449ef3c6/manifest_sha256.txt.txt",
+      "sha256": "cb4e3efe449ef3c65fd8b72efa575f46b3cfed55c00837de70ca30be5672f648",
+      "bytes": 5645,
+      "original_paths": [
+        "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/manifest_sha256.txt"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/ce6dc0da329c4931/candidate_current_source_sha256.json.txt",
+      "sha256": "ce6dc0da329c493134bd711bc963ac6db67ced68938d51118696e97a4bad1d3b",
+      "bytes": 4994,
+      "original_paths": [
+        "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/candidate_current_source_sha256.json"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/dda1f701d9bced1a/manifest_sha256.txt.txt",
+      "sha256": "dda1f701d9bced1a13e125e68b2cc14ebfc28a74f1ac21164229618b3df26e2f",
+      "bytes": 8205,
+      "original_paths": [
+        "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/manifest_sha256.txt"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/e7e3b62dfe526826/TYPECHECK_FOLLOWUP.md.txt",
+      "sha256": "e7e3b62dfe526826418895da0319701972e0ca13e43b142563091fb1f52ad0ef",
+      "bytes": 617,
+      "original_paths": [
+        "Testing/Reports/POST_DEVICE_REVIEW_20261127_R1_af2cd450/TYPECHECK_FOLLOWUP.md"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch02/documents/ed3324af9dc7f557/source_sha256.json.txt",
+      "sha256": "ed3324af9dc7f5572ec888918fe8f5389ad9b2c88385768c3b8e2dc5dcf4e89b",
+      "bytes": 12428,
+      "original_paths": [
+        "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/source_sha256.json"
+      ]
+    }
+  ]
+}
