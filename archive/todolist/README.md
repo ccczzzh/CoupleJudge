@@ -30,3 +30,5 @@
 - 2026-11-26 归档：[11-25 收工原版 TODO](./TODOLIST_2026-11-26_pre-C3_8_parser_fix.md)，直接复用 blob `a1114e425808d155f76f8959016733a3f09ede40`，不改原文。当前 [TODOLIST](../../TODOLIST.md) 与 [11-26 handover](../../docs/BTWN_V1_0_Daily_Handover_2026-11-26.md)。
 
 - 2026-11-27: [2026-11-26 TODO snapshot](./TODOLIST_2026-11-27_pre-B4-unified.md) preserved from base commit `1dc533f86e8a5fd5a0bb6ab7ef500b8ad3227e77`. See [2026-11-27 handover](../../docs/BTWN_V1_0_Daily_Handover_2026-11-27.md).
+
+- 2026-11-27: [Pre-main-sync-close TODO](./TODOLIST_2026-11-27_pre-main-sync-close.md) preserved byte-for-byte from `906f1381890eabad132d8f4bb9019f1788bc4d9c`; root TODO updated for scoped B4 closure, B5 progress and historical archive reconciliation. Release remains V1_NO_GO.

@@ -2,38 +2,68 @@
 
 Updated: 2026-11-27 (Europe/London).
 
-**B4 unified integration: 11/13 (84.6%).**
+**B4 unified integration: 13/13 (100%, scoped only).**
+**B5 release preparation: 16% (planning estimate).**
 **Release: V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN.**
 
 The historical overall V1 estimate of approximately 86%
 and F01-F12 estimate of approximately 93% are retained
 only as historical estimates, not new measurements.
 
-## 1. B4 unified integration
+## 1. B4 unified integration (scoped closure)
 
 - [x] U01-U05: Environment, dependency and source integration.
 - [x] U06: Frontend privacy and runtime validation.
 - [x] U07: Backend and isolated MySQL regression.
 - [x] U08: TypeScript noEmit, zero diagnostics in validated candidate.
 - [x] U09: Frozen WeChat build and private HTTPS test stack.
-- [x] U10: Business workflow acceptance.
+- [x] U10: Business workflow acceptance (see evidence boundaries; BUG-001 remains open).
 - [x] U11: Two-device controlled persistence acceptance.
-- [ ] U12: Candidate Git integration.
-  - [x] U12A: Inventory.
-  - [x] U12B-C: Separate candidate worktree and source integration.
-  - [x] U12D: Git content verification; documented whitespace exception.
-  - [ ] U12E: Handover documentation final review.
-  - [ ] U12F: Authorized candidate commit and push.
-- [ ] U13: Reusable asset and development-standard archival.
+- [x] U12: Candidate Git integration, review, authorized commit and push.
+  - [x] U12A-F: Inventory, separate worktree, content verification, handover and candidate publication.
+- [x] U13: Reusable asset and development-standard archival; independent reusable-tool acceptance NOT_EXECUTED.
 
-## 2. Next priorities
+B4 business candidate `2629a28217bb3ff14bc64809ac3908a7afe1f718` was fast-forwarded to main. Scoped B4 closure does not close global P0 or authorize production.
 
-- Review and save the candidate branch. No main merge or deployment.
-- Finish U13, preserving historical scripts and failed audit revisions.
-- Investigate U10-BUG-001 simulator identity/role discrepancy.
-- Review unbound-state repeated HTTP 404 requests.
-- Complete remaining release-grade security and privacy acceptance.
-- Maintain all G02-G05 and F5C2 release gates.
+## 2. B5 release preparation and next priorities
+
+B5 weighted planning estimate: **16%**, B5.2: **60%**, B5.2D: **80%**. These are retained planning estimates, not a new overall V1 measurement.
+
+- [x] B5.1: Baseline A/B/C.
+- [ ] B5.2: U10-BUG-001 and unbound-state OBS-001.
+  - [x] A: Local diagnosis; original incident cause unproven.
+  - [x] B: Expected-user consistency guard (not independent authentication).
+  - [x] C: Negotiated unbound-state response and client handling.
+  - [ ] D: Integration acceptance.
+    - [x] D1: Frozen source snapshot (140 files).
+    - [x] D2: Independent synthetic MySQL/API/proxy runtime.
+    - [x] D3: Real loopback HTTP synthetic-session checks (105/105 reported).
+    - [x] D4: TypeScript and Taro build, frozen WeChat payload (56 files reported).
+    - [ ] D5A: Private HTTPS isolation, planned 8444; no public Funnel.
+    - [ ] D5B: Authorized test WeChat credential injection.
+    - [ ] D5C: HTTPS contract regression.
+  - [ ] E: Real dual-device identity and unbound-state acceptance. BUG-001 and OBS-001 not formally closed.
+- [ ] B5.3: Final privacy transport and weak-network acceptance.
+- [ ] B5.4: Joint-account/data design.
+- [ ] B5.5: G02 account cancellation.
+- [ ] B5.6: G03 export.
+- [ ] B5.7: G04 deletion/anonymization.
+- [ ] B5.8: G05 policy.
+- [ ] B5.9: Integrated regression.
+- [ ] B5.10: Git and asset archival after acceptance.
+
+B5 business changes remain in a separate local worktree based on B4; not merged into main. Preserve both isolated test runtimes; do not restart or delete their databases. Reconcile this status update with the B5 worktree's separately edited TODO when integrating, not by overwriting either version.
+
+### Main synchronization and historical archive
+
+- [x] B4 business source fast-forward to GitHub main.
+- [x] Four append-only historical archive batches, aggregate summary and local reconciliation.
+- [x] 434/434 original hashes and 361/361 reference files verified in local user-reported acceptance.
+- [x] 370 added archive/management files; 262 exact original entries, 21 redacted references, 12 partial ZIP references, 139 local-only entries. 20 outside-review entries and 146 skipped subtrees remain excluded. Not a complete backup.
+- [x] Local main fast-forward to `906f1381890eabad132d8f4bb9019f1788bc4d9c` (user-reported clean tracked state, no B5 worktree change).
+- [ ] B5 source publication after independent acceptance and explicit authorization.
+
+See [historical archive status](archive/development/ARCHIVE_STATUS_2026-11-27.md). Next development task: B5.2D5A. No production deployment or real database access authorized.
 
 ## 3. Evidence boundaries
 
