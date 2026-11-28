@@ -1,8 +1,8 @@
 # CoupleJudge — Development File Storage Standard
 
 **Standard ID:** CJ-STD-001  
-**Version:** 1.0  
-**Effective date:** 2026-11-25  
+**Version:** 1.1  
+**Effective date:** 2026-11-28  
 **Status:** Active  
 **Scope:** All CoupleJudge / BTWN development, testing, security review and release-preparation work, including B4, B5 and subsequent stages.
 
@@ -91,10 +91,45 @@ For every new development or security stage (B4, B5 and later):
 
 This standard defines the required workflow. It does not itself create local directories, migrate existing files, modify Git exclusions, change application code, or enforce compliance automatically.
 
-## 7. Change control / 版本管理
+## 7. Mandatory daily closeout / 每日开发结束强制交接
 
-Changes to directory conventions, retention rules, or allowed exceptions MUST be documented in a new revision of this standard and committed to GitHub. Until superseded, version 1.0 is the default for all future CoupleJudge development scripts and test instructions.
+Effective 2026-11-28, as confirmed by the project owner, every development day MUST complete and record the following five items before marking daily closeout complete. This is a development workflow requirement, not an automatic scheduled service and not release authorization.
+
+| No. | Required action | Acceptance evidence |
+| --- | --- | --- |
+| 1 | 更新主 TODOLIST | 当日完成/失败/待办、实际验收范围、未关闭风险及下一步；核对 main 回读内容和 commit |
+| 2 | 生成 Daily Handover | 日期、阶段、实际结果、重要文件/证据索引、精确恢复入口、下一条命令及必要环境条件；提交并回读，保留旧交接 |
+| 3 | 将通过审核的新增开发源码和脚本保存到 GitHub 独立 checkpoint 分支 | 本地增量清单、逐文件内容审阅、秘密及隐私检查、明确排除清单、分支/commit、远端内容核验；未审核项不得上传 |
+| 4 | 对本地开发目录、测试证据及必要数据库备份进行独立加密备份 | 确认独立于源 E 盘的批准目标、加密方式、备份范围、时间、清单、数据库一致性/备份方法和结果；密钥独立保管 |
+| 5 | 核对文件清单及 SHA256，确保能够恢复 | 源与备份恢复副本清单/大小/SHA256 一致，远端 checkpoint 复核，隔离恢复验证结果；未验证项及原因明确记录 |
+
+### 7.1 Git checkpoint safety
+
+- Start with a read-only inventory of Development/Stage, Development/Review, Development/Patches, Testing/Scripts and any relevant untracked or Downloads deliverables. Distinguish already tracked, new or changed, local-only, excluded and missing files. Preserve original paths and active dependencies.
+- Review changes against the actual frozen candidate, not main alone. Use a dedicated checkpoint branch (suggested naming: checkpoint/YYYY-MM-DD-<milestone>, with a unique revision if needed); do not merge main, force-push, rewrite existing history, or deploy production as part of daily closeout.
+- Commit only reviewed source, reproducible scripts, approved documents and redacted indexes. Inspect staged content, including binary/archive exclusions. Never upload credentials, raw user data, private logs, database dumps, unreviewed ZIP files, or backups to GitHub. A private repository is not a substitute for encryption or review.
+- Verify remote branch head, intended file list and content fingerprints after push. If review or push is incomplete, record it as PENDING or FAIL, not PASS. If there are no eligible changes, record verified NO_CHANGE with the prior checkpoint reference and reasons.
+
+### 7.2 Encrypted backup and recovery
+
+- Back up required Development, Testing, local documentation, source/patch/script dependencies, pinned evidence and necessary consistent database backups. Identify any critical files outside the project root (including Downloads), and copy rather than move active files until verification.
+- Use an explicitly approved independent storage target, such as a separate physical drive or approved encrypted backup service. A second folder on the same E drive is not an independent disaster-recovery backup. Choose the actual destination, encryption tool, key custody and retention with the project owner before executing.
+- Encrypt sensitive backups before transfer; keep encryption passwords/recovery keys outside GitHub, chat transcripts, plaintext logs and the backup itself. Restrict access; never store secrets in a Git checkpoint.
+- Database backup MUST use an appropriate consistent backup mechanism for the actual isolated database and preserve relevant schema/version metadata; copying live database files without a verified consistency mechanism is not sufficient. Do not access production or alter the frozen test database. Verify any restore using a separate isolated location/database, never overwrite the current live test stack.
+- Keep a protected file manifest with relative paths, size and SHA256, included/excluded items and errors, archive hash, and source-to-restored file verification. Record the database restore/check result separately. Validate decryption and restoration of the required artifacts. Hash equality alone does not establish database consistency or complete restorability. Do not claim recovery PASS if restore was not performed.
+- Retain prior backups and failed reports until the owner approves retention/cleanup. No destructive cleanup is implicit in daily closeout.
+
+### 7.3 Daily status and recovery record
+
+Each daily handover must identify the five items individually as PASS, PENDING, FAIL or justified NO_CHANGE/N/A (only where genuinely applicable), with evidence references and next action. Daily closeout is COMPLETE only if all five required actions have verified results or a justified non-applicability; a normal shutdown may still occur with a recorded INCOMPLETE closeout. Do not label unexecuted work PASS. Record the checkpoint commit and protected backup/manifest references without exposing private paths/keys where inappropriate. The next session starts by checking the current main TODO and latest handover, then addresses outstanding backup risks before further business mutations as applicable.
+
+Initial adoption: the 2026-11-27 handover and TODO exist, but B5 checkpoint, independent encrypted backup and restore/hash verification have not been established for that day. On 2026-11-28, first recover the original test environment and run the already-planned read-only E5D.6A baseline; separately complete a read-only incremental archival audit and agree the backup destination/encryption before any new Case write. No backup or checkpoint is implied by this standard update.
+
+## 8. Change control / 版本管理
+
+Changes to directory conventions, retention rules, or allowed exceptions MUST be documented in a new revision of this standard and committed to GitHub. Until superseded, version 1.1 is the default for all future CoupleJudge development scripts and test instructions.
 
 | Version | Date | Change |
 | --- | --- | --- |
-| 1.0 | 2026-11-25 | Initial canonical E-drive storage, classification, evidence retention and Git safety standard. |
+| 1.0 | 2026-11-25 | Initial canonical E-drive storage, classification, evidence retention and Git safety standard. [Original revision](archive/DEVELOPMENT_FILE_STORAGE_STANDARD_v1.0.md) |
+| 1.1 | 2026-11-28 | Mandatory five-item daily closeout: TODO, handover, reviewed checkpoint, independent encrypted backup, manifest/SHA256 and restore verification. |

@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-11-27（Europe/London），截至 B5.2E5D-REBIND-UI 用户报告 10/10 PASS；E5D.1 基线已冻结，E5D.2 重绑 UI 已通过，E5D.3 首次实测 26/27，整体 FAIL（22:09）；DIAG 已定位冻结身份标签下邀请 B→A（原 UI 及脚本预期 A→B）；用户已确认手机 B 发起、电脑 A 接受；R2 实测 27/27 PASS（22:13），E5D.3 完成，E5D.4 ACCESS-CONTRACT 实测 PASS（22:15）、ACCESS-DEVICE-PREP 实测 PASS（22:19），真实双端 GET 用户提交完整脱敏报告 42/42 PASS，测试后数据库复核实测 PASS（22:27），E5D.4 证据冻结实测 PASS（22:29）；E5D.5A ASYNC-ISOLATION 实测14/14 PASS（22:32），E5D.5B PAGE-CACHE-AUDIT 实测6/6 PASS（22:37），Profile 差异取证 PASS（22:39），三组 auth 相关前端变更已完成语义审阅；冻结候选 logout expected-user 静态调用链核查通过（22:42），双端 UI 用户报告16/16 PASS，双端存储键检查用户提交2/2 PASS，E5D.5 限定签核 PASS_WITH_EXPLICIT_LIMITS（22:49）；E5D.6A 新 Case 前基线待实测。2026-11-27 日终暂停；2026-11-28 开机后恢复原隔离栈并运行 E5D.6A。
+更新：2026-11-27（Europe/London），截至 B5.2E5D-REBIND-UI 用户报告 10/10 PASS；E5D.1 基线已冻结，E5D.2 重绑 UI 已通过，E5D.3 首次实测 26/27，整体 FAIL（22:09）；DIAG 已定位冻结身份标签下邀请 B→A（原 UI 及脚本预期 A→B）；用户已确认手机 B 发起、电脑 A 接受；R2 实测 27/27 PASS（22:13），E5D.3 完成，E5D.4 ACCESS-CONTRACT 实测 PASS（22:15）、ACCESS-DEVICE-PREP 实测 PASS（22:19），真实双端 GET 用户提交完整脱敏报告 42/42 PASS，测试后数据库复核实测 PASS（22:27），E5D.4 证据冻结实测 PASS（22:29）；E5D.5A ASYNC-ISOLATION 实测14/14 PASS（22:32），E5D.5B PAGE-CACHE-AUDIT 实测6/6 PASS（22:37），Profile 差异取证 PASS（22:39），三组 auth 相关前端变更已完成语义审阅；冻结候选 logout expected-user 静态调用链核查通过（22:42），双端 UI 用户报告16/16 PASS，双端存储键检查用户提交2/2 PASS，E5D.5 限定签核 PASS_WITH_EXPLICIT_LIMITS（22:49）；E5D.6A 新 Case 前基线待实测。2026-11-27 日终暂停；2026-11-28 开机后恢复原隔离栈并运行 E5D.6A。2026-11-28 确认每日五项交接规范（CJ-STD-001 v1.1）；首次 checkpoint/独立加密备份/恢复验收待补齐。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -291,6 +291,26 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](docs/BTWN_
 V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全优先。优先处理 P0 真实权限隔离 → E5D/E5E → B5.3 → B5.4–B5.8 → B5.9 → B5.10 / 生产及平台门禁；可并行准备设计，不提前改动当前冻结测试环境。P1 产品体验、文案、无障碍、运维和可维护性按最终风险签核安排。猫咪法庭、挑战、情侣空间、照片墙、订阅/买断均 V2+，不为 V1 追加范围。
 
 ## 10. 证据管理与同步
+
+### 每日开发结束强制交接（CJ-STD-001 v1.1，2026-11-28 起）
+
+项目负责人确认：每天开发结束执行下列五项，独立记录结果，不以文档提交替代备份。详见 [CJ-STD-001 §7](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md#7-mandatory-daily-closeout--每日开发结束强制交接)。
+
+- [ ] 更新主 TODOLIST 并核验 main 回读。
+- [ ] 生成 Daily Handover，记录实测证据、未完成事项和下一步恢复命令，并核验提交。
+- [ ] 审核新增源码及脚本，保存至独立 GitHub checkpoint 分支，核验远端 commit 与文件清单；不合并 main。
+- [ ] 对本地开发目录、测试证据及必要的一致性数据库备份进行独立加密备份；目标/工具/密钥保管由用户确认，不上传原始私密数据至 Git。
+- [ ] 核对文件清单、大小、SHA256、解密及隔离恢复结果；不能仅凭 hash 相同就声称数据库可恢复。
+
+以上为每日重复验收模板，不是五项已经完成的历史记录；每份 Daily Handover 记录 PASS/PENDING/FAIL 或有依据的 NO_CHANGE/N/A。任何未完成项均列出原因和下一步。正常关机不等于交接 COMPLETE。
+
+**首次补齐（2026-11-27 日终遗留，2026-11-28 执行）：**
+- [x] 11-27 主 TODO、日终 Handover 已提交并回读通过（e372616）。
+- [ ] B5 增量归档只读审计：检查本地 Development/Testing/Scripts/Downloads 必要成果和已有远端文件，列出待审核、已归档、仅本地及排除项。
+- [ ] 建立经审核的 B5 独立 checkpoint 分支并核验；尚未确认本地实际文件清单，不提前签核。
+- [ ] 确定独立备份目标、加密方式、密钥保管和必要数据库备份方式；执行并核验清单/恢复，当前未执行。
+
+恢复顺序：原隔离栈与账户核对 → 已计划的只读 E5D.6A PRE-CASE-BASELINE（保持新关系无 Case）→ 增量归档审计与独立备份方案确认/执行 → 在基线与备份风险核对后另行安排 E5D.6B 写入。此规范更新不改变 E5D 已有测试结果、不授权 Case、不关闭任何发布阻塞。
 
 - **日终最新交接**：[BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md](docs/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md)；日终更新前 TODO 原文归档：[pre-EOD-handover](archive/todolist/TODOLIST_2026-11-27_pre-EOD-handover.md)。
 
