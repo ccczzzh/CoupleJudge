@@ -116,3 +116,5 @@
 - 2026-11-28：[完整加密快照首次重解析点失败前 TODO](./TODOLIST_2026-11-28_pre-recovery-full-snapshot-reparse-fail.md)，原 blob `3d87dabe0818ca089cfb58b27597d1826147a841`；源清单安全拦截，归档尚未开始，待只读核对链接。
 
 - 2026-11-28：[重解析点清单通过前 TODO](./TODOLIST_2026-11-28_pre-recovery-reparse-inventory-pass.md)，原 blob `f6802373541766e52e19a21afc8bd1cae8b82e1e`；唯一内部 junction 已定位，待 R2 加密快照及恢复。
+
+- 2026-11-28：[不加密备份规范更新前 TODO](./TODOLIST_2026-11-28_pre-unencrypted-backup-policy.md)，原 blob `99b0df5c299005d4ed58789810df267cafd88691`；用户选择全部本地不加密，CJ-STD-001 v1.2，R3 实测待执行。

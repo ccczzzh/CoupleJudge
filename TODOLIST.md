@@ -235,9 +235,10 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](docs/BTWN_
 - [x] RECOVERY-R0.2C-1B-R2（用户报告）：STATUS PASS；7z hash、独立USB盘、archive create exit0、错误密码 exit2 且 password error true/filename visible false、正确密码 test exit0、AES/完整性、restore exit0、大小 true、源与恢复 SHA256 `9a440ef6eea3acfdf26620d0d8a11c6cad63da40095846258e91018a428f0fac` 一致；archive SHA256 `409a6c6ab5f079a2675d55e3e294144a37f33884c850bf442556dde96ea72d52`，运行 `RECOVERY_ENCRYPTION_R2_20261128_153343_a3218ca2`。合成测试密码不留存，非正式备份。首次 FAIL 保留。
 - [x] RECOVERY-R0.4/5 首次实测记录（用户报告）：`FULL_SNAPSHOT_20261128_153638_130fc127`，独立 USB disk PASS；SOURCE_MANIFEST 阶段 Python scan 报 `REPARSE_POINT_REQUIRES_REVIEW`，外层 SOURCE_MANIFEST_FAILED，未进入归档创建/恢复；未删除原文件、未覆盖旧备份、未写DB、未上传、未改应用。保留失败运行目录。具体重解析点路径/类型/目标未输出，不判断可排除项。
 - [x] RECOVERY-R0.4A（用户报告）：259377 普通文件、33426 普通目录、1 reparse point、扫描错误0、无截断、Python exit0，未遍历链接目标/未改文件或DB。唯一 `Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_e25a9fd5/frontend/node_modules` 为目录 junction，tag `0xa0000003`，指向同项目内 `Testing/Runs/B4_9B6D_WEAPP_REAL_R1_20261126_191944_db0b1619/frontend/node_modules`。允许仅此精确路径/类型/内部目标的联接元数据保全，不允许忽略其他链接。
-- [ ] RECOVERY-R0.4/5-R2：以 D: 唯一受控本地暂存目录复制全部普通文件（含 .git）、目录及清单，验证源路径/唯一 junction/真实目标目录；不跟随联接打包，目标普通文件在 Testing 中保留一次。F: 7z AES/文件名加密，仅交互输入正式密码；错误密码拒绝、正确密码完整性测试、解压至独立 D: 目录，核验所有文件大小/SHA256、目录清单及加密 manifest hash，再在恢复副本中重建唯一 junction 并核验目标映射到 D:，重扫原项目确认未变化。D 暂存及恢复副本为明文本地数据，不是独立备份，需保护并保留待另行清理批准；不删除原项目或旧证据、不改 DB、不上传、不保证 ACL/ADS/外部依赖或旧数据库恢复。实际 Windows 待执行。
+- [ ] RECOVERY-R0.4/5-R3（用户明确选择全部不加密，CJ-STD-001 v1.2）：以 F: 独立 USB 上唯一新目录的无密码 7z 快照保全全部普通文件、目录及唯一获准内部 junction 元数据；若存在完整 R2 暂存，可在逐文件清单与当前源匹配后复用，否则新建暂存；不使用 -p/-mhe，不做密码拒绝测试。核验 archive test、加密标记为无、隔离 D: 恢复全部文件及 SHA256、目录与 junction 重建，核对源未改变。旧 R2 是否实际运行/完成未知，不删除任何旧产物，不重复运行加密方案。F 上备份可被直接读取，用户需物理保管、不得共享或上传；生产及真实第三方数据保护要求不变。
+- [ ] RECOVERY-R0.4/5-R2（历史方案，已被 R3 替代，不再执行）：以 D: 唯一受控本地暂存目录复制全部普通文件（含 .git）、目录及清单，验证源路径/唯一 junction/真实目标目录；不跟随联接打包，目标普通文件在 Testing 中保留一次。F: 7z AES/文件名加密，仅交互输入正式密码；错误密码拒绝、正确密码完整性测试、解压至独立 D: 目录，核验所有文件大小/SHA256、目录清单及加密 manifest hash，再在恢复副本中重建唯一 junction 并核验目标映射到 D:，重扫原项目确认未变化。D 暂存及恢复副本为明文本地数据，不是独立备份，需保护并保留待另行清理批准；不删除原项目或旧证据、不改 DB、不上传、不保证 ACL/ADS/外部依赖或旧数据库恢复。实际 Windows 待执行。
 - [x] RECOVERY-R0.4A：只读枚举项目根内 reparse point，使用 lstat/不跟随目标、不递归进入链接，报告相对路径、标签、链接目标（仅本地脱敏）、扫描错误及截断情况，统一 FINAL REPORT。根据实际路径分类决定受控备份策略；禁止直接忽略所有链接、跟随外部目标、删除链接或将排除项冒充完整恢复。必要时保留链接元数据及可重建依赖说明，关键源码/证据不得无依据排除。
-- [ ] RECOVERY-R0.4/5 提前执行（资产保护优先于 Git 上传）：在已批准 F: 独立盘创建唯一日期/版本的加密本地项目全量文件快照（含 .git、正式源、Development、Testing、Documentation、Tools、已保全61脚本等），源清单 SHA256/大小、7z AES/文件名加密，真实密码仅在 7z 交互输入，不入命令参数/日志/聊天；检查盘身份及空间、文件读取失败及 reparse point 失败即停，不覆盖/删除。验证错误密码拒绝、正确密码 archive test，并在独立 D: 目录解压比对全部文件清单及 SHA256（D 仍同物理主盘，仅用于恢复测试，非独立备份）；清单随加密包保护，归档外仅摘要和包指纹。保留恢复副本，后续清理由用户另批。当前旧B5业务表0，无旧DB可备份；不宣称数据库恢复或生产可恢复；项目外未保全的依赖/其他盘云备份另核对。R0.2C-2 内容安全审核及 R0.3 checkpoint 仍须执行，未审阅不得上传。
+- [ ] RECOVERY-R0.4/5 历史加密方案（已被 R3 替代，不再执行）：在已批准 F: 独立盘创建唯一日期/版本的加密本地项目全量文件快照（含 .git、正式源、Development、Testing、Documentation、Tools、已保全61脚本等），源清单 SHA256/大小、7z AES/文件名加密，真实密码仅在 7z 交互输入，不入命令参数/日志/聊天；检查盘身份及空间、文件读取失败及 reparse point 失败即停，不覆盖/删除。验证错误密码拒绝、正确密码 archive test，并在独立 D: 目录解压比对全部文件清单及 SHA256（D 仍同物理主盘，仅用于恢复测试，非独立备份）；清单随加密包保护，归档外仅摘要和包指纹。保留恢复副本，后续清理由用户另批。当前旧B5业务表0，无旧DB可备份；不宣称数据库恢复或生产可恢复；项目外未保全的依赖/其他盘云备份另核对。R0.2C-2 内容安全审核及 R0.3 checkpoint 仍须执行，未审阅不得上传。
 - [x] RECOVERY-R0.2C-1B-R2：仅重新执行合成测试，使用局部 ErrorActionPreference Continue 捕获 native stdout/stderr 及退出码，显式验证错误密码拒绝和文件名不可见、正确密码 integrity/AES、独立恢复 SHA256 与大小；唯一新目录，不复用或覆盖失败归档。报告失败阶段/退出码，不输出密码。正式备份密码不得通过命令行传参。此前61/61脚本保全、7z安装不重复。
 - [ ] RECOVERY-R0.2C-1B：用无敏感内容的合成测试文件及一次性测试密码，在确认 F: 仍是独立 USB 物理盘后，执行 7z AES-256/文件名加密、错误密码拒绝、正确密码测试、独立恢复文件 SHA256 一致性验证；记录最终报告及测试路径，不使用真实备份密码、不上传、不删除历史文件。测试成功不等于正式备份成功。R0.2C-2 内容安全审核、checkpoint 与真实加密备份仍待执行。
 - [x] RECOVERY-R0.2C-1A：只读核验 winget 注册及实际7z.exe路径（64/32位、用户目录、PATH、卸载注册表），核验版本及后续加密自测；不重复复制61个文件，不盲目重装，不执行未审阅恢复脚本。R0.2C-2 内容安全审核及 checkpoint allowlist、独立 F 加密备份和恢复测试仍未完成。
@@ -319,15 +320,15 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 
 ## 10. 证据管理与同步
 
-### 每日开发结束强制交接（CJ-STD-001 v1.1，2026-11-28 起）
+### 每日开发结束强制交接（CJ-STD-001 v1.2，2026-11-28 起）
 
 项目负责人确认：每天开发结束执行下列五项，独立记录结果，不以文档提交替代备份。详见 [CJ-STD-001 §7](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md#7-mandatory-daily-closeout--每日开发结束强制交接)。
 
 - [ ] 更新主 TODOLIST 并核验 main 回读。
 - [ ] 生成 Daily Handover，记录实测证据、未完成事项和下一步恢复命令，并核验提交。
 - [ ] 审核新增源码及脚本，保存至独立 GitHub checkpoint 分支，核验远端 commit 与文件清单；不合并 main。
-- [ ] 对本地开发目录、测试证据及必要的一致性数据库备份进行独立加密备份；目标/工具/密钥保管由用户确认，不上传原始私密数据至 Git。
-- [ ] 核对文件清单、大小、SHA256、解密及隔离恢复结果；不能仅凭 hash 相同就声称数据库可恢复。
+- [ ] 对本地开发目录、测试证据及必要的一致性数据库备份进行独立不加密备份（F: USB，CJ-STD-001 v1.2）；不上传原始私密数据至 Git，保持磁盘物理安全。
+- [ ] 核对文件清单、大小、SHA256、解密及隔离恢复结果；不能仅凭 hash 相同就声称数据库可恢复；不加密模式下无需解密，仍需实际恢复验证。
 
 以上为每日重复验收模板，不是五项已经完成的历史记录；每份 Daily Handover 记录 PASS/PENDING/FAIL 或有依据的 NO_CHANGE/N/A。任何未完成项均列出原因和下一步。正常关机不等于交接 COMPLETE。
 
@@ -335,7 +336,7 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - [x] 11-27 主 TODO、日终 Handover 已提交并回读通过（e372616）。
 - [ ] B5 增量归档只读审计：检查本地 Development/Testing/Scripts/Downloads 必要成果和已有远端文件，列出待审核、已归档、仅本地及排除项。
 - [ ] 建立经审核的 B5 独立 checkpoint 分支并核验；尚未确认本地实际文件清单，不提前签核。
-- [ ] 确定独立备份目标、加密方式、密钥保管和必要数据库备份方式；执行并核验清单/恢复，当前未执行。
+- [ ] F: 独立备份目标及全部不加密模式已确认；必要数据库一致性备份方式、实际执行和恢复核验仍待完成。
 
 恢复顺序（11-28 诊断后修订）：旧 B5 tmpfs 已重初始化、0业务表 → RECOVERY-R0 增量归档及独立加密备份/恢复 → 若无有效旧备份则另行批准新 epoch 持久库及验收设计 → 重建必要真实业务证据并取得新 E5D.6A 基线 → 才可另行安排 E5D.6B 写入。此规范更新不改变 E5D 已有测试结果、不授权 Case、不关闭任何发布阻塞。
 
@@ -347,4 +348,4 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - 日终本轮仅新增 EOD handover、更新主 TODO、旧版原文归档和索引；未修改应用代码、未合并 B5、未运行数据库/微信/API、未部署。跨对话部分证据未完全恢复，后续补录不能倒填 PASS。
 - 下一次 E5D.6A（2026-11-28）：原三容器已启动，health 200、MySQL ping exit0；首次 PRE-CASE-BASELINE 在 inherited R2 失败。本日 R2 已定位 `Ownership db`；原 harness 要求数据库 tmpfs，实际 tmpfs 与本次初始化已确认，原运行状态丢失；已读取 ident()、确认0非系统表；9个近期候选均B4 ZIP、1扫描错误。先 RECOVERY-R0 资产归档与备份目标确认；旧备份另有来源则核验，否则设计新 epoch 并单独批准；不重复盲跑外层。E5D.5 限定签核已 PASS；刷新只读基线并冻结，再单独安排新 Case UI。保持新关系无 Case、不重复重绑、不退出、不访问生产。保留 E5D.5 限制，不重复此前 UI/mock/42个认证 GET。缺文件、过期会话或 FAIL 则停止并报告，不绕过 pin 或重置数据库。
 
-**当前：B5_2E5B_R2_PASS | E5C_DB_CORE_PASS | ACCESS_PREFLIGHT_R2_PASS | DEVICE_PREP_R5_PASS | AUTHENTICATED_A_B_CORE_GET_6_OF_6_PASS | EXTENDED_A_B_36_OF_36_PASS | FINAL_PRESERVATION_PASS | EVIDENCE_FREEZE_PASS | UI_FINAL_8_OF_8_USER_REPORTED_PASS | E5C_PASS_WITH_EXPLICIT_LIMITS | E5D_PRE_REBIND_BASELINE_PASS | E5D_REBIND_UI_10_OF_10_USER_REPORTED_PASS | E5D_POST_REBIND_DB_26_OF_27_FAIL | INVITE_DIRECTION_MISMATCH_CONFIRMED | USER_CONFIRMED_B_TO_A | POST_REBIND_DB_R2_27_OF_27_PASS | E5D_ACCESS_CONTRACT_PASS | E5D_DEVICE_PREP_PASS | E5D_AUTHENTICATED_AB_42_OF_42_RECORDED_PASS | E5D_POST_ACCESS_PRESERVATION_PASS | E5D_ACCESS_EVIDENCE_FREEZE_PASS | E5D_4_COMPLETE_WITH_RECORDED_LIMITS | E5D_5_MOCK_14_OF_14_PASS | E5D_5_PAGE_CACHE_AUDIT_6_OF_6_PASS | PROFILE_DIFF_CAPTURE_PASS | PROFILE_FRONTEND_SEMANTIC_REVIEW_PASS | FROZEN_LOGOUT_EXPECTED_USER_STATIC_CALL_PATH_PASS | E5D_5_PAGE_UI_16_OF_16_USER_REPORTED_PASS | E5D_5_DEVICE_STORAGE_2_OF_2_USER_REPORTED_PASS | E5D_5_PASS_WITH_EXPLICIT_LIMITS | E5D_6_PRE_CASE_BASELINE_FIRST_FAIL | INHERITED_R2_D5B_HOST_STAGE_FAIL_NO_DB_WITNESS | OWNERSHIP_DB_FAIL | TMPFS_REINITIALIZATION_CONFIRMED | PRIOR_VOLATILE_STATE_LOST | EMPTY_BUSINESS_SCHEMA_CONFIRMED | NO_VERIFIED_B5_BACKUP_IN_SCANNED_SCOPE | RECOVERY_R0_1_STORAGE_INVENTORY_PASS | RECOVERY_R0_2A_PREFLIGHT_COMPLETE | BACKUP_TARGET_F_AND_7ZIP_INSTALL_APPROVED | OTHER_B5_BACKUP_UNKNOWN | RECOVERY_R0_2B_HASH_AUDIT_PASS | RECOVERY_R0_2C_1_SCRIPTS_61_OF_61_PRESERVED | 7ZIP_INSTALL_PATH_FOUND | 7ZIP_ENCRYPTION_SMOKE_FIRST_FAIL | 7ZIP_ENCRYPTION_SMOKE_R2_PASS | R0_FULL_SNAPSHOT_FIRST_FAIL_REPARSE_POINT | R0_REPARSE_INVENTORY_PASS_ONE_INTERNAL_JUNCTION | R0_FULL_SNAPSHOT_R2_PENDING | V1_NO_GO.**
+**当前：B5_2E5B_R2_PASS | E5C_DB_CORE_PASS | ACCESS_PREFLIGHT_R2_PASS | DEVICE_PREP_R5_PASS | AUTHENTICATED_A_B_CORE_GET_6_OF_6_PASS | EXTENDED_A_B_36_OF_36_PASS | FINAL_PRESERVATION_PASS | EVIDENCE_FREEZE_PASS | UI_FINAL_8_OF_8_USER_REPORTED_PASS | E5C_PASS_WITH_EXPLICIT_LIMITS | E5D_PRE_REBIND_BASELINE_PASS | E5D_REBIND_UI_10_OF_10_USER_REPORTED_PASS | E5D_POST_REBIND_DB_26_OF_27_FAIL | INVITE_DIRECTION_MISMATCH_CONFIRMED | USER_CONFIRMED_B_TO_A | POST_REBIND_DB_R2_27_OF_27_PASS | E5D_ACCESS_CONTRACT_PASS | E5D_DEVICE_PREP_PASS | E5D_AUTHENTICATED_AB_42_OF_42_RECORDED_PASS | E5D_POST_ACCESS_PRESERVATION_PASS | E5D_ACCESS_EVIDENCE_FREEZE_PASS | E5D_4_COMPLETE_WITH_RECORDED_LIMITS | E5D_5_MOCK_14_OF_14_PASS | E5D_5_PAGE_CACHE_AUDIT_6_OF_6_PASS | PROFILE_DIFF_CAPTURE_PASS | PROFILE_FRONTEND_SEMANTIC_REVIEW_PASS | FROZEN_LOGOUT_EXPECTED_USER_STATIC_CALL_PATH_PASS | E5D_5_PAGE_UI_16_OF_16_USER_REPORTED_PASS | E5D_5_DEVICE_STORAGE_2_OF_2_USER_REPORTED_PASS | E5D_5_PASS_WITH_EXPLICIT_LIMITS | E5D_6_PRE_CASE_BASELINE_FIRST_FAIL | INHERITED_R2_D5B_HOST_STAGE_FAIL_NO_DB_WITNESS | OWNERSHIP_DB_FAIL | TMPFS_REINITIALIZATION_CONFIRMED | PRIOR_VOLATILE_STATE_LOST | EMPTY_BUSINESS_SCHEMA_CONFIRMED | NO_VERIFIED_B5_BACKUP_IN_SCANNED_SCOPE | RECOVERY_R0_1_STORAGE_INVENTORY_PASS | RECOVERY_R0_2A_PREFLIGHT_COMPLETE | BACKUP_TARGET_F_AND_7ZIP_INSTALL_APPROVED | OTHER_B5_BACKUP_UNKNOWN | RECOVERY_R0_2B_HASH_AUDIT_PASS | RECOVERY_R0_2C_1_SCRIPTS_61_OF_61_PRESERVED | 7ZIP_INSTALL_PATH_FOUND | 7ZIP_ENCRYPTION_SMOKE_FIRST_FAIL | 7ZIP_ENCRYPTION_SMOKE_R2_PASS | R0_FULL_SNAPSHOT_FIRST_FAIL_REPARSE_POINT | R0_REPARSE_INVENTORY_PASS_ONE_INTERNAL_JUNCTION | R0_UNENCRYPTED_BACKUP_POLICY_APPROVED | R0_FULL_SNAPSHOT_R3_PENDING | V1_NO_GO.**
