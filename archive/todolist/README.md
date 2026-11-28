@@ -142,3 +142,5 @@
 - 2026-11-28：[最小必要归档范围确认前 TODO](./TODOLIST_2026-11-28_pre-minimal-checkpoint-scope-approved.md)，原 blob `5d3b0bdda57c3bd1bc5daa0cc8e16d2c8fecfa42`；用户确认方案A，八文件候选准入、60脚本仅本地、52未读不作通过。
 
 - 2026-11-28：[本地checkpoint准备完成前 TODO](./TODOLIST_2026-11-28_pre-local-checkpoint-ready.md)，原 blob `42f212d9d47cba04798fd09b0ff18e6acc7b1e4f`；68/68原件、9/9回读，本地commit固定，远端待验证。
+
+- 2026-11-28：[远端checkpoint验收前 TODO](./TODOLIST_2026-11-28_pre-remote-checkpoint-verified.md)，原 blob `e0fcd19326fc1766b48fcb0350b8983ca5a05321`；远端独立9/9字节指纹核验PASS，增量备份待完成。
