@@ -92,3 +92,5 @@
 - 2026-11-28：[E5D.6A inherited host 诊断更新前 TODO](./TODOLIST_2026-11-28_pre-E5D-inherited-host-diag.md)，原 blob `a00a4439ecd777461645326930d5998e5ffc4061`；D5B host 阶段 FAIL，未取得 DB witness。
 
 - 2026-11-28：[E5D tmpfs 风险更新前 TODO](./TODOLIST_2026-11-28_pre-E5D-tmpfs-risk.md)，原 blob `f84ab6480c3ef86affe1697715832b45c005589b`；Ownership db 失败，原 harness 要求 tmpfs，待只读核实实际数据与备份。
+
+- 2026-11-28：[E5D tmpfs 重新初始化确认前 TODO](./TODOLIST_2026-11-28_pre-E5D-tmpfs-reinit-confirmed.md)，原 blob `42f8a6fb09c55643a37684fa5420618c6ffab076`；原运行状态丢失，独立备份可恢复性待查。
