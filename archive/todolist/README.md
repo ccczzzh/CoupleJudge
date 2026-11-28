@@ -140,3 +140,5 @@
 - 2026-11-28：[B1脚本实际审核前 TODO](./TODOLIST_2026-11-28_pre-recovery-script-batch-b1-content-reviewed.md)，原 blob `4e2a18b19b2b87537b1aaca0b0081d76df52fe15`；累计9/61实际审核，剩余范围待用户确认。
 
 - 2026-11-28：[最小必要归档范围确认前 TODO](./TODOLIST_2026-11-28_pre-minimal-checkpoint-scope-approved.md)，原 blob `5d3b0bdda57c3bd1bc5daa0cc8e16d2c8fecfa42`；用户确认方案A，八文件候选准入、60脚本仅本地、52未读不作通过。
+
+- 2026-11-28：[本地checkpoint准备完成前 TODO](./TODOLIST_2026-11-28_pre-local-checkpoint-ready.md)，原 blob `42f212d9d47cba04798fd09b0ff18e6acc7b1e4f`；68/68原件、9/9回读，本地commit固定，远端待验证。
