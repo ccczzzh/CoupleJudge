@@ -136,3 +136,5 @@
 - 2026-11-28：[第一批测试脚本实际审核前 TODO](./TODOLIST_2026-11-28_pre-recovery-script-batch-a-content-reviewed.md)，原 blob `69d92e167f1149b536ac79dec0eefdde1cb2faf1`；4/4原件静态审核，建议仅本地保留，B1待审。
 
 - 2026-11-28：[B1脚本审阅包准备前 TODO](./TODOLIST_2026-11-28_pre-recovery-script-batch-b1-packet-ready.md)，原 blob `aa809a014be396ea7061a3b611477754560ec53b`；5/5 pin，实际审核待完成。
+
+- 2026-11-28：[B1脚本实际审核前 TODO](./TODOLIST_2026-11-28_pre-recovery-script-batch-b1-content-reviewed.md)，原 blob `4e2a18b19b2b87537b1aaca0b0081d76df52fe15`；累计9/61实际审核，剩余范围待用户确认。
