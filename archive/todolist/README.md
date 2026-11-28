@@ -86,3 +86,5 @@
 - 2026-11-27 日终：[EOD handover 前 TODO](./TODOLIST_2026-11-27_pre-EOD-handover.md)，原 blob `e3444412ee167b27b900bf206466d76a165c3e31`；E5D.5 限定签核通过，E5D.6A 次日恢复。最新交接见 [EOD handover](../../docs/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md)。
 
 - 2026-11-28：[每日五项交接规范更新前 TODO](./TODOLIST_2026-11-28_pre-daily-checkpoint-standard.md)，原 blob `ddf5555a07ef0a79ee28f524c6438043e5a724ed`；CJ-STD-001 v1.1 生效，首次 B5 checkpoint 与独立加密备份/恢复验证待执行。
+
+- 2026-11-28：[E5D.6A 首次失败更新前 TODO](./TODOLIST_2026-11-28_pre-E5D-pre-case-baseline-fail.md)，原 blob `b1a5126f7f1c08806e184e7dbd5a93cfe4182043`；恢复环境后 inherited R2 FAIL，待诊断。
