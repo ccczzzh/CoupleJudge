@@ -98,3 +98,5 @@
 - 2026-11-28：[E5D 空数据库确认前 TODO](./TODOLIST_2026-11-28_pre-E5D-empty-db-confirmed.md)，原 blob `f0ea55b19c4e036d4540452a5cf46f2813c8db70`；0 非系统表，进入 RECOVERY-R0，旧备份可用性未证实。
 
 - 2026-11-28：[RECOVERY-R0.1 存储检查更新前 TODO](./TODOLIST_2026-11-28_pre-recovery-r0-1-storage.md)，原 blob `64a0000a8c248604ede3f070dc0e5cc29bd87115`；存储容量检查通过，独立 USB F: 候选，R0.2 待执行。
+
+- 2026-11-28：[RECOVERY-R0.2A 归档预检更新前 TODO](./TODOLIST_2026-11-28_pre-recovery-r0-2a-preflight.md)，原 blob `5c040032228b617a4a10e51306aadaa92891954d`；本地两条变更待审阅，远端领先35（更新前），加密工具与备份目标待确认。
