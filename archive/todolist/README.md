@@ -150,3 +150,5 @@
 - 2026-11-28：[R0资产保护收尾前 TODO](./TODOLIST_2026-11-28_pre-recovery-r0-asset-closeout.md)，原 blob `11b6c3b1675743ca167bc56b0a582d6de5294588`；增量文件/Git实际恢复PASS，限定R0签核，数据库待处理。
 
 - 2026-11-28：[R1旧备份预检结果记录前 TODO](./TODOLIST_2026-11-28_pre-r1-preflight-results.md)，原 blob `f2f399af66273e4fcc4b24d4d59e0dcf8c32a9a1`；限定扫描完成，未发现有效B5备份，设计授权待确认。
+
+- 2026-11-28：[R1设计授权前 TODO](./TODOLIST_2026-11-28_pre-r1-design-authorized.md)，原 blob `c249d670a9fc26d1ced30eca988da71cf4f5ab1c`；用户授权设计/预检，旧B4迁移保护需独立适配，实施未授权。
