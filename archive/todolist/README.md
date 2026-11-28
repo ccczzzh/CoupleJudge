@@ -118,3 +118,5 @@
 - 2026-11-28：[重解析点清单通过前 TODO](./TODOLIST_2026-11-28_pre-recovery-reparse-inventory-pass.md)，原 blob `f6802373541766e52e19a21afc8bd1cae8b82e1e`；唯一内部 junction 已定位，待 R2 加密快照及恢复。
 
 - 2026-11-28：[不加密备份规范更新前 TODO](./TODOLIST_2026-11-28_pre-unencrypted-backup-policy.md)，原 blob `99b0df5c299005d4ed58789810df267cafd88691`；用户选择全部本地不加密，CJ-STD-001 v1.2，R3 实测待执行。
+
+- 2026-11-28：[完整不加密快照 R3 通过前 TODO](./TODOLIST_2026-11-28_pre-recovery-full-snapshot-r3-pass.md)，原 blob `abed971fa73278a290b3612fb8e95fddb4f3a131`；259377 文件恢复与源核验通过，数据库未备份，待内容审核/checkpoint。
