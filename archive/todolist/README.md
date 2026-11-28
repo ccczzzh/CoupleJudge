@@ -148,3 +148,5 @@
 - 2026-11-28：[增量备份首次失败前 TODO](./TODOLIST_2026-11-28_pre-incremental-first-fail.md)，原 blob `344beb17aefbb728b1b8c6f6a3a14cca0fb9a73d`；7-Zip校验值拼写错误，未开始备份，R2待执行。
 
 - 2026-11-28：[R0资产保护收尾前 TODO](./TODOLIST_2026-11-28_pre-recovery-r0-asset-closeout.md)，原 blob `11b6c3b1675743ca167bc56b0a582d6de5294588`；增量文件/Git实际恢复PASS，限定R0签核，数据库待处理。
+
+- 2026-11-28：[R1旧备份预检结果记录前 TODO](./TODOLIST_2026-11-28_pre-r1-preflight-results.md)，原 blob `f2f399af66273e4fcc4b24d4d59e0dcf8c32a9a1`；限定扫描完成，未发现有效B5备份，设计授权待确认。
