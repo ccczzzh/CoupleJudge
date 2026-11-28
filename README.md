@@ -8,7 +8,7 @@
 
 > **开发状态：2026-11-24（Europe/London）｜开发中，未发布。**  
 > **当前检查点：`3G4H3E1_R2_PASS | 3G4H3E2_PENDING`。发布状态：`G02_S2_P0_OPEN | V1_NO_GO`。**  
-> 当前最前沿的 ASGI 安全候选 **V4 仅存在于 Windows Temp 隔离 Stage，未安装到 GitHub `main` 的应用中**。最新进度以 [主 TODO](./TODOLIST.md) 和 [2026-11-24 Handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-24.md) 为准。
+> 当前进度以 [主 TODO](./TODOLIST.md) 和 [2026-11-28 EOD Handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md) 为准。R1.2独立数据库已建立，备份/恢复尚未验收，V1_NO_GO。历史ASGI候选不代表生产验收。
 
 ## 1. 项目是什么
 
@@ -128,11 +128,11 @@ npm.cmd run dev:weapp
 
 **通过条件：** 两批实际退出码均为 0，所有单项安全断言与容器移除标记齐备，最终看到 `P8_F6I_3G4H3E2_V4_FULL_REGRESSION_PASS`。**今天仍为 PENDING，不得提前标记 PASS。** 随后才安排 V4 等锁取消、事件循环、非合作发送与真实网络断连测试；任何 FAIL 必须先查看完整报告，不能降低安全断言。
 
-详见 [2026-11-24 Daily Handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-24.md) 和 [当前主 TODO](./TODOLIST.md)。
+详见 [2026-11-24 Daily Handover](./archive/handover/BTWN_V1_0_Daily_Handover_2026-11-24.md) 和 [当前主 TODO](./TODOLIST.md)。
 
 ## 7. 文档、历史版本与保护线
 
-- [最新 TODO](./TODOLIST.md) · [今日交接](./docs/BTWN_V1_0_Daily_Handover_2026-11-24.md) · [GO/NO-GO 矩阵](./docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md)。
+- [最新 TODO](./TODOLIST.md) · [今日交接](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md) · [GO/NO-GO 矩阵](./docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md)。
 - [当前更新前中文 README 原文归档](./archive/readme/README_2026-11-24_pre-G4H3E2.md) · [英文 README 原文归档](./archive/readme/README.en_2026-11-24_pre-G4H3E2.md)；历史快照只用于追溯，不作为下一步执行指令。
 - **安全线：** 不自动修改 Review、生产代码、生产数据库；不解除 `0009` 迁移保护、不启用 G01 Draft 路由、不上传 `.env`、密钥、Token、私密数据、数据库文件或完整敏感日志；不自动部署或发布。
 

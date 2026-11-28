@@ -8,7 +8,7 @@
 
 > **Development snapshot: 24 November 2026 (Europe/London) — in development; not released.**  
 > **Checkpoint: `3G4H3E1_R2_PASS | 3G4H3E2_PENDING`. Release gates: `G02_S2_P0_OPEN | V1_NO_GO`.**  
-> The current ASGI safety candidate, **V4**, exists **only in a disposable Windows Temp staging tree**, not in the application installed on GitHub `main`. See the [master TODO](./TODOLIST.md) and [24 November daily handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-24.md) for the detailed status and next exact step.
+> See the [master TODO](./TODOLIST.md) and [28 November EOD handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md) for current recovery status. R1.2 database created; backup/restore pending; V1_NO_GO. Historical ASGI candidate evidence is not production acceptance.
 
 ## 1. Product vision and principles
 
@@ -126,11 +126,11 @@ This is an overview of historically implemented endpoints, **not** a declaration
 
 **PASS requires** zero exit codes from both runs, every security marker, removal of disposable test containers and `P8_F6I_3G4H3E2_V4_FULL_REGRESSION_PASS`. It remains **PENDING today**. Follow with V4-specific MySQL-lock-wait cancellation, event-loop responsiveness, cancellation-resistant send and real-network disconnect checks. Never weaken safety assertions to obtain a green result.
 
-See the [24 November handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-24.md) and [current master TODO](./TODOLIST.md) for the exact local paths and acceptance conditions.
+See the [24 November handover](./archive/handover/BTWN_V1_0_Daily_Handover_2026-11-24.md) and [current master TODO](./TODOLIST.md) for the exact local paths and acceptance conditions.
 
 ## 7. Documentation, archives and safety boundaries
 
-- [Current TODO](./TODOLIST.md) · [Latest handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-24.md) · [G01 GO/NO-GO matrix](./docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md).
+- [Current TODO](./TODOLIST.md) · [Latest handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md) · [G01 GO/NO-GO matrix](./docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md).
 - [Exact pre-update Chinese README](./archive/readme/README_2026-11-24_pre-G4H3E2.md) · [Exact pre-update English README](./archive/readme/README.en_2026-11-24_pre-G4H3E2.md). Historical snapshots are for audit, not current execution instructions.
 - **Safety:** Do not silently modify Review/production code or data, enable migration `0009` or G01 draft routes, commit `.env`, credentials, tokens, private content, database files or sensitive raw logs, or deploy/release without separate approval.
 

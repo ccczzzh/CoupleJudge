@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-11-27（Europe/London），截至 B5.2E5D-REBIND-UI 用户报告 10/10 PASS；E5D.1 基线已冻结，E5D.2 重绑 UI 已通过，E5D.3 首次实测 26/27，整体 FAIL（22:09）；DIAG 已定位冻结身份标签下邀请 B→A（原 UI 及脚本预期 A→B）；用户已确认手机 B 发起、电脑 A 接受；R2 实测 27/27 PASS（22:13），E5D.3 完成，E5D.4 ACCESS-CONTRACT 实测 PASS（22:15）、ACCESS-DEVICE-PREP 实测 PASS（22:19），真实双端 GET 用户提交完整脱敏报告 42/42 PASS，测试后数据库复核实测 PASS（22:27），E5D.4 证据冻结实测 PASS（22:29）；E5D.5A ASYNC-ISOLATION 实测14/14 PASS（22:32），E5D.5B PAGE-CACHE-AUDIT 实测6/6 PASS（22:37），Profile 差异取证 PASS（22:39），三组 auth 相关前端变更已完成语义审阅；冻结候选 logout expected-user 静态调用链核查通过（22:42），双端 UI 用户报告16/16 PASS，双端存储键检查用户提交2/2 PASS，E5D.5 限定签核 PASS_WITH_EXPLICIT_LIMITS（22:49）；E5D.6A 新 Case 前基线待实测。2026-11-27 日终暂停；2026-11-28 开机后恢复原隔离栈并运行 E5D.6A。2026-11-28 确认每日五项交接规范（CJ-STD-001 v1.1）；首次 checkpoint/独立加密备份/恢复验收待补齐。11-28 原 B5 三容器恢复、loopback health 200、MySQL ping exit0；E5D.6A 首次实测 FAIL（INHERITED_R2_FAILED），底层 R2 已定位 D5B ownership/private routes 阶段 FAIL，数据库 witness 0，底层 ERROR `Ownership db` 已定位；原 harness 要求 MySQL /var/lib/mysql 为 tmpfs，关机后的测试数据丢失风险重大，实际 tmpfs 与本次 MySQL 初始化均已确认；只读 SQL 证实 1 个非系统 schema、0 张非系统表、0 张核心业务表，原 volatile 数据状态丢失；已扫描范围未发现可验证 B5 备份（9 个 B4 ZIP、1 个扫描错误）。
+更新：2026-11-28（Europe/London），日终至D6.1-A-D1故障诊断完成，D6.1-A-R2已交付但尚无实测证据；旧业务及恢复详细证据保留，当前状态见最新Handover。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -8,7 +8,7 @@
 
 ## 1. 当前状态与最短恢复路径
 
-**最新日终交接：[2026-11-27 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md)。** 早期同日 B4 交接仅为历史快照。明日恢复先核对原测试环境、数据及账户，再运行 `py -3 "$HOME\Downloads\BTWN_B5_2E5D_PRE_CASE_BASELINE.py"`。未执行，不创建 Case；正常关机/开机不自动证明环境仍符合冻结契约。
+**最新日终交接：[2026-11-28 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。** 明日首项 D6.1-A-R2：先检查5个R2预期产物，存在报告则读取不重跑，全部缺失才经身份/权限预检执行修正版。不要重复D1、停止或重启Docker/旧容器，不创建Case。
 
 | 指标 | 截止状态 |
 |---|---|
@@ -27,7 +27,7 @@
 | E5D.3 重绑数据库 | R2 27/27 PASS；首次 26/27 FAIL 保留 |
 | E5D.4 GET 权限隔离 | A/B 42/42 recorded PASS，测试后27/27、证据冻结 PASS |
 | E5D.5 异步及缓存 | PASS_WITH_EXPLICIT_LIMITS；mock14/14、静态6/6、UI16/16、storage2/2，固定输入9/9 |
-| E5D.6A 新 Case 前基线 | PREPARED / NOT_RUN；明日首项 |
+| E5D.6A 新 Case 前基线 | BLOCKED：11-28实测FAIL，旧B5 tmpfs状态丢失，新epoch未验收 |
 | E5D 子阶段 | 5/7（71.4%，等权限定验收计数），正式总 Gate 未创建 |
 | BUG-001 / OBS-001 | OPEN，B5.2 未正式关闭 |
 | 全局 V1 release | NO-GO，不能对外发布 |
@@ -45,7 +45,7 @@
 - [x] E5C 取证期间保持 A/B 已登录且 unlinked，未重绑。
 - [x] E5D.2 用户报告 10/10（前两项方向已更正）：B 手机新邀请、A 电脑接受，双方已绑定且伴侣正确，旧 Case 未恢复、无异常加载/报错、未退出或切换账户。
 - [x] E5D.4 真实认证 GET 隔离验收已完成并冻结；原阶段禁止重绑/新建 Case/退出/删除历史/重启容器的约束见历史记录。
-- [ ] 日终暂停：允许用户正常关机；明早恢复原隔离栈及持久卷，重新验证环境。E5D.6A PASS 且另行明确 UI 步骤前不得创建 Case；不重新绑定、退出、切换账户、删除历史或重置数据。禁止把 Token 或邀请凭证复制到聊天、日志、GitHub。
+- [ ] 2026-11-28 日终暂停：INCOMPLETE；不得停止/重启Docker、当前R1及历史tmpfs容器。先完成D6.1-A-R2及隔离恢复；E5D.6A BLOCKED、E5D.6B未授权；不新建Case/重绑/退出/删除历史/重置数据。
 
 ## 2. 今日已完成：B4 整合、Git 与归档
 
@@ -63,7 +63,7 @@
 - [x] 本地 main 曾 fast-forward 至 `906f1381890eabad132d8f4bb9019f1788bc4d9c`（用户报告）；本次文档更新前远端 main 为 `d3de80d9e684aeca6fe9805a03956e08429f4029`。
 - [ ] B5 业务变更仍在隔离本地 worktree/Stage，不因本 TODO 上传而合并、部署或关闭全局 P0。B5 后续合并时须协调本地与远端 TODO。
 
-B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-27.md) 和 [archive status](archive/development/ARCHIVE_STATUS_2026-11-27.md)。R6 不完整重绑、R7 条件捕获时序、R8 错字段、R9/R10 合法完成状态、R11 正确验证均属历史证据，不重复计入新进度。
+B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27.md) 和 [archive status](archive/development/ARCHIVE_STATUS_2026-11-27.md)。R6 不完整重绑、R7 条件捕获时序、R8 错字段、R9/R10 合法完成状态、R11 正确验证均属历史证据，不重复计入新进度。
 
 ## 3. 今日已完成：B5.1 与 B5.2A–D
 
@@ -268,8 +268,24 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](docs/BTWN_
 - [x] RECOVERY-R1-PREFLIGHT（限定范围扫描完成，用户报告）：PROJECT/Downloads/Temp/F专用备份四根均存在，54343文件/13606目录，6.49s。36 ZIP（按SHA去重13）目录元数据检查36/36，无直接DB成员/嵌套归档/ZIP检查错误；28个直接DB候选，25 SQLite（25独立指纹）+3 SQL（1独立指纹），三SQL均为B4 11-25历史 `mysql_0008_backup.sql` 24797 bytes，SHA256 `b4e76dc326ed9a5694d98b9d47eb6e14c666f7ecc1178a220bbfcbb73999d509`，最新直接候选为11-26本地SQLite，均未验证为旧B5 MySQL备份。不以文件名证明一致性；2个288-byte 7z对应此前合成加密测试运行目录，未读取内部。1 PermissionError（Temp/LiveUpdateAPI）及2 reparse跳过保留为未检查，不提权、不改权限；已验收R3/R2归档排除。未逐路径对照旧9项原始报告，不宣称全盘/云穷尽，旧备份来源仍可补充；有效B5备份0，兼容性NOT_VALIDATED、恢复NOT_PERFORMED。报告 `Testing/Reports/RECOVERY_R1_PREFLIGHT_20261128_201243_a4cffaae.json` SHA256 `c4449203b21670643f76158b35f00b95015e22f89f8e5cdad4578b4b63cb23e2`（用户报告），新增证据待下一增量保存。未解压/导入/DB写入/Docker变更/删除/执行旧脚本/上传。
 - [x] RECOVERY-R1.0-DECISION（用户明确确认）：无其他已知B5备份位置，停止主动重复搜索，授权R1.1设计与预检；保留全部旧容器、卷、数据资产及历史证据。不是穷尽无备份证明，不授权新环境创建、导入、业务写入或删除。
 - [x] RECOVERY-R1.1-DESIGN：设计/只读预检限定PASS，最终阶段设计 [v1.1](docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md)，保留v1.0初稿。140/140冻结pin、9/9线性迁移及8/8依赖（16 exact+1 EOL）、14/14历史容器及98/98字段、3/3历史镜像、独立F 255.75GiB及7z pin均已核验。新epoch采用 `btwn-r1-<nonce>` 资源族，独立internal bridge及local named volume、无宿主端口、仅DB bootstrap；具体nonce在实施时生成并检查无冲突，先确认Docker数据盘容量、只读检查旧资源指纹。不得伪造旧B4 marker、放宽历史守卫或直接运行旧脚本；R1.3仍需独立迁移入口及0009 helper适配、实际权限/版本核验。R1.1 PASS不等于新库存在/运行或生产许可。
-- [ ] RECOVERY-R1.2-AUTH：待用户明确批准仅新epoch DB-only实施（新网络、卷、MySQL容器及空测试schema/管理员初始化；无API/proxy、无旧数据导入、无业务写入、无旧资源修改、无公开端口、无自动镜像下载）。密码仅本机安全存储，不进报告/Git；实施前验证名称冲突、Docker上下文及原始资源、存储容量，失败保留新资源及证据，不自动删卷或重试覆盖。
-- [ ] RECOVERY-R1.2：实施授权后创建并核验新DB独立身份、固定镜像、RW named volume /var/lib/mysql（无tmpfs）、独立内部网络、无宿主端口、健康状态、实际版本/字符集/排序/隔离/严格模式/FK及空业务schema；不执行Alembic或业务测试，不修改历史资源。R1.3迁移另行审核。
+- [x] RECOVERY-R1.2-AUTH：用户批准新epoch DB-only实施，禁止迁移、业务写入、修改旧资源。
+- [ ] RECOVERY-R1.2：已创建独立DB，C 15/15 PASS、D4取证、D5限定PASS；凭据整改和备份恢复待验收，正式门禁BLOCKED。
+  - [x] R1.2-A/D1/D2：A LIVE_PREFLIGHT FAIL；D1定位缺省Tmpfs字段（152/163 PASS、11组合FAIL、126单项PASS）；D2修正。无新资源。
+  - [x] R1.2-B rev02：首次密码输入校验FAIL无创建；第二次新网络/卷/容器创建，TCP readiness FAIL；保留资源，15/1/10。
+  - [x] R1.2-D3/C：Socket PASS，TCP1130；C15/15 PASS，MySQL8.0.46、utf8mb4/0900_bin、READ COMMITTED、strict mode、root localhost、0业务表；旧受检状态不变，重启/恢复未测。
+  - [x] R1.2-D4：7/7取证、3/3 labels、FK 1/1、8 warnings/0 errors；C67.89GiB（位置用户报告）、虚拟952.04GiB；创建前容量未查；Docker Env凭据偏差。
+  - [x] R1.2-D5：方案B用户确认；R1无密码负测FAIL，R2确认--no-login-paths不支持，修正后1045/using password NO PASS；F独立USB、Volume唯一引用；R3静态审查/bash -n通过，用户确认D5限定PASS；secret-free startup未实测。
+  - [x] D6.1-AUTH：用户批准独立备份/隔离恢复，不修改或停止源/旧库、不替换/轮换/迁移/业务写入。
+  - [x] D6.1.1–3：源身份/独占、F NTFS独立磁盘/容量/ACL实际写读、配置账户取证PASS。
+  - [!] D6.1-A-R1：20261128_220459_7cf5e0c0 BUSINESS_DATABASE_BACKUP FAIL exit7；business_database.sql 0B；5取证文件保留；SQL最终复核未执行，Docker清单不变。
+  - [x] D6.1-A-D1：DIAGNOSTIC_COMPLETE，mysqldump8.0.46，base help0、connect-timeout only7、original full7、corrected full0；根因确认，未连接DB/备份；36.69s，最后重复粘贴不计新执行。
+  - [ ] **D6.1-A-R2（明日首项）**：PREPARED/NOT_VERIFIED，先检查5个输出，有报告则读/部分产物则断点审查，不存在才执行七步修正版；去掉--connect-timeout，保留失败证据，核验源状态及文件、manifest和SHA。
+  - [ ] D6.1-B：已授权，待R2通过；隔离新卷/网络/容器、同镜像，实际恢复配置/业务schema/账户；不直接覆盖mysql系统表。
+  - [ ] D6.1-GATE：BLOCKED，实际独立恢复及源保护待通过。
+  - [ ] D6.2–D6.8：NOT_AUTHORIZED；容器替换/密码轮换另批，不双实例共享卷、不停历史资源。
+  - [ ] D7 / R1.2-GATE：BLOCKED；整改后安全回归及正式签核。
+  - [ ] R1.3–R1.7：NOT_AUTHORIZED；迁移、持久性、备份恢复、安全回归、新业务基线。
+  - [ ] 日终补齐：R1新增本机脚本/证据盘点和审核checkpoint、F增量备份及实际DB恢复；RA-001–036候选按RDC-STD-001/002/003核验/收录，禁止上传真实凭据/SQL。
 - [x] RECOVERY-R1.1-PREFLIGHT-R1（用户报告，执行完成但验收有缺项）：PREFLIGHT_READY_FOR_DESIGN_REVIEW，140/140冻结源码、prefilter pin及checkpoint PASS，8关键文件存在、9迁移文件（未执行），本地Linux Docker 29.9.3；旧容器仅2/6核验（B5 DB running、B4 DB exited，均tmpfs，无发布端口），四API/proxy RuntimeError未核验，不能判定已删除；MySQL固定镜像本地可用，其他镜像未核验，volume0/network9；F独立USB NTFS 255.75GiB、7z pin PASS。5.17s，报告 `Testing/Reports/RECOVERY_R1_1_PREFLIGHT_20261128_203351_c3414c7d.json` SHA256 `2b5a267605412aea384cb02ba6457e33857b570db5a25064888965bf16360ee7`（用户报告），新增证据待增量。无容器/卷/网络变更、DB查询/写入、旧脚本执行或源码修改。
 - [x] RECOVERY-R1.1-PREFLIGHT-DIAG（用户报告，诊断完成、容器详情缺项）：DIAGNOSTIC_COMPLETE，前报告及初筛pin PASS，14/14相关容器列举，6/6预期ID唯一匹配；B5三核心running，B4三核心exited，其他八保留。详细inspect仅3/14 PASS（三MySQL均tmpfs），11/14 RuntimeError未定位，不能判定容器丢失或镜像不存在；MySQL固定镜像可用，volume0/network9。9迁移原字节/AST/线性revision PASS，head 0009_g01_unlink_lifecycle；8依赖原pin PASS，7 exact + requirements-mysql仅EOL，合计16/17 exact、1 EOL、0内容差异；env及MySQL helper旧B4 guard存在。1.83s，报告 `Testing/Reports/RECOVERY_R1_1_DIAG_20261128_204125_9d8c48d1.json` SHA256 `83ca15e773d2415fcccfd86a45a457a014881716516aae9b905f4a3db9489799`（用户报告），待增量。无Docker变更/DB查询写入/迁移执行/源码修改。
 - [x] RECOVERY-R1.1-INSPECT-FIELDS（用户报告）：FIELD_INSPECTION_COMPLETE，14/14旧容器ID/name，98/98字段、0错误；3/3引用历史镜像本地可用（MySQL `sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b`、API `sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0`、proxy `sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3`），本地镜像共5；B5 API/DB/proxy running，B4三核心及其他8 exited；B5 proxy loopback7141→8080，B4历史配置7140，另历史18069；3个MySQL均tmpfs。B5 API有bind /app/app，镜像可用不等于最新源码已部署。原容器/卷/网络清单unchanged，5.51s。报告 `Testing/Reports/RECOVERY_R1_1_INSPECT_FIELDS_20261128_205012_a8b75ff2.json` SHA256 `01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8`（用户报告，待增量）。逐字段成功解决前组合查询失败，具体原始stderr未取得，根因未确定但非新DB-only实施阻塞。无Docker变更/exec/DB查询写入/镜像下载。
@@ -367,12 +383,16 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 
 恢复顺序（11-28 R1预检后修订）：旧B5 tmpfs已重初始化、0业务表 → R0资产保护限定PASS → R1-PREFLIGHT限定范围未发现有效旧B5备份 → 用户确认其他来源及新epoch设计授权 → 独立持久库及备份/恢复验收 → 必要真实业务回归、新E5D.6A基线 → 另行安排E5D.6B写入。旧证据与发布阻塞不变。
 
-- **最新交接（R0收尾）**：[BTWN_V1_0_Daily_Handover_2026-11-28_R0_Closeout.md](docs/BTWN_V1_0_Daily_Handover_2026-11-28_R0_Closeout.md)；2026-11-27原日终交接：[EOD](docs/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md)。11-28每日交接状态 INCOMPLETE（文件/Git保护PASS，数据库备份与恢复未执行）。
+- **最新交接**：[2026-11-28 EOD](docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)；[历史交接归档](archive/handover/README.md)。DAILY_CLOSEOUT INCOMPLETE；R0文件/Git限定PASS，R1备份R1 FAIL，R2及实际恢复未验收。
 
-- [原 TODO 逐字归档](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md) / [归档索引](archive/todolist/README.md) / [11-27 早期交接](docs/BTWN_V1_0_Daily_Handover_2026-11-27.md) / [11-26 交接](docs/BTWN_V1_0_Daily_Handover_2026-11-26.md) / [CJ-STD-001](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)。
+- [原 TODO 逐字归档](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md) / [归档索引](archive/todolist/README.md) / [11-27 早期交接](archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27.md) / [11-26 交接](archive/handover/BTWN_V1_0_Daily_Handover_2026-11-26.md) / [CJ-STD-001](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)。
 - README / 早期 handover 的日期与阶段为历史快照，最新状态以本主 TODO 为准；后续文档同步时统一日期与 gate。
 - 保存脚本至 Development/Patches 或 Testing/Scripts，执行证据至 Testing/Runs、Reports、Evidence；Downloads/Temp 非最终存储。旧失败及原始文件不可覆盖，敏感本地证据不进入 Git。
 - 日终本轮仅新增 EOD handover、更新主 TODO、旧版原文归档和索引；未修改应用代码、未合并 B5、未运行数据库/微信/API、未部署。跨对话部分证据未完全恢复，后续补录不能倒填 PASS。
-- 下一次恢复入口：RECOVERY-R1.2-AUTH，R1.1设计及预检限定PASS，等待用户批准新独立DB-only实施；不再重复既有检查。旧E5D.6A blocked、E5D.6B未授权。
+- 下一次恢复入口：D6.1-A-R2，先核查产物，不重复D1；E5D.6A BLOCKED、E5D.6B未授权，替换/轮换/迁移未授权。
 
-**当前：B5_2E5B_R2_PASS | E5C_DB_CORE_PASS | ACCESS_PREFLIGHT_R2_PASS | DEVICE_PREP_R5_PASS | AUTHENTICATED_A_B_CORE_GET_6_OF_6_PASS | EXTENDED_A_B_36_OF_36_PASS | FINAL_PRESERVATION_PASS | EVIDENCE_FREEZE_PASS | UI_FINAL_8_OF_8_USER_REPORTED_PASS | E5C_PASS_WITH_EXPLICIT_LIMITS | E5D_PRE_REBIND_BASELINE_PASS | E5D_REBIND_UI_10_OF_10_USER_REPORTED_PASS | E5D_POST_REBIND_DB_26_OF_27_FAIL | INVITE_DIRECTION_MISMATCH_CONFIRMED | USER_CONFIRMED_B_TO_A | POST_REBIND_DB_R2_27_OF_27_PASS | E5D_ACCESS_CONTRACT_PASS | E5D_DEVICE_PREP_PASS | E5D_AUTHENTICATED_AB_42_OF_42_RECORDED_PASS | E5D_POST_ACCESS_PRESERVATION_PASS | E5D_ACCESS_EVIDENCE_FREEZE_PASS | E5D_4_COMPLETE_WITH_RECORDED_LIMITS | E5D_5_MOCK_14_OF_14_PASS | E5D_5_PAGE_CACHE_AUDIT_6_OF_6_PASS | PROFILE_DIFF_CAPTURE_PASS | PROFILE_FRONTEND_SEMANTIC_REVIEW_PASS | FROZEN_LOGOUT_EXPECTED_USER_STATIC_CALL_PATH_PASS | E5D_5_PAGE_UI_16_OF_16_USER_REPORTED_PASS | E5D_5_DEVICE_STORAGE_2_OF_2_USER_REPORTED_PASS | E5D_5_PASS_WITH_EXPLICIT_LIMITS | E5D_6_PRE_CASE_BASELINE_FIRST_FAIL | INHERITED_R2_D5B_HOST_STAGE_FAIL_NO_DB_WITNESS | OWNERSHIP_DB_FAIL | TMPFS_REINITIALIZATION_CONFIRMED | PRIOR_VOLATILE_STATE_LOST | EMPTY_BUSINESS_SCHEMA_CONFIRMED | NO_VERIFIED_B5_BACKUP_IN_SCANNED_SCOPE | RECOVERY_R0_1_STORAGE_INVENTORY_PASS | RECOVERY_R0_2A_PREFLIGHT_COMPLETE | BACKUP_TARGET_F_AND_7ZIP_INSTALL_APPROVED | OTHER_B5_BACKUP_UNKNOWN | RECOVERY_R0_2B_HASH_AUDIT_PASS | RECOVERY_R0_2C_1_SCRIPTS_61_OF_61_PRESERVED | 7ZIP_INSTALL_PATH_FOUND | 7ZIP_ENCRYPTION_SMOKE_FIRST_FAIL | 7ZIP_ENCRYPTION_SMOKE_R2_PASS | R0_FULL_SNAPSHOT_FIRST_FAIL_REPARSE_POINT | R0_REPARSE_INVENTORY_PASS_ONE_INTERNAL_JUNCTION | R0_UNENCRYPTED_BACKUP_POLICY_APPROVED | R0_FULL_SNAPSHOT_R3_FILE_RESTORE_PASS | R0_2C_2A_PREFILTER_COMPLETE_202_OF_202_BACKUP_MATCH | R0_2C_2B_1_COMPARISON_COMPLETE_7_DIFFERENCES | R0_2C_2B_2A_REVIEW_PACKET_READY_7_OF_7 | R0_2C_2B_2B_SEVEN_SOURCE_STATIC_ARCHIVE_ONLY_APPROVED | R0_2C_2B_3A_SCRIPT_COMPARISON_COMPLETE_61_OF_61_NO_DIRECT_MATCH | R0_2C_2B_3B_BATCH_A_PACKET_READY_4_OF_4 | R0_2C_2B_3B_BATCH_A_STATIC_REVIEW_4_OF_4_LOCAL_ONLY_RECOMMENDED | R0_2C_2B_3B_BATCH_B1_PACKET_READY_5_OF_5 | R0_2C_2B_3B_BATCH_B1_STATIC_REVIEW_5_OF_5 | R0_MINIMAL_CHECKPOINT_SCOPE_USER_APPROVED_9_REVIEWED_52_NOT_REVIEWED_LOCAL_ONLY | R0_3A_LOCAL_CHECKPOINT_READY_68_OF_68_9_OF_9 | R0_3B_REMOTE_CHECKPOINT_PASS_9_OF_9_INDEPENDENT_SHA256 | R0_5_INCREMENTAL_FIRST_FAIL_INVALID_65_CHAR_7ZIP_PIN | R0_5_INCREMENTAL_R2_PASS_6_OF_6_OFFLINE_GIT_9_OF_9 | R0_ASSET_PROTECTION_PASS_WITH_EXPLICIT_LIMITS | DAILY_CLOSEOUT_INCOMPLETE_DB_NOT_BACKED_UP | R1_PREFLIGHT_COMPLETE_SCOPED_NO_VALIDATED_B5_BACKUP | R1_NEW_PERSISTENT_EPOCH_DESIGN_USER_APPROVED | R1_1_PREFLIGHT_REPORTED_SOURCE_140_OF_140_OLD_CONTAINERS_2_OF_6 | R1_1_DIAG_CONTAINER_IDS_6_OF_6_MIGRATIONS_9_OF_9_DEPS_8_OF_8 | R1_1_INSPECT_FIELDS_PASS_98_OF_98_IMAGES_3_OF_3 | R1_1_DESIGN_PREFLIGHT_PASS_WITH_LIMITS | R1_2_DB_ONLY_IMPLEMENTATION_AUTHORIZATION_PENDING | V1_NO_GO.**
+**当前：R0_ASSET_PROTECTION_PASS_WITH_EXPLICIT_LIMITS | R1_1_DESIGN_PREFLIGHT_PASS_WITH_LIMITS | R1_2_C_15_OF_15_PASS | D4_EVIDENCE_COLLECTED | D5_PASS_WITH_EXPLICIT_LIMITS | D6_1_A_R1_FAIL | D6_1_A_D1_UNSUPPORTED_CONNECT_TIMEOUT_CONFIRMED | D6_1_A_R2_PREPARED_NOT_VERIFIED | D6_1_RESTORE_NOT_EXECUTED | DAILY_CLOSEOUT_INCOMPLETE | R1_2_FORMAL_GATE_BLOCKED | E5D_6A_BLOCKED | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN | V1_NO_GO.**
+
+
+## 日终工作流规则（2026-11-28 用户确认）
+每日结束生成最新Handover，旧原文无损归档，保留跳转；先唯一主TODO再执行，逐步更新、新想法插入相应步骤、保留失败与验收范围；复用资产按RDC-STD-001/002/003收录，不降低CJ-STD-001 v1.2五项日终门禁。原主TODO：[本次前快照](archive/todolist/TODOLIST_2026-11-28_pre-R1-D6-1-EOD.md)。
