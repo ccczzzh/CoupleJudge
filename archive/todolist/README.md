@@ -102,3 +102,5 @@
 - 2026-11-28：[RECOVERY-R0.2A 归档预检更新前 TODO](./TODOLIST_2026-11-28_pre-recovery-r0-2a-preflight.md)，原 blob `5c040032228b617a4a10e51306aadaa92891954d`；本地两条变更待审阅，远端领先35（更新前），加密工具与备份目标待确认。
 
 - 2026-11-28：[备份设置确认前 TODO](./TODOLIST_2026-11-28_pre-recovery-backup-settings.md)，原 blob `828d5563fec483ea7f3c1903fe6603f27ef2b180`；用户确认 F: 和安装 7-Zip，其他旧数据库备份不确定，R0.2B 待报告。
+
+- 2026-11-28：[RECOVERY-R0.2B 增量核验更新前 TODO](./TODOLIST_2026-11-28_pre-recovery-r0-2b-hash-audit.md)，原 blob `0c39806bc209a054626feb2e1b576f0078fab6be`；49份B5脚本21匹配/28未匹配，待本地保全及内容审核，winget可用。
