@@ -124,3 +124,5 @@
 - 2026-11-28：[安全初筛完成前 TODO](./TODOLIST_2026-11-28_pre-recovery-security-prefilter-pass.md)，原 blob `0b5b47d27fe823d14021c49ac107d72974e4bff9`；202/202备份匹配、38重点审核，未授权上传。
 
 - 2026-11-28：[B5 候选源码对比完成前 TODO](./TODOLIST_2026-11-28_pre-recovery-baseline-comparison-pass.md)，原 blob `0967623bd33618cdf15d44ae31430ccd98dad59b`；140候选中133一致/仅换行、7差异，61脚本待审。
+
+- 2026-11-28：[七文件审阅包准备完成前 TODO](./TODOLIST_2026-11-28_pre-recovery-source-review-packet-ready.md)，原 blob `d9eb7f5729838869f563dfda309b8b0aa2e8e8ac`；7/7 pin，实际内容审核待完成。
