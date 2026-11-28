@@ -120,3 +120,5 @@
 - 2026-11-28：[不加密备份规范更新前 TODO](./TODOLIST_2026-11-28_pre-unencrypted-backup-policy.md)，原 blob `99b0df5c299005d4ed58789810df267cafd88691`；用户选择全部本地不加密，CJ-STD-001 v1.2，R3 实测待执行。
 
 - 2026-11-28：[完整不加密快照 R3 通过前 TODO](./TODOLIST_2026-11-28_pre-recovery-full-snapshot-r3-pass.md)，原 blob `abed971fa73278a290b3612fb8e95fddb4f3a131`；259377 文件恢复与源核验通过，数据库未备份，待内容审核/checkpoint。
+
+- 2026-11-28：[安全初筛完成前 TODO](./TODOLIST_2026-11-28_pre-recovery-security-prefilter-pass.md)，原 blob `0b5b47d27fe823d14021c49ac107d72974e4bff9`；202/202备份匹配、38重点审核，未授权上传。
