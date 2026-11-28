@@ -144,3 +144,5 @@
 - 2026-11-28：[本地checkpoint准备完成前 TODO](./TODOLIST_2026-11-28_pre-local-checkpoint-ready.md)，原 blob `42f212d9d47cba04798fd09b0ff18e6acc7b1e4f`；68/68原件、9/9回读，本地commit固定，远端待验证。
 
 - 2026-11-28：[远端checkpoint验收前 TODO](./TODOLIST_2026-11-28_pre-remote-checkpoint-verified.md)，原 blob `e0fcd19326fc1766b48fcb0350b8983ca5a05321`；远端独立9/9字节指纹核验PASS，增量备份待完成。
+
+- 2026-11-28：[增量备份首次失败前 TODO](./TODOLIST_2026-11-28_pre-incremental-first-fail.md)，原 blob `344beb17aefbb728b1b8c6f6a3a14cca0fb9a73d`；7-Zip校验值拼写错误，未开始备份，R2待执行。
