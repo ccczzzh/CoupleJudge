@@ -112,3 +112,5 @@
 - 2026-11-28：[7-Zip 合成加密首次失败更新前 TODO](./TODOLIST_2026-11-28_pre-recovery-7zip-smoke-fail.md)，原 blob `be57e2bdc80a9c6df8ee6ee06c097e6f21a7f721`；创建成功，错误密码阶段提前中止，R2 待验证。
 
 - 2026-11-28：[7-Zip 合成加密 R2 通过前 TODO](./TODOLIST_2026-11-28_pre-recovery-7zip-smoke-r2-pass.md)，原 blob `bbd6728f01bf7a92d9a45728ad59c2b163fc56e3`；合成恢复通过，优先独立加密资产快照，再内容审核与 checkpoint。
+
+- 2026-11-28：[完整加密快照首次重解析点失败前 TODO](./TODOLIST_2026-11-28_pre-recovery-full-snapshot-reparse-fail.md)，原 blob `3d87dabe0818ca089cfb58b27597d1826147a841`；源清单安全拦截，归档尚未开始，待只读核对链接。
