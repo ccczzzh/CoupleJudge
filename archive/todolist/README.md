@@ -154,3 +154,5 @@
 - 2026-11-28：[R1设计授权前 TODO](./TODOLIST_2026-11-28_pre-r1-design-authorized.md)，原 blob `c249d670a9fc26d1ced30eca988da71cf4f5ab1c`；用户授权设计/预检，旧B4迁移保护需独立适配，实施未授权。
 
 - 2026-11-28：[R1.1预检审核前 TODO](./TODOLIST_2026-11-28_pre-r1-1-preflight-review.md)，原 blob `659539aa91374d4169b3908e65e40c7caeb9434c`；140源码PASS，旧容器2/6，迁移helper与容器诊断待完成。
+
+- 2026-11-28：[R1.1诊断结果记录前 TODO](./TODOLIST_2026-11-28_pre-r1-1-diag-result.md)，原 blob `33a3f61e82f0ca6ac49a5d8607b3b49da6f50c00`；旧ID6/6、迁移链9/9及依赖8/8通过，容器详情待分字段检查。
