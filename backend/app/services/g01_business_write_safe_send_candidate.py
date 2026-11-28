@@ -15,7 +15,7 @@ from app.api import decisions, decision_constraints, decision_invitations, outco
 from app.services.couple_business_write import response_capture
 from app.services.couple_access import G01MembershipConflict, G01RelationshipUnavailable
 from app.services.g01_mysql_read_scope_v1 import mysql_current_read_scope
-from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send
+from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send, expected_user_header, expected_actor_matches
 
 # Exact allowlist; keep all other writes closed until separately protected.
 CREATE = (decisions.create_decision, decisions.DecisionCreate, 201)
@@ -78,11 +78,11 @@ class BusinessWriteSafeSend:
         except HTTPException as exc:
             if started:raise
             return 404
-    def _forward(self,digest,route,payload,send,abort):
+    def _forward(self,digest,route,payload,send,abort,expected=()):
         with self.factory() as lookup:
             if not isinstance(lookup,Session) or lookup.get_bind().dialect.name!='mysql':return 503
             actor=lookup.scalar(select(AuthSession.user_id).where(AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()))
-        if not isinstance(actor,UUID):return 401
+        if not expected_actor_matches(actor,expected):return 401
         if abort.is_set():raise asyncio.CancelledError()
         captured=[]
         def capture(db,actual_actor,current):
@@ -125,7 +125,7 @@ class BusinessWriteSafeSend:
         try:payload=parse_payload(bytes(raw),route[0][1])
         except (ValueError,UnicodeError,RecursionError,ValidationError):return await deny(422)
         abort=asyncio.Event()
-        async def worker():return await to_thread.run_sync(self._forward,digest,route,payload,send,abort,abandon_on_cancel=False)
+        async def worker():return await to_thread.run_sync(self._forward,digest,route,payload,send,abort,expected_user_header(scope),abandon_on_cancel=False)
         task=asyncio.create_task(worker())
         try:denial=await asyncio.shield(task)
         except asyncio.CancelledError:

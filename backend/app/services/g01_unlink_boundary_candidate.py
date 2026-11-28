@@ -14,7 +14,7 @@ from app.services.couple_linking import _eligible
 from app.services.g01_mysql_read_scope_v1 import mysql_current_read_scope
 from app.services.g01_account_invite_boundary_candidate import AccountInviteBoundary, credential
 from app.services.g01_business_write_safe_send_candidate import parse_payload, ID
-from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now
+from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, expected_user_header, expected_actor_matches
 
 from app.services.g01_relationship_headers_candidate import relation_headers
 
@@ -54,11 +54,11 @@ class UnlinkBoundary(AccountInviteBoundary):
             except ValueError:return 404
             if user.is_couple_linked is not False:return 404
             self._send(result,200,send,abort,headers={'Cache-Control':'no-store','X-CJ-Relationship-Status':'unbound'})
-    def _unlink(self,route,digest,token,key,payload,send,abort):
+    def _unlink(self,route,digest,token,key,payload,send,abort,expected=()):
         with self.factory() as db:
             if db.get_bind().dialect.name!='mysql':return 503
             actor=db.scalar(select(AuthSession.user_id).where(AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()))
-        if not isinstance(actor,UUID):return 401
+        if not expected_actor_matches(actor,expected):return 401
         if abort.is_set():return 503
         mode,model,status,rid=route
         terminal=mode=='exit' or (mode=='respond' and payload.action=='accept')
@@ -104,7 +104,7 @@ class UnlinkBoundary(AccountInviteBoundary):
         try:payload=parse_payload(bytes(raw),route[1])
         except (ValueError,UnicodeError,RecursionError,ValidationError):return await deny(422)
         abort=asyncio.Event()
-        async def worker():return await to_thread.run_sync(self._unlink,route,digest,token,key,payload,send,abort,abandon_on_cancel=False)
+        async def worker():return await to_thread.run_sync(self._unlink,route,digest,token,key,payload,send,abort,expected_user_header(scope),abandon_on_cancel=False)
         task=asyncio.create_task(worker())
         try:denial=await asyncio.shield(task)
         except asyncio.CancelledError:

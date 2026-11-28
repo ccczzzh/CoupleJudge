@@ -153,6 +153,8 @@ function Profile({ guard }: PrivacyPageProps) {
       cancelText: '取消'
     }))
     if (!confirmation.confirm || logoutLock.current) return
+    const confirmedSession = getAuthSession()
+    if (!confirmedSession || confirmedSession.userId !== session.userId || confirmedSession.accessToken !== session.accessToken) throw new Error('登录状态已变化，请重新操作')
 
     logoutLock.current = true
     setLoggingOut(true)
@@ -163,7 +165,7 @@ function Profile({ guard }: PrivacyPageProps) {
       const response = await guard.run(() => Taro.request({
         url: `${API_BASE_URL}/api/v1/auth/logout`,
         method: 'POST',
-        header: { Authorization: `Bearer ${session.accessToken}` }
+        header: { Authorization: `Bearer ${session.accessToken}`, 'X-CJ-Expected-User-Id': session.userId }
       }))
 
       // 204：服务端已撤销该会话；401：原令牌已不可用。
@@ -173,7 +175,7 @@ function Profile({ guard }: PrivacyPageProps) {
 
       // 防止清掉并发操作中新生成的其他会话。
       const current = getAuthSession()
-      if (current && current.accessToken === session.accessToken) {
+      if (current && current.userId === session.userId && current.accessToken === session.accessToken) {
         clearAuthSession()
       }
 

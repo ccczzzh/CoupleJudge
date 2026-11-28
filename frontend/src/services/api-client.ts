@@ -33,7 +33,9 @@ async function sessionForRequest(method: ApiMethod): Promise<AuthSession> {
 async function send<T>(path: string, method: ApiMethod, session: AuthSession, data?: ApiData, options?: Options): Promise<Wire<T>> {
   const key = options?.idempotencyKey
   if (key !== undefined && !/^[A-Za-z0-9_-]{16,128}$/.test(key)) throw new Error('操作编号无效')
-  const header: Record<string,string> = {'content-type':'application/json', Authorization:`Bearer ${session.accessToken}`}
+  if (!currentSession(session)) throw stale()
+  const header: Record<string,string> = {'content-type':'application/json', Authorization:`Bearer ${session.accessToken}`, 'X-CJ-Expected-User-Id':session.userId}
+  if (path === ME && method === 'GET') header['X-CJ-Relationship-Probe'] = '1'
   if (key !== undefined) header['Idempotency-Key'] = key
   try {
     const response = await Taro.request<T>({url:`${API_BASE_URL}${path}`, method, header, ...(data !== undefined ? {data} : {})})
@@ -76,14 +78,17 @@ async function probe(session: AuthSession): Promise<ProbeResult> {
       requireCurrent(session, initial)
       let relation: Relation | null = null
       let me: unknown = null
-      if (r.statusCode === 404 && noRelationMetadata(r.header)) {
+      if (r.statusCode === 204) {
+        if (!unboundHeader(r.header)) throw stale()
+      } else if (r.statusCode === 404 && noRelationMetadata(r.header)) {
         const pending = await send<unknown>(UNLINK+'/requests/pending','GET',session)
         requireCurrent(session,initial)
-        if (!(pending.statusCode === 404 && noRelationMetadata(pending.header))) {
-          check(pending,session)
-          relation = readRelation(pending.header)
-          if (relation.status !== 'paused') throw stale()
-        }
+        // Two generic denials do not prove absence. B5 requires the explicit
+        // authenticated unbound receipt; legacy server failure stays closed.
+        if (pending.statusCode === 404) throw stale()
+        check(pending,session)
+        relation = readRelation(pending.header)
+        if (relation.status !== 'paused') throw stale()
       } else {
         me = check(r,session)
         relation = readRelation(r.header)

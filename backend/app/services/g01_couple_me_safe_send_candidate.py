@@ -8,15 +8,32 @@ import time
 from datetime import datetime, timezone
 from uuid import UUID
 from anyio import CancelScope, fail_after, from_thread, to_thread
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi import HTTPException
 from app.services.g01_private_get_registry_candidate import route_for, query_for, dto_for
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from app.models import AuthSession
+from app.models import AuthSession, User
+from app.services.couple_linking import _eligible
 from app.schemas.couples import CoupleResult
 from app.services.couple_access import G01MembershipConflict, G01RelationshipUnavailable
 from app.services.g01_mysql_read_scope_v1 import mysql_current_read_scope
+
+
+def expected_user_header(scope):
+    """Optional B4-compatible client consistency hint; never an identity source."""
+    return tuple(v for k, v in scope.get('headers', [])
+                 if k.lower() == b'x-cj-expected-user-id')
+
+
+def expected_actor_matches(actor, expected=()):
+    # Bearer resolution remains authoritative. Duplicate or malformed hints fail closed.
+    return isinstance(actor, UUID) and (not expected or (
+        len(expected) == 1 and expected[0] == str(actor).encode('ascii')))
+
+
+def probe_header(scope):
+    return tuple(v for k,v in scope.get('headers',[]) if k.lower()==b'x-cj-relationship-probe')
 
 
 def digest_bearer(scope):
@@ -72,7 +89,35 @@ class CoupleMeSafeSendCandidate:
         self.factory = session_factory
         self.window = float(send_window_seconds)
 
-    def _forward(self, digest, send, abort, route, query):
+    def _deliver_unbound(self, actor, digest, send, abort):
+        # New contract only for the authenticated actor's own /me. Lock the
+        # same user row as F02 writers; recheck credentials and actual absence.
+        # A stale discovery result, paused relation or conflict is not unbound.
+        with self.factory() as db, db.begin():
+            if db.get_bind().dialect.name != 'mysql':
+                return 503
+            user = db.scalar(select(User.user_id).where(User.user_id == actor).with_for_update(read=True))
+            if user is None:
+                return 401
+            credential = db.scalar(select(AuthSession.session_id).where(AuthSession.user_id == actor, AuthSession.token_hash == digest, AuthSession.revoked_at.is_(None), AuthSession.expires_at > now()).with_for_update(read=True))
+            if credential is None:
+                return 401
+            try:
+                eligible = _eligible(db, actor)
+            except ValueError:
+                return 404
+            if eligible.is_couple_linked is not False:
+                return 404
+            response = Response(status_code=204, headers={'Cache-Control':'no-store','X-CJ-Relationship-Status':'unbound'})
+            deadline = time.monotonic() + self.window
+            for frame in ({'type':'http.response.start','status':204,'headers':response.raw_headers}, {'type':'http.response.body','body':b'','more_body':False}):
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError('Send window expired')
+                from_thread.run(managed_send, send, frame, abort, remaining)
+        return None
+
+    def _forward(self, digest, send, abort, route, query, expected=(), probe_v1=False):
         started = False
         try:
             with self.factory() as lookup:
@@ -80,7 +125,7 @@ class CoupleMeSafeSendCandidate:
                     return 503
                 actor = lookup.scalar(select(AuthSession.user_id).where(
                     AuthSession.token_hash == digest, AuthSession.revoked_at.is_(None), AuthSession.expires_at > now()))
-            if not isinstance(actor, UUID):
+            if not expected_actor_matches(actor, expected):
                 return 401
             with self.factory() as db:
                 with mysql_current_read_scope(db, actor, allow_paused=(route[0]=='unlink_pending')) as current:
@@ -107,9 +152,15 @@ class CoupleMeSafeSendCandidate:
                         started = True
                         from_thread.run(managed_send, send, frame, abort, remaining)
             return None
-        except (G01MembershipConflict, G01RelationshipUnavailable):
+        except G01MembershipConflict:
             if started:
                 raise
+            return 404
+        except G01RelationshipUnavailable:
+            if started:
+                raise
+            if probe_v1 and route[0] == 'me':
+                return self._deliver_unbound(actor, digest, send, abort)
             return 404
 
         except HTTPException as exc:
@@ -125,6 +176,9 @@ class CoupleMeSafeSendCandidate:
         route = route_for(scope)
         if route is None:
             return await deny(404)
+        probe = probe_header(scope)
+        if probe and (route[0] != 'me' or probe != (b'1',)):
+            return await deny(400)
         digest = digest_bearer(scope)
         if digest is None:
             return await deny(401)
@@ -132,7 +186,7 @@ class CoupleMeSafeSendCandidate:
         except HTTPException as exc:return await deny(exc.status_code)
         abort = asyncio.Event()
         async def worker():
-            return await to_thread.run_sync(self._forward, digest, send, abort, route, query, abandon_on_cancel=False)
+            return await to_thread.run_sync(self._forward, digest, send, abort, route, query, expected_user_header(scope), probe == (b'1',), abandon_on_cancel=False)
         task = asyncio.create_task(worker())
         try:
             denial = await asyncio.shield(task)

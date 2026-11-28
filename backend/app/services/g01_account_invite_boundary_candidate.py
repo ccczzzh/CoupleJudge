@@ -12,7 +12,7 @@ from app.api import auth, couples
 from app.models import AuthSession, User, CoupleInvite
 from app.services.couple_linking import _eligible
 from app.services.g01_business_write_safe_send_candidate import BusinessWriteSafeSend, parse_payload
-from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send
+from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send, expected_user_header, expected_actor_matches
 
 ROUTES={
  '/api/v1/auth/wechat/login':('login',auth.WechatLoginInput,200),
@@ -54,7 +54,7 @@ class AccountInviteBoundary:
             inv=db.scalar(select(CoupleInvite.invite_id).where(CoupleInvite.inviter_user_id==actor,CoupleInvite.code_hash==sha256(result.code.encode('ascii')).hexdigest(),CoupleInvite.status=='pending',CoupleInvite.expires_at>now()).with_for_update(read=True))
             if inv is None:return 404
             self._send(result,201,send,abort,headers={'Cache-Control':'no-store','X-CJ-Relationship-Status':'unbound'})
-    def _forward(self,route,digest,payload,send,abort):
+    def _forward(self,route,digest,payload,send,abort,expected=()):
         mode,model,status=route
         with self.factory() as db:
             if db.get_bind().dialect.name!='mysql':return 503
@@ -68,7 +68,7 @@ class AccountInviteBoundary:
                     self._send(result,status,send,abort)
                 return None
             actor=db.scalar(select(AuthSession.user_id).where(AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()))
-        if not isinstance(actor,UUID):return 401
+        if not expected_actor_matches(actor,expected):return 401
         if mode=='logout':
             with self.factory() as db,db.begin():
                 updated=db.execute(update(AuthSession).where(AuthSession.user_id==actor,AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()).values(revoked_at=now()))
@@ -99,7 +99,7 @@ class AccountInviteBoundary:
         digest=digest_bearer(scope)
         if route[0]!='login' and digest is None:return await deny(401)
         if scope.get('query_string',b''):return await deny(422)
-        if route[0]=='login' and any(k.lower()==b'authorization' for k,v in scope.get('headers',[])):return await deny(400)
+        if route[0]=='login' and (expected_user_header(scope) or any(k.lower()==b'authorization' for k,v in scope.get('headers',[]))):return await deny(400)
         raw=bytearray();types=[v for k,v in scope.get('headers',[]) if k.lower()==b'content-type']
         if len(types)>1:return await deny(415)
         while True:
@@ -113,7 +113,7 @@ class AccountInviteBoundary:
         try:payload=parse_payload(bytes(raw),route[1])
         except (ValueError,UnicodeError,RecursionError,ValidationError):return await deny(422)
         abort=asyncio.Event()
-        async def worker():return await to_thread.run_sync(self._forward,route,digest,payload,send,abort,abandon_on_cancel=False)
+        async def worker():return await to_thread.run_sync(self._forward,route,digest,payload,send,abort,expected_user_header(scope),abandon_on_cancel=False)
         task=asyncio.create_task(worker())
         try:denial=await asyncio.shield(task)
         except asyncio.CancelledError:
