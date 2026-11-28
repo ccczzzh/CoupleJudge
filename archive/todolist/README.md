@@ -130,3 +130,5 @@
 - 2026-11-28：[七核心源码静态审核前 TODO](./TODOLIST_2026-11-28_pre-recovery-seven-source-review.md)，原 blob `80d54eb04a70bcd73357c624b2463cbdd916fa96`；七文件原始指纹匹配、仅 checkpoint 准入、61脚本待审。
 
 - 2026-11-28：[61脚本对比完成前 TODO](./TODOLIST_2026-11-28_pre-recovery-script-comparison-complete.md)，原 blob `aef4e990744c69f3acef11ceb80d7f808ff6c50b`；61/61指纹一致，固定main树无直接匹配，内容审核待完成。
+
+- 2026-11-28：[第一批测试脚本审阅包准备前 TODO](./TODOLIST_2026-11-28_pre-recovery-script-batch-a-packet-ready.md)，原 blob `d6faf6fc7042c8e3c8090b60c41b44b5a8523a8a`；4/4 pin，实际内容审核待完成。
