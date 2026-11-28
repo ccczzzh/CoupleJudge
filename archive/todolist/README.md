@@ -146,3 +146,5 @@
 - 2026-11-28：[远端checkpoint验收前 TODO](./TODOLIST_2026-11-28_pre-remote-checkpoint-verified.md)，原 blob `e0fcd19326fc1766b48fcb0350b8983ca5a05321`；远端独立9/9字节指纹核验PASS，增量备份待完成。
 
 - 2026-11-28：[增量备份首次失败前 TODO](./TODOLIST_2026-11-28_pre-incremental-first-fail.md)，原 blob `344beb17aefbb728b1b8c6f6a3a14cca0fb9a73d`；7-Zip校验值拼写错误，未开始备份，R2待执行。
+
+- 2026-11-28：[R0资产保护收尾前 TODO](./TODOLIST_2026-11-28_pre-recovery-r0-asset-closeout.md)，原 blob `11b6c3b1675743ca167bc56b0a582d6de5294588`；增量文件/Git实际恢复PASS，限定R0签核，数据库待处理。
