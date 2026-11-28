@@ -94,3 +94,5 @@
 - 2026-11-28：[E5D tmpfs 风险更新前 TODO](./TODOLIST_2026-11-28_pre-E5D-tmpfs-risk.md)，原 blob `f84ab6480c3ef86affe1697715832b45c005589b`；Ownership db 失败，原 harness 要求 tmpfs，待只读核实实际数据与备份。
 
 - 2026-11-28：[E5D tmpfs 重新初始化确认前 TODO](./TODOLIST_2026-11-28_pre-E5D-tmpfs-reinit-confirmed.md)，原 blob `42f8a6fb09c55643a37684fa5420618c6ffab076`；原运行状态丢失，独立备份可恢复性待查。
+
+- 2026-11-28：[E5D 空数据库确认前 TODO](./TODOLIST_2026-11-28_pre-E5D-empty-db-confirmed.md)，原 blob `f0ea55b19c4e036d4540452a5cf46f2813c8db70`；0 非系统表，进入 RECOVERY-R0，旧备份可用性未证实。
