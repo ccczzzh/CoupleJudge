@@ -164,3 +164,5 @@
 - 2026-11-30：[Lessons Learned 台账建立前 TODO](./TODOLIST_2026-11-30_pre-lessons-learned.md)，原 blob `181780e61b626acc1af8ce67de9dd16ea581ff20`；原文完整保留。
 
 - 2026-11-30：[04A.1-D2结果登记前TODO](./TODOLIST_2026-11-30_pre-resume-04A1-D2-result.md)，原 blob `e8b1430ebc66d6acf836f75a01e74f30db6929bd`；原文保留。
+
+- 2026-11-30：[04A.1-D3结果登记前TODO](./TODOLIST_2026-11-30_pre-resume-04A1-D3-result.md)，原 blob `f5647dea9074f3f495d17a54670aa8a40ab5d191`；原文保留。

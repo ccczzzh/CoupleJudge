@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 1.1  
+**Version:** 1.2  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -52,7 +52,7 @@
 | [CJ-LL-011](#cj-ll-011) | 2026-11-30 | PortBindings 空对象布尔误判 | RESOLVED_SCOPED |
 | [CJ-LL-012](#cj-ll-012) | 2026-11-30 | Config.Cmd JSON 数组被包装成嵌套数组 | RESOLVED_SCOPED |
 | [CJ-LL-013](#cj-ll-013) | 2026-11-30 | 容器 ownership label 读取命令失败 | RESOLVED_SCOPED |
-| [CJ-LL-014](#cj-ll-014) | 2026-11-30 | D2 最终资源一致性校验失败 | OPEN — 当前阻塞 |
+| [CJ-LL-014](#cj-ll-014) | 2026-11-30 | D2 最终资源一致性校验失败 | NOT_REPRODUCED — 根因仍开放 |
 
 ## 3. Detailed records / 详细记录
 
@@ -194,7 +194,7 @@
 - **Retest boundary / current status:** RESOLVED_SCOPED（仅标签读取与匹配）；D2 整体在 FINAL_INVENTORY 失败，见 CJ-LL-014。RA-050 JSON 标签读取、RA-051 脱敏命令错误分类有项目范围证据；RA-049 引号兼容性根因仍未证实，均未独立通用审核或上传。
 
 <a id="cj-ll-014"></a>
-### CJ-LL-014 — 最终资源一致性检查失败（当前）
+### CJ-LL-014 — 最终资源一致性检查失败
 
 - **Detected / stage:** 2026-11-30, RECOVERY_R1_2_D6_1_RESUME_04A_1_D2，console-only，无独立 run ID；37.96s。
 - **Observed:** STATUS=FAIL_STOPPED，FINAL_STAGE=FINAL_INVENTORY，FAILURE=Final resource verification failed. FINAL_INVENTORY=CHANGED。源 guard 最初 PASS；脚本报告未创建/启动/停止/重启容器，未创建卷/网、未删除资源、未拉镜像、未读源卷或执行数据库查询/写入。
@@ -203,7 +203,11 @@
 - **Next diagnostic:** RESUME-04A.1-D3（只读）：固定历史报告 pin、精确容器 ID 集合、卷名、网络数量/固定 ID、固定镜像与源停止状态；分别抓取当前前后快照，比较容器、卷、网、镜像集合及源状态，记录数量、差异与各分项结果；对比原 JSON 断言及语义集合断言，含正负向 fixture。必要时诊断真实差异，不降低断言。D3 当前稳定也不能倒推 D2 原快照未变。
 - **Fix:** NOT_EXECUTED / diagnostic prepared. **Root cause:** UNKNOWN. **Retest:** PENDING.
 - **Prevention candidates:** RA-052 分项资源快照差异比较；RA-053 复合断言失败证据拆分。必须保留真实前后快照或脱敏差异，区分比较异常与真实变化；公共库未独立审核/上传。
-- **Status:** OPEN. 04A.1-GATE PENDING_REVIEW，04A.2–04A.4、04B 未授权，D6.1 BLOCKED，V1_NO_GO.
+- **D2 status (historical):** OPEN. 04A.1-GATE PENDING_REVIEW，04A.2–04A.4、04B 未授权，D6.1 BLOCKED，V1_NO_GO.
+- **2026-11-30 D3 retest:** 用户提交 RECOVERY_R1_2_D6_1_RESUME_04A_1_D3 console report，3.54s，DIAGNOSTIC_COMPLETE / COMPLETE，FAILURE=null。7/7 comparator fixtures PASS（identical/reordered/removed/added/empty/state changed/replaced）；历史报告 pin PASS；初始/最终基线 PASS。容器15→15（15/15固定ID、0运行）、卷1→1（固定卷名）、网络10→10（固定目标网络存在）、镜像5→5（固定源镜像存在），四类集合各0 added/removed、MATCH=true。源状态前后均 exited|0|false|2026-11-28T21:16:08.87744749Z|2026-11-28T22:54:22.491258758Z；ORIGINAL_JSON_MATCH、SEMANTIC_RESOURCE_MATCH、SOURCE_STATE_MATCH 均 true。
+- **Implemented improvement:** 独立分项比较容器及状态、卷、网、镜像和源运行状态，保留原JSON比较作为诊断对照；7项 fixture 与本次实测通过。RA-052/053 项目范围通过，独立通用验收/公共库上传未完成。
+- **Current diagnosis:** CURRENT_BASELINE_STABLE_D2_FAILURE_NOT_REPRODUCED。D2 原始前后快照不可用，D2_HISTORICAL_FAILURE_REVERSED=NO，D2_EXACT_ROOT_CAUSE_VERIFIED=NO。不认定 D2 为误报，不宣称历史失败已修复，不声称全部历史网络/镜像ID已独立核对；D3 只证明当前受检范围稳定。
+- **Current status:** NOT_REPRODUCED，根因仍开放；下一项 04A.1-GATE 限定签核，建议 owner 明确接受 D2 历史根因未查明及当前新基线。物理备份实施、隔离恢复和原库启动仍需授权；源文件内容、TAR 运行、实际尺寸、完整恢复未验证。D6.1 BLOCKED，V1_NO_GO.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -217,7 +221,7 @@
 | P-06 持久存储、独立备份与实际恢复 | 001, 007, 010 | 门禁开放，不因设计关闭 |
 | P-07 正负向认证与实际协议匹配 | 005, 006, 008 | 指定测试实测；完整通用验收待做 |
 
-| P-08 分项资源快照及复合断言差异证据 | 014 | Candidate；D3 待实测 |
+| P-08 分项资源快照及复合断言差异证据 | 014 | D3 7/7 fixture + 当前资源实测通过；历史D2根因开放，通用收录待审 |
 
 以上仅为防复发规则及公共资产候选，不表示已修改 RDC-STD-003 或已提交公共资产库。
 
@@ -247,3 +251,4 @@
 |---|---|---|
 | 2026-11-30 | 1.0 | 按用户明确要求在 main 建立唯一错误与 Lessons Learned 台账；初始回填 13 条近期问题，最新 CJ-LL-013 OPEN；修复证据与整体阶段门禁区分。 |
 | 2026-11-30 | 1.1 | D2 原标签命令 exit64/GO_TEMPLATE_ERROR 复现，JSON 替代 3/3 PASS；CJ-LL-013 限定解决。新增 CJ-LL-014 最终资源校验失败，真实差异或误报未确认；D3 待诊断。 |
+| 2026-11-30 | 1.2 | D3 分项比较自测7/7、当前资源稳定、原JSON及语义比较均PASS；CJ-LL-014 NOT_REPRODUCED，保留D2历史FAIL，根因开放；限定设计签核待owner确认。 |
