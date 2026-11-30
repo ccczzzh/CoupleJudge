@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 2.5  
+**Version:** 2.6  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -61,6 +61,7 @@
 | [CJ-LL-018](#cj-ll-018) | 2026-11-30 | D3历史Docker network事件查询超时 | OPEN — 事件证据缺失 |
 | [CJ-LL-019](#cj-ll-019) | 2026-11-30 | D4 本地基线登记库文件缺失 | RESOLVED_SCOPED |
 | [CJ-LL-020](#cj-ll-020) | 2026-11-30 | D4-D1 MOUNTS_SAFE 挂载检查失败 | RESOLVED_SCOPED |
+| [CJ-LL-021](#cj-ll-021) | 2026-11-30 | D4-R3登记库镜像状态与读取合同不一致 | DIAGNOSED / FIX_PREPARED |
 
 ## 3. Detailed records / 详细记录
 
@@ -328,6 +329,16 @@
 - **Prevention gap:** CJ-LL-012 had already established explicit JSON array normalization; D4-D1 did not consistently reuse it. For future Docker arrays, require validated parser + actual shape/negative fixtures; do not repeat unverified pipeline patterns. RA-065 project-scoped positive and ten fixture checks passed, independent generic acceptance pending. Command-record label in D4-D2 is generic '--context' for Docker queries; this limits per-command attribution, not the observed mount results. Fix future runner labels to explicit command IDs, link to CJ-LL-014/P-05 evidence controls; initial Git rev-parse128 followed by verified fetch/lookup is an expected cache-miss branch, not a failed gate.
 - **Current status:** RESOLVED_SCOPED. Original D4-D1 FAIL retained. Combined 19 other prior checks + corrected mount check support scoped metadata evidence, not a single simultaneous full prestart gate. New helper stays created, network policy remains pending owner approval, runtime TMPFS and 23-tool tests not executed.
 
+<a id="cj-ll-021"></a>
+### CJ-LL-021 — D4-R3 registry record status contract mismatch
+
+- **Observed:** 2026-11-30, RECOVERY_R1_2_RESUME_04A_2_A_D4_R3, FAIL_STOPPED, REGISTRY_VERIFICATION, Invalid registry record: HISTORICAL_API_IMAGE, elapsed 1.77s. Registry V1.6 blob 0ae0099095ce3c9b055e2f38a8eb4c025bf4dd94 integrity PASS. Initial Git lookup exit128 followed by successful fetch/lookup/extract (expected cache-miss branch). No Docker commands, no inventory snapshots, no helper start/create/removal, no source volume read/write or DB operation. No actual resource consistency or dependency result.
+- **Confirmed cause:** the V1.6 owner-approved exact five-image set includes HISTORICAL_API_IMAGE and HISTORICAL_PROXY_IMAGE, but both remained HISTORICAL_REFERENCE; Record-Value requires REFERENCE_CURRENT_RECHECK_REQUIRED. All 21 distinct keys required by D4-R3 audited against actual pinned registry: 19 pass, 2 fail status; types and formats match. Second would fail if only first corrected. Assistant omitted a full consumer-contract review when preparing V1.6.
+- **Fix prepared:** registry V1.7 updates those two statuses exclusively for the already approved D4-R3 exact image inventory comparison, retains prior status, source and explicit scope; neither image may be started/pulled, no identity or general authorization change. Preserve V1.6 exact archive. Add D4-R3 key/type/status contract, static 21/21 pass, unique 5 images and 10 networks. Update original runner commit/blob/version/lesson metadata only, retain all runtime safety checks and approved existing helper. Do not bypass Record-Value or change any resource ID to pass. 
+- **Prevention:** before delivery of every registry-dependent runner, validate its entire consumer-key/type/status/format/scope contract against exact published JSON; aggregate all failures, verify cardinalities/uniqueness and approved group membership, test negative missing/wrong type/status/format cases. RA-066 candidate registry consumer contract validation. Static check is not Windows runtime retest.
+- **Retest:** NOT_EXECUTED; Windows registry read and full D4-R3 guard/probe pending. CJ-LL-019 file acquisition remains resolved scoped; CJ-LL-015/018 open, CJ-LL-017 pending. No automatic retry after helper start.
+- **Status:** DIAGNOSED / FIX_PREPARED.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -388,3 +399,4 @@
 | 2026-11-30 | 2.3 | D4-D1确认第三代默认bridge且最终资源不变，新增CJ-LL-020挂载检查失败；基线V1.4补证据与两镜像ID，执行仍阻塞。 |
 | 2026-11-30 | 2.4 | D4-D2确认Mount空数组误判并修复，CJ-LL-020限定解决；基线V1.5补证据，网络策略仍待owner批准，工具未运行。 |
 | 2026-11-30 | 2.5 | owner批准第三代bridge及D4-R3专用限定策略，基线V1.6；不关闭015/018，不代表运行验收。 |
+| 2026-11-30 | 2.6 | 新增CJ-LL-021，V1.6两镜像状态遗漏；V1.7限定纠正，21项静态合同通过，实际重试待执行。 |

@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.6",
+  "version": "1.7",
   "updated": "2026-11-30",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -1086,7 +1086,7 @@
     "HISTORICAL_API_IMAGE": {
       "type": "IMAGE_ID",
       "value": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
-      "status": "HISTORICAL_REFERENCE",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "object": "HISTORICAL_API_IMAGE",
       "source_refs": [
         {
@@ -1098,12 +1098,22 @@
           "line": 10
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "prior_status": "HISTORICAL_REFERENCE",
+      "approval": {
+        "date": "2026-11-30",
+        "authority": "Explicit owner authorization in current conversation",
+        "scope": "D4-R3 exact five-image inventory comparison only; no image execution, pull, or general historical reference promotion",
+        "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
+        "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be",
+        "correction": "Implements already approved exact image set; no new resource identity or authority."
+      },
+      "note": "Historical image identity retained; current reference only for D4-R3 inventory comparison, not authorized for startup."
     },
     "HISTORICAL_PROXY_IMAGE": {
       "type": "IMAGE_ID",
       "value": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
-      "status": "HISTORICAL_REFERENCE",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "object": "HISTORICAL_PROXY_IMAGE",
       "source_refs": [
         {
@@ -1115,7 +1125,17 @@
           "line": 10
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "prior_status": "HISTORICAL_REFERENCE",
+      "approval": {
+        "date": "2026-11-30",
+        "authority": "Explicit owner authorization in current conversation",
+        "scope": "D4-R3 exact five-image inventory comparison only; no image execution, pull, or general historical reference promotion",
+        "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
+        "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be",
+        "correction": "Implements already approved exact image set; no new resource identity or authority."
+      },
+      "note": "Historical image identity retained; current reference only for D4-R3 inventory comparison, not authorized for startup."
     },
     "R1_1_INSPECT_FIELDS_REPORT": {
       "type": "REPORT_SHA256",
@@ -1817,6 +1837,13 @@
       "change": "Owner approved third bridge pin and D4-R3-only bounded transition policy; exact current helper/script/image pins approved within scope; no actual runtime acceptance.",
       "prior_registry_blob": "33403ee4979066a886c749da7f78b6ca53194214",
       "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
+    },
+    {
+      "date": "2026-11-30",
+      "version": "1.7",
+      "change": "Correct two historical image statuses for already approved D4-R3 exact five-image inventory comparison only. D4-R3 registry gate failed before Docker. Static all-21 key/type/status/format contract 19/21 -> 21/21; no ID or authorization change.",
+      "prior_registry_blob": "0ae0099095ce3c9b055e2f38a8eb4c025bf4dd94",
+      "prior_main_commit": "4bea8f5dc93853889046dc217f9add991d573f19"
     }
   ],
   "diagnostic_image_inventory": {
@@ -1834,5 +1861,121 @@
       "source": "User console report, 4.04 s, FAIL_STOPPED / EXISTING_HELPER_REVIEW",
       "reviewed_main_commit": "4efb60a96e4ff9dee19477f1c254706f542b510b"
     }
+  },
+  "d4_r3_registry_contract": {
+    "status": "STATIC_VALIDATED_RUNTIME_PENDING",
+    "requirements": [
+      {
+        "key": "R1_SOURCE_CONTAINER",
+        "type": "CONTAINER_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "R1_FAILED_FIXTURE_CONTAINER",
+        "type": "CONTAINER_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "R1_D4_DEPENDENCY_HELPER",
+        "type": "CONTAINER_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "R1_D4_DEPENDENCY_PROBE_SCRIPT",
+        "type": "SCRIPT_SHA256",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "R1_SOURCE_VOLUME",
+        "type": "VOLUME_NAME",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "R1_1_INSPECT_FIELDS_REPORT",
+        "type": "REPORT_SHA256",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "NETWORK_D4_OBSERVED_NEW",
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "NETWORK_B5_DBNET",
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "NETWORK_B5_PROXYNET",
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "NETWORK_B6D_EDGE",
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "NETWORK_B6D_NET",
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "NETWORK_R1_INTERNAL",
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "NETWORK_U9_DBNET",
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "NETWORK_U9_PROXYNET",
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "NETWORK_HOST",
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "NETWORK_NONE",
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "MYSQL_IMAGE",
+        "type": "IMAGE_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "HISTORICAL_API_IMAGE",
+        "type": "IMAGE_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "HISTORICAL_PROXY_IMAGE",
+        "type": "IMAGE_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "R1_INVENTORY_IMAGE_4",
+        "type": "IMAGE_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      },
+      {
+        "key": "R1_INVENTORY_IMAGE_5",
+        "type": "IMAGE_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED"
+      }
+    ],
+    "count": 21,
+    "scope": "D4-R3 only; actual identity and safety gates mandatory",
+    "prior_failure_keys": [
+      "HISTORICAL_API_IMAGE",
+      "HISTORICAL_PROXY_IMAGE"
+    ]
   }
 }
