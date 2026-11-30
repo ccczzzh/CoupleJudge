@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.0",
+  "version": "1.1",
   "updated": "2026-11-30",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -908,7 +908,18 @@
         }
       ],
       "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
-      "note": "Failed fixture evidence; do not restart unchanged"
+      "note": "Failed fixture evidence; do not restart unchanged",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "state": "exited",
+        "exit_code": 20,
+        "oom_killed": false
+      }
     },
     "R1_FAILED_FIXTURE_SCRIPT": {
       "type": "SCRIPT_SHA256",
@@ -935,7 +946,7 @@
     "NETWORK_BRIDGE_PRE_R2": {
       "type": "NETWORK_ID",
       "value": "2cfcba8079ff3ff454f68d5a3d6f878607f3d7a6f9d6562d34070ddfcbacb532",
-      "status": "BLOCKED_PRIOR_BASELINE_OBSERVED_MISSING",
+      "status": "BLOCKED_PRIOR_BASELINE_CONFIRMED_MISSING",
       "object": "bridge",
       "source_refs": [
         {
@@ -951,13 +962,24 @@
           "line": 248
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "lookup_exit": 1,
+        "category": "NETWORK_NOT_FOUND",
+        "present": false
+      }
     },
     "NETWORK_R2_OBSERVED_NEW": {
       "type": "NETWORK_ID",
       "value": "4e5c965c3743f9388dd38de32867fda9fca1db4a8fcb29ac5c77293904fae713",
       "status": "OBSERVED_UNAPPROVED",
-      "object": "NETWORK_R2_OBSERVED_NEW",
+      "object": "bridge",
       "source_refs": [
         {
           "path": "TODOLIST.md",
@@ -968,7 +990,21 @@
           "line": 248
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "name": "bridge",
+        "driver": "bridge",
+        "scope": "local",
+        "internal": false,
+        "created": "2026-11-30T21:50:31.264340546Z",
+        "member_count": 0
+      }
     },
     "R1_1_PREFLIGHT_REPORT": {
       "type": "REPORT_SHA256",
@@ -1109,7 +1145,17 @@
           "line": 234
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "present": true,
+        "member_count": 0
+      }
     },
     "NETWORK_B5_PROXYNET": {
       "type": "NETWORK_ID",
@@ -1122,7 +1168,17 @@
           "line": 235
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "present": true,
+        "member_count": 0
+      }
     },
     "NETWORK_B6D_EDGE": {
       "type": "NETWORK_ID",
@@ -1135,7 +1191,17 @@
           "line": 236
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "present": true,
+        "member_count": 0
+      }
     },
     "NETWORK_B6D_NET": {
       "type": "NETWORK_ID",
@@ -1148,7 +1214,17 @@
           "line": 237
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "present": true,
+        "member_count": 0
+      }
     },
     "NETWORK_R1_INTERNAL": {
       "type": "NETWORK_ID",
@@ -1165,7 +1241,18 @@
           "line": 60
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "present": true,
+        "member_count": 0,
+        "internal": true
+      }
     },
     "NETWORK_U9_DBNET": {
       "type": "NETWORK_ID",
@@ -1178,7 +1265,17 @@
           "line": 239
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "present": true,
+        "member_count": 0
+      }
     },
     "NETWORK_U9_PROXYNET": {
       "type": "NETWORK_ID",
@@ -1191,7 +1288,17 @@
           "line": 240
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "present": true,
+        "member_count": 0
+      }
     },
     "NETWORK_HOST": {
       "type": "NETWORK_ID",
@@ -1204,7 +1311,17 @@
           "line": 241
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "present": true,
+        "member_count": 0
+      }
     },
     "NETWORK_NONE": {
       "type": "NETWORK_ID",
@@ -1217,7 +1334,17 @@
           "line": 242
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "present": true,
+        "member_count": 0
+      }
     },
     "R1_SOURCE_CONTAINER": {
       "type": "CONTAINER_ID",
@@ -1230,7 +1357,20 @@
           "line": 57
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "state": "exited",
+        "exit_code": 0,
+        "oom_killed": false,
+        "started_at": "2026-11-28T21:16:08.87744749Z",
+        "finished_at": "2026-11-28T22:54:22.491258758Z"
+      }
     },
     "R1_D4_REPORT": {
       "type": "REPORT_SHA256",
@@ -1334,7 +1474,18 @@
           "line": 59
         }
       ],
-      "verification": "DOCUMENTED_REFERENCE_NOT_LIVE_OBJECT_CHECK"
+      "verification": "DOCUMENTED_REFERENCE_NOT_LIVE_OBJECT_CHECK",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+        "source": "User-provided console report, 17.29 s; original report console-only",
+        "status": "DIAGNOSTIC_COMPLETE",
+        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+        "exact_name_match": true,
+        "volume_count": 1,
+        "contents_read": false
+      }
     },
     "R1_DATABASE": {
       "type": "DATABASE_NAME",
@@ -1390,7 +1541,7 @@
     }
   },
   "network_baseline": {
-    "status": "BLOCKED_PENDING_CJ_LL_015_DIAGNOSIS",
+    "status": "BLOCKED_PENDING_OWNER_BASELINE_DECISION",
     "previous_keys": [
       "NETWORK_BRIDGE_PRE_R2",
       "NETWORK_B5_DBNET",
@@ -1405,13 +1556,46 @@
     ],
     "observed_removed_key": "NETWORK_BRIDGE_PRE_R2",
     "observed_added_key": "NETWORK_R2_OBSERVED_NEW",
-    "approved_replacement": false
+    "approved_replacement": false,
+    "candidate_keys": [
+      "NETWORK_R2_OBSERVED_NEW",
+      "NETWORK_B5_DBNET",
+      "NETWORK_B5_PROXYNET",
+      "NETWORK_B6D_EDGE",
+      "NETWORK_B6D_NET",
+      "NETWORK_R1_INTERNAL",
+      "NETWORK_U9_DBNET",
+      "NETWORK_U9_PROXYNET",
+      "NETWORK_HOST",
+      "NETWORK_NONE"
+    ],
+    "latest_observation": {
+      "date": "2026-11-30",
+      "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
+      "source": "User-provided console report, 17.29 s; original report console-only",
+      "status": "DIAGNOSTIC_COMPLETE",
+      "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+      "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
+      "diagnosis": "OBSERVED_DELTA_LIMITED_TO_DEFAULT_BRIDGE",
+      "other_nine_present": true,
+      "source_state_unchanged": true,
+      "inventory_unchanged": true,
+      "historical_events": "TIMEOUT",
+      "root_cause_verified": false
+    }
   },
   "history": [
     {
       "date": "2026-11-30",
       "version": "1.0",
       "change": "Initial six-document backfill; user requests canonical registry and mandatory lookup/update."
+    },
+    {
+      "date": "2026-11-30",
+      "version": "1.1",
+      "change": "D3 evidence confirms old bridge missing and new ID is default bridge; other nine retained; source/helper state observed. Candidate remains unapproved; count unchanged. Historical events timed out.",
+      "prior_registry_blob": "0fd46e5320c36090e9b159e191096474326b4f03",
+      "prior_main_commit": "31b54e9e9623d65e3fac48395145816e1c40051a"
     }
   ]
 }

@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 1.7  
+**Version:** 1.8  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -55,9 +55,10 @@
 | [CJ-LL-012](#cj-ll-012) | 2026-11-30 | Config.Cmd JSON 数组被包装成嵌套数组 | RESOLVED_SCOPED |
 | [CJ-LL-013](#cj-ll-013) | 2026-11-30 | 容器 ownership label 读取命令失败 | RESOLVED_SCOPED |
 | [CJ-LL-014](#cj-ll-014) | 2026-11-30 | D2 最终资源一致性校验失败 | NOT_REPRODUCED — 根因仍开放 |
-| [CJ-LL-015](#cj-ll-015) | 2026-11-30 | Helper 生命周期中 Network 集合不匹配 | OPEN — R2 复现并捕获 ID 差异 |
+| [CJ-LL-015](#cj-ll-015) | 2026-11-30 | Helper 生命周期中 Network 集合不匹配 | OPEN — D3确认默认bridge ID替换，底层原因未明 |
 | [CJ-LL-016](#cj-ll-016) | 2026-11-30 | 原生命令参数校验拒绝合法 JSON 模板 | RESOLVED_SCOPED |
 | [CJ-LL-017](#cj-ll-017) | 2026-11-30 | 合成 TAR fixture 缺少 cmp 工具 | DIAGNOSED — 待修复复测 |
+| [CJ-LL-018](#cj-ll-018) | 2026-11-30 | D3历史Docker network事件查询超时 | OPEN — 事件证据缺失 |
 
 ## 3. Detailed records / 详细记录
 
@@ -248,6 +249,10 @@
 - **2026-11-30 A-R2 recurrence:** RECOVERY_R1_2_RESUME_04A_2_A_R2, 4.99s, FAIL_STOPPED. Prestart pinned baseline 10/10, helper isolation/hash PASS; only fixed helper requested start, exited|20|false due to missing cmp (CJ-LL-017). Final resource comparison found actual reported ID-set difference: removed 2cfcba8079ff3ff454f68d5a3d6f878607f3d7a6f9d6562d34070ddfcbacb532 (A-D1/D2 recorded name bridge); added 4e5c965c3743f9388dd38de32867fda9fca1db4a8fcb29ac5c77293904fae713 (name/driver/identity not verified). Both network comparisons agree, 10→10; container transition/volume/image comparisons MATCH, source state unchanged. All reported command stderr categories NONE. Evidence is an ID-set difference, not proof of why Docker changed it, nor proof that earlier D2/R1 failures had the same cause. No source/old DB start, source volume mount, new resource creation/removal request or backup reported.
 - **Reopened:** OPEN, not NOT_REPRODUCED. Keep original baseline and R2 evidence. Next A-D3 read-only check: inspect current network ID/name/driver/internal/members, confirm removed ID/new ID mapping, verify all other nine pinned IDs and target internal network, source state and helper exited20, inspect bounded Docker network/daemon events where available. No restart/create/remove, no acceptance of new baseline until assessed/approved; no claim that a default bridge was regenerated before verification. RA-058/059 captured useful diffs; root cause unverified.
 
+- **2026-11-30 A-D3 diagnostic:** DIAGNOSTIC_COMPLETE, 17.29s; comparator6/6, encoder3/3, historical report pin PASS; 16/16 containers, exact 1 volume, 5 images, source image/state match, helper exited20; dual network queries match. OLD_BRIDGE_LOOKUP exit1 NETWORK_NOT_FOUND, old bridge ID confirmed absent. New ID confirmed name bridge, driver bridge, scope local, internal false, created 2026-11-30T21:50:31.264340546Z, 0 members. Other nine IDs present; all ten inspected current network member counts zero, R1 internal identity/isolation PASS. Five final comparisons MATCH; source and helper state unchanged; no resource or database operation beyond read-only metadata. No source file content read.
+- **Cause distinction:** immediate R2 comparison failure explained by default bridge ID replacement, not merely a comparator false positive. Underlying replacement trigger and earlier D2/R1 failure causes remain UNKNOWN. Historical event command timed out (CJ-LL-018); no claim of daemon restart or helper causation. Creation timestamp is reported metadata, not proof of when/why R2 difference occurred.
+- **Next gate:** owner review of narrowly scoped candidate network baseline, preserve previous exact set, allow only one named bridge replacement with other nine IDs unchanged and zero members in this stopped-state scope. New registry V1.1 keeps candidate OBSERVED_UNAPPROVED; no pin promotion or implementation yet. If accepted, D4 synthetic-only full dependency inventory, retaining failed helper; exact current baseline recheck required before any create/start. CJ-LL-015 remains OPEN; no source startup, backup or restoration acceptance.
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -273,6 +278,15 @@
 - **Lesson:** CJ-LL-008/009 already identified client/version/option compatibility risks. Tool presence gate protected data here but stopped at first absence; §9.1 now mandates predevelopment review and full dependency capability evidence before affected operations. Record exact actual dependencies rather than infer from image family.
 - **Status:** DIAGNOSED; source stays stopped, actual backup/restore not executed.
 
+<a id="cj-ll-018"></a>
+### CJ-LL-018 — D3 historical network event query timeout
+
+- **Observed:** 2026-11-30, RECOVERY_R1_2_RESUME_04A_2_A_D3, NETWORK_EVENTS command EXIT_CODE=null / ERROR_CATEGORY=TIMEOUT; EVENT_QUERY_INCOMPLETE, HISTORICAL_EVENTS=UNAVAILABLE, COMPLETE_EVENT_HISTORY_VERIFIED=NO. D3 overall DIAGNOSTIC_COMPLETE, primary/final failure null, final inventory unchanged, 17.29s. Not equivalent to an empty event history.
+- **Cause:** UNKNOWN. Host CLI wait expired; no Docker exit code or complete event history. Possible event query termination/daemon or time-window behavior not verified. Old bridge lookup exit1 NETWORK_NOT_FOUND is expected diagnostic evidence, not a separate defect.
+- **Fix/prevention proposed:** record exact bounded since/until and host/daemon time basis, command elapsed time and timeout separately even on exception; preserve safe partial output if available; validate finite event-query behavior on read-only test before relying on it. Do not infer absence of events or automatically retry unbounded, restart Docker, or change resources. Investigate daemon diagnostic logs only if appropriate and separately scoped; redact sensitive content.
+- **Retest:** NOT_EXECUTED. No claim that increasing timeout fixes it. RA-063 bounded historical event query/timeout evidence candidate. Root cause of bridge replacement still unknown; owner baseline decision required.
+- **Status:** OPEN / evidence limitation; no source DB or fixture rerun.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -286,7 +300,7 @@
 | P-07 正负向认证与实际协议匹配 | 005, 006, 008 | 指定测试实测；完整通用验收待做 |
 
 | P-08 分项资源快照及复合断言差异证据 | 014, 015 | D3 7/7 fixture + 当时资源实测通过；04A.2-A出现Network不匹配，历史快照diff仍缺失 |
-| P-09 创建前后严格ID清单及primary/final失败分离 | 015 | A-R2捕获1个旧网络ID移除/1个新增；根因待诊断 |
+| P-09 创建前后严格ID清单及primary/final失败分离 | 015 | A-D3确认默认bridge ID替换，底层触发原因未知；基线待批准 |
 | P-10 合法模板参数与安全编码器一致性 | 016 | A-D2 7/7及实际JSON查询PASS；通用验收待审 |
 | P-11 全量工具存在性及能力预检 | 008, 009, 017 | cmp缺失实测；完整清单与替代测试待执行 |
 | P-12 每任务前核对台账及错误即时登记闭环 | all | CJ-STD-001 v1.3 §9 强制；每轮留痕 |
@@ -325,3 +339,4 @@
 | 2026-11-30 | 1.5 | A-D1当前网络双查询10/10一致，记录完整当前网络ID基线；历史CJ-LL-015仍OPEN。新增CJ-LL-016参数guard拒绝合法模板，根因已定位，A-D2待复测。 |
 | 2026-11-30 | 1.6 | A-D2全部检查通过，CJ-LL-016限定解决；CJ-LL-015当前稳定、历史根因开放/NOT_REPRODUCED；现有helper隔离和fixture指纹通过，下一项仅运行既有helper的合成TAR测试。 |
 | 2026-11-30 | 1.7 | owner要求强制开发前查阅与错误即时登记；CJ-LL-015 A-R2复现并捕获网络ID差异，重新OPEN；新增CJ-LL-017 cmp缺失，待诊断/修复复测。 |
+| 2026-11-30 | 1.8 | A-D3确认默认bridge身份替换，其他九网及源保护PASS；CJ-LL-015根因仍开放，新增CJ-LL-018事件查询超时；基线V1.1仅补证据，待owner签核。 |

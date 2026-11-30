@@ -1,0 +1,1417 @@
+{
+  "registry_id": "CJ-BASELINE-001",
+  "version": "1.0",
+  "updated": "2026-11-30",
+  "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
+  "scope": {
+    "scanned_documents": [
+      {
+        "path": "TODOLIST.md",
+        "blob_sha": "c600b6a7590769043963f092ec6f89c551e50319"
+      },
+      {
+        "path": "docs/LESSONS_LEARNED.md",
+        "blob_sha": "d83097138ff302f6bd1ebc4ef280c36108fbea50"
+      },
+      {
+        "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+        "blob_sha": "c65d26aa236f1ca47816d83efdeb403f657b03a3"
+      },
+      {
+        "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-28_R0_Closeout.md",
+        "blob_sha": "b033652ad3793ec053854a28c829b9a2b3301737"
+      },
+      {
+        "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+        "blob_sha": "a97c7f2c14d8fb07d91520808c97f5f4df7e168c"
+      },
+      {
+        "path": "docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md",
+        "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
+      }
+    ],
+    "distinct_64_hex_values": 77,
+    "counts_by_type": {
+      "FILE_SHA256": 19,
+      "GATE_SHA256": 3,
+      "REPORT_SHA256": 11,
+      "SCRIPT_SHA256": 18,
+      "MANIFEST_SHA256": 5,
+      "TOOL_SHA256": 1,
+      "ARCHIVE_SHA256": 4,
+      "CONTAINER_ID": 2,
+      "NETWORK_ID": 11,
+      "IMAGE_ID": 3,
+      "GIT_COMMIT": 2,
+      "GIT_TREE": 1,
+      "GIT_BLOB": 1,
+      "VOLUME_NAME": 1,
+      "DATABASE_NAME": 1,
+      "CONTAINER_PATH": 1,
+      "GIT_BRANCH": 1,
+      "LOCAL_PATH": 1
+    },
+    "file_sha256_count": 61,
+    "total_records": 86,
+    "excluded_unverified_extra_keys": [
+      "DOCKER_CONTEXT"
+    ],
+    "limitations": [
+      "Initial six-document backfill only; not an exhaustive repository/history/local disk audit.",
+      "References describe recorded evidence, not freshly measured local files. All source_refs line numbers refer to source_main_commit, not moving main.",
+      "No password, token, authentication verifier, raw log, database contents, private review contents, or user identifiers imported. Already documented non-secret artifact hashes only.",
+      "Historical references are not execution authorization or current resource pins. Full historical 14-container set lives in R1_1_INSPECT_FIELDS_REPORT; verify hash before reading. Network candidate unapproved."
+    ]
+  },
+  "rules": {
+    "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
+    "update": "Update after newly evidenced values or approved changes; keep stable key and type, preserve old value with source/status/superseded_by/date/reason in history or retained prior version; no silent pin replacement or deletion. Historical artifacts retain their own identity. Do not treat observed differences as approved baselines. Verify exact remote content and non-force commit. Reconcile daily.",
+    "use_status": "REFERENCE_CURRENT_RECHECK_REQUIRED means recorded expected value for its stated scope only, not current verification or permission to act. HISTORICAL_REFERENCE is historical only. OBSERVED_UNAPPROVED and BLOCKED_* cannot be substituted into active execution baselines."
+  },
+  "records": {
+    "R1_6_BASELINE": {
+      "type": "FILE_SHA256",
+      "value": "72b0942a04ed8bd7d8e4e1fee4e5cf56d5ef0d9c3a5cea5f32e858cadd86b3fd",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R1_6_BASELINE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 176
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5B_R2_GATE": {
+      "type": "GATE_SHA256",
+      "value": "a60a4ecfc0ea802b9136fb0b3a39132b788b574ffa16c35f585291d56bc7c377",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5B_R2_GATE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 177
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5C_DB_R2_PREDECESSOR_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "f0ca1caff05cf8414e1e4852f605f77f4238bd73ccb00c87541f20f503fbefb2",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5C_DB_R2_PREDECESSOR_REPORT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 178
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5C_GATE": {
+      "type": "GATE_SHA256",
+      "value": "4f19dc8a88b5a124d02f02b1ad108705c57af3a18c2d3e5d1d00fd9dc28132c8",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "B5_2E5C_GATE.json",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 193
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 104
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "note": "Historical gate; not current release authorization"
+    },
+    "E5D_PRE_REBIND_BASELINE": {
+      "type": "FILE_SHA256",
+      "value": "1b6e01407b751eab211fbc3420d343dbaba90bf5fd0e15a76ac3f820c7254041",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_PRE_REBIND_BASELINE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 194
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 105
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_POST_REBIND_DB_R2_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "571e1bec525825029cdc7e22f04d59362a498e5a3c21cbfb4316188412d79400",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_POST_REBIND_DB_R2_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 199
+        },
+        {
+          "path": "TODOLIST.md",
+          "line": 231
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 28
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_POST_REBIND_PROJECTION": {
+      "type": "FILE_SHA256",
+      "value": "ee5bb6ad647e9bd843d3a59d0bf65bc1605083d9e1002e67f23772f0703135be",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_POST_REBIND_PROJECTION",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 200
+        },
+        {
+          "path": "TODOLIST.md",
+          "line": 201
+        },
+        {
+          "path": "TODOLIST.md",
+          "line": 205
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 37
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 106
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_ACCESS_DEVICE_PREP_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "ac178517572ff030b27349bf956a6b9857f539a7f9bbbe4e8c7c3722941a6fb7",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_ACCESS_DEVICE_PREP_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 202
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_DEVICE_A_JS": {
+      "type": "SCRIPT_SHA256",
+      "value": "f2539a1325ce785c194975460a32fe40da2664165368f0e06a2aa4261aa79454",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_DEVICE_A_JS",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 203
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_DEVICE_B_JS": {
+      "type": "SCRIPT_SHA256",
+      "value": "524cb3fedcf4e42b795dae04b1834ae34af8c79f79a34ace9592c7a9e912c8c5",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_DEVICE_B_JS",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 203
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_ACCESS_EVIDENCE_FREEZE_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "bcd7079250123d590768823417e6a592d23e78e41a0d1c5da3131e0af4344c7a",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_ACCESS_EVIDENCE_FREEZE_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 206
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_4_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "12e3c07bce738766d7fd4670fb02b9b280f9c1f014fca6c4e99424087a49af32",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_4_MANIFEST",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 207
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 108
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_4_FROZEN_A": {
+      "type": "FILE_SHA256",
+      "value": "404438373165e9d793093534cd5a64100a14b9aa4465a9ef78879d636dd1f4da",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_4_FROZEN_A",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 207
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_4_FROZEN_B": {
+      "type": "FILE_SHA256",
+      "value": "bc8b781b3b95d47db0fedfa95333b96c58a405e5e681da44317e21197be97306",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_4_FROZEN_B",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 207
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_4_PRESERVATION": {
+      "type": "FILE_SHA256",
+      "value": "70f856470a97727d25075ce856ef913ec3ec252451a07fbd799261c2849f9a82",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_4_PRESERVATION",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 207
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_ASYNC_ISOLATION_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "020e5bfd8d204962e6dc2fd2729e7447792b977f89f7b393211891d0c5df8124",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_ASYNC_ISOLATION_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 208
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_5A_RESULTS": {
+      "type": "REPORT_SHA256",
+      "value": "0ba6bd9c0f820a0558a5bf848e8089951863219ed5d369024f43727580b03280",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_5A_RESULTS",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 209
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 109
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_PAGE_CACHE_AUDIT_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "0f2b89fbd5a0af1d23e82d0ff4334549bbf583219cdd4910c4a6386408c17aa1",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_PAGE_CACHE_AUDIT_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 210
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_5B_RESULTS": {
+      "type": "REPORT_SHA256",
+      "value": "54c5be964f9144271342e983140a21ddd8dce9ded5f952766429d659fa3a9970",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_5B_RESULTS",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 211
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 110
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_PROFILE_CANDIDATE": {
+      "type": "FILE_SHA256",
+      "value": "59e9e22c7c3b14e46794fcd894c01ef59a36e180f84db39c88d26a614ebfdf87",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_PROFILE_CANDIDATE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 211
+        },
+        {
+          "path": "TODOLIST.md",
+          "line": 213
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_PROFILE_DIFF_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "a4235af06323416293915e2c6d3c9335395efa0d30ad7647db68e736f0af1c0c",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_PROFILE_DIFF_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 212
+        },
+        {
+          "path": "TODOLIST.md",
+          "line": 249
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_PROFILE_DIFF_LOCAL_ONLY": {
+      "type": "FILE_SHA256",
+      "value": "f6eada34bca2154a126332bf7b65b073a9e01e68f6b9002db8b0622dcc0ab51c",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_PROFILE_DIFF_LOCAL_ONLY",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 213
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 111
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_FROZEN_ACCOUNT_INVITE_BOUNDARY_REPORTED": {
+      "type": "FILE_SHA256",
+      "value": "d5507fccc3819496ec4edb53418dbeb4cc7f886e6e23be45ceb3640f42907f4a",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_FROZEN_ACCOUNT_INVITE_BOUNDARY_REPORTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 215
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_ISOLATION_GATE_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "cf5f3fd8b1542edf02fc05d687fd64de5405b0cd2481c1bdfc609bdc87dc9759",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_ISOLATION_GATE_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 218
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_5_GATE": {
+      "type": "GATE_SHA256",
+      "value": "0f8c227bb767ab68823eee7a668d03fa9c107f57a52130241f992ead4647e4aa",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "B5_2E5D_5_GATE.json",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 219
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 112
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "note": "Historical gate; not current release authorization"
+    },
+    "E5D_5_REPORTED_PAGE_UI": {
+      "type": "FILE_SHA256",
+      "value": "0bdf7ad5bcae8088cf6d0e5c2bf0255c2320159146af41ef406d3912e4851bda",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_5_REPORTED_PAGE_UI",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 219
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 113
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_5_REPORTED_STORAGE": {
+      "type": "FILE_SHA256",
+      "value": "7d335cccdaf678d54e2d35c594d58c88ea35778a16def1e3146b1471975a29aa",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_5_REPORTED_STORAGE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 219
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 114
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_5_STATIC_REVIEW_SUMMARY": {
+      "type": "FILE_SHA256",
+      "value": "4938173e062dea5568a13680642e3459389ab21bcfebf6b17a092dc9297b7b89",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_5_STATIC_REVIEW_SUMMARY",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 219
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 115
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_PRE_CASE_BASELINE_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "e85c3b8ad4533de2ab5cada0ba3f54ee9cb153573cd4b4dc2f2645ffb15bae26",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_PRE_CASE_BASELINE_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 220
+        },
+        {
+          "path": "TODOLIST.md",
+          "line": 231
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 24
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_FAILED_PRE_CASE_PROJECTION": {
+      "type": "FILE_SHA256",
+      "value": "a739590627d1c1cca5802327ff71b661a3219ece50d1f156794b512d844adf37",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_FAILED_PRE_CASE_PROJECTION",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 222
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5B_HARNESS_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "f50e062598a5a02617ecf0c7665aee6066586bac632254b058d61ff820bdf95f",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5B_HARNESS_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 224
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5C_ACCESS_API_PRECHECK_R2_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "54ecb3a4d7e40cf1d56ae1f31e44123e5ffcf3abffdb09edd5d098ab8274bfc9",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5C_ACCESS_API_PRECHECK_R2_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 231
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 29
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_RECOVERED_DOWNLOADS_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "87c0218a7e48c050bc34b85ab3cb467a91ffd6fc85ae696864e0d918ec2a8e20",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_RECOVERED_DOWNLOADS_MANIFEST",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 232
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_7ZIP_EXE": {
+      "type": "TOOL_SHA256",
+      "value": "dc0493429fe28136fcb177a0e77c9875cbb3b0bff5f2f8eeba4df302e98cef76",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "D:/Program Files/7-Zip/7z.exe",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 233
+        },
+        {
+          "path": "TODOLIST.md",
+          "line": 254
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_ENCRYPTION_FIXTURE_FILE": {
+      "type": "FILE_SHA256",
+      "value": "9a440ef6eea3acfdf26620d0d8a11c6cad63da40095846258e91018a428f0fac",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_ENCRYPTION_FIXTURE_FILE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 235
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_ENCRYPTION_FIXTURE_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "409a6c6ab5f079a2675d55e3e294144a37f33884c850bf442556dde96ea72d52",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_ENCRYPTION_FIXTURE_ARCHIVE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 235
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_FULL_R3_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "dd3023bb6e421933aa7552feb6a15b8fdc4dc13065b956ad0e694ec45e06b060",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_FULL_R3_MANIFEST",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 238
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-28_R0_Closeout.md",
+          "line": 17
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_FULL_R3_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "455185bad19188b52cf17494893519017ca0c6d47fb4695833282b50a2a5e1b8",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_FULL_R3_ARCHIVE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 238
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-28_R0_Closeout.md",
+          "line": 16
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_SECURITY_PREFILTER_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "99b57a9c63bd935db6af9274b99fdd4453ffd0291373bf6796f2202d9eae4313",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_SECURITY_PREFILTER_REPORT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 239
+        },
+        {
+          "path": "docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md",
+          "line": 7
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_PRIVATE_SOURCE_REVIEW_PACKET": {
+      "type": "FILE_SHA256",
+      "value": "cd6bd54cb2a0374de54eba0594db0de9dc28a2774bccd7296ee4f9002baa8774",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_PRIVATE_SOURCE_REVIEW_PACKET",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 241
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_REVIEW_OUTER_PASTED_TEXT": {
+      "type": "FILE_SHA256",
+      "value": "7fab640e5e1f4d93d375967bd10048d81139318f98d905ca1ad5f81f05f77b4a",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_REVIEW_OUTER_PASTED_TEXT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 242
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_PRIVATE_SCRIPT_BATCH_A_PACKET": {
+      "type": "FILE_SHA256",
+      "value": "986537431c08c045fc6d20cd2be4b4c6ed566aaaef9d813f469b77189708acde",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_PRIVATE_SCRIPT_BATCH_A_PACKET",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 245
+        },
+        {
+          "path": "TODOLIST.md",
+          "line": 246
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_D5B_ORIGINAL_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "027297a4eb68d6e8b4b4899512525b7fd2b9b15fed631a1b85cba6b1f9de3069",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_D5B_ORIGINAL_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 246
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_D5C_R1_ORIGINAL_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "9df481e4629dfbc183fd164a1b92cd8a62be7dc4dc5ba2c4e6b2d1cf04600b50",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_D5C_R1_ORIGINAL_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 246
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_D5C_R2_ORIGINAL_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "767903b9cdfd49df4bc81ea49ed22c51faaa333429af1b532969df39e4582ed0",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_D5C_R2_ORIGINAL_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 246
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_ARCHIVE_REVIEW_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "3dfb64213120fee5e83b514f2fbacf5239a1479d778bac9f2e0f95b9e471b1cf",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_ARCHIVE_REVIEW_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 246
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_PRIVATE_SCRIPT_BATCH_B1_PACKET": {
+      "type": "FILE_SHA256",
+      "value": "0204bae35c30df16a932f8402640ca577e5802274f7e633ab3f7b4b6121dd0fa",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_PRIVATE_SCRIPT_BATCH_B1_PACKET",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 248
+        },
+        {
+          "path": "TODOLIST.md",
+          "line": 249
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_CHECKPOINT_INVENTORY": {
+      "type": "MANIFEST_SHA256",
+      "value": "71fcbf7099364b5cca4472ff4bc9479536a7507bae185c0d550fe107ff9fe931",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_CHECKPOINT_INVENTORY",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 251
+        },
+        {
+          "path": "TODOLIST.md",
+          "line": 252
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-28_R0_Closeout.md",
+          "line": 21
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_INCREMENTAL_R2_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "e9bfa7b6cc259bb2278b834c9b96c4bc27e9e3f3815cb480a39f6fb3be5bf981",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_INCREMENTAL_R2_ARCHIVE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 255
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-28_R0_Closeout.md",
+          "line": 22
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_INCREMENTAL_R2_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "ad7a453cf077f07f917ed1c5c016a1c666cb94c8cca236513d9622b696115e17",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_INCREMENTAL_R2_MANIFEST",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 255
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-28_R0_Closeout.md",
+          "line": 23
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_GIT_BUNDLE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "59cc676410a3763e2215670b18b8c8dceb2d6eb8ae07b84e0dd0c915d493849e",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_GIT_BUNDLE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 255
+        },
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-28_R0_Closeout.md",
+          "line": 24
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R1_HISTORICAL_B4_SQL_BACKUP": {
+      "type": "FILE_SHA256",
+      "value": "b4e76dc326ed9a5694d98b9d47eb6e14c666f7ecc1178a220bbfcbb73999d509",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R1_HISTORICAL_B4_SQL_BACKUP",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 268
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R1_PREFLIGHT_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "c4449203b21670643f76158b35f00b95015e22f89f8e5cdad4578b4b63cb23e2",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R1_PREFLIGHT_REPORT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 268
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R1_FAILED_FIXTURE_CONTAINER": {
+      "type": "CONTAINER_ID",
+      "value": "9fd9e6f48607e16f78f8b2b73434653896abdd941164889134f0e08c2b9e0ce8",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "btwn-r1-c8be371179f1-cold-fixture-20261130_213035_f289dcc3",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 294
+        },
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 222
+        },
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 268
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "note": "Failed fixture evidence; do not restart unchanged"
+    },
+    "R1_FAILED_FIXTURE_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "3766da5f1345c62fde979b262cc6d3ba4256c5ff8c7c8e9f1c078f53aa1ad358",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "R1_FAILED_FIXTURE_SCRIPT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 296
+        },
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 245
+        },
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 268
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "note": "Failed fixture evidence; do not restart unchanged"
+    },
+    "NETWORK_BRIDGE_PRE_R2": {
+      "type": "NETWORK_ID",
+      "value": "2cfcba8079ff3ff454f68d5a3d6f878607f3d7a6f9d6562d34070ddfcbacb532",
+      "status": "BLOCKED_PRIOR_BASELINE_OBSERVED_MISSING",
+      "object": "bridge",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 297
+        },
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 233
+        },
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 248
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "NETWORK_R2_OBSERVED_NEW": {
+      "type": "NETWORK_ID",
+      "value": "4e5c965c3743f9388dd38de32867fda9fca1db4a8fcb29ac5c77293904fae713",
+      "status": "OBSERVED_UNAPPROVED",
+      "object": "NETWORK_R2_OBSERVED_NEW",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 297
+        },
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 248
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R1_1_PREFLIGHT_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "2b5a267605412aea384cb02ba6457e33857b570db5a25064888965bf16360ee7",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R1_1_PREFLIGHT_REPORT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 313
+        },
+        {
+          "path": "docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md",
+          "line": 12
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R1_1_DIAG_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "83ca15e773d2415fcccfd86a45a457a014881716516aae9b905f4a3db9489799",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R1_1_DIAG_REPORT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 314
+        },
+        {
+          "path": "docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md",
+          "line": 12
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "MYSQL_IMAGE": {
+      "type": "IMAGE_ID",
+      "value": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "MYSQL_IMAGE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 315
+        },
+        {
+          "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+          "line": 58
+        },
+        {
+          "path": "docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md",
+          "line": 10
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "HISTORICAL_API_IMAGE": {
+      "type": "IMAGE_ID",
+      "value": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "HISTORICAL_API_IMAGE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 315
+        },
+        {
+          "path": "docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md",
+          "line": 10
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "HISTORICAL_PROXY_IMAGE": {
+      "type": "IMAGE_ID",
+      "value": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "HISTORICAL_PROXY_IMAGE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 315
+        },
+        {
+          "path": "docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md",
+          "line": 10
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R1_1_INSPECT_FIELDS_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "Testing/Reports/RECOVERY_R1_1_INSPECT_FIELDS_20261128_205012_a8b75ff2.json",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 315
+        },
+        {
+          "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+          "line": 71
+        },
+        {
+          "path": "docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md",
+          "line": 12
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R1_D6_1_FAILED_A_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "c580afb9b589ec16767a52af211084193ebddd31cb27a3312e2e75ba85bedd86",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "F:/CoupleJudge_Backups/RECOVERY_R1_2_D6_1_A_20261128_220459_7cf5e0c0/D6_1_A_FINAL_REPORT.json",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 149
+        },
+        {
+          "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+          "line": 75
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "note": "Failed report pin only; never a restore payload"
+    },
+    "NETWORK_B5_DBNET": {
+      "type": "NETWORK_ID",
+      "value": "527e2f34ab9c290d42b8d1570f5c8421f8a09d639bebfa61c96433409773722d",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "btwn-b5-93c11eba6002-dbnet",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 234
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "NETWORK_B5_PROXYNET": {
+      "type": "NETWORK_ID",
+      "value": "0729b2b3760be82db27048392036f0dea01b9278cc2639612b44e90736cc2756",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "btwn-b5-93c11eba6002-proxynet",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 235
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "NETWORK_B6D_EDGE": {
+      "type": "NETWORK_ID",
+      "value": "5a85f857f77f4d340eb7e14dc6d6714128118fd78d018cef2948c757b7102a67",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "btwn-b6d-edge-a95760f3badd",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 236
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "NETWORK_B6D_NET": {
+      "type": "NETWORK_ID",
+      "value": "98b03c51f03f0c07e8f9befdaecc1cc14bc54a49ec139e35a3daf152d4daa99f",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "btwn-b6d-net-a95760f3badd",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 237
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "NETWORK_R1_INTERNAL": {
+      "type": "NETWORK_ID",
+      "value": "d5c0c4e3244b72a009efe9e9fad1561d9c5e0061ba6e1152c99bb65062f11ee9",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "btwn-r1-c8be371179f1-net",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 238
+        },
+        {
+          "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+          "line": 60
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "NETWORK_U9_DBNET": {
+      "type": "NETWORK_ID",
+      "value": "26d1d500c154fbb1696ab55ce8a251849d375cc5ff7315cb4cd36fe28403fbdb",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "btwn-u9-9e6e4eed996b-dbnet",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 239
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "NETWORK_U9_PROXYNET": {
+      "type": "NETWORK_ID",
+      "value": "023b0d2a9b31b59f8054f2e5c3bb4ef376b7e89ccfcc2bfa4bde7da4e32d2838",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "btwn-u9-9e6e4eed996b-proxynet",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 240
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "NETWORK_HOST": {
+      "type": "NETWORK_ID",
+      "value": "e64a87ed459e316dc7d3f1e862a607d5b1ce8da79444ce0af9bd0c5d4895f9c6",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "host",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 241
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "NETWORK_NONE": {
+      "type": "NETWORK_ID",
+      "value": "5f53c580e6651dcb315dd816922f438220145189c6f1ce1f49562a2e525d4b16",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "none",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "line": 242
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R1_SOURCE_CONTAINER": {
+      "type": "CONTAINER_ID",
+      "value": "a9e21e31e37099aa281625901f645315cfe4a673b2fbad02fa8bacab187f8c68",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "btwn-r1-c8be371179f1-db",
+      "source_refs": [
+        {
+          "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+          "line": 57
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R1_D4_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "Testing/Reports/RECOVERY_R1_2_D4_20261128_213908_44bf1186.json",
+      "source_refs": [
+        {
+          "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+          "line": 72
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R1_MYSQL_ENTRYPOINT": {
+      "type": "SCRIPT_SHA256",
+      "value": "deb978cfaf04f14f3afce6a6cf835f8a5c611fd90108c796e11d9d080a29d2ca",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "/usr/local/bin/docker-entrypoint.sh",
+      "source_refs": [
+        {
+          "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+          "line": 74
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "E5D_4_FINAL_R2_RESULTS": {
+      "type": "REPORT_SHA256",
+      "value": "64759b38e3b481cdc85f3ccdcd14148d3ccedf41fb0c721c70aac2b6cc8a7a43",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_4_FINAL_R2_RESULTS",
+      "source_refs": [
+        {
+          "path": "archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md",
+          "line": 107
+        }
+      ],
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+    },
+    "R0_CHECKPOINT_BASE": {
+      "type": "GIT_COMMIT",
+      "value": "371676e39352e175b669a7a30b5d20b6fce3d0a8",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_CHECKPOINT_BASE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 251
+        }
+      ],
+      "verification": "DOCUMENTED_REFERENCE_NOT_LIVE_OBJECT_CHECK"
+    },
+    "R0_CHECKPOINT_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "52d694849384cc740f868f6a16a3930a21b33e3e",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_CHECKPOINT_COMMIT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 251
+        }
+      ],
+      "verification": "DOCUMENTED_REFERENCE_NOT_LIVE_OBJECT_CHECK"
+    },
+    "R0_CHECKPOINT_TREE": {
+      "type": "GIT_TREE",
+      "value": "e658fbee0793055cc5e7cb926e88b5a3b87e3020",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_CHECKPOINT_TREE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 251
+        }
+      ],
+      "verification": "DOCUMENTED_REFERENCE_NOT_LIVE_OBJECT_CHECK"
+    },
+    "E5D_PROFILE_REFERENCE_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "5b87d319872961b0b86c3ee093df16cb71349db2",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "E5D_PROFILE_REFERENCE_BLOB",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 211
+        }
+      ],
+      "verification": "DOCUMENTED_REFERENCE_NOT_LIVE_OBJECT_CHECK"
+    },
+    "R1_SOURCE_VOLUME": {
+      "type": "VOLUME_NAME",
+      "value": "btwn-r1-c8be371179f1-mysql-data",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "R1_SOURCE_VOLUME",
+      "source_refs": [
+        {
+          "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+          "line": 59
+        }
+      ],
+      "verification": "DOCUMENTED_REFERENCE_NOT_LIVE_OBJECT_CHECK"
+    },
+    "R1_DATABASE": {
+      "type": "DATABASE_NAME",
+      "value": "cj_r1_c8be371179f1",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "R1_DATABASE",
+      "source_refs": [
+        {
+          "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+          "line": 61
+        }
+      ],
+      "verification": "DOCUMENTED_REFERENCE_NOT_LIVE_OBJECT_CHECK"
+    },
+    "R1_DATA_DIRECTORY": {
+      "type": "CONTAINER_PATH",
+      "value": "/var/lib/mysql",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "R1_DATA_DIRECTORY",
+      "source_refs": [
+        {
+          "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+          "line": 59
+        }
+      ],
+      "verification": "DOCUMENTED_REFERENCE_NOT_LIVE_OBJECT_CHECK"
+    },
+    "R0_CHECKPOINT_BRANCH": {
+      "type": "GIT_BRANCH",
+      "value": "checkpoint/recovery-r0-20261128_194755_6a1009c0",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "R0_CHECKPOINT_BRANCH",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 251
+        }
+      ],
+      "verification": "DOCUMENTED_REFERENCE_NOT_LIVE_OBJECT_CHECK"
+    },
+    "BACKUP_ROOT": {
+      "type": "LOCAL_PATH",
+      "value": "F:\\CoupleJudge_Backups",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "BACKUP_ROOT",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "line": 230
+        }
+      ],
+      "verification": "DOCUMENTED_REFERENCE_NOT_LIVE_OBJECT_CHECK"
+    }
+  },
+  "network_baseline": {
+    "status": "BLOCKED_PENDING_CJ_LL_015_DIAGNOSIS",
+    "previous_keys": [
+      "NETWORK_BRIDGE_PRE_R2",
+      "NETWORK_B5_DBNET",
+      "NETWORK_B5_PROXYNET",
+      "NETWORK_B6D_EDGE",
+      "NETWORK_B6D_NET",
+      "NETWORK_R1_INTERNAL",
+      "NETWORK_U9_DBNET",
+      "NETWORK_U9_PROXYNET",
+      "NETWORK_HOST",
+      "NETWORK_NONE"
+    ],
+    "observed_removed_key": "NETWORK_BRIDGE_PRE_R2",
+    "observed_added_key": "NETWORK_R2_OBSERVED_NEW",
+    "approved_replacement": false
+  },
+  "history": [
+    {
+      "date": "2026-11-30",
+      "version": "1.0",
+      "change": "Initial six-document backfill; user requests canonical registry and mandatory lookup/update."
+    }
+  ]
+}
