@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 2.4  
+**Version:** 2.5  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -263,6 +263,8 @@
 
 - **2026-11-30 D4-D2 follow-through:** exact diagnostic candidate ten IDs and five image identities, 17 containers, one volume, eight final comparisons MATCH. No new network delta during read-only diagnosis; no underlying trigger established, no additional event query. Mount false positive confirmed separately (CJ-LL-020). Registry v1.5 remains blocked. Proposed next gate is owner review of a synthetic-only transition rule: exact current ten IDs before start, nine protected network IDs/metadata/members invariant, unique empty default bridge with required attributes, at most one ID substitution only within start/attach window, old absent, normalized configuration equal, explicit evidence and post-run review before new pin promotion. Any other deviation fails closed. Not a general exception or source-access authorization.
 
+- **Owner decision 2026-11-30:** D4-D2 mount diagnosis accepted; third-generation bridge baseline and bounded network policy approved only for D4-R3 existing synthetic helper start/attach. Exact ten IDs before start, other nine identities/configurations/members invariant, at most one observed default bridge ID substitution with old absent/new unique bridge/default flag/local/noninternal/empty membership and normalized configuration equal. Capture evidence; no automatic promotion. Endpoint comparisons do not establish absence of transient intermediate events or underlying cause. No new containers or source/old/failed helper startup, source volume contents read/write or deletion. CJ-LL-015/018 remain OPEN; 017 actual probe pending. Registry v1.6; full prestart guard and policy fixtures mandatory.
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -385,3 +387,4 @@
 | 2026-11-30 | 2.2 | D4-R2创建新helper后再次捕获网络ID差异，CJ-LL-015继续OPEN；保留未启动helper及新指纹，基线V1.3阻塞，CJ-LL-019实际D4文件读取复测通过。 |
 | 2026-11-30 | 2.3 | D4-D1确认第三代默认bridge且最终资源不变，新增CJ-LL-020挂载检查失败；基线V1.4补证据与两镜像ID，执行仍阻塞。 |
 | 2026-11-30 | 2.4 | D4-D2确认Mount空数组误判并修复，CJ-LL-020限定解决；基线V1.5补证据，网络策略仍待owner批准，工具未运行。 |
+| 2026-11-30 | 2.5 | owner批准第三代bridge及D4-R3专用限定策略，基线V1.6；不关闭015/018，不代表运行验收。 |

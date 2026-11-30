@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.5",
+  "version": "1.6",
   "updated": "2026-11-30",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -988,7 +988,7 @@
     "NETWORK_R2_OBSERVED_NEW": {
       "type": "NETWORK_ID",
       "value": "4e5c965c3743f9388dd38de32867fda9fca1db4a8fcb29ac5c77293904fae713",
-      "status": "BLOCKED_PRIOR_BASELINE_CONFIRMED_MISSING",
+      "status": "HISTORICAL_REFERENCE",
       "object": "bridge",
       "source_refs": [
         {
@@ -1018,6 +1018,14 @@
         "accepted_limits": "Default bridge replacement trigger unknown; historical event query incomplete; no source/old/failed helper startup or source volume modification. Exact ten IDs must be rechecked before any create/start; any further difference blocks.",
         "evidence": "A-D3 DIAGNOSTIC_COMPLETE, 17.29 s",
         "prior_main_commit": "e2cd4473ff079fe11faf2175125b959ce7f01044"
+      },
+      "retirement": {
+        "date": "2026-11-30",
+        "authority": "Explicit owner authorization in current conversation",
+        "scope": "D4-R3 only: start/attach existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe, after full fresh prestart guard and positive/negative policy fixtures",
+        "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
+        "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be",
+        "superseded_by": "NETWORK_D4_OBSERVED_NEW"
       }
     },
     "R1_1_PREFLIGHT_REPORT": {
@@ -1539,7 +1547,7 @@
       "type": "NETWORK_ID",
       "value": "607e4e11c10b192455ad62ff58d5052f0e924dedd7408efa19757654f598ea8e",
       "object": "bridge",
-      "status": "OBSERVED_UNAPPROVED",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "D4-D1 runtime metadata confirmed; operational approval pending",
       "latest_observation": {
@@ -1555,13 +1563,20 @@
         "created": "2026-11-30T22:19:16.401962614Z",
         "member_count": 0
       },
-      "note": "New ID appeared after docker create; not an approved replacement."
+      "note": "New ID appeared after docker create; not an approved replacement.",
+      "approval": {
+        "date": "2026-11-30",
+        "authority": "Explicit owner authorization in current conversation",
+        "scope": "D4-R3 only: start/attach existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe, after full fresh prestart guard and positive/negative policy fixtures",
+        "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
+        "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
+      }
     },
     "R1_D4_DEPENDENCY_HELPER": {
       "type": "CONTAINER_ID",
       "value": "4767e5ca16627ee208604f66f8ce2b61aaac5b9bd05761d9c2daa01f6676ca67",
       "object": "btwn-cold-dependency-20261130_221911_a7561718",
-      "status": "OBSERVED_UNAPPROVED",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "D4-D1 identity/19 other checks and Cmd hash match; D4-D2 mount safety independently confirmed; fresh full prestart guard required",
       "latest_observation": {
@@ -1594,13 +1609,20 @@
         "diagnosis": "ARRAY_SHAPE_FALSE_POSITIVE_CONFIRMED",
         "isolation_evidence_scope": "Combined D4-D1 19 other checks and D4-D2 mount correction across two read-only runs, not a simultaneous full prestart check"
       },
-      "note": "Retain unstarted; mount parsing issue resolved within scope; network policy/operational approval and full current guard pending."
+      "note": "Only existing helper start/attach approved for D4-R3 after current guard; retain after exit; do not retry automatically.",
+      "approval": {
+        "date": "2026-11-30",
+        "authority": "Explicit owner authorization in current conversation",
+        "scope": "D4-R3 only: start/attach existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe, after full fresh prestart guard and positive/negative policy fixtures",
+        "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
+        "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
+      }
     },
     "R1_D4_DEPENDENCY_PROBE_SCRIPT": {
       "type": "SCRIPT_SHA256",
       "value": "b71ceb10608c596f944928e450b63fa6db9cf0fe3b80ff8cc16c09330b7a96f5",
       "object": "D4 dependency probe script",
-      "status": "OBSERVED_UNAPPROVED",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "D4-D1 decoded Cmd SHA256 matches recorded value; runtime not executed",
       "latest_observation": {
@@ -1611,12 +1633,19 @@
         "cmd_hash_match": true,
         "runtime_executed": false
       },
-      "note": "Decoded Cmd SHA256 verified D4-D1; synthetic runtime not executed."
+      "note": "Decoded Cmd SHA256 verified D4-D1; synthetic runtime not executed.",
+      "approval": {
+        "date": "2026-11-30",
+        "authority": "Explicit owner authorization in current conversation",
+        "scope": "D4-R3 only: start/attach existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe, after full fresh prestart guard and positive/negative policy fixtures",
+        "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
+        "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
+      }
     },
     "R1_INVENTORY_IMAGE_4": {
       "type": "IMAGE_ID",
       "value": "sha256:ad2c9a4318cc9e6f1bc3645bee1e1dc1125a3c238cdd04d746f11787f2935413",
-      "status": "OBSERVED_UNAPPROVED",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "object": "Local image inventory identity; image name not verified",
       "source_refs": [],
       "verification": "D4-R2 and D4-D1 before/after observed identity",
@@ -1625,12 +1654,19 @@
         "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_D1",
         "source": "User console report, 4.04 s, FAIL_STOPPED / EXISTING_HELPER_REVIEW",
         "reviewed_main_commit": "4efb60a96e4ff9dee19477f1c254706f542b510b"
+      },
+      "approval": {
+        "date": "2026-11-30",
+        "authority": "Explicit owner authorization in current conversation",
+        "scope": "D4-R3 only: start/attach existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe, after full fresh prestart guard and positive/negative policy fixtures",
+        "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
+        "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
       }
     },
     "R1_INVENTORY_IMAGE_5": {
       "type": "IMAGE_ID",
       "value": "sha256:c567b231f65614688711a75f31518a064258a51d442117a3e771a3a8fdba78ef",
-      "status": "OBSERVED_UNAPPROVED",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "object": "Local image inventory identity; image name not verified",
       "source_refs": [],
       "verification": "D4-R2 and D4-D1 before/after observed identity",
@@ -1639,11 +1675,18 @@
         "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_D1",
         "source": "User console report, 4.04 s, FAIL_STOPPED / EXISTING_HELPER_REVIEW",
         "reviewed_main_commit": "4efb60a96e4ff9dee19477f1c254706f542b510b"
+      },
+      "approval": {
+        "date": "2026-11-30",
+        "authority": "Explicit owner authorization in current conversation",
+        "scope": "D4-R3 only: start/attach existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe, after full fresh prestart guard and positive/negative policy fixtures",
+        "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
+        "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
       }
     }
   },
   "network_baseline": {
-    "status": "BLOCKED_PENDING_OWNER_NETWORK_POLICY_DECISION",
+    "status": "APPROVED_D4_R3_ONLY_RECHECK_REQUIRED",
     "previous_keys": [
       "NETWORK_R2_OBSERVED_NEW",
       "NETWORK_B5_DBNET",
@@ -1658,7 +1701,7 @@
     ],
     "observed_removed_key": "NETWORK_R2_OBSERVED_NEW",
     "observed_added_key": "NETWORK_D4_OBSERVED_NEW",
-    "approved_replacement": false,
+    "approved_replacement": true,
     "candidate_keys": [
       "NETWORK_D4_OBSERVED_NEW",
       "NETWORK_B5_DBNET",
@@ -1685,7 +1728,18 @@
       "network_ids_unchanged_in_d4_d2": true,
       "mount_gate_diagnostic_pass": true
     },
-    "active_keys": [],
+    "active_keys": [
+      "NETWORK_D4_OBSERVED_NEW",
+      "NETWORK_B5_DBNET",
+      "NETWORK_B5_PROXYNET",
+      "NETWORK_B6D_EDGE",
+      "NETWORK_B6D_NET",
+      "NETWORK_R1_INTERNAL",
+      "NETWORK_U9_DBNET",
+      "NETWORK_U9_PROXYNET",
+      "NETWORK_HOST",
+      "NETWORK_NONE"
+    ],
     "prior_approval": {
       "date": "2026-11-30",
       "authority": "Explicit owner authorization in current conversation",
@@ -1695,11 +1749,25 @@
       "prior_main_commit": "e2cd4473ff079fe11faf2175125b959ce7f01044"
     },
     "proposed_policy": {
-      "status": "PROPOSED_NOT_APPROVED",
+      "status": "APPROVED_D4_R3_ONLY",
       "scope": "Only start/attach of existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe; no source mounts or new resources",
       "prestart": "Require exact D4-D1/D2 ten-ID candidate set, all nine protected IDs, named metadata, no members, one default bridge with flag=true, driver bridge, local, internal=false; full helper configuration and Cmd hash, exact 17 containers/1 volume/5 images and protected states. Any prestart change stops.",
       "poststart": "Require exact unchanged nine protected IDs and matching metadata/member sets, only existing helper created->exited, all other resources/states unchanged. Default bridge unchanged or at most one observed ID replacement, old absent and unique new default bridge with same required attributes, zero members and same normalized configuration (options/IPAM, excluding identity/creation metadata); capture full IDs, metadata and differences; no silent promotion; report conditional transition for review. Any additional difference or unverifiable condition fails closed.",
-      "limits": "No blanket bridge exemption, no claim of underlying cause, no authorization for actual backup or restore; new bridge ID observed only until reviewed; approval and positive/negative fixtures required before execution."
+      "limits": "No blanket bridge exemption, no claim of underlying cause, no authorization for actual backup or restore; new bridge ID observed only until reviewed; approval and positive/negative fixtures required before execution.",
+      "approval": {
+        "date": "2026-11-30",
+        "authority": "Explicit owner authorization in current conversation",
+        "scope": "D4-R3 only: start/attach existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe, after full fresh prestart guard and positive/negative policy fixtures",
+        "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
+        "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
+      }
+    },
+    "approval": {
+      "date": "2026-11-30",
+      "authority": "Explicit owner authorization in current conversation",
+      "scope": "D4-R3 only: start/attach existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe, after full fresh prestart guard and positive/negative policy fixtures",
+      "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
+      "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
     }
   },
   "history": [
@@ -1742,10 +1810,17 @@
       "change": "D4-D2 mount false positive confirmed; combined scoped isolation evidence complete, exact diagnostic inventories stable; network remains blocked pending owner decision. Proposed synthetic-only transition policy not approved.",
       "prior_registry_blob": "60084fa2f048757c758e98b77eed97b14a5f25c5",
       "prior_main_commit": "2a96fc0294f0c0b758adb191a06d3b67677d3247"
+    },
+    {
+      "date": "2026-11-30",
+      "version": "1.6",
+      "change": "Owner approved third bridge pin and D4-R3-only bounded transition policy; exact current helper/script/image pins approved within scope; no actual runtime acceptance.",
+      "prior_registry_blob": "33403ee4979066a886c749da7f78b6ca53194214",
+      "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
     }
   ],
   "diagnostic_image_inventory": {
-    "status": "OBSERVED_EXACT_SET_READ_ONLY",
+    "status": "APPROVED_EXACT_SET_D4_R3_ONLY_RECHECK_REQUIRED",
     "keys": [
       "MYSQL_IMAGE",
       "HISTORICAL_API_IMAGE",

@@ -192,3 +192,5 @@
 - 2026-11-30：[D4-D1结果登记前TODO](./TODOLIST_2026-11-30_pre-04A2-A-D4-D1-result.md)，原 blob `71745cd66be5aa530f60a6a6cbef8d903565416a`；原文保留。
 
 - 2026-11-30：[D4-D2结果登记前TODO](./TODOLIST_2026-11-30_pre-04A2-A-D4-D2-result.md)，原 blob `0b5c30dadd15b952d69898457d655d6090416fc5`；原文保留。
+
+- 2026-11-30：[D4限定策略批准前TODO](./TODOLIST_2026-11-30_pre-D4-gate-approval.md)，原 blob `beadc7149b0b53cd34911888324130583c052742`；原文保留。
