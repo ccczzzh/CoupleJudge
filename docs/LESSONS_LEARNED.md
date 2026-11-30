@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 1.4  
+**Version:** 1.5  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -53,7 +53,8 @@
 | [CJ-LL-012](#cj-ll-012) | 2026-11-30 | Config.Cmd JSON 数组被包装成嵌套数组 | RESOLVED_SCOPED |
 | [CJ-LL-013](#cj-ll-013) | 2026-11-30 | 容器 ownership label 读取命令失败 | RESOLVED_SCOPED |
 | [CJ-LL-014](#cj-ll-014) | 2026-11-30 | D2 最终资源一致性校验失败 | NOT_REPRODUCED — 根因仍开放 |
-| [CJ-LL-015](#cj-ll-015) | 2026-11-30 | 04A.2-A 创建工具容器后 Network 集合不匹配 | OPEN — 当前阻塞 |
+| [CJ-LL-015](#cj-ll-015) | 2026-11-30 | 04A.2-A 创建工具容器后 Network 集合不匹配 | OPEN — 历史根因未明 |
+| [CJ-LL-016](#cj-ll-016) | 2026-11-30 | 原生命令参数校验拒绝合法 JSON 模板 | DIAGNOSED — 待修复复测 |
 
 ## 3. Detailed records / 详细记录
 
@@ -224,6 +225,31 @@
 - **Prevention candidates:** RA-058 严格资源ID解析与跨查询一致性，RA-059 创建前后可追溯差异及primary/final失败分离；RA-054–057仅候选或部分项目证据，未通用验收/上传。
 - **Status:** OPEN.
 
+- **2026-11-30 A-D1 partial diagnostic:** 两种当前Network查询各10个完整ID、集合相等、无增减；固定R1网络存在，7条已执行Docker命令exit0且stderr为空；历史网络完整基线不可用。源初始状态匹配；现有helper身份查询exit0，但其返回值尚未验收。随后参数校验在HELPER_HOST_CONFIG前拒绝合法含空格模板（见CJ-LL-016），未执行最终快照/事件/完整隔离核验。A-D1整体FAIL_STOPPED，0.56s，无资源创建/启动/删除、数据库读写。
+- **Current baseline witness (not the missing pre-create snapshot):** 2026-11-30 A-D1 console report contains the following ten network IDs. Future comparisons pin these identities, not just count. Does not establish historical R1 equality.
+  - bridge: 2cfcba8079ff3ff454f68d5a3d6f878607f3d7a6f9d6562d34070ddfcbacb532
+  - btwn-b5-93c11eba6002-dbnet: 527e2f34ab9c290d42b8d1570f5c8421f8a09d639bebfa61c96433409773722d
+  - btwn-b5-93c11eba6002-proxynet: 0729b2b3760be82db27048392036f0dea01b9278cc2639612b44e90736cc2756
+  - btwn-b6d-edge-a95760f3badd: 5a85f857f77f4d340eb7e14dc6d6714128118fd78d018cef2948c757b7102a67
+  - btwn-b6d-net-a95760f3badd: 98b03c51f03f0c07e8f9befdaecc1cc14bc54a49ec139e35a3daf152d4daa99f
+  - btwn-r1-c8be371179f1-net: d5c0c4e3244b72a009efe9e9fad1561d9c5e0061ba6e1152c99bb65062f11ee9
+  - btwn-u9-9e6e4eed996b-dbnet: 26d1d500c154fbb1696ab55ce8a251849d375cc5ff7315cb4cd36fe28403fbdb
+  - btwn-u9-9e6e4eed996b-proxynet: 023b0d2a9b31b59f8054f2e5c3bb4ef376b7e89ccfcc2bfa4bde7da4e32d2838
+  - host: e64a87ed459e316dc7d3f1e862a607d5b1ce8da79444ce0af9bd0c5d4895f9c6
+  - none: 5f53c580e6651dcb315dd816922f438220145189c6f1ce1f49562a2e525d4b16
+- **Next:** A-D2 focused read-only checks, with fixed template argument encoding, exact current baseline pin, helper metadata and final snapshot. Historical cause remains OPEN; no helper start/recreate/remove.
+
+<a id="cj-ll-016"></a>
+### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
+
+- **Detected:** 2026-11-30, RECOVERY_R1_2_RESUME_04A_2_A_D1, FAIL_STOPPED, EXISTING_HELPER_REVIEW, Unsupported native argument shape.
+- **Evidence:** HELPER_IDENTITY exit0 is last executed Docker command; HELPER_HOST_CONFIG absent. Previous runner rejects any token matching whitespace or double quote; the next requested template {{json .HostConfig}} contains a legitimate space. Failure occurs before Docker process execution. No source mutation, no helper start. This is a script defect, not a Docker error.
+- **Root cause:** Confirmed by code path and user runtime report: native parameter guard conflicts with legal fixed Go template arguments.
+- **Proposed fix:** Keep strict argument policy; permit only fixed safe JSON field templates containing a space and quote the entire token for Windows ProcessStartInfo.Arguments. Reject arbitrary whitespace/quotes/backslashes and unsafe tokens; test accepted/rejected cases, actual JSON query exit code, then inspect existing helper (no credentials output).
+- **Retest:** PENDING. A-D2 must verify legal template runtime and retain all previous safety checks without recreating/starting/removing helper. No claim of generic Windows argv support.
+- **Prevention:** RA-060 restricted native argument encoder plus positive/negative fixtures; RA-058/059 partial diagnostic evidence, independent validation pending.
+- **Status:** DIAGNOSED / FIX_PREPARED; A-D2 pending, source/old container start prohibited, physical restore unauthorized, D6.1 BLOCKED, V1_NO_GO.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -237,7 +263,8 @@
 | P-07 正负向认证与实际协议匹配 | 005, 006, 008 | 指定测试实测；完整通用验收待做 |
 
 | P-08 分项资源快照及复合断言差异证据 | 014, 015 | D3 7/7 fixture + 当时资源实测通过；04A.2-A出现Network不匹配，历史快照diff仍缺失 |
-| P-09 创建前后严格ID清单及primary/final失败分离 | 015 | Candidate；A-D1待实测 |
+| P-09 创建前后严格ID清单及primary/final失败分离 | 015 | A-D1双查询10/10局部PASS；固定当前ID；最终核验待补 |
+| P-10 合法模板参数与安全编码器一致性 | 016 | DIAGNOSED；A-D2实测待完成 |
 
 以上仅为防复发规则及公共资产候选，不表示已修改 RDC-STD-003 或已提交公共资产库。
 
@@ -270,3 +297,4 @@
 | 2026-11-30 | 1.2 | D3 分项比较自测7/7、当前资源稳定、原JSON及语义比较均PASS；CJ-LL-014 NOT_REPRODUCED，保留D2历史FAIL，根因开放；限定设计签核待owner确认。 |
 | 2026-11-30 | 1.3 | 记录owner限定签核和04A.2实施授权；CJ-LL-014未再次复现、根因开放状态不变。 |
 | 2026-11-30 | 1.4 | 新增CJ-LL-015，04A.2-A创建独立helper后Network集合不匹配，启动前停止；保留helper和失败记录，A-D1只读诊断待执行。 |
+| 2026-11-30 | 1.5 | A-D1当前网络双查询10/10一致，记录完整当前网络ID基线；历史CJ-LL-015仍OPEN。新增CJ-LL-016参数guard拒绝合法模板，根因已定位，A-D2待复测。 |
