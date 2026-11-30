@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 2.3  
+**Version:** 2.4  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -60,7 +60,7 @@
 | [CJ-LL-017](#cj-ll-017) | 2026-11-30 | 合成 TAR fixture 缺少 cmp 工具 | DIAGNOSED — 待修复复测 |
 | [CJ-LL-018](#cj-ll-018) | 2026-11-30 | D3历史Docker network事件查询超时 | OPEN — 事件证据缺失 |
 | [CJ-LL-019](#cj-ll-019) | 2026-11-30 | D4 本地基线登记库文件缺失 | RESOLVED_SCOPED |
-| [CJ-LL-020](#cj-ll-020) | 2026-11-30 | D4-D1 MOUNTS_SAFE 挂载检查失败 | OPEN — 实际结构待取证 |
+| [CJ-LL-020](#cj-ll-020) | 2026-11-30 | D4-D1 MOUNTS_SAFE 挂载检查失败 | RESOLVED_SCOPED |
 
 ## 3. Detailed records / 详细记录
 
@@ -261,6 +261,8 @@
 
 - **2026-11-30 D4-D1:** 4.04s, candidate network set and dual methods MATCH; old ID lookup exit1 NOT_FOUND; new 607e4e11...a8e confirmed bridge/local/noninternal/default_bridge flag true, Created 2026-11-30T22:19:16.401962614Z, zero members; all ten member counts zero, other nine fixed IDs present, recovery network matches. Eight final resource comparisons MATCH; 17 containers, 1 volume, 10 networks, 5 images, source and helper states unchanged. Underlying cause unknown, no new baseline approved. Independent mount gate failure CJ-LL-020 blocks helper start. Proposed policy discussion after mount diagnosis: exact IDs for nine protected networks, strict default bridge identity/attributes/membership and scoped transition evidence, explicit owner approval before any change. No general exemption.
 
+- **2026-11-30 D4-D2 follow-through:** exact diagnostic candidate ten IDs and five image identities, 17 containers, one volume, eight final comparisons MATCH. No new network delta during read-only diagnosis; no underlying trigger established, no additional event query. Mount false positive confirmed separately (CJ-LL-020). Registry v1.5 remains blocked. Proposed next gate is owner review of a synthetic-only transition rule: exact current ten IDs before start, nine protected network IDs/metadata/members invariant, unique empty default bridge with required attributes, at most one ID substitution only within start/attach window, old absent, normalized configuration equal, explicit evidence and post-run review before new pin promotion. Any other deviation fails closed. Not a general exception or source-access authorization.
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -320,12 +322,16 @@
 - **Next D4-D2 read-only diagnostic:** verify pinned registry, exact current inventory and source/helper states; query .Mounts independently and full container inspect parsed in memory, no raw config/credentials output; compare original pipeline shape vs normalized item-wise shape; test empty, safe single, unsafe volume/bind, wrong destination, malformed/nested/null data, fail closed. Print only sanitized mount type/destination (classify unexpected paths), source-volume reference boolean and shape counts, compare two methods; check HostConfig.Tmpfs/Binds/Mounts/VolumesFrom, never read mount contents. Record both original and corrected results. Only identify false positive if actual shape and independent methods support it. No start/create/remove or automatic network approval.
 - **Status:** OPEN; RA-065 candidate strict Docker mount-array normalization and dual-read evidence. Related prior array issues remain scoped resolved; no claim of generic repair. D4 dependencies and real backup not executed.
 
+- **2026-11-30 D4-D2 actual retest:** DIAGNOSTIC_COMPLETE / COMPLETE, 3.49s; primary/final failure null. Ten mount fixtures PASS (empty, tmpfs, volume, bind, wrong destination, nested, null, null item, object not array, missing fields). Actual direct Mounts JSON=[]; original pipeline produces count1/nested count1 and MOUNTS_SAFE=false; wrapper-object parse retains array schema, count0, safe=true. Independent full inspect count0 and safe=true, methods agree, expected HostConfig.Tmpfs and absence of host resources confirmed. Corrected safe=true, ARRAY_SHAPE_FALSE_POSITIVE_CONFIRMED. Exact 17 containers/1 volume/10 diagnostic candidate networks/5 images and eight before/after comparisons match; source/failed/new helper states unchanged; no resource or DB operations, no actual dependency probe. Confirmed cause: PowerShell pipeline preserved the empty array as one array item; assertion inspected that item as a mount. Correction: wrap raw array in JSON object and enforce schema/item whitelist; never coerce arbitrary null/objects or silently skip unsafe mounts.
+- **Prevention gap:** CJ-LL-012 had already established explicit JSON array normalization; D4-D1 did not consistently reuse it. For future Docker arrays, require validated parser + actual shape/negative fixtures; do not repeat unverified pipeline patterns. RA-065 project-scoped positive and ten fixture checks passed, independent generic acceptance pending. Command-record label in D4-D2 is generic '--context' for Docker queries; this limits per-command attribution, not the observed mount results. Fix future runner labels to explicit command IDs, link to CJ-LL-014/P-05 evidence controls; initial Git rev-parse128 followed by verified fetch/lookup is an expected cache-miss branch, not a failed gate.
+- **Current status:** RESOLVED_SCOPED. Original D4-D1 FAIL retained. Combined 19 other prior checks + corrected mount check support scoped metadata evidence, not a single simultaneous full prestart gate. New helper stays created, network policy remains pending owner approval, runtime TMPFS and 23-tool tests not executed.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
 |---|---|---|
 | P-01 SHA256 格式和来源预检 | 003 | 已有项目复测；通用规范待独立验证 |
-| P-02 JSON 缺失/空 map/数组形状 fixture | 004, 011, 012, 020 | D4-D1 mount检查失败，实际shape待取证；统一helper待验收 |
+| P-02 JSON 缺失/空 map/数组形状 fixture | 004, 011, 012, 020 | D4-D2实际空数组误判复现并修复，10/10 fixture PASS；后续必须复用，通用helper待验收 |
 | P-03 外部客户端版本及完整参数预检 | 008, 009 | 诊断实测；真实逻辑备份仍待验证 |
 | P-04 Windows argv / embedded quotes / Start-Job 对照测试 | 013 | 原 template 故障复现，JSON 替代实测通过；精确 argv 根因待证实 |
 | P-05 逐命令错误分类、报告与断点恢复 | 002, 009, 013, 014 | D2 标签命令级诊断实测；最终复合断言仍缺分项证据 |
@@ -378,3 +384,4 @@
 | 2026-11-30 | 2.1 | D4-PREP实际通过，固定Git blob提取/本地无损保存验证，CJ-LL-019限定解决；D4完整工具测试待执行，基线V1.2不变。 |
 | 2026-11-30 | 2.2 | D4-R2创建新helper后再次捕获网络ID差异，CJ-LL-015继续OPEN；保留未启动helper及新指纹，基线V1.3阻塞，CJ-LL-019实际D4文件读取复测通过。 |
 | 2026-11-30 | 2.3 | D4-D1确认第三代默认bridge且最终资源不变，新增CJ-LL-020挂载检查失败；基线V1.4补证据与两镜像ID，执行仍阻塞。 |
+| 2026-11-30 | 2.4 | D4-D2确认Mount空数组误判并修复，CJ-LL-020限定解决；基线V1.5补证据，网络策略仍待owner批准，工具未运行。 |

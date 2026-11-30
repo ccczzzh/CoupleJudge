@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.4",
+  "version": "1.5",
   "updated": "2026-11-30",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -1563,12 +1563,12 @@
       "object": "btwn-cold-dependency-20261130_221911_a7561718",
       "status": "OBSERVED_UNAPPROVED",
       "source_refs": [],
-      "verification": "USER_RUNTIME_REPORT; independent read-only inspection pending",
+      "verification": "D4-D1 identity/19 other checks and Cmd hash match; D4-D2 mount safety independently confirmed; fresh full prestart guard required",
       "latest_observation": {
         "date": "2026-11-30",
-        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_D1",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_D2",
         "run_id": "20261130_221911_a7561718",
-        "source": "User console report, 4.04 s, FAIL_STOPPED / EXISTING_HELPER_REVIEW",
+        "source": "User console report, 3.49 s, DIAGNOSTIC_COMPLETE",
         "reviewed_script_commit": "072f6d8e9df10a51ddb1892f099ddaf14d9910cc",
         "prior_review_commit": "10efc8649dd80d4134343048472a6972048c6566",
         "state": "created",
@@ -1576,14 +1576,25 @@
         "oom_killed": false,
         "started_at": "0001-01-01T00:00:00Z",
         "finished_at": "0001-01-01T00:00:00Z",
-        "reviewed_main_commit": "4efb60a96e4ff9dee19477f1c254706f542b510b",
-        "isolation_checks_passed": 19,
+        "reviewed_main_commit": "2a96fc0294f0c0b758adb191a06d3b67677d3247",
+        "isolation_checks_passed": 20,
         "isolation_checks_total": 20,
-        "mounts_safe": false,
+        "mounts_safe": true,
         "tmpfs_match": true,
-        "script_hash_match": true
+        "script_hash_match": true,
+        "mounts_safe_previous": false,
+        "raw_empty_array": true,
+        "original_nested_array_count": 1,
+        "normalized_mount_count": 0,
+        "independent_mount_count": 0,
+        "independent_methods_agree": true,
+        "no_host_resources": true,
+        "mount_fixtures_passed": 10,
+        "mount_fixtures_total": 10,
+        "diagnosis": "ARRAY_SHAPE_FALSE_POSITIVE_CONFIRMED",
+        "isolation_evidence_scope": "Combined D4-D1 19 other checks and D4-D2 mount correction across two read-only runs, not a simultaneous full prestart check"
       },
-      "note": "Retain unstarted; mount safety failed; no start pending diagnosis and approval."
+      "note": "Retain unstarted; mount parsing issue resolved within scope; network policy/operational approval and full current guard pending."
     },
     "R1_D4_DEPENDENCY_PROBE_SCRIPT": {
       "type": "SCRIPT_SHA256",
@@ -1600,7 +1611,7 @@
         "cmd_hash_match": true,
         "runtime_executed": false
       },
-      "note": "Hash reported from prepared bytes, not yet independently verified from container Cmd."
+      "note": "Decoded Cmd SHA256 verified D4-D1; synthetic runtime not executed."
     },
     "R1_INVENTORY_IMAGE_4": {
       "type": "IMAGE_ID",
@@ -1632,7 +1643,7 @@
     }
   },
   "network_baseline": {
-    "status": "BLOCKED_PENDING_MOUNT_DIAGNOSIS_AND_NETWORK_POLICY",
+    "status": "BLOCKED_PENDING_OWNER_NETWORK_POLICY_DECISION",
     "previous_keys": [
       "NETWORK_R2_OBSERVED_NEW",
       "NETWORK_B5_DBNET",
@@ -1662,15 +1673,17 @@
     ],
     "latest_observation": {
       "date": "2026-11-30",
-      "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_D1",
-      "source": "User console report, 4.04 s, FAIL_STOPPED / EXISTING_HELPER_REVIEW",
-      "reviewed_main_commit": "4efb60a96e4ff9dee19477f1c254706f542b510b",
-      "diagnosis": "SECOND_DEFAULT_BRIDGE_REPLACEMENT_CONFIRMED",
+      "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_D2",
+      "source": "User console report, 3.49 s, DIAGNOSTIC_COMPLETE",
+      "reviewed_main_commit": "2a96fc0294f0c0b758adb191a06d3b67677d3247",
+      "diagnosis": "SECOND_DEFAULT_BRIDGE_REPLACEMENT_CONFIRMED_IN_D4_D1",
       "other_nine_present": true,
       "all_ten_networks_empty": true,
       "root_cause_verified": false,
       "identity_of_new_network_verified": true,
-      "inventory_unchanged": true
+      "inventory_unchanged": true,
+      "network_ids_unchanged_in_d4_d2": true,
+      "mount_gate_diagnostic_pass": true
     },
     "active_keys": [],
     "prior_approval": {
@@ -1680,6 +1693,13 @@
       "accepted_limits": "Default bridge replacement trigger unknown; historical event query incomplete; no source/old/failed helper startup or source volume modification. Exact ten IDs must be rechecked before any create/start; any further difference blocks.",
       "evidence": "A-D3 DIAGNOSTIC_COMPLETE, 17.29 s",
       "prior_main_commit": "e2cd4473ff079fe11faf2175125b959ce7f01044"
+    },
+    "proposed_policy": {
+      "status": "PROPOSED_NOT_APPROVED",
+      "scope": "Only start/attach of existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe; no source mounts or new resources",
+      "prestart": "Require exact D4-D1/D2 ten-ID candidate set, all nine protected IDs, named metadata, no members, one default bridge with flag=true, driver bridge, local, internal=false; full helper configuration and Cmd hash, exact 17 containers/1 volume/5 images and protected states. Any prestart change stops.",
+      "poststart": "Require exact unchanged nine protected IDs and matching metadata/member sets, only existing helper created->exited, all other resources/states unchanged. Default bridge unchanged or at most one observed ID replacement, old absent and unique new default bridge with same required attributes, zero members and same normalized configuration (options/IPAM, excluding identity/creation metadata); capture full IDs, metadata and differences; no silent promotion; report conditional transition for review. Any additional difference or unverifiable condition fails closed.",
+      "limits": "No blanket bridge exemption, no claim of underlying cause, no authorization for actual backup or restore; new bridge ID observed only until reviewed; approval and positive/negative fixtures required before execution."
     }
   },
   "history": [
@@ -1715,6 +1735,13 @@
       "change": "D4-D1 bridge identity verified, helper Cmd hash matched but mounts guard failed; add two observed image IDs for exact diagnostic comparison. No operational approval.",
       "prior_registry_blob": "0fb2f8ba3e10d583af0ef3be38800d9550d03d02",
       "prior_main_commit": "4efb60a96e4ff9dee19477f1c254706f542b510b"
+    },
+    {
+      "date": "2026-11-30",
+      "version": "1.5",
+      "change": "D4-D2 mount false positive confirmed; combined scoped isolation evidence complete, exact diagnostic inventories stable; network remains blocked pending owner decision. Proposed synthetic-only transition policy not approved.",
+      "prior_registry_blob": "60084fa2f048757c758e98b77eed97b14a5f25c5",
+      "prior_main_commit": "2a96fc0294f0c0b758adb191a06d3b67677d3247"
     }
   ],
   "diagnostic_image_inventory": {

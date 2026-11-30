@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-11-30（Europe/London），D4-D1确认第三代默认bridge，17容器/1卷/10网/5镜像及八组最终比对一致；helper 19/20检查通过但MOUNTS_SAFE=false。CJ-LL-020 OPEN；下一项D4-D2仅挂载结构诊断，基线V1.4阻塞，经验V2.3。
+更新：2026-11-30（Europe/London），D4-D2 DIAGNOSTIC_COMPLETE，10/10 mount fixture及实际双查询通过，空数组误判确认，CJ-LL-020 RESOLVED_SCOPED；8组资源比较不变。基线V1.5仍阻塞，经验V2.4；下一项D4-GATE限定网络策略待owner批准。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -8,7 +8,7 @@
 
 ## 1. 当前状态与最短恢复路径
 
-**最近日终交接：[2026-11-28 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。** 最新入口 **RESUME-04A.2-A-D4-D2**：D4-D1确认默认bridge身份、最终资源不变，helper脚本hash MATCH但MOUNTS_SAFE=false；先只读取证真实mount数组及解析形状，基线仍阻塞，不创建/启动/删除任何资源。开发前核对[CJ-STD-001 v1.4 §9/10](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)、[经验台账](docs/LESSONS_LEARNED.md)、[基线登记](docs/BASELINE_REGISTRY.json)。
+**最近日终交接：[2026-11-28 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。** 最新入口 **RESUME-04A.2-A-D4-GATE**：D4-D2确认空数组误判，mount限定通过，资源不变；等待owner批准精确候选及合成依赖测试专用bridge变化策略，未批准不得启动helper。开发前核对[CJ-STD-001 v1.4 §9/10](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)、[经验台账](docs/LESSONS_LEARNED.md)、[基线登记](docs/BASELINE_REGISTRY.json)。
 
 | 指标 | 截止状态 |
 |---|---|
@@ -301,8 +301,9 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](archive/ha
   - [x] RESUME-04A.2-A-D4-PREP：PREP_COMPLETE / COMPLETE，6.57s；固定Git commit fetch、blob提取与自测PASS，c8c6af0ec6e414f0517d003d233ce213c9e7bab7实际匹配；V1.2/86记录/10有效网，LOCAL_FILE_CREATED=true，0 Docker命令，无数据库读写；CJ-LL-019 RESOLVED_SCOPED，原FAIL保留；其他异常分支未实测。
   - [!] RESUME-04A.2-A-D4-R2：20261130_221911_a7561718，registry/历史pin/source/原10网/encoder PASS，CREATE_HELPER exit0，btwn-cold-dependency-20261130_221911_a7561718 / 4767e5ca16627ee208604f66f8ce2b61aaac5b9bd05761d9c2daa01f6676ca67，created未启动，probe SHA256 b71ceb10608c596f944928e450b63fa6db9cf0fe3b80ff8cc16c09330b7a96f5；创建与最终比较均Networks移除4e5c965c3743f9388dd38de32867fda9fca1db4a8fcb29ac5c77293904fae713、新增607e4e11c10b192455ad62ff58d5052f0e924dedd7408efa19757654f598ea8e，其余分项MATCH，5.87s，FAIL_STOPPED。工具未执行，CJ-LL-015 OPEN，CJ-LL-019文件复测PASS。
   - [!] RESUME-04A.2-A-D4-D1：第三代607e4e11...a8e确认bridge/local/noninternal/default_bridge=true/0成员，旧ID NOT_FOUND，其余9网及全部网络0成员，helper 19/20配置检查true，SCRIPT_HASH_MATCH=true，MOUNTS_SAFE=false，实际mount结构未输出；8组最终资源MATCH，4.04s，FAIL_STOPPED；CJ-LL-015/020 OPEN。
-  - [ ] **RESUME-04A.2-A-D4-D2（当前）**：仅只读mount独立双查询、原解析复现及严格归一化正负向fixture、精确17容器/1卷/10候选网/5镜像和状态前后核验；不启动/创建/删除，不读源卷。网络候选和挂载门禁均未获执行许可。
-  - [ ] D4网络策略评估：待挂载诊断后提出限定策略并由owner批准；九个非默认bridge ID严格固定，默认bridge属性/成员/差异证据明确，不自动豁免。
+  - [x] RESUME-04A.2-A-D4-D2：DIAGNOSTIC_COMPLETE，10/10 mount fixture PASS，实际[]原解析1项/嵌套1项/false；修订及独立查询0项/true且一致，tmpfs配置及无host资源true，ARRAY_SHAPE_FALSE_POSITIVE_CONFIRMED；精确17容器/1卷/10候选网/5镜像，八组最终比较MATCH，3.49s；CJ-LL-020 RESOLVED_SCOPED，原FAIL保留。
+  - [ ] **RESUME-04A.2-A-D4-GATE（当前）**：待owner批准第三代默认bridge精确候选及仅现有合成依赖helper start/attach窗口的限定策略：启动前十网精确一致，其他9网身份/属性/成员不变；仅默认bridge可观测一次ID替换，旧ID缺失、新ID唯一默认bridge/flag=true/local/noninternal/0成员且规范化Options/IPAM一致；分项证据和事后审核，其他偏差fail closed。新值不自动升格，无实际备份/恢复授权。
+  - [ ] RESUME-04A.2-A-D4-R3：门禁批准后复用现有helper，不新建，先完整复核隔离/命令hash/修订mount解析及策略正负向fixture，再运行23工具合成预检；保留原失败helper；禁止启动源库、历史容器、修改源卷。
   - [ ] 04A.2-A工具修订：网络门禁通过后完整工具存在性/参数能力检查、设计cmp替代或固定本地镜像方案，保留原失败helper，新增工具容器需重新安全验收；实际TAR测试BLOCKED。
   - [ ] RESUME-04A.2-B：独立F盘受保护新目录、容量及写入回读。
   - [ ] RESUME-04A.2-C/D：只读源卷工具容器，启动前核验独占、RO/nocopy、无匿名卷和网络；测量源文件及容量。
@@ -420,9 +421,9 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - README / 早期 handover 的日期与阶段为历史快照，最新状态以本主 TODO 为准；后续文档同步时统一日期与 gate。
 - 保存脚本至 Development/Patches 或 Testing/Scripts，执行证据至 Testing/Runs、Reports、Evidence；Downloads/Temp 非最终存储。旧失败及原始文件不可覆盖，敏感本地证据不进入 Git。
 - 日终本轮仅新增 EOD handover、更新主 TODO、旧版原文归档和索引；未修改应用代码、未合并 B5、未运行数据库/微信/API、未部署。跨对话部分证据未完全恢复，后续补录不能倒填 PASS。
-- 下一次恢复入口：RESUME-04A.2-A-D4-D2只读mount专项；保留两helper，基线V1.4阻塞，禁止创建/启动/删除；原库启动/独立恢复/替换轮换迁移未授权，D6.1-A-R2/E5D.6A BLOCKED。
+- 下一次恢复入口：RESUME-04A.2-A-D4-GATE待owner批准限定网络策略；基线V1.5仍阻塞，禁止创建/启动/删除；原库启动/独立恢复/替换轮换迁移未授权，D6.1-A-R2/E5D.6A BLOCKED。
 
-**当前：R0_ASSET_PROTECTION_PASS_WITH_EXPLICIT_LIMITS | R1_1_DESIGN_PREFLIGHT_PASS_WITH_LIMITS | R1_2_C_15_OF_15_PASS | D4_EVIDENCE_COLLECTED | D5_PASS_WITH_EXPLICIT_LIMITS | D6_1_A_R1_FAIL | D6_1_A_D1_UNSUPPORTED_CONNECT_TIMEOUT_CONFIRMED | RESUME_03_D1_PASS | RESUME_04A_1_D1_STARTUP_OPTIONS_PASS | RESUME_04A_1_D1_LABEL_COMMAND_FAIL | RESUME_04A_1_D2_LABEL_PASS | RESUME_04A_1_D2_FINAL_INVENTORY_FAIL | RESUME_04A_1_D3_PASS | CJ_LL_014_NOT_REPRODUCED_ROOT_CAUSE_OPEN | RESUME_04A_1_GATE_PASS_WITH_EXPLICIT_LIMITS | RESUME_04A_2_AUTHORIZED | RESUME_04A_2_A_FAIL_NETWORK_SET | CJ_LL_015_OPEN | RESUME_04A_2_A_D1_NETWORK_QUERY_PASS_GUARD_FAIL | CJ_LL_016_DIAGNOSED | RESUME_04A_2_A_D2_PASS | CJ_LL_015_NOT_REPRODUCED_ROOT_CAUSE_OPEN | CJ_LL_016_RESOLVED_SCOPED | RESUME_04A_2_A_R2_FAIL_MISSING_CMP_AND_NETWORK_DELTA | CJ_LL_015_REOPENED | CJ_LL_017_DIAGNOSED | RESUME_04A_2_A_D3_DIAGNOSTIC_COMPLETE | CJ_LL_015_BRIDGE_DELTA_CONFIRMED_TRIGGER_OPEN | CJ_LL_018_EVENT_TIMEOUT_OPEN | RESUME_04A_2_A_D3_GATE_PASS_WITH_LIMITS | RESUME_04A_2_A_D4_REGISTRY_MISSING_FAIL | CJ_LL_019_RESOLVED_SCOPED | RESUME_04A_2_A_D4_PREP_PASS | RESUME_04A_2_A_D4_R2_FAIL_NETWORK_DELTA | RESUME_04A_2_A_D4_D1_FAIL_MOUNTS | CJ_LL_020_OPEN | RESUME_04A_2_A_D4_D2_PENDING | CJ_STD_001_V1_4_ACTIVE | BASELINE_V1_4_BLOCKED | D6_1_A_R2_BLOCKED | D6_1_RESTORE_NOT_EXECUTED | DAILY_CLOSEOUT_INCOMPLETE | R1_2_FORMAL_GATE_BLOCKED | E5D_6A_BLOCKED | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN | V1_NO_GO.**
+**当前：R0_ASSET_PROTECTION_PASS_WITH_EXPLICIT_LIMITS | R1_1_DESIGN_PREFLIGHT_PASS_WITH_LIMITS | R1_2_C_15_OF_15_PASS | D4_EVIDENCE_COLLECTED | D5_PASS_WITH_EXPLICIT_LIMITS | D6_1_A_R1_FAIL | D6_1_A_D1_UNSUPPORTED_CONNECT_TIMEOUT_CONFIRMED | RESUME_03_D1_PASS | RESUME_04A_1_D1_STARTUP_OPTIONS_PASS | RESUME_04A_1_D1_LABEL_COMMAND_FAIL | RESUME_04A_1_D2_LABEL_PASS | RESUME_04A_1_D2_FINAL_INVENTORY_FAIL | RESUME_04A_1_D3_PASS | CJ_LL_014_NOT_REPRODUCED_ROOT_CAUSE_OPEN | RESUME_04A_1_GATE_PASS_WITH_EXPLICIT_LIMITS | RESUME_04A_2_AUTHORIZED | RESUME_04A_2_A_FAIL_NETWORK_SET | CJ_LL_015_OPEN | RESUME_04A_2_A_D1_NETWORK_QUERY_PASS_GUARD_FAIL | CJ_LL_016_DIAGNOSED | RESUME_04A_2_A_D2_PASS | CJ_LL_015_NOT_REPRODUCED_ROOT_CAUSE_OPEN | CJ_LL_016_RESOLVED_SCOPED | RESUME_04A_2_A_R2_FAIL_MISSING_CMP_AND_NETWORK_DELTA | CJ_LL_015_REOPENED | CJ_LL_017_DIAGNOSED | RESUME_04A_2_A_D3_DIAGNOSTIC_COMPLETE | CJ_LL_015_BRIDGE_DELTA_CONFIRMED_TRIGGER_OPEN | CJ_LL_018_EVENT_TIMEOUT_OPEN | RESUME_04A_2_A_D3_GATE_PASS_WITH_LIMITS | RESUME_04A_2_A_D4_REGISTRY_MISSING_FAIL | CJ_LL_019_RESOLVED_SCOPED | RESUME_04A_2_A_D4_PREP_PASS | RESUME_04A_2_A_D4_R2_FAIL_NETWORK_DELTA | RESUME_04A_2_A_D4_D1_FAIL_MOUNTS | CJ_LL_020_RESOLVED_SCOPED | RESUME_04A_2_A_D4_D2_PASS | RESUME_04A_2_A_D4_GATE_PENDING_OWNER | CJ_STD_001_V1_4_ACTIVE | BASELINE_V1_5_BLOCKED | D6_1_A_R2_BLOCKED | D6_1_RESTORE_NOT_EXECUTED | DAILY_CLOSEOUT_INCOMPLETE | R1_2_FORMAL_GATE_BLOCKED | E5D_6A_BLOCKED | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN | V1_NO_GO.**
 
 
 ## 日终工作流规则（2026-11-28 用户确认）
@@ -451,4 +452,4 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 
 - [x] CJ-LL-019：D4-PREP实测固定Git blob提取、本地缺失文件创建及完整性验证PASS，RA-064项目范围正向实测通过，异常分支与通用资产验收仍待完成；V1.2保持不变。
 
-- [ ] CJ-LL-020：MOUNTS_SAFE=false，实际mount结构未取证，疑似数组形状问题但未证实；RA-065候选，D4-D2待实测。
+- [x] CJ-LL-020：实际空数组误判确认、修订及双查询PASS、10/10 fixture；RA-065项目范围通过，通用验收待做；D4运行前重新核验，CJ-LL-015/018仍OPEN。
