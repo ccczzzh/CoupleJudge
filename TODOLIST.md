@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-11-30（Europe/London），04A.2-A-R2 FAIL：cmp缺失exit20，Network ID实际比较差异；源未变。下一项A-D3只读网络身份诊断。CJ-STD-001 v1.3强制每任务前核对Lessons Learned、报错即时登记及修复复测闭环。
+更新：2026-11-30（Europe/London），CJ-STD-001 v1.4 新增强制基线信息登记库及查阅/更新准则；当前仍为04A.2-A-D3只读网络身份诊断，CJ-LL-015 OPEN、CJ-LL-017 DIAGNOSED，D6.1-A-R2 BLOCKED。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -434,3 +434,8 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 
 - [x] Owner 2026-11-30确认：CJ-STD-001 v1.3 §9.1 每次开发/脚本/测试/重试前读取最新main Lessons Learned及相关标准，记录版本commit、适用ID、预防措施及风险；§9.2 报错即时更新台账，修复后补根因、方案、实际复测及预防；同一ID复发追加，不覆盖原FAIL，远端回读核验；未同步阻塞正常重试。每日核对纳入原五项日终第1项。
 - [ ] CJ-LL-017：cmp command -v 缺失，exit20，后续依赖未测；RA-061/062候选，完整工具能力与替代fixture待实际复测。
+
+## 基线信息登记库（2026-11-30 owner确认）
+- [x] 新建唯一 [BASELINE_REGISTRY.json](docs/BASELINE_REGISTRY.json) V1.0，首轮6份核心文档去重77个64位标识（61 SHA256、2容器ID、3镜像ID、11网络ID），加4个Git对象引用及5项其他引用共86条。非全历史/本地磁盘穷尽盘点；未重新实测本机对象。源文件和历史报告保留。
+- [x] [CJ-STD-001 v1.4 §10](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) 生效：每次使用固定值前读取最新登记库，按key/type/status/source核验并记录 BASELINE_PRECHECK；新值/变更/废弃即时更新、保留历史及批准依据、main回读，记录 BASELINE_UPDATE，不能静默换pin。日终第1项对账。与§9 Lessons Learned门禁共同执行。
+- [ ] 04A.2-A-D3仍待实际运行：NETWORK_BRIDGE_PRE_R2 为历史阻塞pin、NETWORK_R2_OBSERVED_NEW为未批准观测；禁止用新值替换正式基线。先只读核实网络身份及差异；不得启动/创建/删除资源。登记库新增不代表冷备份/恢复或释放门禁通过。
