@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 1.5  
+**Version:** 1.6  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -53,8 +53,8 @@
 | [CJ-LL-012](#cj-ll-012) | 2026-11-30 | Config.Cmd JSON 数组被包装成嵌套数组 | RESOLVED_SCOPED |
 | [CJ-LL-013](#cj-ll-013) | 2026-11-30 | 容器 ownership label 读取命令失败 | RESOLVED_SCOPED |
 | [CJ-LL-014](#cj-ll-014) | 2026-11-30 | D2 最终资源一致性校验失败 | NOT_REPRODUCED — 根因仍开放 |
-| [CJ-LL-015](#cj-ll-015) | 2026-11-30 | 04A.2-A 创建工具容器后 Network 集合不匹配 | OPEN — 历史根因未明 |
-| [CJ-LL-016](#cj-ll-016) | 2026-11-30 | 原生命令参数校验拒绝合法 JSON 模板 | DIAGNOSED — 待修复复测 |
+| [CJ-LL-015](#cj-ll-015) | 2026-11-30 | 04A.2-A 创建工具容器后 Network 集合不匹配 | NOT_REPRODUCED — 历史根因未明 |
+| [CJ-LL-016](#cj-ll-016) | 2026-11-30 | 原生命令参数校验拒绝合法 JSON 模板 | RESOLVED_SCOPED |
 
 ## 3. Detailed records / 详细记录
 
@@ -213,7 +213,7 @@
 - **Owner decision (2026-11-30):** 明确接受D2历史失败根因尚未确认的限制，04A.1限定PASS；批准04A.2独立备份工具及F盘文件/只读源卷实施。NOT_REPRODUCED及历史FAIL保持，根因未关闭；04A.2-A先做无源卷的合成fixture；04A.4/04B仍未授权。
 
 <a id="cj-ll-015"></a>
-### CJ-LL-015 — 工具容器创建后 Network 集合不匹配（当前）
+### CJ-LL-015 — 工具容器创建后 Network 集合不匹配
 
 - **Detected / stage:** 2026-11-30, RECOVERY_R1_2_D6_1_RESUME_04A_2_A, run 20261130_213035_f289dcc3, console-only, 5.76s. HELPER_ISOLATION 原始失败，finally 更新 FINAL_STAGE=FINAL_RESOURCE_CHECK；FAIL_STOPPED。
 - **Observed error:** Unexpected creation delta or anonymous volume. SOURCE_GUARD、HELPER_CREATED PASS。新 helper btwn-r1-c8be371179f1-cold-fixture-20261130_213035_f289dcc3，ID 9fd9e6f48607e16f78f8b2b73434653896abdd941164889134f0e08c2b9e0ce8。HELPER_START_REQUESTED=false；HELPER_STATE=null（当前实际状态待只读核对），隔离与匿名卷门禁未正式验收；TAR、fixture未执行。
@@ -239,6 +239,9 @@
   - none: 5f53c580e6651dcb315dd816922f438220145189c6f1ce1f49562a2e525d4b16
 - **Next:** A-D2 focused read-only checks, with fixed template argument encoding, exact current baseline pin, helper metadata and final snapshot. Historical cause remains OPEN; no helper start/recreate/remove.
 
+- **2026-11-30 A-D2 retest:** 用户报告 RECOVERY_R1_2_RESUME_04A_2_A_D2，DIAGNOSTIC_COMPLETE / COMPLETE，1.90s；固定16个容器ID及状态、D1十个网络ID、双查询均匹配，最终六类比较无增减、源停止状态及时间戳不变。现有helper全部21项配置布尔检查true，合成fixture 3073 bytes，SHA256 3766da5f1345c62fde979b262cc6d3ba4256c5ff8c7c8e9f1c078f53aa1ad358，与预期匹配；none/目标内部网身份匹配、helper无其他网络成员关系。未创建或启动容器、未读源卷。RA-058/059项目限定复测通过。
+- **Current status:** NOT_REPRODUCED（当前固定基线稳定；不是重新创建容器复现实验）；历史R1失败保留，创建前完整快照缺失、根因仍未确认。原失败未被撤销。现有helper的启动前检查已取得限定证据；下一项04A.2-A-R2仅启动该固定ID做合成TAR测试，启动前复核关键安全配置、命令hash及当前网络基线，不创建新资源。真实备份/恢复未执行，04A.4/04B未授权。
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -249,6 +252,9 @@
 - **Retest:** PENDING. A-D2 must verify legal template runtime and retain all previous safety checks without recreating/starting/removing helper. No claim of generic Windows argv support.
 - **Prevention:** RA-060 restricted native argument encoder plus positive/negative fixtures; RA-058/059 partial diagnostic evidence, independent validation pending.
 - **Status:** DIAGNOSED / FIX_PREPARED; A-D2 pending, source/old container start prohibited, physical restore unauthorized, D6.1 BLOCKED, V1_NO_GO.
+
+- **2026-11-30 A-D2 fix/retest:** restricted encoder白名单只允许固定JSON模板含空格，Windows ProcessStartInfo将完整模板作为单一带引号参数；其他非白名单参数仍受安全字符限制。7/7正负向fixture PASS，HELPER_HOST_CONFIG等实际查询exit0、stderr为空；全部受检配置/最终资源比对通过，1.90s。原失败发生在guard、不是Docker本身报错。RA-060项目限定验证通过，非通用argv执行器验收。
+- **Current status:** RESOLVED_SCOPED。保留原A-D1 FAIL，真实TAR运行待04A.2-A-R2；无源数据读取或修改。
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -263,8 +269,8 @@
 | P-07 正负向认证与实际协议匹配 | 005, 006, 008 | 指定测试实测；完整通用验收待做 |
 
 | P-08 分项资源快照及复合断言差异证据 | 014, 015 | D3 7/7 fixture + 当时资源实测通过；04A.2-A出现Network不匹配，历史快照diff仍缺失 |
-| P-09 创建前后严格ID清单及primary/final失败分离 | 015 | A-D1双查询10/10局部PASS；固定当前ID；最终核验待补 |
-| P-10 合法模板参数与安全编码器一致性 | 016 | DIAGNOSED；A-D2实测待完成 |
+| P-09 创建前后严格ID清单及primary/final失败分离 | 015 | A-D2固定网络及分项比较PASS；历史根因开放 |
+| P-10 合法模板参数与安全编码器一致性 | 016 | A-D2 7/7及实际JSON查询PASS；通用验收待审 |
 
 以上仅为防复发规则及公共资产候选，不表示已修改 RDC-STD-003 或已提交公共资产库。
 
@@ -298,3 +304,4 @@
 | 2026-11-30 | 1.3 | 记录owner限定签核和04A.2实施授权；CJ-LL-014未再次复现、根因开放状态不变。 |
 | 2026-11-30 | 1.4 | 新增CJ-LL-015，04A.2-A创建独立helper后Network集合不匹配，启动前停止；保留helper和失败记录，A-D1只读诊断待执行。 |
 | 2026-11-30 | 1.5 | A-D1当前网络双查询10/10一致，记录完整当前网络ID基线；历史CJ-LL-015仍OPEN。新增CJ-LL-016参数guard拒绝合法模板，根因已定位，A-D2待复测。 |
+| 2026-11-30 | 1.6 | A-D2全部检查通过，CJ-LL-016限定解决；CJ-LL-015当前稳定、历史根因开放/NOT_REPRODUCED；现有helper隔离和fixture指纹通过，下一项仅运行既有helper的合成TAR测试。 |
