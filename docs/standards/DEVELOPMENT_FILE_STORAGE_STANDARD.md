@@ -1,8 +1,8 @@
 # CoupleJudge — Development File Storage Standard
 
 **Standard ID:** CJ-STD-001  
-**Version:** 1.2  
-**Effective date:** 2026-11-28  
+**Version:** 1.3  
+**Effective date:** 2026-11-30  
 **Status:** Active  
 **Scope:** All CoupleJudge / BTWN development, testing, security review and release-preparation work, including B4, B5 and subsequent stages.
 
@@ -80,7 +80,7 @@ Each security test run SHOULD retain, where applicable: script and source baseli
 
 ## 6. Implementation and acceptance / 执行与验收
 
-For every new development or security stage (B4, B5 and later):
+For every new development or security stage (B4, B5 and later), the mandatory Lessons Learned review and error lifecycle in §9 apply before and throughout work:
 
 1. Identify the project root, output category, revision and unique run directory.
 2. Create outputs in the designated project directory; do not overwrite earlier revisions.
@@ -121,16 +121,51 @@ Effective 2026-11-28, as confirmed by the project owner, every development day M
 
 ### 7.3 Daily status and recovery record
 
-Each daily handover must identify the five items individually as PASS, PENDING, FAIL or justified NO_CHANGE/N/A (only where genuinely applicable), with evidence references and next action. Daily closeout is COMPLETE only if all five required actions have verified results or a justified non-applicability; a normal shutdown may still occur with a recorded INCOMPLETE closeout. Do not label unexecuted work PASS. Record the checkpoint commit and protected backup/manifest references without exposing private paths/keys where inappropriate. The next session starts by checking the current main TODO and latest handover, then addresses outstanding backup risks before further business mutations as applicable.
+Each daily handover must identify the five items individually as PASS, PENDING, FAIL or justified NO_CHANGE/N/A (only where genuinely applicable), with evidence references and next action. Daily closeout is COMPLETE only if all five required actions have verified results or a justified non-applicability; a normal shutdown may still occur with a recorded INCOMPLETE closeout. Do not label unexecuted work PASS. Record the checkpoint commit and protected backup/manifest references without exposing private paths/keys where inappropriate. The next session starts by checking the current main TODO, latest handover, active standards and latest Lessons Learned register (§9), then addresses outstanding backup risks before further business mutations as applicable. Item 1 must also verify that all failures and repair/retest evidence for the day are reflected in the register; an incomplete register means item 1 is not PASS.
 
 Initial adoption: 2026-11-27 TODO/handover exist, but checkpoint and verified independent backup were not completed. On 2026-11-28 the old B5 tmpfs database was confirmed reinitialized with no business tables; no verified old backup was found in the scanned scope. Preserve historical evidence, complete RECOVERY-R0 asset protection, and separately approve a new persistent test epoch if no valid old backup is found. A volatile database requires a consistent backup and verified recovery BEFORE stopping it. Do not infer persistence from container ID or health. No backup or checkpoint is implied by this standard update.
 
 ## 8. Change control / 版本管理
 
-Changes to directory conventions, retention rules, or allowed exceptions MUST be documented in a new revision of this standard and committed to GitHub. Until superseded, version 1.2 is the default for all future CoupleJudge development scripts and test instructions.
+Changes to directory conventions, retention rules, or allowed exceptions MUST be documented in a new revision of this standard and committed to GitHub. Until superseded, version 1.3 is the default for all future CoupleJudge development scripts and test instructions.
 
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-11-25 | Initial canonical E-drive storage, classification, evidence retention and Git safety standard. [Original revision](archive/DEVELOPMENT_FILE_STORAGE_STANDARD_v1.0.md) |
 | 1.1 | 2026-11-28 | Mandatory five-item daily closeout with encrypted backup. [Original revision](archive/DEVELOPMENT_FILE_STORAGE_STANDARD_v1.1.md) |
-| 1.2 | 2026-11-28 | Owner-selected unencrypted local development backups on independent F: USB disk; retain integrity, recovery and Git confidentiality gates; clarify volatile DB pre-stop protection. |
+| 1.2 | 2026-11-28 | Owner-selected unencrypted local development backups on independent F: USB disk; retain integrity, recovery and Git confidentiality gates; clarify volatile DB pre-stop protection. [Original revision](archive/DEVELOPMENT_FILE_STORAGE_STANDARD_v1.2.md) |
+| 1.3 | 2026-11-30 | Owner-mandated pre-development Lessons Learned review and immediate error recording, repair/retest update, verification and daily reconciliation (§9); existing five-item closeout preserved. |
+
+## 9. Mandatory Lessons Learned gates / 强制经验复用与报错闭环
+
+Effective 2026-11-30, explicitly required by the owner. These are mandatory workflow gates for human and AI-assisted work, not optional recommendations or automated enforcement. Canonical register: [LESSONS_LEARNED.md](../LESSONS_LEARNED.md) on main. Applies to every development session and every new task/subtask, script draft/revision, test, retry, diagnostic, integration, environment or database operation, even when no business code is changed.
+
+### 9.1 Lessons Learned Pre-development Review (CJ-STD-001 §9.1)
+
+Before preparing or executing work, MUST retrieve the current main TODO, active applicable standards and current Lessons Learned register from the repository, confirm branch revision/content, and review relevant historical failure records, confirmed fixes, prevention rules and open risks. Do not rely solely on memory, an old handover or a stale local copy. For each new step/retry, repeat or verify the current revision and review applicability to the changed scope. Record the review before implementation with evidence, not just a claim of having read it:
+
+- Reviewed register revision and main commit; task/stage; applicable CJ-LL IDs and preventive controls, or an explicit reason no prior issue applies.
+- Which verified helpers/fixes will be reused, which open risks block or constrain work, and which dependency/version, full command/argv, positive/negative/boundary and regression checks are required before side effects. Reuse within its proven scope only; never silently weaken an assertion or bypass an unresolved gate.
+- Preserve exact resource baseline identities and before/after differences, separate stdout/stderr, primary/final failures and actual exit codes where relevant. Verify actual executable availability and required tool/options, not assumptions based on an image or similar command. Test new helpers on synthetic data before touching source assets where feasible. A paper/static check is not runtime acceptance.
+
+If required records cannot be retrieved or relevant controls cannot be satisfied, mark the review BLOCKED or PENDING and stop normal implementation. Immediate protective actions needed to prevent harm remain within existing authorization and must be documented; this exception is not permission for destructive changes, new implementation or bypassing release gates. A review is not itself test execution or approval to expand scope.
+
+### 9.2 Mandatory Error Recording and Closure (CJ-STD-001 §9.2)
+
+Every observed error, test failure, unexpected exit, resource/configuration deviation, failed safety gate or important evidence deficiency MUST be recorded in the canonical register immediately in the current development workflow, before another implementation or retry. Preserve original evidence, actual stage/command/exit code, impact, known facts versus hypotheses, limitations and status. Repeated occurrence of the same problem appends a dated event to its existing ID; independent issues receive distinct IDs. Do not delete or rewrite original failures to appear successful. Record even script/assistant-generated failures, false-positive candidates and failed fixes.
+
+After each diagnostic or attempted fix, MUST update the same record with cause (confirmed, suspected or unknown), how diagnosed, what changed and why, actual retest evidence (including failed tests), remaining risks and concrete prevention controls. Mark RESOLVED_SCOPED only when verified by actual appropriate retest; NOT_REPRODUCED is not root-cause confirmation or closure. Update TODO/handover and reusable-asset candidates where applicable; do not represent candidate assets as independently verified.
+
+Publish reviewed, redacted register updates to main via the approved documentation workflow and verify exact remote commit/content. If synchronization fails, explicitly record PENDING_SYNC, preserve evidence locally or in the current report, and do not claim the record was updated or proceed with a normal retry until it is reconciled. No secrets, raw authentication data, private logs or database contents may be uploaded. Git documentation changes do not authorize source, Docker, database or deployment changes.
+
+### 9.3 Review and closure evidence / 最低记录格式
+
+Every development instruction or result should expose the applicable gate state in a compact block (or equivalent structured report):
+
+| Gate | Required evidence |
+| --- | --- |
+| LL_PRECHECK | PASS/BLOCKED/PENDING, register version + commit, relevant IDs, prevention applied and remaining risks |
+| LL_ERROR_RECORD | UPDATED / NO_NEW_ERROR / PENDING_SYNC, issue ID(s), actual report and remote commit if updated |
+| LL_RETEST | PASS_SCOPED / FAIL / NOT_REPRODUCED / NOT_EXECUTED as applicable, cause evidence, corrective action and residual risks |
+
+At daily closeout reconcile every reported failure and repair against the register, master TODO and daily handover as part of existing item 1 (no silent change to the five-item requirement). The register is a living project knowledge base and does not replace raw local test evidence. Compliance is checked per task; no scheduled background process or automatic enforcement is implied.

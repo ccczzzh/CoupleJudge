@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 1.6  
+**Version:** 1.7  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -10,6 +10,8 @@
 [主 TODO](../TODOLIST.md) · [最近日终交接](BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md) · [CJ-STD-001](standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) · [Reusable tools and code files](https://github.com/ccczzzh/Reusable-tools-and-code-files)
 
 ## 1. 用途与维护规则 / Purpose and maintenance
+
+**Mandatory:** 2026-11-30 owner decision: [CJ-STD-001 v1.3 §9](standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md#9-mandatory-lessons-learned-gates--强制经验复用与报错闭环) requires review of the latest register before every development task/script/test/retry, immediate error registration before the next normal implementation or retry, and updates after diagnosis/fix/retest. Record revision/commit, relevant IDs, controls and outstanding risks; unavailable review/sync blocks normal implementation.
 
 本文件是项目唯一当前维护的故障与经验台账，不替代原始运行报告、测试证据、主 TODO 或正式发布门禁。首次建立仅回填当前可核对的近期恢复与执行器问题及关联业务风险；不是对全部历史开发错误的穷尽审计。Windows/Docker 实测来自用户报告或既有归档，本次文档提交不代表独立重跑。
 
@@ -53,8 +55,9 @@
 | [CJ-LL-012](#cj-ll-012) | 2026-11-30 | Config.Cmd JSON 数组被包装成嵌套数组 | RESOLVED_SCOPED |
 | [CJ-LL-013](#cj-ll-013) | 2026-11-30 | 容器 ownership label 读取命令失败 | RESOLVED_SCOPED |
 | [CJ-LL-014](#cj-ll-014) | 2026-11-30 | D2 最终资源一致性校验失败 | NOT_REPRODUCED — 根因仍开放 |
-| [CJ-LL-015](#cj-ll-015) | 2026-11-30 | 04A.2-A 创建工具容器后 Network 集合不匹配 | NOT_REPRODUCED — 历史根因未明 |
+| [CJ-LL-015](#cj-ll-015) | 2026-11-30 | Helper 生命周期中 Network 集合不匹配 | OPEN — R2 复现并捕获 ID 差异 |
 | [CJ-LL-016](#cj-ll-016) | 2026-11-30 | 原生命令参数校验拒绝合法 JSON 模板 | RESOLVED_SCOPED |
+| [CJ-LL-017](#cj-ll-017) | 2026-11-30 | 合成 TAR fixture 缺少 cmp 工具 | DIAGNOSED — 待修复复测 |
 
 ## 3. Detailed records / 详细记录
 
@@ -242,6 +245,9 @@
 - **2026-11-30 A-D2 retest:** 用户报告 RECOVERY_R1_2_RESUME_04A_2_A_D2，DIAGNOSTIC_COMPLETE / COMPLETE，1.90s；固定16个容器ID及状态、D1十个网络ID、双查询均匹配，最终六类比较无增减、源停止状态及时间戳不变。现有helper全部21项配置布尔检查true，合成fixture 3073 bytes，SHA256 3766da5f1345c62fde979b262cc6d3ba4256c5ff8c7c8e9f1c078f53aa1ad358，与预期匹配；none/目标内部网身份匹配、helper无其他网络成员关系。未创建或启动容器、未读源卷。RA-058/059项目限定复测通过。
 - **Current status:** NOT_REPRODUCED（当前固定基线稳定；不是重新创建容器复现实验）；历史R1失败保留，创建前完整快照缺失、根因仍未确认。原失败未被撤销。现有helper的启动前检查已取得限定证据；下一项04A.2-A-R2仅启动该固定ID做合成TAR测试，启动前复核关键安全配置、命令hash及当前网络基线，不创建新资源。真实备份/恢复未执行，04A.4/04B未授权。
 
+- **2026-11-30 A-R2 recurrence:** RECOVERY_R1_2_RESUME_04A_2_A_R2, 4.99s, FAIL_STOPPED. Prestart pinned baseline 10/10, helper isolation/hash PASS; only fixed helper requested start, exited|20|false due to missing cmp (CJ-LL-017). Final resource comparison found actual reported ID-set difference: removed 2cfcba8079ff3ff454f68d5a3d6f878607f3d7a6f9d6562d34070ddfcbacb532 (A-D1/D2 recorded name bridge); added 4e5c965c3743f9388dd38de32867fda9fca1db4a8fcb29ac5c77293904fae713 (name/driver/identity not verified). Both network comparisons agree, 10→10; container transition/volume/image comparisons MATCH, source state unchanged. All reported command stderr categories NONE. Evidence is an ID-set difference, not proof of why Docker changed it, nor proof that earlier D2/R1 failures had the same cause. No source/old DB start, source volume mount, new resource creation/removal request or backup reported.
+- **Reopened:** OPEN, not NOT_REPRODUCED. Keep original baseline and R2 evidence. Next A-D3 read-only check: inspect current network ID/name/driver/internal/members, confirm removed ID/new ID mapping, verify all other nine pinned IDs and target internal network, source state and helper exited20, inspect bounded Docker network/daemon events where available. No restart/create/remove, no acceptance of new baseline until assessed/approved; no claim that a default bridge was regenerated before verification. RA-058/059 captured useful diffs; root cause unverified.
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -256,6 +262,17 @@
 - **2026-11-30 A-D2 fix/retest:** restricted encoder白名单只允许固定JSON模板含空格，Windows ProcessStartInfo将完整模板作为单一带引号参数；其他非白名单参数仍受安全字符限制。7/7正负向fixture PASS，HELPER_HOST_CONFIG等实际查询exit0、stderr为空；全部受检配置/最终资源比对通过，1.90s。原失败发生在guard、不是Docker本身报错。RA-060项目限定验证通过，非通用argv执行器验收。
 - **Current status:** RESOLVED_SCOPED。保留原A-D1 FAIL，真实TAR运行待04A.2-A-R2；无源数据读取或修改。
 
+<a id="cj-ll-017"></a>
+### CJ-LL-017 — Synthetic TAR fixture missing cmp
+
+- **Detected:** 2026-11-30, RECOVERY_R1_2_RESUME_04A_2_A_R2, helper 9fd9e6f48607e16f78f8b2b73434653896abdd941164889134f0e08c2b9e0ce8, PRIMARY_STAGE=RUN_EXISTING_FIXTURE, fixture SHA256 3766da5f1345c62fde979b262cc6d3ba4256c5ff8c7c8e9f1c078f53aa1ad358.
+- **Observed:** CJ_MISSING_TOOL=cmp; CLI exit20, helper exited|20|false; stderr NONE. Fixture exits at first missing dependency in command -v loop; TAR runtime, restore, ACL/xattr NOT_EXECUTED. Network final failure separately tracked under reopened CJ-LL-015. No F backup.
+- **Root cause (confirmed within runtime scope):** cmp is not available through command -v in the pinned helper runtime. Whether absent from the image entirely or unavailable in PATH is not independently established; later dependencies in loop are not checked, so cannot assume cmp is the only missing tool.
+- **Proposed fix / next after network gate:** inspect all fixture tool availability and actual supported options with isolated synthetic-only probe; replace cmp-dependent binary equality checks with verified SHA256 equality (and existing metadata/link/sparse checks) if suitable, retaining meaningful positive/negative fixtures; alternatively choose a separately reviewed local image with necessary capabilities. No downloading packages, altering immutable helper, changing old image/container or source data as an implicit fix; preserve failed helper. New independent helper requires fresh identity/isolation/delta checks within approved scope after network diagnostic. Do not rerun unchanged failed fixture.
+- **Retest:** PENDING, no fix executed yet. RA-061 full dependency inventory (collect all missing tools, avoid fail-first hiding later missing tools); RA-062 hash-based equality fixture candidate, unverified.
+- **Lesson:** CJ-LL-008/009 already identified client/version/option compatibility risks. Tool presence gate protected data here but stopped at first absence; §9.1 now mandates predevelopment review and full dependency capability evidence before affected operations. Record exact actual dependencies rather than infer from image family.
+- **Status:** DIAGNOSED; source stays stopped, actual backup/restore not executed.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -269,8 +286,10 @@
 | P-07 正负向认证与实际协议匹配 | 005, 006, 008 | 指定测试实测；完整通用验收待做 |
 
 | P-08 分项资源快照及复合断言差异证据 | 014, 015 | D3 7/7 fixture + 当时资源实测通过；04A.2-A出现Network不匹配，历史快照diff仍缺失 |
-| P-09 创建前后严格ID清单及primary/final失败分离 | 015 | A-D2固定网络及分项比较PASS；历史根因开放 |
+| P-09 创建前后严格ID清单及primary/final失败分离 | 015 | A-R2捕获1个旧网络ID移除/1个新增；根因待诊断 |
 | P-10 合法模板参数与安全编码器一致性 | 016 | A-D2 7/7及实际JSON查询PASS；通用验收待审 |
+| P-11 全量工具存在性及能力预检 | 008, 009, 017 | cmp缺失实测；完整清单与替代测试待执行 |
+| P-12 每任务前核对台账及错误即时登记闭环 | all | CJ-STD-001 v1.3 §9 强制；每轮留痕 |
 
 以上仅为防复发规则及公共资产候选，不表示已修改 RDC-STD-003 或已提交公共资产库。
 
@@ -305,3 +324,4 @@
 | 2026-11-30 | 1.4 | 新增CJ-LL-015，04A.2-A创建独立helper后Network集合不匹配，启动前停止；保留helper和失败记录，A-D1只读诊断待执行。 |
 | 2026-11-30 | 1.5 | A-D1当前网络双查询10/10一致，记录完整当前网络ID基线；历史CJ-LL-015仍OPEN。新增CJ-LL-016参数guard拒绝合法模板，根因已定位，A-D2待复测。 |
 | 2026-11-30 | 1.6 | A-D2全部检查通过，CJ-LL-016限定解决；CJ-LL-015当前稳定、历史根因开放/NOT_REPRODUCED；现有helper隔离和fixture指纹通过，下一项仅运行既有helper的合成TAR测试。 |
+| 2026-11-30 | 1.7 | owner要求强制开发前查阅与错误即时登记；CJ-LL-015 A-R2复现并捕获网络ID差异，重新OPEN；新增CJ-LL-017 cmp缺失，待诊断/修复复测。 |

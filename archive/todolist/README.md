@@ -174,3 +174,5 @@
 - 2026-11-30：[04A.2-A-D1结果登记前TODO](./TODOLIST_2026-11-30_pre-04A2-A-D1-result.md)，原 blob `d698970aa9bd0e328c6162281e568efed65fb189`；原文保留。
 
 - 2026-11-30：[04A.2-A-D2结果登记前TODO](./TODOLIST_2026-11-30_pre-04A2-A-D2-result.md)，原 blob `908a74c91822c368a7575ec40f504c8f47f7d28b`；原文保留。
+
+- 2026-11-30：[强制Lessons Learned准则及A-R2结果登记前TODO](./TODOLIST_2026-11-30_pre-mandatory-lessons-gates.md)，原 blob `938ed06da562a560c46ae160a061e0b40b37c164`；原文保留。
