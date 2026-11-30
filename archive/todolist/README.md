@@ -160,3 +160,5 @@
 - 2026-11-28：[R1.1设计签核前 TODO](./TODOLIST_2026-11-28_pre-r1-1-design-closeout.md)，原 blob `4e7b96607d1938d5f93b588216658f5dfc315c5e`；98/98字段、3/3镜像，设计限定PASS，DB-only实施待授权。
 
 - 2026-11-28：[R1 D6.1 EOD更新前主TODO](./TODOLIST_2026-11-28_pre-R1-D6-1-EOD.md)，原 blob `c0ae904a07dd68c5a96b36055b575b1bde1fa7cb`；原文保留，当前状态见主TODO。
+
+- 2026-11-30：[Lessons Learned 台账建立前 TODO](./TODOLIST_2026-11-30_pre-lessons-learned.md)，原 blob `181780e61b626acc1af8ce67de9dd16ea581ff20`；原文完整保留。

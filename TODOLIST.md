@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-11-28（Europe/London），日终至D6.1-A-D1故障诊断完成，D6.1-A-R2已交付但尚无实测证据；旧业务及恢复详细证据保留，当前状态见最新Handover。
+更新：2026-11-30（Europe/London），当前恢复至 RESUME-04A.1-D1：启动参数嵌套数组误报已修复，随后 ownership label 读取失败；下一项 04A.1-D2 只读诊断。D6.1-A-R2 仍 BLOCKED，旧业务及 11-28 日终证据保留。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -8,7 +8,7 @@
 
 ## 1. 当前状态与最短恢复路径
 
-**最新日终交接：[2026-11-28 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。** 明日首项 D6.1-A-R2：先检查5个R2预期产物，存在报告则读取不重跑，全部缺失才经身份/权限预检执行修正版。不要重复D1、停止或重启Docker/旧容器，不创建Case。
+**最近日终交接：[2026-11-28 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。** 11-30 恢复时全部容器 exited，原 R2 五项输出均不存在；最新入口 **RESUME-04A.1-D2**：只读诊断 ownership label 读取失败，补尚未执行的关闭日志、镜像及磁盘检查。原容器不启动；[报错与经验台账](docs/LESSONS_LEARNED.md)。
 
 | 指标 | 截止状态 |
 |---|---|
@@ -279,7 +279,17 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](archive/ha
   - [x] D6.1.1–3：源身份/独占、F NTFS独立磁盘/容量/ACL实际写读、配置账户取证PASS。
   - [!] D6.1-A-R1：20261128_220459_7cf5e0c0 BUSINESS_DATABASE_BACKUP FAIL exit7；business_database.sql 0B；5取证文件保留；SQL最终复核未执行，Docker清单不变。
   - [x] D6.1-A-D1：DIAGNOSTIC_COMPLETE，mysqldump8.0.46，base help0、connect-timeout only7、original full7、corrected full0；根因确认，未连接DB/备份；36.69s，最后重复粘贴不计新执行。
-  - [ ] **D6.1-A-R2（明日首项）**：PREPARED/NOT_VERIFIED，先检查5个输出，有报告则读/部分产物则断点审查，不存在才执行七步修正版；去掉--connect-timeout，保留失败证据，核验源状态及文件、manifest和SHA。
+  - [x] RESUME-01/02：11-30 恢复检查，15/15 容器身份、1卷/10网；全部 exited，R1 exit0，旧B5 DB exit137、OOM false；具体停止原因未证实；五个R2产物均无。
+  - [x] RESUME-03-D1：原配置断言 FAIL；5/5 map fixture，PortBindings空对象布尔误报证实；修正PASS，卷存在/独占、内部网络、0成员；文件内容未检查。
+  - [x] RESUME-04A.1-AUTH：用户批准停止状态物理冷备份设计与只读预检；不创建/启动容器、不修改Volume或历史资源。
+  - [!] RESUME-04A.1 R1：20261130_210307_5e75c2d3，STORAGE_AND_CONFIGURATION 启动参数断言 FAIL；3/3历史pin、15/15身份、mount/volume/独占/network PASS；清单不变。
+  - [x] RESUME-04A.1-D1 启动参数局部修复：6/6自测，原1个嵌套数组归一化为4个参数，全4项精确一致、无额外/重复参数；CJ-LL-012 RESOLVED_SCOPED。
+  - [!] RESUME-04A.1-D1 整体 FAIL_STOPPED：STARTUP_OPTION_DIAGNOSIS，Docker read-only command failed: container；ownership labels 未验证，shutdown/image/disk未执行，20.76s，清单不变；CJ-LL-013 OPEN。
+  - [ ] **RESUME-04A.1-D2（当前）**：只读诊断标签查询，保存命令级exit code和脱敏错误分类；引号/Start-Job转发仅假设。通过后补 shutdown、镜像及磁盘检查；不重复已通过断言。
+  - [ ] RESUME-04A.1-GATE：PENDING_REVIEW；设计和预检未完成。
+  - [ ] RESUME-04A.2/3/4：停止状态物理保全、归档SHA、独立物理恢复均未授权；实际TAR参数、容量、源文件一致性未验证。
+  - [ ] RESUME-04B / 05：原R1启动另批，之后核对数据库配置及账户基线；当前禁止启动源/旧容器。
+  - [ ] D6.1-A-R2：PREPARED/NOT_VERIFIED，11-30 检查五项产物均不存在；源库已停止，等待 RESUME-04A 冷备份/恢复、04B 启动另批及 RESUME-05 基线后才运行。保留失败证据并验证 manifest/SHA。
   - [ ] D6.1-B：已授权，待R2通过；隔离新卷/网络/容器、同镜像，实际恢复配置/业务schema/账户；不直接覆盖mysql系统表。
   - [ ] D6.1-GATE：BLOCKED，实际独立恢复及源保护待通过。
   - [ ] D6.2–D6.8：NOT_AUTHORIZED；容器替换/密码轮换另批，不双实例共享卷、不停历史资源。
@@ -389,10 +399,16 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - README / 早期 handover 的日期与阶段为历史快照，最新状态以本主 TODO 为准；后续文档同步时统一日期与 gate。
 - 保存脚本至 Development/Patches 或 Testing/Scripts，执行证据至 Testing/Runs、Reports、Evidence；Downloads/Temp 非最终存储。旧失败及原始文件不可覆盖，敏感本地证据不进入 Git。
 - 日终本轮仅新增 EOD handover、更新主 TODO、旧版原文归档和索引；未修改应用代码、未合并 B5、未运行数据库/微信/API、未部署。跨对话部分证据未完全恢复，后续补录不能倒填 PASS。
-- 下一次恢复入口：D6.1-A-R2，先核查产物，不重复D1；E5D.6A BLOCKED、E5D.6B未授权，替换/轮换/迁移未授权。
+- 下一次恢复入口：RESUME-04A.1-D2（只读标签诊断），再完成剩余预检；D6.1-A-R2 BLOCKED，E5D.6A BLOCKED、E5D.6B 未授权；冷备份实施、启动、替换/轮换/迁移未授权。
 
-**当前：R0_ASSET_PROTECTION_PASS_WITH_EXPLICIT_LIMITS | R1_1_DESIGN_PREFLIGHT_PASS_WITH_LIMITS | R1_2_C_15_OF_15_PASS | D4_EVIDENCE_COLLECTED | D5_PASS_WITH_EXPLICIT_LIMITS | D6_1_A_R1_FAIL | D6_1_A_D1_UNSUPPORTED_CONNECT_TIMEOUT_CONFIRMED | D6_1_A_R2_PREPARED_NOT_VERIFIED | D6_1_RESTORE_NOT_EXECUTED | DAILY_CLOSEOUT_INCOMPLETE | R1_2_FORMAL_GATE_BLOCKED | E5D_6A_BLOCKED | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN | V1_NO_GO.**
+**当前：R0_ASSET_PROTECTION_PASS_WITH_EXPLICIT_LIMITS | R1_1_DESIGN_PREFLIGHT_PASS_WITH_LIMITS | R1_2_C_15_OF_15_PASS | D4_EVIDENCE_COLLECTED | D5_PASS_WITH_EXPLICIT_LIMITS | D6_1_A_R1_FAIL | D6_1_A_D1_UNSUPPORTED_CONNECT_TIMEOUT_CONFIRMED | RESUME_03_D1_PASS | RESUME_04A_1_D1_STARTUP_OPTIONS_PASS | RESUME_04A_1_D1_LABEL_COMMAND_FAIL | RESUME_04A_1_D2_PENDING | D6_1_A_R2_BLOCKED | D6_1_RESTORE_NOT_EXECUTED | DAILY_CLOSEOUT_INCOMPLETE | R1_2_FORMAL_GATE_BLOCKED | E5D_6A_BLOCKED | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN | V1_NO_GO.**
 
 
 ## 日终工作流规则（2026-11-28 用户确认）
 每日结束生成最新Handover，旧原文无损归档，保留跳转；先唯一主TODO再执行，逐步更新、新想法插入相应步骤、保留失败与验收范围；复用资产按RDC-STD-001/002/003收录，不降低CJ-STD-001 v1.2五项日终门禁。原主TODO：[本次前快照](archive/todolist/TODOLIST_2026-11-28_pre-R1-D6-1-EOD.md)。
+
+
+## 报错及经验台账维护（2026-11-30 用户确认）
+- [x] 建立唯一 [LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md)，首次回填13条近期故障/风险；每次出错登记，修复后补根因、修改、实际复测、残余风险与预防规则；同一问题追加时间线，不覆盖历史。每日交接对齐台账，未验收不关闭；可复用候选按RDC-STD-001/002/003独立审核后收录。
+- [ ] 当前 CJ-LL-013 / RESUME-04A.1-D2 只读标签诊断，根因待证实；RA-037–049 为对话候选，公共库未独立审核或上传。
+- 本次更新前主TODO原文：[归档](archive/todolist/TODOLIST_2026-11-30_pre-lessons-learned.md)。

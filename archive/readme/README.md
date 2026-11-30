@@ -23,3 +23,10 @@ Both archived copies were written **without modifying their text** and then veri
 | README.en.md | [English](./README.en_2026-11-28_pre-recovery-EOD-refresh.md) | `66e8d9b6e1d8eaa486374e02bc7b7efbba734f06` |
 
 Original versions preserved byte-for-byte. Their older checkpoint/status statements are historical, not execution instructions. 原文无损保存；其中旧进度及任务仅供历史追溯。
+
+## 2026-11-30 Lessons Learned register
+
+- [中文原文](./README_2026-11-30_pre-lessons-learned.md), original blob `279fd5054f60837eb21cc0845c3583b67e6ba4f4`.
+- [English original](./README.en_2026-11-30_pre-lessons-learned.md), original blob `78d6c812cbd21a64839a33f3131e28381a93e9ae`.
+
+Both preserved without text changes before adding the register link and recovery-status notice.

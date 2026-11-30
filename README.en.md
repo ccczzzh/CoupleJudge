@@ -11,6 +11,8 @@
 > **Release gates: `V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN`.**  
 > A new isolated MySQL environment exists; credential-remediation design has bounded approval; backup and isolated restore are not accepted. Canonical status: [master TODO](./TODOLIST.md) · [latest handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md).
 
+> **30 November recovery update:** all existing containers were found stopped. Current action: read-only RESUME-04A.1-D2 label inspection diagnostics; logical backup remains blocked. See the [master TODO](./TODOLIST.md) and [Lessons Learned & Error Register](./docs/LESSONS_LEARNED.md) for live task status; the 28 November snapshot below remains historical.
+
 ## 1. Product vision and principles
 
 **之间 · BTWN** (historical repository/code name: `CoupleJudge`) helps partners navigate **low-risk everyday decisions**. Each person can independently describe a proposal, reasons, and constraints. A keyword-weighted random recommendation is a prompt for discussion, **not an AI verdict on who is right**. The partners themselves report and confirm the final outcome.
@@ -168,6 +170,8 @@ This is an overview of historically implemented endpoints, **not** a declaration
 **Do not stop/restart Docker Desktop or historical database containers, run migrations, replace the source container or rotate passwords.** See the [28 November EOD handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md) for exact execution boundaries and evidence.
 
 ## 7. Documentation, workflow standards and archives
+
+- [Lessons Learned & Error Register](./docs/LESSONS_LEARNED.md): record every failure, confirmed cause, fix, actual retest and prevention; do not close an issue on speculation. 
 
 - [Master TODO](./TODOLIST.md) · [Latest handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md) · [GO/NO-GO matrix](./docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md) · [Persistent MySQL design v1.1](./docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md).
 - [CJ-STD-001 development storage and closeout standard](./docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md): one master TODO, daily handover and exact historical archive, reviewed Git checkpoint, independent backup and actual restore verification.

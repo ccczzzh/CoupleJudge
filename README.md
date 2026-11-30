@@ -11,6 +11,8 @@
 > **发布门禁：`V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN`。**  
 > 新独立 MySQL 环境已建立，凭据整改设计限定通过，数据库备份及隔离恢复尚未验收。唯一进度依据：[主 TODOLIST](./TODOLIST.md) · [最新 Handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。
 
+> **11 月 30 日恢复开发更新：** 所有现有容器已停止；当前为 RESUME-04A.1-D2 标签读取只读诊断，逻辑备份仍阻塞。最新任务以 [主 TODO](./TODOLIST.md) 和 [Lessons Learned 报错与经验台账](./docs/LESSONS_LEARNED.md) 为准；下方 11 月 28 日快照为历史记录。
+
 ## 1. 项目是什么
 
 **「之间 · BTWN」**（仓库历史代码名 `CoupleJudge`）面向伴侣的**低风险日常共同决策**。每个人先独立提出建议、理由或限制条件，再利用关键词规则与随机推荐辅助讨论；最终结果由双方共同确认，而不是让 AI 判定谁对谁错。
@@ -170,6 +172,8 @@ npm.cmd run dev:weapp
 **现阶段不要停止/重启 Docker Desktop 或任何旧数据库容器，不执行迁移、容器替换或密码轮换。** 详细命令、验收边界与证据见 [2026-11-28 EOD Handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。
 
 ## 7. 文档、开发规范与历史归档
+
+- [Lessons Learned 报错与经验台账](./docs/LESSONS_LEARNED.md)：每次报错及时登记，修复后补根因、修复方式、实际复测证据及预防措施。 
 
 - [主 TODOLIST](./TODOLIST.md) · [最新 Handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md) · [GO/NO-GO 矩阵](./docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md) · [持久化 MySQL 设计 v1.1](./docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md)。
 - [CJ-STD-001 开发文件与日终规范](./docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)：唯一主 TODO、每日 Handover 与原文归档、经审核 Git checkpoint、独立备份及实际恢复验证。
