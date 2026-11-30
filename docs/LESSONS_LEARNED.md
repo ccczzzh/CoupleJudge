@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 1.3  
+**Version:** 1.4  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -53,6 +53,7 @@
 | [CJ-LL-012](#cj-ll-012) | 2026-11-30 | Config.Cmd JSON 数组被包装成嵌套数组 | RESOLVED_SCOPED |
 | [CJ-LL-013](#cj-ll-013) | 2026-11-30 | 容器 ownership label 读取命令失败 | RESOLVED_SCOPED |
 | [CJ-LL-014](#cj-ll-014) | 2026-11-30 | D2 最终资源一致性校验失败 | NOT_REPRODUCED — 根因仍开放 |
+| [CJ-LL-015](#cj-ll-015) | 2026-11-30 | 04A.2-A 创建工具容器后 Network 集合不匹配 | OPEN — 当前阻塞 |
 
 ## 3. Detailed records / 详细记录
 
@@ -210,6 +211,19 @@
 - **Current status:** NOT_REPRODUCED，根因仍开放；下一项 04A.1-GATE 限定签核，建议 owner 明确接受 D2 历史根因未查明及当前新基线。物理备份实施、隔离恢复和原库启动仍需授权；源文件内容、TAR 运行、实际尺寸、完整恢复未验证。D6.1 BLOCKED，V1_NO_GO.
 - **Owner decision (2026-11-30):** 明确接受D2历史失败根因尚未确认的限制，04A.1限定PASS；批准04A.2独立备份工具及F盘文件/只读源卷实施。NOT_REPRODUCED及历史FAIL保持，根因未关闭；04A.2-A先做无源卷的合成fixture；04A.4/04B仍未授权。
 
+<a id="cj-ll-015"></a>
+### CJ-LL-015 — 工具容器创建后 Network 集合不匹配（当前）
+
+- **Detected / stage:** 2026-11-30, RECOVERY_R1_2_D6_1_RESUME_04A_2_A, run 20261130_213035_f289dcc3, console-only, 5.76s. HELPER_ISOLATION 原始失败，finally 更新 FINAL_STAGE=FINAL_RESOURCE_CHECK；FAIL_STOPPED。
+- **Observed error:** Unexpected creation delta or anonymous volume. SOURCE_GUARD、HELPER_CREATED PASS。新 helper btwn-r1-c8be371179f1-cold-fixture-20261130_213035_f289dcc3，ID 9fd9e6f48607e16f78f8b2b73434653896abdd941164889134f0e08c2b9e0ce8。HELPER_START_REQUESTED=false；HELPER_STATE=null（当前实际状态待只读核对），隔离与匿名卷门禁未正式验收；TAR、fixture未执行。
+- **Observed final delta:** ORIGINAL_CONTAINERS_MATCH=true, VOLUMES_MATCH=true, NETWORKS_MATCH=false, IMAGES_MATCH=true, SOURCE_STATE_MATCH=true, EXPECTED_HELPER_DELTA=true；容器15→16、卷1、网10、镜像5；源状态UNCHANGED。没有证据显示匿名卷增加。无源卷挂载请求，无源/旧库启动、DB查询/写入、镜像拉取、资源删除请求或F盘备份。脚本计数不是外部活动不存在的证明。
+- **Cause:** UNKNOWN。现有报告没有保留失败前后完整Network ID集合或实际diff；数量相同不能证明身份相同。实际替换/外部变化、CLI输出混入非ID行或比较缺陷均待排查；与CJ-LL-014的关系仅为假设。D3通过不能反证本次失败。
+- **Known diagnostic defect:** 最终分项只记录bool，未输出具体增减ID和原始失败stage；应在创建前保存脱敏快照及失败前后差异，保留primary failure与finally failure分别。
+- **Next action:** 04A.2-A-D1只读：保留已有helper，不重复创建/启动/删除；核对历史15个ID与新helper精确身份、全部状态、源固定时间戳/镜像、卷和固定网络；获取network ls -q/no-trunc与明确字段格式的独立清单并严格校验ID格式、比较两次及不同方法，检查历史R1.1报告是否有可用完整网络身份集合（没有则显式NOT_AVAILABLE），核对目标内网/none/各网络成员与现有helper实际隔离元数据。发现真实差异先停；当前清单稳定也不等于历史失败已修复。待安全门禁确认再考虑复用原helper。
+- **Fix/retest:** NOT_EXECUTED / PENDING；物理TAR及备份未执行。04A.2-A BLOCKED_PENDING_DIAGNOSTIC；04A.4/04B未授权，D6.1 BLOCKED，V1_NO_GO。
+- **Prevention candidates:** RA-058 严格资源ID解析与跨查询一致性，RA-059 创建前后可追溯差异及primary/final失败分离；RA-054–057仅候选或部分项目证据，未通用验收/上传。
+- **Status:** OPEN.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -222,7 +236,8 @@
 | P-06 持久存储、独立备份与实际恢复 | 001, 007, 010 | 门禁开放，不因设计关闭 |
 | P-07 正负向认证与实际协议匹配 | 005, 006, 008 | 指定测试实测；完整通用验收待做 |
 
-| P-08 分项资源快照及复合断言差异证据 | 014 | D3 7/7 fixture + 当前资源实测通过；历史D2根因开放，通用收录待审 |
+| P-08 分项资源快照及复合断言差异证据 | 014, 015 | D3 7/7 fixture + 当时资源实测通过；04A.2-A出现Network不匹配，历史快照diff仍缺失 |
+| P-09 创建前后严格ID清单及primary/final失败分离 | 015 | Candidate；A-D1待实测 |
 
 以上仅为防复发规则及公共资产候选，不表示已修改 RDC-STD-003 或已提交公共资产库。
 
@@ -254,3 +269,4 @@
 | 2026-11-30 | 1.1 | D2 原标签命令 exit64/GO_TEMPLATE_ERROR 复现，JSON 替代 3/3 PASS；CJ-LL-013 限定解决。新增 CJ-LL-014 最终资源校验失败，真实差异或误报未确认；D3 待诊断。 |
 | 2026-11-30 | 1.2 | D3 分项比较自测7/7、当前资源稳定、原JSON及语义比较均PASS；CJ-LL-014 NOT_REPRODUCED，保留D2历史FAIL，根因开放；限定设计签核待owner确认。 |
 | 2026-11-30 | 1.3 | 记录owner限定签核和04A.2实施授权；CJ-LL-014未再次复现、根因开放状态不变。 |
+| 2026-11-30 | 1.4 | 新增CJ-LL-015，04A.2-A创建独立helper后Network集合不匹配，启动前停止；保留helper和失败记录，A-D1只读诊断待执行。 |
