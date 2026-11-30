@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 1.2  
+**Version:** 1.3  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -208,6 +208,7 @@
 - **Implemented improvement:** 独立分项比较容器及状态、卷、网、镜像和源运行状态，保留原JSON比较作为诊断对照；7项 fixture 与本次实测通过。RA-052/053 项目范围通过，独立通用验收/公共库上传未完成。
 - **Current diagnosis:** CURRENT_BASELINE_STABLE_D2_FAILURE_NOT_REPRODUCED。D2 原始前后快照不可用，D2_HISTORICAL_FAILURE_REVERSED=NO，D2_EXACT_ROOT_CAUSE_VERIFIED=NO。不认定 D2 为误报，不宣称历史失败已修复，不声称全部历史网络/镜像ID已独立核对；D3 只证明当前受检范围稳定。
 - **Current status:** NOT_REPRODUCED，根因仍开放；下一项 04A.1-GATE 限定签核，建议 owner 明确接受 D2 历史根因未查明及当前新基线。物理备份实施、隔离恢复和原库启动仍需授权；源文件内容、TAR 运行、实际尺寸、完整恢复未验证。D6.1 BLOCKED，V1_NO_GO.
+- **Owner decision (2026-11-30):** 明确接受D2历史失败根因尚未确认的限制，04A.1限定PASS；批准04A.2独立备份工具及F盘文件/只读源卷实施。NOT_REPRODUCED及历史FAIL保持，根因未关闭；04A.2-A先做无源卷的合成fixture；04A.4/04B仍未授权。
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -252,3 +253,4 @@
 | 2026-11-30 | 1.0 | 按用户明确要求在 main 建立唯一错误与 Lessons Learned 台账；初始回填 13 条近期问题，最新 CJ-LL-013 OPEN；修复证据与整体阶段门禁区分。 |
 | 2026-11-30 | 1.1 | D2 原标签命令 exit64/GO_TEMPLATE_ERROR 复现，JSON 替代 3/3 PASS；CJ-LL-013 限定解决。新增 CJ-LL-014 最终资源校验失败，真实差异或误报未确认；D3 待诊断。 |
 | 2026-11-30 | 1.2 | D3 分项比较自测7/7、当前资源稳定、原JSON及语义比较均PASS；CJ-LL-014 NOT_REPRODUCED，保留D2历史FAIL，根因开放；限定设计签核待owner确认。 |
+| 2026-11-30 | 1.3 | 记录owner限定签核和04A.2实施授权；CJ-LL-014未再次复现、根因开放状态不变。 |

@@ -166,3 +166,5 @@
 - 2026-11-30：[04A.1-D2结果登记前TODO](./TODOLIST_2026-11-30_pre-resume-04A1-D2-result.md)，原 blob `e8b1430ebc66d6acf836f75a01e74f30db6929bd`；原文保留。
 
 - 2026-11-30：[04A.1-D3结果登记前TODO](./TODOLIST_2026-11-30_pre-resume-04A1-D3-result.md)，原 blob `f5647dea9074f3f495d17a54670aa8a40ab5d191`；原文保留。
+
+- 2026-11-30：[冷备份实施授权前TODO](./TODOLIST_2026-11-30_pre-cold-backup-implementation-auth.md)，原 blob `3772fbdf34f1d4981d0dc58b25c17241635a8f15`；原文保留。
