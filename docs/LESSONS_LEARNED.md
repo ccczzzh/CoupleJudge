@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 2.6  
+**Version:** 2.7  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -57,11 +57,11 @@
 | [CJ-LL-014](#cj-ll-014) | 2026-11-30 | D2 最终资源一致性校验失败 | NOT_REPRODUCED — 根因仍开放 |
 | [CJ-LL-015](#cj-ll-015) | 2026-11-30 | Helper 生命周期中 Network 集合不匹配 | OPEN — D3确认默认bridge ID替换，底层原因未明 |
 | [CJ-LL-016](#cj-ll-016) | 2026-11-30 | 原生命令参数校验拒绝合法 JSON 模板 | RESOLVED_SCOPED |
-| [CJ-LL-017](#cj-ll-017) | 2026-11-30 | 合成 TAR fixture 缺少 cmp 工具 | DIAGNOSED — 待修复复测 |
+| [CJ-LL-017](#cj-ll-017) | 2026-11-30 | 合成 TAR fixture 缺少 cmp 工具 | RESOLVED_SCOPED |
 | [CJ-LL-018](#cj-ll-018) | 2026-11-30 | D3历史Docker network事件查询超时 | OPEN — 事件证据缺失 |
 | [CJ-LL-019](#cj-ll-019) | 2026-11-30 | D4 本地基线登记库文件缺失 | RESOLVED_SCOPED |
 | [CJ-LL-020](#cj-ll-020) | 2026-11-30 | D4-D1 MOUNTS_SAFE 挂载检查失败 | RESOLVED_SCOPED |
-| [CJ-LL-021](#cj-ll-021) | 2026-11-30 | D4-R3登记库镜像状态与读取合同不一致 | DIAGNOSED / FIX_PREPARED |
+| [CJ-LL-021](#cj-ll-021) | 2026-11-30 | D4-R3登记库镜像状态与读取合同不一致 | RESOLVED_SCOPED |
 
 ## 3. Detailed records / 详细记录
 
@@ -266,6 +266,8 @@
 
 - **Owner decision 2026-11-30:** D4-D2 mount diagnosis accepted; third-generation bridge baseline and bounded network policy approved only for D4-R3 existing synthetic helper start/attach. Exact ten IDs before start, other nine identities/configurations/members invariant, at most one observed default bridge ID substitution with old absent/new unique bridge/default flag/local/noninternal/empty membership and normalized configuration equal. Capture evidence; no automatic promotion. Endpoint comparisons do not establish absence of transient intermediate events or underlying cause. No new containers or source/old/failed helper startup, source volume contents read/write or deletion. CJ-LL-015/018 remain OPEN; 017 actual probe pending. Registry v1.6; full prestart guard and policy fixtures mandatory.
 
+- **2026-11-30 D4-R3-R2 actual retest:** 20261130_224406_4b708434, 9.07s, DIAGNOSTIC_COMPLETE_WITH_NETWORK_TRANSITION; prestart equals initial snapshot, third observed bridge replacement 607e4e11c10b192455ad62ff58d5052f0e924dedd7408efa19757654f598ea8e -> 1ae167366f8caef9ebaa8464db306b749e138df07a79aed1caa91367e13db279; old lookup exit1 NOT_FOUND. New created 22:44:14.436621628Z, helper started 22:44:14.707661184Z, finished 22:44:14.947243749Z; temporal association not cause. Unique default bridge/local/noninternal/zero members, Options/IPAM/normalized config digests match; other nine full metadata records match, exact 17 containers (only helper created->exited0), one volume, five images, 16 protected state/timestamp rows and dual network listings match. Eight network fixtures PASS. Bounded policy produced conditional review rather than blocking the synthetic test. No continuous event evidence, no proof of only one transient replacement, no root cause, no automatic pin promotion. CJ-LL-015/018 remain OPEN; registry v1.8 suspends operational set pending owner review. One-time helper start authorization consumed, no retry.
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -290,6 +292,9 @@
 - **Retest:** PENDING, no fix executed yet. RA-061 full dependency inventory (collect all missing tools, avoid fail-first hiding later missing tools); RA-062 hash-based equality fixture candidate, unverified.
 - **Lesson:** CJ-LL-008/009 already identified client/version/option compatibility risks. Tool presence gate protected data here but stopped at first absence; §9.1 now mandates predevelopment review and full dependency capability evidence before affected operations. Record exact actual dependencies rather than infer from image family.
 - **Status:** DIAGNOSED; source stays stopped, actual backup/restore not executed.
+
+- **2026-11-30 D4-R3-R2 actual retest:** 20261130_224406_4b708434, existing independently inspected helper exited0, CLI exit0 stderr NONE, runtime TMPFS verified, GNU tar 1.34, all 23 tool entries collected, 18 required available, optional cmp/getfacl/getfattr/setfacl/setfattr missing. REQUIRED_MISSING=0, PROBE_FAILURES=0, 16/16 core capability checks PASS including SHA256 equality positive/negative, du allocated/apparent, stat, manifest pipeline/restore, tar create/list/extract, content, metadata, hardlink/symlink/sparse content and allocation. RA-061 and RA-062 project-scoped actual PASS; reusable asset independent acceptance pending. Original failure preserved. ACL/XATTR not tested due to missing tools; SELinux label restore not tested. No source contents or F backup, actual DB restore not executed. No claim of full metadata preservation. Next separate TAR fixture/metadata strategy gate, no automatic source access or new container authorization from this result.
+- **Current status:** RESOLVED_SCOPED for cmp dependency mitigation and core synthetic probe.
 
 <a id="cj-ll-018"></a>
 ### CJ-LL-018 — D3 historical network event query timeout
@@ -339,6 +344,8 @@
 - **Retest:** NOT_EXECUTED; Windows registry read and full D4-R3 guard/probe pending. CJ-LL-019 file acquisition remains resolved scoped; CJ-LL-015/018 open, CJ-LL-017 pending. No automatic retry after helper start.
 - **Status:** DIAGNOSED / FIX_PREPARED.
 
+- **2026-11-30 D4-R3-R2 actual retest:** 20261130_224406_4b708434, V1.7 pinned registry integrity PASS, all 21 records PASS including both historical image records, six contract fixtures PASS (valid, missing, wrong type, status, length, hex), exact five-image comparison PASS before and after; 10 mount and 8 network fixtures also PASS. RA-066 project-scoped runtime evidence PASS, independent generic acceptance pending. No new contract error; original V1.6 failure retained. Initial Git lookup128 followed by verified fetch is expected. **Current status:** RESOLVED_SCOPED.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -354,7 +361,7 @@
 | P-08 分项资源快照及复合断言差异证据 | 014, 015 | D3 7/7 fixture + 当时资源实测通过；04A.2-A出现Network不匹配，历史快照diff仍缺失 |
 | P-09 创建前后严格ID清单及primary/final失败分离 | 015 | A-D3确认默认bridge ID替换，底层触发原因未知；基线待批准 |
 | P-10 合法模板参数与安全编码器一致性 | 016 | A-D2 7/7及实际JSON查询PASS；通用验收待审 |
-| P-11 全量工具存在性及能力预检 | 008, 009, 017 | cmp缺失实测；完整清单与替代测试待执行 |
+| P-11 全量工具存在性及能力预检 | 008, 009, 017 | D4-R3-R2 23项清单、16核心能力及hash替代实际通过；ACL/XATTR/SELinux未验证 |
 | P-12 每任务前核对台账及错误即时登记闭环 | all | CJ-STD-001 v1.3 §9 强制；每轮留痕 |
 
 以上仅为防复发规则及公共资产候选，不表示已修改 RDC-STD-003 或已提交公共资产库。
@@ -400,3 +407,4 @@
 | 2026-11-30 | 2.4 | D4-D2确认Mount空数组误判并修复，CJ-LL-020限定解决；基线V1.5补证据，网络策略仍待owner批准，工具未运行。 |
 | 2026-11-30 | 2.5 | owner批准第三代bridge及D4-R3专用限定策略，基线V1.6；不关闭015/018，不代表运行验收。 |
 | 2026-11-30 | 2.6 | 新增CJ-LL-021，V1.6两镜像状态遗漏；V1.7限定纠正，21项静态合同通过，实际重试待执行。 |
+| 2026-11-30 | 2.7 | D4-R3-R2核心能力16/16、登记合同21/21实测通过，017/021限定解决；第三次bridge替换符合条件待owner审核，015/018保持OPEN。 |

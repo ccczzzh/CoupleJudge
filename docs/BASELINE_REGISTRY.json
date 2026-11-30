@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.7",
+  "version": "1.8",
   "updated": "2026-11-30",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,7 +30,7 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 82,
+    "distinct_64_hex_values": 83,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
@@ -40,7 +40,7 @@
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 4,
       "CONTAINER_ID": 3,
-      "NETWORK_ID": 12,
+      "NETWORK_ID": 13,
       "IMAGE_ID": 5,
       "GIT_COMMIT": 2,
       "GIT_TREE": 1,
@@ -52,7 +52,7 @@
       "LOCAL_PATH": 1
     },
     "file_sha256_count": 62,
-    "total_records": 91,
+    "total_records": 92,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -1567,21 +1567,23 @@
       "type": "NETWORK_ID",
       "value": "607e4e11c10b192455ad62ff58d5052f0e924dedd7408efa19757654f598ea8e",
       "object": "bridge",
-      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "status": "BLOCKED_PRIOR_BASELINE_CONFIRMED_MISSING",
       "source_refs": [],
       "verification": "D4-D1 runtime metadata confirmed; operational approval pending",
       "latest_observation": {
         "date": "2026-11-30",
-        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_D1",
-        "source": "User console report, 4.04 s, FAIL_STOPPED / EXISTING_HELPER_REVIEW",
-        "reviewed_main_commit": "4efb60a96e4ff9dee19477f1c254706f542b510b",
-        "name": "bridge",
-        "driver": "bridge",
-        "scope": "local",
-        "internal": false,
-        "default_bridge_flag": "true",
-        "created": "2026-11-30T22:19:16.401962614Z",
-        "member_count": 0
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_R3_R2",
+        "run_id": "20261130_224406_4b708434",
+        "source": "User pasted console report, 9.07s, DIAGNOSTIC_COMPLETE_WITH_NETWORK_TRANSITION",
+        "reviewed_main_commit": "94725e7be67b759a7440ceba7776d6721ee6ffa4",
+        "present_before": true,
+        "present_after": false,
+        "lookup_exit": 1,
+        "category": "NOT_FOUND",
+        "options_hash": "10a883943f1981aeab26e3493bc7a33a335a738475545e79edf9bab7c071a696",
+        "ipam_hash": "b6bb9d5809b2978d15f702fff81ea716e325f0655329a7adc36197f8423db99c",
+        "config_hash": "a73f0338b7843de7f49b3926c0d774550fe6e4f027266ba49e9b0a7b8f038bfa",
+        "full_hash": "488d79520d4fd5d7a4e6417cc40adf20ae6f93e53d3f9dcaaf7c8b379005f587"
       },
       "note": "New ID appeared after docker create; not an approved replacement.",
       "approval": {
@@ -1598,20 +1600,20 @@
       "object": "btwn-cold-dependency-20261130_221911_a7561718",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
-      "verification": "D4-D1 identity/19 other checks and Cmd hash match; D4-D2 mount safety independently confirmed; fresh full prestart guard required",
+      "verification": "D4-R3-R2 fresh 20/20 isolation, Cmd hash and runtime confirmed; exited0",
       "latest_observation": {
         "date": "2026-11-30",
-        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_D2",
-        "run_id": "20261130_221911_a7561718",
-        "source": "User console report, 3.49 s, DIAGNOSTIC_COMPLETE",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_R3_R2",
+        "run_id": "20261130_224406_4b708434",
+        "source": "User pasted console report, 9.07s, DIAGNOSTIC_COMPLETE_WITH_NETWORK_TRANSITION",
         "reviewed_script_commit": "072f6d8e9df10a51ddb1892f099ddaf14d9910cc",
         "prior_review_commit": "10efc8649dd80d4134343048472a6972048c6566",
-        "state": "created",
+        "state": "exited",
         "exit_code": 0,
         "oom_killed": false,
-        "started_at": "0001-01-01T00:00:00Z",
-        "finished_at": "0001-01-01T00:00:00Z",
-        "reviewed_main_commit": "2a96fc0294f0c0b758adb191a06d3b67677d3247",
+        "started_at": "2026-11-30T22:44:14.707661184Z",
+        "finished_at": "2026-11-30T22:44:14.947243749Z",
+        "reviewed_main_commit": "94725e7be67b759a7440ceba7776d6721ee6ffa4",
         "isolation_checks_passed": 20,
         "isolation_checks_total": 20,
         "mounts_safe": true,
@@ -1627,9 +1629,11 @@
         "mount_fixtures_passed": 10,
         "mount_fixtures_total": 10,
         "diagnosis": "ARRAY_SHAPE_FALSE_POSITIVE_CONFIRMED",
-        "isolation_evidence_scope": "Combined D4-D1 19 other checks and D4-D2 mount correction across two read-only runs, not a simultaneous full prestart check"
+        "isolation_evidence_scope": "Fresh D4-R3-R2 full prestart checks and exact script hash; runtime synthetic tests passed",
+        "creation_run_id": "20261130_221911_a7561718",
+        "runtime_executed": true
       },
-      "note": "Only existing helper start/attach approved for D4-R3 after current guard; retain after exit; do not retry automatically.",
+      "note": "Retain exited; one-time start authorization consumed; do not restart.",
       "approval": {
         "date": "2026-11-30",
         "authority": "Explicit owner authorization in current conversation",
@@ -1644,16 +1648,33 @@
       "object": "D4 dependency probe script",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
-      "verification": "D4-D1 decoded Cmd SHA256 matches recorded value; runtime not executed",
+      "verification": "D4-R3-R2 actual synthetic capability tests 16/16 PASS",
       "latest_observation": {
         "date": "2026-11-30",
-        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_D1",
-        "source": "User console report, 4.04 s, FAIL_STOPPED / EXISTING_HELPER_REVIEW",
-        "reviewed_main_commit": "4efb60a96e4ff9dee19477f1c254706f542b510b",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_R3_R2",
+        "run_id": "20261130_224406_4b708434",
+        "source": "User pasted console report, 9.07s, DIAGNOSTIC_COMPLETE_WITH_NETWORK_TRANSITION",
+        "reviewed_main_commit": "94725e7be67b759a7440ceba7776d6721ee6ffa4",
         "cmd_hash_match": true,
-        "runtime_executed": false
+        "runtime_executed": true,
+        "tar_version": "GNU tar 1.34",
+        "tools_collected": 23,
+        "core_tools_present": 18,
+        "core_tools_required": 18,
+        "required_checks_passed": 16,
+        "required_checks_total": 16,
+        "optional_missing": [
+          "cmp",
+          "setfacl",
+          "getfacl",
+          "setfattr",
+          "getfattr"
+        ],
+        "acl": "NOT_TESTED",
+        "xattr": "NOT_TESTED",
+        "selinux": "NOT_TESTED"
       },
-      "note": "Decoded Cmd SHA256 verified D4-D1; synthetic runtime not executed.",
+      "note": "Validated within synthetic fixture scope; not full physical backup or restore acceptance.",
       "approval": {
         "date": "2026-11-30",
         "authority": "Explicit owner authorization in current conversation",
@@ -1703,12 +1724,39 @@
         "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
         "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
       }
+    },
+    "NETWORK_D4_R3_OBSERVED_NEW": {
+      "type": "NETWORK_ID",
+      "value": "1ae167366f8caef9ebaa8464db306b749e138df07a79aed1caa91367e13db279",
+      "object": "bridge",
+      "status": "OBSERVED_UNAPPROVED",
+      "source_refs": [],
+      "verification": "D4-R3-R2 endpoint metadata and normalized hashes match approved transition policy; new operational pin not approved",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_R3_R2",
+        "run_id": "20261130_224406_4b708434",
+        "source": "User pasted console report, 9.07s, DIAGNOSTIC_COMPLETE_WITH_NETWORK_TRANSITION",
+        "reviewed_main_commit": "94725e7be67b759a7440ceba7776d6721ee6ffa4",
+        "name": "bridge",
+        "driver": "bridge",
+        "scope": "local",
+        "internal": false,
+        "default_bridge_flag": true,
+        "created": "2026-11-30T22:44:14.436621628Z",
+        "member_count": 0,
+        "options_hash": "10a883943f1981aeab26e3493bc7a33a335a738475545e79edf9bab7c071a696",
+        "ipam_hash": "b6bb9d5809b2978d15f702fff81ea716e325f0655329a7adc36197f8423db99c",
+        "config_hash": "a73f0338b7843de7f49b3926c0d774550fe6e4f027266ba49e9b0a7b8f038bfa",
+        "full_hash": "76285a7dcf66c2472af6e9e5c3e34a1affb429512b6bf349f66625cbac020d6e"
+      },
+      "note": "Third observed replacement, fourth generation; no automatic promotion."
     }
   },
   "network_baseline": {
-    "status": "APPROVED_D4_R3_ONLY_RECHECK_REQUIRED",
+    "status": "BLOCKED_PENDING_POSTRUN_OWNER_REVIEW",
     "previous_keys": [
-      "NETWORK_R2_OBSERVED_NEW",
+      "NETWORK_D4_OBSERVED_NEW",
       "NETWORK_B5_DBNET",
       "NETWORK_B5_PROXYNET",
       "NETWORK_B6D_EDGE",
@@ -1719,11 +1767,11 @@
       "NETWORK_HOST",
       "NETWORK_NONE"
     ],
-    "observed_removed_key": "NETWORK_R2_OBSERVED_NEW",
-    "observed_added_key": "NETWORK_D4_OBSERVED_NEW",
-    "approved_replacement": true,
+    "observed_removed_key": "NETWORK_D4_OBSERVED_NEW",
+    "observed_added_key": "NETWORK_D4_R3_OBSERVED_NEW",
+    "approved_replacement": false,
     "candidate_keys": [
-      "NETWORK_D4_OBSERVED_NEW",
+      "NETWORK_D4_R3_OBSERVED_NEW",
       "NETWORK_B5_DBNET",
       "NETWORK_B5_PROXYNET",
       "NETWORK_B6D_EDGE",
@@ -1736,40 +1784,29 @@
     ],
     "latest_observation": {
       "date": "2026-11-30",
-      "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_D2",
-      "source": "User console report, 3.49 s, DIAGNOSTIC_COMPLETE",
-      "reviewed_main_commit": "2a96fc0294f0c0b758adb191a06d3b67677d3247",
-      "diagnosis": "SECOND_DEFAULT_BRIDGE_REPLACEMENT_CONFIRMED_IN_D4_D1",
-      "other_nine_present": true,
+      "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_R3_R2",
+      "run_id": "20261130_224406_4b708434",
+      "source": "User pasted console report, 9.07s, DIAGNOSTIC_COMPLETE_WITH_NETWORK_TRANSITION",
+      "reviewed_main_commit": "94725e7be67b759a7440ceba7776d6721ee6ffa4",
+      "diagnosis": "CONDITIONAL_BRIDGE_TRANSITION",
+      "old_absent": true,
+      "other_nine_full_metadata_match": true,
       "all_ten_networks_empty": true,
+      "prestart_equals_before": true,
+      "normalized_bridge_config_match": true,
       "root_cause_verified": false,
-      "identity_of_new_network_verified": true,
-      "inventory_unchanged": true,
-      "network_ids_unchanged_in_d4_d2": true,
-      "mount_gate_diagnostic_pass": true
+      "transient_events_verified": false
     },
-    "active_keys": [
-      "NETWORK_D4_OBSERVED_NEW",
-      "NETWORK_B5_DBNET",
-      "NETWORK_B5_PROXYNET",
-      "NETWORK_B6D_EDGE",
-      "NETWORK_B6D_NET",
-      "NETWORK_R1_INTERNAL",
-      "NETWORK_U9_DBNET",
-      "NETWORK_U9_PROXYNET",
-      "NETWORK_HOST",
-      "NETWORK_NONE"
-    ],
+    "active_keys": [],
     "prior_approval": {
       "date": "2026-11-30",
       "authority": "Explicit owner authorization in current conversation",
-      "scope": "RESUME-04A.2-A-D3-GATE / D4 synthetic-only dependency probe",
-      "accepted_limits": "Default bridge replacement trigger unknown; historical event query incomplete; no source/old/failed helper startup or source volume modification. Exact ten IDs must be rechecked before any create/start; any further difference blocks.",
-      "evidence": "A-D3 DIAGNOSTIC_COMPLETE, 17.29 s",
-      "prior_main_commit": "e2cd4473ff079fe11faf2175125b959ce7f01044"
+      "scope": "D4-R3 only: start/attach existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe, after full fresh prestart guard and positive/negative policy fixtures",
+      "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
+      "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
     },
     "proposed_policy": {
-      "status": "APPROVED_D4_R3_ONLY",
+      "status": "EXECUTED_CONDITIONAL_REVIEW_REQUIRED_SCOPE_CONSUMED",
       "scope": "Only start/attach of existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe; no source mounts or new resources",
       "prestart": "Require exact D4-D1/D2 ten-ID candidate set, all nine protected IDs, named metadata, no members, one default bridge with flag=true, driver bridge, local, internal=false; full helper configuration and Cmd hash, exact 17 containers/1 volume/5 images and protected states. Any prestart change stops.",
       "poststart": "Require exact unchanged nine protected IDs and matching metadata/member sets, only existing helper created->exited, all other resources/states unchanged. Default bridge unchanged or at most one observed ID replacement, old absent and unique new default bridge with same required attributes, zero members and same normalized configuration (options/IPAM, excluding identity/creation metadata); capture full IDs, metadata and differences; no silent promotion; report conditional transition for review. Any additional difference or unverifiable condition fails closed.",
@@ -1781,13 +1818,6 @@
         "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
         "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
       }
-    },
-    "approval": {
-      "date": "2026-11-30",
-      "authority": "Explicit owner authorization in current conversation",
-      "scope": "D4-R3 only: start/attach existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe, after full fresh prestart guard and positive/negative policy fixtures",
-      "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
-      "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
     }
   },
   "history": [
@@ -1844,10 +1874,17 @@
       "change": "Correct two historical image statuses for already approved D4-R3 exact five-image inventory comparison only. D4-R3 registry gate failed before Docker. Static all-21 key/type/status/format contract 19/21 -> 21/21; no ID or authorization change.",
       "prior_registry_blob": "0ae0099095ce3c9b055e2f38a8eb4c025bf4dd94",
       "prior_main_commit": "4bea8f5dc93853889046dc217f9add991d573f19"
+    },
+    {
+      "date": "2026-11-30",
+      "version": "1.8",
+      "change": "D4-R3-R2 actual core capabilities PASS, one conditional default bridge endpoint transition, new observed unapproved ID, prior pin suspended, existing helper exited0 and authorization consumed. 21/21 runtime contract. Network configuration digests are nested evidence fields, not primary record count.",
+      "prior_registry_blob": "c03a093e7fa23835c2fa5e1c3ab8053ddb633ef6",
+      "prior_main_commit": "94725e7be67b759a7440ceba7776d6721ee6ffa4"
     }
   ],
   "diagnostic_image_inventory": {
-    "status": "APPROVED_EXACT_SET_D4_R3_ONLY_RECHECK_REQUIRED",
+    "status": "OBSERVED_EXACT_SET_D4_R3_COMPLETED_RECHECK_REQUIRED",
     "keys": [
       "MYSQL_IMAGE",
       "HISTORICAL_API_IMAGE",
@@ -1863,7 +1900,7 @@
     }
   },
   "d4_r3_registry_contract": {
-    "status": "STATIC_VALIDATED_RUNTIME_PENDING",
+    "status": "RUNTIME_VALIDATED_21_OF_21_SCOPE_CONSUMED",
     "requirements": [
       {
         "key": "R1_SOURCE_CONTAINER",
@@ -1976,6 +2013,13 @@
     "prior_failure_keys": [
       "HISTORICAL_API_IMAGE",
       "HISTORICAL_PROXY_IMAGE"
-    ]
+    ],
+    "latest_observation": {
+      "date": "2026-11-30",
+      "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4_R3_R2",
+      "run_id": "20261130_224406_4b708434",
+      "source": "User pasted console report, 9.07s, DIAGNOSTIC_COMPLETE_WITH_NETWORK_TRANSITION",
+      "reviewed_main_commit": "94725e7be67b759a7440ceba7776d6721ee6ffa4"
+    }
   }
 }
