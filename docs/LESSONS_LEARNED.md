@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 2.7  
+**Version:** 2.8  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -268,6 +268,8 @@
 
 - **2026-11-30 D4-R3-R2 actual retest:** 20261130_224406_4b708434, 9.07s, DIAGNOSTIC_COMPLETE_WITH_NETWORK_TRANSITION; prestart equals initial snapshot, third observed bridge replacement 607e4e11c10b192455ad62ff58d5052f0e924dedd7408efa19757654f598ea8e -> 1ae167366f8caef9ebaa8464db306b749e138df07a79aed1caa91367e13db279; old lookup exit1 NOT_FOUND. New created 22:44:14.436621628Z, helper started 22:44:14.707661184Z, finished 22:44:14.947243749Z; temporal association not cause. Unique default bridge/local/noninternal/zero members, Options/IPAM/normalized config digests match; other nine full metadata records match, exact 17 containers (only helper created->exited0), one volume, five images, 16 protected state/timestamp rows and dual network listings match. Eight network fixtures PASS. Bounded policy produced conditional review rather than blocking the synthetic test. No continuous event evidence, no proof of only one transient replacement, no root cause, no automatic pin promotion. CJ-LL-015/018 remain OPEN; registry v1.8 suspends operational set pending owner review. One-time helper start authorization consumed, no retry.
 
+- **Owner result decision 2026-11-30:** D4-R3-R2 scoped accepted, fourth bridge 1ae167366f8caef9ebaa8464db306b749e138df07a79aed1caa91367e13db279 approved as baseline, third retired with history, registry V1.9. Cause and transient events unknown; CJ-LL-015/018 remain OPEN. D4 one-time policy consumed, no restart or transfer to A-R3. Owner authorizes A-R3 planning only; no new create/start, source volume read/write, install/pull. Further runtime gate separately approved. Plan: [TAR acceptance and metadata](BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md).
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -408,3 +410,4 @@
 | 2026-11-30 | 2.5 | owner批准第三代bridge及D4-R3专用限定策略，基线V1.6；不关闭015/018，不代表运行验收。 |
 | 2026-11-30 | 2.6 | 新增CJ-LL-021，V1.6两镜像状态遗漏；V1.7限定纠正，21项静态合同通过，实际重试待执行。 |
 | 2026-11-30 | 2.7 | D4-R3-R2核心能力16/16、登记合同21/21实测通过，017/021限定解决；第三次bridge替换符合条件待owner审核，015/018保持OPEN。 |
+| 2026-11-30 | 2.8 | owner接受D4限定结果及第四代bridge基线，V1.9；A-R3正式TAR验收方案准备，不授权实施，015/018继续OPEN。 |

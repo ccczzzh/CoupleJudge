@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.8",
+  "version": "1.9",
   "updated": "2026-11-30",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -60,7 +60,7 @@
       "Initial six-document backfill only; not an exhaustive repository/history/local disk audit.",
       "References describe recorded evidence, not freshly measured local files. All source_refs line numbers refer to source_main_commit, not moving main.",
       "No password, token, authentication verifier, raw log, database contents, private review contents, or user identifiers imported. Already documented non-secret artifact hashes only.",
-      "Historical references are not execution authorization or current resource pins. Full historical 14-container set lives in R1_1_INSPECT_FIELDS_REPORT; verify hash before reading. Network replacement candidate currently unapproved; prior approval preserved."
+      "Historical references are not execution authorization or current resource pins. Full historical 14-container set lives in R1_1_INSPECT_FIELDS_REPORT; verify hash before reading. Fourth-generation bridge approved for preparation baseline only; further replacement and execution require separate review. Prior approvals preserved."
     ]
   },
   "rules": {
@@ -1567,7 +1567,7 @@
       "type": "NETWORK_ID",
       "value": "607e4e11c10b192455ad62ff58d5052f0e924dedd7408efa19757654f598ea8e",
       "object": "bridge",
-      "status": "BLOCKED_PRIOR_BASELINE_CONFIRMED_MISSING",
+      "status": "HISTORICAL_REFERENCE",
       "source_refs": [],
       "verification": "D4-D1 runtime metadata confirmed; operational approval pending",
       "latest_observation": {
@@ -1592,6 +1592,15 @@
         "scope": "D4-R3 only: start/attach existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe, after full fresh prestart guard and positive/negative policy fixtures",
         "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
         "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
+      },
+      "retirement": {
+        "date": "2026-11-30",
+        "authority": "Explicit owner authorization in current conversation",
+        "scope": "Accept D4-R3-R2 scoped result and fourth-generation bridge baseline; 04A.2-A-R3 design/preparation only",
+        "accepted_limits": "ACL, XATTR, SELinux not verified; default bridge replacement cause unknown; transient events not verified",
+        "prohibitions": "No container creation/start/removal, no source volume contents read/write, no package installation or image pull. Later execution requires separate safety gate and authorization.",
+        "prior_main_commit": "d211d50a4427e696075bf84938315407896624ee",
+        "superseded_by": "NETWORK_D4_R3_OBSERVED_NEW"
       }
     },
     "R1_D4_DEPENDENCY_HELPER": {
@@ -1633,7 +1642,7 @@
         "creation_run_id": "20261130_221911_a7561718",
         "runtime_executed": true
       },
-      "note": "Retain exited; one-time start authorization consumed; do not restart.",
+      "note": "Retain exited; one-time start authorization consumed; no restart permitted. State reference only.",
       "approval": {
         "date": "2026-11-30",
         "authority": "Explicit owner authorization in current conversation",
@@ -1729,7 +1738,7 @@
       "type": "NETWORK_ID",
       "value": "1ae167366f8caef9ebaa8464db306b749e138df07a79aed1caa91367e13db279",
       "object": "bridge",
-      "status": "OBSERVED_UNAPPROVED",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "D4-R3-R2 endpoint metadata and normalized hashes match approved transition policy; new operational pin not approved",
       "latest_observation": {
@@ -1750,11 +1759,19 @@
         "config_hash": "a73f0338b7843de7f49b3926c0d774550fe6e4f027266ba49e9b0a7b8f038bfa",
         "full_hash": "76285a7dcf66c2472af6e9e5c3e34a1affb429512b6bf349f66625cbac020d6e"
       },
-      "note": "Third observed replacement, fourth generation; no automatic promotion."
+      "note": "Fourth-generation baseline explicitly approved; recheck before use; no automatic approval of another replacement or future execution.",
+      "approval": {
+        "date": "2026-11-30",
+        "authority": "Explicit owner authorization in current conversation",
+        "scope": "Accept D4-R3-R2 scoped result and fourth-generation bridge baseline; 04A.2-A-R3 design/preparation only",
+        "accepted_limits": "ACL, XATTR, SELinux not verified; default bridge replacement cause unknown; transient events not verified",
+        "prohibitions": "No container creation/start/removal, no source volume contents read/write, no package installation or image pull. Later execution requires separate safety gate and authorization.",
+        "prior_main_commit": "d211d50a4427e696075bf84938315407896624ee"
+      }
     }
   },
   "network_baseline": {
-    "status": "BLOCKED_PENDING_POSTRUN_OWNER_REVIEW",
+    "status": "APPROVED_BASELINE_PREPARATION_ONLY_RECHECK_REQUIRED",
     "previous_keys": [
       "NETWORK_D4_OBSERVED_NEW",
       "NETWORK_B5_DBNET",
@@ -1769,7 +1786,7 @@
     ],
     "observed_removed_key": "NETWORK_D4_OBSERVED_NEW",
     "observed_added_key": "NETWORK_D4_R3_OBSERVED_NEW",
-    "approved_replacement": false,
+    "approved_replacement": true,
     "candidate_keys": [
       "NETWORK_D4_R3_OBSERVED_NEW",
       "NETWORK_B5_DBNET",
@@ -1797,7 +1814,18 @@
       "root_cause_verified": false,
       "transient_events_verified": false
     },
-    "active_keys": [],
+    "active_keys": [
+      "NETWORK_D4_R3_OBSERVED_NEW",
+      "NETWORK_B5_DBNET",
+      "NETWORK_B5_PROXYNET",
+      "NETWORK_B6D_EDGE",
+      "NETWORK_B6D_NET",
+      "NETWORK_R1_INTERNAL",
+      "NETWORK_U9_DBNET",
+      "NETWORK_U9_PROXYNET",
+      "NETWORK_HOST",
+      "NETWORK_NONE"
+    ],
     "prior_approval": {
       "date": "2026-11-30",
       "authority": "Explicit owner authorization in current conversation",
@@ -1806,7 +1834,7 @@
       "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
     },
     "proposed_policy": {
-      "status": "EXECUTED_CONDITIONAL_REVIEW_REQUIRED_SCOPE_CONSUMED",
+      "status": "COMPLETED_D4_SCOPE_CONSUMED_NOT_TRANSFERABLE",
       "scope": "Only start/attach of existing R1_D4_DEPENDENCY_HELPER for synthetic dependency probe; no source mounts or new resources",
       "prestart": "Require exact D4-D1/D2 ten-ID candidate set, all nine protected IDs, named metadata, no members, one default bridge with flag=true, driver bridge, local, internal=false; full helper configuration and Cmd hash, exact 17 containers/1 volume/5 images and protected states. Any prestart change stops.",
       "poststart": "Require exact unchanged nine protected IDs and matching metadata/member sets, only existing helper created->exited, all other resources/states unchanged. Default bridge unchanged or at most one observed ID replacement, old absent and unique new default bridge with same required attributes, zero members and same normalized configuration (options/IPAM, excluding identity/creation metadata); capture full IDs, metadata and differences; no silent promotion; report conditional transition for review. Any additional difference or unverifiable condition fails closed.",
@@ -1818,6 +1846,31 @@
         "limits": "No new container, no source/old/failed helper startup, no source volume content read/write, no removal. Exact ten IDs before start. Only one observed default bridge substitution at endpoints, strict metadata/options/IPAM/empty members and other nine protected networks unchanged; post-run review required; no automatic promotion. Endpoint snapshots cannot prove absence of transient intermediate events; no claim of replacement trigger.",
         "prior_main_commit": "9bb90c6ee6d9dbc33993eeac116834720e9160be"
       }
+    },
+    "approval": {
+      "date": "2026-11-30",
+      "authority": "Explicit owner authorization in current conversation",
+      "scope": "Accept D4-R3-R2 scoped result and fourth-generation bridge baseline; 04A.2-A-R3 design/preparation only",
+      "accepted_limits": "ACL, XATTR, SELinux not verified; default bridge replacement cause unknown; transient events not verified",
+      "prohibitions": "No container creation/start/removal, no source volume contents read/write, no package installation or image pull. Later execution requires separate safety gate and authorization.",
+      "prior_main_commit": "d211d50a4427e696075bf84938315407896624ee"
+    },
+    "protected_full_hash_evidence": {
+      "run_id": "20261130_224406_4b708434",
+      "reviewed_main_commit": "94725e7be67b759a7440ceba7776d6721ee6ffa4",
+      "algorithm": "D4-R3-R2 Canonical-Json SHA256 of complete network inspect object; reuse exact canonicalizer, not a new hash scheme",
+      "hashes_by_key": {
+        "NETWORK_U9_PROXYNET": "c166d12e30bdb37fe5334b942a14260351b46823c072c00b9187ab5c8a33780e",
+        "NETWORK_B5_PROXYNET": "82d56835b1616750c06cce27545cb15d1124a4fb4c7c8b8016a1d29e03c6b13b",
+        "NETWORK_U9_DBNET": "e4e21ec619c4abc5e7e2a4e8d8de37bdf6bbb231a9d3c013c305f1ee1c8d57e2",
+        "NETWORK_B5_DBNET": "407620b9431ee51277140761e416c5704839dddb1f500bc4527da4be62164e20",
+        "NETWORK_B6D_EDGE": "41e53cb51fb796b2948302664677187e53cef80f7a1b55f87365a5ce08772e12",
+        "NETWORK_NONE": "7a0d12f2ece63ffdd43797569c75108cfdd7652e4a3f3e7369aed8901f851f9e",
+        "NETWORK_B6D_NET": "cd396aa265787c5a61432512144f5e849efc99df5b90b5a1d97798d3a250710f",
+        "NETWORK_R1_INTERNAL": "458688314286dc2c34d5aaee4e41d433a49dae66ca8db1dbf00a63e605441486",
+        "NETWORK_HOST": "3d0c2a318b524762f0f9ddd9569e4968a28280b94bcccc64d4ad223c6e2e9e27"
+      },
+      "status": "OBSERVED_MATCH_BEFORE_PRESTART_AFTER_RECHECK_REQUIRED"
     }
   },
   "history": [
@@ -1881,6 +1934,13 @@
       "change": "D4-R3-R2 actual core capabilities PASS, one conditional default bridge endpoint transition, new observed unapproved ID, prior pin suspended, existing helper exited0 and authorization consumed. 21/21 runtime contract. Network configuration digests are nested evidence fields, not primary record count.",
       "prior_registry_blob": "c03a093e7fa23835c2fa5e1c3ab8053ddb633ef6",
       "prior_main_commit": "94725e7be67b759a7440ceba7776d6721ee6ffa4"
+    },
+    {
+      "date": "2026-11-30",
+      "version": "1.9",
+      "change": "Owner accepts D4 scoped result and fourth bridge baseline; retires third bridge, preserves prior approvals; D4 start/transition scope consumed. Records unchanged (92); nine protected network configuration digests added as nested evidence, not separate primary records. A-R3 design only.",
+      "prior_registry_blob": "66f70cdbd0cbd51993e0a53871d69ca96221894b",
+      "prior_main_commit": "d211d50a4427e696075bf84938315407896624ee"
     }
   ],
   "diagnostic_image_inventory": {

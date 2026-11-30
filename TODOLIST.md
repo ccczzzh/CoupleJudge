@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-11-30（Europe/London），D4-R3-R2实际通过21/21登记合同、24/24回归、20/20隔离、23工具清单、18核心可用及16/16能力；默认bridge第三次替换符合限定策略，待owner审核。017/021限定解决，基线V1.8阻塞，经验V2.7；下一项D4结果门禁与TAR元数据策略。
+更新：2026-11-30（Europe/London），owner确认D4-R3-R2限定通过及第四代bridge基线，V1.9/LL V2.8；A-R3-P1正式TAR/元数据方案已准备，下一项P2离线runner设计及独立执行授权，禁止Docker创建/启动及源卷访问。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -8,7 +8,7 @@
 
 ## 1. 当前状态与最短恢复路径
 
-**最近日终交接：[2026-11-28 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。** 最新入口 **RESUME-04A.2-A-D4-RESULT-GATE**：核心工具合成预检实际通过，第四代bridge候选待owner审核，现有D4 helper已退出，单次授权消耗；ACL/XATTR/SELinux未验证，正式TAR fixture及实际冷备份未执行。不得重启helper、原库或历史容器，不读写源卷；核对[CJ-STD-001 v1.4 §9/10](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)、[经验台账](docs/LESSONS_LEARNED.md)、[基线登记](docs/BASELINE_REGISTRY.json)。
+**最近日终交接：[2026-11-28 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。** 最新入口 **RESUME-04A.2-A-R3-P2**：D4结果限定通过、第四代bridge已批准为准备基线，A-R3-P1[正式TAR与元数据方案](docs/BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md)完成，P2 runner/离线fixture及执行门禁待做；不创建/启动/删除容器、不访问源卷、不安装或拉取。核对[CJ-STD-001 v1.4 §9/10](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)、[经验台账](docs/LESSONS_LEARNED.md)、[基线登记](docs/BASELINE_REGISTRY.json)。
 
 | 指标 | 截止状态 |
 |---|---|
@@ -305,8 +305,10 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](archive/ha
   - [x] RESUME-04A.2-A-D4-GATE：owner 2026-11-30批准第三代bridge与D4-R3专用限定策略（registry V1.6）；仅现有合成helper start/attach，其他9网及所有受保护资源不变，默认bridge最多一次观测ID替换且配置/成员严格一致，保留差异、事后审核，不自动换pin。底层原因未明。
   - [!] RESUME-04A.2-A-D4-R3：registry V1.6 integrity PASS，REGISTRY_VERIFICATION Invalid registry record: HISTORICAL_API_IMAGE，1.77s，无Docker命令/快照，helper未请求启动；全合同核查两镜像历史状态不符合，CJ-LL-021 DIAGNOSED/FIX_PREPARED。
   - [x] RESUME-04A.2-A-D4-R3-R2：20261130_224406_4b708434，9.07s，DIAGNOSTIC_COMPLETE_WITH_NETWORK_TRANSITION，21/21合同、24/24 fixture、20/20隔离、23/23依赖取证、18/18核心工具及16/16核心能力PASS，GNU tar1.34，helper exited0。cmp替代hash正负向PASS，ACL/XATTR/SELinux未测试。017/021 RESOLVED_SCOPED；默认bridge 607e4e11c10b192455ad62ff58d5052f0e924dedd7408efa19757654f598ea8e -> 1ae167366f8caef9ebaa8464db306b749e138df07a79aed1caa91367e13db279，旧ID NOT_FOUND，三配置hash一致、其余9网及16保护容器状态不变、17容器/1卷/5镜像一致，最终限定审核。无源卷访问/备份/恢复。
-  - [ ] **RESUME-04A.2-A-D4-RESULT-GATE（当前）**：待owner接受限定测试及第四代bridge精确候选，明确下一阶段独立合成TAR fixture是否需ACL/XATTR/SELinux能力；网络变更策略仅本次D4已消耗，下一阶段另审，不自动推广；不重启已退出helper、不创建/启动/删除资源、不访问源卷。
-  - [ ] 04A.2-A工具修订：网络门禁通过后完整工具存在性/参数能力检查、设计cmp替代或固定本地镜像方案，保留原失败helper，新增工具容器需重新安全验收；实际TAR测试BLOCKED。
+  - [x] RESUME-04A.2-A-D4-RESULT-GATE：owner 2026-11-30接受D4核心能力限定结果与ACL/XATTR/SELinux未验证、bridge根因未明限制，批准第四代bridge为准备基线，第三代保留历史；D4单次授权消耗，实际操作另批。
+  - [x] RESUME-04A.2-A-R3-P1：正式TAR/元数据验收方案V1.0已准备，复用D4证据、追加二进制传输/损坏拒绝/独立元数据覆盖；仅文档，无实际执行。
+  - [ ] **RESUME-04A.2-A-R3-P2（当前）**：准备完整runner、离线fixture、核对全部registry消费合同及能力，固定候选脚本hash后另审；不创建/启动/删除容器、不访问源卷、不安装/拉取。
+  - [ ] RESUME-04A.2-A-R3-GATE / RUN：owner另批新合成helper及精确create/start窗口、二进制合成输出与网络策略后才执行；现有两helper禁止启动；ACL/XATTR/SELinux按方案单独取证，不能自动视为PASS。
   - [ ] RESUME-04A.2-B：独立F盘受保护新目录、容量及写入回读。
   - [ ] RESUME-04A.2-C/D：只读源卷工具容器，启动前核验独占、RO/nocopy、无匿名卷和网络；测量源文件及容量。
   - [ ] RESUME-04A.2-E/F/G：文件级manifest、物理TAR归档、源保护及结果验收；保留全部失败文件/容器。
@@ -423,9 +425,9 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - README / 早期 handover 的日期与阶段为历史快照，最新状态以本主 TODO 为准；后续文档同步时统一日期与 gate。
 - 保存脚本至 Development/Patches 或 Testing/Scripts，执行证据至 Testing/Runs、Reports、Evidence；Downloads/Temp 非最终存储。旧失败及原始文件不可覆盖，敏感本地证据不进入 Git。
 - 日终本轮仅新增 EOD handover、更新主 TODO、旧版原文归档和索引；未修改应用代码、未合并 B5、未运行数据库/微信/API、未部署。跨对话部分证据未完全恢复，后续补录不能倒填 PASS。
-- 下一次恢复入口：RESUME-04A.2-A-D4-RESULT-GATE；待owner审核第四代bridge候选和正式TAR元数据验收策略；源卷访问/新helper后续门禁未通过，原库启动/独立恢复/替换轮换迁移未授权，D6.1-A-R2/E5D.6A BLOCKED。
+- 下一次恢复入口：RESUME-04A.2-A-R3-P2，设计和离线runner准备；执行尚未授权，原库启动/独立恢复/替换轮换迁移未授权，D6.1-A-R2/E5D.6A BLOCKED。
 
-**当前：R0_ASSET_PROTECTION_PASS_WITH_EXPLICIT_LIMITS | R1_1_DESIGN_PREFLIGHT_PASS_WITH_LIMITS | R1_2_C_15_OF_15_PASS | D4_EVIDENCE_COLLECTED | D5_PASS_WITH_EXPLICIT_LIMITS | D6_1_A_R1_FAIL | D6_1_A_D1_UNSUPPORTED_CONNECT_TIMEOUT_CONFIRMED | RESUME_03_D1_PASS | RESUME_04A_1_D1_STARTUP_OPTIONS_PASS | RESUME_04A_1_D1_LABEL_COMMAND_FAIL | RESUME_04A_1_D2_LABEL_PASS | RESUME_04A_1_D2_FINAL_INVENTORY_FAIL | RESUME_04A_1_D3_PASS | CJ_LL_014_NOT_REPRODUCED_ROOT_CAUSE_OPEN | RESUME_04A_1_GATE_PASS_WITH_EXPLICIT_LIMITS | RESUME_04A_2_AUTHORIZED | RESUME_04A_2_A_FAIL_NETWORK_SET | CJ_LL_015_OPEN | RESUME_04A_2_A_D1_NETWORK_QUERY_PASS_GUARD_FAIL | CJ_LL_016_DIAGNOSED | RESUME_04A_2_A_D2_PASS | CJ_LL_015_NOT_REPRODUCED_ROOT_CAUSE_OPEN | CJ_LL_016_RESOLVED_SCOPED | RESUME_04A_2_A_R2_FAIL_MISSING_CMP_AND_NETWORK_DELTA | CJ_LL_015_REOPENED | CJ_LL_017_RESOLVED_SCOPED | RESUME_04A_2_A_D3_DIAGNOSTIC_COMPLETE | CJ_LL_015_BRIDGE_DELTA_CONFIRMED_TRIGGER_OPEN | CJ_LL_018_EVENT_TIMEOUT_OPEN | RESUME_04A_2_A_D3_GATE_PASS_WITH_LIMITS | RESUME_04A_2_A_D4_REGISTRY_MISSING_FAIL | CJ_LL_019_RESOLVED_SCOPED | RESUME_04A_2_A_D4_PREP_PASS | RESUME_04A_2_A_D4_R2_FAIL_NETWORK_DELTA | RESUME_04A_2_A_D4_D1_FAIL_MOUNTS | CJ_LL_020_RESOLVED_SCOPED | RESUME_04A_2_A_D4_D2_PASS | RESUME_04A_2_A_D4_GATE_PASS_WITH_LIMITS | RESUME_04A_2_A_D4_R3_FAIL_REGISTRY_CONTRACT | CJ_LL_021_RESOLVED_SCOPED | RESUME_04A_2_A_D4_R3_R2_CORE_PASS_CONDITIONAL_NETWORK | RESUME_04A_2_A_D4_RESULT_GATE_PENDING | CJ_STD_001_V1_4_ACTIVE | BASELINE_V1_8_BLOCKED | D6_1_A_R2_BLOCKED | D6_1_RESTORE_NOT_EXECUTED | DAILY_CLOSEOUT_INCOMPLETE | R1_2_FORMAL_GATE_BLOCKED | E5D_6A_BLOCKED | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN | V1_NO_GO.**
+**当前：R0_ASSET_PROTECTION_PASS_WITH_EXPLICIT_LIMITS | R1_1_DESIGN_PREFLIGHT_PASS_WITH_LIMITS | R1_2_C_15_OF_15_PASS | D4_EVIDENCE_COLLECTED | D5_PASS_WITH_EXPLICIT_LIMITS | D6_1_A_R1_FAIL | D6_1_A_D1_UNSUPPORTED_CONNECT_TIMEOUT_CONFIRMED | RESUME_03_D1_PASS | RESUME_04A_1_D1_STARTUP_OPTIONS_PASS | RESUME_04A_1_D1_LABEL_COMMAND_FAIL | RESUME_04A_1_D2_LABEL_PASS | RESUME_04A_1_D2_FINAL_INVENTORY_FAIL | RESUME_04A_1_D3_PASS | CJ_LL_014_NOT_REPRODUCED_ROOT_CAUSE_OPEN | RESUME_04A_1_GATE_PASS_WITH_EXPLICIT_LIMITS | RESUME_04A_2_AUTHORIZED | RESUME_04A_2_A_FAIL_NETWORK_SET | CJ_LL_015_OPEN | RESUME_04A_2_A_D1_NETWORK_QUERY_PASS_GUARD_FAIL | CJ_LL_016_DIAGNOSED | RESUME_04A_2_A_D2_PASS | CJ_LL_015_NOT_REPRODUCED_ROOT_CAUSE_OPEN | CJ_LL_016_RESOLVED_SCOPED | RESUME_04A_2_A_R2_FAIL_MISSING_CMP_AND_NETWORK_DELTA | CJ_LL_015_REOPENED | CJ_LL_017_RESOLVED_SCOPED | RESUME_04A_2_A_D3_DIAGNOSTIC_COMPLETE | CJ_LL_015_BRIDGE_DELTA_CONFIRMED_TRIGGER_OPEN | CJ_LL_018_EVENT_TIMEOUT_OPEN | RESUME_04A_2_A_D3_GATE_PASS_WITH_LIMITS | RESUME_04A_2_A_D4_REGISTRY_MISSING_FAIL | CJ_LL_019_RESOLVED_SCOPED | RESUME_04A_2_A_D4_PREP_PASS | RESUME_04A_2_A_D4_R2_FAIL_NETWORK_DELTA | RESUME_04A_2_A_D4_D1_FAIL_MOUNTS | CJ_LL_020_RESOLVED_SCOPED | RESUME_04A_2_A_D4_D2_PASS | RESUME_04A_2_A_D4_GATE_PASS_WITH_LIMITS | RESUME_04A_2_A_D4_R3_FAIL_REGISTRY_CONTRACT | CJ_LL_021_RESOLVED_SCOPED | RESUME_04A_2_A_D4_R3_R2_CORE_PASS_CONDITIONAL_NETWORK | RESUME_04A_2_A_D4_RESULT_GATE_PASS_WITH_LIMITS | RESUME_04A_2_A_R3_P1_DESIGN_PREPARED | RESUME_04A_2_A_R3_P2_PENDING | CJ_STD_001_V1_4_ACTIVE | BASELINE_V1_9_PREPARATION_ONLY | D6_1_A_R2_BLOCKED | D6_1_RESTORE_NOT_EXECUTED | DAILY_CLOSEOUT_INCOMPLETE | R1_2_FORMAL_GATE_BLOCKED | E5D_6A_BLOCKED | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN | V1_NO_GO.**
 
 
 ## 日终工作流规则（2026-11-28 用户确认）

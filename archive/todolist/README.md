@@ -198,3 +198,5 @@
 - 2026-11-30：[D4-R3登记状态失败前TODO](./TODOLIST_2026-11-30_pre-D4-R3-registry-contract-failure.md)，原 blob `bd86ad12a60dd6d4e14ee74e805fc918bef7669b`；原文保留。
 
 - 2026-11-30：[D4-R3-R2结果登记前TODO](./TODOLIST_2026-11-30_pre-D4-R3-R2-result.md)，原 blob `a3b4f2f1010c57533073990c9044b34686d76c3b`；原文保留。
+
+- 2026-11-30：[D4结果门禁批准前TODO](./TODOLIST_2026-11-30_pre-D4-result-gate-approval.md)，原 blob `b54e617ec26966573922ccd2d023eb64d90d89dc`；原文保留。
