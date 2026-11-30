@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.1",
+  "version": "1.2",
   "updated": "2026-11-30",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -946,7 +946,7 @@
     "NETWORK_BRIDGE_PRE_R2": {
       "type": "NETWORK_ID",
       "value": "2cfcba8079ff3ff454f68d5a3d6f878607f3d7a6f9d6562d34070ddfcbacb532",
-      "status": "BLOCKED_PRIOR_BASELINE_CONFIRMED_MISSING",
+      "status": "HISTORICAL_REFERENCE",
       "object": "bridge",
       "source_refs": [
         {
@@ -973,12 +973,22 @@
         "lookup_exit": 1,
         "category": "NETWORK_NOT_FOUND",
         "present": false
+      },
+      "retirement": {
+        "date": "2026-11-30",
+        "authority": "Explicit owner authorization in current conversation",
+        "scope": "RESUME-04A.2-A-D3-GATE / D4 synthetic-only dependency probe",
+        "accepted_limits": "Default bridge replacement trigger unknown; historical event query incomplete; no source/old/failed helper startup or source volume modification. Exact ten IDs must be rechecked before any create/start; any further difference blocks.",
+        "evidence": "A-D3 DIAGNOSTIC_COMPLETE, 17.29 s",
+        "prior_main_commit": "e2cd4473ff079fe11faf2175125b959ce7f01044",
+        "reason": "Confirmed absent in A-D3; owner approved replacement",
+        "superseded_by": "NETWORK_R2_OBSERVED_NEW"
       }
     },
     "NETWORK_R2_OBSERVED_NEW": {
       "type": "NETWORK_ID",
       "value": "4e5c965c3743f9388dd38de32867fda9fca1db4a8fcb29ac5c77293904fae713",
-      "status": "OBSERVED_UNAPPROVED",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "object": "bridge",
       "source_refs": [
         {
@@ -1004,6 +1014,14 @@
         "internal": false,
         "created": "2026-11-30T21:50:31.264340546Z",
         "member_count": 0
+      },
+      "approval": {
+        "date": "2026-11-30",
+        "authority": "Explicit owner authorization in current conversation",
+        "scope": "RESUME-04A.2-A-D3-GATE / D4 synthetic-only dependency probe",
+        "accepted_limits": "Default bridge replacement trigger unknown; historical event query incomplete; no source/old/failed helper startup or source volume modification. Exact ten IDs must be rechecked before any create/start; any further difference blocks.",
+        "evidence": "A-D3 DIAGNOSTIC_COMPLETE, 17.29 s",
+        "prior_main_commit": "e2cd4473ff079fe11faf2175125b959ce7f01044"
       }
     },
     "R1_1_PREFLIGHT_REPORT": {
@@ -1541,7 +1559,7 @@
     }
   },
   "network_baseline": {
-    "status": "BLOCKED_PENDING_OWNER_BASELINE_DECISION",
+    "status": "APPROVED_WITH_EXPLICIT_LIMITS_RECHECK_REQUIRED",
     "previous_keys": [
       "NETWORK_BRIDGE_PRE_R2",
       "NETWORK_B5_DBNET",
@@ -1556,7 +1574,7 @@
     ],
     "observed_removed_key": "NETWORK_BRIDGE_PRE_R2",
     "observed_added_key": "NETWORK_R2_OBSERVED_NEW",
-    "approved_replacement": false,
+    "approved_replacement": true,
     "candidate_keys": [
       "NETWORK_R2_OBSERVED_NEW",
       "NETWORK_B5_DBNET",
@@ -1582,6 +1600,26 @@
       "inventory_unchanged": true,
       "historical_events": "TIMEOUT",
       "root_cause_verified": false
+    },
+    "active_keys": [
+      "NETWORK_R2_OBSERVED_NEW",
+      "NETWORK_B5_DBNET",
+      "NETWORK_B5_PROXYNET",
+      "NETWORK_B6D_EDGE",
+      "NETWORK_B6D_NET",
+      "NETWORK_R1_INTERNAL",
+      "NETWORK_U9_DBNET",
+      "NETWORK_U9_PROXYNET",
+      "NETWORK_HOST",
+      "NETWORK_NONE"
+    ],
+    "approval": {
+      "date": "2026-11-30",
+      "authority": "Explicit owner authorization in current conversation",
+      "scope": "RESUME-04A.2-A-D3-GATE / D4 synthetic-only dependency probe",
+      "accepted_limits": "Default bridge replacement trigger unknown; historical event query incomplete; no source/old/failed helper startup or source volume modification. Exact ten IDs must be rechecked before any create/start; any further difference blocks.",
+      "evidence": "A-D3 DIAGNOSTIC_COMPLETE, 17.29 s",
+      "prior_main_commit": "e2cd4473ff079fe11faf2175125b959ce7f01044"
     }
   },
   "history": [
@@ -1596,6 +1634,13 @@
       "change": "D3 evidence confirms old bridge missing and new ID is default bridge; other nine retained; source/helper state observed. Candidate remains unapproved; count unchanged. Historical events timed out.",
       "prior_registry_blob": "0fd46e5320c36090e9b159e191096474326b4f03",
       "prior_main_commit": "31b54e9e9623d65e3fac48395145816e1c40051a"
+    },
+    {
+      "date": "2026-11-30",
+      "version": "1.2",
+      "change": "Owner approved exact D3 candidate bridge replacement; old key historical, active ten keys set; no runtime acceptance or source startup. D4 synthetic-only dependency preflight authorized.",
+      "prior_registry_blob": "bc7a0b3f5c72d07b3a0d475576c423462f593c2f",
+      "prior_main_commit": "e2cd4473ff079fe11faf2175125b959ce7f01044"
     }
   ]
 }

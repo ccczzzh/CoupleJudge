@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 1.8  
+**Version:** 1.9  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -253,6 +253,8 @@
 - **Cause distinction:** immediate R2 comparison failure explained by default bridge ID replacement, not merely a comparator false positive. Underlying replacement trigger and earlier D2/R1 failure causes remain UNKNOWN. Historical event command timed out (CJ-LL-018); no claim of daemon restart or helper causation. Creation timestamp is reported metadata, not proof of when/why R2 difference occurred.
 - **Next gate:** owner review of narrowly scoped candidate network baseline, preserve previous exact set, allow only one named bridge replacement with other nine IDs unchanged and zero members in this stopped-state scope. New registry V1.1 keeps candidate OBSERVED_UNAPPROVED; no pin promotion or implementation yet. If accepted, D4 synthetic-only full dependency inventory, retaining failed helper; exact current baseline recheck required before any create/start. CJ-LL-015 remains OPEN; no source startup, backup or restoration acceptance.
 
+- **Owner decision (2026-11-30):** D3限定通过；明确接受默认bridge替换底层原因未明/历史事件缺失，批准仅替换该默认bridge pin，保留旧记录；BASELINE_REGISTRY v1.2 active_keys为准确10个ID。CJ-LL-015保持OPEN，未来任何新差异继续fail closed，禁止通用bridge豁免。D4仅独立无源卷工具依赖预检，禁止启动原MySQL/历史容器/失败Helper、修改源Volume。
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -340,3 +342,4 @@
 | 2026-11-30 | 1.6 | A-D2全部检查通过，CJ-LL-016限定解决；CJ-LL-015当前稳定、历史根因开放/NOT_REPRODUCED；现有helper隔离和fixture指纹通过，下一项仅运行既有helper的合成TAR测试。 |
 | 2026-11-30 | 1.7 | owner要求强制开发前查阅与错误即时登记；CJ-LL-015 A-R2复现并捕获网络ID差异，重新OPEN；新增CJ-LL-017 cmp缺失，待诊断/修复复测。 |
 | 2026-11-30 | 1.8 | A-D3确认默认bridge身份替换，其他九网及源保护PASS；CJ-LL-015根因仍开放，新增CJ-LL-018事件查询超时；基线V1.1仅补证据，待owner签核。 |
+| 2026-11-30 | 1.9 | 记录owner限定基线批准及D4授权；CJ-LL-015/018根因保持OPEN，CJ-LL-017待工具预检；旧失败保留。 |
