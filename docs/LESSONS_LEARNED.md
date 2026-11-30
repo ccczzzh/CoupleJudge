@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 1.0  
+**Version:** 1.1  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -51,7 +51,8 @@
 | [CJ-LL-010](#cj-ll-010) | 2026-11-30 | 恢复时所有容器已停止 | RISK_OPEN |
 | [CJ-LL-011](#cj-ll-011) | 2026-11-30 | PortBindings 空对象布尔误判 | RESOLVED_SCOPED |
 | [CJ-LL-012](#cj-ll-012) | 2026-11-30 | Config.Cmd JSON 数组被包装成嵌套数组 | RESOLVED_SCOPED |
-| [CJ-LL-013](#cj-ll-013) | 2026-11-30 | 容器 ownership label 读取命令失败 | OPEN — 当前阻塞 |
+| [CJ-LL-013](#cj-ll-013) | 2026-11-30 | 容器 ownership label 读取命令失败 | RESOLVED_SCOPED |
+| [CJ-LL-014](#cj-ll-014) | 2026-11-30 | D2 最终资源一致性校验失败 | OPEN — 当前阻塞 |
 
 ## 3. Detailed records / 详细记录
 
@@ -177,7 +178,7 @@
 - **Status:** RESOLVED_SCOPED.
 
 <a id="cj-ll-013"></a>
-### CJ-LL-013 — ownership label 读取命令失败（当前）
+### CJ-LL-013 — ownership label 读取命令失败
 
 - **Detected:** 2026-11-30，RECOVERY_R1_2_D6_1_RESUME_04A_1_D1，RESUMED_FROM=20261130_210307_5e75c2d3。
 - **Observed error:** FAIL_STOPPED，FINAL_STAGE=STARTUP_OPTION_DIAGNOSIS，`Docker read-only command failed: container`。6/6 helper、SOURCE_GUARD、STARTUP_OPTIONS 已 PASS；OWNERSHIP_LABELS、MYSQL_SHUTDOWN、LOCAL_IMAGE、BACKUP_DISK、PREVIOUS_BACKUP_ACL 未验证。FINAL_INVENTORY=UNCHANGED；20.76s；无容器启动/创建、DB 读写或备份。
@@ -187,7 +188,22 @@
 - **Fix:** NOT_EXECUTED. No verified fix yet.
 - **Retest evidence:** PENDING. 不能把新读取方式可用等同于已证明旧命令失败原因。
 - **Prevention candidate:** 原生 CLI runner 统一测试内嵌引号、空格、JSON、Start-Job 跨进程参数传递；每次返回 step/command identifier/exit code/脱敏 stderr category；不同资源类型标签路径分别测试。候选 RA-049（尚未独立审核/上传）。
-- **Status:** OPEN. 04A.1 design gate PENDING_REVIEW；04A.2/04A.3/04A.4/04B 未授权；D6.1 BLOCKED；V1_NO_GO.
+- **D1 status (historical):** OPEN. 04A.1 design gate PENDING_REVIEW；04A.2/04A.3/04A.4/04B 未授权；D6.1 BLOCKED；V1_NO_GO.
+- **2026-11-30 D2 retest / confirmed diagnosis:** 用户提交 RECOVERY_R1_2_D6_1_RESUME_04A_1_D2 console report（37.96s）。原 container label 命令复现 exit 64 / GO_TEMPLATE_ERROR；5/5 label parser fixtures PASS。原 Go template 调用路径的错误已证实，不是标签本身缺失；具体原生 argv 引号丢失或 Start-Job 转发的底层原因未证实（EXACT_ARGV_QUOTING_ROOT_CAUSE_VERIFIED=NO）。
+- **Implemented fix:** container 使用 `{{json .Config.Labels}}`，volume/network 使用 `{{json .Labels}}`，在 PowerShell 中精确检查 couplejudge.phase 值；无需更改标签、容器或网络。3 条命令均 exit 0、ERROR_CATEGORY=NONE、EXPECTED_LABEL_MATCH=true，OWNERSHIP_LABELS=3/3 PASS。保留原 FAIL。
+- **Retest boundary / current status:** RESOLVED_SCOPED（仅标签读取与匹配）；D2 整体在 FINAL_INVENTORY 失败，见 CJ-LL-014。RA-050 JSON 标签读取、RA-051 脱敏命令错误分类有项目范围证据；RA-049 引号兼容性根因仍未证实，均未独立通用审核或上传。
+
+<a id="cj-ll-014"></a>
+### CJ-LL-014 — 最终资源一致性检查失败（当前）
+
+- **Detected / stage:** 2026-11-30, RECOVERY_R1_2_D6_1_RESUME_04A_1_D2，console-only，无独立 run ID；37.96s。
+- **Observed:** STATUS=FAIL_STOPPED，FINAL_STAGE=FINAL_INVENTORY，FAILURE=Final resource verification failed. FINAL_INVENTORY=CHANGED。源 guard 最初 PASS；脚本报告未创建/启动/停止/重启容器，未创建卷/网、未删除资源、未拉镜像、未读源卷或执行数据库查询/写入。
+- **Other bounded evidence:** 标签 3/3 PASS；最后五分钟 2 行 MySQL 日志中 shutdown complete marker=true、ERROR count=0，slow shutdown 与文件一致性未验证；固定 linux/amd64 镜像 metadata PASS，声明 /var/lib/mysql 唯一 volume，Entrypoint 匹配、受检配置层变更 0，TAR 工具未运行；C/E Disk0、F Disk1 USB NTFS，F 255.75 GiB、C 65.85 GiB free；2 GiB 仅规划下限，源大小/宿主 VHDX 映射未验证；旧 ACL PASS，新目录/写入未执行。
+- **Known diagnostic defect:** 最终断言把 Before/After JSON 字符串相等与源状态字符串相等合并，仅输出 CHANGED，没有各类清单的 before/after 或源状态差异。原始快照未保存。无法证明到底是实际外部资源变化、源状态变化、还是序列化/比较问题；不能宣称假阳性。D2 本次未执行任何有意资源变更不排除外部操作。
+- **Next diagnostic:** RESUME-04A.1-D3（只读）：固定历史报告 pin、精确容器 ID 集合、卷名、网络数量/固定 ID、固定镜像与源停止状态；分别抓取当前前后快照，比较容器、卷、网、镜像集合及源状态，记录数量、差异与各分项结果；对比原 JSON 断言及语义集合断言，含正负向 fixture。必要时诊断真实差异，不降低断言。D3 当前稳定也不能倒推 D2 原快照未变。
+- **Fix:** NOT_EXECUTED / diagnostic prepared. **Root cause:** UNKNOWN. **Retest:** PENDING.
+- **Prevention candidates:** RA-052 分项资源快照差异比较；RA-053 复合断言失败证据拆分。必须保留真实前后快照或脱敏差异，区分比较异常与真实变化；公共库未独立审核/上传。
+- **Status:** OPEN. 04A.1-GATE PENDING_REVIEW，04A.2–04A.4、04B 未授权，D6.1 BLOCKED，V1_NO_GO.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -196,10 +212,12 @@
 | P-01 SHA256 格式和来源预检 | 003 | 已有项目复测；通用规范待独立验证 |
 | P-02 JSON 缺失/空 map/数组形状 fixture | 004, 011, 012 | 项目局部实测 PASS；统一 helper 待收录 |
 | P-03 外部客户端版本及完整参数预检 | 008, 009 | 诊断实测；真实逻辑备份仍待验证 |
-| P-04 Windows argv / embedded quotes / Start-Job 对照测试 | 013 | Proposed; 根因待证实 |
-| P-05 逐命令错误分类、报告与断点恢复 | 002, 009, 013 | Candidate |
+| P-04 Windows argv / embedded quotes / Start-Job 对照测试 | 013 | 原 template 故障复现，JSON 替代实测通过；精确 argv 根因待证实 |
+| P-05 逐命令错误分类、报告与断点恢复 | 002, 009, 013, 014 | D2 标签命令级诊断实测；最终复合断言仍缺分项证据 |
 | P-06 持久存储、独立备份与实际恢复 | 001, 007, 010 | 门禁开放，不因设计关闭 |
 | P-07 正负向认证与实际协议匹配 | 005, 006, 008 | 指定测试实测；完整通用验收待做 |
+
+| P-08 分项资源快照及复合断言差异证据 | 014 | Candidate；D3 待实测 |
 
 以上仅为防复发规则及公共资产候选，不表示已修改 RDC-STD-003 或已提交公共资产库。
 
@@ -228,3 +246,4 @@
 | Date | Revision | Change |
 |---|---|---|
 | 2026-11-30 | 1.0 | 按用户明确要求在 main 建立唯一错误与 Lessons Learned 台账；初始回填 13 条近期问题，最新 CJ-LL-013 OPEN；修复证据与整体阶段门禁区分。 |
+| 2026-11-30 | 1.1 | D2 原标签命令 exit64/GO_TEMPLATE_ERROR 复现，JSON 替代 3/3 PASS；CJ-LL-013 限定解决。新增 CJ-LL-014 最终资源校验失败，真实差异或误报未确认；D3 待诊断。 |
