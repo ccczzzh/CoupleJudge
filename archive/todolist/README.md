@@ -188,3 +188,5 @@
 - 2026-11-30：[D4-PREP结果登记前TODO](./TODOLIST_2026-11-30_pre-04A2-A-D4-PREP-result.md)，原 blob `b0a7c585e34d19160dbfa35c8d24e1e92c7f734e`；原文保留。
 
 - 2026-11-30：[D4-R2结果登记前TODO](./TODOLIST_2026-11-30_pre-04A2-A-D4-R2-result.md)，原 blob `7320b686b6a6af9ed29ee13b48a27ebafed95c38`；原文保留。
+
+- 2026-11-30：[D4-D1结果登记前TODO](./TODOLIST_2026-11-30_pre-04A2-A-D4-D1-result.md)，原 blob `71745cd66be5aa530f60a6a6cbef8d903565416a`；原文保留。

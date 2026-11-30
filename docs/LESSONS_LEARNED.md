@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 2.2  
+**Version:** 2.3  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -60,6 +60,7 @@
 | [CJ-LL-017](#cj-ll-017) | 2026-11-30 | 合成 TAR fixture 缺少 cmp 工具 | DIAGNOSED — 待修复复测 |
 | [CJ-LL-018](#cj-ll-018) | 2026-11-30 | D3历史Docker network事件查询超时 | OPEN — 事件证据缺失 |
 | [CJ-LL-019](#cj-ll-019) | 2026-11-30 | D4 本地基线登记库文件缺失 | RESOLVED_SCOPED |
+| [CJ-LL-020](#cj-ll-020) | 2026-11-30 | D4-D1 MOUNTS_SAFE 挂载检查失败 | OPEN — 实际结构待取证 |
 
 ## 3. Detailed records / 详细记录
 
@@ -258,6 +259,8 @@
 
 - **2026-11-30 D4-R2 recurrence:** run 20261130_221911_a7561718, FAIL_STOPPED, CREATE_DEPENDENCY_HELPER, Unexpected helper creation resource delta; final also difference, 5.87s. Registry/historical pin/source guard/approved 10 IDs/encoder 4/4 PASS; CREATE_HELPER exit0. New helper btwn-cold-dependency-20261130_221911_a7561718 / 4767e5ca16627ee208604f66f8ce2b61aaac5b9bd05761d9c2daa01f6676ca67, created|0|false|0001-01-01T00:00:00Z|0001-01-01T00:00:00Z, start requested=false; prepared probe SHA256 b71ceb10608c596f944928e450b63fa6db9cf0fe3b80ff8cc16c09330b7a96f5 (actual Cmd not inspected). Creation and final deltas both remove 4e5c965c3743f9388dd38de32867fda9fca1db4a8fcb29ac5c77293904fae713 and add 607e4e11c10b192455ad62ff58d5052f0e924dedd7408efa19757654f598ea8e; other nine IDs and expected containers (16→17), volume1, images5, source and failed helper state match. New network name/driver/member state not verified. This establishes a second ID replacement in create window, not that helper create caused it or that Docker daemon restarted. No new start, source mount/read, DB operation, backup or package install requested. Tool inventory/isolations not executed. CJ-LL-015 remains OPEN, not a new issue. Registry V1.3 suspends active network set and preserves prior approval plus candidate; no automatic promotion. Next D4-D1 only read-only current network identity, full exact resource check, new helper isolation/Cmd hash and available engine metadata. No create/start/remove; retain both helpers. Consider explicitly approved invariant-based policy only after evidence; never blanket ignore bridge changes.
 
+- **2026-11-30 D4-D1:** 4.04s, candidate network set and dual methods MATCH; old ID lookup exit1 NOT_FOUND; new 607e4e11...a8e confirmed bridge/local/noninternal/default_bridge flag true, Created 2026-11-30T22:19:16.401962614Z, zero members; all ten member counts zero, other nine fixed IDs present, recovery network matches. Eight final resource comparisons MATCH; 17 containers, 1 volume, 10 networks, 5 images, source and helper states unchanged. Underlying cause unknown, no new baseline approved. Independent mount gate failure CJ-LL-020 blocks helper start. Proposed policy discussion after mount diagnosis: exact IDs for nine protected networks, strict default bridge identity/attributes/membership and scoped transition evidence, explicit owner approval before any change. No general exemption.
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -308,12 +311,21 @@
 
 - **D4-R2 follow-through (CJ-LL-019):** REGISTRY_INTEGRITY and HISTORICAL_REPORT_PIN PASS in actual D4; original missing-file issue stays RESOLVED_SCOPED. Subsequent network failure CJ-LL-015, not recurrence of file problem.
 
+<a id="cj-ll-020"></a>
+### CJ-LL-020 — D4-D1 mount isolation assertion failed
+
+- **Detected:** 2026-11-30, RECOVERY_R1_2_RESUME_04A_2_A_D4_D1, FAIL_STOPPED, EXISTING_HELPER_REVIEW, Helper isolation review failed; 4.04s, final verification failure null.
+- **Evidence:** MOUNTS_SAFE=false; TMPFS_MATCH=true, NO_HOST_RESOURCES=true, SCRIPT_HASH_MATCH=true, other 19 of 20 helper checks true. Exact helper 4767e5ca16627ee208604f66f8ce2b61aaac5b9bd05761d9c2daa01f6676ca67 remains created with zero start timestamps; eight final comparisons MATCH. No source reads, writes or resource mutation. Original report omits actual mount array/type/details.
+- **Cause:** UNKNOWN. Candidate: original pipeline @(... | ConvertFrom-Json | Where-Object { null-ne ... }) may preserve a nested or empty array as one item, causing Type/Destination assertion to fail (related CJ-LL-004/011/012). Actual unsafe mount remains possible. Do not classify as false positive without runtime evidence. Previous script did not reuse explicit array normalization or emit mount structure upon failure; record that prevention gap.
+- **Next D4-D2 read-only diagnostic:** verify pinned registry, exact current inventory and source/helper states; query .Mounts independently and full container inspect parsed in memory, no raw config/credentials output; compare original pipeline shape vs normalized item-wise shape; test empty, safe single, unsafe volume/bind, wrong destination, malformed/nested/null data, fail closed. Print only sanitized mount type/destination (classify unexpected paths), source-volume reference boolean and shape counts, compare two methods; check HostConfig.Tmpfs/Binds/Mounts/VolumesFrom, never read mount contents. Record both original and corrected results. Only identify false positive if actual shape and independent methods support it. No start/create/remove or automatic network approval.
+- **Status:** OPEN; RA-065 candidate strict Docker mount-array normalization and dual-read evidence. Related prior array issues remain scoped resolved; no claim of generic repair. D4 dependencies and real backup not executed.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
 |---|---|---|
 | P-01 SHA256 格式和来源预检 | 003 | 已有项目复测；通用规范待独立验证 |
-| P-02 JSON 缺失/空 map/数组形状 fixture | 004, 011, 012 | 项目局部实测 PASS；统一 helper 待收录 |
+| P-02 JSON 缺失/空 map/数组形状 fixture | 004, 011, 012, 020 | D4-D1 mount检查失败，实际shape待取证；统一helper待验收 |
 | P-03 外部客户端版本及完整参数预检 | 008, 009 | 诊断实测；真实逻辑备份仍待验证 |
 | P-04 Windows argv / embedded quotes / Start-Job 对照测试 | 013 | 原 template 故障复现，JSON 替代实测通过；精确 argv 根因待证实 |
 | P-05 逐命令错误分类、报告与断点恢复 | 002, 009, 013, 014 | D2 标签命令级诊断实测；最终复合断言仍缺分项证据 |
@@ -365,3 +377,4 @@
 | 2026-11-30 | 2.0 | 新增CJ-LL-019：D4本地登记文件缺失，第一道门禁停止，无Docker命令；D4-PREP固定Git对象提取与字节校验待复测，基线V1.2不变。 |
 | 2026-11-30 | 2.1 | D4-PREP实际通过，固定Git blob提取/本地无损保存验证，CJ-LL-019限定解决；D4完整工具测试待执行，基线V1.2不变。 |
 | 2026-11-30 | 2.2 | D4-R2创建新helper后再次捕获网络ID差异，CJ-LL-015继续OPEN；保留未启动helper及新指纹，基线V1.3阻塞，CJ-LL-019实际D4文件读取复测通过。 |
+| 2026-11-30 | 2.3 | D4-D1确认第三代默认bridge且最终资源不变，新增CJ-LL-020挂载检查失败；基线V1.4补证据与两镜像ID，执行仍阻塞。 |
