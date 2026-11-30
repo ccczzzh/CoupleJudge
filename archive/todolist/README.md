@@ -184,3 +184,5 @@
 - 2026-11-30：[04A.2-A-D3限定批准前TODO](./TODOLIST_2026-11-30_pre-04A2-A-D3-gate-approval.md)，原 blob `5fcfa456a06ddf24fb1df133903e852b805a64e2`；原文保留。
 
 - 2026-11-30：[D4登记库缺失结果登记前TODO](./TODOLIST_2026-11-30_pre-04A2-A-D4-registry-failure.md)，原 blob `16ecdb18a2914f9f731d9dd0c2176a1c4b7c9b3b`；原文保留。
+
+- 2026-11-30：[D4-PREP结果登记前TODO](./TODOLIST_2026-11-30_pre-04A2-A-D4-PREP-result.md)，原 blob `b0a7c585e34d19160dbfa35c8d24e1e92c7f734e`；原文保留。

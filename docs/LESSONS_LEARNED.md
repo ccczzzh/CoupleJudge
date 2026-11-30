@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 2.0  
+**Version:** 2.1  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -59,7 +59,7 @@
 | [CJ-LL-016](#cj-ll-016) | 2026-11-30 | 原生命令参数校验拒绝合法 JSON 模板 | RESOLVED_SCOPED |
 | [CJ-LL-017](#cj-ll-017) | 2026-11-30 | 合成 TAR fixture 缺少 cmp 工具 | DIAGNOSED — 待修复复测 |
 | [CJ-LL-018](#cj-ll-018) | 2026-11-30 | D3历史Docker network事件查询超时 | OPEN — 事件证据缺失 |
-| [CJ-LL-019](#cj-ll-019) | 2026-11-30 | D4 本地基线登记库文件缺失 | DIAGNOSED / FIX_PREPARED |
+| [CJ-LL-019](#cj-ll-019) | 2026-11-30 | D4 本地基线登记库文件缺失 | RESOLVED_SCOPED |
 
 ## 3. Detailed records / 详细记录
 
@@ -299,7 +299,10 @@
 - **Proposed fix:** D4-PREP read exact commit:path via local Git object database, if absent fetch only reviewed commit from verified origin (no checkout/pull/merge/reset, no business source edits). Confirm commit:path resolves expected Git blob, extract binary bytes (not PS text redirection), independently recompute Git blob SHA1 over blob header plus bytes, validate JSON registry ID/version and approved ten-key network set; create required local snapshot only if absent, never overwrite a mismatching file. Recheck saved bytes. If no access, report blocker; no unpinned latest substitute. D4 existing script remains pinned to original reviewed commit and unchanged registry blob; record later documentation review separately in PREP evidence. Full D4 retry after prep PASS, same exact safety gates, no source/old/failed helper startup.
 - **Retest:** NOT_EXECUTED. Fix prepared, local Git availability/access and Windows byte extraction still require actual test. No new registry reference values observed; V1.2 unchanged. Original FAIL preserved.
 - **Prevention:** RA-064 candidate pinned Git blob materialization and preflight path/byte validation, test absent/existing exact/existing mismatch, no overwrite, unavailable Git/access, raw LF/BOM differences. Read-only repo object fetch may update local Git metadata/object cache, not checked-out source. Prefer one automatic preparation workflow, no manual transcription. No claim of independent generic acceptance.
-- **Status:** DIAGNOSED / FIX_PREPARED.
+- **Initial status:** DIAGNOSED / FIX_PREPARED.
+- **2026-11-30 D4-PREP actual retest:** user console report RECOVERY_R1_2_RESUME_04A_2_A_D4_PREP, PREP_COMPLETE / COMPLETE, failure=null, 6.57s. Blob hash self-test PASS; pinned commit fetched; reviewed commit 9c1cac10a5e781c572bf1b351134bbe7ebb71614 and original D4 commit 072f6d8e9df10a51ddb1892f099ddaf14d9910cc resolve the same registry blob. FILE_SOURCE=PINNED_GIT_BLOB, expected and actual c8c6af0ec6e414f0517d003d233ce213c9e7bab7 match; version1.2, 86 records, 10 approved active network keys; LOCAL_FILE_CREATED=true; saved file verified. Git fetch requested, no overwrite/checkout/merge requested; 0 Docker commands, no database queries/writes. No D4 dependency test performed and no current Docker inventory verification.
+- **Current status:** RESOLVED_SCOPED for absent local registry acquisition and byte verification on this Windows/Git environment. Original failure preserved, underlying reason for original missing file not independently established; existing exact file/mismatched file, inaccessible Git and other negative/boundary cases not runtime tested. RA-064 project-scoped positive evidence, not independent reusable asset acceptance.
+- **Next:** reuse original D4 script after review of latest main; registry V1.2 blob unchanged, retain original script pin and document current review commit separately. All exact resource guards still mandatory, no new authorization; CJ-LL-017 actual dependency/capability retest pending, CJ-LL-015/018 open, V1_NO_GO.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -356,3 +359,4 @@
 | 2026-11-30 | 1.8 | A-D3确认默认bridge身份替换，其他九网及源保护PASS；CJ-LL-015根因仍开放，新增CJ-LL-018事件查询超时；基线V1.1仅补证据，待owner签核。 |
 | 2026-11-30 | 1.9 | 记录owner限定基线批准及D4授权；CJ-LL-015/018根因保持OPEN，CJ-LL-017待工具预检；旧失败保留。 |
 | 2026-11-30 | 2.0 | 新增CJ-LL-019：D4本地登记文件缺失，第一道门禁停止，无Docker命令；D4-PREP固定Git对象提取与字节校验待复测，基线V1.2不变。 |
+| 2026-11-30 | 2.1 | D4-PREP实际通过，固定Git blob提取/本地无损保存验证，CJ-LL-019限定解决；D4完整工具测试待执行，基线V1.2不变。 |
