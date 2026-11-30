@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.2",
+  "version": "1.3",
   "updated": "2026-11-30",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,17 +30,17 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 77,
+    "distinct_64_hex_values": 80,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
       "REPORT_SHA256": 11,
-      "SCRIPT_SHA256": 18,
+      "SCRIPT_SHA256": 19,
       "MANIFEST_SHA256": 5,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 4,
-      "CONTAINER_ID": 2,
-      "NETWORK_ID": 11,
+      "CONTAINER_ID": 3,
+      "NETWORK_ID": 12,
       "IMAGE_ID": 3,
       "GIT_COMMIT": 2,
       "GIT_TREE": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 1,
       "LOCAL_PATH": 1
     },
-    "file_sha256_count": 61,
-    "total_records": 86,
+    "file_sha256_count": 62,
+    "total_records": 89,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -60,7 +60,7 @@
       "Initial six-document backfill only; not an exhaustive repository/history/local disk audit.",
       "References describe recorded evidence, not freshly measured local files. All source_refs line numbers refer to source_main_commit, not moving main.",
       "No password, token, authentication verifier, raw log, database contents, private review contents, or user identifiers imported. Already documented non-secret artifact hashes only.",
-      "Historical references are not execution authorization or current resource pins. Full historical 14-container set lives in R1_1_INSPECT_FIELDS_REPORT; verify hash before reading. Network candidate unapproved."
+      "Historical references are not execution authorization or current resource pins. Full historical 14-container set lives in R1_1_INSPECT_FIELDS_REPORT; verify hash before reading. Network replacement candidate currently unapproved; prior approval preserved."
     ]
   },
   "rules": {
@@ -988,7 +988,7 @@
     "NETWORK_R2_OBSERVED_NEW": {
       "type": "NETWORK_ID",
       "value": "4e5c965c3743f9388dd38de32867fda9fca1db4a8fcb29ac5c77293904fae713",
-      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "status": "BLOCKED_PRIOR_BASELINE_OBSERVED_MISSING",
       "object": "bridge",
       "source_refs": [
         {
@@ -1003,17 +1003,16 @@
       "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
       "latest_observation": {
         "date": "2026-11-30",
-        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
-        "source": "User-provided console report, 17.29 s; original report console-only",
-        "status": "DIAGNOSTIC_COMPLETE",
-        "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
-        "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
-        "name": "bridge",
-        "driver": "bridge",
-        "scope": "local",
-        "internal": false,
-        "created": "2026-11-30T21:50:31.264340546Z",
-        "member_count": 0
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4",
+        "run_id": "20261130_221911_a7561718",
+        "source": "User console report, 5.87 s, FAIL_STOPPED",
+        "reviewed_script_commit": "072f6d8e9df10a51ddb1892f099ddaf14d9910cc",
+        "prior_review_commit": "10efc8649dd80d4134343048472a6972048c6566",
+        "present_before": true,
+        "present_after_create": false,
+        "present_final": false,
+        "prior_name": "bridge",
+        "lookup_not_found_not_yet_verified": true
       },
       "approval": {
         "date": "2026-11-30",
@@ -1556,12 +1555,68 @@
         }
       ],
       "verification": "DOCUMENTED_REFERENCE_NOT_LIVE_OBJECT_CHECK"
+    },
+    "NETWORK_D4_OBSERVED_NEW": {
+      "type": "NETWORK_ID",
+      "value": "607e4e11c10b192455ad62ff58d5052f0e924dedd7408efa19757654f598ea8e",
+      "object": "Unknown network name/driver",
+      "status": "OBSERVED_UNAPPROVED",
+      "source_refs": [],
+      "verification": "USER_RUNTIME_REPORT; independent read-only inspection pending",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4",
+        "run_id": "20261130_221911_a7561718",
+        "source": "User console report, 5.87 s, FAIL_STOPPED",
+        "reviewed_script_commit": "072f6d8e9df10a51ddb1892f099ddaf14d9910cc",
+        "prior_review_commit": "10efc8649dd80d4134343048472a6972048c6566"
+      },
+      "note": "New ID appeared after docker create; not an approved replacement."
+    },
+    "R1_D4_DEPENDENCY_HELPER": {
+      "type": "CONTAINER_ID",
+      "value": "4767e5ca16627ee208604f66f8ce2b61aaac5b9bd05761d9c2daa01f6676ca67",
+      "object": "btwn-cold-dependency-20261130_221911_a7561718",
+      "status": "OBSERVED_UNAPPROVED",
+      "source_refs": [],
+      "verification": "USER_RUNTIME_REPORT; independent read-only inspection pending",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4",
+        "run_id": "20261130_221911_a7561718",
+        "source": "User console report, 5.87 s, FAIL_STOPPED",
+        "reviewed_script_commit": "072f6d8e9df10a51ddb1892f099ddaf14d9910cc",
+        "prior_review_commit": "10efc8649dd80d4134343048472a6972048c6566",
+        "state": "created",
+        "exit_code": 0,
+        "oom_killed": false,
+        "started_at": "0001-01-01T00:00:00Z",
+        "finished_at": "0001-01-01T00:00:00Z"
+      },
+      "note": "Created, never started per report; isolation not yet verified; retain and inspect, no start."
+    },
+    "R1_D4_DEPENDENCY_PROBE_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "b71ceb10608c596f944928e450b63fa6db9cf0fe3b80ff8cc16c09330b7a96f5",
+      "object": "D4 dependency probe script",
+      "status": "OBSERVED_UNAPPROVED",
+      "source_refs": [],
+      "verification": "USER_RUNTIME_REPORT; independent read-only inspection pending",
+      "latest_observation": {
+        "date": "2026-11-30",
+        "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4",
+        "run_id": "20261130_221911_a7561718",
+        "source": "User console report, 5.87 s, FAIL_STOPPED",
+        "reviewed_script_commit": "072f6d8e9df10a51ddb1892f099ddaf14d9910cc",
+        "prior_review_commit": "10efc8649dd80d4134343048472a6972048c6566"
+      },
+      "note": "Hash reported from prepared bytes, not yet independently verified from container Cmd."
     }
   },
   "network_baseline": {
-    "status": "APPROVED_WITH_EXPLICIT_LIMITS_RECHECK_REQUIRED",
+    "status": "BLOCKED_RECURRENT_NETWORK_DELTA",
     "previous_keys": [
-      "NETWORK_BRIDGE_PRE_R2",
+      "NETWORK_R2_OBSERVED_NEW",
       "NETWORK_B5_DBNET",
       "NETWORK_B5_PROXYNET",
       "NETWORK_B6D_EDGE",
@@ -1572,11 +1627,11 @@
       "NETWORK_HOST",
       "NETWORK_NONE"
     ],
-    "observed_removed_key": "NETWORK_BRIDGE_PRE_R2",
-    "observed_added_key": "NETWORK_R2_OBSERVED_NEW",
-    "approved_replacement": true,
+    "observed_removed_key": "NETWORK_R2_OBSERVED_NEW",
+    "observed_added_key": "NETWORK_D4_OBSERVED_NEW",
+    "approved_replacement": false,
     "candidate_keys": [
-      "NETWORK_R2_OBSERVED_NEW",
+      "NETWORK_D4_OBSERVED_NEW",
       "NETWORK_B5_DBNET",
       "NETWORK_B5_PROXYNET",
       "NETWORK_B6D_EDGE",
@@ -1589,31 +1644,20 @@
     ],
     "latest_observation": {
       "date": "2026-11-30",
-      "test": "RECOVERY_R1_2_RESUME_04A_2_A_D3",
-      "source": "User-provided console report, 17.29 s; original report console-only",
-      "status": "DIAGNOSTIC_COMPLETE",
-      "reviewed_script_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
-      "limits": "No new approval, no actual file or database-content verification; historical network event timeout.",
-      "diagnosis": "OBSERVED_DELTA_LIMITED_TO_DEFAULT_BRIDGE",
+      "test": "RECOVERY_R1_2_RESUME_04A_2_A_D4",
+      "run_id": "20261130_221911_a7561718",
+      "source": "User console report, 5.87 s, FAIL_STOPPED",
+      "reviewed_script_commit": "072f6d8e9df10a51ddb1892f099ddaf14d9910cc",
+      "prior_review_commit": "10efc8649dd80d4134343048472a6972048c6566",
+      "diagnosis": "ID_SET_DELTA_DURING_CREATE_WINDOW",
       "other_nine_present": true,
       "source_state_unchanged": true,
-      "inventory_unchanged": true,
-      "historical_events": "TIMEOUT",
-      "root_cause_verified": false
+      "failed_helper_state_unchanged": true,
+      "root_cause_verified": false,
+      "identity_of_new_network_verified": false
     },
-    "active_keys": [
-      "NETWORK_R2_OBSERVED_NEW",
-      "NETWORK_B5_DBNET",
-      "NETWORK_B5_PROXYNET",
-      "NETWORK_B6D_EDGE",
-      "NETWORK_B6D_NET",
-      "NETWORK_R1_INTERNAL",
-      "NETWORK_U9_DBNET",
-      "NETWORK_U9_PROXYNET",
-      "NETWORK_HOST",
-      "NETWORK_NONE"
-    ],
-    "approval": {
+    "active_keys": [],
+    "prior_approval": {
       "date": "2026-11-30",
       "authority": "Explicit owner authorization in current conversation",
       "scope": "RESUME-04A.2-A-D3-GATE / D4 synthetic-only dependency probe",
@@ -1641,6 +1685,13 @@
       "change": "Owner approved exact D3 candidate bridge replacement; old key historical, active ten keys set; no runtime acceptance or source startup. D4 synthetic-only dependency preflight authorized.",
       "prior_registry_blob": "bc7a0b3f5c72d07b3a0d475576c423462f593c2f",
       "prior_main_commit": "e2cd4473ff079fe11faf2175125b959ce7f01044"
+    },
+    {
+      "date": "2026-11-30",
+      "version": "1.3",
+      "change": "D4-R2 recurrence after create; old approved bridge pin observed missing, active set suspended, new candidate plus helper and script hash recorded; no new approval.",
+      "prior_registry_blob": "c8c6af0ec6e414f0517d003d233ce213c9e7bab7",
+      "prior_main_commit": "10efc8649dd80d4134343048472a6972048c6566"
     }
   ]
 }

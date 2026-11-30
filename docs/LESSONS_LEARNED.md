@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 2.1  
+**Version:** 2.2  
 **Created / updated:** 2026-11-30 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -256,6 +256,8 @@
 
 - **Owner decision (2026-11-30):** D3限定通过；明确接受默认bridge替换底层原因未明/历史事件缺失，批准仅替换该默认bridge pin，保留旧记录；BASELINE_REGISTRY v1.2 active_keys为准确10个ID。CJ-LL-015保持OPEN，未来任何新差异继续fail closed，禁止通用bridge豁免。D4仅独立无源卷工具依赖预检，禁止启动原MySQL/历史容器/失败Helper、修改源Volume。
 
+- **2026-11-30 D4-R2 recurrence:** run 20261130_221911_a7561718, FAIL_STOPPED, CREATE_DEPENDENCY_HELPER, Unexpected helper creation resource delta; final also difference, 5.87s. Registry/historical pin/source guard/approved 10 IDs/encoder 4/4 PASS; CREATE_HELPER exit0. New helper btwn-cold-dependency-20261130_221911_a7561718 / 4767e5ca16627ee208604f66f8ce2b61aaac5b9bd05761d9c2daa01f6676ca67, created|0|false|0001-01-01T00:00:00Z|0001-01-01T00:00:00Z, start requested=false; prepared probe SHA256 b71ceb10608c596f944928e450b63fa6db9cf0fe3b80ff8cc16c09330b7a96f5 (actual Cmd not inspected). Creation and final deltas both remove 4e5c965c3743f9388dd38de32867fda9fca1db4a8fcb29ac5c77293904fae713 and add 607e4e11c10b192455ad62ff58d5052f0e924dedd7408efa19757654f598ea8e; other nine IDs and expected containers (16→17), volume1, images5, source and failed helper state match. New network name/driver/member state not verified. This establishes a second ID replacement in create window, not that helper create caused it or that Docker daemon restarted. No new start, source mount/read, DB operation, backup or package install requested. Tool inventory/isolations not executed. CJ-LL-015 remains OPEN, not a new issue. Registry V1.3 suspends active network set and preserves prior approval plus candidate; no automatic promotion. Next D4-D1 only read-only current network identity, full exact resource check, new helper isolation/Cmd hash and available engine metadata. No create/start/remove; retain both helpers. Consider explicitly approved invariant-based policy only after evidence; never blanket ignore bridge changes.
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -303,6 +305,8 @@
 - **2026-11-30 D4-PREP actual retest:** user console report RECOVERY_R1_2_RESUME_04A_2_A_D4_PREP, PREP_COMPLETE / COMPLETE, failure=null, 6.57s. Blob hash self-test PASS; pinned commit fetched; reviewed commit 9c1cac10a5e781c572bf1b351134bbe7ebb71614 and original D4 commit 072f6d8e9df10a51ddb1892f099ddaf14d9910cc resolve the same registry blob. FILE_SOURCE=PINNED_GIT_BLOB, expected and actual c8c6af0ec6e414f0517d003d233ce213c9e7bab7 match; version1.2, 86 records, 10 approved active network keys; LOCAL_FILE_CREATED=true; saved file verified. Git fetch requested, no overwrite/checkout/merge requested; 0 Docker commands, no database queries/writes. No D4 dependency test performed and no current Docker inventory verification.
 - **Current status:** RESOLVED_SCOPED for absent local registry acquisition and byte verification on this Windows/Git environment. Original failure preserved, underlying reason for original missing file not independently established; existing exact file/mismatched file, inaccessible Git and other negative/boundary cases not runtime tested. RA-064 project-scoped positive evidence, not independent reusable asset acceptance.
 - **Next:** reuse original D4 script after review of latest main; registry V1.2 blob unchanged, retain original script pin and document current review commit separately. All exact resource guards still mandatory, no new authorization; CJ-LL-017 actual dependency/capability retest pending, CJ-LL-015/018 open, V1_NO_GO.
+
+- **D4-R2 follow-through (CJ-LL-019):** REGISTRY_INTEGRITY and HISTORICAL_REPORT_PIN PASS in actual D4; original missing-file issue stays RESOLVED_SCOPED. Subsequent network failure CJ-LL-015, not recurrence of file problem.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -360,3 +364,4 @@
 | 2026-11-30 | 1.9 | 记录owner限定基线批准及D4授权；CJ-LL-015/018根因保持OPEN，CJ-LL-017待工具预检；旧失败保留。 |
 | 2026-11-30 | 2.0 | 新增CJ-LL-019：D4本地登记文件缺失，第一道门禁停止，无Docker命令；D4-PREP固定Git对象提取与字节校验待复测，基线V1.2不变。 |
 | 2026-11-30 | 2.1 | D4-PREP实际通过，固定Git blob提取/本地无损保存验证，CJ-LL-019限定解决；D4完整工具测试待执行，基线V1.2不变。 |
+| 2026-11-30 | 2.2 | D4-R2创建新helper后再次捕获网络ID差异，CJ-LL-015继续OPEN；保留未启动helper及新指纹，基线V1.3阻塞，CJ-LL-019实际D4文件读取复测通过。 |

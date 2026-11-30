@@ -186,3 +186,5 @@
 - 2026-11-30：[D4登记库缺失结果登记前TODO](./TODOLIST_2026-11-30_pre-04A2-A-D4-registry-failure.md)，原 blob `16ecdb18a2914f9f731d9dd0c2176a1c4b7c9b3b`；原文保留。
 
 - 2026-11-30：[D4-PREP结果登记前TODO](./TODOLIST_2026-11-30_pre-04A2-A-D4-PREP-result.md)，原 blob `b0a7c585e34d19160dbfa35c8d24e1e92c7f734e`；原文保留。
+
+- 2026-11-30：[D4-R2结果登记前TODO](./TODOLIST_2026-11-30_pre-04A2-A-D4-R2-result.md)，原 blob `7320b686b6a6af9ed29ee13b48a27ebafed95c38`；原文保留。

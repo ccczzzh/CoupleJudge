@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-11-30（Europe/London），D4-PREP实际通过，固定登记库V1.2本地创建与blob回读一致；CJ-LL-019 RESOLVED_SCOPED。下一项D4-R2复用原D4依赖预检脚本（未执行），基线V1.2不变，经验V2.1。
+更新：2026-11-30（Europe/London），D4-R2 registry/source初始通过，新helper创建后再次出现Network ID差异；未启动helper，CJ-LL-015 OPEN，基线V1.3阻塞、经验V2.2。下一项D4-D1仅只读诊断及现有helper隔离核查。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -8,7 +8,7 @@
 
 ## 1. 当前状态与最短恢复路径
 
-**最近日终交接：[2026-11-28 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。** 最新入口 **RESUME-04A.2-A-D4-R2**：PREP_COMPLETE，登记库V1.2固定blob已在本机创建并验证，CJ-LL-019限定解决；复用原D4脚本，严格核验当前资源再测试独立helper，不启动源/历史/失败helper、不修改源卷。开发前核对[CJ-STD-001 v1.4 §9/10](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)、[经验台账](docs/LESSONS_LEARNED.md)、[基线登记](docs/BASELINE_REGISTRY.json)。
+**最近日终交接：[2026-11-28 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。** 最新入口 **RESUME-04A.2-A-D4-D1**：D4-R2创建新helper后网络ID再变，未启动，17容器/1卷/10网/5镜像，源与失败helper状态一致；基线V1.3阻塞，先只读查新网及现有helper隔离/命令指纹，不重新创建、启动或删除。开发前核对[CJ-STD-001 v1.4 §9/10](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)、[经验台账](docs/LESSONS_LEARNED.md)、[基线登记](docs/BASELINE_REGISTRY.json)。
 
 | 指标 | 截止状态 |
 |---|---|
@@ -299,7 +299,8 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](archive/ha
   - [x] RESUME-04A.2-A-D3-GATE：owner 2026-11-30批准限定通过、接受底层触发原因未明/历史事件缺失；仅默认bridge pin替换，旧值保留；V1.2 active_keys固定10网，仍须实测核对，后续差异必须停止。
   - [!] RESUME-04A.2-A-D4首次运行：20261130_221150_8ca906ab，REGISTRY_VERIFICATION，Baseline registry file not found，FAIL_STOPPED，0s，COMMAND_RECORDS空、无创建/启动请求，资源清单未测，TAR未执行。CJ-LL-019 DIAGNOSED。
   - [x] RESUME-04A.2-A-D4-PREP：PREP_COMPLETE / COMPLETE，6.57s；固定Git commit fetch、blob提取与自测PASS，c8c6af0ec6e414f0517d003d233ce213c9e7bab7实际匹配；V1.2/86记录/10有效网，LOCAL_FILE_CREATED=true，0 Docker命令，无数据库读写；CJ-LL-019 RESOLVED_SCOPED，原FAIL保留；其他异常分支未实测。
-  - [ ] **RESUME-04A.2-A-D4-R2（当前）**：PREP通过，复用原D4精确安全门禁及完整23工具依赖/参数合成测试，不重写原脚本或更换已核验registry pin；新文档审查版本单独记录。保留失败helper，不启动原库/历史/失败helper、不修改源Volume；若资源差异或工具异常则停止并登记。WAITING_TEST。
+  - [!] RESUME-04A.2-A-D4-R2：20261130_221911_a7561718，registry/历史pin/source/原10网/encoder PASS，CREATE_HELPER exit0，btwn-cold-dependency-20261130_221911_a7561718 / 4767e5ca16627ee208604f66f8ce2b61aaac5b9bd05761d9c2daa01f6676ca67，created未启动，probe SHA256 b71ceb10608c596f944928e450b63fa6db9cf0fe3b80ff8cc16c09330b7a96f5；创建与最终比较均Networks移除4e5c965c3743f9388dd38de32867fda9fca1db4a8fcb29ac5c77293904fae713、新增607e4e11c10b192455ad62ff58d5052f0e924dedd7408efa19757654f598ea8e，其余分项MATCH，5.87s，FAIL_STOPPED。工具未执行，CJ-LL-015 OPEN，CJ-LL-019文件复测PASS。
+  - [ ] **RESUME-04A.2-A-D4-D1（当前）**：只读核查新网身份/属性/成员、旧网存在性、其余9网及精确17容器/1卷/5镜像，现有新helper隔离及Cmd SHA256；不create/start/remove，不读源卷；V1.3仅观测候选，任何执行前需另行审查基线门禁。
   - [ ] 04A.2-A工具修订：网络门禁通过后完整工具存在性/参数能力检查、设计cmp替代或固定本地镜像方案，保留原失败helper，新增工具容器需重新安全验收；实际TAR测试BLOCKED。
   - [ ] RESUME-04A.2-B：独立F盘受保护新目录、容量及写入回读。
   - [ ] RESUME-04A.2-C/D：只读源卷工具容器，启动前核验独占、RO/nocopy、无匿名卷和网络；测量源文件及容量。
@@ -417,9 +418,9 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - README / 早期 handover 的日期与阶段为历史快照，最新状态以本主 TODO 为准；后续文档同步时统一日期与 gate。
 - 保存脚本至 Development/Patches 或 Testing/Scripts，执行证据至 Testing/Runs、Reports、Evidence；Downloads/Temp 非最终存储。旧失败及原始文件不可覆盖，敏感本地证据不进入 Git。
 - 日终本轮仅新增 EOD handover、更新主 TODO、旧版原文归档和索引；未修改应用代码、未合并 B5、未运行数据库/微信/API、未部署。跨对话部分证据未完全恢复，后续补录不能倒填 PASS。
-- 下一次恢复入口：RESUME-04A.2-A-D4-R2复用原D4独立工具预检脚本；PREP已通过，registry V1.2 blob不变；源/历史/失败helper不得启动，原库启动/独立恢复/替换轮换迁移未授权，D6.1-A-R2/E5D.6A BLOCKED。
+- 下一次恢复入口：RESUME-04A.2-A-D4-D1只读诊断；保留未启动新helper及失败helper，登记库V1.3阻塞，不重新创建/启动/删除；原库启动/独立恢复/替换轮换迁移未授权，D6.1-A-R2/E5D.6A BLOCKED。
 
-**当前：R0_ASSET_PROTECTION_PASS_WITH_EXPLICIT_LIMITS | R1_1_DESIGN_PREFLIGHT_PASS_WITH_LIMITS | R1_2_C_15_OF_15_PASS | D4_EVIDENCE_COLLECTED | D5_PASS_WITH_EXPLICIT_LIMITS | D6_1_A_R1_FAIL | D6_1_A_D1_UNSUPPORTED_CONNECT_TIMEOUT_CONFIRMED | RESUME_03_D1_PASS | RESUME_04A_1_D1_STARTUP_OPTIONS_PASS | RESUME_04A_1_D1_LABEL_COMMAND_FAIL | RESUME_04A_1_D2_LABEL_PASS | RESUME_04A_1_D2_FINAL_INVENTORY_FAIL | RESUME_04A_1_D3_PASS | CJ_LL_014_NOT_REPRODUCED_ROOT_CAUSE_OPEN | RESUME_04A_1_GATE_PASS_WITH_EXPLICIT_LIMITS | RESUME_04A_2_AUTHORIZED | RESUME_04A_2_A_FAIL_NETWORK_SET | CJ_LL_015_OPEN | RESUME_04A_2_A_D1_NETWORK_QUERY_PASS_GUARD_FAIL | CJ_LL_016_DIAGNOSED | RESUME_04A_2_A_D2_PASS | CJ_LL_015_NOT_REPRODUCED_ROOT_CAUSE_OPEN | CJ_LL_016_RESOLVED_SCOPED | RESUME_04A_2_A_R2_FAIL_MISSING_CMP_AND_NETWORK_DELTA | CJ_LL_015_REOPENED | CJ_LL_017_DIAGNOSED | RESUME_04A_2_A_D3_DIAGNOSTIC_COMPLETE | CJ_LL_015_BRIDGE_DELTA_CONFIRMED_TRIGGER_OPEN | CJ_LL_018_EVENT_TIMEOUT_OPEN | RESUME_04A_2_A_D3_GATE_PASS_WITH_LIMITS | RESUME_04A_2_A_D4_REGISTRY_MISSING_FAIL | CJ_LL_019_RESOLVED_SCOPED | RESUME_04A_2_A_D4_PREP_PASS | RESUME_04A_2_A_D4_R2_WAITING_TEST | CJ_STD_001_V1_4_ACTIVE | BASELINE_V1_2 | D6_1_A_R2_BLOCKED | D6_1_RESTORE_NOT_EXECUTED | DAILY_CLOSEOUT_INCOMPLETE | R1_2_FORMAL_GATE_BLOCKED | E5D_6A_BLOCKED | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN | V1_NO_GO.**
+**当前：R0_ASSET_PROTECTION_PASS_WITH_EXPLICIT_LIMITS | R1_1_DESIGN_PREFLIGHT_PASS_WITH_LIMITS | R1_2_C_15_OF_15_PASS | D4_EVIDENCE_COLLECTED | D5_PASS_WITH_EXPLICIT_LIMITS | D6_1_A_R1_FAIL | D6_1_A_D1_UNSUPPORTED_CONNECT_TIMEOUT_CONFIRMED | RESUME_03_D1_PASS | RESUME_04A_1_D1_STARTUP_OPTIONS_PASS | RESUME_04A_1_D1_LABEL_COMMAND_FAIL | RESUME_04A_1_D2_LABEL_PASS | RESUME_04A_1_D2_FINAL_INVENTORY_FAIL | RESUME_04A_1_D3_PASS | CJ_LL_014_NOT_REPRODUCED_ROOT_CAUSE_OPEN | RESUME_04A_1_GATE_PASS_WITH_EXPLICIT_LIMITS | RESUME_04A_2_AUTHORIZED | RESUME_04A_2_A_FAIL_NETWORK_SET | CJ_LL_015_OPEN | RESUME_04A_2_A_D1_NETWORK_QUERY_PASS_GUARD_FAIL | CJ_LL_016_DIAGNOSED | RESUME_04A_2_A_D2_PASS | CJ_LL_015_NOT_REPRODUCED_ROOT_CAUSE_OPEN | CJ_LL_016_RESOLVED_SCOPED | RESUME_04A_2_A_R2_FAIL_MISSING_CMP_AND_NETWORK_DELTA | CJ_LL_015_REOPENED | CJ_LL_017_DIAGNOSED | RESUME_04A_2_A_D3_DIAGNOSTIC_COMPLETE | CJ_LL_015_BRIDGE_DELTA_CONFIRMED_TRIGGER_OPEN | CJ_LL_018_EVENT_TIMEOUT_OPEN | RESUME_04A_2_A_D3_GATE_PASS_WITH_LIMITS | RESUME_04A_2_A_D4_REGISTRY_MISSING_FAIL | CJ_LL_019_RESOLVED_SCOPED | RESUME_04A_2_A_D4_PREP_PASS | RESUME_04A_2_A_D4_R2_FAIL_NETWORK_DELTA | RESUME_04A_2_A_D4_D1_PENDING | CJ_STD_001_V1_4_ACTIVE | BASELINE_V1_3_BLOCKED | D6_1_A_R2_BLOCKED | D6_1_RESTORE_NOT_EXECUTED | DAILY_CLOSEOUT_INCOMPLETE | R1_2_FORMAL_GATE_BLOCKED | E5D_6A_BLOCKED | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN | V1_NO_GO.**
 
 
 ## 日终工作流规则（2026-11-28 用户确认）
@@ -432,7 +433,7 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - [x] CJ-LL-014 D3当前基线与分项比较通过，NOT_REPRODUCED；D2历史根因开放，非修复关闭。RA-052/053项目范围实测通过，RA-037–053公共库独立审核/上传未完成。
 - 本次更新前主TODO原文：[归档](archive/todolist/TODOLIST_2026-11-30_pre-lessons-learned.md)。
 
-- [ ] CJ-LL-015：默认bridge替换已定位，owner批准仅该pin更新；底层触发原因仍OPEN，未来新差异必须停止，历史FAIL保留。
+- [ ] CJ-LL-015：D4-R2创建阶段再次发生网络ID替换，底层触发原因未知，新ID身份待查，V1.3暂停有效网络基线；禁止直接换pin或启动新helper。
 
 - [x] CJ-LL-016：受控参数编码修复，7/7 fixture及真实HostConfig JSON查询PASS，RA-060项目范围PASS；RA-054–057及通用资产独立验收仍待完成。
 
