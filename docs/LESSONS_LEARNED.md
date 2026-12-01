@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.23  
+**Version:** 3.24  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -501,6 +501,8 @@
 - **Source evidence:** `Testing/Scripts/CJ_Collector_Recovery_20261201_223836_7216a46f.py`, owner SHA256 eff1c346a3794c911f1f4d1937c392bcd185d1f638ee346584a880b4102a44b9. Report `Testing/Runs/CJ_COLLECTOR_RECOVERY_20261201_223836_a2415adf/RESULTS.json`, owner SHA256 a46a41e062a96bfd3576cbca775a8bbe0c7afd5f3659bcdf980ac82a7ed236ef. Local bytes not independently inspected. Exact native output not provided; no numeric process exit in pasted result.
 - **Diagnosis:** previous helper accepted only literal HTTPS URL without .git suffix; the actual origin string is not yet known. Harmless .git suffix/case variation is a hypothesis, not a confirmed root cause. A different repository, credentials, port, or transport must not silently pass. Do not change origin or disable identity guard. Classify locally without publishing raw URL or credentials, allow only explicitly reviewed exact repository forms; verify current remote main and fixed checkpoint and all source hashes before recovery. Preserve previous helper and report; use distinct version for correction and validate before retry. 029 remains OPEN, offline collector tests not executed, no baseline promotion.
 
+- **2026-12-01 origin diagnostic follow-up:** owner-reported read-only CJ-LL-030 ORIGIN DIAGNOSTIC: Git exit 0, HTTPS_WITH_GIT_SUFFIX, origin modified NO, Docker commands NO, database writes NO. Diagnosis confirmed within the reported classifier: configured fetch URL matches the same HTTPS repository including .git suffix (case-insensitive match); old literal no-suffix assertion rejected it. No raw URL/credentials disclosed; console-only diagnostic, no new local report hash claimed. Correct only the reviewed HTTPS repository-form allowlist (same host/owner/repo, optional .git, case-insensitive exact match), preserve rejection of all other forms, and refresh reviewed main/LL/registry pins. Derive a distinct saved R2 from the hash-verified historical R1 with exact guarded replacements; preserve original and failed report. Recheck remote main, pinned checkpoint, byte hashes and dependency; no changes to origin or Docker/DB, no new baseline approval. CJ-LL-030 remains OPEN pending actual recovery retest; CJ-LL-029 remains OPEN pending source placement/hash and Windows offline result.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -589,3 +591,4 @@
 | 2026-12-01 | 3.21 | Record repeated directory PathNotFound under 029; exact ZIP/source independently reviewed; guarded explicit acquisition pending. |
 | 2026-12-01 | 3.22 | Publish four exact reviewed collector source files on isolated checkpoint, remote blob readback 4/4 PASS; local recovery and offline retest pending. |
 | 2026-12-01 | 3.23 | Register CJ-LL-030 origin string mismatch; source and report pinned, address classification pending. No retry or network pin change. |
+| 2026-12-01 | 3.24 | Confirm owner-reported HTTPS .git suffix classification for 030; guarded R2 correction/retest pending, no runtime authorization. |
