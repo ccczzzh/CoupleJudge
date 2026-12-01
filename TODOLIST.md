@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-12-01（Europe/London），Batch13剩余资产集中预审；冻结2962条目，2184路径实际恢复、2168远端索引、16本地敏感映射、778待处置；另12条新增项待核对。CJ-STD-001 v1.5、LL v3.8、Registry v1.33；DAILY_CLOSEOUT INCOMPLETE，owner 要求继续两项 PENDING。A-R3-P2离线准备，执行未授权。
+更新：2026-12-01（Europe/London），Batch14集中存档恢复；冻结2962条目，2263路径实际恢复、2221远端索引、26重复映射待审核、16本地敏感映射、699待处置。12新增证据已核验。CJ-STD-001 v1.5、LL v3.8、Registry v1.34；DAILY_CLOSEOUT INCOMPLETE。A-R3-P2离线准备，执行未授权。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -162,6 +162,13 @@
 - 其余173份/180路径保守暂缓原样远程存档，主要涉及运行环境/绝对路径、容器身份/网络、设备/业务关联、配置指纹或尚未充分审核的复杂台账；不是认定173份均含真实秘密。原329份/432路径预筛暂缓不变。Batch14 只允许固定审核包和 manifest 中53份代表文件，另26条重复路径在实际恢复后审核映射。不得上传 ZIP、执行历史脚本、修改数据库或合并 main 源码。
 - 新增12个条目均为 Batch09–12 已登记本地审核证据，逐一匹配登记库 object；其本地字节仍须通过 SHA256 实测。其中16条敏感映射清单及原始台账、审核 ZIP 不直接上传。Batch14 同时验证12份证据；后续生成报告须纳入最终本地登记。
 - 若53份/79条实际远端恢复成功，累计2263/2962，远端直接/索引2221（另26重复映射待审核）；最终剩余699冻结条目需明确本地保留/排除及内容完整性，16既有本地敏感映射仍保留。数据库及两个嵌套仓库风险另行验收，不将文件恢复认定为完整项目恢复。Baseline Registry v1.33（160 records）、LL v3.8 不变，日终两项仍 PENDING，V1_NO_GO 与 A-R3-P2 未授权执行状态不变。
+
+### Batch14 集中存档及恢复验收（2026-12-01）
+
+- Owner 实测53/53批准文件、12/12新增登记证据、79/79原始路径、53/53隔离暂存、独立 fetch、53/53远端原始字节及79/79实际隔离恢复均 PASS_SCOPED。GitHub 独立核实 [Batch14 checkpoint](https://github.com/ccczzzh/CoupleJudge/tree/checkpoint/2026-12-01-assets-batch14) head 5efeb14f52781f25005e8381908ec64f00462a8a，相对批准 main 仅新增53个文件。八个独立非累计分支共199份代表文件；均须保留。
+- Baseline Registry v1.34（164 records）登记 branch、commit 及两份 owner-reported 验证清单 SHA256；Lessons Learned v3.8 不变，无新报错。未上传暂缓文件或审核 ZIP、修改原件、执行历史脚本、删除文件、修改数据库或访问 F 盘。
+- 冻结2962条目中累计2263条实际恢复（76.40%），2221条具远端直接路径/索引（74.98%），26条本轮重复恢复映射待实际内容审核，16条此前敏感映射本地保留，699条待最终处置（612个已哈希文件、87个仅元数据条目）。12个冻结后新增证据已通过本地 SHA256，后续新增证据仍须对账。
+- 下一步审核 Batch14 恢复 CSV 的26条映射，然后对剩余699条集中进行本地保留及排除验收，明确理由、内容完整性、独立恢复限制；两个嵌套仓库不未经审批遍历。两项日终检查仍 PENDING；数据库独立恢复及完整项目恢复未验收，不改变 V1_NO_GO 或 A-R3-P2 执行限制。
 
 ## 1. 当前状态与最短恢复路径
 
