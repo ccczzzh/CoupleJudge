@@ -1,0 +1,684 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "scope": "75 Batch12 duplicate paths; direct 38 files remain in independent checkpoint; no runtime or database recovery authorization.",
+  "source_manifest_sha256": "d26efadf555295442974003b099594c8654dfbd9950cfa391351e841f15691c8",
+  "verification": "Uploaded CSV fingerprint and all 113 records reviewed; 75 duplicate mappings reference 19 of 38 directly archived paths. Actual isolated restore is owner-reported.",
+  "mappings": [
+    {
+      "duplicate_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_e25a9fd5/backend/Dockerfile",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/Dockerfile",
+      "sha256": "bff3c210e5f3d480cf19428ceb70f3a6162f880df9653befa8a9ffd8674268d4",
+      "bytes": 415,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_e25a9fd5/backend/app/models/couple.py",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/app/models/couple.py",
+      "sha256": "f9964017c11ed7c45c4c2aa0c87a5d399d130872dc827841572949d47a613399",
+      "bytes": 2421,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Stage/B5_2D1_20261127_173711_d3846b21/backend/Dockerfile",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/Dockerfile",
+      "sha256": "bff3c210e5f3d480cf19428ceb70f3a6162f880df9653befa8a9ffd8674268d4",
+      "bytes": 415,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Stage/B5_2D1_20261127_173711_d3846b21/backend/app/models/couple.py",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/app/models/couple.py",
+      "sha256": "f9964017c11ed7c45c4c2aa0c87a5d399d130872dc827841572949d47a613399",
+      "bytes": 2421,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_INTEGRATION_R1_20261127_e25a9fd5/unlink_fixture/src/pages/decision-recommendation/index.tsx",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_e25a9fd5/frontend/src/pages/decision-recommendation/index.tsx",
+      "sha256": "5dd0a41c30898c464585cada851542e98e3161c942a106004695027e19d8ebe8",
+      "bytes": 19305,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U10A_R1_20261127_135440_498e39b3/weapp_project/dist/comp.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/comp.js",
+      "sha256": "edafc4d52d379c16305c4268ab6411b43aa3735ded63a4dc89044b2b2dc2fa20",
+      "bytes": 171,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U10A_R1_20261127_135440_498e39b3/weapp_project/dist/pages/couple-link/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/couple-link/index.js",
+      "sha256": "b07d17b4d4a131a523a1dd661660fdca5f34b48e0307cf59944618cce4f121ef",
+      "bytes": 5708,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U10A_R1_20261127_135440_498e39b3/weapp_project/dist/pages/decision-invite/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-invite/index.js",
+      "sha256": "f6b1008a3ef1147cb03cdb26b717896f55e5b37de48716861343c2ada8d82d19",
+      "bytes": 2637,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U10A_R1_20261127_135440_498e39b3/weapp_project/dist/pages/decision-outcome/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-outcome/index.js",
+      "sha256": "2249fc0d4ae620550983798618b8e1a67c7ed8387d719d8b923ce0e0afc7141a",
+      "bytes": 25555,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U10A_R1_20261127_135440_498e39b3/weapp_project/dist/pages/decision-recommendation/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-recommendation/index.js",
+      "sha256": "fa62ff9fcf170f4cef4ee48f678dbd962623b7a4de452a688da49aa6f6e0cc93",
+      "bytes": 12515,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U10A_R1_20261127_135440_498e39b3/weapp_project/dist/pages/decisions/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decisions/index.js",
+      "sha256": "3932fc815c043ce179b003e48e17ccf32053c11b8afdca66562176213a2fc958",
+      "bytes": 18767,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U10A_R1_20261127_135440_498e39b3/weapp_project/dist/pages/index/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/index/index.js",
+      "sha256": "40d11b65f8ec4ab7fe333dcdd5d5eb6153181948571ddd8965cef2de996fba13",
+      "bytes": 4698,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U10A_R1_20261127_135440_498e39b3/weapp_project/dist/pages/love-bank/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/love-bank/index.js",
+      "sha256": "07ebebbd5b44c55b5ad6799696b89db95d108b89f29b355e8e551abb2868ae62",
+      "bytes": 8127,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U10A_R1_20261127_135440_498e39b3/weapp_project/dist/pages/my-proposal/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/my-proposal/index.js",
+      "sha256": "52be01f7ea88fb7e5dc284c6b751b0322f5c007c4ad77dc876ef5b27a5219ad7",
+      "bytes": 20580,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U5C_R1_20261127_112603_133d302e/frontend/dist/comp.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/comp.js",
+      "sha256": "edafc4d52d379c16305c4268ab6411b43aa3735ded63a4dc89044b2b2dc2fa20",
+      "bytes": 171,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U5C_R1_20261127_112603_133d302e/frontend/dist/pages/couple-link/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/couple-link/index.js",
+      "sha256": "b07d17b4d4a131a523a1dd661660fdca5f34b48e0307cf59944618cce4f121ef",
+      "bytes": 5708,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U5C_R1_20261127_112603_133d302e/frontend/dist/pages/decision-invite/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-invite/index.js",
+      "sha256": "f6b1008a3ef1147cb03cdb26b717896f55e5b37de48716861343c2ada8d82d19",
+      "bytes": 2637,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U5C_R1_20261127_112603_133d302e/frontend/dist/pages/decision-outcome/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-outcome/index.js",
+      "sha256": "2249fc0d4ae620550983798618b8e1a67c7ed8387d719d8b923ce0e0afc7141a",
+      "bytes": 25555,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U5C_R1_20261127_112603_133d302e/frontend/dist/pages/decision-recommendation/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-recommendation/index.js",
+      "sha256": "fa62ff9fcf170f4cef4ee48f678dbd962623b7a4de452a688da49aa6f6e0cc93",
+      "bytes": 12515,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U5C_R1_20261127_112603_133d302e/frontend/dist/pages/decisions/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decisions/index.js",
+      "sha256": "3932fc815c043ce179b003e48e17ccf32053c11b8afdca66562176213a2fc958",
+      "bytes": 18767,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U5C_R1_20261127_112603_133d302e/frontend/dist/pages/index/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/index/index.js",
+      "sha256": "40d11b65f8ec4ab7fe333dcdd5d5eb6153181948571ddd8965cef2de996fba13",
+      "bytes": 4698,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U5C_R1_20261127_112603_133d302e/frontend/dist/pages/love-bank/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/love-bank/index.js",
+      "sha256": "07ebebbd5b44c55b5ad6799696b89db95d108b89f29b355e8e551abb2868ae62",
+      "bytes": 8127,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U5C_R1_20261127_112603_133d302e/frontend/dist/pages/my-proposal/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/my-proposal/index.js",
+      "sha256": "52be01f7ea88fb7e5dc284c6b751b0322f5c007c4ad77dc876ef5b27a5219ad7",
+      "bytes": 20580,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U5C_R1_20261127_112603_133d302e/tmp/btwn-env-test-CNIkEM/entry.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_INTEGRATION_R1_20261127_e25a9fd5/unlink_fixture/out/services/api-config.js",
+      "sha256": "e7b4405f6cbe6133fa0d7df8c22da8912e26e001eb7e2a0169e34f0d9f1a9d08",
+      "bytes": 324,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U5C_R1_20261127_112603_133d302e/tmp/btwn-env-test-dHc8eS/entry.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_INTEGRATION_R1_20261127_e25a9fd5/unlink_fixture/out/services/api-config.js",
+      "sha256": "e7b4405f6cbe6133fa0d7df8c22da8912e26e001eb7e2a0169e34f0d9f1a9d08",
+      "bytes": 324,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7A_R1_20261127_115246_fd962fcb/backend/Dockerfile",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/Dockerfile",
+      "sha256": "bff3c210e5f3d480cf19428ceb70f3a6162f880df9653befa8a9ffd8674268d4",
+      "bytes": 415,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7A_R1_20261127_115246_fd962fcb/backend/app/models/couple.py",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/app/models/couple.py",
+      "sha256": "f9964017c11ed7c45c4c2aa0c87a5d399d130872dc827841572949d47a613399",
+      "bytes": 2421,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7B_R1_20261127_115528_c78c2177/backend/Dockerfile",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/Dockerfile",
+      "sha256": "bff3c210e5f3d480cf19428ceb70f3a6162f880df9653befa8a9ffd8674268d4",
+      "bytes": 415,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7B_R1_20261127_115528_c78c2177/backend/app/models/couple.py",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/app/models/couple.py",
+      "sha256": "f9964017c11ed7c45c4c2aa0c87a5d399d130872dc827841572949d47a613399",
+      "bytes": 2421,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7B_R2_20261127_115641_ff3271e5/backend/Dockerfile",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/Dockerfile",
+      "sha256": "bff3c210e5f3d480cf19428ceb70f3a6162f880df9653befa8a9ffd8674268d4",
+      "bytes": 415,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7B_R2_20261127_115641_ff3271e5/backend/app/models/couple.py",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/app/models/couple.py",
+      "sha256": "f9964017c11ed7c45c4c2aa0c87a5d399d130872dc827841572949d47a613399",
+      "bytes": 2421,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7B_R3_20261127_120318_060dcbce/backend/Dockerfile",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/Dockerfile",
+      "sha256": "bff3c210e5f3d480cf19428ceb70f3a6162f880df9653befa8a9ffd8674268d4",
+      "bytes": 415,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7B_R3_20261127_120318_060dcbce/backend/app/models/couple.py",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/app/models/couple.py",
+      "sha256": "f9964017c11ed7c45c4c2aa0c87a5d399d130872dc827841572949d47a613399",
+      "bytes": 2421,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120540_2d4c8577/backend/Dockerfile",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/Dockerfile",
+      "sha256": "bff3c210e5f3d480cf19428ceb70f3a6162f880df9653befa8a9ffd8674268d4",
+      "bytes": 415,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120540_2d4c8577/backend/app/models/couple.py",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/app/models/couple.py",
+      "sha256": "f9964017c11ed7c45c4c2aa0c87a5d399d130872dc827841572949d47a613399",
+      "bytes": 2421,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120659_bf9cb29e/backend/Dockerfile",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/Dockerfile",
+      "sha256": "bff3c210e5f3d480cf19428ceb70f3a6162f880df9653befa8a9ffd8674268d4",
+      "bytes": 415,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120659_bf9cb29e/backend/app/models/couple.py",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/app/models/couple.py",
+      "sha256": "f9964017c11ed7c45c4c2aa0c87a5d399d130872dc827841572949d47a613399",
+      "bytes": 2421,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120659_bf9cb29e/u7c_worker.py",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120540_2d4c8577/u7c_worker.py",
+      "sha256": "843a277c495d92df5bed8af9602f1ac2db2e6e8e991b3a90c5f88422e0fa9399",
+      "bytes": 4443,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_120927_68a19982/backend/Dockerfile",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/Dockerfile",
+      "sha256": "bff3c210e5f3d480cf19428ceb70f3a6162f880df9653befa8a9ffd8674268d4",
+      "bytes": 415,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_120927_68a19982/backend/app/models/couple.py",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/app/models/couple.py",
+      "sha256": "f9964017c11ed7c45c4c2aa0c87a5d399d130872dc827841572949d47a613399",
+      "bytes": 2421,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_131737_703753e6/backend/Dockerfile",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/Dockerfile",
+      "sha256": "bff3c210e5f3d480cf19428ceb70f3a6162f880df9653befa8a9ffd8674268d4",
+      "bytes": 415,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_131737_703753e6/backend/app/models/couple.py",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/app/models/couple.py",
+      "sha256": "f9964017c11ed7c45c4c2aa0c87a5d399d130872dc827841572949d47a613399",
+      "bytes": 2421,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_131737_703753e6/u7c_worker.py",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_120927_68a19982/u7c_worker.py",
+      "sha256": "9e881b07aed10c31ca9b932bd82681e40303ceedf2ac1ca30b59aeb1751bacc9",
+      "bytes": 6465,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U9B1_R1_20261127_122111_c8f087d0/image_app/models/couple.py",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/app/models/couple.py",
+      "sha256": "f9964017c11ed7c45c4c2aa0c87a5d399d130872dc827841572949d47a613399",
+      "bytes": 2421,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2C_20261127_173357_c74c152e/frontend_services/decision-api.ts",
+      "canonical_path": "Testing/Runs/B5_2B_20261127_173047_bec304e8/frontend_services/decision-api.ts",
+      "sha256": "d4b93b2616d1879fff5eafd6999a8aca12eb929609e57ba40182d9c58c7b0ec0",
+      "bytes": 12019,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2C_20261127_173357_c74c152e/frontend_services/foreground-privacy.ts",
+      "canonical_path": "Testing/Runs/B5_2B_20261127_173047_bec304e8/frontend_services/foreground-privacy.ts",
+      "sha256": "92c574512b784a3e7c2930c65a5b910e66330aa31afeef18e6da956c9b534743",
+      "bytes": 2395,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2C_20261127_173357_c74c152e/frontend_services/page-privacy.ts",
+      "canonical_path": "Testing/Runs/B5_2B_20261127_173047_bec304e8/frontend_services/page-privacy.ts",
+      "sha256": "9938fceb06ca1c737e208a392051f36ec1bd87c0ccbd97916d3e95284aa15601",
+      "bytes": 906,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2C_20261127_173357_c74c152e/frontend_services/relationship-privacy.ts",
+      "canonical_path": "Testing/Runs/B5_2B_20261127_173047_bec304e8/frontend_services/relationship-privacy.ts",
+      "sha256": "8261e1565406713f328f8dce7f24c83dfbfe1dff61cca0a49cf0a62223df166f",
+      "bytes": 3414,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frontend/dist/comp.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/comp.js",
+      "sha256": "edafc4d52d379c16305c4268ab6411b43aa3735ded63a4dc89044b2b2dc2fa20",
+      "bytes": 171,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frontend/dist/pages/couple-link/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/couple-link/index.js",
+      "sha256": "b07d17b4d4a131a523a1dd661660fdca5f34b48e0307cf59944618cce4f121ef",
+      "bytes": 5708,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frontend/dist/pages/decision-invite/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-invite/index.js",
+      "sha256": "f6b1008a3ef1147cb03cdb26b717896f55e5b37de48716861343c2ada8d82d19",
+      "bytes": 2637,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frontend/dist/pages/decision-outcome/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-outcome/index.js",
+      "sha256": "2249fc0d4ae620550983798618b8e1a67c7ed8387d719d8b923ce0e0afc7141a",
+      "bytes": 25555,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frontend/dist/pages/decision-recommendation/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-recommendation/index.js",
+      "sha256": "fa62ff9fcf170f4cef4ee48f678dbd962623b7a4de452a688da49aa6f6e0cc93",
+      "bytes": 12515,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frontend/dist/pages/decisions/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decisions/index.js",
+      "sha256": "3932fc815c043ce179b003e48e17ccf32053c11b8afdca66562176213a2fc958",
+      "bytes": 18767,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frontend/dist/pages/index/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/index/index.js",
+      "sha256": "40d11b65f8ec4ab7fe333dcdd5d5eb6153181948571ddd8965cef2de996fba13",
+      "bytes": 4698,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frontend/dist/pages/love-bank/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/love-bank/index.js",
+      "sha256": "07ebebbd5b44c55b5ad6799696b89db95d108b89f29b355e8e551abb2868ae62",
+      "bytes": 8127,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frontend/dist/pages/my-proposal/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/my-proposal/index.js",
+      "sha256": "52be01f7ea88fb7e5dc284c6b751b0322f5c007c4ad77dc876ef5b27a5219ad7",
+      "bytes": 20580,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frozen_weapp/comp.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/comp.js",
+      "sha256": "edafc4d52d379c16305c4268ab6411b43aa3735ded63a4dc89044b2b2dc2fa20",
+      "bytes": 171,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frozen_weapp/pages/couple-link/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/couple-link/index.js",
+      "sha256": "b07d17b4d4a131a523a1dd661660fdca5f34b48e0307cf59944618cce4f121ef",
+      "bytes": 5708,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frozen_weapp/pages/decision-invite/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-invite/index.js",
+      "sha256": "f6b1008a3ef1147cb03cdb26b717896f55e5b37de48716861343c2ada8d82d19",
+      "bytes": 2637,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frozen_weapp/pages/decision-outcome/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-outcome/index.js",
+      "sha256": "2249fc0d4ae620550983798618b8e1a67c7ed8387d719d8b923ce0e0afc7141a",
+      "bytes": 25555,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frozen_weapp/pages/decision-recommendation/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-recommendation/index.js",
+      "sha256": "fa62ff9fcf170f4cef4ee48f678dbd962623b7a4de452a688da49aa6f6e0cc93",
+      "bytes": 12515,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frozen_weapp/pages/decisions/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decisions/index.js",
+      "sha256": "3932fc815c043ce179b003e48e17ccf32053c11b8afdca66562176213a2fc958",
+      "bytes": 18767,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frozen_weapp/pages/index/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/index/index.js",
+      "sha256": "40d11b65f8ec4ab7fe333dcdd5d5eb6153181948571ddd8965cef2de996fba13",
+      "bytes": 4698,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frozen_weapp/pages/love-bank/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/love-bank/index.js",
+      "sha256": "07ebebbd5b44c55b5ad6799696b89db95d108b89f29b355e8e551abb2868ae62",
+      "bytes": 8127,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649/frozen_weapp/pages/my-proposal/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/my-proposal/index.js",
+      "sha256": "52be01f7ea88fb7e5dc284c6b751b0322f5c007c4ad77dc876ef5b27a5219ad7",
+      "bytes": 20580,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2E1_20261127_190334_07ceb511/weapp_project/dist/comp.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/comp.js",
+      "sha256": "edafc4d52d379c16305c4268ab6411b43aa3735ded63a4dc89044b2b2dc2fa20",
+      "bytes": 171,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2E1_20261127_190334_07ceb511/weapp_project/dist/pages/couple-link/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/couple-link/index.js",
+      "sha256": "b07d17b4d4a131a523a1dd661660fdca5f34b48e0307cf59944618cce4f121ef",
+      "bytes": 5708,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2E1_20261127_190334_07ceb511/weapp_project/dist/pages/decision-invite/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-invite/index.js",
+      "sha256": "f6b1008a3ef1147cb03cdb26b717896f55e5b37de48716861343c2ada8d82d19",
+      "bytes": 2637,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2E1_20261127_190334_07ceb511/weapp_project/dist/pages/decision-outcome/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-outcome/index.js",
+      "sha256": "2249fc0d4ae620550983798618b8e1a67c7ed8387d719d8b923ce0e0afc7141a",
+      "bytes": 25555,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2E1_20261127_190334_07ceb511/weapp_project/dist/pages/decision-recommendation/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decision-recommendation/index.js",
+      "sha256": "fa62ff9fcf170f4cef4ee48f678dbd962623b7a4de452a688da49aa6f6e0cc93",
+      "bytes": 12515,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2E1_20261127_190334_07ceb511/weapp_project/dist/pages/decisions/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/decisions/index.js",
+      "sha256": "3932fc815c043ce179b003e48e17ccf32053c11b8afdca66562176213a2fc958",
+      "bytes": 18767,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2E1_20261127_190334_07ceb511/weapp_project/dist/pages/index/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/index/index.js",
+      "sha256": "40d11b65f8ec4ab7fe333dcdd5d5eb6153181948571ddd8965cef2de996fba13",
+      "bytes": 4698,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2E1_20261127_190334_07ceb511/weapp_project/dist/pages/love-bank/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/love-bank/index.js",
+      "sha256": "07ebebbd5b44c55b5ad6799696b89db95d108b89f29b355e8e551abb2868ae62",
+      "bytes": 8127,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B5_2E1_20261127_190334_07ceb511/weapp_project/dist/pages/my-proposal/index.js",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/frozen_weapp/pages/my-proposal/index.js",
+      "sha256": "52be01f7ea88fb7e5dc284c6b751b0322f5c007c4ad77dc876ef5b27a5219ad7",
+      "bytes": 20580,
+      "branch": "checkpoint/2026-12-01-assets-batch12",
+      "commit": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "restore_result": "PASS_SCOPED"
+    }
+  ]
+}
