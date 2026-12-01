@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.56",
+  "version": "1.57",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,29 +30,29 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 196,
+    "distinct_64_hex_values": 205,
     "counts_by_type": {
-      "FILE_SHA256": 22,
+      "FILE_SHA256": 23,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 46,
-      "SCRIPT_SHA256": 38,
-      "MANIFEST_SHA256": 54,
+      "REPORT_SHA256": 49,
+      "SCRIPT_SHA256": 41,
+      "MANIFEST_SHA256": 55,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 14,
+      "ARCHIVE_SHA256": 15,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 14,
+      "GIT_COMMIT": 15,
       "GIT_TREE": 1,
-      "GIT_BLOB": 22,
+      "GIT_BLOB": 26,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
-      "GIT_BRANCH": 12,
+      "GIT_BRANCH": 13,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 178,
-    "total_records": 254,
+    "file_sha256_count": 187,
+    "total_records": 269,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -3451,6 +3451,191 @@
       "method": "CJ-DOCKER-LAYERED-1.0",
       "version": "1.1-D4B",
       "reviewed_main_commit": "bdb4ff6a7f91755f2257b7f2d53f7bcf96195677"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_CONFIG_REVIEW": {
+      "type": "SCRIPT_SHA256",
+      "value": "b1ed61bd3cbf99238f256657ff0b50e2391dc1ca3dc0720db3b61c069e3f217b",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_review.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_PINNED_CHECKPOINT_BLOB_MATCH; local E recovery pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b",
+      "source_checkpoint": {
+        "branch": "checkpoint/2026-12-01-collector-v11-d4c",
+        "commit": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
+        "blob": "d74cd13323c06586b5a08ab3900b503b0fc95ea8"
+      }
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_CONFIG_REVIEW_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "d74cd13323c06586b5a08ab3900b503b0fc95ea8",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_review.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_PINNED_CHECKPOINT_BLOB_MATCH; local E recovery pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_TESTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "82242cfc8705102118d625b6e36913b0d90e23cd6372306b0aaf377e4728cc7e",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_tests.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_PINNED_CHECKPOINT_BLOB_MATCH; local E recovery pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b",
+      "source_checkpoint": {
+        "branch": "checkpoint/2026-12-01-collector-v11-d4c",
+        "commit": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
+        "blob": "e5d97af244fc2286d272f9c82e401e9a84deeb71"
+      }
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_TESTS_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "e5d97af244fc2286d272f9c82e401e9a84deeb71",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_tests.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_PINNED_CHECKPOINT_BLOB_MATCH; local E recovery pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_LAUNCHER": {
+      "type": "SCRIPT_SHA256",
+      "value": "f375bc35874ecd530d562b2e0e09de17ba83de1aa82b175b46d68fdbf1e03bd4",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/run_d4c.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_PINNED_CHECKPOINT_BLOB_MATCH; local E recovery pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b",
+      "source_checkpoint": {
+        "branch": "checkpoint/2026-12-01-collector-v11-d4c",
+        "commit": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
+        "blob": "f9cde0e8631685fbeb5a8cde172489376c0562ab"
+      }
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_LAUNCHER_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "f9cde0e8631685fbeb5a8cde172489376c0562ab",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/run_d4c.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_PINNED_CHECKPOINT_BLOB_MATCH; local E recovery pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "3341f2813c07cee671dec0cecbc8df08622e070885a3d3b7ade2c1bf28ad635a",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/SOURCE_SHA256.txt",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_PINNED_CHECKPOINT_BLOB_MATCH; local E recovery pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b",
+      "source_checkpoint": {
+        "branch": "checkpoint/2026-12-01-collector-v11-d4c",
+        "commit": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
+        "blob": "72712191cf0713463642d8be947b35bd414ce001"
+      }
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_MANIFEST_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "72712191cf0713463642d8be947b35bd414ce001",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/SOURCE_SHA256.txt",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_PINNED_CHECKPOINT_BLOB_MATCH; local E recovery pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_CHECKPOINT_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
+      "object": "checkpoint/2026-12-01-collector-v11-d4c",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_PINNED_CHECKPOINT_BLOB_MATCH; local E recovery pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_CHECKPOINT_BRANCH": {
+      "type": "GIT_BRANCH",
+      "value": "checkpoint/2026-12-01-collector-v11-d4c",
+      "object": "Isolated D4-C checkpoint, inherits D4-B; no main merge",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_PINNED_CHECKPOINT_BLOB_MATCH; local E recovery pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_PACKAGE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "706b549420f1f0fd2fa3cca509f37d47523daa4e9d52889e962f7941db7f50bd",
+      "object": "CJ_Collector_v1.1_D4C_Offline.zip",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; local E acquisition pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "2875bb0e13ab1891662e1210b3ecd8a63e53765975732361ecab5b0a6a44c1c0",
+      "object": "Testing/Runs/CJ_V11_D4C_20261201_231301_226ef6fc/FINAL_RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; local E acquisition pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_INNER_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "025fdafae9a6a6220eb2306d82cb8d9e074b7336051c2955756bb36be4b2861c",
+      "object": "Testing/Runs/CJ_V11_D4C_20261201_231301_226ef6fc/Actual/RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; local E acquisition pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_FIXTURE": {
+      "type": "FILE_SHA256",
+      "value": "7cb12266e1410d1a0426ca2f3f08f2f7b99790c0e646d6788c0a8dd3c320279c",
+      "object": "Testing/Runs/CJ_V11_D4C_20261201_231301_226ef6fc/Actual/SYNTHETIC_INPUT.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; local E acquisition pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D4C_EXECUTION": {
+      "type": "REPORT_SHA256",
+      "value": "c746f83fe2d1ac1b4ddb7391effd7331fb2cdbd0d18cd6f2518f6619a7836752",
+      "object": "Testing/Runs/CJ_V11_D4C_20261201_231301_226ef6fc/EXECUTION.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; local E acquisition pending",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D4C",
+      "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b"
     }
   },
   "network_baseline": {
@@ -3994,6 +4179,13 @@
       "change": "Register D4-B metadata comparator sources, scoped synthetic test evidence and checkpoint; no operational pin changes.",
       "prior_registry_blob": "bc10274d9811226d039ab893491c65af8e0ec3a9",
       "prior_main_commit": "d7195446c64cd7aeb4af144b1fb800ef0b9159f3"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.57",
+      "change": "Register D4-C selected normalized config sources, scoped synthetic test evidence and checkpoint; no operational pin change.",
+      "prior_registry_blob": "e9198c7e865bd0516d3400625aad2098e4402911",
+      "prior_main_commit": "dc0a1c17f118d9c93f2a43f29c845d773a27ba9d"
     }
   ],
   "diagnostic_image_inventory": {
@@ -4393,8 +4585,8 @@
       "FRESH_CANDIDATE",
       "APPROVED_OPERATIONAL_BASELINE"
     ],
-    "implementation": "D4A_AND_D4B_METADATA_CORE_SAVED_FULL_CONFIG_AND_MAPPING_PENDING",
-    "offline_tests": "D4B_ISOLATED_LINUX_45_OF_45_PASS_METADATA_ONLY",
+    "implementation": "D4C_SELECTED_NORMALIZED_CONFIG_CHECKS_SAVED_FULL_EVIDENCE_PENDING",
+    "offline_tests": "D4C_ISOLATED_LINUX_72_OF_72_PASS_SELECTED_CONFIG_ONLY",
     "live_capture": "NOT_IMPLEMENTED_NOT_AUTHORIZED",
     "operational_baseline_approved": false,
     "network_method": "CJ-NET-CANON-1",
@@ -4520,6 +4712,95 @@
         "HISTORICAL_ATTRIBUTE_MAPPING"
       ],
       "scope": "Pure L1/L2 regression and L3 selected metadata comparator only. Independent volume inventory, timestamp ordering, full configuration projections/guards, earlier preflight observation, real historical report mapping, v1.0 full replay regression, live transport/CLI and Windows acceptance pending.",
+      "live_capture": "NOT_IMPLEMENTED",
+      "baseline_approved": false
+    },
+    "d4c": {
+      "status": "PASS_SCOPED_SYNTHETIC",
+      "run_id": "20261201_231301_226ef6fc",
+      "python": "3.13.5",
+      "tests": 72,
+      "passed": 72,
+      "d4a_regression_tests": 24,
+      "d4b_regression_tests": 21,
+      "new_config_tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "child_exit_code": 0,
+      "sources_unchanged": true,
+      "source_keys": [
+        "CJ_DOCKER_COLLECTOR_V11_D4C_CONFIG_REVIEW",
+        "CJ_DOCKER_COLLECTOR_V11_D4C_TESTS",
+        "CJ_DOCKER_COLLECTOR_V11_D4C_LAUNCHER",
+        "CJ_DOCKER_COLLECTOR_V11_D4C_MANIFEST"
+      ],
+      "checkpoint_files": [
+        {
+          "source_key": "CJ_DOCKER_COLLECTOR_V11_D4B_ADAPTER",
+          "blob_key": "CJ_DOCKER_COLLECTOR_V11_D4B_ADAPTER_BLOB"
+        },
+        {
+          "source_key": "CJ_DOCKER_COLLECTOR_V11_D4B_ADAPTER_TESTS",
+          "blob_key": "CJ_DOCKER_COLLECTOR_V11_D4B_ADAPTER_TESTS_BLOB"
+        },
+        {
+          "source_key": "CJ_DOCKER_COLLECTOR_V11_D4B_NETWORK_DEPENDENCY",
+          "blob_key": "CJ_DOCKER_COLLECTOR_V11_D4B_NETWORK_DEPENDENCY_BLOB"
+        },
+        {
+          "source_key": "CJ_DOCKER_COLLECTOR_V11_D4B_COMPARATOR",
+          "blob_key": "CJ_DOCKER_COLLECTOR_V11_D4B_COMPARATOR_BLOB"
+        },
+        {
+          "source_key": "CJ_DOCKER_COLLECTOR_V11_D4B_TESTS",
+          "blob_key": "CJ_DOCKER_COLLECTOR_V11_D4B_TESTS_BLOB"
+        },
+        {
+          "source_key": "CJ_DOCKER_COLLECTOR_V11_D4B_LAUNCHER",
+          "blob_key": "CJ_DOCKER_COLLECTOR_V11_D4B_LAUNCHER_BLOB"
+        },
+        {
+          "source_key": "CJ_DOCKER_COLLECTOR_V11_D4B_MANIFEST",
+          "blob_key": "CJ_DOCKER_COLLECTOR_V11_D4B_MANIFEST_BLOB"
+        },
+        {
+          "source_key": "CJ_DOCKER_COLLECTOR_V11_D4C_CONFIG_REVIEW",
+          "blob_key": "CJ_DOCKER_COLLECTOR_V11_D4C_CONFIG_REVIEW_BLOB"
+        },
+        {
+          "source_key": "CJ_DOCKER_COLLECTOR_V11_D4C_TESTS",
+          "blob_key": "CJ_DOCKER_COLLECTOR_V11_D4C_TESTS_BLOB"
+        },
+        {
+          "source_key": "CJ_DOCKER_COLLECTOR_V11_D4C_LAUNCHER",
+          "blob_key": "CJ_DOCKER_COLLECTOR_V11_D4C_LAUNCHER_BLOB"
+        },
+        {
+          "source_key": "CJ_DOCKER_COLLECTOR_V11_D4C_MANIFEST",
+          "blob_key": "CJ_DOCKER_COLLECTOR_V11_D4C_MANIFEST_BLOB"
+        }
+      ],
+      "checkpoint_commit_key": "CJ_DOCKER_COLLECTOR_V11_D4C_CHECKPOINT_COMMIT",
+      "checkpoint_branch_key": "CJ_DOCKER_COLLECTOR_V11_D4C_CHECKPOINT_BRANCH",
+      "report_keys": [
+        "CJ_DOCKER_COLLECTOR_V11_D4C_REPORT",
+        "CJ_DOCKER_COLLECTOR_V11_D4C_INNER_REPORT",
+        "CJ_DOCKER_COLLECTOR_V11_D4C_FIXTURE",
+        "CJ_DOCKER_COLLECTOR_V11_D4C_EXECUTION"
+      ],
+      "package_key": "CJ_DOCKER_COLLECTOR_V11_D4C_PACKAGE",
+      "local_recovery": "PENDING",
+      "windows_launcher": "REVIEW_PENDING; isolated runner refuses Windows",
+      "unverified_gates": [
+        "SOURCE_FULL_CONFIG",
+        "DEPENDENCY_HELPER_FULL_CONFIG",
+        "FAILED_HELPER_FULL_CONFIG",
+        "HISTORICAL_ATTRIBUTE_MAPPING",
+        "NORMALIZED_PROJECTION_TRANSPORT",
+        "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+      ],
+      "scope": "Selected normalized metadata only, not full historical isolation equivalence; exact actual Cmd extraction, CapAdd/tmpfs options, source/failed/helper full configuration, real historical mapping, V1.0 replay regression, Windows and live transport pending.",
       "live_capture": "NOT_IMPLEMENTED",
       "baseline_approved": false
     }
