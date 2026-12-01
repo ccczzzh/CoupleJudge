@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.46",
+  "version": "1.47",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,15 +30,15 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 158,
+    "distinct_64_hex_values": 168,
     "counts_by_type": {
-      "FILE_SHA256": 19,
+      "FILE_SHA256": 20,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 30,
-      "SCRIPT_SHA256": 22,
-      "MANIFEST_SHA256": 51,
+      "REPORT_SHA256": 34,
+      "SCRIPT_SHA256": 25,
+      "MANIFEST_SHA256": 52,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 11,
+      "ARCHIVE_SHA256": 12,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 9,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 137,
-    "total_records": 190,
+    "file_sha256_count": 147,
+    "total_records": 200,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2683,6 +2683,116 @@
       "source_refs": [],
       "note": "Windows synthetic acceptance 30/30; launcher output reports hash; inner path follows existing launcher layout and awaits local verification.",
       "reviewed_main_commit": "efc7c96352bd13a96c4415dcff065e9113a0a9fc"
+    },
+    "CJ_DOCKER_COLLECTOR_V1_CORE": {
+      "type": "SCRIPT_SHA256",
+      "value": "0c3384ae123bdc21852d1c4995a300b6482a3cf1b07dd3b53fb0687eb8a41539",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.0/collector.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; Windows and GitHub source checkpoint pending",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+    },
+    "CJ_DOCKER_COLLECTOR_V1_TESTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "42ecc216fb6bc69a641fd176a4c6471c7c23ec874cf30741ffdf3233715d65aa",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.0/offline_tests.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; Windows and GitHub source checkpoint pending",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+    },
+    "CJ_DOCKER_COLLECTOR_V1_LAUNCHER": {
+      "type": "SCRIPT_SHA256",
+      "value": "404e77b6de94bdf394659420797a38e839df360cafbca063e10a54d2227f24e1",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.0/run_offline.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; Windows and GitHub source checkpoint pending",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+    },
+    "CJ_DOCKER_COLLECTOR_V1_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "ee2bad8e1019b54dbc1c485deeb7b90e10402645935269a76da5ffd67867cfe1",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.0/SOURCE_SHA256.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; Windows and GitHub source checkpoint pending",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+    },
+    "CJ_DOCKER_COLLECTOR_V1_PACKAGE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "0c879501fb450df47f6986fe64f91cb66d4f6ceda8b932b9ff2eb1e912f3ea2f",
+      "object": "CJ_Docker_Collector_v1.0_Offline_PREP.zip",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; Windows and GitHub source checkpoint pending",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+    },
+    "CJ_DOCKER_COLLECTOR_V1_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "d2bedb321139964e2421407453cea46cc1899f0e2d04266cc00b2a17a8f81ae7",
+      "object": "Testing/Runs/CJ_DOCKER_COLLECTOR_PREP_20261201_222333_1c959bae/FINAL_RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; Windows and GitHub source checkpoint pending",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+    },
+    "CJ_DOCKER_COLLECTOR_V1_INNER_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "a725a436c6a5111c05e645ce7e5a1ab1cb537d8a3fa4bb482056867b4b331f2e",
+      "object": "Testing/Runs/CJ_DOCKER_COLLECTOR_PREP_20261201_222333_1c959bae/Actual/RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; Windows and GitHub source checkpoint pending",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+    },
+    "CJ_DOCKER_COLLECTOR_V1_FIXTURE": {
+      "type": "FILE_SHA256",
+      "value": "07bdee1a6eeca64b6e0e248df0537cae4f00ed6e0f97dbb83d33dbfc3a664b4f",
+      "object": "Testing/Runs/CJ_DOCKER_COLLECTOR_PREP_20261201_222333_1c959bae/Actual/SYNTHETIC_INPUT.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; Windows and GitHub source checkpoint pending",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+    },
+    "CJ_DOCKER_COLLECTOR_V1_CASE_AUDIT": {
+      "type": "REPORT_SHA256",
+      "value": "f80d860afa238d0c6f33b2f598acb026accae8c58349709739b7309c20324b46",
+      "object": "Testing/Runs/CJ_DOCKER_COLLECTOR_PREP_20261201_222333_1c959bae/Actual/CASE_AUDIT.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; Windows and GitHub source checkpoint pending",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+    },
+    "CJ_DOCKER_COLLECTOR_V1_EXECUTION": {
+      "type": "REPORT_SHA256",
+      "value": "7a6bafef1a2893557e7dd55f53b58d0847e7a19b836d352aa9d38548a68d9395",
+      "object": "Testing/Runs/CJ_DOCKER_COLLECTOR_PREP_20261201_222333_1c959bae/EXECUTION.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; Windows and GitHub source checkpoint pending",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
     }
   },
   "network_baseline": {
@@ -3156,6 +3266,13 @@
       "change": "Register two Windows synthetic acceptance report hashes and three local source hash observations. No runtime pin or historic configuration acceptance; source checkpoint pending.",
       "prior_registry_blob": "68240bfb1ca7d2d111e845e4ce4b6157d8ea99bd",
       "prior_main_commit": "73da5e86bc132656d3271cbe5f9bcf5c5c6767a1"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.47",
+      "change": "Register ten replay-only collector artifact references and synthetic acceptance. No historical equivalence, new network pin or live authorization.",
+      "prior_registry_blob": "f097e5144e0b06f0e1bf51277464892a7ea8ce49",
+      "prior_main_commit": "958d4dd337c354631c3ac2285ff2afc660e1b5aa"
     }
   ],
   "diagnostic_image_inventory": {
@@ -3336,5 +3453,35 @@
       ],
       "reviewed_main_commit": "efc7c96352bd13a96c4415dcff065e9113a0a9fc"
     }
+  },
+  "docker_collector_candidate": {
+    "status": "REPLAY_ONLY_SYNTHETIC_VALIDATED",
+    "version": "1.0",
+    "method": "CJ-NET-CANON-1",
+    "source_keys": [
+      "CJ_DOCKER_COLLECTOR_V1_CORE",
+      "CJ_DOCKER_COLLECTOR_V1_TESTS",
+      "CJ_DOCKER_COLLECTOR_V1_LAUNCHER"
+    ],
+    "dependency_key": "CJ_NET_VALIDATOR_V1_CORE",
+    "manifest_key": "CJ_DOCKER_COLLECTOR_V1_MANIFEST",
+    "package_key": "CJ_DOCKER_COLLECTOR_V1_PACKAGE",
+    "report_keys": [
+      "CJ_DOCKER_COLLECTOR_V1_REPORT",
+      "CJ_DOCKER_COLLECTOR_V1_INNER_REPORT",
+      "CJ_DOCKER_COLLECTOR_V1_FIXTURE",
+      "CJ_DOCKER_COLLECTOR_V1_CASE_AUDIT",
+      "CJ_DOCKER_COLLECTOR_V1_EXECUTION"
+    ],
+    "test_run": "20261201_222333_1c959bae",
+    "test_result": "30/30 PASS, Python3.13.5 isolated Linux; 66 inert responses in positive fixture",
+    "historical_reference_key": "R1_1_INSPECT_FIELDS_REPORT",
+    "historical_adapter": "NOT_IMPLEMENTED; Windows hash and shape review pending",
+    "live_capture": "NOT_IMPLEMENTED",
+    "full_runtime_guard": "NOT_TESTED",
+    "windows_offline": "PENDING",
+    "source_checkpoint": "PENDING",
+    "baseline_approved": false,
+    "execution_authorized": false
   }
 }
