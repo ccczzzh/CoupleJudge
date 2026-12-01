@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.21  
+**Version:** 3.22  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -490,6 +490,8 @@
 
 - **2026-12-01 further placement check:** owner Get-ChildItem -LiteralPath for the complete Collector v1.0 directory still returned PathNotFound/ItemNotFoundException; no script ran. Exact original ZIP independently reopened: SHA256 0c879501fb450df47f6986fe64f91cb66d4f6ceda8b932b9ff2eb1e912f3ea2f, 12 entries, four exact source entries and hashes match registry. Local extraction/download status still unknown. Repeated manual placement instructions ineffective; use a saved, guarded acquisition procedure with explicit ZIP selection, registered archive and per-entry hashes, no overwrites or unexpected links, and final evidence; no collector execution until verified. Checkpoint delivery remains pending actual source publication/byte verification; do not claim it exists. 029 remains OPEN.
 
+- **2026-12-01 corrective delivery checkpoint:** reviewed four exact offline candidate source/manifest files from verified ZIP, replay-only core/tests and launcher restricted to Git, local report hash/shape and synthetic subprocess. No real user data, credentials, backup, raw logs, or ZIP uploaded. Dedicated branch `checkpoint/2026-12-01-docker-collector-v1-source`, final commit `2151289ccf6b18702c0b0e2f3f5db7d9c1d79386`; all four original Git blob IDs and remote readback match. No main merge or source execution. Next recover original blob bytes by fixed commit without checkout, verify registered SHA256 and dependency, never overwrite differing local files, then Windows synthetic acceptance. Local recovery still untested; 029 OPEN, historic report shape/real capture pending, no new network pin or runtime authorization.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -576,3 +578,4 @@
 | 2026-12-01 | 3.19 | D3.4-PREP replay-only collector 30/30 synthetic PASS, source unchanged; Windows retest and historical report adapter pending; no live transport or network approval. |
 | 2026-12-01 | 3.20 | Reopen CJ-LL-029 for collector ZIP delivery PathNotFound and Python Errno 2; no test executed. |
 | 2026-12-01 | 3.21 | Record repeated directory PathNotFound under 029; exact ZIP/source independently reviewed; guarded explicit acquisition pending. |
+| 2026-12-01 | 3.22 | Publish four exact reviewed collector source files on isolated checkpoint, remote blob readback 4/4 PASS; local recovery and offline retest pending. |
