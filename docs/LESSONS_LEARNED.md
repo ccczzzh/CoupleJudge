@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 2.9  
+**Version:** 3.0  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -62,8 +62,8 @@
 | [CJ-LL-019](#cj-ll-019) | 2026-11-30 | D4 本地基线登记库文件缺失 | RESOLVED_SCOPED |
 | [CJ-LL-020](#cj-ll-020) | 2026-11-30 | D4-D1 MOUNTS_SAFE 挂载检查失败 | RESOLVED_SCOPED |
 | [CJ-LL-021](#cj-ll-021) | 2026-11-30 | D4-R3登记库镜像状态与读取合同不一致 | RESOLVED_SCOPED |
-
 | [CJ-LL-022](#cj-ll-022) | 2026-12-01 | Git inventory long-path warnings and dependency noise | OPEN |
+| [CJ-LL-023](#cj-ll-023) | 2026-12-01 | Relative .NET file path resolution failure | FIX_PREPARED |
 
 ## 3. Detailed records / 详细记录
 
@@ -362,6 +362,18 @@
 - Prevention: capture stderr and exit codes separately; do not treat exit zero as proof of complete enumeration.
 - Status: OPEN. Content review and actual retest remain pending.
 
+<a id="cj-ll-023"></a>
+### CJ-LL-023 - Relative .NET file path resolution failure
+
+- Date: 2026-12-01.
+- Stage: local Git dependency exclusion configuration.
+- Observed: AppendAllText failed when resolving the relative Git path against the process working directory.
+- Cause: relative .NET path was resolved outside the project root despite PowerShell Set-Location.
+- Impact: Lessons Learned v2.9 was published successfully, but exclusion configuration and rescan were not completed.
+- Fix: use an absolute Git path, validate the parent directory, and verify written exclusion rules.
+- Prevention: use resolved absolute paths for all .NET filesystem APIs.
+- Status: FIX_PREPARED. Runtime retest pending.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -426,3 +438,4 @@
 | 2026-11-30 | 2.7 | D4-R3-R2核心能力16/16、登记合同21/21实测通过，017/021限定解决；第三次bridge替换符合条件待owner审核，015/018保持OPEN。 |
 | 2026-11-30 | 2.8 | owner接受D4限定结果及第四代bridge基线，V1.9；A-R3正式TAR验收方案准备，不授权实施，015/018继续OPEN。 |
 | 2026-12-01 | 2.9 | Record CJ-LL-022 Git inventory warnings; retest pending. |
+| 2026-12-01 | 3.0 | Record CJ-LL-023 and prepare absolute-path fix. |
