@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.3  
+**Version:** 3.4  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -65,6 +65,8 @@
 | [CJ-LL-022](#cj-ll-022) | 2026-12-01 | Git inventory long-path warnings and dependency noise | RESOLVED_SCOPED |
 | [CJ-LL-023](#cj-ll-023) | 2026-12-01 | Relative .NET file path resolution failure | RESOLVED_SCOPED |
 | [CJ-LL-024](#cj-ll-024) | 2026-12-01 | Batch01 remote archive restore SHA256 mismatch | RESOLVED_SCOPED |
+
+| [CJ-LL-025](#cj-ll-025) | 2026-12-01 | Batch07 registry update connector internal error | OPEN |
 
 ## 3. Detailed records / 详细记录
 
@@ -395,6 +397,17 @@
 - Prevention: independently fetch pinned commit, extract blobs as binary bytes (no text pipeline), verify approved size and SHA256 before writing and after readback into new isolated directory; preserve failed reports.
 - Current status: RESOLVED_SCOPED for five historical source files only. No database, runtime, dependency, full project or release recovery acceptance. Original 0/5 failure remains recorded.
 
+<a id="cj-ll-025"></a>
+### CJ-LL-025 — Batch07 registry update connector internal error
+
+- Date: 2026-12-01. Stage: assistant-side GitHub documentation update following Batch07 source recovery.
+- Observed: the registry update tool invocation returned "Script error: The tool failed internally." No successful write receipt was returned.
+- Expected: publish registry v1.22 recording Batch07 commit, branch and restore manifest.
+- Diagnostic readback: registry remains v1.21, blob 7aff9eba09b8958b5e49f25de72b6365df0daf4c; Batch07 commit record absent. The previously verified Batch07 checkpoint c0dadd631e0740e3179876c597bc4dd1bdee0d76 and owner-reported 3/3 actual recovery are unaffected by this documentation error.
+- Cause: internal connector/script invocation failure; underlying cause unknown. Do not infer a GitHub outage or Windows project failure.
+- Mitigation: register error on main and verify readback before retry; re-fetch registry and current main, validate expected blob/version and SHA256, retry only intended metadata update; verify actual content and commit after retry. No source checkpoint rewrite, database operation or F-drive access.
+- Status: OPEN; actual retry pending.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -463,3 +476,4 @@
 | 2026-12-01 | 3.1 | Record owner-reported R2 scoped retest for CJ-LL-022/023; both RESOLVED_SCOPED, asset content review pending. |
 | 2026-12-01 | 3.2 | Record CJ-LL-024 Batch01 restore 0/5 SHA256 failure; diagnosis pending. |
 | 2026-12-01 | 3.3 | CJ-LL-024 R2 actual 5/5 binary-safe restore; line-ending-only differences confirmed; scoped resolution. |
+| 2026-12-01 | 3.4 | Record CJ-LL-025 assistant-side registry update internal error; readback confirms intended update absent; retry pending. |
