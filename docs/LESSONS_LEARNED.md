@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.17  
+**Version:** 3.18  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -74,7 +74,7 @@
 
 | [CJ-LL-028](#cj-ll-028) | 2026-12-01 | Assistant illustrative status marker mistaken for PowerShell command | OPEN — instruction clarified; prevention pending verification |
 
-| [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Network validator local source paths absent | OPEN — delivery placement and local verification pending |
+| [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Network validator local source paths absent | RESOLVED_SCOPED — three local source hashes and Windows synthetic 30/30 PASS |
 
 ## 3. Detailed records / 详细记录
 
@@ -294,6 +294,8 @@
 
 - **2026-12-01 owner decision and new method offline evidence:** owner explicitly approved stopping repetitive source search, offline development and acceptance of a new validator, and CJ-STD-001 v1.6 source-first requirements (standard commit `aea799af6b8ffeda8a2120337af4baea0f7da600`). CJ-NET-VALIDATOR 1.0 / CJ-NET-CANON-1 prepared as independent Python stdlib candidate: strict ID/name/set, unapproved candidate registry adapter, empty member/default bridge attributes, two snapshot full equality, canonical ASCII compact sorted-key JSON (array order preserved, integer/string/bool/null, duplicate keys and noninteger numbers rejected); config projection excludes Id/Created only, separate options/IPAM hashes. Saved exact source before actual isolated Linux Python 3.13.5 execution; 30/30 synthetic cases PASS twice, saved launcher run `20261201_221332_2911f6dd`, exit0, source hashes unchanged, report SHA256 `6549f7a8939e2bf442d2b6dc01d38e6ce8ba4f69cd0d774136aff270a5aafb21`. Package SHA256 `870d8e4e82ceafdac3987be4a0eac564e0bfe1e744fcc4ff11de237d928c5ab9`, ZIP integrity checked. No live Docker/DB/F access; synthetic inputs do not establish actual runtime or historical configuration equality. Candidate source package delivered separately; not yet saved/verified on owner E drive or committed to GitHub checkpoint. Registry adapter is specific to the current blocked PRECHECK-02 schema; live capture and full container/volume/image guards separate. No new operational baseline approved. CJ-LL-015/018 remain OPEN; historical hash comparison NOT_TESTED; D3 local offline recheck pending.
 
+- **2026-12-01 D3.3 Windows offline retest:** Owner-reported Windows D3.3 run 20261201_221910_fe929d7d at main efc7c96352bd13a96c4415dcff065e9113a0a9fc; standard1.6/LL3.17/registry1.45. Tracked clean before fast-forward, local/remote main matched; three source SHA256 matched registered candidate, saved launcher py -3 -B Testing/Scripts/CJ_Network_Validator_v1.0/run_offline.py, Python3.13.15, child exit0, 30/30 PASS, 0 failures/errors/skips, sources_unchanged True. FINAL_RESULTS.json SHA256 714fd7a2f35e1deb1082d57b2b3d47c5b78e7381c1653eb03ce48e408c8fd612; inner report SHA256 beba244f734093d71ed7444019a56fa3a686275daeabdbe69456b0bd060e56b2. Owner console evidence; local report bytes not independently inspected. No Docker commands/DB writes/F access, new baseline not approved, historical hash NOT_TESTED, V1_NO_GO. New method is validated only on synthetic fixtures across two platforms. CJ-LL-015/018 remain OPEN; no current runtime data, historical equality or source DB consistency verified. Next prepare and offline-test a separately saved read-only capture runner and full resource guards; actual live capture and fresh baseline approval are separate gates.
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -480,6 +482,8 @@
 - **Diagnosis:** Candidate source was separately delivered in ZIP, not in main. Assistant independently reopened the delivered ZIP in its isolated environment: 16 entries, registered archive SHA256 870d8e4e82ceafdac3987be4a0eac564e0bfe1e744fcc4ff11de237d928c5ab9 matches; all three expected paths present. Whether local ZIP is downloaded, extracted or nested one level too deep is UNKNOWN, not a confirmed cause. Related file-acquisition prevention CJ-LL-019; distinct delivery-path issue.
 - **Correction plan:** verify the actual downloaded archive hash against registry, extract to designated E-drive project root without overwriting existing files or following unexpected links, preserve original archive, verify source paths and all three registered SHA256 values, and only then run the saved offline launcher. Reuse exact existing candidate, no new algorithm or pin; do not run the launcher until prerequisites pass. Local test and provenance/retest pending. Keep GitHub source checkpoint pending review. No Docker/DB/F access, no new baseline promotion. OPEN.
 
+- **2026-12-01 actual D3.3 retest:** Owner-reported Windows D3.3 run 20261201_221910_fe929d7d at main efc7c96352bd13a96c4415dcff065e9113a0a9fc; standard1.6/LL3.17/registry1.45. Tracked clean before fast-forward, local/remote main matched; three source SHA256 matched registered candidate, saved launcher py -3 -B Testing/Scripts/CJ_Network_Validator_v1.0/run_offline.py, Python3.13.15, child exit0, 30/30 PASS, 0 failures/errors/skips, sources_unchanged True. FINAL_RESULTS.json SHA256 714fd7a2f35e1deb1082d57b2b3d47c5b78e7381c1653eb03ce48e408c8fd612; inner report SHA256 beba244f734093d71ed7444019a56fa3a686275daeabdbe69456b0bd060e56b2. Owner console evidence; local report bytes not independently inspected. No Docker commands/DB writes/F access, new baseline not approved, historical hash NOT_TESTED, V1_NO_GO. Earlier file list showed four expected files at designated directory. File placement corrected and three source byte fingerprints verified, so CJ-LL-029 RESOLVED_SCOPED. Exact initial download/extraction cause remains UNKNOWN; actual downloaded archive hash and all other archive entries were not independently checked locally. Preserve original PathNotFound evidence. Source checkpoint and recovery verification pending.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -562,3 +566,4 @@
 | 2026-12-01 | 3.15 | Record negative PSReadLine discovery under 015 and assistant instruction ambiguity 028; propose new offline-tested method subject to owner review. No runtime pin changes. |
 | 2026-12-01 | 3.16 | Record owner approval, v1.6 and actual synthetic CJ-NET-CANON-1 tests 30/30 twice; local offline verification and runtime review pending; no operational pin change. |
 | 2026-12-01 | 3.17 | Record CJ-LL-029 local candidate source PathNotFound; original ZIP layout/hash verified in isolation, local placement and retest pending. |
+| 2026-12-01 | 3.18 | Windows offline candidate 30/30 PASS; 029 RESOLVED_SCOPED, 015/018 OPEN; live capture, checkpoint and baseline approval pending. |
