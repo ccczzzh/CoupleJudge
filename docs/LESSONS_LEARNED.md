@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.32  
+**Version:** 3.33  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -82,7 +82,7 @@
 
 | [CJ-LL-032](#cj-ll-032) | 2026-12-01 | Assistant metadata precheck mistyped registry blob | RESOLVED_SCOPED — corrected expected value after readback |
 
-| [CJ-LL-033](#cj-ll-033) | 2026-12-01 | D4-C documentation sync interrupted by tool-call limit | OPEN — readback confirmed two writes; TODO completion pending |
+| [CJ-LL-033](#cj-ll-033) | 2026-12-01 | D4-C documentation sync interrupted by tool-call limit | RESOLVED_SCOPED — missing TODO write and readback PASS |
 
 ## 3. Detailed records / 详细记录
 
@@ -541,6 +541,8 @@
 - **Observed:** after fixed D4-C checkpoint readback 11/11 and verified LL3.31 commit dc0a1c17f118d9c93f2a43f29c845d773a27ba9d, Registry1.57 commit 878e9ad166746b5903df8d0f65c4221c8fab69ad, tool returned "Code Mode exceeded the maximum number of tool calls" before confirmed TODO write. D4-C actual test run 20261201_231301_226ef6fc unaffected. No runtime or database commands.
 - **Diagnostic:** separate readback confirmed LL3.31 blob 4acd8c0d8e397b6c126a49aa8d3750d9adfe92b7, registry1.57 blob 09b950be2921287e01b0e3c37e16fdab5470e096 (269 records), TODO still original e0d58c7f164d70f25b25a6057cadaf1d8c6bea53. This is assistant orchestration call limit, not GitHub content conflict. Preserve verified writes, split future verification and document updates into bounded calls; retry only missing TODO with refreshed preconditions, independently read back. OPEN pending sync completion. No operational approval.
 
+- **Actual reconciliation:** separate bounded update succeeded for missing TODO at commit b85fbd9d9a77c875db324a1f21bf72bfc807a027, blob a9b55983778d6bc437d16aa27947fcb7da691c50, exact readback PASS; verified registry1.57 unchanged, original successful source and document writes retained. No replay of completed writes or runtime work. RESOLVED_SCOPED for documentation synchronization only. Prevention: limit verification batches, check confirmed results after interruption and resume only missing operations.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -638,3 +640,4 @@
 | 2026-12-01 | 3.30 | D4-B comparator 45/45 synthetic PASS, seven source/manifest blob readbacks PASS; four configuration/mapping gates unverified, local/transport/full regression pending. |
 | 2026-12-01 | 3.31 | D4-C selected normalized config checks 72/72 synthetic PASS, 11 inherited/new blobs match; full configuration and mapping evidence remains blocked. |
 | 2026-12-01 | 3.32 | Record 033 tool-call limit and confirmed partial documentation sync, TODO reconciliation pending. |
+| 2026-12-01 | 3.33 | Close 033 scoped after successful TODO reconciliation and independent readback. |
