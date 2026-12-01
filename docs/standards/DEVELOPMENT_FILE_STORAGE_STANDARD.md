@@ -1,8 +1,8 @@
 # CoupleJudge — Development File Storage Standard
 
 **Standard ID:** CJ-STD-001  
-**Version:** 1.4  
-**Effective date:** 2026-11-30  
+**Version:** 1.5  
+**Effective date:** 2026-12-01  
 **Status:** Active  
 **Scope:** All CoupleJudge / BTWN development, testing, security review and release-preparation work, including B4, B5 and subsequent stages.
 
@@ -93,15 +93,14 @@ This standard defines the required workflow. It does not itself create local dir
 
 ## 7. Mandatory daily closeout / 每日开发结束强制交接
 
-Effective 2026-11-28, as confirmed by the project owner, every development day MUST complete and record the following five items before marking daily closeout complete. This is a development workflow requirement, not an automatic scheduled service and not release authorization.
+Effective 2026-12-01, as confirmed by the project owner, every development day MUST complete and record the following four items before marking daily closeout complete. This is a development workflow requirement, not an automatic scheduled service and not release authorization.
 
 | No. | Required action | Acceptance evidence |
 | --- | --- | --- |
 | 1 | 更新主 TODOLIST | 当日完成/失败/待办、实际验收范围、未关闭风险及下一步；核对 main 回读内容和 commit |
 | 2 | 生成 Daily Handover | 日期、阶段、实际结果、重要文件/证据索引、精确恢复入口、下一条命令及必要环境条件；提交并回读，保留旧交接 |
 | 3 | 将通过审核的新增开发源码和脚本保存到 GitHub 独立 checkpoint 分支 | 本地增量清单、逐文件内容审阅、秘密及隐私检查、明确排除清单、分支/commit、远端内容核验；未审核项不得上传 |
-| 4 | 对本地开发目录、测试证据及必要数据库备份进行独立本地不加密备份 | 确认独立于源 E 盘的 F: 目标、备份范围、时间、清单、数据库一致性/备份方法和结果；记录未加密风险 |
-| 5 | 核对文件清单及 SHA256，确保能够恢复 | 源与备份恢复副本清单/大小/SHA256 一致，远端 checkpoint 复核，隔离恢复验证结果；未验证项及原因明确记录 |
+| 4 | Verify E-drive assets and GitHub checkpoint recovery | Reviewed file inventory, size and SHA256 verification, remote commit and isolated restore results; local-only assets and recovery limitations explicitly recorded |
 
 ### 7.1 Git checkpoint safety
 
@@ -110,24 +109,31 @@ Effective 2026-11-28, as confirmed by the project owner, every development day M
 - Commit only reviewed source, reproducible scripts, approved documents and redacted indexes. Inspect staged content, including binary/archive exclusions. Never upload credentials, raw user data, private logs, database dumps, unreviewed ZIP files, or backups to GitHub. A private repository is not a substitute for encryption or review.
 - Verify remote branch head, intended file list and content fingerprints after push. If review or push is incomplete, record it as PENDING or FAIL, not PASS. If there are no eligible changes, record verified NO_CHANGE with the prior checkpoint reference and reasons.
 
-### 7.2 Independent local backup and recovery
+### 7.2 E-drive storage and GitHub recovery
 
-- Back up required Development, Testing, local documentation, source/patch/script dependencies, pinned evidence and necessary consistent database backups. Identify any critical files outside the project root (including Downloads), and copy rather than move active files until verification.
-- Use the owner-approved independent USB physical disk F:, root `F:\CoupleJudge_Backups`, verifying disk identity and free space before each run. A second folder on the same physical source disk is not independent. Use unique date/run directories; no automatic deletion or overwrites.
-- The owner explicitly selected ALL_UNENCRYPTED for local development backups on 2026-11-28, superseding the earlier encryption decision. No archive password is required, including for local test database backups. Anyone with access to the disk may read sensitive files. Keep F: physically secure and disconnected when not in use; no public sharing or cloud upload. Minimize secrets and real personal data in test environments; never store secrets in a Git checkpoint. This local development choice does not waive production, legal, or third-party data protection requirements.
-- Database backup MUST use an appropriate consistent backup mechanism for the actual isolated database and preserve relevant schema/version metadata; copying live database files without a verified consistency mechanism is not sufficient. Do not access production or alter the frozen test database. Verify any restore using a separate isolated location/database, never overwrite the current live test stack.
-- Keep a protected file manifest with relative paths, size and SHA256, included/excluded items and errors, archive hash, and source-to-restored file verification. Record the database restore/check result separately. Validate archive integrity (if an archive is used) and restoration of the required artifacts; password/decryption checks are N/A for unencrypted backups. Hash equality alone does not establish database consistency or complete restorability. Do not claim recovery PASS if restore was not performed.
-- Retain prior backups and failed reports until the owner approves retention/cleanup. No destructive cleanup is implicit in daily closeout.
+- The owner-approved storage policy effective 2026-12-01 uses the canonical E-drive project root and GitHub only. Mandatory F-drive daily backups are discontinued.
+- Existing F-drive backups remain historical evidence. Do not delete, overwrite or modify them.
+- Preserve required development assets, test evidence, documentation, dependencies, local snapshots and consistent database backups in their designated E-drive directories.
+- Preserve important pre-change snapshots and unique revisions. Copy and verify recovered files before any separately authorized cleanup.
+- Upload only reviewed source, reproducible scripts, approved documentation and redacted indexes to GitHub. All existing confidentiality and checkpoint rules in section 7.1 remain mandatory.
+- Never upload credentials, private keys, database dumps, raw user data, private logs or unreviewed archives.
+- Record relative paths, sizes, SHA256 fingerprints, exclusions and verification errors for approved checkpoint assets.
+- Verify remote checkpoint commit, file contents and actual recovery into an isolated E-drive directory. Do not overwrite the active working tree.
+- Local-only assets are not independently protected against E-drive failure. Record this limitation explicitly.
+- Consistent database backups and isolated database recovery remain mandatory before relevant risky operations, especially stopping volatile databases. Store these locally on E. Do not copy live database files without a verified consistency mechanism.
+- GitHub source recovery does not constitute database recovery or runtime acceptance.
+- Retain historical evidence and failed reports. No destructive cleanup is authorized.
+
 
 ### 7.3 Daily status and recovery record
 
-Each daily handover must identify the five items individually as PASS, PENDING, FAIL or justified NO_CHANGE/N/A (only where genuinely applicable), with evidence references and next action. Daily closeout is COMPLETE only if all five required actions have verified results or a justified non-applicability; a normal shutdown may still occur with a recorded INCOMPLETE closeout. Do not label unexecuted work PASS. Record the checkpoint commit and protected backup/manifest references without exposing private paths/keys where inappropriate. The next session starts by checking the current main TODO, latest handover, active standards, latest Lessons Learned register (§9) and baseline registry (§10), then addresses outstanding backup risks before further business mutations as applicable. Item 1 must also verify that all failures and repair/retest evidence for the day are reflected in the register; an incomplete register means item 1 is not PASS.
+Each daily handover must identify the four items individually as PASS, PENDING, FAIL or justified NO_CHANGE/N/A (only where genuinely applicable), with evidence references and next action. Daily closeout is COMPLETE only if all four required actions have verified results or a justified non-applicability; a normal shutdown may still occur with a recorded INCOMPLETE closeout. Do not label unexecuted work PASS. Record the checkpoint commit and local snapshot/manifest and remote recovery references without exposing private paths/keys where inappropriate. The next session starts by checking the current main TODO, latest handover, active standards, latest Lessons Learned register (§9) and baseline registry (§10), then addresses outstanding backup risks before further business mutations as applicable. Item 1 must also verify that all failures and repair/retest evidence for the day are reflected in the register; an incomplete register means item 1 is not PASS.
 
 Initial adoption: 2026-11-27 TODO/handover exist, but checkpoint and verified independent backup were not completed. On 2026-11-28 the old B5 tmpfs database was confirmed reinitialized with no business tables; no verified old backup was found in the scanned scope. Preserve historical evidence, complete RECOVERY-R0 asset protection, and separately approve a new persistent test epoch if no valid old backup is found. A volatile database requires a consistent backup and verified recovery BEFORE stopping it. Do not infer persistence from container ID or health. No backup or checkpoint is implied by this standard update.
 
 ## 8. Change control / 版本管理
 
-Changes to directory conventions, retention rules, or allowed exceptions MUST be documented in a new revision of this standard and committed to GitHub. Until superseded, version 1.4 is the default for all future CoupleJudge development scripts and test instructions.
+Changes to directory conventions, retention rules, or allowed exceptions MUST be documented in a new revision of this standard and committed to GitHub. Until superseded, version 1.5 is the default for all future CoupleJudge development scripts and test instructions.
 
 | Version | Date | Change |
 | --- | --- | --- |
@@ -136,6 +142,7 @@ Changes to directory conventions, retention rules, or allowed exceptions MUST be
 | 1.2 | 2026-11-28 | Owner-selected unencrypted local development backups on independent F: USB disk; retain integrity, recovery and Git confidentiality gates; clarify volatile DB pre-stop protection. [Original revision](archive/DEVELOPMENT_FILE_STORAGE_STANDARD_v1.2.md) |
 | 1.3 | 2026-11-30 | Owner-mandated pre-development Lessons Learned review and immediate error recording, repair/retest update, verification and daily reconciliation (§9); existing five-item closeout preserved. [Original revision](archive/DEVELOPMENT_FILE_STORAGE_STANDARD_v1.3.md) |
 | 1.4 | 2026-11-30 | Mandatory canonical baseline registry lookup, update, retirement and evidence-based verification (§10). |
+| 1.5 | 2026-12-01 | Owner-approved E-drive and GitHub storage policy; discontinue mandatory F-drive backups; four-item daily closeout; preserve checkpoint, SHA256, recovery, confidentiality, Lessons Learned and baseline gates. |
 
 ## 9. Mandatory Lessons Learned gates / 强制经验复用与报错闭环
 
@@ -169,7 +176,7 @@ Every development instruction or result should expose the applicable gate state 
 | LL_ERROR_RECORD | UPDATED / NO_NEW_ERROR / PENDING_SYNC, issue ID(s), actual report and remote commit if updated |
 | LL_RETEST | PASS_SCOPED / FAIL / NOT_REPRODUCED / NOT_EXECUTED as applicable, cause evidence, corrective action and residual risks |
 
-At daily closeout reconcile every reported failure and repair against the register, master TODO and daily handover as part of existing item 1 (no silent change to the five-item requirement). The register is a living project knowledge base and does not replace raw local test evidence. Compliance is checked per task; no scheduled background process or automatic enforcement is implied.
+At daily closeout reconcile every reported failure and repair against the register, master TODO and daily handover as part of existing item 1 (no silent change to the four-item requirement). The register is a living project knowledge base and does not replace raw local test evidence. Compliance is checked per task; no scheduled background process or automatic enforcement is implied.
 
 ## 10. Mandatory Baseline Registry / 强制基线信息集中管理
 
@@ -185,7 +192,7 @@ Effective 2026-11-30, explicitly required by the owner. Canonical machine-readab
 
 - As soon as a new relevant reference is obtained or a registered value changes, record it with stable key, type, object/path (where established), source evidence/run/date/commit, status and verification scope. Do this before the next dependent normal development step. When a change is merely observed, mark it OBSERVED_UNAPPROVED; when an approved operational pin changes, require evidence of identity, applicable authorization and an explicit transition. A new hash for a distinct artifact/version is not automatically a replacement for an immutable historical report.
 - When an existing value is no longer required or is superseded, remove it from the active lookup by status/active-key transition; retain its prior value, date, source, reason and successor in the registry history or exact archived prior revision. Do not destroy old evidence or silently overwrite an earlier baseline. Keep current and historical values distinguishable. Update dependent scripts/references deliberately and revalidate. Do not publish passwords, tokens, authentication verifiers, private keys, raw DB contents, private logs, personal IDs or secrets disguised as hashes. A private repo does not waive confidentiality review.
-- Version the registry, update counts, review the exact change, publish through the approved main documentation workflow (non-force), verify remote commit and content, and synchronize TODO/Lessons Learned if the change relates to a failure, correction or gate. If sync fails, record PENDING_SYNC; block dependent normal implementation. Daily closeout item 1 also reconciles new, changed and retired references; existing five-item closeout is preserved. No scheduled or automatic enforcement is implied.
+- Version the registry, update counts, review the exact change, publish through the approved main documentation workflow (non-force), verify remote commit and content, and synchronize TODO/Lessons Learned if the change relates to a failure, correction or gate. If sync fails, record PENDING_SYNC; block dependent normal implementation. Daily closeout item 1 also reconciles new, changed and retired references; the four-item closeout in section 7 applies. No scheduled or automatic enforcement is implied.
 
 ### 10.3 Required run/report evidence
 
