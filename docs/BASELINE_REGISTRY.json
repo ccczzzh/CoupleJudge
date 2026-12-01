@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.35",
+  "version": "1.36",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,13 +30,13 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 133,
+    "distinct_64_hex_values": 137,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 18,
+      "REPORT_SHA256": 19,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 43,
+      "MANIFEST_SHA256": 46,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 10,
       "CONTAINER_ID": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 9,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 113,
-    "total_records": 165,
+    "file_sha256_count": 117,
+    "total_records": 169,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2427,6 +2427,42 @@
       "note": "Published at 2271dc4d705f5fb8cea28c9d83abd0b8e78f5e06. JSON SHA256 21977954110007aee5945677bbae101ec3aacf5b1690713560fe1138373279e2. 26 duplicates reference 15 of 53 directly archived files; actual isolated restore owner-reported. Cumulative 2263 verified, 2247 indexed, 16 earlier local mapping holds; 699 remaining.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH15_LOCAL_RETENTION_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "93d32d8224eda577bdf6b7c5a1d2d886b51d78490bf1e344afc0bbf04eb7afd4",
+      "object": "CoupleJudge_Recovery_Verification/Batch15_Local_Retention_20261201_194510_5f653300/LOCAL_RETENTION_VERIFICATION.csv",
+      "note": "Owner reports 697/697 frozen ordinary files (612 prior hashes and 85 newly hashed), 18 registered additional evidence files, 715/715 same-E-drive snapshot and isolated byte restore; 131620400 bytes. No independent physical disk protection or database recovery.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH15_NESTED_REPOSITORY_HOLDS": {
+      "type": "MANIFEST_SHA256",
+      "value": "3c25782998bce997f34cc8a09582ee4fb825e451fbab3e73bcc64fcfe59986f8",
+      "object": "CoupleJudge_Recovery_Verification/Batch15_Local_Retention_20261201_194510_5f653300/NESTED_REPOSITORY_HOLDS.csv",
+      "note": "Two directories with Git markers accounted for; contents not traversed, verified or backed up in Batch15. Further read-only local inspection and separately bounded retention needed.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH15_NEW_UNREGISTERED_ENTRIES": {
+      "type": "MANIFEST_SHA256",
+      "value": "04681a7e62b49956da8c15519f06a860c7c8b9dc8f478857974cf860d5f88363",
+      "object": "CoupleJudge_Recovery_Verification/Batch15_Local_Retention_20261201_194510_5f653300/NEW_UNREGISTERED_ENTRIES.csv",
+      "note": "Owner reports zero unknown new entries in the post-frozen untracked inventory scan; 18 registered evidence files verified locally.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH15_SAFE_SUMMARY": {
+      "type": "REPORT_SHA256",
+      "value": "229f2fb7bf048d5fa927d8fca0c19997d7e4288ed9f6ac9acf3f1ae991cff34a",
+      "object": "CoupleJudge_Recovery_Verification/Batch15_Local_Retention_20261201_194510_5f653300/SAFE_SUMMARY.json",
+      "note": "Owner reports eight checkpoint heads, four recovery indexes, 699/699 remaining entries accounted, 715 local file snapshots/restores PASS_SCOPED. Frozen ordinary files 2960/2960 byte recovery across remote and local scopes; two nested directories pending; 16 sensitive mappings retained locally. Database NOT_TESTED; daily INCOMPLETE.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
     }
   },
   "network_baseline": {
@@ -2782,6 +2818,13 @@
       "change": "Register Batch14 remote duplicate map (165 records). Uploaded restore/evidence CSVs independently verified, 26 mapping metadata rows published and exactly read back; cumulative 2263 restored, 2247 indexed, 16 local sensitive mappings and 699 pending entries. Runtime pins unchanged.",
       "prior_registry_blob": "004e34dcd2a8e0b85ab3781d15a0aa2bcdd48d3d",
       "prior_main_commit": "2271dc4d705f5fb8cea28c9d83abd0b8e78f5e06"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.36",
+      "change": "Register Batch15 local retention and isolated byte recovery evidence (169 records). 697 frozen ordinary files and 18 new evidence files verified in same-E-drive snapshots/restores; two nested directories remain uninspected; no database recovery or independent disk protection. Runtime pins unchanged.",
+      "prior_registry_blob": "15e423819bdfede63a0b73472536685df4914ddb",
+      "prior_main_commit": "6d6d400f428f5e1210c16066c385c33d10b7663d"
     }
   ],
   "diagnostic_image_inventory": {
