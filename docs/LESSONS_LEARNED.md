@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.9  
+**Version:** 3.10  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -70,7 +70,7 @@
 
 | [CJ-LL-026](#cj-ll-026) | 2026-12-01 | Batch09 untracked non-regular filesystem entry | RESOLVED_SCOPED |
 
-| [CJ-LL-027](#cj-ll-027) | 2026-12-01 | FINAL ASSET GATE Docker read-only inspect failure | OPEN |
+| [CJ-LL-027](#cj-ll-027) | 2026-12-01 | FINAL ASSET GATE Docker read-only inspect failure | NOT_REPRODUCED — D1 read-only fields PASS; original cause unknown |
 
 ## 3. Detailed records / 详细记录
 
@@ -443,7 +443,11 @@
 - Impact: final combined acceptance incomplete; prior independently tested frozen asset byte recovery remains valid within its scope. Database resource identity/state and consistency/restore not established by this run. No Docker mutation or source-volume content access authorized; the script contains read-only queries only.
 - Next diagnostic: verify current main/registry and local CLI context endpoint without starting Docker; query server availability and classify native exit/stderr locally; only if server responds, independently query exact registered source ID and individual safe fields/mount metadata. Preserve command labels, exit codes, redacted error classifications, and local-only stderr evidence; never expose Env, credentials, raw inspect or volume contents. Stop on absent/mismatched identities, active consumers or unavailable daemon; no automatic restart, reset, creation, or baseline promotion.
 - Proposed design correction: keep file-asset evidence acceptance separate from Docker metadata diagnostics, because CJ-STD-001 v1.5 §7.2 requires consistent database backup/restore before relevant risky operations, not as a substitute for daily file recovery. Preserve the failed combined run and actual database risk gate. Any independent file gate retry must verify its full scope; no unconditional PASS or change of safety criteria.
-- Status: OPEN. Diagnostic, correction and actual retest pending.
+- Initial status: OPEN. Diagnostic, correction and actual retest pending.
+- Owner-reported D1 actual diagnostic (2026-12-01; main e1b03679ffcf13f2352e0eaff9f9cb73dd9b68ff): CLI, CONTEXT, SERVER, SOURCE_ID, SOURCE_IMAGE, SOURCE_STATE, SOURCE_MOUNTS, SOURCE_VOLUME, ACTIVE_CONSUMERS all exit 0 (9/9). Source identity, volume binding and volume metadata PASS; source exited; zero active consumers. Database resource gate SOURCE_STOPPED_NO_ACTIVE_CONSUMER. Evidence: CoupleJudge_Recovery_Verification/FINAL_GATE_D1_20261201_200216_acee41f8/DIAGNOSTIC_SUMMARY.json, SHA256 1a963f22c65844b0792fe252924e4f37190f52824b77116ddc01e2d3a0a0498e (owner-reported; local file not independently inspected). No mutations, source-volume content reads or F access reported.
+- Confirmed correction at diagnostic scope: individual read-only queries with command labels and actual exit code plus separate local stderr evidence/hash all passed. Original compound command was not identically rerun; original error did not recur in D1, exact native failure/root cause unknown. Do not claim daemon was down, template was invalid, or root cause fixed.
+- Next correction: independent asset-only final gate with full pinned evidence coverage and explicit retention exclusions; D1 is separate metadata evidence, not proof of consistency, a physical database backup or recovery. No source start/read/write, container creation/removal, installation/pull or runtime pin promotion authorized.
+- Current status: NOT_REPRODUCED (original cause remains open); D1 diagnostic PASS_SCOPED; final asset-only retry pending. Prior failed combined run preserved.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -519,3 +523,4 @@
 | 2026-12-01 | 3.7 | CJ-LL-026 D1 reports two directory entries with Git markers; prepare explicit metadata-only holds and full inventory retry. |
 | 2026-12-01 | 3.8 | CJ-LL-026 R2 complete actual inventory PASS_SCOPED; two directory holds accounted for, original failure preserved. |
 | 2026-12-01 | 3.9 | Record CJ-LL-027 FINAL ASSET GATE Docker inspect failure before retry; native exit/stderr omitted, root cause unknown; separate read-only diagnosis and file acceptance retest pending. |
+| 2026-12-01 | 3.10 | CJ-LL-027 D1 actual nine individual queries exit0, source exited and zero active consumers; original failure NOT_REPRODUCED, cause unknown; independent asset gate retry pending. |
