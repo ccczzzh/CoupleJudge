@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.24",
+  "version": "1.25",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,13 +30,13 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 110,
+    "distinct_64_hex_values": 114,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 14,
+      "REPORT_SHA256": 15,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 25,
+      "MANIFEST_SHA256": 28,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 8,
       "CONTAINER_ID": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 7,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 89,
-    "total_records": 134,
+    "file_sha256_count": 93,
+    "total_records": 138,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2148,6 +2148,42 @@
       "source_refs": [],
       "verification": "GITHUB_EXACT_CONTENT_READBACK; uploaded CSV hash, three branch heads and 13 canonical paths verified",
       "note": "Cumulative 13 duplicate paths, six retested and seven new; owner-reported 13/13 actual raw-byte restore. Historical Batch06 six-row index preserved. 108 distinct contents, 121 verified original paths."
+    },
+    "ASSET_CHECKPOINT_BATCH09_D1_DIAGNOSTIC": {
+      "type": "MANIFEST_SHA256",
+      "value": "47a2859af0a0be3d55e95e8f4d40d276aae4fc89e6a502979d2e4bb45584b569",
+      "object": "Documentation/Archive/Batch09_D1_20261201_185419_1dabdda6/NON_REGULAR_ENTRY_DIAGNOSTIC.csv",
+      "note": "Owner reports two directory entries with .git markers; R2 diagnostic SHA256 and identities verified locally. CJ-LL-026.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH09_R2_INVENTORY": {
+      "type": "MANIFEST_SHA256",
+      "value": "60dd55b854ca461039f7e58bcb065aef9b40eb3c71bb16e90f2e2638c387f277",
+      "object": "Documentation/Archive/Batch09_R2_20261201_185656_ede074a5/OTHER_ASSET_INVENTORY.csv",
+      "note": "2725 other entries, 2638 hashed, 87 metadata-only; 1898 main matches and 52 checkpoint matches, not independently restored. Two nested directory holds. Content and upload approvals pending.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH09_R2_DUPLICATE_CANDIDATES": {
+      "type": "MANIFEST_SHA256",
+      "value": "530150d38245ba63c6adee6ea8b639f2e25d83b74df5b4544c5744d1df4578a2",
+      "object": "Documentation/Archive/Batch09_R2_20261201_185656_ede074a5/LOCAL_DUPLICATE_CANDIDATES.csv",
+      "note": "Owner reports 312 duplicate groups and 1776 additional paths among 2638 hashed paths; 862 distinct contents. Overlaps remote content-match categories; do not sum them.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH09_R2_SAFE_SUMMARY": {
+      "type": "REPORT_SHA256",
+      "value": "43e111d404ee02dd4ccf221deaeebcb526bc4ceb7a4ebddaf3fe93cdfd2bf402",
+      "object": "Documentation/Archive/Batch09_R2_20261201_185656_ede074a5/SAFE_SUMMARY.json",
+      "note": "Owner reports corrected inventory PASS_SCOPED, 2962 untracked entries, 2960 regular files, 2 nested directory holds, 237 priority paths present. 41 registered review evidence entries. Historical exact path set not reconstructed.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
     }
   },
   "network_baseline": {
@@ -2426,6 +2462,13 @@
       "change": "Register cumulative 13-row remote duplicate index (134 records), preserve historical Batch06 index. No new source checkpoint or runtime changes.",
       "prior_registry_blob": "12c3eeb598531676211aefb4a43976d2a3596ab2",
       "prior_main_commit": "511336419851a15fbac55100bae806cdd7f5c1be"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.25",
+      "change": "Register Batch09 D1 and R2 inventory/duplicate/summary evidence (138 records); CJ-LL-026 scoped actual retest passed. No new remote asset or path restore acceptance. Runtime pins unchanged.",
+      "prior_registry_blob": "71383d208de430ec890432eba1f8aa28c76772ee",
+      "prior_main_commit": "fa9cb489a1a6ca0737f8935f5ab9ae28f622e902"
     }
   ],
   "diagnostic_image_inventory": {
