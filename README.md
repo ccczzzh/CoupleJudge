@@ -173,6 +173,9 @@ npm.cmd run dev:weapp
 
 ## 7. 文档、开发规范与历史归档
 
+- **[BTWN 文档总索引](./docs/INDEX.md)**：产品范围、V1.0 发行门禁、开发规范、技术资料与历史归档的统一导航。
+- [整个程序范围政策](./docs/product/BTWN_PROGRAM_SCOPE_POLICY.md) · [V1.0 发行范围与 GO/NO-GO 清单](./docs/product/BTWN_V1_0_RELEASE_SCOPE.md)。
+
 - [Lessons Learned 报错与经验台账](./docs/LESSONS_LEARNED.md)：每次报错及时登记，修复后补根因、修复方式、实际复测证据及预防措施。 
 
 - [主 TODOLIST](./TODOLIST.md) · [最新 Handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md) · [GO/NO-GO 矩阵](./docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md) · [持久化 MySQL 设计 v1.1](./docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md)。
