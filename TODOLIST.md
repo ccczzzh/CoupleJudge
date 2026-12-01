@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-12-01（Europe/London），PRECHECK-02-D1 确认默认bridge替换 / CJ-LL-015 OPEN，LL v3.13、Registry v1.42；正常实施暂停，待历史配置指纹复核。此前日终：FINAL ASSET GATE R2 PASS_SCOPED，冻结资产2962/2962恢复证据通过；四项日终资产验收PASS，DAILY_CLOSEOUT COMPLETE（限定范围），最终本地同步待验。CJ-STD-001 v1.5、LL v3.11、Registry v1.40；数据库恢复未执行，A-R3-P2离线准备，V1_NO_GO。
+更新：2026-12-01（Europe/London），PRECHECK-02-D1 确认默认bridge替换 / CJ-LL-015 OPEN，LL v3.14、Registry v1.43；正常实施暂停，待找回历史原始Canonical-Json代码及配置指纹复核。此前日终：FINAL ASSET GATE R2 PASS_SCOPED，冻结资产2962/2962恢复证据通过；四项日终资产验收PASS，DAILY_CLOSEOUT COMPLETE（限定范围），最终本地同步待验。CJ-STD-001 v1.5、LL v3.11、Registry v1.40；数据库恢复未执行，A-R3-P2离线准备，V1_NO_GO。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -217,6 +217,8 @@
 - CJ-LL-015 追加复发（LL v3.12），Registry v1.41 暂停网络基线执行用途、保留原批准ID供诊断；新ID未获取且未批准，底层原因未知。下一步仅同步本次文档并只读核对网络双清单、ID增减、名称及配置/成员、最终稳定性；任何差异先记录审核，不启动/创建/删除容器、不访问源卷内容、不安装/拉取。A-R3-P2 正常实施暂停，V1_NO_GO，数据库恢复 NOT_TESTED。
 
 - PRECHECK-02-D1 owner实测 DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED，run `20261201_202458_c95fc152`，旧报告SHA及Git同步PASS，双清单10/10、第四代bridge移除1项、第五代候选增加1项、其余九ID不变、default flag true、所有成员0、末次ID稳定。历史配置hash NOT_TESTED，根因UNKNOWN，未授权新基线。LL3.13、registry1.42登记报告及候选ID；现有批准集合仅用于诊断。下一步找回D4-R3-R2原Canonical-Json函数与配置投影（不得运行历史runner），核验历史指纹并只读比较，另行owner审核。数据库恢复未执行，V1_NO_GO。
+
+- PRECHECK-02-D2-PREP owner实测 DISCOVERY_COMPLETE_REVIEW_REQUIRED，run `20261201_202733_6ace122d`，Git及D1报告SHA PASS、9+3历史hash格式通过，2754目录/151 PS1/0候选/0扫描错误/1 reparse跳过。Registry1.43登记报告，LL3.14记录证据缺口；历史D4-R3-R2可能为11-30约22:40直接粘贴的PowerShell代码，尚未取得精确函数正文。下一步找回原Canonical-Json、Json-Hash、Network-View及依赖，静态审核并核对历史算法；不得执行旧runner或使用猜测算法声称历史指纹一致。候选bridge未批准，数据库恢复未测试，V1_NO_GO。
 
 ## 1. 当前状态与最短恢复路径
 
