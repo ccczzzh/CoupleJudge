@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.17",
+  "version": "1.18",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,15 +30,15 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 98,
+    "distinct_64_hex_values": 101,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
       "REPORT_SHA256": 12,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 17,
+      "MANIFEST_SHA256": 19,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 6,
+      "ARCHIVE_SHA256": 7,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 13,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 5,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 77,
-    "total_records": 116,
+    "file_sha256_count": 80,
+    "total_records": 119,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -1986,6 +1986,33 @@
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH06_REVIEW_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "39ce91508684ab3479b0772551e773f78e4e45757a0167ca5bfb2bd84e9ba8af",
+      "object": "Documentation/Archive/Batch06_Review_20261201_182259_174d1e57/BATCH06_MANIFEST.csv",
+      "note": "20 SOURCE_REVIEW candidates; owner reports 20/20 source SHA256 PASS. No new upload approved; local confidentiality review before sharing required.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH06_REVIEW_ZIP": {
+      "type": "ARCHIVE_SHA256",
+      "value": "23411f6dc479ea0d08e412bbee23a1093f22e3178ed42fa153bba5235ea62921",
+      "object": "Documentation/Archive/Batch06_Review_20261201_182259_174d1e57/BATCH06_REVIEW.zip",
+      "note": "Owner-reported byte verification PASS; local review package only, not approved for GitHub upload.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH06_DUPLICATE_RESTORE": {
+      "type": "MANIFEST_SHA256",
+      "value": "c92849f447630fc9e204b4b3f11f12c676d4289052aa0aec9a1c3d1a32fb7275",
+      "object": "CoupleJudge_Recovery_Verification/Batch06_Duplicates_20261201_182259_174d1e57/DUPLICATE_RESTORE_VERIFICATION.csv",
+      "note": "Owner reports two independent remote repositories fetched, six duplicate paths restored with exact SHA256, 6/6 PASS_SCOPED. 89 unique contents and 95 original paths verified recoverable. Mapping remains local; remote publication of reviewed mapping pending. Not database/full project recovery.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
     }
   },
   "network_baseline": {
@@ -2215,6 +2242,13 @@
       "change": "Register Batch05 local security triage queue, duplicate mapping candidates and summary (116 records). Owner reports 237/237 local hash verification and four checkpoint heads PASS; no new source upload or restore. Runtime pins unchanged.",
       "prior_registry_blob": "88d437153d811d010b63e2319abe9a4150761334",
       "prior_main_commit": "a3955c661d3afa73f7a7e21fe6fac99ea3a821e1"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.18",
+      "change": "Register Batch06 review manifest/package and duplicate restore evidence (119 records). Owner reports 20 candidates prepared, 6/6 duplicate paths restored, 95 original paths recoverable in tested scope, 89 unique contents. No new source upload; mapping remote protection pending. Runtime pins unchanged.",
+      "prior_registry_blob": "5cbd125adc8ac903b966c3573efb6bc740c41cdf",
+      "prior_main_commit": "54941cf928886e916d7c1a2fd17850a39f968874"
     }
   ],
   "diagnostic_image_inventory": {
