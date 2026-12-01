@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.18  
+**Version:** 3.19  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -296,6 +296,8 @@
 
 - **2026-12-01 D3.3 Windows offline retest:** Owner-reported Windows D3.3 run 20261201_221910_fe929d7d at main efc7c96352bd13a96c4415dcff065e9113a0a9fc; standard1.6/LL3.17/registry1.45. Tracked clean before fast-forward, local/remote main matched; three source SHA256 matched registered candidate, saved launcher py -3 -B Testing/Scripts/CJ_Network_Validator_v1.0/run_offline.py, Python3.13.15, child exit0, 30/30 PASS, 0 failures/errors/skips, sources_unchanged True. FINAL_RESULTS.json SHA256 714fd7a2f35e1deb1082d57b2b3d47c5b78e7381c1653eb03ce48e408c8fd612; inner report SHA256 beba244f734093d71ed7444019a56fa3a686275daeabdbe69456b0bd060e56b2. Owner console evidence; local report bytes not independently inspected. No Docker commands/DB writes/F access, new baseline not approved, historical hash NOT_TESTED, V1_NO_GO. New method is validated only on synthetic fixtures across two platforms. CJ-LL-015/018 remain OPEN; no current runtime data, historical equality or source DB consistency verified. Next prepare and offline-test a separately saved read-only capture runner and full resource guards; actual live capture and fresh baseline approval are separate gates.
 
+- **2026-12-01 D3.4-PREP offline collector:** owner agreed to continue preparation following Windows D3.3. Reviewed main `6dc77966f3eb778071d31ed36eccd5ea93056c38`, standard1.6/LL3.18/registry1.46. Reused exact CJ-NET-CANON-1 validator SHA256 (verified dependency). Saved separate Python collector, fixture tests and launcher before execution. CJ-LL-015 strict resource sets/no automatic bridge exception; 018 bounded local subprocesses and simulated timeout; 019/029 source acquisition and hash check; 020 strict array/schema checks; 021 registry contracts; 027 ordered argv/exit/stderr-presence/timeout/output hashes; 028 explicit offline execution boundary. Actual isolated Linux Python3.13.5 run `20261201_222333_1c959bae`, child exit0, 30/30 synthetic tests, no failures/errors/skips, source hashes unchanged. Valid fixture processes 66 inert argv responses (not actual Docker commands); exact 17 normalized synthetic historical rows, 5 distinct images, 10 networks, one volume, source mount, consumer exclusion and two endpoint resource snapshots; configuration, status and malformed response negative cases. FINAL_RESULTS SHA256 `d2bedb321139964e2421407453cea46cc1899f0e2d04266cc00b2a17a8f81ae7`, ZIP SHA256 `0c879501fb450df47f6986fe64f91cb66d4f6ceda8b932b9ff2eb1e912f3ea2f`, 12 entries, ZIP integrity checked. No live transport implemented, no Docker/DB/F operations. Real historical R1.1 report schema not available in inspected Batch10 map; do not invent it. Windows launcher prepares only hash-verified report shape (keys/types/counts; no record values); not full historical adapter or actual resource comparison. Local Windows branch, original report verification, historical helper full isolation/Cmd, live CLI format compatibility, historical hash equality, source checkpoint and recovery pending. Actual capture and approval separate. 015/018 remain OPEN; V1_NO_GO.
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -567,3 +569,4 @@
 | 2026-12-01 | 3.16 | Record owner approval, v1.6 and actual synthetic CJ-NET-CANON-1 tests 30/30 twice; local offline verification and runtime review pending; no operational pin change. |
 | 2026-12-01 | 3.17 | Record CJ-LL-029 local candidate source PathNotFound; original ZIP layout/hash verified in isolation, local placement and retest pending. |
 | 2026-12-01 | 3.18 | Windows offline candidate 30/30 PASS; 029 RESOLVED_SCOPED, 015/018 OPEN; live capture, checkpoint and baseline approval pending. |
+| 2026-12-01 | 3.19 | D3.4-PREP replay-only collector 30/30 synthetic PASS, source unchanged; Windows retest and historical report adapter pending; no live transport or network approval. |
