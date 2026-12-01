@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-12-01（Europe/London），PRECHECK-02-D1 确认默认bridge替换 / CJ-LL-015 OPEN，LL v3.20、Registry v1.47、CJ-STD-001 v1.6；D3.4-PREP采集器模拟30/30通过，本地源码缺失CJ-LL-029复发，Windows复验未执行，运行门禁保持阻塞。此前日终：FINAL ASSET GATE R2 PASS_SCOPED，冻结资产2962/2962恢复证据通过；四项日终资产验收PASS，DAILY_CLOSEOUT COMPLETE（限定范围），最终本地同步待验。CJ-STD-001 v1.5、LL v3.11、Registry v1.40；数据库恢复未执行，A-R3-P2离线准备，V1_NO_GO。
+更新：2026-12-01（Europe/London），PRECHECK-02-D1 确认默认bridge替换 / CJ-LL-015 OPEN，LL v3.22、Registry v1.48、CJ-STD-001 v1.6；采集器源码checkpoint远端4/4通过，本机恢复及Windows复验待做，CJ-LL-029 OPEN，运行门禁保持阻塞。此前日终：FINAL ASSET GATE R2 PASS_SCOPED，冻结资产2962/2962恢复证据通过；四项日终资产验收PASS，DAILY_CLOSEOUT COMPLETE（限定范围），最终本地同步待验。CJ-STD-001 v1.5、LL v3.11、Registry v1.40；数据库恢复未执行，A-R3-P2离线准备，V1_NO_GO。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -231,6 +231,8 @@
 - D3.4-PREP owner同意继续离线准备。独立CJ Docker Baseline Collector V1.0 replay-only（无live transport）复用原CJ-NET-CANON-1，隔离Linux run `20261201_222333_1c959bae` 实际30/30 PASS、source unchanged、exit0；正向66条模拟响应、严格17合成容器行/5镜像/10网/1卷、源挂载、无其他消费者及两端点稳定性；负向超时、退出码、格式、身份/状态/配置变化、未批准候选等。LL3.19及registry1.47登记10项源码/包/报告/fixture/审计指纹；ZIP 12项通过完整性。下一步将包放E盘、同步管理文档、核对源码hash后仅Windows离线复验，并对固定R1.1报告验证SHA、输出结构（不输出记录值）；真实历史17行适配器、CLI兼容、完整helper安全门禁、实际采集和新基线审批均待完成，禁止直接将合成结果当运行验收。原网络基线继续阻塞，015/018 OPEN；源码checkpoint及恢复待审核，V1_NO_GO。
 
 - D3.4-PREP owner同步main至 `9e6b903d3a125b1b7b26cb6f0ec0fa60c792a283` 后，collector启动器Get-FileHash PathNotFound、Python Errno 2；本机测试未执行，CJ-LL-029复发OPEN（LL3.20），registry1.47不变。原ZIP独立复核12项、archive SHA与registry一致、启动器路径确实存在；本机下载或解压状态未知。先校验下载ZIP、无覆盖放置至E、核对源码及依赖hash，再同步当前记录并离线运行。建议后续审核源码checkpoint交付减少手动解压错误。无新网络基线或Docker/DB授权。
+
+- D3.4-PREP第二次目录Get-ChildItem PathNotFound，LL3.21记录，未运行测试。纠正交付方式：原ZIP四份源码逐项审核并提交独立checkpoint `checkpoint/2026-12-01-docker-collector-v1-source`，commit `2151289ccf6b18702c0b0e2f3f5db7d9c1d79386`，4/4原始Git blob及远端回读一致；未合并main、未上传原始日志/备份/ZIP。LL3.22、registry1.48登记commit/branch/4 blobs，原SHA256不变。下一步从固定Git对象以原始字节无覆盖恢复E盘、核对Registry及依赖hash，再运行保存的离线启动器；029仍OPEN，本机复验、历史适配、真实采集及新基线审批未完成，V1_NO_GO。
 
 ## 1. 当前状态与最短恢复路径
 
