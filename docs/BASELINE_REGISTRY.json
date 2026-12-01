@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.43",
+  "version": "1.44",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -2704,6 +2704,15 @@
         "canonicalizer_source": "NOT_RECOVERED",
         "historical_config_hash_match": "NOT_TESTED",
         "approved": false
+      },
+      "history_discovery": {
+        "status": "NOT_FOUND",
+        "source": "OWNER_REPORTED_CONSOLE_ONLY",
+        "matches": 0,
+        "scope": "Current PSReadLine ConsoleHost_history.txt; not exhaustive",
+        "canonicalizer_source": "NOT_RECOVERED",
+        "historical_config_hash_match": "NOT_TESTED",
+        "next_proposal": "New versioned method and fresh baseline subject to explicit owner review; no runtime permission"
       }
     }
   },
@@ -3013,6 +3022,13 @@
       "change": "Register D2-PREP discovery report; no runtime pins changed, candidate bridge unapproved and historical config review blocked on exact canonicalizer source.",
       "prior_registry_blob": "c332233abad7688d93edc34fb678bc7fff59da14",
       "prior_main_commit": "8dc0a5b786226973ba8411df19d8f5482b90d631"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.44",
+      "change": "Record negative history search observation, no new file hash or runtime pin, bridge candidate remains blocked/unapproved.",
+      "prior_registry_blob": "87c7c1e4636346e2996a0661dd7ebea473a921a8",
+      "prior_main_commit": "1fd5e7797b683b8b9e787a44996ec5cd1417054f"
     }
   ],
   "diagnostic_image_inventory": {
