@@ -129,6 +129,13 @@
 - Baseline Registry v1.30（150 records）登记源码审核台账、候选清单及 ZIP 的 owner-reported SHA256；Lessons Learned v3.8 不变。40份候选须在 owner 本地确认适合分享后进行实际内容审核，再决定 checkpoint 范围；37份保留本地，关键词命中不等于已发现敏感值。
 - 冻结库存2962条目、2071条实际恢复、2055条远端索引、16条本地敏感映射、891条剩余处置数量均不变。403份文档证据及其他暂缓项继续保留。日终交接 INCOMPLETE，可记录未完成项后正常结束工作；V1_NO_GO、业务门禁及 A-R3-P2 离线准备限制不变。
 
+### Batch12 源码内容审核（2026-12-01）
+
+- 已读取 owner 上传的 Batch12 ZIP，SHA256 299bd420a904700bd0da762fba8e62aed2c1e47075449d7e5a28c85f5f340a82，内含清单指纹与登记一致、40/40候选原始字节核验通过。静态审核源码文本、可疑字面量、环境配置及 Python AST；未执行源码、未进行完整业务安全或构建验收。
+- 限定批准38份历史源码/构建证据原样存档，共对应113个冻结库存路径；排除 B12-016、B12-038（临时环境测试 bundle 含固定 loopback 地址，非已确认敏感凭据；保守暂缓）。此前37份预筛暂缓不变。批准仅针对固定 ZIP/manifest 中的38份代表文件，禁止上传 ZIP、其他原始内容或未审查重复路径索引。
+- 下一步：核对本地清单与固定审核包、38份代表文件及113个成员的 SHA256；独立 checkpoint/2026-12-01-assets-batch12 仅添加38份代表文件，精确暂存范围，远端独立 fetch/raw blob 隔离恢复113条路径并复核；其余75条重复路径映射先本地保留待审核。不可据此运行历史测试或合并 main。现有2071实际恢复、2055远端索引及891待处置数量在实测前不变。
+- Baseline Registry v1.30（150 records）已包含审核包指纹，Lessons Learned v3.8 不变；日终交接 INCOMPLETE，业务门禁及 A-R3-P2 离线准备限制不变。
+
 ## 1. 当前状态与最短恢复路径
 
 **最近日终交接：[2026-11-30 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-30_EOD.md)。** 下次先核对main、最新准则/LL/registry、关机后Docker资源身份及待补日终保护事项；继续 **RESUME-04A.2-A-R3-P2** 离线runner准备，[A-R3方案](docs/BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md)已完成，实际执行另批。禁止创建/启动/删除、源卷读写、安装/拉取。
