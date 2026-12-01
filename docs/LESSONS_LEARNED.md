@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.14  
+**Version:** 3.15  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -71,6 +71,8 @@
 | [CJ-LL-026](#cj-ll-026) | 2026-12-01 | Batch09 untracked non-regular filesystem entry | RESOLVED_SCOPED |
 
 | [CJ-LL-027](#cj-ll-027) | 2026-12-01 | FINAL ASSET GATE Docker read-only inspect failure | NOT_REPRODUCED — D1 read-only fields PASS; original cause unknown |
+
+| [CJ-LL-028](#cj-ll-028) | 2026-12-01 | Assistant illustrative status marker mistaken for PowerShell command | OPEN — instruction clarified; prevention pending verification |
 
 ## 3. Detailed records / 详细记录
 
@@ -286,6 +288,8 @@
 
 - **2026-12-01 D2-PREP discovery (owner-reported):** run `20261201_202733_6ace122d`, main `b806c5918a883a02e93beeece855995a4ba562fe`, LL3.13/registry1.42; DISCOVERY_COMPLETE_REVIEW_REQUIRED, 6.23s. Prior D1 report SHA verified; 9 historical network and 3 bridge hash formats checked; 2754 directories, 151 PS1 files, 1 reparse point skipped, 0 scan errors, 0 Canonical-Json candidates in designated search scope. No historical script execution, Docker command, DB write or F access reported. Local report `Testing/Runs/RESUME_PRECHECK_02_D2_PREP_20261201_202733_6ace122d/RESULTS.json`, owner-reported SHA256 `4ea0b4fdd35d5c6806818c26a8efbfed7091868f2f085829fec8838a4d728c34`; not independently read. This is a scoped negative discovery result, not proof that the script is lost. GitHub reviewed-script commit 072f6d8e9df10a51ddb1892f099ddaf14d9910cc contains document changes, not the original runner; default-branch search located registry references only. Prior conversation lookup points to inline D4-R3-R2 script on 2026-11-30 around 22:40 UK, exact source not available from retrieved summary. Evidence gap: recover exact Canonical-Json / Json-Hash / Network-View and dependent helpers/callers, preserve source provenance, review statically and test against historical evidence before runtime comparison. Do not invent canonicalizer, approve candidate, or execute historical runner. CJ-LL-015/018 remain OPEN; configuration hashes NOT_TESTED, no database recovery or release authorization.
 
+- **2026-12-01 PSReadLine discovery follow-up (owner-reported):** HISTORICAL_SCRIPT_DISCOVERY returned NOT_FOUND, zero matches for function Canonical-Json in current ConsoleHost_history.txt, Error NONE. No historical script executed, Docker commands, DB writes or F access reported. Console-only result; no new report file/hash asserted. Search did not cover every session or history format. Original algorithm remains unrecovered; historical configuration comparison NOT_TESTED. Recommend owner review of separately versioned, offline-tested new canonicalization method and fresh baseline evidence; no assertion of equivalence to old hashes, no pin promotion, no runtime permission. CJ-LL-015/018 remain OPEN.
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -458,6 +462,13 @@
 - Owner-reported R2 actual retest (2026-12-01, main 8cc93df4d727d2deee5975506a5a533b39515f38): separate file-asset evidence gate PASS_SCOPED; eight checkpoint heads and four indexes, ten historical remote manifest hashes and row counts (2263 rows), recent remote/local/nested evidence and frozen inventory 2962/2962 reconciled; 18 additional local evidence files accounted; zero unknown new entries. D1 diagnostic report hash and nine successful queries rechecked as recorded evidence; no live Docker recheck in R2. Final report CoupleJudge_Recovery_Verification/FINAL_ASSET_GATE_R2_20261201_200517_5ace83b6/FINAL_ASSET_ACCEPTANCE_R2.json, SHA256 f0ca8193c24aca04c5621f5c1609a43a2696b25ad1f317043e46f6b9e4135c50 (owner-reported, local file not independently inspected).
 - Corrected acceptance architecture verified at R2 scope: independent file evidence gate no longer depends on a live Docker query, D1 recorded metadata evidence kept separate, original R1 failure retained. R2 rechecked registered manifests, not a new full byte restore or live database test. No Docker commands, DB changes, asset uploads, deletion or F access reported. The original native inspect failure remains NOT_REPRODUCED, cause unknown; only the diagnostic/reporting and separate-gate workflow correction is PASS_SCOPED. Database consistency and actual recovery remain open; no runtime operation authorization.
 
+<a id="cj-ll-028"></a>
+### CJ-LL-028 — Illustrative report marker executed as command
+
+- **Observed (owner console):** `REPORT_SAVE = "CONSOLE_ONLY"` pasted as a command, CommandNotFoundException / ObjectNotFound. The assistant had displayed it as an illustrative code block rather than clearly labeling it non-executable. No project or Docker/DB mutation reported; no numeric process exit code supplied.
+- **Correction:** clarified it was a historical report field, not a command; provided separately labeled read-only history search, which returned NOT_FOUND / Error NONE. This does not prove the historical script is lost.
+- **Prevention:** explicitly label non-executable examples as text; distinguish copyable executable instructions, save exact future development/test source and version references before execution; no claim of independently validated preservation until actual evidence. Status OPEN for preventive workflow verification; no historical script replay required.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -537,3 +548,4 @@
 | 2026-12-01 | 3.12 | Record PRECHECK-02 network identity mismatch under CJ-LL-015; exact delta/cause pending read-only diagnosis; no new runtime pin or execution authorization. |
 | 2026-12-01 | 3.13 | PRECHECK-02-D1 identifies fifth bridge candidate; nine IDs unchanged, historical configuration comparison pending; 015/018 remain OPEN. |
 | 2026-12-01 | 3.14 | D2-PREP scoped source discovery found zero candidates; exact historical inline runner source required; no network pin promotion. |
+| 2026-12-01 | 3.15 | Record negative PSReadLine discovery under 015 and assistant instruction ambiguity 028; propose new offline-tested method subject to owner review. No runtime pin changes. |
