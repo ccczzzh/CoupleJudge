@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.23",
+  "version": "1.24",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -44,7 +44,7 @@
       "IMAGE_ID": 5,
       "GIT_COMMIT": 8,
       "GIT_TREE": 1,
-      "GIT_BLOB": 2,
+      "GIT_BLOB": 3,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
@@ -52,7 +52,7 @@
       "LOCAL_PATH": 2
     },
     "file_sha256_count": 89,
-    "total_records": 133,
+    "total_records": 134,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2126,10 +2126,10 @@
       "type": "MANIFEST_SHA256",
       "value": "be43e51f7956b5a7a3b321fa3216e186bfccc6c2737a79056e9dca1cca56fdc0",
       "object": "CoupleJudge_Recovery_Verification/Batch08_20261201_184224_7587b611/DUPLICATE_RESTORE_VERIFICATION.csv",
-      "note": "Owner reports 13/13 duplicate paths restored, including 6 retests and 7 new paths; 33 remaining duplicate paths. 121 original paths verified recoverable in tested scope. Seven new mappings require content review and independent remote preservation.",
+      "note": "Owner reports 13/13 duplicate paths restored, including 6 retests and 7 new paths; 33 remaining duplicate paths. 121 original paths verified recoverable in tested scope. Seven new mappings require content review and independent remote preservation. Reviewed cumulative map published to main and read back exactly; see ASSET_CHECKPOINT_BATCH08_REMOTE_DUPLICATE_MAP.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
-      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+      "verification": "UPLOADED_CSV_SHA256_VERIFIED; actual local recovery owner-reported"
     },
     "ASSET_CHECKPOINT_BATCH08_SAFE_SUMMARY": {
       "type": "REPORT_SHA256",
@@ -2139,6 +2139,15 @@
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH08_REMOTE_DUPLICATE_MAP": {
+      "type": "GIT_BLOB",
+      "value": "be410fd4c5c5e09b4595044b82ab4bafb1a5dc71",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "docs/recovery/DUPLICATE_RECOVERY_MAP_2026-12-01_BATCH08.json",
+      "source_refs": [],
+      "verification": "GITHUB_EXACT_CONTENT_READBACK; uploaded CSV hash, three branch heads and 13 canonical paths verified",
+      "note": "Cumulative 13 duplicate paths, six retested and seven new; owner-reported 13/13 actual raw-byte restore. Historical Batch06 six-row index preserved. 108 distinct contents, 121 verified original paths."
     }
   },
   "network_baseline": {
@@ -2410,6 +2419,13 @@
       "change": "Register Batch08 disposition register, duplicate restore manifest and summary (133 records). Owner reports 13 duplicate paths restored (7 new), 121 original paths verified recoverable, 108 unique contents protected. New mapping publication and pending dispositions remain open. Runtime pins unchanged.",
       "prior_registry_blob": "ba1069c26bcd0e7fabaed551206ba7ea8ee73270",
       "prior_main_commit": "5170fb31a7debff53f5cef60c51e70bd8f0c72d4"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.24",
+      "change": "Register cumulative 13-row remote duplicate index (134 records), preserve historical Batch06 index. No new source checkpoint or runtime changes.",
+      "prior_registry_blob": "12c3eeb598531676211aefb4a43976d2a3596ab2",
+      "prior_main_commit": "511336419851a15fbac55100bae806cdd7f5c1be"
     }
   ],
   "diagnostic_image_inventory": {
