@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.31  
+**Version:** 3.32  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -81,6 +81,8 @@
 | [CJ-LL-031](#cj-ll-031) | 2026-12-01 | Historical container state evidence incompatible with Collector v1.0 full reference contract | OPEN — missing evidence; no fabricated fields or guard relaxation |
 
 | [CJ-LL-032](#cj-ll-032) | 2026-12-01 | Assistant metadata precheck mistyped registry blob | RESOLVED_SCOPED — corrected expected value after readback |
+
+| [CJ-LL-033](#cj-ll-033) | 2026-12-01 | D4-C documentation sync interrupted by tool-call limit | OPEN — readback confirmed two writes; TODO completion pending |
 
 ## 3. Detailed records / 详细记录
 
@@ -533,6 +535,12 @@
 
 - First D2 evidence registration returned BLOCKED_CHANGED before any write. Expected registry blob string omitted a96 compared with actual db8ba86949811c7c9037fe6454296a6a96a67e34. Independent readback confirmed unchanged main b94a23f8aa40e8d41990c1055f99b2487d59163f and all three original document blobs; no remote conflict. Corrected exact expected blob after rereading and precondition matched on this retry. Preserve fail-closed guard; use exact retrieved SHA, not shortened/transcribed values. RESOLVED_SCOPED for precheck, actual updates independently verified separately. No local execution or runtime authorization.
 
+<a id="cj-ll-033"></a>
+### CJ-LL-033 — D4-C documentation sync interrupted by tool-call limit
+
+- **Observed:** after fixed D4-C checkpoint readback 11/11 and verified LL3.31 commit dc0a1c17f118d9c93f2a43f29c845d773a27ba9d, Registry1.57 commit 878e9ad166746b5903df8d0f65c4221c8fab69ad, tool returned "Code Mode exceeded the maximum number of tool calls" before confirmed TODO write. D4-C actual test run 20261201_231301_226ef6fc unaffected. No runtime or database commands.
+- **Diagnostic:** separate readback confirmed LL3.31 blob 4acd8c0d8e397b6c126a49aa8d3750d9adfe92b7, registry1.57 blob 09b950be2921287e01b0e3c37e16fdab5470e096 (269 records), TODO still original e0d58c7f164d70f25b25a6057cadaf1d8c6bea53. This is assistant orchestration call limit, not GitHub content conflict. Preserve verified writes, split future verification and document updates into bounded calls; retry only missing TODO with refreshed preconditions, independently read back. OPEN pending sync completion. No operational approval.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -629,3 +637,4 @@
 | 2026-12-01 | 3.29 | D4-A pure historical adapter 24/24 isolated synthetic PASS; four checkpoint source blobs verified; D4-B and local acceptance pending. |
 | 2026-12-01 | 3.30 | D4-B comparator 45/45 synthetic PASS, seven source/manifest blob readbacks PASS; four configuration/mapping gates unverified, local/transport/full regression pending. |
 | 2026-12-01 | 3.31 | D4-C selected normalized config checks 72/72 synthetic PASS, 11 inherited/new blobs match; full configuration and mapping evidence remains blocked. |
+| 2026-12-01 | 3.32 | Record 033 tool-call limit and confirmed partial documentation sync, TODO reconciliation pending. |
