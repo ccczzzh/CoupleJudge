@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.58",
+  "version": "1.59",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,12 +30,12 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 208,
+    "distinct_64_hex_values": 210,
     "counts_by_type": {
       "FILE_SHA256": 23,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 51,
-      "SCRIPT_SHA256": 42,
+      "REPORT_SHA256": 53,
+      "SCRIPT_SHA256": 43,
       "MANIFEST_SHA256": 55,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 15,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 13,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 190,
-    "total_records": 272,
+    "file_sha256_count": 193,
+    "total_records": 275,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -3725,6 +3725,40 @@
       "method": "CJ-DOCKER-LAYERED-1.0",
       "version": "1.1-D5A",
       "reviewed_main_commit": "1d2c3c77549df329642ba97267a5a5dec5ef50c3"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5B_RUNNER": {
+      "type": "SCRIPT_SHA256",
+      "value": "4013ec929a31bffb5aea7eeac05ee83666282008bc4458719920d725bd767458",
+      "object": "Testing/Scripts/CJ_V11_D5B_20261201_232528_41a93071.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_ACTUAL_WINDOWS_OFFLINE_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5B",
+      "reviewed_main_commit": "9767e03140832ef1ca635e4c213825beeb8d4774",
+      "size": 16812
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5B_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "b597b8cdcb1fec5e61b66b026890921ed3c76a5fb6986bd63eb870187e13ad8e",
+      "object": "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/FINAL_RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_ACTUAL_WINDOWS_OFFLINE_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5B",
+      "reviewed_main_commit": "9767e03140832ef1ca635e4c213825beeb8d4774"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5B_V10_INNER_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "74e428a5c4857fbbd1bbebcd81b541bcddf9f39eb64482b2a7ff495b8e8b5b6d",
+      "object": "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/ActualV10/RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_ACTUAL_WINDOWS_OFFLINE_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5B",
+      "reviewed_main_commit": "9767e03140832ef1ca635e4c213825beeb8d4774"
     }
   },
   "network_baseline": {
@@ -4282,6 +4316,13 @@
       "change": "Register D5-A Windows checkpoint recovery, 72 scoped synthetic cases and actual historical adapter evidence; no operational pins changed.",
       "prior_registry_blob": "09b950be2921287e01b0e3c37e16fdab5470e096",
       "prior_main_commit": "e6ca8b01188d65722f3bff060f75f8552bacf0a9"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.59",
+      "change": "Register D5-B original replay regression and partial historical mapping evidence; same inner report hash as prior V1.0 result; no operational pin change.",
+      "prior_registry_blob": "309030be58b3e3a09e1421e0a138b26e180f7369",
+      "prior_main_commit": "fd619f0765cc39f5203a066649f6ddf944ef0587"
     }
   ],
   "diagnostic_image_inventory": {
@@ -4681,8 +4722,8 @@
       "FRESH_CANDIDATE",
       "APPROVED_OPERATIONAL_BASELINE"
     ],
-    "implementation": "D5A_REAL_HISTORICAL_REFERENCE_ADAPTER_PASS_SELECTED_CONFIG_ONLY",
-    "offline_tests": "D5A_WINDOWS_72_OF_72_PASS_SCOPED",
+    "implementation": "D5B_PARTIAL_HISTORICAL_MAPPING_AND_SEPARATE_PREFLIGHT_OBSERVATIONS_PASS_SCOPED",
+    "offline_tests": "V10_WINDOWS_30_OF_30_ACTUAL_D5B_AND_V11_WINDOWS_72_OF_72_PRIOR_D5A_EVIDENCE_REVERIFIED",
     "live_capture": "NOT_IMPLEMENTED_NOT_AUTHORIZED",
     "operational_baseline_approved": false,
     "network_method": "CJ-NET-CANON-1",
@@ -4956,6 +4997,88 @@
       },
       "historical_attribute_mapping": "DIAGNOSTIC_ONLY",
       "earlier_preflight_observation": "SEPARATE_MAPPING_PENDING",
+      "unverified_gates": [
+        "SOURCE_FULL_CONFIG",
+        "DEPENDENCY_HELPER_FULL_CONFIG",
+        "FAILED_HELPER_FULL_CONFIG",
+        "HISTORICAL_ATTRIBUTE_MAPPING",
+        "NORMALIZED_PROJECTION_TRANSPORT",
+        "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+      ],
+      "live_capture": "NOT_IMPLEMENTED",
+      "baseline_approved": false
+    },
+    "d5b": {
+      "status": "PASS_SCOPED_OFFLINE",
+      "source": "OWNER_REPORTED",
+      "run_id": "20261201_232528_bdce916f",
+      "python": "3.13.15",
+      "runner_key": "CJ_DOCKER_COLLECTOR_V11_D5B_RUNNER",
+      "report_keys": [
+        "CJ_DOCKER_COLLECTOR_V11_D5B_REPORT",
+        "CJ_DOCKER_COLLECTOR_V11_D5B_V10_INNER_REPORT"
+      ],
+      "document_blobs_matched": 5,
+      "v10_sources_matched": 5,
+      "v11_sources_matched": 11,
+      "d5a_evidence_matched": 3,
+      "v10_tests": 30,
+      "v10_passed": 30,
+      "v11_prior_tests_verified": 72,
+      "v11_tests_rerun": false,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "runner_exit_code": 0,
+      "v10_exit_code": 0,
+      "sources_and_inputs_unchanged": true,
+      "v10_result_matches_prior_key": "CJ_DOCKER_COLLECTOR_V1_WINDOWS_INNER_REPORT",
+      "historical_report_hash": "PASS",
+      "preflight_report_hash": "PASS",
+      "network_count_conversion": "14/14 PASS",
+      "network_count_distribution": {
+        "0": 1,
+        "1": 9,
+        "2": 4
+      },
+      "configured_port_schema": {
+        "count": 4,
+        "fields": {
+          "container_port": "str",
+          "host_port": "str",
+          "loopback_only": "bool"
+        }
+      },
+      "runtime_port_schema": {
+        "count": 1,
+        "fields": {
+          "container_port": "str",
+          "host_port": "str",
+          "loopback_only": "bool"
+        }
+      },
+      "mount_type_formats": {
+        "UNREVIEWED_STRING_FORMAT": 7,
+        "EMPTY_STRING": 7
+      },
+      "mysql_tmpfs_boolean_count": 14,
+      "preflight_observations": {
+        "matched_ids": 2,
+        "entries": 2,
+        "running_true": 1,
+        "running_false": 1,
+        "scope": "SEPARATE_EARLIER_OBSERVATION",
+        "cross_timestamp_merge": false
+      },
+      "historical_attribute_mapping": "PARTIAL_CANDIDATE_ONLY",
+      "additional_local_artifacts": {
+        "status": "INDIVIDUAL_HASHES_PENDING",
+        "paths": [
+          "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/HISTORICAL_ATTRIBUTE_CANDIDATE.json",
+          "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/HISTORICAL_ATTRIBUTE_SCHEMA.json",
+          "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/EARLIER_PREFLIGHT_OBSERVATIONS.json"
+        ]
+      },
       "unverified_gates": [
         "SOURCE_FULL_CONFIG",
         "DEPENDENCY_HELPER_FULL_CONFIG",
