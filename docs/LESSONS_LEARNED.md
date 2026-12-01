@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.19  
+**Version:** 3.20  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -74,7 +74,7 @@
 
 | [CJ-LL-028](#cj-ll-028) | 2026-12-01 | Assistant illustrative status marker mistaken for PowerShell command | OPEN — instruction clarified; prevention pending verification |
 
-| [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Network validator local source paths absent | RESOLVED_SCOPED — three local source hashes and Windows synthetic 30/30 PASS |
+| [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Network validator local source paths absent | OPEN — recurrence in D3.4 collector delivery; previous validator retest retained |
 
 ## 3. Detailed records / 详细记录
 
@@ -486,6 +486,8 @@
 
 - **2026-12-01 actual D3.3 retest:** Owner-reported Windows D3.3 run 20261201_221910_fe929d7d at main efc7c96352bd13a96c4415dcff065e9113a0a9fc; standard1.6/LL3.17/registry1.45. Tracked clean before fast-forward, local/remote main matched; three source SHA256 matched registered candidate, saved launcher py -3 -B Testing/Scripts/CJ_Network_Validator_v1.0/run_offline.py, Python3.13.15, child exit0, 30/30 PASS, 0 failures/errors/skips, sources_unchanged True. FINAL_RESULTS.json SHA256 714fd7a2f35e1deb1082d57b2b3d47c5b78e7381c1653eb03ce48e408c8fd612; inner report SHA256 beba244f734093d71ed7444019a56fa3a686275daeabdbe69456b0bd060e56b2. Owner console evidence; local report bytes not independently inspected. No Docker commands/DB writes/F access, new baseline not approved, historical hash NOT_TESTED, V1_NO_GO. Earlier file list showed four expected files at designated directory. File placement corrected and three source byte fingerprints verified, so CJ-LL-029 RESOLVED_SCOPED. Exact initial download/extraction cause remains UNKNOWN; actual downloaded archive hash and all other archive entries were not independently checked locally. Preserve original PathNotFound evidence. Source checkpoint and recovery verification pending.
 
+- **2026-12-01 recurrence, D3.4-PREP:** owner console shows fast-forward and exact main `9e6b903d3a125b1b7b26cb6f0ec0fa60c792a283`, initial tracked clean. Get-FileHash for `Testing/Scripts/CJ_Docker_Collector_v1.0/run_offline.py` failed PathNotFound; subsequent `py -3 -I -B Testing/Scripts/CJ_Docker_Collector_v1.0/run_offline.py --reviewed-main 9e6b903d3a125b1b7b26cb6f0ec0fa60c792a283` failed Python Errno 2 (can't open file), no collector tests ran. Numeric process exit not supplied. The collector was delivered separately as ZIP, not in main; local archive/download/extraction status UNKNOWN. Reopen 029 for recurrent delivery failure, retain prior validator scoped retest. Correction: verify downloaded archive against registry, preflight exact paths/no overwrite/reparse checks, preserve original and verify registered sources/dependency before offline launcher; stop automatically on missing file or mismatch. Prefer future reviewed source checkpoint delivery to eliminate manual placement. No Docker/DB action, runtime approval or pin change. Windows collector acceptance PENDING.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -570,3 +572,4 @@
 | 2026-12-01 | 3.17 | Record CJ-LL-029 local candidate source PathNotFound; original ZIP layout/hash verified in isolation, local placement and retest pending. |
 | 2026-12-01 | 3.18 | Windows offline candidate 30/30 PASS; 029 RESOLVED_SCOPED, 015/018 OPEN; live capture, checkpoint and baseline approval pending. |
 | 2026-12-01 | 3.19 | D3.4-PREP replay-only collector 30/30 synthetic PASS, source unchanged; Windows retest and historical report adapter pending; no live transport or network approval. |
+| 2026-12-01 | 3.20 | Reopen CJ-LL-029 for collector ZIP delivery PathNotFound and Python Errno 2; no test executed. |
