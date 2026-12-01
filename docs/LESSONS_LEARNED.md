@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.13  
+**Version:** 3.14  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -284,6 +284,8 @@
 
 - **2026-12-01 PRECHECK-02-D1 diagnostic (owner-reported):** run `20261201_202458_c95fc152`, main `38476407212ade96789498e620c73cfd61ab0e19`, LL3.12/registry1.41; 4.1s, 21 commands, final network list exit0. GitSync and prior report SHA256 PASS. Two network listings agree, 10/10, old fourth bridge ID `1ae167366f8caef9ebaa8464db306b749e138df07a79aed1caa91367e13db279` absent from list; new ID `54d45d1f326b08500bc4aa831eb5f874a07f876a756d8461b975ae4c37013c34` named bridge, driver bridge/local/noninternal/default flag true; other nine exact IDs present, all member counts zero, final ID set stable. Immediate mismatch explained by observed bridge substitution, underlying trigger UNKNOWN; historical full/config hashes NOT_TESTED, endpoint observations only, no independent old-ID lookup or full source/container guard in D1. No Docker writes, DB writes, volume content access or F access reported. Report `Testing/Runs/RESUME_PRECHECK_02_D1_20261201_202458_c95fc152/RESULTS.json`, owner-reported SHA256 `901c0c20857ce5600de14c7dc7f54f9d607d837dd420bb962ddfe72fb0fc6f86` (local file not independently inspected). DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED; candidate only, CJ-LL-015/018 OPEN. Next recover original D4-R3-R2 canonicalizer/normalized projection without executing historical runner; validate historical hashes with exact algorithm and fresh read-only metadata, then separate owner review. No baseline promotion, no runtime authorization, no backup/restore.
 
+- **2026-12-01 D2-PREP discovery (owner-reported):** run `20261201_202733_6ace122d`, main `b806c5918a883a02e93beeece855995a4ba562fe`, LL3.13/registry1.42; DISCOVERY_COMPLETE_REVIEW_REQUIRED, 6.23s. Prior D1 report SHA verified; 9 historical network and 3 bridge hash formats checked; 2754 directories, 151 PS1 files, 1 reparse point skipped, 0 scan errors, 0 Canonical-Json candidates in designated search scope. No historical script execution, Docker command, DB write or F access reported. Local report `Testing/Runs/RESUME_PRECHECK_02_D2_PREP_20261201_202733_6ace122d/RESULTS.json`, owner-reported SHA256 `4ea0b4fdd35d5c6806818c26a8efbfed7091868f2f085829fec8838a4d728c34`; not independently read. This is a scoped negative discovery result, not proof that the script is lost. GitHub reviewed-script commit 072f6d8e9df10a51ddb1892f099ddaf14d9910cc contains document changes, not the original runner; default-branch search located registry references only. Prior conversation lookup points to inline D4-R3-R2 script on 2026-11-30 around 22:40 UK, exact source not available from retrieved summary. Evidence gap: recover exact Canonical-Json / Json-Hash / Network-View and dependent helpers/callers, preserve source provenance, review statically and test against historical evidence before runtime comparison. Do not invent canonicalizer, approve candidate, or execute historical runner. CJ-LL-015/018 remain OPEN; configuration hashes NOT_TESTED, no database recovery or release authorization.
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -534,3 +536,4 @@
 | 2026-12-01 | 3.11 | CJ-LL-027 R2 independent asset evidence gate actual PASS_SCOPED; D1 metadata evidence verified separately, original inspect failure remains NOT_REPRODUCED with unknown cause. No database recovery claim. |
 | 2026-12-01 | 3.12 | Record PRECHECK-02 network identity mismatch under CJ-LL-015; exact delta/cause pending read-only diagnosis; no new runtime pin or execution authorization. |
 | 2026-12-01 | 3.13 | PRECHECK-02-D1 identifies fifth bridge candidate; nine IDs unchanged, historical configuration comparison pending; 015/018 remain OPEN. |
+| 2026-12-01 | 3.14 | D2-PREP scoped source discovery found zero candidates; exact historical inline runner source required; no network pin promotion. |
