@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.38",
+  "version": "1.39",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,11 +30,11 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 144,
+    "distinct_64_hex_values": 145,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 21,
+      "REPORT_SHA256": 22,
       "SCRIPT_SHA256": 19,
       "MANIFEST_SHA256": 51,
       "TOOL_SHA256": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 9,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 124,
-    "total_records": 176,
+    "file_sha256_count": 125,
+    "total_records": 177,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2526,6 +2526,15 @@
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_FINAL_GATE_D1_DIAGNOSTIC": {
+      "type": "REPORT_SHA256",
+      "value": "1a963f22c65844b0792fe252924e4f37190f52824b77116ddc01e2d3a0a0498e",
+      "object": "CoupleJudge_Recovery_Verification/FINAL_GATE_D1_20261201_200216_acee41f8/DIAGNOSTIC_SUMMARY.json",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected",
+      "note": "CJ-LL-027 D1 nine individual read-only Docker queries exit0; source identity, volume binding and volume metadata PASS; source exited, zero active consumers. Original failure NOT_REPRODUCED; cause unknown. Observation at D1 only; no actual database consistency, backup/restore or runtime pin promotion.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
     }
   },
   "network_baseline": {
@@ -2902,6 +2911,13 @@
       "change": "Register Batch17 nested byte and structure recovery (176 records). Owner reports all 2962 frozen entries restored within remote-source or same-disk file scopes; no semantic Git or database recovery claim. Runtime pins unchanged.",
       "prior_registry_blob": "69816ac640665649d10d638e5fa2bfdd49a4c4e3",
       "prior_main_commit": "ccfe68b4fece118cabab6cce0f8d94f59bcfa1aa"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.39",
+      "change": "Register CJ-LL-027 D1 read-only diagnostic evidence (177 records); original failure not reproduced, cause unknown. No Docker runtime pin changes; database recovery remains untested.",
+      "prior_registry_blob": "a1079dfb166a308587224bf92d391ac6289e78b8",
+      "prior_main_commit": "2db99673632db5e4114b40ec1831367e0f29e798"
     }
   ],
   "diagnostic_image_inventory": {
