@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.27",
+  "version": "1.28",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -44,7 +44,7 @@
       "IMAGE_ID": 5,
       "GIT_COMMIT": 8,
       "GIT_TREE": 1,
-      "GIT_BLOB": 3,
+      "GIT_BLOB": 4,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
@@ -52,7 +52,7 @@
       "LOCAL_PATH": 2
     },
     "file_sha256_count": 97,
-    "total_records": 142,
+    "total_records": 143,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2189,7 +2189,7 @@
       "type": "MANIFEST_SHA256",
       "value": "2079a1165898fe3b0cd4bd09e5954d72680eb7458f5629d4f68e172e5bd2d9f4",
       "object": "CoupleJudge_Recovery_Verification/Batch10_20261201_190100_efa45b51/RESTORE_VERIFICATION.csv",
-      "note": "Owner-reported 1950/1950 isolated raw-byte restore; 1898 main paths and 52 checkpoint paths, 341 distinct contents and 20920487 bytes. Mapping review 1934 manual and 16 sensitive-name candidates; no remote mapping approved or published. Total 2071/2962 frozen inventory entries verified recoverable, 891 remaining.",
+      "note": "Owner-reported 1950/1950 isolated raw-byte restore; 1898 main paths and 52 checkpoint paths, 341 distinct contents and 20920487 bytes. Mapping review 1934 manual and 16 sensitive-name candidates; no remote mapping approved or published. Total 2071/2962 frozen inventory entries verified recoverable, 891 remaining. Subsequent 1934 approved maps published; 16 retained locally.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
@@ -2198,7 +2198,7 @@
       "type": "REPORT_SHA256",
       "value": "640f03359d8d26c5f5f5d68fa16dac483052f456bd8f9cd34567c10fc90befbc",
       "object": "CoupleJudge_Recovery_Verification/Batch10_20261201_190100_efa45b51/SAFE_SUMMARY.json",
-      "note": "Owner reports six independent remote revisions fetched, 1950 local and restored SHA256 checks PASS_SCOPED; no new source upload, no database modification, F-drive access or nested repository traversal. Mapping publication pending.",
+      "note": "Owner reports six independent remote revisions fetched, 1950 local and restored SHA256 checks PASS_SCOPED; no new source upload, no database modification, F-drive access or nested repository traversal. Mapping publication pending. Subsequent publication completed for 1934 approved maps only.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
@@ -2208,7 +2208,7 @@
       "value": "506e49e513b0f65c327051216c36cc67773d38c45bdf3d81e1a7a23395617a1a",
       "object": "Documentation/Archive/Batch10_Mapping_Review_20261201_190354_1f03b223/MAPPING_REVIEW_CANDIDATES.csv",
       "verification": "UPLOADED_CSV_SHA256_AND_1934_ROW_METADATA_REVIEW_VERIFIED; six remote source revision references verified",
-      "note": "1934 mappings, 339 distinct canonical sources, 1882 main and 52 checkpoint paths; all destination paths unique and expected/restored hashes agree. Metadata-only publication approved conditional on exact CSV bytes, full manifest subset and raw canonical blob rechecks. Actual recovery is owner-reported. Publication pending.",
+      "note": "1934 mappings, 339 distinct canonical sources, 1882 main and 52 checkpoint paths; all destination paths unique and expected/restored hashes agree. Metadata-only publication approved conditional on exact CSV bytes, full manifest subset and raw canonical blob rechecks. Actual recovery is owner-reported. Publication pending. Subsequent publication and independent readback passed; see ASSET_CHECKPOINT_BATCH10_REMOTE_MAP.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": []
     },
@@ -2218,6 +2218,15 @@
       "object": "Documentation/Archive/Batch10_Mapping_Review_20261201_190354_1f03b223/LOCAL_SENSITIVE_MAPPING_HOLD.csv",
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not inspected",
       "note": "16 mappings excluded from publication and not shared. Local-only pending separate confidentiality decision; existing source bytes remain recoverable in owner test.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH10_REMOTE_MAP": {
+      "type": "GIT_BLOB",
+      "value": "4965e3f42bde21e5c2665c88ae807cad86199024",
+      "object": "docs/recovery/RECOVERY_MAP_2026-12-01_BATCH10.csv",
+      "verification": "GITHUB_BLOB_AND_SINGLE_ADDED_PATH_VERIFIED; owner independent raw-byte readback SHA256 PASS",
+      "note": "Published at 829ec28c34b111ea6ca5ef267d9c228dfc4e5828. Approved 1934 metadata mappings only; 339 canonical raw blobs rechecked by owner. SHA256 506e49e513b0f65c327051216c36cc67773d38c45bdf3d81e1a7a23395617a1a. 16 sensitive-name mappings held locally; cumulative 2055 indexed and 2071 actually restored paths. No new source upload.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": []
     }
@@ -2519,6 +2528,13 @@
       "change": "Register Batch10 reviewed 1934-row mapping subset and 16-row local hold evidence (142 records). Metadata review completed; conditional publication pending raw canonical source and exact subset checks. Runtime pins unchanged.",
       "prior_registry_blob": "cb04d26bc3e0ec11da73b11cfde5ce81662cf29f",
       "prior_main_commit": "55e58021fa5f5ae45a4c42204cb7de169cddc0d8"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.28",
+      "change": "Register verified Batch10 remote recovery index (143 records). Owner confirms 339/339 canonical blob checks and 1934/1934 metadata publication and raw-byte remote readback. GitHub independently confirms blob and single added path. 2055 remote-indexed, 2071 actually recovered; 16 local mapping holds. Runtime pins unchanged.",
+      "prior_registry_blob": "3d71b4977219df172c0fdae3941251dfe4d2207a",
+      "prior_main_commit": "829ec28c34b111ea6ca5ef267d9c228dfc4e5828"
     }
   ],
   "diagnostic_image_inventory": {
