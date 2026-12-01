@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.47",
+  "version": "1.48",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -42,17 +42,17 @@
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 10,
+      "GIT_COMMIT": 11,
       "GIT_TREE": 1,
-      "GIT_BLOB": 6,
+      "GIT_BLOB": 10,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
-      "GIT_BRANCH": 9,
+      "GIT_BRANCH": 10,
       "LOCAL_PATH": 2
     },
     "file_sha256_count": 147,
-    "total_records": 200,
+    "total_records": 206,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2693,7 +2693,13 @@
       "source_refs": [],
       "method": "CJ-NET-CANON-1",
       "version": "1.0",
-      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned.",
+      "source_checkpoint": {
+        "branch": "checkpoint/2026-12-01-docker-collector-v1-source",
+        "commit": "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386",
+        "blob": "252071fcf591cc8c577c9a3d5abf2ef017e2f7ff",
+        "verification": "Remote content exact original ZIP byte Git blob match; local recovery pending"
+      }
     },
     "CJ_DOCKER_COLLECTOR_V1_TESTS": {
       "type": "SCRIPT_SHA256",
@@ -2704,7 +2710,13 @@
       "source_refs": [],
       "method": "CJ-NET-CANON-1",
       "version": "1.0",
-      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned.",
+      "source_checkpoint": {
+        "branch": "checkpoint/2026-12-01-docker-collector-v1-source",
+        "commit": "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386",
+        "blob": "bc4907992c2e51bf4f1e889209bce7eafd66e200",
+        "verification": "Remote content exact original ZIP byte Git blob match; local recovery pending"
+      }
     },
     "CJ_DOCKER_COLLECTOR_V1_LAUNCHER": {
       "type": "SCRIPT_SHA256",
@@ -2715,7 +2727,13 @@
       "source_refs": [],
       "method": "CJ-NET-CANON-1",
       "version": "1.0",
-      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned.",
+      "source_checkpoint": {
+        "branch": "checkpoint/2026-12-01-docker-collector-v1-source",
+        "commit": "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386",
+        "blob": "bf9592e6615eb54167ba1d55d95f28d68106ffcf",
+        "verification": "Remote content exact original ZIP byte Git blob match; local recovery pending"
+      }
     },
     "CJ_DOCKER_COLLECTOR_V1_MANIFEST": {
       "type": "MANIFEST_SHA256",
@@ -2726,7 +2744,13 @@
       "source_refs": [],
       "method": "CJ-NET-CANON-1",
       "version": "1.0",
-      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+      "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned.",
+      "source_checkpoint": {
+        "branch": "checkpoint/2026-12-01-docker-collector-v1-source",
+        "commit": "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386",
+        "blob": "bfbcb6ac1c50685733814a5de7df6614520e049b",
+        "verification": "Remote content exact original ZIP byte Git blob match; local recovery pending"
+      }
     },
     "CJ_DOCKER_COLLECTOR_V1_PACKAGE": {
       "type": "ARCHIVE_SHA256",
@@ -2793,6 +2817,54 @@
       "method": "CJ-NET-CANON-1",
       "version": "1.0",
       "source_provenance": "Saved D3.4-PREP replay-only candidate in isolated test environment; reviewed main 6dc77966f3eb778071d31ed36eccd5ea93056c38; source commit not assigned."
+    },
+    "CJ_DOCKER_COLLECTOR_V1_CHECKPOINT_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386",
+      "object": "checkpoint/2026-12-01-docker-collector-v1-source",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_READBACK_ORIGINAL_GIT_BLOB_MATCH; LOCAL_RECOVERY_PENDING",
+      "source_refs": []
+    },
+    "CJ_DOCKER_COLLECTOR_V1_CHECKPOINT_BRANCH": {
+      "type": "GIT_BRANCH",
+      "value": "checkpoint/2026-12-01-docker-collector-v1-source",
+      "object": "Reviewed collector source only; not merged",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_READBACK_ORIGINAL_GIT_BLOB_MATCH; LOCAL_RECOVERY_PENDING",
+      "source_refs": []
+    },
+    "CJ_DOCKER_COLLECTOR_V1_CORE_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "252071fcf591cc8c577c9a3d5abf2ef017e2f7ff",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.0/collector.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_READBACK_ORIGINAL_GIT_BLOB_MATCH; LOCAL_RECOVERY_PENDING",
+      "source_refs": []
+    },
+    "CJ_DOCKER_COLLECTOR_V1_TESTS_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "bc4907992c2e51bf4f1e889209bce7eafd66e200",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.0/offline_tests.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_READBACK_ORIGINAL_GIT_BLOB_MATCH; LOCAL_RECOVERY_PENDING",
+      "source_refs": []
+    },
+    "CJ_DOCKER_COLLECTOR_V1_LAUNCHER_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "bf9592e6615eb54167ba1d55d95f28d68106ffcf",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.0/run_offline.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_READBACK_ORIGINAL_GIT_BLOB_MATCH; LOCAL_RECOVERY_PENDING",
+      "source_refs": []
+    },
+    "CJ_DOCKER_COLLECTOR_V1_MANIFEST_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "bfbcb6ac1c50685733814a5de7df6614520e049b",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.0/SOURCE_SHA256.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_READBACK_ORIGINAL_GIT_BLOB_MATCH; LOCAL_RECOVERY_PENDING",
+      "source_refs": []
     }
   },
   "network_baseline": {
@@ -3273,6 +3345,13 @@
       "change": "Register ten replay-only collector artifact references and synthetic acceptance. No historical equivalence, new network pin or live authorization.",
       "prior_registry_blob": "f097e5144e0b06f0e1bf51277464892a7ea8ce49",
       "prior_main_commit": "958d4dd337c354631c3ac2285ff2afc660e1b5aa"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.48",
+      "change": "Register collector checkpoint commit, branch and four exact source blobs; preserve existing source SHA256; no runtime pin change.",
+      "prior_registry_blob": "deb5cbe51601aa4905180845120438c21b77c4f8",
+      "prior_main_commit": "dc356bd797b5d2b46295f3d52b7be9863efcb75d"
     }
   ],
   "diagnostic_image_inventory": {
@@ -3480,8 +3559,28 @@
     "live_capture": "NOT_IMPLEMENTED",
     "full_runtime_guard": "NOT_TESTED",
     "windows_offline": "PENDING",
-    "source_checkpoint": "PENDING",
+    "source_checkpoint": "REMOTE_VERIFIED_4_OF_4_LOCAL_RECOVERY_PENDING",
     "baseline_approved": false,
-    "execution_authorized": false
+    "execution_authorized": false,
+    "checkpoint_commit_key": "CJ_DOCKER_COLLECTOR_V1_CHECKPOINT_COMMIT",
+    "checkpoint_branch_key": "CJ_DOCKER_COLLECTOR_V1_CHECKPOINT_BRANCH",
+    "checkpoint_files": [
+      {
+        "source_key": "CJ_DOCKER_COLLECTOR_V1_CORE",
+        "blob_key": "CJ_DOCKER_COLLECTOR_V1_CORE_BLOB"
+      },
+      {
+        "source_key": "CJ_DOCKER_COLLECTOR_V1_TESTS",
+        "blob_key": "CJ_DOCKER_COLLECTOR_V1_TESTS_BLOB"
+      },
+      {
+        "source_key": "CJ_DOCKER_COLLECTOR_V1_LAUNCHER",
+        "blob_key": "CJ_DOCKER_COLLECTOR_V1_LAUNCHER_BLOB"
+      },
+      {
+        "source_key": "CJ_DOCKER_COLLECTOR_V1_MANIFEST",
+        "blob_key": "CJ_DOCKER_COLLECTOR_V1_MANIFEST_BLOB"
+      }
+    ]
   }
 }
