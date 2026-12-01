@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.41",
+  "version": "1.42",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,17 +30,17 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 147,
+    "distinct_64_hex_values": 149,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 24,
+      "REPORT_SHA256": 25,
       "SCRIPT_SHA256": 19,
       "MANIFEST_SHA256": 51,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 10,
       "CONTAINER_ID": 3,
-      "NETWORK_ID": 13,
+      "NETWORK_ID": 14,
       "IMAGE_ID": 5,
       "GIT_COMMIT": 10,
       "GIT_TREE": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 9,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 127,
-    "total_records": 179,
+    "file_sha256_count": 128,
+    "total_records": 181,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2553,10 +2553,26 @@
       "note": "CJ-LL-015 recurrence: 17 containers/5 images/10 networks/1 volume, network ID equality false, image equality true; exact network delta not reported, source metadata not checked. No new operational pin approved.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": []
+    },
+    "RESUME_PRECHECK_02_D1_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "901c0c20857ce5600de14c7dc7f54f9d607d837dd420bb962ddfe72fb0fc6f86",
+      "object": "Testing/Runs/RESUME_PRECHECK_02_D1_20261201_202458_c95fc152/RESULTS.json",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "NETWORK_PRECHECK_02_D1_OBSERVED_NEW": {
+      "type": "NETWORK_ID",
+      "value": "54d45d1f326b08500bc4aa831eb5f874a07f876a756d8461b975ae4c37013c34",
+      "object": "bridge",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED_D1 dual listing and metadata, zero members, stable final ID set; historical config hashes NOT_TESTED",
+      "source_refs": []
     }
   },
   "network_baseline": {
-    "status": "BLOCKED_PENDING_READ_ONLY_DIAGNOSTIC",
+    "status": "BLOCKED_PENDING_HISTORICAL_CONFIG_REVIEW",
     "previous_keys": [
       "NETWORK_D4_OBSERVED_NEW",
       "NETWORK_B5_DBNET",
@@ -2662,7 +2678,17 @@
       "report_key": "RESUME_PRECHECK_02_NETWORK_MISMATCH_REPORT",
       "prior_approved_keys_retained_for_diagnostic_comparison": true,
       "observed_new_ids": "NOT_REPORTED",
-      "authorization": "READ_ONLY_DIAGNOSTIC_ONLY; no new pin or execution approval"
+      "authorization": "READ_ONLY_DIAGNOSTIC_ONLY; no new pin or execution approval",
+      "d1": {
+        "status": "DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED",
+        "report_key": "RESUME_PRECHECK_02_D1_REPORT",
+        "removed_key": "NETWORK_D4_R3_OBSERVED_NEW",
+        "observed_added_key": "NETWORK_PRECHECK_02_D1_OBSERVED_NEW",
+        "protected_nine_ids_match": true,
+        "historical_config_hash_match": "NOT_TESTED",
+        "root_cause": "UNKNOWN",
+        "approved": false
+      }
     }
   },
   "history": [
@@ -2957,6 +2983,13 @@
       "change": "Register PRECHECK-02 mismatch report; suspend use of prior network set for execution pending read-only diagnosis. Preserve exact historical active keys for comparison, no replacement approved.",
       "prior_registry_blob": "abea93df54bf4c74d3b71587499ece99b64f206a",
       "prior_main_commit": "b9242cd63ae01ff8e055965a6bdfc7f230b837ba"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.42",
+      "change": "Register D1 report and observed unapproved fifth bridge; retain prior approved keys for diagnostic comparison only; historical configuration review pending.",
+      "prior_registry_blob": "168fb21b76925561364592fd125eb5bd8803a539",
+      "prior_main_commit": "6d4d5171a11794d5830c3ce4e784ffbd3e5bb2f1"
     }
   ],
   "diagnostic_image_inventory": {
