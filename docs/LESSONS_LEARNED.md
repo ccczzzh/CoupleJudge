@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.22  
+**Version:** 3.23  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -75,6 +75,8 @@
 | [CJ-LL-028](#cj-ll-028) | 2026-12-01 | Assistant illustrative status marker mistaken for PowerShell command | OPEN — instruction clarified; prevention pending verification |
 
 | [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Network validator local source paths absent | OPEN — recurrence in D3.4 collector delivery; previous validator retest retained |
+
+| [CJ-LL-030](#cj-ll-030) | 2026-12-01 | Checkpoint recovery origin string mismatch | OPEN — actual configured address classification pending |
 
 ## 3. Detailed records / 详细记录
 
@@ -492,6 +494,13 @@
 
 - **2026-12-01 corrective delivery checkpoint:** reviewed four exact offline candidate source/manifest files from verified ZIP, replay-only core/tests and launcher restricted to Git, local report hash/shape and synthetic subprocess. No real user data, credentials, backup, raw logs, or ZIP uploaded. Dedicated branch `checkpoint/2026-12-01-docker-collector-v1-source`, final commit `2151289ccf6b18702c0b0e2f3f5db7d9c1d79386`; all four original Git blob IDs and remote readback match. No main merge or source execution. Next recover original blob bytes by fixed commit without checkout, verify registered SHA256 and dependency, never overwrite differing local files, then Windows synthetic acceptance. Local recovery still untested; 029 OPEN, historic report shape/real capture pending, no new network pin or runtime authorization.
 
+<a id="cj-ll-030"></a>
+### CJ-LL-030 — Checkpoint recovery origin string mismatch
+
+- **Observed (owner console):** D3.4 CHECKPOINT RECOVERY run `20261201_223836_a2415adf`, intended main f8956346d38b28b9de642c84814f2de694ab7488, checkpoint 2151289ccf6b18702c0b0e2f3f5db7d9c1d79386; stopped at first gate with UNEXPECTED_ORIGIN, REVIEW_REQUIRED, recovered=[]; LL_PRECHECK/BASELINE_PRECHECK PENDING, LL_RETEST NOT_EXECUTED. No fetch, merge or source recovery reached by the script; no Docker/DB/F activity reported.
+- **Source evidence:** `Testing/Scripts/CJ_Collector_Recovery_20261201_223836_7216a46f.py`, owner SHA256 eff1c346a3794c911f1f4d1937c392bcd185d1f638ee346584a880b4102a44b9. Report `Testing/Runs/CJ_COLLECTOR_RECOVERY_20261201_223836_a2415adf/RESULTS.json`, owner SHA256 a46a41e062a96bfd3576cbca775a8bbe0c7afd5f3659bcdf980ac82a7ed236ef. Local bytes not independently inspected. Exact native output not provided; no numeric process exit in pasted result.
+- **Diagnosis:** previous helper accepted only literal HTTPS URL without .git suffix; the actual origin string is not yet known. Harmless .git suffix/case variation is a hypothesis, not a confirmed root cause. A different repository, credentials, port, or transport must not silently pass. Do not change origin or disable identity guard. Classify locally without publishing raw URL or credentials, allow only explicitly reviewed exact repository forms; verify current remote main and fixed checkpoint and all source hashes before recovery. Preserve previous helper and report; use distinct version for correction and validate before retry. 029 remains OPEN, offline collector tests not executed, no baseline promotion.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -579,3 +588,4 @@
 | 2026-12-01 | 3.20 | Reopen CJ-LL-029 for collector ZIP delivery PathNotFound and Python Errno 2; no test executed. |
 | 2026-12-01 | 3.21 | Record repeated directory PathNotFound under 029; exact ZIP/source independently reviewed; guarded explicit acquisition pending. |
 | 2026-12-01 | 3.22 | Publish four exact reviewed collector source files on isolated checkpoint, remote blob readback 4/4 PASS; local recovery and offline retest pending. |
+| 2026-12-01 | 3.23 | Register CJ-LL-030 origin string mismatch; source and report pinned, address classification pending. No retry or network pin change. |
