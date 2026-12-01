@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.26",
+  "version": "1.27",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,13 +30,13 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 116,
+    "distinct_64_hex_values": 118,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
       "REPORT_SHA256": 16,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 29,
+      "MANIFEST_SHA256": 31,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 8,
       "CONTAINER_ID": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 7,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 95,
-    "total_records": 140,
+    "file_sha256_count": 97,
+    "total_records": 142,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2202,6 +2202,24 @@
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH10_MAPPING_REVIEW_CANDIDATES": {
+      "type": "MANIFEST_SHA256",
+      "value": "506e49e513b0f65c327051216c36cc67773d38c45bdf3d81e1a7a23395617a1a",
+      "object": "Documentation/Archive/Batch10_Mapping_Review_20261201_190354_1f03b223/MAPPING_REVIEW_CANDIDATES.csv",
+      "verification": "UPLOADED_CSV_SHA256_AND_1934_ROW_METADATA_REVIEW_VERIFIED; six remote source revision references verified",
+      "note": "1934 mappings, 339 distinct canonical sources, 1882 main and 52 checkpoint paths; all destination paths unique and expected/restored hashes agree. Metadata-only publication approved conditional on exact CSV bytes, full manifest subset and raw canonical blob rechecks. Actual recovery is owner-reported. Publication pending.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH10_SENSITIVE_MAPPING_HOLD": {
+      "type": "MANIFEST_SHA256",
+      "value": "afd2c0693223063c03d3d7294acebf55a57a36e4b8d3de56e9235a55802cc7c5",
+      "object": "Documentation/Archive/Batch10_Mapping_Review_20261201_190354_1f03b223/LOCAL_SENSITIVE_MAPPING_HOLD.csv",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not inspected",
+      "note": "16 mappings excluded from publication and not shared. Local-only pending separate confidentiality decision; existing source bytes remain recoverable in owner test.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
     }
   },
   "network_baseline": {
@@ -2494,6 +2512,13 @@
       "change": "Register Batch10 recovery manifest and safe summary (140 records); owner reports 1950/1950 remote path restoration, total 2071/2962 frozen inventory entries verified recoverable. Mapping review/publication pending; no new source checkpoint or runtime change.",
       "prior_registry_blob": "a923fce485a4ccd1fba28a5dc1ccbc365746a5b7",
       "prior_main_commit": "52da268bf5fa35fecf34067d4aac0633a8ae95c7"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.27",
+      "change": "Register Batch10 reviewed 1934-row mapping subset and 16-row local hold evidence (142 records). Metadata review completed; conditional publication pending raw canonical source and exact subset checks. Runtime pins unchanged.",
+      "prior_registry_blob": "cb04d26bc3e0ec11da73b11cfde5ce81662cf29f",
+      "prior_main_commit": "55e58021fa5f5ae45a4c42204cb7de169cddc0d8"
     }
   ],
   "diagnostic_image_inventory": {
