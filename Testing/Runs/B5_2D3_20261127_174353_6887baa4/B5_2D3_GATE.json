@@ -1,0 +1,9 @@
+{
+  "next": "B5.2D4",
+  "real_wechat_login": false,
+  "release_gate": "V1_NO_GO",
+  "source_manifest_sha256": "8c0b8482ee670f745c0bda3000db3089c6429e61f6240170869f7716ec9b751b",
+  "stack_run": "B5_2D2_20261127_173947_7f6493c9",
+  "status": "PASS",
+  "synthetic_only": true
+}

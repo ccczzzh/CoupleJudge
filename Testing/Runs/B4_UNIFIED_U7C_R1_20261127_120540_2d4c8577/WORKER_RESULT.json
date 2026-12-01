@@ -1,0 +1,71 @@
+{
+  "status": "FAIL",
+  "error_type": "RuntimeError",
+  "trace": [
+    {
+      "file": "u7c_worker.py",
+      "line": 104,
+      "function": "execute"
+    },
+    {
+      "file": "adapted_full_regression.py",
+      "line": 218,
+      "function": "exercise"
+    },
+    {
+      "file": "adapted_full_regression.py",
+      "line": 202,
+      "function": "exercise_inner"
+    },
+    {
+      "file": "runners.py",
+      "line": 189,
+      "function": "run"
+    },
+    {
+      "file": "runners.py",
+      "line": 59,
+      "function": "__enter__"
+    },
+    {
+      "file": "runners.py",
+      "line": 137,
+      "function": "_lazy_init"
+    },
+    {
+      "file": "events.py",
+      "line": 810,
+      "function": "new_event_loop"
+    },
+    {
+      "file": "events.py",
+      "line": 699,
+      "function": "new_event_loop"
+    },
+    {
+      "file": "windows_events.py",
+      "line": 315,
+      "function": "__init__"
+    },
+    {
+      "file": "proactor_events.py",
+      "line": 639,
+      "function": "__init__"
+    },
+    {
+      "file": "proactor_events.py",
+      "line": 784,
+      "function": "_make_self_pipe"
+    },
+    {
+      "file": "socket.py",
+      "line": 641,
+      "function": "socketpair"
+    },
+    {
+      "file": "u7c_worker.py",
+      "line": 58,
+      "function": "checked_connect"
+    }
+  ]
+}

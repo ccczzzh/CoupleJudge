@@ -1,0 +1,7 @@
+{
+  "event_loop": "PASS",
+  "socketpair_scope": "PASS",
+  "external_network_blocked": true,
+  "other_loopback_ports_blocked": true,
+  "owned_mysql_allowed": true
+}

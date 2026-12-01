@@ -1,0 +1,10 @@
+{
+  "frontend/src/services/auth-session.ts": "eee34b859f851588a42b681146c80a4518bbb74ac92da6d44060486d90428d36",
+  "frontend/src/services/relationship-privacy.ts": "029449d707edd5ea922416160d19a91e4b995e7916f4daae73246f2a0066d524",
+  "frontend/src/services/api-client.ts": "701e3af5d04267b40df49e4a2c8b89f0e6791366cf11745219d31a5e8c3180f2",
+  "frontend/src/services/wechat-login.ts": "aa90594c46431eaee2697db0b9677d929d9450f0eabd2c6046c50b779ea31563",
+  "frontend/src/services/couple-api.ts": "6b8aa5f115c07186c11bd84c46a02062942b9fec36181d70244067dab8c351b7",
+  "frontend/src/services/decision-api.ts": "66b807e3622bbac31b4314b7bcd6b2e89fb67861177899e446ddf0276b14f5b8",
+  "frontend/src/services/page-privacy.ts": "3f8ba154f4c403a79cfb3dc20dced2518fcb6395a48540a41517bce4d56fc4f4",
+  "frontend/src/services/foreground-privacy.ts": "a87895e84745044e1d170b88fc110beacd7d8cbbac84a4c1bc08a8ae114e9bab"
+}

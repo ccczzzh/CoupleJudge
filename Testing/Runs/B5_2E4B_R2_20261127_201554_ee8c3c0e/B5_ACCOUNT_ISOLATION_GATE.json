@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "fingerprint": "bb1132b5da355b6ab029c62512c159345b43347f126fd091f33b5e052d088165",
+  "source_manifest_sha256": "8c0b8482ee670f745c0bda3000db3089c6429e61f6240170869f7716ec9b751b",
+  "rotation_run": "B5_2E4A_R4_20261127_200946_c31d2cc4",
+  "mock_checks": 20,
+  "actual_device_account_switch": false,
+  "release_gate": "V1_NO_GO"
+}
