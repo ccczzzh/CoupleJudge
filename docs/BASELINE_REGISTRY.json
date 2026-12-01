@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.42",
+  "version": "1.43",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,11 +30,11 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 149,
+    "distinct_64_hex_values": 150,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 25,
+      "REPORT_SHA256": 26,
       "SCRIPT_SHA256": 19,
       "MANIFEST_SHA256": 51,
       "TOOL_SHA256": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 9,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 128,
-    "total_records": 181,
+    "file_sha256_count": 129,
+    "total_records": 182,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2569,6 +2569,15 @@
       "status": "OBSERVED_UNAPPROVED",
       "verification": "OWNER_REPORTED_D1 dual listing and metadata, zero members, stable final ID set; historical config hashes NOT_TESTED",
       "source_refs": []
+    },
+    "RESUME_PRECHECK_02_D2_PREP_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "4ea0b4fdd35d5c6806818c26a8efbfed7091868f2f085829fec8838a4d728c34",
+      "object": "Testing/Runs/RESUME_PRECHECK_02_D2_PREP_20261201_202733_6ace122d/RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected",
+      "note": "Scoped search 151 PS1, zero candidates, 0 scan errors, 1 reparse point skipped; historical algorithm source not yet recovered.",
+      "source_refs": []
     }
   },
   "network_baseline": {
@@ -2687,6 +2696,13 @@
         "protected_nine_ids_match": true,
         "historical_config_hash_match": "NOT_TESTED",
         "root_cause": "UNKNOWN",
+        "approved": false
+      },
+      "d2_prep": {
+        "status": "DISCOVERY_COMPLETE_REVIEW_REQUIRED",
+        "report_key": "RESUME_PRECHECK_02_D2_PREP_REPORT",
+        "canonicalizer_source": "NOT_RECOVERED",
+        "historical_config_hash_match": "NOT_TESTED",
         "approved": false
       }
     }
@@ -2990,6 +3006,13 @@
       "change": "Register D1 report and observed unapproved fifth bridge; retain prior approved keys for diagnostic comparison only; historical configuration review pending.",
       "prior_registry_blob": "168fb21b76925561364592fd125eb5bd8803a539",
       "prior_main_commit": "6d4d5171a11794d5830c3ce4e784ffbd3e5bb2f1"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.43",
+      "change": "Register D2-PREP discovery report; no runtime pins changed, candidate bridge unapproved and historical config review blocked on exact canonicalizer source.",
+      "prior_registry_blob": "c332233abad7688d93edc34fb678bc7fff59da14",
+      "prior_main_commit": "8dc0a5b786226973ba8411df19d8f5482b90d631"
     }
   ],
   "diagnostic_image_inventory": {
