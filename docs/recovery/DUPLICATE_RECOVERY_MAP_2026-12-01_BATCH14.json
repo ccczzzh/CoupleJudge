@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "scope": "26 Batch14 duplicate paths; 53 direct files remain in independent checkpoint; historical evidence only.",
+  "source_manifest_sha256": "592bebcd218b1084229196e3ce01ed7d295d1df547dc0b216f9013038d6d0bcb",
+  "verification": "Uploaded CSV fingerprint and 79 records reviewed; 26 duplicate mappings reference 15 direct paths. Actual isolated restore is owner-reported.",
+  "mappings": [
+    {
+      "duplicate_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_e25a9fd5/backend/requirements-mysql.txt",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/requirements-mysql.txt",
+      "sha256": "2ac5ceaa086bc7c05fd785cd088de20270ccf5a75214964f533c149cac7655be",
+      "bytes": 54,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Stage/B5_2D1_20261127_173711_d3846b21/backend/requirements-mysql.txt",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/requirements-mysql.txt",
+      "sha256": "2ac5ceaa086bc7c05fd785cd088de20270ccf5a75214964f533c149cac7655be",
+      "bytes": 54,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7A_R1_20261127_115246_fd962fcb/backend/requirements-mysql.txt",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/requirements-mysql.txt",
+      "sha256": "2ac5ceaa086bc7c05fd785cd088de20270ccf5a75214964f533c149cac7655be",
+      "bytes": 54,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7B_R1_20261127_115528_c78c2177/backend/requirements-mysql.txt",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/requirements-mysql.txt",
+      "sha256": "2ac5ceaa086bc7c05fd785cd088de20270ccf5a75214964f533c149cac7655be",
+      "bytes": 54,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7B_R2_20261127_115641_ff3271e5/backend/requirements-mysql.txt",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/requirements-mysql.txt",
+      "sha256": "2ac5ceaa086bc7c05fd785cd088de20270ccf5a75214964f533c149cac7655be",
+      "bytes": 54,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7B_R3_20261127_120318_060dcbce/backend/requirements-mysql.txt",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/requirements-mysql.txt",
+      "sha256": "2ac5ceaa086bc7c05fd785cd088de20270ccf5a75214964f533c149cac7655be",
+      "bytes": 54,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120540_2d4c8577/backend/requirements-mysql.txt",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/requirements-mysql.txt",
+      "sha256": "2ac5ceaa086bc7c05fd785cd088de20270ccf5a75214964f533c149cac7655be",
+      "bytes": 54,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120659_bf9cb29e/SUPERVISOR_RESULT.json",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120540_2d4c8577/SUPERVISOR_RESULT.json",
+      "sha256": "567b7ad62ddadf26af33227873df6798a8652b395fbcb095c5761b804fd34384",
+      "bytes": 116,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120659_bf9cb29e/TEST_PROGRESS.txt",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120540_2d4c8577/TEST_PROGRESS.txt",
+      "sha256": "5948556558083bc1ad515d4b4dbea9c4f036c6b95165d71628b50d24461bfe54",
+      "bytes": 43,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120659_bf9cb29e/WORKER_RESULT.json",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120540_2d4c8577/WORKER_RESULT.json",
+      "sha256": "00c7c801226bdcc4b49ecf5c795765e472b094d725b92e3ace99b8ac23d1062f",
+      "bytes": 1385,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120659_bf9cb29e/backend/requirements-mysql.txt",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/requirements-mysql.txt",
+      "sha256": "2ac5ceaa086bc7c05fd785cd088de20270ccf5a75214964f533c149cac7655be",
+      "bytes": 54,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120659_bf9cb29e/result.json",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120540_2d4c8577/result.json",
+      "sha256": "b2993c2f8999e80df59167a8fd715b0c5b7cba2c118fd9ec1c36f14cbca28194",
+      "bytes": 221,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_120927_68a19982/backend/requirements-mysql.txt",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/requirements-mysql.txt",
+      "sha256": "2ac5ceaa086bc7c05fd785cd088de20270ccf5a75214964f533c149cac7655be",
+      "bytes": 54,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_120927_68a19982/result.json",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U7B_R3_20261127_120318_060dcbce/result.json",
+      "sha256": "f8f6655abc71179bf5bffe254cf893c96b7726ae83e71c8232b6764a05f22270",
+      "bytes": 220,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_131737_703753e6/ASYNCIO_PREFLIGHT.json",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_120927_68a19982/ASYNCIO_PREFLIGHT.json",
+      "sha256": "f8c847865ac5e58d829b0be696d69b23fa83c8fe7b7cc5e2eda6cda6c11d0c1c",
+      "bytes": 169,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_131737_703753e6/SUPERVISOR_RESULT.json",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_120927_68a19982/SUPERVISOR_RESULT.json",
+      "sha256": "e1de29daeb3e14eace164b5d98ce8ca4f0b84654333e7461dad5a47d80ac2249",
+      "bytes": 110,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_131737_703753e6/TEST_PROGRESS.txt",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_120927_68a19982/TEST_PROGRESS.txt",
+      "sha256": "e7033684cea185891b0834f76b24a063f376d57540214c809805ae718ec537e2",
+      "bytes": 362,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_131737_703753e6/WORKER_RESULT.json",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_120927_68a19982/WORKER_RESULT.json",
+      "sha256": "6ca7b37bcd65b2ce76d93d91be6e84fb965074bc0f96cdda4a8cb4b11d4efa5f",
+      "bytes": 80,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_131737_703753e6/backend/requirements-mysql.txt",
+      "canonical_path": "Development/Stage/B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1/backend/requirements-mysql.txt",
+      "sha256": "2ac5ceaa086bc7c05fd785cd088de20270ccf5a75214964f533c149cac7655be",
+      "bytes": 54,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_131737_703753e6/result.json",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U7B_R3_20261127_120318_060dcbce/result.json",
+      "sha256": "f8f6655abc71179bf5bffe254cf893c96b7726ae83e71c8232b6764a05f22270",
+      "bytes": 220,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984/DIST_SHA256.json",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U10A_R1_20261127_135440_498e39b3/SIMULATOR_PAYLOAD_SHA256.json",
+      "sha256": "ff0652bafca26af39d91a938fc3072f3d841e18a74dc968f5b2f70c0005a4a04",
+      "bytes": 5515,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/B4_UNIFIED_U9B2A_R2_20261127_131810_8c96d51c/MIGRATION_RESULT.json",
+      "canonical_path": "Testing/Runs/B4_UNIFIED_U9B2A_R2_20261127_131810_8c96d51c/MIGRATION_DIAGNOSTIC.json",
+      "sha256": "74a2a22099e349f891a574b885cc5762981db4446b5022a2a7c03e25dd3c30c4",
+      "bytes": 102,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/Main_Archive_Close_R3_20261127_184041_27677d7b/LOCAL_STATE_BEFORE.json",
+      "canonical_path": "Testing/Runs/Main_Archive_Close_R2_20261127_183825_8a54c440/LOCAL_STATE_BEFORE.json",
+      "sha256": "23f151acc1655c2b3c4694b5e8c3be0e161c8368d1e7300527c462be3643a15e",
+      "bytes": 355,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/Main_Sync_Review_20261127_180723_2e4d4b65/INVENTORY_ERRORS.json",
+      "canonical_path": "Testing/Runs/Downloads_Organizer_20261127_180330_8b09349e/FAILED.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bytes": 2,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/Main_Sync_Review_20261127_180723_2e4d4b65/LOCAL_TRACKED_STATUS.json",
+      "canonical_path": "Testing/Runs/Downloads_Organizer_20261127_180330_8b09349e/FAILED.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bytes": 2,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Runs/RECOVERY_ENCRYPTION_R2_20261128_153343_a3218ca2/synthetic_test.txt",
+      "canonical_path": "Testing/Runs/RECOVERY_ENCRYPTION_R2_20261128_153343_a3218ca2/Restored/synthetic_test.txt",
+      "sha256": "9a440ef6eea3acfdf26620d0d8a11c6cad63da40095846258e91018a428f0fac",
+      "bytes": 49,
+      "branch": "checkpoint/2026-12-01-assets-batch14",
+      "commit": "5efeb14f52781f25005e8381908ec64f00462a8a",
+      "restore_result": "PASS_SCOPED"
+    }
+  ]
+}
