@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.19",
+  "version": "1.20",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,29 +30,29 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 101,
+    "distinct_64_hex_values": 102,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
       "REPORT_SHA256": 12,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 19,
+      "MANIFEST_SHA256": 20,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 7,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 13,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 6,
+      "GIT_COMMIT": 7,
       "GIT_TREE": 1,
       "GIT_BLOB": 2,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
-      "GIT_BRANCH": 5,
+      "GIT_BRANCH": 6,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 80,
-    "total_records": 120,
+    "file_sha256_count": 81,
+    "total_records": 123,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2022,6 +2022,33 @@
       "source_refs": [],
       "verification": "GITHUB_EXACT_CONTENT_READBACK; reviewed uploaded source CSV SHA256 and branch heads verified",
       "note": "Six mappings, owner-reported actual restore 6/6 PASS_SCOPED; remote map content verified. Canonical assets in independent Batch02 and Batch03 branches."
+    },
+    "ASSET_CHECKPOINT_20261201_BATCH06_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "9c3fe4135a631a6d9953a829f323c6bd40d8f1e9",
+      "object": "Batch06 source checkpoint commit",
+      "verification": "GITHUB_BRANCH_HEAD_AND_16_ADDED_PATHS_VERIFIED",
+      "note": "One commit adding 16 reviewed historical Python files. Owner reports 16/16 independent binary-safe recovery PASS_SCOPED. No execution or runtime acceptance.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_20261201_BATCH06_BRANCH": {
+      "type": "GIT_BRANCH",
+      "value": "checkpoint/2026-12-01-assets-batch06",
+      "object": "Batch06 independent source checkpoint",
+      "verification": "GITHUB_BRANCH_HEAD_VERIFIED",
+      "note": "Noncumulative. Preserve Batch01–04 branches separately.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH06_RESTORE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "b938aa88ed1ffc4931b0adcd6f5bbdd8e694c82f6fdbfe1b5f0bf713aa823ba8",
+      "object": "CoupleJudge_Recovery_Verification/Batch06_Source_20261201_182814_a7aac1c8/RESTORE_VERIFICATION.csv",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected",
+      "note": "16/16 raw-byte restoration, 105 unique contents and 111 original paths recoverable in tested scope, including six earlier verified duplicate mappings. Four Batch06 candidates held. No database or full-project recovery.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
     }
   },
   "network_baseline": {
@@ -2265,6 +2292,13 @@
       "change": "Register remote six-row reviewed duplicate map (120 records); historical restore evidence preserved. No new source checkpoint or runtime changes.",
       "prior_registry_blob": "3f23c7aa6b226b1941ff3db19cecf38e25e8a791",
       "prior_main_commit": "841c701b29f7f2e94df90937193b583eaa092edb"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.20",
+      "change": "Register Batch06 independent source checkpoint and restoration manifest (123 records). Owner-reported 16/16 restore, 105 unique contents and 111 verified original paths. Runtime pins unchanged.",
+      "prior_registry_blob": "8de29d62723fc7e64f4caf77a2992d088601bcf9",
+      "prior_main_commit": "3ad40b9578cbdfa8196a77dba0ae4a09eadd6e52"
     }
   ],
   "diagnostic_image_inventory": {
