@@ -28,6 +28,13 @@
 - 累计三条非累计独立 checkpoint 分支，61/237 原始优先候选上传及恢复通过；4 个暂缓，172 个尚未进入审核批次（含可能重复内容），2683 个其他原始候选待分类。局部源码保护并非数据库或完整项目恢复。
 - Baseline Registry v1.15（107 records），Lessons Learned v3.3 不变。Batch04 应读取前3批清单并排除已处理路径与相同 SHA256，先核算剩余无警告候选，再安排有警告资产的本地脱敏审核。日终交接仍 INCOMPLETE；业务门禁及 A-R3-P2 离线准备限制不变。
 
+### Batch04 阶段性追加（2026-12-01）
+
+- 237 项原始优先资产完成分类对账：此前批次65项、此前内容重复8项、Batch04候选36项、需安全审核128项。Batch04 中28个历史源码/文档/审核证据获存档审批，8个环境及恢复证据 JSON 暂缓。原件均保留 E 盘。
+- [Batch04 独立 checkpoint](https://github.com/ccczzzh/CoupleJudge/tree/checkpoint/2026-12-01-assets-batch04)：a79b4c5dd5f70ec34cd0e7e807e12c623350374c。GitHub 独立核实分支 head 与28个新增路径；owner 报告原始字节和独立远程二进制恢复 SHA256 28/28 PASS_SCOPED；未执行历史脚本、修改数据库或访问 F 盘。CJ-LL-024 防护连续三批通过，无本地新报错。
+- 当前四个非累计独立 checkpoint 分支：89/237 个原始优先资产上传及实际恢复；12个已审核暂缓、8个重复路径未验证恢复映射、128个带安全警告文件待审核。另2683个其他原始候选待分类。按此前预审191份不同内容计，89/191已保护；重复路径和全项目恢复不得推定通过。
+- Baseline Registry v1.16（113 records），Lessons Learned v3.3 不变。下一步 Batch05：复核对账表及原始清单，按 SHA256 分组并进行本地敏感值检查，只输出无敏感值的分类摘要，真实凭证、原始个人数据、未审核归档及数据库证据不得直接上传；重复映射须独立验证。日终交接仍 INCOMPLETE；业务门禁及 A-R3-P2 离线准备限制不变。
+
 ## 1. 当前状态与最短恢复路径
 
 **最近日终交接：[2026-11-30 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-30_EOD.md)。** 下次先核对main、最新准则/LL/registry、关机后Docker资源身份及待补日终保护事项；继续 **RESUME-04A.2-A-R3-P2** 离线runner准备，[A-R3方案](docs/BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md)已完成，实际执行另批。禁止创建/启动/删除、源卷读写、安装/拉取。
