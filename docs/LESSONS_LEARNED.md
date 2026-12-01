@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.25  
+**Version:** 3.26  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -77,6 +77,8 @@
 | [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Candidate source paths absent | RESOLVED_SCOPED — checkpoint restoration 4/4 and Windows offline 30/30 |
 
 | [CJ-LL-030](#cj-ll-030) | 2026-12-01 | Checkpoint recovery origin string mismatch | RESOLVED_SCOPED — .git allowlist correction and actual recovery PASS |
+
+| [CJ-LL-031](#cj-ll-031) | 2026-12-01 | Historical container state evidence incompatible with Collector v1.0 full reference contract | OPEN — missing evidence; no fabricated fields or guard relaxation |
 
 ## 3. Detailed records / 详细记录
 
@@ -507,6 +509,13 @@
 
 - **2026-12-01 actual R2 retest:** Owner-reported R2 run 20261201_224202_45b7eda8 at main f4ae42c3fa0301bc20d1a926dd95c41743707bb9; standard1.6/LL3.24/registry1.50; origin unchanged, exact checkpoint 2151289ccf6b18702c0b0e2f3f5db7d9c1d79386; original R1 source hash verified and retained, four collector source/manifest hashes matched, isolated run copies retained, dependency hash PASS, recovery child exit0, overall PASS_SCOPED. R2 source Testing/Scripts/CJ_Collector_Recovery_R2_20261201_224202_48dc459f.py SHA256 8e5bc47cf5e9f4282dda5e20e9d28129520ff86dffbce0ada3910205f9ad04bd; recovery report Testing/Runs/CJ_COLLECTOR_RECOVERY_20261201_224202_45b7eda8/RESULTS.json SHA256 42387fa8aee411af59d001204e7d1508b400c0a1a83a592b94d87b1a1510e9bb. Collector Windows run 20261201_224208_80221a3f Python3.13.15 exit0, 30/30 PASS, 0 failures/errors/skips, sources unchanged; FINAL_RESULTS SHA256 ed70a6b75a8137f1b3d9bf86230daeb1d3814f80dd081c2d29895dc2f1318652; inner report SHA256 74e428a5c4857fbbd1bbebcd81b541bcddf9f39eb64482b2a7ff495b8e8b5b6d. Historical R1.1 report hash PASS and shape reported: CONTAINERS list[14] keys configured_ports,id,image,listed_state,mount_types,mysql_tmpfs,name,network_count,runtime_ports,state; IMAGES list[3] keys available,id; FIELD_ERRORS list[0]. No raw record values disclosed. Historical report schema observed, not adapter implementation or proof of historical configuration equality. All local evidence owner-reported; connector did not independently inspect local bytes. No Docker commands/DB writes/F access or new baseline approval. CJ-LL-030 RESOLVED_SCOPED for observed same-repository HTTPS .git suffix. Origin guard retained; no blanket approval for other URL forms. Preserve original R1 failure. Further live collector design and acceptance separate; CJ-LL-015/018 remain OPEN.
 
+<a id="cj-ll-031"></a>
+### CJ-LL-031 — Historical state evidence and collector contract gap
+
+- **Observed:** Owner D3.4-ADAPTER-D1 run 20261201_224723_153c88f1, main 5c44a5e59670a13af9568fd97ca78b080850fe72, std1.6/LL3.25/registry1.51, DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED, error NONE, Git sync and original R1.1 report SHA PASS, ID fixtures 3/3. Historical 14/14 unique full IDs, three additional distinct registry IDs, overlap0, union17; all 14 historical image references match five registered images. All ten historical fields present in 14/14 rows, id/name/image/state/listed_state/mount_types/network_count strings, mysql_tmpfs bool, configured_ports/runtime_ports lists. Historical state is string, not full state object. Collector nested Status/Running/ExitCode/OOMKilled/StartedAt/FinishedAt coverage 0/14 each; direct historical state string is available but not a verified exited value for every row. Three added observations state/exit_code/oom_killed 3/3; started_at/finished_at 2/3 (failed fixture missing). Source Testing/Scripts/CJ_Historical_Adapter_D1_20261201_224723_c86fde14.py SHA256 ddeed1d1bbfaec9b8164fe0e4d07cd764a0e50b6f93b323fce7e1e04a0c53ca3; report Testing/Runs/CJ_HISTORICAL_ADAPTER_D1_20261201_224723_153c88f1/RESULTS.json SHA256 8c08227c3e085e3860d7d2c18cdf471fde876dde5520f656f5723667d6124526. Owner-reported, no independent local byte or field value read. No Docker commands/DB writes/F access, no new baseline approval.
+- **Impact:** identity reconciliation passed, not full historical container state acceptance. Collector v1.0 was reviewed at checkpoint 2151289ccf6b18702c0b0e2f3f5db7d9c1d79386; its synthetic contract requires all 17 rows to contain Image and complete six-field State and pins registry 1.46. Current registry is newer; do not execute this core as a live guard. This is an evidence/contract gap rather than a failed D1 execution.
+- **Next:** bounded search of existing historical evidence for missing state fields (exact pinned source, provenance and matching full IDs, no raw secret output); check actual historical status values, name/image and other comparable fields. If insufficient, explicitly record unknowns and propose independent fresh read-only candidate observations, with historical vs newly observed fields distinguished and owner approval of any policy/baseline transition. No fabricated exit codes/timestamps or blanket substitution, no silent weakening of exact comparison; actual capture and operational approval separate. Preserve 015/018 OPEN and V1_NO_GO. Revised adapter/collector contract needs distinct version and offline regressions before use.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -597,3 +606,4 @@
 | 2026-12-01 | 3.23 | Register CJ-LL-030 origin string mismatch; source and report pinned, address classification pending. No retry or network pin change. |
 | 2026-12-01 | 3.24 | Confirm owner-reported HTTPS .git suffix classification for 030; guarded R2 correction/retest pending, no runtime authorization. |
 | 2026-12-01 | 3.25 | Actual R2 checkpoint restoration 4/4 and Windows collector 30/30 PASS; 029/030 RESOLVED_SCOPED; historical report hash/shape observed, adapter/live capture pending. |
+| 2026-12-01 | 3.26 | Record D1 historical 14+3 identities PASS, new 031 historical state evidence and v1.0 contract gap; bounded evidence review pending. |
