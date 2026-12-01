@@ -35,6 +35,13 @@
 - 当前四个非累计独立 checkpoint 分支：89/237 个原始优先资产上传及实际恢复；12个已审核暂缓、8个重复路径未验证恢复映射、128个带安全警告文件待审核。另2683个其他原始候选待分类。按此前预审191份不同内容计，89/191已保护；重复路径和全项目恢复不得推定通过。
 - Baseline Registry v1.16（113 records），Lessons Learned v3.3 不变。下一步 Batch05：复核对账表及原始清单，按 SHA256 分组并进行本地敏感值检查，只输出无敏感值的分类摘要，真实凭证、原始个人数据、未审核归档及数据库证据不得直接上传；重复映射须独立验证。日终交接仍 INCOMPLETE；业务门禁及 A-R3-P2 离线准备限制不变。
 
+### Batch05 阶段性追加（2026-12-01）
+
+- Owner 实测：合成扫描器测试5/5 PASS、四个远端 checkpoint 分支 head 4/4 PASS、原始237个本地优先资产 SHA256 237/237 PASS；191份不同内容中89份已上传并实际恢复。未上传新资产，未执行历史脚本、修改数据库或访问 F 盘，无新报错。
+- 128个带关键词警告的路径对应90份不同内容：SOURCE_REVIEW 20、ENVIRONMENT_REVIEW 39、SENSITIVE_VALUE_REVIEW 23、DATA_REVIEW 4、ARCHIVE_HOLD 3、LARGE_FILE_HOLD 1。规则扫描仅作分类，不等同敏感信息已排除或批准上传；详细队列保留 E 盘。
+- 46个重复路径中6个有已保护内容的远程映射候选、40个仍 LOCAL_ONLY_PENDING；路径恢复尚未执行，不能计入实际恢复。12个此前暂缓的不同内容继续保留。
+- Baseline Registry v1.17（116 records）记录安全队列、重复映射及安全摘要的 owner-reported SHA256，Lessons Learned v3.3 不变。下一步先对20个 SOURCE_REVIEW 内容进行本地确认，明确同意分享后再作逐文件内容审核；可并行验证6个重复路径的隔离恢复。不得传输真实秘密、私人数据、未审核归档。另2683个其他原始候选待分类，日终交接仍 INCOMPLETE；原业务门禁与 A-R3-P2 离线准备限制不变。
+
 ## 1. 当前状态与最短恢复路径
 
 **最近日终交接：[2026-11-30 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-30_EOD.md)。** 下次先核对main、最新准则/LL/registry、关机后Docker资源身份及待补日终保护事项；继续 **RESUME-04A.2-A-R3-P2** 离线runner准备，[A-R3方案](docs/BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md)已完成，实际执行另批。禁止创建/启动/删除、源卷读写、安装/拉取。
