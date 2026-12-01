@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.8  
+**Version:** 3.9  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -69,6 +69,8 @@
 | [CJ-LL-025](#cj-ll-025) | 2026-12-01 | Batch07 registry update connector internal error | RESOLVED_SCOPED |
 
 | [CJ-LL-026](#cj-ll-026) | 2026-12-01 | Batch09 untracked non-regular filesystem entry | RESOLVED_SCOPED |
+
+| [CJ-LL-027](#cj-ll-027) | 2026-12-01 | FINAL ASSET GATE Docker read-only inspect failure | OPEN |
 
 ## 3. Detailed records / 详细记录
 
@@ -432,6 +434,17 @@
 - Prevention: separate regular files from directory entries before reading; retain explicit metadata-only holds and stop on unexpected types or identity changes; pin diagnostic evidence, use NUL-delimited Git paths and validate filesystem components. Do not assume directory contents or protection from a .git marker.
 - Current status: RESOLVED_SCOPED for the corrected inventory of these entries. Original failure retained; nested repository contents/remote protection, historical exact path set, other content review and actual remote recovery remain unverified.
 
+<a id="cj-ll-027"></a>
+### CJ-LL-027 — FINAL ASSET GATE Docker read-only inspect failure
+
+- Date: 2026-12-01. Stage: DATABASE_METADATA_GATE; main dba58f58a863bd41966cba62e12354ca381e0d38, Baseline Registry v1.38, LL v3.8.
+- Owner-reported actual result: stages 1–4 completed without a reported error, stage 5 stopped with RuntimeError: Docker read-only query failed: inspect. Overall STOPPED; no final acceptance JSON reported.
+- Confirmed defect in diagnostic evidence: the wrapper discarded native stderr and actual exit code, and used only the subcommand name; the exact failed inspect invocation is not distinguishable from the console report. Root cause of Docker failure unknown. Daemon unavailable, missing container, context/resource mismatch or CLI/template error are hypotheses, not findings.
+- Impact: final combined acceptance incomplete; prior independently tested frozen asset byte recovery remains valid within its scope. Database resource identity/state and consistency/restore not established by this run. No Docker mutation or source-volume content access authorized; the script contains read-only queries only.
+- Next diagnostic: verify current main/registry and local CLI context endpoint without starting Docker; query server availability and classify native exit/stderr locally; only if server responds, independently query exact registered source ID and individual safe fields/mount metadata. Preserve command labels, exit codes, redacted error classifications, and local-only stderr evidence; never expose Env, credentials, raw inspect or volume contents. Stop on absent/mismatched identities, active consumers or unavailable daemon; no automatic restart, reset, creation, or baseline promotion.
+- Proposed design correction: keep file-asset evidence acceptance separate from Docker metadata diagnostics, because CJ-STD-001 v1.5 §7.2 requires consistent database backup/restore before relevant risky operations, not as a substitute for daily file recovery. Preserve the failed combined run and actual database risk gate. Any independent file gate retry must verify its full scope; no unconditional PASS or change of safety criteria.
+- Status: OPEN. Diagnostic, correction and actual retest pending.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -440,7 +453,7 @@
 | P-02 JSON 缺失/空 map/数组形状 fixture | 004, 011, 012, 020 | D4-D2实际空数组误判复现并修复，10/10 fixture PASS；后续必须复用，通用helper待验收 |
 | P-03 外部客户端版本及完整参数预检 | 008, 009 | 诊断实测；真实逻辑备份仍待验证 |
 | P-04 Windows argv / embedded quotes / Start-Job 对照测试 | 013 | 原 template 故障复现，JSON 替代实测通过；精确 argv 根因待证实 |
-| P-05 逐命令错误分类、报告与断点恢复 | 002, 009, 013, 014 | D2 标签命令级诊断实测；最终复合断言仍缺分项证据 |
+| P-05 逐命令错误分类、报告与断点恢复 | 002, 009, 013, 014, 027 | D2 标签命令级诊断实测；最终复合断言仍缺分项证据 |
 | P-06 持久存储、独立备份与实际恢复 | 001, 007, 010 | 门禁开放，不因设计关闭 |
 | P-07 正负向认证与实际协议匹配 | 005, 006, 008 | 指定测试实测；完整通用验收待做 |
 
@@ -505,3 +518,4 @@
 | 2026-12-01 | 3.6 | Record CJ-LL-026 Batch09 classification failure on non-regular entry; root cause not established; diagnostic pending. |
 | 2026-12-01 | 3.7 | CJ-LL-026 D1 reports two directory entries with Git markers; prepare explicit metadata-only holds and full inventory retry. |
 | 2026-12-01 | 3.8 | CJ-LL-026 R2 complete actual inventory PASS_SCOPED; two directory holds accounted for, original failure preserved. |
+| 2026-12-01 | 3.9 | Record CJ-LL-027 FINAL ASSET GATE Docker inspect failure before retry; native exit/stderr omitted, root cause unknown; separate read-only diagnosis and file acceptance retest pending. |
