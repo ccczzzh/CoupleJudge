@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.28",
+  "version": "1.29",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,13 +30,13 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 118,
+    "distinct_64_hex_values": 122,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 16,
+      "REPORT_SHA256": 17,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 31,
+      "MANIFEST_SHA256": 34,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 8,
       "CONTAINER_ID": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 7,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 97,
-    "total_records": 143,
+    "file_sha256_count": 101,
+    "total_records": 147,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2229,6 +2229,42 @@
       "note": "Published at 829ec28c34b111ea6ca5ef267d9c228dfc4e5828. Approved 1934 metadata mappings only; 339 canonical raw blobs rechecked by owner. SHA256 506e49e513b0f65c327051216c36cc67773d38c45bdf3d81e1a7a23395617a1a. 16 sensitive-name mappings held locally; cumulative 2055 indexed and 2071 actually restored paths. No new source upload.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH11_REMAINING_PATH_REGISTER": {
+      "type": "MANIFEST_SHA256",
+      "value": "45a1c9ded3b8c1cdd0f2ddd0690ee2bf6800f210c5a16f85c5c74fd8738f3907",
+      "object": "Documentation/Archive/Batch11_Disposition_20261201_191206_e249ae20/REMAINING_PATH_REGISTER.csv",
+      "note": "Owner reports 891/891 remaining entries reconciled, 804 hashed paths reverified, 87 metadata-only holds. Frozen inventory 2962 entries, 2071 actual recovery paths, 2055 remote indexed. No final disposition or new upload approval.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH11_UNIQUE_CONTENT_REVIEW": {
+      "type": "MANIFEST_SHA256",
+      "value": "4d93a4e5280af0032e8d22e48d8ab39d4c5b781beeefc6d5c63e723b18b99ac7",
+      "object": "Documentation/Archive/Batch11_Disposition_20261201_191206_e249ae20/UNIQUE_CONTENT_REVIEW.csv",
+      "note": "593 distinct hashed contents, 211 duplicate paths. Unique/path decisions: existing remote match restricted 2/2; local hold 81/125; other review 30/45; evidence review 403/439; source review 77/193. Decisions are review categories only.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH11_METADATA_ONLY_HOLDS": {
+      "type": "MANIFEST_SHA256",
+      "value": "5b55bf634e6bef552eb06a0040d602d4c35b8a67f7b85caada93298d7d73ca5a",
+      "object": "Documentation/Archive/Batch11_Disposition_20261201_191206_e249ae20/METADATA_ONLY_HOLDS.csv",
+      "note": "87 metadata-only entries; content not read or hashed in Batch11. Nested repositories not traversed; no cleanup approval.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH11_SAFE_SUMMARY": {
+      "type": "REPORT_SHA256",
+      "value": "b789bf5ad900adc8ef017f0f5395f10430e03c51fac5732d676754c739edd45b",
+      "object": "Documentation/Archive/Batch11_Disposition_20261201_191206_e249ae20/SAFE_SUMMARY.json",
+      "note": "Owner reports frozen inventory and remaining-entry reconciliation PASS_SCOPED; six checkpoint heads verified; no new restores/uploads or source/database changes, no F drive access. Final disposition pending.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
     }
   },
   "network_baseline": {
@@ -2535,6 +2571,13 @@
       "change": "Register verified Batch10 remote recovery index (143 records). Owner confirms 339/339 canonical blob checks and 1934/1934 metadata publication and raw-byte remote readback. GitHub independently confirms blob and single added path. 2055 remote-indexed, 2071 actually recovered; 16 local mapping holds. Runtime pins unchanged.",
       "prior_registry_blob": "3d71b4977219df172c0fdae3941251dfe4d2207a",
       "prior_main_commit": "829ec28c34b111ea6ca5ef267d9c228dfc4e5828"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.29",
+      "change": "Register Batch11 frozen inventory reconciliation, unique content review, metadata-only holds and safe summary (147 records). 891 remaining entries reconciled, 593 distinct hashed contents, 87 metadata-only entries; final disposition pending. Runtime pins unchanged.",
+      "prior_registry_blob": "b09bd953e93ef9dbf3fa45f98abeb06551fb3ca1",
+      "prior_main_commit": "cb212b7d71381bbb5c74f75a3d4b88fc617eadc3"
     }
   ],
   "diagnostic_image_inventory": {
