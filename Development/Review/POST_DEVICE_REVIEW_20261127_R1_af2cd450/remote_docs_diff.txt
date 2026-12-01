@@ -1,0 +1,14 @@
+ README.en.md                                       | 209 +++++++++-----------
+ README.md                                          | 215 +++++++++------------
+ TODOLIST.md                                        | 179 +++++------------
+ archive/readme/README.en_2026-11-24_pre-G4H3E2.md  | 162 ++++++++++++++++
+ archive/readme/README.md                           |  16 ++
+ archive/readme/README_2026-11-24_pre-G4H3E2.md     | 164 ++++++++++++++++
+ archive/todolist/README.md                         |   8 +-
+ .../todolist/TODOLIST_2026-11-25_pre-B4_9B6C.md    | 149 ++++++++++++++
+ .../TODOLIST_2026-11-26_pre-C3_8_parser_fix.md     |  89 +++++++++
+ docs/BTWN_V1_0_Daily_Handover_2026-11-25.md        |  74 +++++++
+ docs/BTWN_V1_0_Daily_Handover_2026-11-26.md        |  64 ++++++
+ docs/product/BTWN_iOS_Development_Plan.md          | 138 +++++++++++++
+ .../standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md | 100 ++++++++++
+ 13 files changed, 1202 insertions(+), 365 deletions(-)

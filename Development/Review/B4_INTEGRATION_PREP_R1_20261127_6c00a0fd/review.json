@@ -1,0 +1,47 @@
+{
+  "checkpoint": "e8683e824d352e35c72aa5e4f2deb51b4ace0509",
+  "candidate": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_9B6D_WEAPP_REAL_R1_20261126_191944_db0b1619\\frontend",
+  "dist": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_9B6D_WEAPP_REAL_R1_20261126_191944_db0b1619\\frontend\\dist",
+  "historical_dist_manifest_sha256": "f1d84c91aa65027734b532c3199b65c2f2eb1a1ea0cfc46e6aa00a38d3ac54c1",
+  "historical_dist_entries": 56,
+  "mismatches": [
+    "project.config.json"
+  ],
+  "extra_files": [
+    "project.private.config.json"
+  ],
+  "files": [
+    {
+      "file": "frontend/src/pages/decision-recommendation/index.tsx",
+      "candidate_exists": true,
+      "checkpoint_worktree_sha256": "929d1daaa7ff13db898154bc2887fbb5d8c1945ad8a397ce616ad8b9420b68ec",
+      "candidate_sha256": "4ffe5d770981dc9ad33b602a7b98d189f7661650966a6c84308eebb44ee8dfd6"
+    },
+    {
+      "file": "frontend/tests/test_saved_random_display.cjs",
+      "candidate_exists": false,
+      "checkpoint_worktree_sha256": "b41691d00fe3d10275ebc2efac874d4a2875281a5ffb1c45b1b210944c41c218",
+      "candidate_sha256": null
+    },
+    {
+      "file": "frontend/config/index.ts",
+      "candidate_exists": true,
+      "checkpoint_worktree_sha256": "3ffeff39adeee0cf08e91c72294907593ac8fb3197bb398bb3ced3e0bc91ac8b",
+      "candidate_sha256": "6b2e5145d1aba3352c007dc2323c8d9ca835a8a5bac9a5fb0ad3373cb2ce86e0"
+    },
+    {
+      "file": "frontend/scripts/build-weapp-isolated.cjs",
+      "candidate_exists": false,
+      "checkpoint_worktree_sha256": "3852dffaf264b7ed9389619609ed5d826ff8863d4568be2dbbed949a0b04cae1",
+      "candidate_sha256": null
+    },
+    {
+      "file": "frontend/tests/test_build_environment.cjs",
+      "candidate_exists": false,
+      "checkpoint_worktree_sha256": "633306cc3a62d2432c7fcab38a72ed9f4e8ca4ee1905a1b4547026796304964b",
+      "candidate_sha256": null
+    }
+  ],
+  "page_sha256": "4ffe5d770981dc9ad33b602a7b98d189f7661650966a6c84308eebb44ee8dfd6",
+  "source_manifest_sha256": "ce6dc0da329c493134bd711bc963ac6db67ced68938d51118696e97a4bad1d3b"
+}

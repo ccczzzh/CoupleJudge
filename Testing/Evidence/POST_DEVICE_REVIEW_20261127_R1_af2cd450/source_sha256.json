@@ -1,0 +1,321 @@
+{
+  "recorded_on": "2026-11-27 Europe/London",
+  "recorded_at_utc": "2026-11-27T10:39:56.704707+00:00",
+  "provenance": "POST_ACCEPTANCE_BACKFILL / 验收后补录",
+  "historical_device_build_identity": "UNVERIFIED",
+  "notice": "Current hashes do not prove bytes used during historical phone acceptance.",
+  "files": [
+    {
+      "path": "backend/app/services/decision_recommendations.py",
+      "bytes": 16563,
+      "sha256": "24d6b6239dd7a98686f5df9b9f1e9fed1c01d2068487ab496137d31786b03d1d",
+      "mtime_utc": "2026-10-25T19:23:49.889244+00:00"
+    },
+    {
+      "path": "backend/app/services/decision_recommendations_v2.py",
+      "bytes": 7075,
+      "sha256": "dcd2090a7cbc51d57c91a0c3b6d17aa8b43266cc3ebc539de4b22b45d41ce5fd",
+      "mtime_utc": "2026-10-23T18:55:08.215415+00:00"
+    },
+    {
+      "path": "frontend/babel.config.js",
+      "bytes": 392,
+      "sha256": "87352784228d311aac43d99781095733a0110b6336a90957a7e1fdf83ba7ee98",
+      "mtime_utc": "2026-10-16T20:27:54.004853+00:00"
+    },
+    {
+      "path": "frontend/config/dev.ts",
+      "bytes": 184,
+      "sha256": "bb4f9f1c2ffcf3bb714848afec6287605c971ae2d41d6268984bbdd36b3cf456",
+      "mtime_utc": "2026-10-14T21:23:45.698060+00:00"
+    },
+    {
+      "path": "frontend/config/index.ts",
+      "bytes": 3175,
+      "sha256": "3ffeff39adeee0cf08e91c72294907593ac8fb3197bb398bb3ced3e0bc91ac8b",
+      "mtime_utc": "2026-11-26T21:17:09.325089+00:00"
+    },
+    {
+      "path": "frontend/config/prod.ts",
+      "bytes": 1252,
+      "sha256": "6cd2a5668a26769f987fa6e983148d51c4f64f06555dbc0cb26c61ffe38ed58d",
+      "mtime_utc": "2026-10-14T21:23:45.699119+00:00"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 1361648,
+      "sha256": "6a521e9816f170843241ff40881288fa257d867cbbbe222dc90d602c40f398a9",
+      "mtime_utc": "2026-10-14T21:26:35.761142+00:00"
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 2111,
+      "sha256": "9bebd5e9b69e4d5ab50e25724de4b4955c209f356015128a80e0bd913e54cb65",
+      "mtime_utc": "2026-10-14T21:23:45.702727+00:00"
+    },
+    {
+      "path": "frontend/scripts/build-weapp-isolated.cjs",
+      "bytes": 1265,
+      "sha256": "3852dffaf264b7ed9389619609ed5d826ff8863d4568be2dbbed949a0b04cae1",
+      "mtime_utc": "2026-11-26T21:15:23.394458+00:00"
+    },
+    {
+      "path": "frontend/src/app.config.ts",
+      "bytes": 1571,
+      "sha256": "282d35c5a0349f25ff14121a842330679d8f233a4927188d32bb9b0d7705d651",
+      "mtime_utc": "2026-11-24T22:49:04.529485+00:00"
+    },
+    {
+      "path": "frontend/src/app.scss",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime_utc": "2026-11-24T22:49:04.530490+00:00"
+    },
+    {
+      "path": "frontend/src/app.ts",
+      "bytes": 7924,
+      "sha256": "48f898a3e9cb694930b669b768bbcab3d6df30ea7ef16b6dc4c8cabc4f590b8b",
+      "mtime_utc": "2026-11-24T22:49:04.530490+00:00"
+    },
+    {
+      "path": "frontend/src/assets/couplejudge-logo.png",
+      "bytes": 29529,
+      "sha256": "84466f19d1b8eb6e06a6483919716bf685450aa3673b63e37c8db95b3976f2f6",
+      "mtime_utc": "2026-10-23T19:42:51.531776+00:00"
+    },
+    {
+      "path": "frontend/src/assets/CoupleJudge_50KB.png",
+      "bytes": 28540,
+      "sha256": "1de7a885ee8e173acade37661b30fc8d35f2435b2150228cbbb01541b96ae431",
+      "mtime_utc": "2026-10-28T21:40:04.339626+00:00"
+    },
+    {
+      "path": "frontend/src/assets/Designer (6).png",
+      "bytes": 1886502,
+      "sha256": "2db6d193e40f238ee6645839d86ea90a087d4b284d9b79c0b24bf0954e39f997",
+      "mtime_utc": "2026-10-28T21:40:04.350148+00:00"
+    },
+    {
+      "path": "frontend/src/assets/Designer_6_40-50KB.png",
+      "bytes": 49723,
+      "sha256": "50e74673b3daad47ce538196fd783a719298872454e0c6b4d95c4336f3867c03",
+      "mtime_utc": "2026-10-28T21:30:22.782533+00:00"
+    },
+    {
+      "path": "frontend/src/assets/tabbar/decisions-off.png",
+      "bytes": 1645,
+      "sha256": "d62a4c238cce0e4633547e6992af864f2fb93dc97a9efa5a27dc1ab9db0e1718",
+      "mtime_utc": "2026-10-14T21:54:24.420030+00:00"
+    },
+    {
+      "path": "frontend/src/assets/tabbar/decisions-on.png",
+      "bytes": 1651,
+      "sha256": "0e028bf5da492d798c40d2c0eba53efbc1daa7834d08a0e9a9b33b24c1a35c7d",
+      "mtime_utc": "2026-10-14T21:54:24.462879+00:00"
+    },
+    {
+      "path": "frontend/src/assets/tabbar/home-off.png",
+      "bytes": 1530,
+      "sha256": "4b1ff7a9ad9428f714d165010ef8a4966073892c8070e7cd20d051572c435ad1",
+      "mtime_utc": "2026-10-14T21:54:24.469391+00:00"
+    },
+    {
+      "path": "frontend/src/assets/tabbar/home-on.png",
+      "bytes": 1513,
+      "sha256": "aedadbce1f9b58ba11dc524057f9f4e4b3dc6380be5b11c1e31a526199ab2392",
+      "mtime_utc": "2026-10-14T21:54:24.437315+00:00"
+    },
+    {
+      "path": "frontend/src/assets/tabbar/love-bank-off.png",
+      "bytes": 2552,
+      "sha256": "f33ecceda4f3690aeb4579e0995be55b6599a46dcdebb8bdbea20137f6df7fd5",
+      "mtime_utc": "2026-10-14T21:54:24.443851+00:00"
+    },
+    {
+      "path": "frontend/src/assets/tabbar/love-bank-on.png",
+      "bytes": 2550,
+      "sha256": "1fa456d7a97a061320c1772d202a377584879540157bd309ed690a0bb942c0b3",
+      "mtime_utc": "2026-10-14T21:54:24.431055+00:00"
+    },
+    {
+      "path": "frontend/src/assets/tabbar/profile-off.png",
+      "bytes": 2226,
+      "sha256": "f39acab875c1397c473d7dea1589a07b947f139372e435cd2b9b284d5d2610e0",
+      "mtime_utc": "2026-10-14T21:54:24.455868+00:00"
+    },
+    {
+      "path": "frontend/src/assets/tabbar/profile-on.png",
+      "bytes": 2200,
+      "sha256": "a40613d899d7390a81a9d4db8a86d2fe8276c15203d35f619ab9da4a5c11f712",
+      "mtime_utc": "2026-10-14T21:54:24.449860+00:00"
+    },
+    {
+      "path": "frontend/src/index.html",
+      "bytes": 641,
+      "sha256": "19b9efb0d340c9b00acd9cddaec409782e5911b734aa0f01f8c64d67e1f883eb",
+      "mtime_utc": "2026-10-14T21:23:45.707233+00:00"
+    },
+    {
+      "path": "frontend/src/pages/couple-link/index.scss",
+      "bytes": 2289,
+      "sha256": "66dd9b63401e32f642764779c18c84abee16c8903e14014dc28ea8f0e65ab6d6",
+      "mtime_utc": "2026-11-24T22:49:04.531491+00:00"
+    },
+    {
+      "path": "frontend/src/pages/couple-link/index.tsx",
+      "bytes": 7130,
+      "sha256": "679b024aa1ce2142a05e836783855b6991e848da11a898e95cd7c9dd83a15951",
+      "mtime_utc": "2026-11-24T22:49:04.531491+00:00"
+    },
+    {
+      "path": "frontend/src/pages/decision-invite/index.scss",
+      "bytes": 2041,
+      "sha256": "be61857bb57569273753251d0af667ce983b00b8dd79addd2a7b11d4bc16df6c",
+      "mtime_utc": "2026-11-24T22:49:04.531491+00:00"
+    },
+    {
+      "path": "frontend/src/pages/decision-invite/index.tsx",
+      "bytes": 2356,
+      "sha256": "af0d8dade62e4eb8415d6710b6c7c605ce7c3b174de14779f10ed7bf2c439874",
+      "mtime_utc": "2026-11-24T22:49:04.531491+00:00"
+    },
+    {
+      "path": "frontend/src/pages/decision-outcome/index.tsx",
+      "bytes": 43378,
+      "sha256": "99c36fd1941721fa4e3676e5319fbbbe635a738c37caa4ff9c1952c31c090df0",
+      "mtime_utc": "2026-11-24T22:49:04.531491+00:00"
+    },
+    {
+      "path": "frontend/src/pages/decision-recommendation/index.tsx",
+      "bytes": 18235,
+      "sha256": "929d1daaa7ff13db898154bc2887fbb5d8c1945ad8a397ce616ad8b9420b68ec",
+      "mtime_utc": "2026-11-26T21:05:36.764619+00:00"
+    },
+    {
+      "path": "frontend/src/pages/decisions/index.scss",
+      "bytes": 2023,
+      "sha256": "ef5a198a7a15eb0cd465f3e657c0bb5395bc6f99b44d66ec11f764e6d5bef4f8",
+      "mtime_utc": "2026-11-24T22:49:04.533143+00:00"
+    },
+    {
+      "path": "frontend/src/pages/decisions/index.tsx",
+      "bytes": 25857,
+      "sha256": "fa3f2383746fc000959aa80f8eb558c67f2d586f20727f3de8404e350d63aa07",
+      "mtime_utc": "2026-11-24T22:49:04.533143+00:00"
+    },
+    {
+      "path": "frontend/src/pages/index/index.config.ts",
+      "bytes": 72,
+      "sha256": "bfae5abd74cd5a4604230c5ad48ba6a7625d365628ba8ad921bdb7e8db6089e0",
+      "mtime_utc": "2026-10-14T21:23:45.708239+00:00"
+    },
+    {
+      "path": "frontend/src/pages/index/index.scss",
+      "bytes": 3251,
+      "sha256": "2558eff374e25b34e66391b60d730f03bf631bce1f859daefb74b69dd365dfe8",
+      "mtime_utc": "2026-11-24T22:49:04.534149+00:00"
+    },
+    {
+      "path": "frontend/src/pages/index/index.tsx",
+      "bytes": 7674,
+      "sha256": "38e32dbae5b2ce8c79b3cf6b535abb3af1f632e31b43b3c1d27070cc56ba5430",
+      "mtime_utc": "2026-11-24T22:49:04.534149+00:00"
+    },
+    {
+      "path": "frontend/src/pages/index/index.tsx.bak",
+      "bytes": 6889,
+      "sha256": "27f68907e702f94b369fdc181c3c1564fb0797d6f2e583954fad2f2a5b93014d",
+      "mtime_utc": "2026-10-15T19:11:05.106093+00:00"
+    },
+    {
+      "path": "frontend/src/pages/index/index.tsx1.bak",
+      "bytes": 6918,
+      "sha256": "459742d6a7a6a760f401d3dd130cffe9970c1dd7310cfbcfa72b803e44a81b87",
+      "mtime_utc": "2026-10-22T18:31:17.387205+00:00"
+    },
+    {
+      "path": "frontend/src/pages/love-bank/index.tsx",
+      "bytes": 10952,
+      "sha256": "c62cae25b01fdbfb7398c4ac971ca70b09181dfad1789806c0470802f3fc78ab",
+      "mtime_utc": "2026-11-24T22:49:04.534149+00:00"
+    },
+    {
+      "path": "frontend/src/pages/my-proposal/index.scss",
+      "bytes": 2712,
+      "sha256": "a1d67c8082404cb2d4e7349da0809adad60e7041cfe67228ab1f6ed7677d2fab",
+      "mtime_utc": "2026-11-24T22:49:04.535184+00:00"
+    },
+    {
+      "path": "frontend/src/pages/my-proposal/index.tsx",
+      "bytes": 28540,
+      "sha256": "339fa580ccb435de5eeb9c9c68315148e35cf63db5128a1381c5ba09d61fa039",
+      "mtime_utc": "2026-11-24T22:49:04.535184+00:00"
+    },
+    {
+      "path": "frontend/src/pages/profile/index.tsx",
+      "bytes": 11517,
+      "sha256": "b2b3b0e97ee88161214ecbfa234bb2ba3aa855e42f805d7463ab7d54f2f03363",
+      "mtime_utc": "2026-11-24T22:49:04.535184+00:00"
+    },
+    {
+      "path": "frontend/src/services/api-client.ts",
+      "bytes": 3154,
+      "sha256": "2db476501a38ad02c7b2597af5e47e81f880f981da1c4ff2d852d4c96eb5fa84",
+      "mtime_utc": "2026-10-21T19:49:55.043862+00:00"
+    },
+    {
+      "path": "frontend/src/services/api-config.ts",
+      "bytes": 227,
+      "sha256": "46c2c7bf0b0985cdc11507f84500714d9c8df39b0fc7569b9f2379b6ef3614a3",
+      "mtime_utc": "2026-10-16T19:46:24.167444+00:00"
+    },
+    {
+      "path": "frontend/src/services/auth-session.ts",
+      "bytes": 1401,
+      "sha256": "58e165fade4726cbd70cfc0bbbc815b36bc79a2722f601548eff66307c65c272",
+      "mtime_utc": "2026-10-16T20:20:03.338230+00:00"
+    },
+    {
+      "path": "frontend/src/services/couple-api.ts",
+      "bytes": 1046,
+      "sha256": "6b8aa5f115c07186c11bd84c46a02062942b9fec36181d70244067dab8c351b7",
+      "mtime_utc": "2026-10-15T19:05:11.114950+00:00"
+    },
+    {
+      "path": "frontend/src/services/decision-api.ts",
+      "bytes": 11701,
+      "sha256": "3e82e8b4c48922a0258ebc960e4dbf9325f34755638a8917ff2f5854fcae1697",
+      "mtime_utc": "2026-11-24T22:49:04.535184+00:00"
+    },
+    {
+      "path": "frontend/src/services/wechat-login.ts",
+      "bytes": 1560,
+      "sha256": "5dd56daefc2e75ae0e196d5cfa9f2655f4dfa03f3251b7649dc808aae3d503b1",
+      "mtime_utc": "2026-10-16T20:22:01.361185+00:00"
+    },
+    {
+      "path": "frontend/tests/test_build_environment.cjs",
+      "bytes": 3046,
+      "sha256": "633306cc3a62d2432c7fcab38a72ed9f4e8ca4ee1905a1b4547026796304964b",
+      "mtime_utc": "2026-11-26T21:16:17.845474+00:00"
+    },
+    {
+      "path": "frontend/tests/test_saved_random_display.cjs",
+      "bytes": 7854,
+      "sha256": "b41691d00fe3d10275ebc2efac874d4a2875281a5ffb1c45b1b210944c41c218",
+      "mtime_utc": "2026-11-26T21:06:36.568887+00:00"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "bytes": 712,
+      "sha256": "4d65170a8ec2502ba65dd814a3a0de3308462d01245ab19903e197e68009a4c0",
+      "mtime_utc": "2026-10-14T21:23:45.711480+00:00"
+    },
+    {
+      "path": "frontend/types/global.d.ts",
+      "bytes": 970,
+      "sha256": "5da18b989170cd4f096b59e798df1bdd6f84cac40fc18adaaf61de23488c45b1",
+      "mtime_utc": "2026-10-14T21:23:45.712477+00:00"
+    }
+  ]
+}

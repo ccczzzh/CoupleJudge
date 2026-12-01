@@ -1,0 +1,50 @@
+{
+  "id": "POST_DEVICE_REVIEW_20261127_R1_af2cd450",
+  "local_head": "48831852e3b9c7e29384fa10092e366910ae5317",
+  "remote_head": "1dc533f86e8a5fd5a0bb6ab7ef500b8ad3227e77",
+  "remote_ahead_commits": 9,
+  "remote_changes": "13 documentation files only",
+  "reuse_head": "30f5940b1de4f8a2103dc8bbc4610c654b149d68",
+  "proposed_files": [
+    {
+      "path": "frontend/src/pages/decision-recommendation/index.tsx",
+      "bytes": 18235,
+      "sha256": "929d1daaa7ff13db898154bc2887fbb5d8c1945ad8a397ce616ad8b9420b68ec",
+      "mtime_utc": "2026-11-26T21:05:36.764619+00:00",
+      "sha256_before_audit": "929d1daaa7ff13db898154bc2887fbb5d8c1945ad8a397ce616ad8b9420b68ec"
+    },
+    {
+      "path": "frontend/tests/test_saved_random_display.cjs",
+      "bytes": 7854,
+      "sha256": "b41691d00fe3d10275ebc2efac874d4a2875281a5ffb1c45b1b210944c41c218",
+      "mtime_utc": "2026-11-26T21:06:36.568887+00:00",
+      "sha256_before_audit": "b41691d00fe3d10275ebc2efac874d4a2875281a5ffb1c45b1b210944c41c218"
+    },
+    {
+      "path": "frontend/config/index.ts",
+      "bytes": 3175,
+      "sha256": "3ffeff39adeee0cf08e91c72294907593ac8fb3197bb398bb3ced3e0bc91ac8b",
+      "mtime_utc": "2026-11-26T21:17:09.325089+00:00",
+      "sha256_before_audit": "3ffeff39adeee0cf08e91c72294907593ac8fb3197bb398bb3ced3e0bc91ac8b"
+    },
+    {
+      "path": "frontend/scripts/build-weapp-isolated.cjs",
+      "bytes": 1265,
+      "sha256": "3852dffaf264b7ed9389619609ed5d826ff8863d4568be2dbbed949a0b04cae1",
+      "mtime_utc": "2026-11-26T21:15:23.394458+00:00",
+      "sha256_before_audit": "3852dffaf264b7ed9389619609ed5d826ff8863d4568be2dbbed949a0b04cae1"
+    },
+    {
+      "path": "frontend/tests/test_build_environment.cjs",
+      "bytes": 3046,
+      "sha256": "633306cc3a62d2432c7fcab38a72ed9f4e8ca4ee1905a1b4547026796304964b",
+      "mtime_utc": "2026-11-26T21:16:17.845474+00:00",
+      "sha256_before_audit": "633306cc3a62d2432c7fcab38a72ed9f4e8ca4ee1905a1b4547026796304964b"
+    }
+  ],
+  "artifact_common_sha256": "e01beb2f83230ead4c16a5fe6dbd6119c6c099471b6452438defa41dc3c92674",
+  "artifact_app_sha256": "e70cc58ab18db7c52bb94f2887fb4072fd704e6967da7f5093e9380e3b36ff2f",
+  "build_file_count": 57,
+  "sensitive_findings": [],
+  "source_unchanged": true
+}

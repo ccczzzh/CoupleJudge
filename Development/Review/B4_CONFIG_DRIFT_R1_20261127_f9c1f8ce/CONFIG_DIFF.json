@@ -1,0 +1,177 @@
+{
+  "historical_recovered": false,
+  "historical_expected_sha256": "dad77d3218428ad469d179dff944681a6ecf2adb174863d9f888d94ff9ffa044",
+  "current_sha256": "c439968b829173f584d9973f4fc3d7858d975775f45625372ef6696092268cde",
+  "private_sha256": "86953d2cef6ed806a91e5e5b4c716c58023b7f93f0ea08037886d96902131a26",
+  "historical_semantic_diff": "UNKNOWN unless a hash-verified original is recovered",
+  "search": {
+    "loose_config_candidates": 104,
+    "loose_hash_matches": 0,
+    "build_generator_hits": 0,
+    "archives_scanned": 29,
+    "config_members": 63,
+    "archive_matches": [],
+    "archive_errors": []
+  },
+  "public_redacted": {
+    "appid": "<REDACTED>",
+    "projectname": "<REDACTED>",
+    "compileType": "miniprogram",
+    "miniprogramRoot": "./",
+    "setting": {
+      "urlCheck": true,
+      "es6": false,
+      "postcss": false,
+      "compileWorklet": false,
+      "minified": false,
+      "uglifyFileName": false,
+      "uploadWithSourceMap": true,
+      "enhance": false,
+      "packNpmManually": false,
+      "packNpmRelationList": [],
+      "minifyWXSS": true,
+      "minifyWXML": true,
+      "localPlugins": false,
+      "disableUseStrict": false,
+      "useCompilerPlugins": false,
+      "condition": false,
+      "babelSetting": {
+        "ignore": [],
+        "disablePlugins": [],
+        "outputPath": ""
+      }
+    },
+    "simulatorPluginLibVersion": {},
+    "packOptions": {
+      "ignore": [],
+      "include": []
+    },
+    "editorSetting": {}
+  },
+  "private_redacted": {
+    "libVersion": "3.18.1",
+    "projectname": "<REDACTED>",
+    "setting": {
+      "urlCheck": true,
+      "coverView": false,
+      "lazyloadPlaceholderEnable": false,
+      "skylineRenderEnable": false,
+      "preloadBackgroundData": false,
+      "autoAudits": false,
+      "useApiHook": true,
+      "showShadowRootInWxmlPanel": false,
+      "useStaticServer": false,
+      "useLanDebug": false,
+      "showES6CompileOption": false,
+      "compileHotReLoad": true,
+      "useGlassEaselForWxml": false,
+      "checkInvalidKey": true,
+      "ignoreDevUnusedFiles": true,
+      "bigPackageSizeSupport": false
+    }
+  },
+  "source_template_redacted": {
+    "appid": "<REDACTED>",
+    "projectname": "<REDACTED>",
+    "compileType": "miniprogram",
+    "miniprogramRoot": "dist/",
+    "setting": {
+      "urlCheck": true
+    }
+  },
+  "template_vs_current": [
+    {
+      "field": "editorSetting",
+      "template": null,
+      "current": {},
+      "historical_delta": "UNKNOWN",
+      "classification": "UNKNOWN"
+    },
+    {
+      "field": "miniprogramRoot",
+      "template": "dist/",
+      "current": "./",
+      "historical_delta": "UNKNOWN",
+      "classification": "FUNCTIONAL_CHANGE"
+    },
+    {
+      "field": "packOptions",
+      "template": null,
+      "current": {
+        "ignore": [],
+        "include": []
+      },
+      "historical_delta": "UNKNOWN",
+      "classification": "UNKNOWN"
+    },
+    {
+      "field": "setting",
+      "template": {
+        "urlCheck": true
+      },
+      "current": {
+        "urlCheck": true,
+        "es6": false,
+        "postcss": false,
+        "compileWorklet": false,
+        "minified": false,
+        "uglifyFileName": false,
+        "uploadWithSourceMap": true,
+        "enhance": false,
+        "packNpmManually": false,
+        "packNpmRelationList": [],
+        "minifyWXSS": true,
+        "minifyWXML": true,
+        "localPlugins": false,
+        "disableUseStrict": false,
+        "useCompilerPlugins": false,
+        "condition": false,
+        "babelSetting": {
+          "ignore": [],
+          "disablePlugins": [],
+          "outputPath": ""
+        }
+      },
+      "historical_delta": "UNKNOWN",
+      "classification": "UNKNOWN"
+    },
+    {
+      "field": "simulatorPluginLibVersion",
+      "template": null,
+      "current": {},
+      "historical_delta": "UNKNOWN",
+      "classification": "UNKNOWN"
+    }
+  ],
+  "effective_inference": {
+    "appid_public_matches_source": true,
+    "private_appid_present": false,
+    "root_equivalence": true,
+    "compileType": "miniprogram",
+    "libVersion_private": "3.18.1",
+    "urlCheck_public": true,
+    "urlCheck_private": true,
+    "private_root_override": false,
+    "note": "Static setting analysis, not an executed DevTools runtime attestation; private overlapping developer settings expected to take precedence."
+  },
+  "api": {
+    "configured": true,
+    "https": true,
+    "exact_configured_value_present_in_js": true,
+    "unreplaced_process_env": false,
+    "endpoint": "<REDACTED>"
+  },
+  "classification": {
+    "FORMAT_ONLY": "NOT PROVEN",
+    "DEVTOOLS_GENERATED": "Added field shapes consistent with IDE defaults; origin UNKNOWN",
+    "LOCAL_DEBUG_SETTING": [
+      "compileHotReLoad",
+      "useApiHook",
+      "useLanDebug",
+      "libVersion"
+    ],
+    "FUNCTIONAL_CHANGE": "Current private libVersion affects selected simulator runtime; historical transition UNKNOWN",
+    "SECURITY_RELEVANT_CHANGE": "urlCheck true in both current configs; no observed disabling, historical transition UNKNOWN; HTTPS/transport policy needs fresh attestation",
+    "UNKNOWN": "Historical bytes/semantics, editing actor/time, effective historical private overrides, original generator for B6D"
+  }
+}
