@@ -83,6 +83,12 @@
 - Baseline Registry v1.23（133 records）登记处置台账、重复路径恢复证据及安全摘要的 owner-reported SHA256。Lessons Learned v3.5 不变，无本地新报错。未上传新源码、修改原始文件或数据库、执行历史脚本、删除文件或访问 F 盘。
 - 下一步优先完成13条映射对账与新增7条远端索引，再对其他原始2683个候选集中进行只读分类；当前清单可能含今日新增证据，须与历史库存范围区分，不能强行匹配旧数量。83份待处置内容仍需最终决策，不能自动标记为已保护或最终 LOCAL_ONLY。日终交接 INCOMPLETE；V1_NO_GO、原业务门禁及 A-R3-P2 离线准备限制不变。
 
+### Batch08 远端映射闭环（2026-12-01）
+
+- 已读取 owner 上传的 Batch08 DUPLICATE_RESTORE_VERIFICATION.csv，SHA256 与登记库一致，13条记录均 PASS_SCOPED；旧6条映射一致，新7条均指向 Batch06 已存档源码。GitHub 独立核实 Batch02/03/06 三分支 head 及13个源文件路径；实际二进制恢复仍以 owner 本地实测为据。
+- [Batch08 累计远端恢复索引](docs/recovery/DUPLICATE_RECOVERY_MAP_2026-12-01_BATCH08.json) 已保存并回读验证，含全部13条映射；历史 Batch06 六条索引保留，不重复上传源码。累计108/191份原始内容、121/237个原始路径实际验证可恢复，另33个重复路径尚待处理。
+- Baseline Registry v1.24（134 records），Lessons Learned v3.5 不变。同步最新 main 后进入其他历史2683个候选资产的集中只读分类，区分历史候选与今日新增证据。83份优先内容最终处置仍待决定；整体日终交接 INCOMPLETE，V1_NO_GO、原业务门禁及 A-R3-P2 离线准备限制不变。
+
 ## 1. 当前状态与最短恢复路径
 
 **最近日终交接：[2026-11-30 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-30_EOD.md)。** 下次先核对main、最新准则/LL/registry、关机后Docker资源身份及待补日终保护事项；继续 **RESUME-04A.2-A-R3-P2** 离线runner准备，[A-R3方案](docs/BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md)已完成，实际执行另批。禁止创建/启动/删除、源卷读写、安装/拉取。
