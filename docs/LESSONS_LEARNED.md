@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.6  
+**Version:** 3.7  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -68,7 +68,7 @@
 
 | [CJ-LL-025](#cj-ll-025) | 2026-12-01 | Batch07 registry update connector internal error | RESOLVED_SCOPED |
 
-| [CJ-LL-026](#cj-ll-026) | 2026-12-01 | Batch09 untracked non-regular filesystem entry | OPEN |
+| [CJ-LL-026](#cj-ll-026) | 2026-12-01 | Batch09 untracked non-regular filesystem entry | DIAGNOSED / FIX_PREPARED |
 
 ## 3. Detailed records / 详细记录
 
@@ -422,7 +422,11 @@
 - Impact: Batch09 inventory and classification not accepted; no final inventory/summary was produced by the reported run. Existing six checkpoints and Batch08 results remain unchanged. No authorization to delete, move, follow links or open a nested repository.
 - Proposed diagnosis: read the same untracked list with NUL delimiters and core.longpaths=true; inspect each path component using lstat, refuse reparse points and symbolic links without traversal, classify non-regular entries by mode and directory marker, capture relative path/type in local-only evidence. Distinguish directory entries from regular files and missing/unsafe entries. Do not read their contents, recurse into them, or treat them as excluded without recording.
 - Proposed correction: account for every enumerated entry in the inventory, with explicit metadata-only HOLD status for verified non-regular entries; stop on unresolved read/identity errors. Separate actual file counts from directory/other entry counts; preserve initial failure and run a real retry after diagnosis.
-- Status: OPEN. Diagnosis and actual corrected inventory retry pending.
+- Initial status: OPEN. Diagnosis and actual corrected inventory retry pending.
+- Owner-reported D1 (2026-12-01, main 123b43a3165281ed97dfedde434968964d990bf3): 2961 untracked entries, 2959 regular files, 2 DIRECTORY_WITH_GIT_MARKER; no other abnormal types reported. Entry accounting PASS. No non-regular contents read or nested repository traversal. Evidence: Documentation/Archive/Batch09_D1_20261201_185419_1dabdda6/NON_REGULAR_ENTRY_DIAGNOSTIC.csv, SHA256 47a2859af0a0be3d55e95e8f4d40d276aae4fc89e6a502979d2e4bb45584b569 (owner-reported; local file not independently inspected).
+- Confirmed in D1 scope: Git enumeration includes two directory entries with .git markers, incompatible with the previous all-regular-file assumption. Exact first failing path was not captured in R1. No assertion about nested repository content, validity or remote protection.
+- Fix prepared: pin and recheck D1 diagnostic, validate path components using lstat without following links; account for the two directories as metadata-only nested-repository HOLD, do not recurse or read their contents. Keep strict rejection for unexpected entry types or missing/changed identities. Report regular files separately; perform complete Batch09 classification retry before closing.
+- Current status: DIAGNOSED / FIX_PREPARED; actual corrected inventory retry pending.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -495,3 +499,4 @@
 | 2026-12-01 | 3.4 | Record CJ-LL-025 assistant-side registry update internal error; readback confirms intended update absent; retry pending. |
 | 2026-12-01 | 3.5 | CJ-LL-025 recorded before retry; registry v1.22 update and independent readback passed; underlying connector cause unknown, RESOLVED_SCOPED. |
 | 2026-12-01 | 3.6 | Record CJ-LL-026 Batch09 classification failure on non-regular entry; root cause not established; diagnostic pending. |
+| 2026-12-01 | 3.7 | CJ-LL-026 D1 reports two directory entries with Git markers; prepare explicit metadata-only holds and full inventory retry. |
