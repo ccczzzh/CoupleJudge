@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.11  
+**Version:** 3.12  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -279,6 +279,9 @@
 
 - **Owner result decision 2026-11-30:** D4-R3-R2 scoped accepted, fourth bridge 1ae167366f8caef9ebaa8464db306b749e138df07a79aed1caa91367e13db279 approved as baseline, third retired with history, registry V1.9. Cause and transient events unknown; CJ-LL-015/018 remain OPEN. D4 one-time policy consumed, no restart or transfer to A-R3. Owner authorizes A-R3 planning only; no new create/start, source volume read/write, install/pull. Further runtime gate separately approved. Plan: [TAR acceptance and metadata](BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md).
 
+- **2026-12-01 PRECHECK-02 recurrence (owner-reported):** RESUME-04A.2-A-R3-P2 PRECHECK-02, run `20261201_202119_ed218b73`, main `77b2b5963fd98cb7bb138ace3d3b6d7da7561a18`, CJ-STD-001 v1.5, LL v3.11, registry v1.40. REVIEW_REQUIRED / NETWORK_IDENTITY_CHANGED, duration 5.88s, 10 commands. Local report `Testing/Runs/RESUME_PRECHECK_02_20261201_202119_ed218b73/RESULTS.json`, owner-reported SHA256 `13d6ac6d850266c8af1bcf7bab59384bb6786296bc204c483fc9edad2d346e56`; local bytes not independently inspected. Context desktop-linux; 17 containers, 5 images, 10 networks, 1 volume; image identity true, network identity false. Last command `docker --context desktop-linux volume ls -q`, exit0, no timeout. Source identity/state/mount/active consumers/helpers NOT_CHECKED. No Docker writes, source volume content access, DB writes or F drive access reported. Execution not authorized.
+- **Cause / impact:** exact added/removed IDs and second listing not captured in submitted report; default bridge replacement is a hypothesis, not established for this run. Underlying trigger UNKNOWN; comparator/format difference remains possible. CJ-LL-015 remains OPEN; no new operational network pin or automatic bridge exemption. Stop normal execution; only narrowly scoped read-only diagnosis with exact ID/name sets, current metadata, independent listings, preserved prior evidence, and final comparison. Retest NOT_EXECUTED. No start/create/remove, source-volume content access, install/pull, backup or restore. CJ-LL-018 remains OPEN; V1_NO_GO. Improve failure evidence to include exact set difference, not only boolean.
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -527,3 +530,4 @@
 | 2026-12-01 | 3.9 | Record CJ-LL-027 FINAL ASSET GATE Docker inspect failure before retry; native exit/stderr omitted, root cause unknown; separate read-only diagnosis and file acceptance retest pending. |
 | 2026-12-01 | 3.10 | CJ-LL-027 D1 actual nine individual queries exit0, source exited and zero active consumers; original failure NOT_REPRODUCED, cause unknown; independent asset gate retry pending. |
 | 2026-12-01 | 3.11 | CJ-LL-027 R2 independent asset evidence gate actual PASS_SCOPED; D1 metadata evidence verified separately, original inspect failure remains NOT_REPRODUCED with unknown cause. No database recovery claim. |
+| 2026-12-01 | 3.12 | Record PRECHECK-02 network identity mismatch under CJ-LL-015; exact delta/cause pending read-only diagnosis; no new runtime pin or execution authorization. |
