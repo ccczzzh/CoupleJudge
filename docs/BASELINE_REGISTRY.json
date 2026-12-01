@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.40",
+  "version": "1.41",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,11 +30,11 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 146,
+    "distinct_64_hex_values": 147,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 23,
+      "REPORT_SHA256": 24,
       "SCRIPT_SHA256": 19,
       "MANIFEST_SHA256": 51,
       "TOOL_SHA256": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 9,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 126,
-    "total_records": 178,
+    "file_sha256_count": 127,
+    "total_records": 179,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2544,10 +2544,19 @@
       "note": "Owner-reported final asset evidence gate PASS_SCOPED: frozen inventory 2962/2962 byte recovery evidence, 2263 remote recovery rows, 2247 remote-indexed paths, 16 local sensitive maps, 697 local ordinary files, two nested roots, 18 extra local evidence files, eight checkpoint heads, four indexes, ten historical remote manifest hashes/counts and zero unknown new entries. D1 metadata evidence separately verified; no live Docker or database recovery in R2. Nonapproved assets retained locally only. Same-disk protection limitations and Git semantic validation not tested.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": []
+    },
+    "RESUME_PRECHECK_02_NETWORK_MISMATCH_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "13d6ac6d850266c8af1bcf7bab59384bb6786296bc204c483fc9edad2d346e56",
+      "object": "Testing/Runs/RESUME_PRECHECK_02_20261201_202119_ed218b73/RESULTS.json",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected",
+      "note": "CJ-LL-015 recurrence: 17 containers/5 images/10 networks/1 volume, network ID equality false, image equality true; exact network delta not reported, source metadata not checked. No new operational pin approved.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
     }
   },
   "network_baseline": {
-    "status": "APPROVED_BASELINE_PREPARATION_ONLY_RECHECK_REQUIRED",
+    "status": "BLOCKED_PENDING_READ_ONLY_DIAGNOSTIC",
     "previous_keys": [
       "NETWORK_D4_OBSERVED_NEW",
       "NETWORK_B5_DBNET",
@@ -2647,6 +2656,13 @@
         "NETWORK_HOST": "3d0c2a318b524762f0f9ddd9569e4968a28280b94bcccc64d4ad223c6e2e9e27"
       },
       "status": "OBSERVED_MATCH_BEFORE_PRESTART_AFTER_RECHECK_REQUIRED"
+    },
+    "precheck_20261201": {
+      "status": "NETWORK_IDENTITY_CHANGED",
+      "report_key": "RESUME_PRECHECK_02_NETWORK_MISMATCH_REPORT",
+      "prior_approved_keys_retained_for_diagnostic_comparison": true,
+      "observed_new_ids": "NOT_REPORTED",
+      "authorization": "READ_ONLY_DIAGNOSTIC_ONLY; no new pin or execution approval"
     }
   },
   "history": [
@@ -2934,6 +2950,13 @@
       "change": "Register final R2 scoped acceptance evidence (178 records). Frozen asset byte-recovery evidence reconciled; original CJ-LL-027 cause unknown; database recovery and runtime pins unchanged.",
       "prior_registry_blob": "d40d3e843d5f2118a4ceee1aa71d6383e503b605",
       "prior_main_commit": "185e558e2dd3b603d16920816f267f9bb3b69e94"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.41",
+      "change": "Register PRECHECK-02 mismatch report; suspend use of prior network set for execution pending read-only diagnosis. Preserve exact historical active keys for comparison, no replacement approved.",
+      "prior_registry_blob": "abea93df54bf4c74d3b71587499ece99b64f206a",
+      "prior_main_commit": "b9242cd63ae01ff8e055965a6bdfc7f230b837ba"
     }
   ],
   "diagnostic_image_inventory": {
