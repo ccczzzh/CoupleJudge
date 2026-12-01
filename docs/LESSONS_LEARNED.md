@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.4  
+**Version:** 3.5  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -66,7 +66,7 @@
 | [CJ-LL-023](#cj-ll-023) | 2026-12-01 | Relative .NET file path resolution failure | RESOLVED_SCOPED |
 | [CJ-LL-024](#cj-ll-024) | 2026-12-01 | Batch01 remote archive restore SHA256 mismatch | RESOLVED_SCOPED |
 
-| [CJ-LL-025](#cj-ll-025) | 2026-12-01 | Batch07 registry update connector internal error | OPEN |
+| [CJ-LL-025](#cj-ll-025) | 2026-12-01 | Batch07 registry update connector internal error | RESOLVED_SCOPED |
 
 ## 3. Detailed records / 详细记录
 
@@ -406,7 +406,10 @@
 - Diagnostic readback: registry remains v1.21, blob 7aff9eba09b8958b5e49f25de72b6365df0daf4c; Batch07 commit record absent. The previously verified Batch07 checkpoint c0dadd631e0740e3179876c597bc4dd1bdee0d76 and owner-reported 3/3 actual recovery are unaffected by this documentation error.
 - Cause: internal connector/script invocation failure; underlying cause unknown. Do not infer a GitHub outage or Windows project failure.
 - Mitigation: register error on main and verify readback before retry; re-fetch registry and current main, validate expected blob/version and SHA256, retry only intended metadata update; verify actual content and commit after retry. No source checkpoint rewrite, database operation or F-drive access.
-- Status: OPEN; actual retry pending.
+- Initial status: OPEN; actual retry pending.
+- Actual retry: first published CJ-LL-025 at main 504a10113ab02ef09081800ee12b67f81d10049a and verified readback. Re-fetched expected registry v1.21 and retried only its metadata update. GitHub returned commit 55d7bdf8cbbc1aff69c0c4e3b520ead3dff78650 and blob ba1069c26bcd0e7fabaed551206ba7ea8ee73270; independent readback confirmed v1.22, 130 records, expected Batch07 checkpoint and main head.
+- Correction: state verification before retry avoided a duplicate or blind write. Same update succeeded on retry; no underlying connector cause established, no claim of permanent infrastructure fix.
+- Current status: RESOLVED_SCOPED for this registry update only. Preserve initial failure. No Windows, source, runtime or database recovery acceptance implied.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -477,3 +480,4 @@
 | 2026-12-01 | 3.2 | Record CJ-LL-024 Batch01 restore 0/5 SHA256 failure; diagnosis pending. |
 | 2026-12-01 | 3.3 | CJ-LL-024 R2 actual 5/5 binary-safe restore; line-ending-only differences confirmed; scoped resolution. |
 | 2026-12-01 | 3.4 | Record CJ-LL-025 assistant-side registry update internal error; readback confirms intended update absent; retry pending. |
+| 2026-12-01 | 3.5 | CJ-LL-025 recorded before retry; registry v1.22 update and independent readback passed; underlying connector cause unknown, RESOLVED_SCOPED. |
