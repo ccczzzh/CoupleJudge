@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.51",
+  "version": "1.52",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,12 +30,12 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 174,
+    "distinct_64_hex_values": 176,
     "counts_by_type": {
       "FILE_SHA256": 20,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 38,
-      "SCRIPT_SHA256": 27,
+      "REPORT_SHA256": 39,
+      "SCRIPT_SHA256": 28,
       "MANIFEST_SHA256": 52,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 12,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 10,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 153,
-    "total_records": 212,
+    "file_sha256_count": 155,
+    "total_records": 214,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2944,6 +2944,26 @@
       "source_refs": [],
       "reviewed_main_commit": "f4ae42c3fa0301bc20d1a926dd95c41743707bb9",
       "note": "Scoped checkpoint recovery and Windows synthetic acceptance; not runtime authorization."
+    },
+    "CJ_HISTORICAL_ADAPTER_D1_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "ddeed1d1bbfaec9b8164fe0e4d07cd764a0e50b6f93b323fce7e1e04a0c53ca3",
+      "object": "Testing/Scripts/CJ_Historical_Adapter_D1_20261201_224723_c86fde14.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "reviewed_main_commit": "5c44a5e59670a13af9568fd97ca78b080850fe72",
+      "note": "Historical reference diagnostic only; no operational approval."
+    },
+    "CJ_HISTORICAL_ADAPTER_D1_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "8c08227c3e085e3860d7d2c18cdf471fde876dde5520f656f5723667d6124526",
+      "object": "Testing/Runs/CJ_HISTORICAL_ADAPTER_D1_20261201_224723_153c88f1/RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "reviewed_main_commit": "5c44a5e59670a13af9568fd97ca78b080850fe72",
+      "note": "Historical reference diagnostic only; no operational approval."
     }
   },
   "network_baseline": {
@@ -3452,6 +3472,13 @@
       "change": "Register R2 recovery and Windows collector source/report evidence, scoped local checkpoint recovery and historical report shape; no operational network pin change.",
       "prior_registry_blob": "097b752f9263d46d09597814f0e72d8d6709b7e8",
       "prior_main_commit": "8b1aee8c81b3b93d732ac8937e315646fe6fdb5f"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.52",
+      "change": "Register D1 diagnostic source/report hashes and identity reconciliation/state coverage gap; no new operational pin.",
+      "prior_registry_blob": "32451aaa507f055aa805f0cc163d4bb53ccb4bc0",
+      "prior_main_commit": "a56deac23f881efd2442cfb4ac4e277c5905f322"
     }
   ],
   "diagnostic_image_inventory": {
@@ -3655,7 +3682,7 @@
     "test_run": "20261201_222333_1c959bae",
     "test_result": "30/30 PASS, Python3.13.5 isolated Linux; 66 inert responses in positive fixture",
     "historical_reference_key": "R1_1_INSPECT_FIELDS_REPORT",
-    "historical_adapter": "NOT_IMPLEMENTED; R1.1 report hash and schema observed by owner; row values not inspected by connector",
+    "historical_adapter": "IDENTITY_RECONCILIATION_PASS_OWNER_REPORTED; FULL_STATE_EVIDENCE_GAP_CJ_LL_031; adapter not implemented",
     "live_capture": "NOT_IMPLEMENTED",
     "full_runtime_guard": "NOT_TESTED",
     "windows_offline": "OWNER_REPORTED_PASS_SCOPED_SYNTHETIC_30_OF_30",
@@ -3753,6 +3780,28 @@
         }
       },
       "source": "OWNER_REPORTED"
+    },
+    "adapter_d1": {
+      "run_id": "20261201_224723_153c88f1",
+      "status": "DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED",
+      "script_key": "CJ_HISTORICAL_ADAPTER_D1_SCRIPT",
+      "report_key": "CJ_HISTORICAL_ADAPTER_D1_REPORT",
+      "historical_report_hash": "PASS",
+      "historical_full_unique_ids": 14,
+      "additional_distinct_ids": 3,
+      "overlap": 0,
+      "combined_unique_ids": 17,
+      "historical_rows_matching_registered_images": 14,
+      "registered_images": 5,
+      "field_errors": 0,
+      "historical_state_type": "str",
+      "historical_full_state_object_coverage": 0,
+      "additional_state_exit_oom_coverage": 3,
+      "additional_timestamp_coverage": 2,
+      "actual_historical_state_values": "NOT_REPORTED",
+      "source": "OWNER_REPORTED",
+      "historical_config_hash_match": "NOT_TESTED",
+      "operational_baseline_approved": false
     }
   }
 }
