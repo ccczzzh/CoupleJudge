@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.18",
+  "version": "1.19",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -44,7 +44,7 @@
       "IMAGE_ID": 5,
       "GIT_COMMIT": 6,
       "GIT_TREE": 1,
-      "GIT_BLOB": 1,
+      "GIT_BLOB": 2,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
@@ -52,7 +52,7 @@
       "LOCAL_PATH": 2
     },
     "file_sha256_count": 80,
-    "total_records": 119,
+    "total_records": 120,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2009,10 +2009,19 @@
       "type": "MANIFEST_SHA256",
       "value": "c92849f447630fc9e204b4b3f11f12c676d4289052aa0aec9a1c3d1a32fb7275",
       "object": "CoupleJudge_Recovery_Verification/Batch06_Duplicates_20261201_182259_174d1e57/DUPLICATE_RESTORE_VERIFICATION.csv",
-      "note": "Owner reports two independent remote repositories fetched, six duplicate paths restored with exact SHA256, 6/6 PASS_SCOPED. 89 unique contents and 95 original paths verified recoverable. Mapping remains local; remote publication of reviewed mapping pending. Not database/full project recovery.",
+      "note": "Owner reports two independent remote repositories fetched, six duplicate paths restored with exact SHA256, 6/6 PASS_SCOPED. 89 unique contents and 95 original paths verified recoverable. Mapping remains local; remote publication of reviewed mapping pending. Not database/full project recovery. Subsequent reviewed six-row mapping published to main and read back exactly; see ASSET_CHECKPOINT_BATCH06_REMOTE_DUPLICATE_MAP.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH06_REMOTE_DUPLICATE_MAP": {
+      "type": "GIT_BLOB",
+      "value": "1175a055db2fe3468c32ba426f19329bf5849ba3",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "docs/recovery/DUPLICATE_RECOVERY_MAP_2026-12-01_BATCH06.json",
+      "source_refs": [],
+      "verification": "GITHUB_EXACT_CONTENT_READBACK; reviewed uploaded source CSV SHA256 and branch heads verified",
+      "note": "Six mappings, owner-reported actual restore 6/6 PASS_SCOPED; remote map content verified. Canonical assets in independent Batch02 and Batch03 branches."
     }
   },
   "network_baseline": {
@@ -2249,6 +2258,13 @@
       "change": "Register Batch06 review manifest/package and duplicate restore evidence (119 records). Owner reports 20 candidates prepared, 6/6 duplicate paths restored, 95 original paths recoverable in tested scope, 89 unique contents. No new source upload; mapping remote protection pending. Runtime pins unchanged.",
       "prior_registry_blob": "5cbd125adc8ac903b966c3573efb6bc740c41cdf",
       "prior_main_commit": "54941cf928886e916d7c1a2fd17850a39f968874"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.19",
+      "change": "Register remote six-row reviewed duplicate map (120 records); historical restore evidence preserved. No new source checkpoint or runtime changes.",
+      "prior_registry_blob": "3f23c7aa6b226b1941ff3db19cecf38e25e8a791",
+      "prior_main_commit": "841c701b29f7f2e94df90937193b583eaa092edb"
     }
   ],
   "diagnostic_image_inventory": {
