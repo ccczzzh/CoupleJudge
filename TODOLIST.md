@@ -55,6 +55,13 @@
 - 六条非敏感重复路径映射已保存 [远端恢复索引](docs/recovery/DUPLICATE_RECOVERY_MAP_2026-12-01_BATCH06.json)，GitHub 回读内容一致，canonical 分支 Batch02/03 的 head 已独立核实。实际恢复结果仍来自 owner 本地实测。89份不同内容、95/237个原始路径；16项新增源码 checkpoint 和独立恢复尚待执行。
 - Baseline Registry v1.19（120 records），Lessons Learned v3.3 不变。下一步同步 main 后按已审核清单和原始字节进行16项隔离 checkpoint 与恢复；不得上传其余4项、原始 ZIP 或真实敏感数据。整体日终交接及业务门禁仍 INCOMPLETE/V1_NO_GO。
 
+### Batch06 源码存档最终验收（2026-12-01）
+
+- Owner 实测：main 同步至 3ad40b9578cbdfa8196a77dba0ae4a09eadd6e52、Baseline Registry v1.19、远端重复路径映射验证均 PASS。16个已审核源码原始字节、独立远程恢复 SHA256 均 16/16 PASS_SCOPED；4个候选保留本地暂缓。
+- [Batch06 独立 checkpoint](https://github.com/ccczzzh/CoupleJudge/tree/checkpoint/2026-12-01-assets-batch06)：9c3fe4135a631a6d9953a829f323c6bd40d8f1e9。GitHub 独立核实分支 head 与16个新增路径。CJ-LL-024 防护复用，无本地新报错；未执行历史脚本、修改数据库或访问 F 盘。
+- 五个非累计独立 checkpoint 分支累计105/191份不同内容获远端保护，111/237个原始路径实际验证可恢复（含6个已保存远端映射的重复路径）。尚余86份不同内容：16份暂缓、70份尚待进一步安全内容审核（39环境信息、23潜在敏感值、4数据、3归档、1大文件）；另40个重复路径待验证或建立映射，2683个其他原始候选待分类。不得将局部源码恢复等同完整项目或数据库恢复。
+- Baseline Registry v1.20（123 records），Lessons Learned v3.3 不变。下一步 Batch07：优先本地审核39份环境信息候选与4份数据候选，区分公开/测试示例和需脱敏值；禁止直接分享真实秘密、原始用户数据、私有日志及未审核归档。经内容审核方可上传独立 checkpoint。同步最新 main 后继续；日终交接仍 INCOMPLETE，原业务门禁及 A-R3-P2 离线准备限制不变。
+
 ## 1. 当前状态与最短恢复路径
 
 **最近日终交接：[2026-11-30 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-30_EOD.md)。** 下次先核对main、最新准则/LL/registry、关机后Docker资源身份及待补日终保护事项；继续 **RESUME-04A.2-A-R3-P2** 离线runner准备，[A-R3方案](docs/BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md)已完成，实际执行另批。禁止创建/启动/删除、源卷读写、安装/拉取。
