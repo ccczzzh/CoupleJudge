@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.20  
+**Version:** 3.21  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -488,6 +488,8 @@
 
 - **2026-12-01 recurrence, D3.4-PREP:** owner console shows fast-forward and exact main `9e6b903d3a125b1b7b26cb6f0ec0fa60c792a283`, initial tracked clean. Get-FileHash for `Testing/Scripts/CJ_Docker_Collector_v1.0/run_offline.py` failed PathNotFound; subsequent `py -3 -I -B Testing/Scripts/CJ_Docker_Collector_v1.0/run_offline.py --reviewed-main 9e6b903d3a125b1b7b26cb6f0ec0fa60c792a283` failed Python Errno 2 (can't open file), no collector tests ran. Numeric process exit not supplied. The collector was delivered separately as ZIP, not in main; local archive/download/extraction status UNKNOWN. Reopen 029 for recurrent delivery failure, retain prior validator scoped retest. Correction: verify downloaded archive against registry, preflight exact paths/no overwrite/reparse checks, preserve original and verify registered sources/dependency before offline launcher; stop automatically on missing file or mismatch. Prefer future reviewed source checkpoint delivery to eliminate manual placement. No Docker/DB action, runtime approval or pin change. Windows collector acceptance PENDING.
 
+- **2026-12-01 further placement check:** owner Get-ChildItem -LiteralPath for the complete Collector v1.0 directory still returned PathNotFound/ItemNotFoundException; no script ran. Exact original ZIP independently reopened: SHA256 0c879501fb450df47f6986fe64f91cb66d4f6ceda8b932b9ff2eb1e912f3ea2f, 12 entries, four exact source entries and hashes match registry. Local extraction/download status still unknown. Repeated manual placement instructions ineffective; use a saved, guarded acquisition procedure with explicit ZIP selection, registered archive and per-entry hashes, no overwrites or unexpected links, and final evidence; no collector execution until verified. Checkpoint delivery remains pending actual source publication/byte verification; do not claim it exists. 029 remains OPEN.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -573,3 +575,4 @@
 | 2026-12-01 | 3.18 | Windows offline candidate 30/30 PASS; 029 RESOLVED_SCOPED, 015/018 OPEN; live capture, checkpoint and baseline approval pending. |
 | 2026-12-01 | 3.19 | D3.4-PREP replay-only collector 30/30 synthetic PASS, source unchanged; Windows retest and historical report adapter pending; no live transport or network approval. |
 | 2026-12-01 | 3.20 | Reopen CJ-LL-029 for collector ZIP delivery PathNotFound and Python Errno 2; no test executed. |
+| 2026-12-01 | 3.21 | Record repeated directory PathNotFound under 029; exact ZIP/source independently reviewed; guarded explicit acquisition pending. |
