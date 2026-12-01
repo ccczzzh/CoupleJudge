@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.44",
+  "version": "1.45",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,15 +30,15 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 150,
+    "distinct_64_hex_values": 156,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 26,
-      "SCRIPT_SHA256": 19,
+      "REPORT_SHA256": 28,
+      "SCRIPT_SHA256": 22,
       "MANIFEST_SHA256": 51,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 10,
+      "ARCHIVE_SHA256": 11,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 9,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 129,
-    "total_records": 182,
+    "file_sha256_count": 135,
+    "total_records": 188,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2578,6 +2578,72 @@
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected",
       "note": "Scoped search 151 PS1, zero candidates, 0 scan errors, 1 reparse point skipped; historical algorithm source not yet recovered.",
       "source_refs": []
+    },
+    "CJ_NET_VALIDATOR_V1_CORE": {
+      "type": "SCRIPT_SHA256",
+      "value": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a",
+      "object": "Testing/Scripts/CJ_Network_Validator_v1.0/network_validator.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; E-drive and GitHub source checkpoint not yet verified",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved candidate package generated in isolated ChatGPT test environment; source commit not yet assigned; reviewed main 9257d27308fbdb87d2987addc25b0f3dcaa04482 and standard revision aea799af6b8ffeda8a2120337af4baea0f7da600"
+    },
+    "CJ_NET_VALIDATOR_V1_TESTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "306b907d53c250f0fb51a2fd14295e5ceca588e3888ed28f63f2988e2003f22f",
+      "object": "Testing/Scripts/CJ_Network_Validator_v1.0/offline_tests.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; E-drive and GitHub source checkpoint not yet verified",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved candidate package generated in isolated ChatGPT test environment; source commit not yet assigned; reviewed main 9257d27308fbdb87d2987addc25b0f3dcaa04482 and standard revision aea799af6b8ffeda8a2120337af4baea0f7da600"
+    },
+    "CJ_NET_VALIDATOR_V1_LAUNCHER": {
+      "type": "SCRIPT_SHA256",
+      "value": "39dc8aa2208ce5313683c0c74f1fcaeeae0205c9f21beb103dd53f75836632b5",
+      "object": "Testing/Scripts/CJ_Network_Validator_v1.0/run_offline.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; E-drive and GitHub source checkpoint not yet verified",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved candidate package generated in isolated ChatGPT test environment; source commit not yet assigned; reviewed main 9257d27308fbdb87d2987addc25b0f3dcaa04482 and standard revision aea799af6b8ffeda8a2120337af4baea0f7da600"
+    },
+    "CJ_NET_VALIDATOR_V1_PACKAGE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "870d8e4e82ceafdac3987be4a0eac564e0bfe1e744fcc4ff11de237d928c5ab9",
+      "object": "CJ_Network_Validator_v1.0_Offline_Candidate.zip",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; E-drive and GitHub source checkpoint not yet verified",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved candidate package generated in isolated ChatGPT test environment; source commit not yet assigned; reviewed main 9257d27308fbdb87d2987addc25b0f3dcaa04482 and standard revision aea799af6b8ffeda8a2120337af4baea0f7da600"
+    },
+    "CJ_NET_VALIDATOR_V1_OFFLINE_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "6549f7a8939e2bf442d2b6dc01d38e6ce8ba4f69cd0d774136aff270a5aafb21",
+      "object": "Testing/Runs/CJ_NET_VALIDATOR_V1_OFFLINE_20261201_221332_2911f6dd/FINAL_RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; E-drive and GitHub source checkpoint not yet verified",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved candidate package generated in isolated ChatGPT test environment; source commit not yet assigned; reviewed main 9257d27308fbdb87d2987addc25b0f3dcaa04482 and standard revision aea799af6b8ffeda8a2120337af4baea0f7da600"
+    },
+    "CJ_NET_VALIDATOR_V1_OFFLINE_INNER_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "36552991f959cd36c95ec40c3590cd57f208581553ee4a3114e7dca6467e2241",
+      "object": "Testing/Runs/CJ_NET_VALIDATOR_V1_OFFLINE_20261201_221332_2911f6dd/Actual/RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ACTUAL_ISOLATED_LINUX_SYNTHETIC_EVIDENCE; E-drive and GitHub source checkpoint not yet verified",
+      "source_refs": [],
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_provenance": "Saved candidate package generated in isolated ChatGPT test environment; source commit not yet assigned; reviewed main 9257d27308fbdb87d2987addc25b0f3dcaa04482 and standard revision aea799af6b8ffeda8a2120337af4baea0f7da600"
     }
   },
   "network_baseline": {
@@ -2713,6 +2779,14 @@
         "canonicalizer_source": "NOT_RECOVERED",
         "historical_config_hash_match": "NOT_TESTED",
         "next_proposal": "New versioned method and fresh baseline subject to explicit owner review; no runtime permission"
+      },
+      "new_method": {
+        "status": "SYNTHETIC_VALIDATED_NOT_OPERATIONAL",
+        "method_id": "CJ-NET-CANON-1",
+        "owner_offline_approved": true,
+        "local_offline_retest": "PENDING",
+        "historical_config_hash_match": "NOT_TESTED",
+        "new_network_pin_approved": false
       }
     }
   },
@@ -3029,6 +3103,13 @@
       "change": "Record negative history search observation, no new file hash or runtime pin, bridge candidate remains blocked/unapproved.",
       "prior_registry_blob": "87c7c1e4636346e2996a0661dd7ebea473a921a8",
       "prior_main_commit": "1fd5e7797b683b8b9e787a44996ec5cd1417054f"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.45",
+      "change": "Register six immutable candidate source/package/report references and new method provenance; actual isolated synthetic acceptance only; no runtime pin change or network approval.",
+      "prior_registry_blob": "16a7e1484e0809e07dc70a7c8699182193aa96a3",
+      "prior_main_commit": "e44e3b1d8b68307280eb35cda1964add1bf3f628"
     }
   ],
   "diagnostic_image_inventory": {
@@ -3169,5 +3250,29 @@
       "source": "User pasted console report, 9.07s, DIAGNOSTIC_COMPLETE_WITH_NETWORK_TRANSITION",
       "reviewed_main_commit": "94725e7be67b759a7440ceba7776d6721ee6ffa4"
     }
+  },
+  "network_validator_candidate": {
+    "status": "SYNTHETIC_VALIDATED_NOT_OPERATIONAL",
+    "method_id": "CJ-NET-CANON-1",
+    "version": "1.0",
+    "source_keys": [
+      "CJ_NET_VALIDATOR_V1_CORE",
+      "CJ_NET_VALIDATOR_V1_TESTS",
+      "CJ_NET_VALIDATOR_V1_LAUNCHER"
+    ],
+    "package_key": "CJ_NET_VALIDATOR_V1_PACKAGE",
+    "test_report_keys": [
+      "CJ_NET_VALIDATOR_V1_OFFLINE_REPORT",
+      "CJ_NET_VALIDATOR_V1_OFFLINE_INNER_REPORT"
+    ],
+    "canonicalization": "Recursive object keys sorted by Unicode code point; arrays retain order; ASCII JSON escapes and compact separators; exact integer/bool/null/string; duplicate keys/noninteger numbers rejected. SHA256 canonical ASCII bytes. Config projection excludes Id and Created only; separate Options and IPAM digests.",
+    "fixture_reference": "Testing/Runs/CJ_NET_VALIDATOR_V1_OFFLINE_20261201_221332_2911f6dd/Actual/SYNTHETIC_INPUT.json; additional case mutations defined in offline_tests.py",
+    "test_result": "30/30 PASS twice, Python 3.13.5 isolated Linux; source unchanged",
+    "scope": "Synthetic only; supplied snapshots, current PRECHECK-02 registry adapter, no live capture, no historical hash equivalence; full resource guard separate",
+    "owner_authorization": "Offline design/development/synthetic acceptance only; no runtime or baseline promotion",
+    "local_e_verification": "PENDING",
+    "source_checkpoint": "PENDING",
+    "historical_config_hash_match": "NOT_TESTED",
+    "operational_baseline_approved": false
   }
 }
