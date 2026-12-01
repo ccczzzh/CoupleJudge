@@ -1,7 +1,7 @@
 # CoupleJudge — Development File Storage Standard
 
 **Standard ID:** CJ-STD-001  
-**Version:** 1.5  
+**Version:** 1.6  
 **Effective date:** 2026-12-01  
 **Status:** Active  
 **Scope:** All CoupleJudge / BTWN development, testing, security review and release-preparation work, including B4, B5 and subsequent stages.
@@ -133,7 +133,7 @@ Initial adoption: 2026-11-27 TODO/handover exist, but checkpoint and verified in
 
 ## 8. Change control / 版本管理
 
-Changes to directory conventions, retention rules, or allowed exceptions MUST be documented in a new revision of this standard and committed to GitHub. Until superseded, version 1.5 is the default for all future CoupleJudge development scripts and test instructions.
+Changes to directory conventions, retention rules, or allowed exceptions MUST be documented in a new revision of this standard and committed to GitHub. Until superseded, version 1.6 is the default for all future CoupleJudge development scripts and test instructions.
 
 | Version | Date | Change |
 | --- | --- | --- |
@@ -143,6 +143,8 @@ Changes to directory conventions, retention rules, or allowed exceptions MUST be
 | 1.3 | 2026-11-30 | Owner-mandated pre-development Lessons Learned review and immediate error recording, repair/retest update, verification and daily reconciliation (§9); existing five-item closeout preserved. [Original revision](archive/DEVELOPMENT_FILE_STORAGE_STANDARD_v1.3.md) |
 | 1.4 | 2026-11-30 | Mandatory canonical baseline registry lookup, update, retirement and evidence-based verification (§10). |
 | 1.5 | 2026-12-01 | Owner-approved E-drive and GitHub storage policy; discontinue mandatory F-drive backups; four-item daily closeout; preserve checkpoint, SHA256, recovery, confidentiality, Lessons Learned and baseline gates. |
+
+| 1.6 | 2026-12-01 | Owner-approved mandatory source-before-execution, reproducible algorithm provenance, final report and daily traceability (§11); prior v1.5 policy retained. [Exact v1.5 revision](https://github.com/ccczzzh/CoupleJudge/blob/9257d27308fbdb87d2987addc25b0f3dcaa04482/docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) |
 
 ## 9. Mandatory Lessons Learned gates / 强制经验复用与报错闭环
 
@@ -202,3 +204,29 @@ Effective 2026-11-30, explicitly required by the owner. Canonical machine-readab
 | BASELINE_UPDATE | UPDATED / NO_CHANGE / PENDING_SYNC; new/changed/retired keys, evidence and remote commit when updated |
 
 For a new task, record these alongside LL_PRECHECK, LL_ERROR_RECORD and LL_RETEST. A document-only update is not an actual Docker or file verification. Original failure records and release gates remain unchanged unless independently accepted.
+
+## 11. Mandatory executable-source preservation and reproducibility / 强制源码留存与可复现性
+
+Effective 2026-12-01, explicitly approved by the owner. Applies to all new human- or AI-generated development, diagnostic, test, repair, migration, backup and verification scripts, including PowerShell pasted from chat, helpers, generators, launchers and revised scripts.
+
+### 11.1 Save before execution / 先保存后执行
+
+- MUST save complete executable source to the designated E-drive project directory (§§2–4), with a unique version/path, before running it. Preserve the launcher and all relevant local helpers, templates, fixtures and dependency/version references. Do not rely on chat history, clipboard, console history, a hash alone, or a console-only report as source preservation. A minimal file-creation/bootstrap instruction may save an exact candidate without executing it; preserve that instruction and its provenance in the run record before dependent execution.
+- Validate the project root and destination, reject unexpected links/overwrites, calculate actual source SHA256 and size, record version, source revision and applicable review/authorization; verify the same bytes immediately before execution. New revisions get separate files; never overwrite prior failure evidence. A draft, source hash or static review is not runtime PASS.
+- Clearly separate executable commands from illustrative text, expected output and status fields; provide an explicit execution boundary. Do not present examples as runnable commands.
+
+### 11.2 Run records and final report / 运行记录与末尾汇总
+
+- Every run MUST preserve its source reference/hash, exact non-secret parameters, reviewed commit/registry/LL revisions, tool and algorithm versions, inputs/fixtures or safe references, result JSON, exit status, relevant stdout/stderr, limitations, and actual test results in its unique Testing/Runs directory. Sensitive inputs and raw logs remain local with appropriate access controls; do not copy secrets into reports. Preserve original failures and separate primary from cleanup/reporting failures.
+- Output a consolidated FINAL REPORT at the end on success or handled failure, including status, evidence location/hash, applicable §9/§10 gates and safety scope. Record missing/unwritable evidence as failure or PENDING, never fabricate a report/hash or PASS. Unexpected process termination may prevent final output; retain available evidence and record the gap.
+- Prefer offline positive/negative/boundary fixtures and validated reusable tools before side effects. Do not execute a historical runner merely to recover a function.
+
+### 11.3 Algorithm provenance and baseline registry / 算法追溯与基线登记
+
+- For reproducible computed baselines, registry entries MUST link the method identifier/version, exact source path and SHA256, source commit or local provenance, parameters/projection/encoding and test/input evidence references sufficient to reproduce the result. For local-only sensitive evidence, use safe relative references and scoped limitations; do not upload secrets. Record missing historical provenance explicitly; no retroactive PASS or invented source.
+- A replacement method has its own version and independently verified fixtures. Preserve historical values and algorithm labels. A fresh baseline using a different method is not proof of equality to historical hashes; require explicit owner approval of any new operational baseline and applicable risk limits under §10. No automatic promotion or weakening of resource guards.
+
+### 11.4 Daily traceability and reuse / 日终追溯与复用
+
+- Within existing four-item daily closeout (§7), item 1 reconciles every new run with executable source path/hash and report/evidence; item 3 reviews eligible source and helpers for checkpoint storage; item 4 verifies approved remote recovery and local-only evidence. Missing required source or evidence is PENDING/FAIL unless a documented, justified non-applicability applies. Record exceptions and recovery plan. Preserve v1.5 historical closeouts as dated scope, not retroactive acceptance under v1.6.
+- Independently review reproducible tools before reusable-asset publication. All §5 confidentiality, §7 checkpoint, §9 error lifecycle and §10 baseline gates remain in force. No new F-drive requirement, automatic deployment, database mutation, or authorization for Docker execution is introduced.
