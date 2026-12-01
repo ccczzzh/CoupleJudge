@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.45",
+  "version": "1.46",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,11 +30,11 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 156,
+    "distinct_64_hex_values": 158,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 28,
+      "REPORT_SHA256": 30,
       "SCRIPT_SHA256": 22,
       "MANIFEST_SHA256": 51,
       "TOOL_SHA256": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 9,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 135,
-    "total_records": 188,
+    "file_sha256_count": 137,
+    "total_records": 190,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2588,7 +2588,12 @@
       "source_refs": [],
       "method": "CJ-NET-CANON-1",
       "version": "1.0",
-      "source_provenance": "Saved candidate package generated in isolated ChatGPT test environment; source commit not yet assigned; reviewed main 9257d27308fbdb87d2987addc25b0f3dcaa04482 and standard revision aea799af6b8ffeda8a2120337af4baea0f7da600"
+      "source_provenance": "Saved candidate package generated in isolated ChatGPT test environment; source commit not yet assigned; reviewed main 9257d27308fbdb87d2987addc25b0f3dcaa04482 and standard revision aea799af6b8ffeda8a2120337af4baea0f7da600",
+      "local_observation": {
+        "status": "OWNER_REPORTED_HASH_MATCH_BEFORE_AND_AFTER",
+        "run_id": "20261201_221910_fe929d7d",
+        "reviewed_main_commit": "efc7c96352bd13a96c4415dcff065e9113a0a9fc"
+      }
     },
     "CJ_NET_VALIDATOR_V1_TESTS": {
       "type": "SCRIPT_SHA256",
@@ -2599,7 +2604,12 @@
       "source_refs": [],
       "method": "CJ-NET-CANON-1",
       "version": "1.0",
-      "source_provenance": "Saved candidate package generated in isolated ChatGPT test environment; source commit not yet assigned; reviewed main 9257d27308fbdb87d2987addc25b0f3dcaa04482 and standard revision aea799af6b8ffeda8a2120337af4baea0f7da600"
+      "source_provenance": "Saved candidate package generated in isolated ChatGPT test environment; source commit not yet assigned; reviewed main 9257d27308fbdb87d2987addc25b0f3dcaa04482 and standard revision aea799af6b8ffeda8a2120337af4baea0f7da600",
+      "local_observation": {
+        "status": "OWNER_REPORTED_HASH_MATCH_BEFORE_AND_AFTER",
+        "run_id": "20261201_221910_fe929d7d",
+        "reviewed_main_commit": "efc7c96352bd13a96c4415dcff065e9113a0a9fc"
+      }
     },
     "CJ_NET_VALIDATOR_V1_LAUNCHER": {
       "type": "SCRIPT_SHA256",
@@ -2610,7 +2620,12 @@
       "source_refs": [],
       "method": "CJ-NET-CANON-1",
       "version": "1.0",
-      "source_provenance": "Saved candidate package generated in isolated ChatGPT test environment; source commit not yet assigned; reviewed main 9257d27308fbdb87d2987addc25b0f3dcaa04482 and standard revision aea799af6b8ffeda8a2120337af4baea0f7da600"
+      "source_provenance": "Saved candidate package generated in isolated ChatGPT test environment; source commit not yet assigned; reviewed main 9257d27308fbdb87d2987addc25b0f3dcaa04482 and standard revision aea799af6b8ffeda8a2120337af4baea0f7da600",
+      "local_observation": {
+        "status": "OWNER_REPORTED_HASH_MATCH_BEFORE_AND_AFTER",
+        "run_id": "20261201_221910_fe929d7d",
+        "reviewed_main_commit": "efc7c96352bd13a96c4415dcff065e9113a0a9fc"
+      }
     },
     "CJ_NET_VALIDATOR_V1_PACKAGE": {
       "type": "ARCHIVE_SHA256",
@@ -2644,6 +2659,30 @@
       "method": "CJ-NET-CANON-1",
       "version": "1.0",
       "source_provenance": "Saved candidate package generated in isolated ChatGPT test environment; source commit not yet assigned; reviewed main 9257d27308fbdb87d2987addc25b0f3dcaa04482 and standard revision aea799af6b8ffeda8a2120337af4baea0f7da600"
+    },
+    "CJ_NET_VALIDATOR_V1_WINDOWS_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "714fd7a2f35e1deb1082d57b2b3d47c5b78e7381c1653eb03ce48e408c8fd612",
+      "object": "Testing/Runs/CJ_NET_VALIDATOR_V1_OFFLINE_20261201_221910_fe929d7d/FINAL_RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected",
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_refs": [],
+      "note": "Windows synthetic acceptance 30/30; launcher output reports hash; inner path follows existing launcher layout and awaits local verification.",
+      "reviewed_main_commit": "efc7c96352bd13a96c4415dcff065e9113a0a9fc"
+    },
+    "CJ_NET_VALIDATOR_V1_WINDOWS_INNER_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "beba244f734093d71ed7444019a56fa3a686275daeabdbe69456b0bd060e56b2",
+      "object": "Testing/Runs/CJ_NET_VALIDATOR_V1_OFFLINE_20261201_221910_fe929d7d/Actual/RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected",
+      "method": "CJ-NET-CANON-1",
+      "version": "1.0",
+      "source_refs": [],
+      "note": "Windows synthetic acceptance 30/30; launcher output reports hash; inner path follows existing launcher layout and awaits local verification.",
+      "reviewed_main_commit": "efc7c96352bd13a96c4415dcff065e9113a0a9fc"
     }
   },
   "network_baseline": {
@@ -2784,7 +2823,7 @@
         "status": "SYNTHETIC_VALIDATED_NOT_OPERATIONAL",
         "method_id": "CJ-NET-CANON-1",
         "owner_offline_approved": true,
-        "local_offline_retest": "PENDING",
+        "local_offline_retest": "OWNER_REPORTED_PASS_SCOPED_SYNTHETIC_30_OF_30",
         "historical_config_hash_match": "NOT_TESTED",
         "new_network_pin_approved": false
       }
@@ -3110,6 +3149,13 @@
       "change": "Register six immutable candidate source/package/report references and new method provenance; actual isolated synthetic acceptance only; no runtime pin change or network approval.",
       "prior_registry_blob": "16a7e1484e0809e07dc70a7c8699182193aa96a3",
       "prior_main_commit": "e44e3b1d8b68307280eb35cda1964add1bf3f628"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.46",
+      "change": "Register two Windows synthetic acceptance report hashes and three local source hash observations. No runtime pin or historic configuration acceptance; source checkpoint pending.",
+      "prior_registry_blob": "68240bfb1ca7d2d111e845e4ce4b6157d8ea99bd",
+      "prior_main_commit": "73da5e86bc132656d3271cbe5f9bcf5c5c6767a1"
     }
   ],
   "diagnostic_image_inventory": {
@@ -3270,9 +3316,25 @@
     "test_result": "30/30 PASS twice, Python 3.13.5 isolated Linux; source unchanged",
     "scope": "Synthetic only; supplied snapshots, current PRECHECK-02 registry adapter, no live capture, no historical hash equivalence; full resource guard separate",
     "owner_authorization": "Offline design/development/synthetic acceptance only; no runtime or baseline promotion",
-    "local_e_verification": "PENDING",
+    "local_e_verification": "OWNER_REPORTED_3_SOURCE_HASHES_AND_30_OF_30_SYNTHETIC_PASS",
     "source_checkpoint": "PENDING",
     "historical_config_hash_match": "NOT_TESTED",
-    "operational_baseline_approved": false
+    "operational_baseline_approved": false,
+    "windows_offline": {
+      "run_id": "20261201_221910_fe929d7d",
+      "python": "3.13.15",
+      "tests": 30,
+      "passed": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "child_exit_code": 0,
+      "sources_unchanged": true,
+      "report_keys": [
+        "CJ_NET_VALIDATOR_V1_WINDOWS_REPORT",
+        "CJ_NET_VALIDATOR_V1_WINDOWS_INNER_REPORT"
+      ],
+      "reviewed_main_commit": "efc7c96352bd13a96c4415dcff065e9113a0a9fc"
+    }
   }
 }
