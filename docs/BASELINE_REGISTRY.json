@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.37",
+  "version": "1.38",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,13 +30,13 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 140,
+    "distinct_64_hex_values": 144,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 20,
+      "REPORT_SHA256": 21,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 48,
+      "MANIFEST_SHA256": 51,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 10,
       "CONTAINER_ID": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 9,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 120,
-    "total_records": 172,
+    "file_sha256_count": 124,
+    "total_records": 176,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2490,6 +2490,42 @@
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH17_NESTED_RESTORE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "da123f6df2f0d0483c66d68422f285eb9cb299c54a621bc0f3d8720ce1fd6fdb",
+      "object": "CoupleJudge_Recovery_Verification/Batch17_Nested_Recovery_20261201_195258_8256a6a4/NESTED_RESTORE_VERIFICATION.csv",
+      "note": "Owner reports 1102/1102 regular files hashed, snapshotted and independently restored from same E-drive copy, 14108496 bytes; includes .git metadata bytes, not Git semantic or runtime acceptance.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH17_DIRECTORY_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "1a83ffb5fd7c71d09ce941903174ab1e39a0372942b193eac001e1650a57da58",
+      "object": "CoupleJudge_Recovery_Verification/Batch17_Nested_Recovery_20261201_195258_8256a6a4/DIRECTORY_STRUCTURE.csv",
+      "note": "Owner reports 536/536 directory entries preserved, including empty directories; both frozen nested roots recovered at byte/structure scope. ACL and Git semantic checks not tested.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH17_LOCAL_REPOSITORY_PATH_MAP": {
+      "type": "MANIFEST_SHA256",
+      "value": "fc7a423976fbedf199e61b1f865d53dc4cbc55301711f5b1b683736ab019e3af",
+      "object": "CoupleJudge_Recovery_Verification/Batch17_Nested_Recovery_20261201_195258_8256a6a4/LOCAL_REPOSITORY_PATH_MAP.csv",
+      "note": "Local-only mapping of original nested roots to snapshot and restored directories; no raw Git metadata or private map upload approved.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH17_SAFE_SUMMARY": {
+      "type": "REPORT_SHA256",
+      "value": "90761c70d26c11e988ca700de12ef93aee52a62c360850df4532dfa0c4717faa",
+      "object": "CoupleJudge_Recovery_Verification/Batch17_Nested_Recovery_20261201_195258_8256a6a4/SAFE_SUMMARY.json",
+      "note": "Owner reports two nested repositories, 1102 files and 536 directories restored. Cumulative frozen inventory 2962/2962 byte recovery: 2263 remote source recoveries, 697 same-disk ordinary files, 2 same-disk nested roots. 2247 remote indexed, 16 local-only mapping rows; no independent disk or database recovery. No nested Git execution, original modification, upload, deletion or F access.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
     }
   },
   "network_baseline": {
@@ -2859,6 +2895,13 @@
       "change": "Register Batch16 nested repository structural diagnostics (172 records); two candidates, 1102 regular files, 536 directories, 14108496 bytes, local snapshot and isolated byte restore pending. Runtime pins unchanged.",
       "prior_registry_blob": "a8a19b083e4389539a6829bf8a1b53f2521c123d",
       "prior_main_commit": "566f6b1053d59d63d5ec186b61c211da2152bced"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.38",
+      "change": "Register Batch17 nested byte and structure recovery (176 records). Owner reports all 2962 frozen entries restored within remote-source or same-disk file scopes; no semantic Git or database recovery claim. Runtime pins unchanged.",
+      "prior_registry_blob": "69816ac640665649d10d638e5fa2bfdd49a4c4e3",
+      "prior_main_commit": "ccfe68b4fece118cabab6cce0f8d94f59bcfa1aa"
     }
   ],
   "diagnostic_image_inventory": {
