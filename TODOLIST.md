@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-12-01（Europe/London），Batch15本地保留恢复；冻结2962条目，2263远端实际恢复、697同盘实际恢复、2嵌套目录待核验；2247远端索引、16敏感映射仅本地，18新增证据恢复通过。CJ-STD-001 v1.5、LL v3.8、Registry v1.36；DAILY_CLOSEOUT INCOMPLETE。A-R3-P2离线准备，执行未授权。
+更新：2026-12-01（Europe/London），Batch16两个嵌套仓库结构诊断；冻结2962条目，2263远端实际恢复、697同盘实际恢复、2嵌套目录待字节快照恢复；2247远端索引。CJ-STD-001 v1.5、LL v3.8、Registry v1.37；DAILY_CLOSEOUT INCOMPLETE。A-R3-P2离线准备，执行未授权。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -182,6 +182,12 @@
 - Owner 实测8/8 checkpoint heads、4/4恢复索引、699/699剩余冻结条目对账；612/612既有 SHA256 复核、85/85普通文件新增 SHA256、697/697冻结普通文件本地快照与隔离字节恢复通过；18份已登记新增审核证据纳入快照，16条敏感映射台账保留本地，未登记新增项0。共715/715文件快照及恢复，131620400 bytes。无新报错、上传、删除、原件修改、历史脚本执行、F盘访问或数据库恢复。
 - Baseline Registry v1.36（169 records）登记四份 owner-reported SHA256；LL v3.8 不变。冻结2962条目中2263条远端实际恢复（2247有远端直接路径/索引，16条敏感映射仅本地），697条普通文件 E 盘同盘实际恢复，两类合计2960/2960普通文件、2960/2962冻结条目；两个带 Git 标记的嵌套目录仅登记存在，内容尚未核查。E盘同盘快照不提供独立物理磁盘灾难保障，不等同 ACL、完整项目或数据库恢复。
 - 下一步 Batch16 仅限本地对两个嵌套目录进行只读结构/容量/路径安全诊断，识别独立 Git 元数据或外部指针、依赖/数据库类文件及复制边界；不运行嵌套仓库代码、不上传、不访问其他盘、不跟随链接、不调用 Docker。根据实测结果决定单独本地快照/恢复范围。完整嵌套内容与数据库尚未验收，第3/4项维持 PENDING，日终 INCOMPLETE；业务 V1_NO_GO 与 A-R3-P2 未授权执行门禁不变。
+
+### Batch16 嵌套仓库结构诊断（2026-12-01）
+
+- Owner 实测2/2嵌套目录结构诊断 PASS_SCOPED，均为本地 .git 目录，分别465/637个普通文件、199/337个目录、6694837/7413659 bytes；合计1102文件、536目录、14108496 bytes。报告范围内无重解析点、数据库类文件、外部 Git 引用标记及其他阻断项；E盘容量足够两份副本。无新报错、嵌套 Git 命令、外部引用跟随、上传、原件修改、数据库操作或 F 盘访问。
+- Baseline Registry v1.37（172 records）登记三份 owner-reported SHA256，LL v3.8 不变。Batch17 允许仅对固定清单两个目录进行 E 盘本地逐文件原始字节快照及独立目录恢复，保留 .git 和空目录；复核精确树结构、文件大小、SHA256、重解析点与外部引用边界。禁止执行嵌套 Git/项目代码、上传私密内容或复制活跃数据库。不宣称 Git 对象语义、外部依赖、ACL 或跨物理盘灾难恢复通过。
+- 冻结普通文件2960/2960恢复通过，两个目录内容恢复尚未实测；日终3/4项待最终处置和验收。数据库恢复另按原门禁；V1_NO_GO、A-R3-P2 执行未授权保持不变。
 
 ## 1. 当前状态与最短恢复路径
 
