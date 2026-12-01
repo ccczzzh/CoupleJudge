@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.53",
+  "version": "1.54",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -42,9 +42,9 @@
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 11,
+      "GIT_COMMIT": 12,
       "GIT_TREE": 1,
-      "GIT_BLOB": 10,
+      "GIT_BLOB": 11,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
@@ -52,7 +52,7 @@
       "LOCAL_PATH": 2
     },
     "file_sha256_count": 157,
-    "total_records": 216,
+    "total_records": 218,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2984,6 +2984,22 @@
       "source_refs": [],
       "reviewed_main_commit": "b94a23f8aa40e8d41990c1055f99b2487d59163f",
       "note": "Bounded historical evidence discovery only; not operational baseline."
+    },
+    "CJ_DOCKER_LAYERED_CONTRACT_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "26f8028fbc0572270e414a98b13b8b3bb62dd374",
+      "object": "docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_READBACK_EXACT; owner-approved design/offline development only",
+      "source_refs": []
+    },
+    "CJ_DOCKER_LAYERED_CONTRACT_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "1e84db578908f5cbaee0cb9179a7b22b01a27e55",
+      "object": "docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "REMOTE_READBACK_EXACT; owner-approved design/offline development only",
+      "source_refs": []
     }
   },
   "network_baseline": {
@@ -3506,6 +3522,13 @@
       "change": "Register D2 diagnostic hashes and historic state distribution; no operational pin changes.",
       "prior_registry_blob": "db8ba86949811c7c9037fe6454296a6a96a67e34",
       "prior_main_commit": "ae23478deee4515b26128ce28fa730e1ab40e942"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.54",
+      "change": "Register owner-approved layered contract design commit/blob; scoped search ended; no operational pins promoted.",
+      "prior_registry_blob": "8b046642a8782ef381403453c05285711bd15a19",
+      "prior_main_commit": "37e3141c41fd4a0195be7714fe0c46e5c6126467"
     }
   ],
   "diagnostic_image_inventory": {
@@ -3709,7 +3732,7 @@
     "test_run": "20261201_222333_1c959bae",
     "test_result": "30/30 PASS, Python3.13.5 isolated Linux; 66 inert responses in positive fixture",
     "historical_reference_key": "R1_1_INSPECT_FIELDS_REPORT",
-    "historical_adapter": "IDENTITY_RECONCILIATION_PASS; D2_BOUNDED_SEARCH_COMPLETE_NO_FULL_HISTORICAL_STATE; CJ_LL_031_OPEN; D3_CONTRACT_PROPOSAL_PENDING",
+    "historical_adapter": "D3_LAYERED_DESIGN_APPROVED; V1.1_IMPLEMENTATION_PENDING; CJ_LL_031_OPEN",
     "live_capture": "NOT_IMPLEMENTED",
     "full_runtime_guard": "NOT_TESTED",
     "windows_offline": "OWNER_REPORTED_PASS_SCOPED_SYNTHETIC_30_OF_30",
@@ -3881,7 +3904,35 @@
       "cross_report_merge": false,
       "search_recommendation": "END_BOUNDED_SEARCH; NO_EVIDENCE_WAIVER",
       "contract_proposal": "LAYERED_HISTORICAL_PARTIAL_AND_FRESH_CANDIDATE_PENDING_OWNER_REVIEW",
-      "operational_baseline_approved": false
+      "operational_baseline_approved": false,
+      "owner_decision": {
+        "date": "2026-12-01",
+        "end_bounded_search": true,
+        "approve_layered_contract_and_offline_development": true,
+        "authorize_live_capture": false,
+        "approve_operational_baseline": false
+      }
     }
+  },
+  "docker_collector_v1_1": {
+    "status": "OWNER_APPROVED_DESIGN_OFFLINE_DEVELOPMENT_PENDING_IMPLEMENTATION",
+    "version": "1.1",
+    "contract": "CJ-DOCKER-LAYERED-1.0",
+    "contract_commit_key": "CJ_DOCKER_LAYERED_CONTRACT_COMMIT",
+    "contract_blob_key": "CJ_DOCKER_LAYERED_CONTRACT_BLOB",
+    "historical_search": "COMPLETE_SCOPED_OWNER_APPROVED",
+    "historical_unknowns_preserved": true,
+    "layers": [
+      "HISTORICAL_IDENTITY_REFERENCE",
+      "HISTORICAL_PARTIAL_STATE",
+      "FRESH_CANDIDATE",
+      "APPROVED_OPERATIONAL_BASELINE"
+    ],
+    "implementation": "PENDING",
+    "offline_tests": "NOT_EXECUTED",
+    "live_capture": "NOT_IMPLEMENTED_NOT_AUTHORIZED",
+    "operational_baseline_approved": false,
+    "network_method": "CJ-NET-CANON-1",
+    "historical_hash_equivalence": "NOT_TESTED"
   }
 }
