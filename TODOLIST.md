@@ -6,6 +6,14 @@
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
 > 证据分类：PASS = 指定范围实际或已记录测试通过；UI PASS = 用户报告；PASS_WITH_EXPLICIT_LIMITS = 限定范围；PREPARED = 已交付但未有执行结果；FAIL = 该次运行失败；OPEN / NOT_TESTED = 未签核；N/A = 有依据的不适用。旧失败报告不可覆盖。跨对话部分细节仅恢复到阶段级，缺失证据留待核对，不能推定 PASS。
 
+## 2026-12-01 存储规范与资产恢复阶段性对账（非日终签核）
+
+- 现行 CJ-STD-001 v1.5：owner 确认 E 盘 + GitHub，停止强制 F 盘日备份，保留历史备份；四项日终检查。原 11-30 五项记录及未完成事实保留，不追溯标 PASS。
+- 已同步 main；本地排除 16 条依赖/缓存规则，用户报告 147294→2920、stderr 0。规则仅本地生效；共享 .gitignore 尚未更新。237 个优先候选预审及 SHA256 完成，191 个不同内容；5 个已审阅并上传，232 个优先候选和 2683 个其他原始候选尚待分类/审核；新生成的审核报告不计入上述原始数量。
+- Batch01: [独立 checkpoint](https://github.com/ccczzzh/CoupleJudge/tree/checkpoint/2026-12-01-assets-batch01)，commit 2edc97f2e67f81e860badcdb8ac08a7777a40086；GitHub 对比确认仅新增五个历史 Python 文件。首次远程归档恢复 0/5 FAIL；R2 用户报告原始 blob 5/5、仅换行差异 5/5、二进制恢复 SHA256 5/5 PASS_SCOPED。保留失败证据，不重写 checkpoint。
+- Lessons Learned v3.3：CJ-LL-022/023/024 RESOLVED_SCOPED；Baseline Registry v1.13（98 records）登记成功与失败恢复清单。E 盘本地证据未由远程助手独立读取。
+- 当前资产保护：首批 checkpoint 和恢复限定通过，整体仍 INCOMPLETE；未上传资产仅本地保留，无独立磁盘保障。日终交接尚未签核。业务开发、数据库、Docker 及 V1_NO_GO 等原门禁不变。后续 A-R3-P2 仍为离线准备，涉及旧 F 盘路径的方案须按新规范单独复核，不视为已授权执行。
+
 ## 1. 当前状态与最短恢复路径
 
 **最近日终交接：[2026-11-30 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-30_EOD.md)。** 下次先核对main、最新准则/LL/registry、关机后Docker资源身份及待补日终保护事项；继续 **RESUME-04A.2-A-R3-P2** 离线runner准备，[A-R3方案](docs/BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md)已完成，实际执行另批。禁止创建/启动/删除、源卷读写、安装/拉取。
