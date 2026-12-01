@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.57",
+  "version": "1.58",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,12 +30,12 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 205,
+    "distinct_64_hex_values": 208,
     "counts_by_type": {
       "FILE_SHA256": 23,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 49,
-      "SCRIPT_SHA256": 41,
+      "REPORT_SHA256": 51,
+      "SCRIPT_SHA256": 42,
       "MANIFEST_SHA256": 55,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 15,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 13,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 187,
-    "total_records": 269,
+    "file_sha256_count": 190,
+    "total_records": 272,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -3200,6 +3200,11 @@
         "branch": "checkpoint/2026-12-01-collector-v11-d4b",
         "commit": "60cb329146c6a4953ff800b611e85e43d186a076",
         "blob": "cd42eb0d848193d66fc8df98b01e81b4b9bd6e1f"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_232010_030a0fce",
+        "sources_unchanged": true
       }
     },
     "CJ_DOCKER_COLLECTOR_V11_D4B_ADAPTER_BLOB": {
@@ -3227,6 +3232,11 @@
         "branch": "checkpoint/2026-12-01-collector-v11-d4b",
         "commit": "60cb329146c6a4953ff800b611e85e43d186a076",
         "blob": "3bcc3aaba9f2eeca27f28c6898ca5ea818423ac3"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_232010_030a0fce",
+        "sources_unchanged": true
       }
     },
     "CJ_DOCKER_COLLECTOR_V11_D4B_ADAPTER_TESTS_BLOB": {
@@ -3254,6 +3264,11 @@
         "branch": "checkpoint/2026-12-01-collector-v11-d4b",
         "commit": "60cb329146c6a4953ff800b611e85e43d186a076",
         "blob": "b56fc29782dafcac9065619a4c151696a6e8a920"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_232010_030a0fce",
+        "sources_unchanged": true
       }
     },
     "CJ_DOCKER_COLLECTOR_V11_D4B_NETWORK_DEPENDENCY_BLOB": {
@@ -3281,6 +3296,11 @@
         "branch": "checkpoint/2026-12-01-collector-v11-d4b",
         "commit": "60cb329146c6a4953ff800b611e85e43d186a076",
         "blob": "7fcd983d16fe8d768d43c193dcede7bff40fa2cd"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_232010_030a0fce",
+        "sources_unchanged": true
       }
     },
     "CJ_DOCKER_COLLECTOR_V11_D4B_COMPARATOR_BLOB": {
@@ -3308,6 +3328,11 @@
         "branch": "checkpoint/2026-12-01-collector-v11-d4b",
         "commit": "60cb329146c6a4953ff800b611e85e43d186a076",
         "blob": "1dceec4172124d5984a5abe6f342c8b2ce979c7f"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_232010_030a0fce",
+        "sources_unchanged": true
       }
     },
     "CJ_DOCKER_COLLECTOR_V11_D4B_TESTS_BLOB": {
@@ -3335,6 +3360,11 @@
         "branch": "checkpoint/2026-12-01-collector-v11-d4b",
         "commit": "60cb329146c6a4953ff800b611e85e43d186a076",
         "blob": "56685da31bd134876f3346a294a735cbdfd76d73"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_232010_030a0fce",
+        "sources_unchanged": true
       }
     },
     "CJ_DOCKER_COLLECTOR_V11_D4B_LAUNCHER_BLOB": {
@@ -3362,6 +3392,11 @@
         "branch": "checkpoint/2026-12-01-collector-v11-d4b",
         "commit": "60cb329146c6a4953ff800b611e85e43d186a076",
         "blob": "01f6bdd857ac96fd8aae6da2a259b1dbfbc412d9"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_232010_030a0fce",
+        "sources_unchanged": true
       }
     },
     "CJ_DOCKER_COLLECTOR_V11_D4B_MANIFEST_BLOB": {
@@ -3466,6 +3501,11 @@
         "branch": "checkpoint/2026-12-01-collector-v11-d4c",
         "commit": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
         "blob": "d74cd13323c06586b5a08ab3900b503b0fc95ea8"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_232010_030a0fce",
+        "sources_unchanged": true
       }
     },
     "CJ_DOCKER_COLLECTOR_V11_D4C_CONFIG_REVIEW_BLOB": {
@@ -3493,6 +3533,11 @@
         "branch": "checkpoint/2026-12-01-collector-v11-d4c",
         "commit": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
         "blob": "e5d97af244fc2286d272f9c82e401e9a84deeb71"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_232010_030a0fce",
+        "sources_unchanged": true
       }
     },
     "CJ_DOCKER_COLLECTOR_V11_D4C_TESTS_BLOB": {
@@ -3520,6 +3565,11 @@
         "branch": "checkpoint/2026-12-01-collector-v11-d4c",
         "commit": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
         "blob": "f9cde0e8631685fbeb5a8cde172489376c0562ab"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_232010_030a0fce",
+        "sources_unchanged": true
       }
     },
     "CJ_DOCKER_COLLECTOR_V11_D4C_LAUNCHER_BLOB": {
@@ -3547,6 +3597,11 @@
         "branch": "checkpoint/2026-12-01-collector-v11-d4c",
         "commit": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
         "blob": "72712191cf0713463642d8be947b35bd414ce001"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_232010_030a0fce",
+        "sources_unchanged": true
       }
     },
     "CJ_DOCKER_COLLECTOR_V11_D4C_MANIFEST_BLOB": {
@@ -3636,6 +3691,40 @@
       "method": "CJ-DOCKER-LAYERED-1.0",
       "version": "1.1-D4C",
       "reviewed_main_commit": "594e85e6237a6f0184abb3937f1412d830fb609b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5A_RUNNER": {
+      "type": "SCRIPT_SHA256",
+      "value": "f251269c94b18796925f4e7859d37cac6810162e4814c39faed108c1b43a70f0",
+      "object": "Testing/Scripts/CJ_V11_D5A_20261201_232010_f611d041.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_ACTUAL_WINDOWS_OFFLINE_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5A",
+      "reviewed_main_commit": "1d2c3c77549df329642ba97267a5a5dec5ef50c3",
+      "size": 15091
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5A_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "b420bf381d64186c7c3c9132f5f00ddfa45ac1dc94c106efd18238f0288b683a",
+      "object": "Testing/Runs/CJ_V11_D5A_20261201_232010_030a0fce/FINAL_RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_ACTUAL_WINDOWS_OFFLINE_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5A",
+      "reviewed_main_commit": "1d2c3c77549df329642ba97267a5a5dec5ef50c3"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5A_INNER_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "d24c0724da669ae5803510f01a335553f68e89c193f0ac7451ad5804564db782",
+      "object": "Testing/Runs/CJ_V11_D5A_20261201_232010_030a0fce/Actual/RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_ACTUAL_WINDOWS_OFFLINE_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5A",
+      "reviewed_main_commit": "1d2c3c77549df329642ba97267a5a5dec5ef50c3"
     }
   },
   "network_baseline": {
@@ -4186,6 +4275,13 @@
       "change": "Register D4-C selected normalized config sources, scoped synthetic test evidence and checkpoint; no operational pin change.",
       "prior_registry_blob": "e9198c7e865bd0516d3400625aad2098e4402911",
       "prior_main_commit": "dc0a1c17f118d9c93f2a43f29c845d773a27ba9d"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.58",
+      "change": "Register D5-A Windows checkpoint recovery, 72 scoped synthetic cases and actual historical adapter evidence; no operational pins changed.",
+      "prior_registry_blob": "09b950be2921287e01b0e3c37e16fdab5470e096",
+      "prior_main_commit": "e6ca8b01188d65722f3bff060f75f8552bacf0a9"
     }
   ],
   "diagnostic_image_inventory": {
@@ -4585,8 +4681,8 @@
       "FRESH_CANDIDATE",
       "APPROVED_OPERATIONAL_BASELINE"
     ],
-    "implementation": "D4C_SELECTED_NORMALIZED_CONFIG_CHECKS_SAVED_FULL_EVIDENCE_PENDING",
-    "offline_tests": "D4C_ISOLATED_LINUX_72_OF_72_PASS_SELECTED_CONFIG_ONLY",
+    "implementation": "D5A_REAL_HISTORICAL_REFERENCE_ADAPTER_PASS_SELECTED_CONFIG_ONLY",
+    "offline_tests": "D5A_WINDOWS_72_OF_72_PASS_SCOPED",
     "live_capture": "NOT_IMPLEMENTED_NOT_AUTHORIZED",
     "operational_baseline_approved": false,
     "network_method": "CJ-NET-CANON-1",
@@ -4790,8 +4886,8 @@
         "CJ_DOCKER_COLLECTOR_V11_D4C_EXECUTION"
       ],
       "package_key": "CJ_DOCKER_COLLECTOR_V11_D4C_PACKAGE",
-      "local_recovery": "PENDING",
-      "windows_launcher": "REVIEW_PENDING; isolated runner refuses Windows",
+      "local_recovery": "OWNER_REPORTED_11_OF_11_SHA256_PASS",
+      "windows_launcher": "D5A_SEPARATE_WINDOWS_RUNNER_ACTUAL_PASS; original isolated runner unchanged",
       "unverified_gates": [
         "SOURCE_FULL_CONFIG",
         "DEPENDENCY_HELPER_FULL_CONFIG",
@@ -4801,6 +4897,73 @@
         "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
       ],
       "scope": "Selected normalized metadata only, not full historical isolation equivalence; exact actual Cmd extraction, CapAdd/tmpfs options, source/failed/helper full configuration, real historical mapping, V1.0 replay regression, Windows and live transport pending.",
+      "live_capture": "NOT_IMPLEMENTED",
+      "baseline_approved": false
+    },
+    "d5a": {
+      "status": "PASS_SCOPED_OFFLINE",
+      "run_id": "20261201_232010_030a0fce",
+      "source": "OWNER_REPORTED",
+      "python": "3.13.15",
+      "runner_key": "CJ_DOCKER_COLLECTOR_V11_D5A_RUNNER",
+      "report_keys": [
+        "CJ_DOCKER_COLLECTOR_V11_D5A_REPORT",
+        "CJ_DOCKER_COLLECTOR_V11_D5A_INNER_REPORT"
+      ],
+      "checkpoint": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
+      "document_blobs_matched": 5,
+      "recovered_sources": 11,
+      "tests": 72,
+      "passed": 72,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "runner_exit_code": 0,
+      "synthetic_exit_code": 0,
+      "sources_unchanged": true,
+      "historical_report_hash": "PASS",
+      "historical_report_unchanged": true,
+      "actual_historical_adapter": "PASS_SCOPED",
+      "adapted_containers": 17,
+      "adapted_image_references": 5,
+      "observed_state_fields": {
+        "Status": 17,
+        "Running": 0,
+        "ExitCode": 3,
+        "OOMKilled": 3,
+        "StartedAt": 2,
+        "FinishedAt": 2
+      },
+      "unknown_state_fields": {
+        "Status": 0,
+        "Running": 17,
+        "ExitCode": 14,
+        "OOMKilled": 14,
+        "StartedAt": 15,
+        "FinishedAt": 15
+      },
+      "mapping_diagnostic": {
+        "listed_state_matches": 14,
+        "network_count_decimal_strings": 14,
+        "configured_port_element_types": {
+          "dict": 4
+        },
+        "runtime_port_element_types": {
+          "dict": 1
+        },
+        "mysql_tmpfs_true": 3,
+        "historical_mount_types_string_count": 14
+      },
+      "historical_attribute_mapping": "DIAGNOSTIC_ONLY",
+      "earlier_preflight_observation": "SEPARATE_MAPPING_PENDING",
+      "unverified_gates": [
+        "SOURCE_FULL_CONFIG",
+        "DEPENDENCY_HELPER_FULL_CONFIG",
+        "FAILED_HELPER_FULL_CONFIG",
+        "HISTORICAL_ATTRIBUTE_MAPPING",
+        "NORMALIZED_PROJECTION_TRANSPORT",
+        "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+      ],
       "live_capture": "NOT_IMPLEMENTED",
       "baseline_approved": false
     }
