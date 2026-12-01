@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.11",
+  "version": "1.12",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,13 +30,13 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 84,
+    "distinct_64_hex_values": 85,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
       "REPORT_SHA256": 11,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 6,
+      "MANIFEST_SHA256": 7,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 4,
       "CONTAINER_ID": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 2,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 63,
-    "total_records": 96,
+    "file_sha256_count": 64,
+    "total_records": 97,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -1806,6 +1806,15 @@
       "source_refs": [],
       "verification": "GITHUB_COMPARE_VERIFIED_BRANCH_DIFF; RECHECK LIVE HEAD BEFORE RESTORE",
       "note": "Owner-reported push and 5/5 SHA256/staged byte checks; GitHub compare independently confirms exactly five added Python paths. Historical source checkpoint only; actual remote restore pending; no execution or release authorization."
+    },
+    "ASSET_CHECKPOINT_BATCH01_FAILED_RESTORE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "3a9dc8056bfeae3f1a0867b54ef98f5c352d71866f9a0909c70011bebbf368b0",
+      "status": "HISTORICAL_REFERENCE",
+      "object": "CoupleJudge_Recovery_Verification/Batch01_20261201_175155_4eb64bf2/RESTORE_VERIFICATION.csv",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently rehashed",
+      "note": "CJ-LL-024, failed archive restore 0/5 matches; never use as a successful recovery manifest. Preserve original failure."
     }
   },
   "network_baseline": {
@@ -1993,6 +2002,13 @@
       "change": "Register batch01 checkpoint branch and commit (96 records). Five historical scripts uploaded; actual isolated remote restore and remaining asset review pending. Runtime pins unchanged.",
       "prior_registry_blob": "aa1d35fd572173609b3cf4204e8edd3e483c1417",
       "prior_main_commit": "c4f376ae4cd47aaa3557a98de289596afcd2a1c0"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.12",
+      "change": "Register failed Batch01 archive restore manifest as historical evidence (97 records); no runtime pin changed; recovery remains failed, CJ-LL-024 OPEN.",
+      "prior_registry_blob": "aebe0e75a0247cfaa7944fe52f9c9356b903744c",
+      "prior_main_commit": "42d1c57c00b138992a26eb6959818b9f24702367"
     }
   ],
   "diagnostic_image_inventory": {
