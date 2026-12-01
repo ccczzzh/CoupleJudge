@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-12-01（Europe/London），PRECHECK-02-D1 确认默认bridge替换 / CJ-LL-015 OPEN，LL v3.16、Registry v1.45、CJ-STD-001 v1.6；owner批准新工具离线开发，合成30/30实测通过，本机复验待做，运行门禁保持阻塞。此前日终：FINAL ASSET GATE R2 PASS_SCOPED，冻结资产2962/2962恢复证据通过；四项日终资产验收PASS，DAILY_CLOSEOUT COMPLETE（限定范围），最终本地同步待验。CJ-STD-001 v1.5、LL v3.11、Registry v1.40；数据库恢复未执行，A-R3-P2离线准备，V1_NO_GO。
+更新：2026-12-01（Europe/London），PRECHECK-02-D1 确认默认bridge替换 / CJ-LL-015 OPEN，LL v3.17、Registry v1.45、CJ-STD-001 v1.6；新工具合成30/30通过，本机源码路径缺失CJ-LL-029 OPEN，复验待做，运行门禁保持阻塞。此前日终：FINAL ASSET GATE R2 PASS_SCOPED，冻结资产2962/2962恢复证据通过；四项日终资产验收PASS，DAILY_CLOSEOUT COMPLETE（限定范围），最终本地同步待验。CJ-STD-001 v1.5、LL v3.11、Registry v1.40；数据库恢复未执行，A-R3-P2离线准备，V1_NO_GO。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -223,6 +223,8 @@
 - HISTORICAL_SCRIPT_DISCOVERY owner报告 NOT_FOUND，当前PSReadLine历史0匹配、Error NONE、无Docker/DB/F操作。LL3.15追加015及指令示例误执行028，Registry1.44登记console-only观察（无新报告hash）。建议停止重复搜索，另行owner审核新独立算法、离线fixture、源码固化及只读重建基线方案；不声称旧配置指纹已验证，不批准第五代bridge或运行操作。历史算法如后续找到可补审，V1_NO_GO。
 
 - Owner 2026-12-01批准停止重复搜索历史代码、独立网络核验工具离线开发及验收、CJ-STD-001 v1.6。标准§11源码先保存/完整运行证据/算法溯源/日终四项内追溯核验生效，旧政策保留。新候选 CJ-NET-VALIDATOR V1.0 / CJ-NET-CANON-1：独立Python标准库、合成数据30/30实际PASS两次（隔离Linux Python3.13.5），启动器保存源码hash、参数、stdout/stderr、退出码及报告，源未变化，ZIP完整性通过。LL3.16、registry1.45登记候选源码/包/报告指纹和方法；交付ZIP尚待owner保存至E及本机离线复验、独立checkpoint审核。历史配置hash NOT_TESTED，原bridge和候选状态不变，015/018 OPEN；028本机预防流程待验。下一步只允许本机离线复验，不授权Docker操作/源卷访问/新基线批准/真实备份恢复。后续真实只读采集及完整资源门禁另审；V1_NO_GO。
+
+- D3.3 owner实测main fast-forward至 `f2af5246be526beb72e307c82dcebcd835e07e36`，三份候选Python文件Get-FileHash报PathNotFound；本机复验未执行。CJ-LL-029/LL3.17登记，原ZIP由助手在隔离环境重查16项及registry1.45压缩包SHA256一致，三份路径存在；本机下载/解压实际原因未知。先验证下载ZIP、E盘无覆盖解压、源码3/3 hash，再执行保存的离线启动器。仅离线；新基线、Docker/DB操作未授权。Registry1.45现有固定值不变。
 
 ## 1. 当前状态与最短恢复路径
 
