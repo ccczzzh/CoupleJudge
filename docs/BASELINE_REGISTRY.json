@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.32",
+  "version": "1.33",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,15 +30,15 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 126,
+    "distinct_64_hex_values": 131,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 17,
+      "REPORT_SHA256": 18,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 37,
+      "MANIFEST_SHA256": 41,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 9,
+      "ARCHIVE_SHA256": 10,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 13,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 8,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 105,
-    "total_records": 154,
+    "file_sha256_count": 111,
+    "total_records": 160,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2328,6 +2328,60 @@
       "note": "Published c1b5699d2ba72ddd666d2c008df64d0f0fe416f3; JSON SHA256 b1df37b37da2d66d0a07251c7975fdd5621f4e7eb52e0902d129dda71118f377. All 75 duplicate maps approved, 19 canonical files among 38 directly archived files. 113 owner-reported restored paths; cumulative 2184 verified, 2168 remote indexed; 16 earlier mapping holds remain local.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH13_FINAL_REVIEW_REGISTER": {
+      "type": "MANIFEST_SHA256",
+      "value": "23f6563acd2bc60bdee3e74fb5519d9d91a2b65be4dfa9c685366fb3d5681738",
+      "object": "Documentation/Archive/Batch13_Final_Review_20261201_193124_b0ffab54/FINAL_REVIEW_REGISTER.csv",
+      "note": "Owner reports 778/778 remaining entries accounted, 691/691 hashed paths reverified, 555 distinct contents; 226 candidate contents/259 paths, 329 held contents/432 paths. No upload or final disposition approval.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH13_CANDIDATE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "3239ecdeddd046d0a10dec0b0fca132af98a6d1f7a353a9323adcce2720f2c5c",
+      "object": "Documentation/Archive/Batch13_Final_Review_20261201_193124_b0ffab54/CANDIDATE_MANIFEST.csv",
+      "note": "226 preliminary candidate contents representing 259 paths. Owner confidentiality check before sharing; actual content review required before GitHub approval.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH13_METADATA_ONLY_HOLDS": {
+      "type": "MANIFEST_SHA256",
+      "value": "5b55bf634e6bef552eb06a0040d602d4c35b8a67f7b85caada93298d7d73ca5a",
+      "object": "Documentation/Archive/Batch13_Final_Review_20261201_193124_b0ffab54/METADATA_ONLY_HOLDS.csv",
+      "note": "Same reported SHA256 as Batch11 metadata register; 87 entries, including two nested directory holds, metadata only; not content verification.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH13_POST_INVENTORY_ADDITIONS": {
+      "type": "MANIFEST_SHA256",
+      "value": "6dad41e61301f1ab3df313690cb99dc368b6b2e248df3ee8efc74025bb6b825d",
+      "object": "Documentation/Archive/Batch13_Final_Review_20261201_193124_b0ffab54/POST_INVENTORY_ADDITIONS.csv",
+      "note": "12 post-frozen-inventory untracked entries identified before Batch13 report generation. Review pending; no assumption that these are all evidence or that later generated files are included.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH13_REVIEW_ZIP": {
+      "type": "ARCHIVE_SHA256",
+      "value": "286bf019c42bbf6b8af4de9dc1e9972f4689d42be67063392c27018426279699",
+      "object": "Documentation/Archive/Batch13_Final_Review_20261201_193124_b0ffab54/BATCH13_REVIEW.zip",
+      "note": "Owner reports 226 candidate contents with ZIP verification PASS. Local review package only; do not upload ZIP to GitHub; review and confidentiality gates pending.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH13_SAFE_SUMMARY": {
+      "type": "REPORT_SHA256",
+      "value": "9bee8d49a3851a4ca056ea6f45ed3d11750153c2e5b85044a40a37b59fa8a903",
+      "object": "Documentation/Archive/Batch13_Final_Review_20261201_193124_b0ffab54/SAFE_SUMMARY.json",
+      "note": "Owner reports 7/7 checkpoint heads, 778/778 accounting, 691/691 SHA256, 87 metadata-only, 2 nested holds and 12 post-inventory entries. No uploads, database changes, original file changes, F access or new restores. PASS_SCOPED prefilter only.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
     }
   },
   "network_baseline": {
@@ -2662,6 +2716,13 @@
       "change": "Register Batch12 remote duplicate index (154 records); uploaded 113-row manifest independently reviewed and 75 approved maps published with exact Git blob verified. Cumulative 2184 verified, 2168 indexed, 16 earlier local mapping holds; 778 pending entries. Runtime pins unchanged.",
       "prior_registry_blob": "90a8bdeef8872f864232f46fb968559affe9d670",
       "prior_main_commit": "c1b5699d2ba72ddd666d2c008df64d0f0fe416f3"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.33",
+      "change": "Register Batch13 final-review prefilter evidence (160 records; five new distinct SHA256 values, metadata hold hash repeated). 778 remaining entries accounted, 226 candidate contents/259 paths, 329 hold contents/432 paths, 87 metadata-only, 12 post-inventory additions. Final disposition, checkpoint and recovery gates remain pending. Runtime pins unchanged.",
+      "prior_registry_blob": "acc3edbc1ead9bef672d47a25a8fe2efbd2b0332",
+      "prior_main_commit": "b77ac7d7e9a8697f02e065717c8f3947bc131270"
     }
   ],
   "diagnostic_image_inventory": {
