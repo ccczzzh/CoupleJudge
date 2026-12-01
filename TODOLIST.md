@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-12-01（Europe/London），FINAL ASSET GATE R2 PASS_SCOPED，冻结资产2962/2962恢复证据通过；四项日终资产验收PASS，DAILY_CLOSEOUT COMPLETE（限定范围），最终本地同步待验。CJ-STD-001 v1.5、LL v3.11、Registry v1.40；数据库恢复未执行，A-R3-P2离线准备，V1_NO_GO。
+更新：2026-12-01（Europe/London），PRECHECK-02 NETWORK_IDENTITY_CHANGED / CJ-LL-015 OPEN，LL v3.12、Registry v1.41；正常实施暂停，下一步只读诊断。此前日终：FINAL ASSET GATE R2 PASS_SCOPED，冻结资产2962/2962恢复证据通过；四项日终资产验收PASS，DAILY_CLOSEOUT COMPLETE（限定范围），最终本地同步待验。CJ-STD-001 v1.5、LL v3.11、Registry v1.40；数据库恢复未执行，A-R3-P2离线准备，V1_NO_GO。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -209,6 +209,12 @@
 - GitHub 再次独立核实8分支及4索引一致，199代表文件；LL v3.11 登记R2实际复测，027原inspect原因未知/NOT_REPRODUCED，工作流纠正限定通过；Registry v1.40（178 records）登记最终报告SHA256（owner-reported）。无新增错误、Docker命令、数据库变化、资产上传、删除或F盘访问报告。
 - [12-01 FINAL Daily Handover](docs/BTWN_V1_0_Daily_Handover_2026-12-01_FINAL.md) 已创建并精确回读；保留阶段性交接及历史日终状态。四项日终资产验收均PASS（第3批准存档范围、第4冻结资产字节范围）；DAILY_CLOSEOUT=COMPLETE，最终文档本地同步仍待owner实测。不得把日终完成解释为独立物理盘灾难恢复、嵌套Git语义、完整项目运行或数据库恢复通过。
 - 下一次只需增量资产验收，不重复整套冻结库存恢复。业务恢复返回 A-R3-P2 离线准备，先按E盘+GitHub政策修订旧A-R3方案F盘安排；Docker资源基线及全部原有门禁须重新核对。数据库一致性备份和独立恢复尚未执行，相关风险操作之前必须完成，不授权原库启动/源卷读写/容器创建删除/安装拉取；V1_NO_GO及其他历史P0风险不变。开发百分比不因资产保护上调。
+
+### 2026-12-01 业务恢复 PRECHECK-01/02（新增，非历史日终改写）
+
+- PRECHECK-01 owner 实测 PASS_SCOPED：main/local/origin/remote `77b2b5963fd98cb7bb138ace3d3b6d7da7561a18` 一致，tracked 0、untracked 2980、标准1.5、LL3.11、registry1.40、FINAL handover 存在。最终日终文档当时已同步；未逐文件重验2980项。
+- PRECHECK-02 owner 实测 REVIEW_REQUIRED / NETWORK_IDENTITY_CHANGED，run `20261201_202119_ed218b73`，17容器/5镜像/10网络/1卷，镜像身份一致、网络ID集合不一致，具体差异及源状态未检查；无Docker写入、源卷内容访问、DB写入或F盘访问报告。报告 SHA256 登记见 registry key RESUME_PRECHECK_02_NETWORK_MISMATCH_REPORT。
+- CJ-LL-015 追加复发（LL v3.12），Registry v1.41 暂停网络基线执行用途、保留原批准ID供诊断；新ID未获取且未批准，底层原因未知。下一步仅同步本次文档并只读核对网络双清单、ID增减、名称及配置/成员、最终稳定性；任何差异先记录审核，不启动/创建/删除容器、不访问源卷内容、不安装/拉取。A-R3-P2 正常实施暂停，V1_NO_GO，数据库恢复 NOT_TESTED。
 
 ## 1. 当前状态与最短恢复路径
 
