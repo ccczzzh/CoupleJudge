@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.13",
+  "version": "1.14",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,29 +30,29 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 86,
+    "distinct_64_hex_values": 88,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
       "REPORT_SHA256": 11,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 8,
+      "MANIFEST_SHA256": 10,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 4,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 13,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 3,
+      "GIT_COMMIT": 4,
       "GIT_TREE": 1,
       "GIT_BLOB": 1,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
-      "GIT_BRANCH": 2,
+      "GIT_BRANCH": 3,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 65,
-    "total_records": 98,
+    "file_sha256_count": 67,
+    "total_records": 102,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -1824,6 +1824,42 @@
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently rehashed",
       "note": "CJ-LL-024 R2: raw blobs 5/5, line-ending-only differences 5/5, restored SHA256 5/5; scoped source recovery only."
+    },
+    "ASSET_CHECKPOINT_20261201_BATCH02_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "4d2117ff9b9f8d76ad1ea25a7c61a66e5df16251",
+      "object": "Batch02 checkpoint commit",
+      "verification": "GITHUB_BRANCH_HEAD_AND_18_ADDED_PATHS_VERIFIED",
+      "note": "Independent remote branch comparison confirms one commit with exactly 18 added Python paths. Owner reports binary-safe restore 18/18 PASS_SCOPED; source archive only.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_20261201_BATCH02_BRANCH": {
+      "type": "GIT_BRANCH",
+      "value": "checkpoint/2026-12-01-assets-batch02",
+      "object": "Batch02 independent checkpoint branch",
+      "verification": "GITHUB_BRANCH_HEAD_VERIFIED",
+      "note": "Separate from Batch01; not cumulative, not merged into main.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH02_REVIEW_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "64bf4e930ba0dda91a702a6100661d79d49b7556aecd6f679c41c65e8e2d604b",
+      "object": "Documentation/Archive/Batch02_Review_20261201_175837_e56906d3/BATCH02_MANIFEST.csv",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently rehashed",
+      "note": "20 candidates; 18 uploaded, two held: BTWN_B5_2E5C_ACCESS_DEVICE_PREP_R3_DIAG.py and collect_couplejudge_reusable_assets_v1_1.py.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH02_RESTORE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "440ba17cb4750dedf40d9d7cdb56922a172b3ae002a05d7945c286b4fa014b57",
+      "object": "CoupleJudge_Recovery_Verification/Batch02_20261201_180143_c8c0d42c/RESTORE_VERIFICATION.csv",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently rehashed",
+      "note": "18/18 source SHA256 restored from isolated remote fetch; original Git blob bytes used; no scripts executed, database changes or F-drive access reported. Not full project/runtime/database recovery.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
     }
   },
   "network_baseline": {
@@ -2025,6 +2061,13 @@
       "change": "Register successful Batch01 R2 binary-safe restore manifest (98 records). Preserve original failed manifest and runtime pins. Scope: five source files only.",
       "prior_registry_blob": "0e3a2e548f5e399d390b4ff4718cc58d5786763d",
       "prior_main_commit": "7e8b2fe286ff740892291c5d4db04436f1e6b799"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.14",
+      "change": "Register Batch02 review/restore manifests, independent branch and commit (102 records). Owner-reported 18/18 binary-safe source restore, two held, cumulative 23 source files protected across two branches. Existing runtime pins unchanged.",
+      "prior_registry_blob": "c135eca0ba82fb88caa783ad0994d51112eac563",
+      "prior_main_commit": "34ebd55c122c2813cda66b7bba6afc4cdefe7fa1"
     }
   ],
   "diagnostic_image_inventory": {
