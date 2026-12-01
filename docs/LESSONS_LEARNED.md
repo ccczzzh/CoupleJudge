@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.28  
+**Version:** 3.29  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -522,6 +522,8 @@
 
 - **2026-12-01 D3 owner decision and contract:** owner explicitly agreed to end this bounded historical state evidence search and approve four-layer contract plus Collector V1.1 offline development and acceptance. Preserve original evidence gaps; no blanket historical equivalence or operational waiver. Formal design [CJ-DOCKER-LAYERED-1.0](BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md), commit 26f8028fbc0572270e414a98b13b8b3bb62dd374, blob 1e84db578908f5cbaee0cb9179a7b22b01a27e55, independently read back. Distinguish immutable historical identity, timestamped partial state with UNKNOWN, complete fresh candidate, separately approved operational baseline; strict source/helper/consumer isolation and exact endpoint guards retained. 031 OPEN until implemented and reviewed; 015/018 OPEN. V1.0 unchanged. D4 versioned adapter/replay implementation and D5 actual offline regression pending; transport/live capture and baseline approval separately gated. No Docker/DB/F access or runtime authority.
 
+- **2026-12-01 D4-A implementation and isolated test:** D4-A pure L1/L2 adapter, reviewed main 1f5d125fbccca018883e4debc7ad1758a3b5f404, std1.6/LL3.28/registry1.54 and approved contract CJ-DOCKER-LAYERED-1.0. Reused LL020 strict schema, 021 typed pins/version, 024 raw-byte Git recovery, 027 independent diagnostics, 029/030 checkpoint delivery, 031 provenance/UNKNOWN, 032 exact SHA guards; 015/018 remain OPEN. Saved core/test/isolated launcher/manifest before run; isolated Linux Python3.13.5 actual run 20261201_225844_95bdf306, 24/24 tests PASS, failures/errors/skips 0, exit0, sources unchanged. FINAL_RESULTS SHA256 11c5d93ca0fbdeec8b8ff20587df6158d5ad4f84229fc5c108999d3c76f1cf66; inner report 013e2af65e5d027d1155737b2c99e888dddd3bdf3504e498903b55d22cec1754. ZIP 7fcc899d1d9f1ed771c473f7d83a3118be70367ed9ba7860454fc7744459d818, 10 entries, integrity PASS. Four exact reviewed source/manifest files published on independent checkpoint checkpoint/2026-12-01-collector-v11-d4a at e67369c8d102f7879b80e3ff7af0780971a1cf03, original blob identities and pinned-commit readback 4/4 PASS. No main merge, real historical report input, Docker/DB/F access, or operational approval. Output tagged OBSERVED/UNKNOWN with no equality promotion, 14+3 identity schema and five-image set. D4-A only, not complete contract: strict historical row value/name/listed-state mappings must be tested on local original; preflight Running earlier separate observation and complete per-field report provenance/mapping still pending; no L3 comparator, helper 20/20 configuration evidence/guard, full v1.0 regressions, Windows launcher/acceptance, or local checkpoint recovery. Isolated test launcher intentionally rejects Windows. Preserve unknowns; do not infer helper image or missing timestamps. CJ-LL-031 stays OPEN.
+
 <a id="cj-ll-032"></a>
 ### CJ-LL-032 — Assistant metadata precheck mistyped registry blob
 
@@ -620,3 +622,4 @@
 | 2026-12-01 | 3.26 | Record D1 historical 14+3 identities PASS, new 031 historical state evidence and v1.0 contract gap; bounded evidence review pending. |
 | 2026-12-01 | 3.27 | D2 bounded evidence search 4/4 pins PASS, no complete state sets; 031 OPEN; record and correct assistant metadata precheck typo 032. |
 | 2026-12-01 | 3.28 | Record owner-approved end of bounded search and four-layer contract; design readback PASS, D4/D5 offline implementation/test pending. |
+| 2026-12-01 | 3.29 | D4-A pure historical adapter 24/24 isolated synthetic PASS; four checkpoint source blobs verified; D4-B and local acceptance pending. |
