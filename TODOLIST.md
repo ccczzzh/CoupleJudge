@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-12-01（Europe/London），Batch14集中存档恢复；冻结2962条目，2263路径实际恢复、2221远端索引、26重复映射待审核、16本地敏感映射、699待处置。12新增证据已核验。CJ-STD-001 v1.5、LL v3.8、Registry v1.34；DAILY_CLOSEOUT INCOMPLETE。A-R3-P2离线准备，执行未授权。
+更新：2026-12-01（Europe/London），Batch14远端索引闭环；冻结2962条目，2263路径实际恢复、2247远端索引、16本地敏感映射、699待处置。CJ-STD-001 v1.5、LL v3.8、Registry v1.35；DAILY_CLOSEOUT INCOMPLETE。A-R3-P2离线准备，执行未授权。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -169,6 +169,13 @@
 - Baseline Registry v1.34（164 records）登记 branch、commit 及两份 owner-reported 验证清单 SHA256；Lessons Learned v3.8 不变，无新报错。未上传暂缓文件或审核 ZIP、修改原件、执行历史脚本、删除文件、修改数据库或访问 F 盘。
 - 冻结2962条目中累计2263条实际恢复（76.40%），2221条具远端直接路径/索引（74.98%），26条本轮重复恢复映射待实际内容审核，16条此前敏感映射本地保留，699条待最终处置（612个已哈希文件、87个仅元数据条目）。12个冻结后新增证据已通过本地 SHA256，后续新增证据仍须对账。
 - 下一步审核 Batch14 恢复 CSV 的26条映射，然后对剩余699条集中进行本地保留及排除验收，明确理由、内容完整性、独立恢复限制；两个嵌套仓库不未经审批遍历。两项日终检查仍 PENDING；数据库独立恢复及完整项目恢复未验收，不改变 V1_NO_GO 或 A-R3-P2 执行限制。
+
+### Batch14 远端索引闭环（2026-12-01）
+
+- 已实际读取 owner 上传的恢复 CSV 及新增证据验证 CSV，两个附件 SHA256 与登记库一致。79条恢复记录含53直接路径、26重复路径；重复映射对应15远端源文件，指纹/大小/固定修订一致，路径无新增需排除私人字段。另12条新增证据验证记录与登记库对应，原始本地文件核验仍为 owner 实测。
+- 已发布 [Batch14 恢复索引](docs/recovery/DUPLICATE_RECOVERY_MAP_2026-12-01_BATCH14.json)，发布前独立生成 Git blob 一致、发布后26条精确回读通过。Baseline Registry v1.35（165 records），Lessons Learned v3.8 不变。累计2263实际恢复（76.40%）、2247远端索引或直接路径（75.86%）、16本地敏感映射、699剩余冻结条目。
+- Batch15 下一步集中处理612个已哈希本地保留文件及85个仅元数据普通文件，生成本地保留及排除登记、实际 E 盘快照及隔离字节恢复证据；两个嵌套目录保持单独待核查，不擅自遍历。核对冻结后新增审核证据及16条敏感映射清单。快照和私密台账仅 E 盘，不上传 GitHub；本地同盘恢复不构成独立磁盘灾难保护。未审核内容的保守排除不等于完整内容审核。
+- 日终第3/4项仍 PENDING，数据库一致性及独立恢复须单独核对前置门禁，不自动操作 Docker；V1_NO_GO、A-R3-P2 未授权执行不变。先前阶段性交接保留。
 
 ## 1. 当前状态与最短恢复路径
 
