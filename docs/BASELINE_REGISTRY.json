@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.49",
+  "version": "1.50",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -3377,6 +3377,13 @@
       "change": "Record failed checkpoint recovery script and report hashes; origin classification pending; no operational pin changes.",
       "prior_registry_blob": "0f403e31c361916d91842dc65bc5f83ae9376b62",
       "prior_main_commit": "0b23067ca6c15c624f26c7cf698253097d1a661e"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.50",
+      "change": "Append origin classifier diagnosis to failed recovery evidence; no new runtime or source pins; R2 actual retest pending.",
+      "prior_registry_blob": "ca875897703213c993ec537f141150bcf4793081",
+      "prior_main_commit": "296bb39102a3188f5f30d751cda8a404d2a50406"
     }
   ],
   "diagnostic_image_inventory": {
@@ -3614,7 +3621,15 @@
       "script_key": "CJ_COLLECTOR_RECOVERY_R1_SCRIPT",
       "report_key": "CJ_COLLECTOR_RECOVERY_R1_REPORT",
       "actual_origin": "NOT_REPORTED",
-      "recovered_count": 0
+      "recovered_count": 0,
+      "origin_diagnostic": {
+        "status": "HTTPS_WITH_GIT_SUFFIX",
+        "source": "OWNER_REPORTED_CONSOLE_ONLY",
+        "git_exit_code": 0,
+        "origin_modified": false,
+        "actual_retest": "PENDING",
+        "scope": "Exact case-insensitive same GitHub repository with .git suffix; no raw URL disclosed"
+      }
     }
   }
 }
