@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.0  
+**Version:** 3.1  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -62,8 +62,8 @@
 | [CJ-LL-019](#cj-ll-019) | 2026-11-30 | D4 本地基线登记库文件缺失 | RESOLVED_SCOPED |
 | [CJ-LL-020](#cj-ll-020) | 2026-11-30 | D4-D1 MOUNTS_SAFE 挂载检查失败 | RESOLVED_SCOPED |
 | [CJ-LL-021](#cj-ll-021) | 2026-11-30 | D4-R3登记库镜像状态与读取合同不一致 | RESOLVED_SCOPED |
-| [CJ-LL-022](#cj-ll-022) | 2026-12-01 | Git inventory long-path warnings and dependency noise | OPEN |
-| [CJ-LL-023](#cj-ll-023) | 2026-12-01 | Relative .NET file path resolution failure | FIX_PREPARED |
+| [CJ-LL-022](#cj-ll-022) | 2026-12-01 | Git inventory long-path warnings and dependency noise | RESOLVED_SCOPED |
+| [CJ-LL-023](#cj-ll-023) | 2026-12-01 | Relative .NET file path resolution failure | RESOLVED_SCOPED |
 
 ## 3. Detailed records / 详细记录
 
@@ -360,7 +360,9 @@
 - Suspected cause: Windows/Git long-path handling and missing dependency exclusion rules.
 - Proposed mitigation: scoped local Git exclusions and long-path-enabled rescan.
 - Prevention: capture stderr and exit codes separately; do not treat exit zero as proof of complete enumeration.
-- Status: OPEN. Content review and actual retest remain pending.
+- Initial status: OPEN. Content review and actual retest were pending.
+- 2026-12-01 R2 owner-reported retest (main a40a0fb399cb487c6fb2a245b9bc2d3abfb912cc): 16 scoped local exclusions applied; Git scan with core.longpaths=true returned exit 0, stderr 0 lines, 2920 discovered untracked files versus 147294 previously (difference 144374). Evidence: .git/inventory_R2_20261201_174010.log; not independently inspected. No deletion, development asset upload or F-drive access reported.
+- Current status: RESOLVED_SCOPED for the filtered Git inventory only. Ignored paths were not enumerated; independent causal contributions of exclusions and long-path option were not tested. Remaining content/security review, shared ignore policy and checkpoint/recovery remain pending.
 
 <a id="cj-ll-023"></a>
 ### CJ-LL-023 - Relative .NET file path resolution failure
@@ -372,7 +374,9 @@
 - Impact: Lessons Learned v2.9 was published successfully, but exclusion configuration and rescan were not completed.
 - Fix: use an absolute Git path, validate the parent directory, and verify written exclusion rules.
 - Prevention: use resolved absolute paths for all .NET filesystem APIs.
-- Status: FIX_PREPARED. Runtime retest pending.
+- Initial status: FIX_PREPARED. Runtime retest was pending.
+- 2026-12-01 R2 owner-reported retest (main a40a0fb399cb487c6fb2a245b9bc2d3abfb912cc): absolute Git info/exclude path validated, 16 rules added and read back, exclusion configuration PASS; subsequent inventory exit 0 and stderr 0 lines. Original failure retained.
+- Current status: RESOLVED_SCOPED for the tested local exclusion operation. Use validated absolute filesystem paths in future; no claim of general filesystem or application acceptance.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -439,3 +443,4 @@
 | 2026-11-30 | 2.8 | owner接受D4限定结果及第四代bridge基线，V1.9；A-R3正式TAR验收方案准备，不授权实施，015/018继续OPEN。 |
 | 2026-12-01 | 2.9 | Record CJ-LL-022 Git inventory warnings; retest pending. |
 | 2026-12-01 | 3.0 | Record CJ-LL-023 and prepare absolute-path fix. |
+| 2026-12-01 | 3.1 | Record owner-reported R2 scoped retest for CJ-LL-022/023; both RESOLVED_SCOPED, asset content review pending. |
