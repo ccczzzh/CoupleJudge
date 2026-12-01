@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.25",
+  "version": "1.26",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,13 +30,13 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 114,
+    "distinct_64_hex_values": 116,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 15,
+      "REPORT_SHA256": 16,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 28,
+      "MANIFEST_SHA256": 29,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 8,
       "CONTAINER_ID": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 7,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 93,
-    "total_records": 138,
+    "file_sha256_count": 95,
+    "total_records": 140,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2184,6 +2184,24 @@
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH10_RESTORE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "2079a1165898fe3b0cd4bd09e5954d72680eb7458f5629d4f68e172e5bd2d9f4",
+      "object": "CoupleJudge_Recovery_Verification/Batch10_20261201_190100_efa45b51/RESTORE_VERIFICATION.csv",
+      "note": "Owner-reported 1950/1950 isolated raw-byte restore; 1898 main paths and 52 checkpoint paths, 341 distinct contents and 20920487 bytes. Mapping review 1934 manual and 16 sensitive-name candidates; no remote mapping approved or published. Total 2071/2962 frozen inventory entries verified recoverable, 891 remaining.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH10_SAFE_SUMMARY": {
+      "type": "REPORT_SHA256",
+      "value": "640f03359d8d26c5f5f5d68fa16dac483052f456bd8f9cd34567c10fc90befbc",
+      "object": "CoupleJudge_Recovery_Verification/Batch10_20261201_190100_efa45b51/SAFE_SUMMARY.json",
+      "note": "Owner reports six independent remote revisions fetched, 1950 local and restored SHA256 checks PASS_SCOPED; no new source upload, no database modification, F-drive access or nested repository traversal. Mapping publication pending.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
     }
   },
   "network_baseline": {
@@ -2469,6 +2487,13 @@
       "change": "Register Batch09 D1 and R2 inventory/duplicate/summary evidence (138 records); CJ-LL-026 scoped actual retest passed. No new remote asset or path restore acceptance. Runtime pins unchanged.",
       "prior_registry_blob": "71383d208de430ec890432eba1f8aa28c76772ee",
       "prior_main_commit": "fa9cb489a1a6ca0737f8935f5ab9ae28f622e902"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.26",
+      "change": "Register Batch10 recovery manifest and safe summary (140 records); owner reports 1950/1950 remote path restoration, total 2071/2962 frozen inventory entries verified recoverable. Mapping review/publication pending; no new source checkpoint or runtime change.",
+      "prior_registry_blob": "a923fce485a4ccd1fba28a5dc1ccbc365746a5b7",
+      "prior_main_commit": "52da268bf5fa35fecf34067d4aac0633a8ae95c7"
     }
   ],
   "diagnostic_image_inventory": {
