@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.24  
+**Version:** 3.25  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -74,9 +74,9 @@
 
 | [CJ-LL-028](#cj-ll-028) | 2026-12-01 | Assistant illustrative status marker mistaken for PowerShell command | OPEN — instruction clarified; prevention pending verification |
 
-| [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Network validator local source paths absent | OPEN — recurrence in D3.4 collector delivery; previous validator retest retained |
+| [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Candidate source paths absent | RESOLVED_SCOPED — checkpoint restoration 4/4 and Windows offline 30/30 |
 
-| [CJ-LL-030](#cj-ll-030) | 2026-12-01 | Checkpoint recovery origin string mismatch | OPEN — actual configured address classification pending |
+| [CJ-LL-030](#cj-ll-030) | 2026-12-01 | Checkpoint recovery origin string mismatch | RESOLVED_SCOPED — .git allowlist correction and actual recovery PASS |
 
 ## 3. Detailed records / 详细记录
 
@@ -494,6 +494,8 @@
 
 - **2026-12-01 corrective delivery checkpoint:** reviewed four exact offline candidate source/manifest files from verified ZIP, replay-only core/tests and launcher restricted to Git, local report hash/shape and synthetic subprocess. No real user data, credentials, backup, raw logs, or ZIP uploaded. Dedicated branch `checkpoint/2026-12-01-docker-collector-v1-source`, final commit `2151289ccf6b18702c0b0e2f3f5db7d9c1d79386`; all four original Git blob IDs and remote readback match. No main merge or source execution. Next recover original blob bytes by fixed commit without checkout, verify registered SHA256 and dependency, never overwrite differing local files, then Windows synthetic acceptance. Local recovery still untested; 029 OPEN, historic report shape/real capture pending, no new network pin or runtime authorization.
 
+- **2026-12-01 actual corrective recovery:** Owner-reported R2 run 20261201_224202_45b7eda8 at main f4ae42c3fa0301bc20d1a926dd95c41743707bb9; standard1.6/LL3.24/registry1.50; origin unchanged, exact checkpoint 2151289ccf6b18702c0b0e2f3f5db7d9c1d79386; original R1 source hash verified and retained, four collector source/manifest hashes matched, isolated run copies retained, dependency hash PASS, recovery child exit0, overall PASS_SCOPED. R2 source Testing/Scripts/CJ_Collector_Recovery_R2_20261201_224202_48dc459f.py SHA256 8e5bc47cf5e9f4282dda5e20e9d28129520ff86dffbce0ada3910205f9ad04bd; recovery report Testing/Runs/CJ_COLLECTOR_RECOVERY_20261201_224202_45b7eda8/RESULTS.json SHA256 42387fa8aee411af59d001204e7d1508b400c0a1a83a592b94d87b1a1510e9bb. Collector Windows run 20261201_224208_80221a3f Python3.13.15 exit0, 30/30 PASS, 0 failures/errors/skips, sources unchanged; FINAL_RESULTS SHA256 ed70a6b75a8137f1b3d9bf86230daeb1d3814f80dd081c2d29895dc2f1318652; inner report SHA256 74e428a5c4857fbbd1bbebcd81b541bcddf9f39eb64482b2a7ff495b8e8b5b6d. Historical R1.1 report hash PASS and shape reported: CONTAINERS list[14] keys configured_ports,id,image,listed_state,mount_types,mysql_tmpfs,name,network_count,runtime_ports,state; IMAGES list[3] keys available,id; FIELD_ERRORS list[0]. No raw record values disclosed. Historical report schema observed, not adapter implementation or proof of historical configuration equality. All local evidence owner-reported; connector did not independently inspect local bytes. No Docker commands/DB writes/F access or new baseline approval. CJ-LL-029 RESOLVED_SCOPED for both tool deliveries; checkpoint byte recovery demonstrated for the four collector files only, not entire project or all dependencies. Original manual placement failure cause remains unknown.
+
 <a id="cj-ll-030"></a>
 ### CJ-LL-030 — Checkpoint recovery origin string mismatch
 
@@ -502,6 +504,8 @@
 - **Diagnosis:** previous helper accepted only literal HTTPS URL without .git suffix; the actual origin string is not yet known. Harmless .git suffix/case variation is a hypothesis, not a confirmed root cause. A different repository, credentials, port, or transport must not silently pass. Do not change origin or disable identity guard. Classify locally without publishing raw URL or credentials, allow only explicitly reviewed exact repository forms; verify current remote main and fixed checkpoint and all source hashes before recovery. Preserve previous helper and report; use distinct version for correction and validate before retry. 029 remains OPEN, offline collector tests not executed, no baseline promotion.
 
 - **2026-12-01 origin diagnostic follow-up:** owner-reported read-only CJ-LL-030 ORIGIN DIAGNOSTIC: Git exit 0, HTTPS_WITH_GIT_SUFFIX, origin modified NO, Docker commands NO, database writes NO. Diagnosis confirmed within the reported classifier: configured fetch URL matches the same HTTPS repository including .git suffix (case-insensitive match); old literal no-suffix assertion rejected it. No raw URL/credentials disclosed; console-only diagnostic, no new local report hash claimed. Correct only the reviewed HTTPS repository-form allowlist (same host/owner/repo, optional .git, case-insensitive exact match), preserve rejection of all other forms, and refresh reviewed main/LL/registry pins. Derive a distinct saved R2 from the hash-verified historical R1 with exact guarded replacements; preserve original and failed report. Recheck remote main, pinned checkpoint, byte hashes and dependency; no changes to origin or Docker/DB, no new baseline approval. CJ-LL-030 remains OPEN pending actual recovery retest; CJ-LL-029 remains OPEN pending source placement/hash and Windows offline result.
+
+- **2026-12-01 actual R2 retest:** Owner-reported R2 run 20261201_224202_45b7eda8 at main f4ae42c3fa0301bc20d1a926dd95c41743707bb9; standard1.6/LL3.24/registry1.50; origin unchanged, exact checkpoint 2151289ccf6b18702c0b0e2f3f5db7d9c1d79386; original R1 source hash verified and retained, four collector source/manifest hashes matched, isolated run copies retained, dependency hash PASS, recovery child exit0, overall PASS_SCOPED. R2 source Testing/Scripts/CJ_Collector_Recovery_R2_20261201_224202_48dc459f.py SHA256 8e5bc47cf5e9f4282dda5e20e9d28129520ff86dffbce0ada3910205f9ad04bd; recovery report Testing/Runs/CJ_COLLECTOR_RECOVERY_20261201_224202_45b7eda8/RESULTS.json SHA256 42387fa8aee411af59d001204e7d1508b400c0a1a83a592b94d87b1a1510e9bb. Collector Windows run 20261201_224208_80221a3f Python3.13.15 exit0, 30/30 PASS, 0 failures/errors/skips, sources unchanged; FINAL_RESULTS SHA256 ed70a6b75a8137f1b3d9bf86230daeb1d3814f80dd081c2d29895dc2f1318652; inner report SHA256 74e428a5c4857fbbd1bbebcd81b541bcddf9f39eb64482b2a7ff495b8e8b5b6d. Historical R1.1 report hash PASS and shape reported: CONTAINERS list[14] keys configured_ports,id,image,listed_state,mount_types,mysql_tmpfs,name,network_count,runtime_ports,state; IMAGES list[3] keys available,id; FIELD_ERRORS list[0]. No raw record values disclosed. Historical report schema observed, not adapter implementation or proof of historical configuration equality. All local evidence owner-reported; connector did not independently inspect local bytes. No Docker commands/DB writes/F access or new baseline approval. CJ-LL-030 RESOLVED_SCOPED for observed same-repository HTTPS .git suffix. Origin guard retained; no blanket approval for other URL forms. Preserve original R1 failure. Further live collector design and acceptance separate; CJ-LL-015/018 remain OPEN.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -592,3 +596,4 @@
 | 2026-12-01 | 3.22 | Publish four exact reviewed collector source files on isolated checkpoint, remote blob readback 4/4 PASS; local recovery and offline retest pending. |
 | 2026-12-01 | 3.23 | Register CJ-LL-030 origin string mismatch; source and report pinned, address classification pending. No retry or network pin change. |
 | 2026-12-01 | 3.24 | Confirm owner-reported HTTPS .git suffix classification for 030; guarded R2 correction/retest pending, no runtime authorization. |
+| 2026-12-01 | 3.25 | Actual R2 checkpoint restoration 4/4 and Windows collector 30/30 PASS; 029/030 RESOLVED_SCOPED; historical report hash/shape observed, adapter/live capture pending. |
