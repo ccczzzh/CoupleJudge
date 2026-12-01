@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.59",
+  "version": "1.60",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,12 +30,12 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 210,
+    "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 23,
+      "FILE_SHA256": 26,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 53,
-      "SCRIPT_SHA256": 43,
+      "REPORT_SHA256": 54,
+      "SCRIPT_SHA256": 44,
       "MANIFEST_SHA256": 55,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 15,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 13,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 193,
-    "total_records": 275,
+    "file_sha256_count": 198,
+    "total_records": 280,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -3759,6 +3759,65 @@
       "method": "CJ-DOCKER-LAYERED-1.0",
       "version": "1.1-D5B",
       "reviewed_main_commit": "9767e03140832ef1ca635e4c213825beeb8d4774"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5C_RUNNER": {
+      "type": "SCRIPT_SHA256",
+      "value": "566b7ac50dc21802441c007251f1ef5f7bb4843f0afbd82a3072b90ca1fa1666",
+      "object": "Testing/Scripts/CJ_V11_D5C_20261201_232950_62ef408c.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_ACTUAL_WINDOWS_DIAGNOSTIC_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5C",
+      "reviewed_main_commit": "da6387678209c9eee3e07e8cebad82897e62c899",
+      "size": 16846
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5C_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "3fae86d4d390b0451a8ea2c7da3e048ca6b2afd2c7c6b76ec4a2efd2fcd03927",
+      "object": "Testing/Runs/CJ_V11_D5C_20261201_232950_fe233e81/FINAL_RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_ACTUAL_WINDOWS_DIAGNOSTIC_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5C",
+      "reviewed_main_commit": "da6387678209c9eee3e07e8cebad82897e62c899"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5C_ATTRIBUTE_CANDIDATE": {
+      "type": "FILE_SHA256",
+      "value": "9f2339909c9ddfe105181c2a3263995e099b992ab8df6c543a42785706a1cc82",
+      "object": "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/HISTORICAL_ATTRIBUTE_CANDIDATE.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_CURRENT_LOCAL_SHA256_AND_SEMANTIC_CONTENT_RECONCILIATION; no original generation hash; bytes not independently inspected",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5C",
+      "reviewed_main_commit": "da6387678209c9eee3e07e8cebad82897e62c899",
+      "size": 5040
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5C_ATTRIBUTE_SCHEMA": {
+      "type": "FILE_SHA256",
+      "value": "3fb6605ebafc51a9234bb5458e52820e5498dcdf015ac5a99b2ac23cb81da7b5",
+      "object": "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/HISTORICAL_ATTRIBUTE_SCHEMA.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_CURRENT_LOCAL_SHA256_AND_SEMANTIC_CONTENT_RECONCILIATION; no original generation hash; bytes not independently inspected",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5C",
+      "reviewed_main_commit": "da6387678209c9eee3e07e8cebad82897e62c899",
+      "size": 559
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5C_PREFLIGHT_OBSERVATIONS": {
+      "type": "FILE_SHA256",
+      "value": "a0cccf80b9e0ff796663405b013a1c88f4d94fc566209035f6da0aec07c8be6a",
+      "object": "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/EARLIER_PREFLIGHT_OBSERVATIONS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_CURRENT_LOCAL_SHA256_AND_SEMANTIC_CONTENT_RECONCILIATION; no original generation hash; bytes not independently inspected",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5C",
+      "reviewed_main_commit": "da6387678209c9eee3e07e8cebad82897e62c899",
+      "size": 820
     }
   },
   "network_baseline": {
@@ -4323,6 +4382,13 @@
       "change": "Register D5-B original replay regression and partial historical mapping evidence; same inner report hash as prior V1.0 result; no operational pin change.",
       "prior_registry_blob": "309030be58b3e3a09e1421e0a138b26e180f7369",
       "prior_main_commit": "fd619f0765cc39f5203a066649f6ddf944ef0587"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.60",
+      "change": "Register D5-C runner/report and three reconstructed derived artifact fingerprints; mount/port format gaps remain, no operational pins changed.",
+      "prior_registry_blob": "8bcc9c7c4ea7f21f03a682940e682105b7a4b954",
+      "prior_main_commit": "cc61b13aa67757e1bab0ad49850e9333d6e517a2"
     }
   ],
   "diagnostic_image_inventory": {
@@ -4722,7 +4788,7 @@
       "FRESH_CANDIDATE",
       "APPROVED_OPERATIONAL_BASELINE"
     ],
-    "implementation": "D5B_PARTIAL_HISTORICAL_MAPPING_AND_SEPARATE_PREFLIGHT_OBSERVATIONS_PASS_SCOPED",
+    "implementation": "D5C_DERIVED_EVIDENCE_RECONCILED_FORMAT_DIAGNOSTIC_ONLY",
     "offline_tests": "V10_WINDOWS_30_OF_30_ACTUAL_D5B_AND_V11_WINDOWS_72_OF_72_PRIOR_D5A_EVIDENCE_REVERIFIED",
     "live_capture": "NOT_IMPLEMENTED_NOT_AUTHORIZED",
     "operational_baseline_approved": false,
@@ -5072,13 +5138,88 @@
       },
       "historical_attribute_mapping": "PARTIAL_CANDIDATE_ONLY",
       "additional_local_artifacts": {
-        "status": "INDIVIDUAL_HASHES_PENDING",
+        "status": "CURRENT_HASHES_AND_CONTENT_RECONCILIATION_OWNER_REPORTED_D5C",
         "paths": [
           "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/HISTORICAL_ATTRIBUTE_CANDIDATE.json",
           "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/HISTORICAL_ATTRIBUTE_SCHEMA.json",
           "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/EARLIER_PREFLIGHT_OBSERVATIONS.json"
+        ],
+        "record_keys": [
+          "CJ_DOCKER_COLLECTOR_V11_D5C_ATTRIBUTE_CANDIDATE",
+          "CJ_DOCKER_COLLECTOR_V11_D5C_ATTRIBUTE_SCHEMA",
+          "CJ_DOCKER_COLLECTOR_V11_D5C_PREFLIGHT_OBSERVATIONS"
         ]
       },
+      "unverified_gates": [
+        "SOURCE_FULL_CONFIG",
+        "DEPENDENCY_HELPER_FULL_CONFIG",
+        "FAILED_HELPER_FULL_CONFIG",
+        "HISTORICAL_ATTRIBUTE_MAPPING",
+        "NORMALIZED_PROJECTION_TRANSPORT",
+        "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+      ],
+      "live_capture": "NOT_IMPLEMENTED",
+      "baseline_approved": false
+    },
+    "d5c": {
+      "status": "DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED",
+      "source": "OWNER_REPORTED",
+      "run_id": "20261201_232950_fe233e81",
+      "python": "3.13.15",
+      "runner_key": "CJ_DOCKER_COLLECTOR_V11_D5C_RUNNER",
+      "report_key": "CJ_DOCKER_COLLECTOR_V11_D5C_REPORT",
+      "derived_artifact_keys": [
+        "CJ_DOCKER_COLLECTOR_V11_D5C_ATTRIBUTE_CANDIDATE",
+        "CJ_DOCKER_COLLECTOR_V11_D5C_ATTRIBUTE_SCHEMA",
+        "CJ_DOCKER_COLLECTOR_V11_D5C_PREFLIGHT_OBSERVATIONS"
+      ],
+      "document_blobs_matched": 5,
+      "original_historical_reports_matched": 2,
+      "d5b_evidence_matched": 3,
+      "format_fixtures_passed": 7,
+      "mount_representation": {
+        "UNKNOWN_REPRESENTATION": 7,
+        "EMPTY_STRING": 7
+      },
+      "recognized_mount_type_tokens": {},
+      "port_value_formats": {
+        "configured_ports": {
+          "container_port_formats": {
+            "NUMBER_WITH_PROTOCOL_TCP": 4
+          },
+          "host_port_formats": {
+            "DECIMAL_PORT": 3,
+            "UNKNOWN_FORMAT": 1
+          },
+          "loopback_distribution": {
+            "True": 4
+          }
+        },
+        "runtime_ports": {
+          "container_port_formats": {
+            "NUMBER_WITH_PROTOCOL_TCP": 1
+          },
+          "host_port_formats": {
+            "DECIMAL_PORT": 1
+          },
+          "loopback_distribution": {
+            "True": 1
+          }
+        }
+      },
+      "network_count_distribution": {
+        "0": 1,
+        "1": 9,
+        "2": 4
+      },
+      "derived_content_reconciliation": "3/3 PASS",
+      "preflight_observations": "2/2 PASS_SCOPED",
+      "cross_timestamp_merge": false,
+      "sources_and_inputs_unchanged": true,
+      "prior_regression_tests_rerun": false,
+      "runner_exit_code": 0,
+      "historical_attribute_mapping": "FORMAT_DIAGNOSTIC_ONLY",
+      "semantic_mapping_approved": false,
       "unverified_gates": [
         "SOURCE_FULL_CONFIG",
         "DEPENDENCY_HELPER_FULL_CONFIG",
