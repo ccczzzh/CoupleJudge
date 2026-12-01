@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "scope": "13 duplicate source paths, cumulative Batch08 index; historical Batch06 index retained; no execution or database recovery authorization.",
+  "source_manifest_sha256": "be43e51f7956b5a7a3b321fa3216e186bfccc6c2737a79056e9dca1cca56fdc0",
+  "previous_index": "docs/recovery/DUPLICATE_RECOVERY_MAP_2026-12-01_BATCH06.json",
+  "verification": "Uploaded CSV SHA256 and all 13 rows reviewed; six previous rows matched; three branch heads and 13 canonical paths independently verified. Actual raw-byte restore 13/13 is owner-reported.",
+  "mappings": [
+    {
+      "duplicate_path": "Development/Patches/b4_unified_u11i_r6_20261127_154403_f0ef7af3.py",
+      "canonical_path": "Development/Patches/b4_unified_u11i_r6_20261127_154231_79e7ccd4.py",
+      "sha256": "7802bdb1fb88628759a6a7904cd970d6d7cf8104d8344f482f6e11b27e14dc8a",
+      "bytes": 15393,
+      "branch": "checkpoint/2026-12-01-assets-batch03",
+      "commit": "40d05c1a7d6daa0c3de2cde57810676e0262c745",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Patches/BTWN_B5_2D5A_20261127_184925_3e61c4fd.py",
+      "canonical_path": "Testing/Scripts/Recovered_Downloads_20261128_152921_65c23cad/BTWN_B5_2D5A_https.py",
+      "sha256": "5d3adc229e99c41290b7aafbfabfaffe6bf671816c3d0a6dbe0eeb694b1f5571",
+      "bytes": 14260,
+      "branch": "checkpoint/2026-12-01-assets-batch02",
+      "commit": "4d2117ff9b9f8d76ad1ea25a7c61a66e5df16251",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1A_D1.py",
+      "canonical_path": "Development/Patches/BTWN_B5_1A_D1_20261127_163803_ad4ab4e7.py",
+      "sha256": "17ca2ffb5fa08c1c0fd5ea73e2d0e29165b3daf6fa987ffd24da996fcd2cfd0b",
+      "bytes": 5879,
+      "branch": "checkpoint/2026-12-01-assets-batch02",
+      "commit": "4d2117ff9b9f8d76ad1ea25a7c61a66e5df16251",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1B_preflight.py",
+      "canonical_path": "Development/Patches/BTWN_B5_1B_20261127_164256_9d70f434.py",
+      "sha256": "fb2ad35b25dc3bd606f69efcda4358b9f5284065692afdd25268f29103fdae17",
+      "bytes": 13624,
+      "branch": "checkpoint/2026-12-01-assets-batch02",
+      "commit": "4d2117ff9b9f8d76ad1ea25a7c61a66e5df16251",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1C_baseline.py",
+      "canonical_path": "Development/Patches/BTWN_B5_1C_20261127_164758_69a09cc3.py",
+      "sha256": "fc5ebf2b088e4c9dbaf9bcf1938ad0ae9eb65c56bc30ef5db16d2c36737acc78",
+      "bytes": 8232,
+      "branch": "checkpoint/2026-12-01-assets-batch02",
+      "commit": "4d2117ff9b9f8d76ad1ea25a7c61a66e5df16251",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2A_diagnose.py",
+      "canonical_path": "Development/Patches/BTWN_B5_2A_20261127_171750_aea3f093.py",
+      "sha256": "cb8b62e3c692b0cc7503ad3460c469d8b89f981c170e2e5c7c7b95092f1cd7c1",
+      "bytes": 13653,
+      "branch": "checkpoint/2026-12-01-assets-batch06",
+      "commit": "9c3fe4135a631a6d9953a829f323c6bd40d8f1e9",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2B_identity.py",
+      "canonical_path": "Development/Patches/BTWN_B5_2B_20261127_173047_f0c27ccd.py",
+      "sha256": "8dfc286c95605294fb00a48a2f7c0eb8301d04141105e8edf4debf3cb961fba1",
+      "bytes": 27399,
+      "branch": "checkpoint/2026-12-01-assets-batch06",
+      "commit": "9c3fe4135a631a6d9953a829f323c6bd40d8f1e9",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2C_unbound.py",
+      "canonical_path": "Development/Patches/BTWN_B5_2C_20261127_173356_02801c2e.py",
+      "sha256": "d85bad36846339f6361bc3d3406968c42f3c1ecc61a0fdb7c162c25d6a906a3c",
+      "bytes": 29246,
+      "branch": "checkpoint/2026-12-01-assets-batch06",
+      "commit": "9c3fe4135a631a6d9953a829f323c6bd40d8f1e9",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2D1_prepare.py",
+      "canonical_path": "Development/Patches/BTWN_B5_2D1_20261127_173711_ebc18a07.py",
+      "sha256": "93c4e0702de630b7965b6b1bc66f95a443718177fb7ab0fc913b42025f8bd9ea",
+      "bytes": 12064,
+      "branch": "checkpoint/2026-12-01-assets-batch02",
+      "commit": "4d2117ff9b9f8d76ad1ea25a7c61a66e5df16251",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_U13_finalize_R2.py",
+      "canonical_path": "Development/Patches/BTWN_U13_finalize_R2_20261127_162825_7ea1c72b.py",
+      "sha256": "42b53353b4280c8811759d2345a4c3053be6071a46048f4a6dbf9de85a574e53",
+      "bytes": 32906,
+      "branch": "checkpoint/2026-12-01-assets-batch06",
+      "commit": "9c3fe4135a631a6d9953a829f323c6bd40d8f1e9",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_U13_finalize.py",
+      "canonical_path": "Development/Patches/BTWN_U13_finalize_20261127_162400_0ab33d94.py",
+      "sha256": "ff022a2072916c180dd76789b50d255b540fa67f96939e43d83b0dbd53fc0061",
+      "bytes": 30155,
+      "branch": "checkpoint/2026-12-01-assets-batch06",
+      "commit": "9c3fe4135a631a6d9953a829f323c6bd40d8f1e9",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Scripts/Recovered_Downloads_20261128_152921_65c23cad/BTWN_B5_2E4B_account_isolation_R2.py",
+      "canonical_path": "Development/Patches/BTWN_B5_2E4B_R2_20261127_201553_30fe222c.py",
+      "sha256": "e6e27baddee2ccaa44cf4a2956d4ccc8f11a4d76f209ac8821b56de129ddb54d",
+      "bytes": 25933,
+      "branch": "checkpoint/2026-12-01-assets-batch06",
+      "commit": "9c3fe4135a631a6d9953a829f323c6bd40d8f1e9",
+      "restore_result": "PASS_SCOPED"
+    },
+    {
+      "duplicate_path": "Testing/Scripts/Recovered_Downloads_20261128_152921_65c23cad/BTWN_B5_2E4B_account_isolation.py",
+      "canonical_path": "Development/Patches/BTWN_B5_2E4B_20261127_201321_98e0b8c5.py",
+      "sha256": "a479959e7961f559d209afb229b23aee645a93aca97d83b4f48c82d1204495e1",
+      "bytes": 21219,
+      "branch": "checkpoint/2026-12-01-assets-batch06",
+      "commit": "9c3fe4135a631a6d9953a829f323c6bd40d8f1e9",
+      "restore_result": "PASS_SCOPED"
+    }
+  ]
+}
