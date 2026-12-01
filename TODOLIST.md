@@ -14,6 +14,13 @@
 - Lessons Learned v3.3：CJ-LL-022/023/024 RESOLVED_SCOPED；Baseline Registry v1.13（98 records）登记成功与失败恢复清单。E 盘本地证据未由远程助手独立读取。
 - 当前资产保护：首批 checkpoint 和恢复限定通过，整体仍 INCOMPLETE；未上传资产仅本地保留，无独立磁盘保障。日终交接尚未签核。业务开发、数据库、Docker 及 V1_NO_GO 等原门禁不变。后续 A-R3-P2 仍为离线准备，涉及旧 F 盘路径的方案须按新规范单独复核，不视为已授权执行。
 
+### Batch02 阶段性追加（2026-12-01）
+
+- 20 个不同 SHA256 候选完成批次筛选；18 个源码获历史存档审批，2 个暂缓（DEVICE_PREP_R3_DIAG 内部地址待脱敏；collect_couplejudge_reusable_assets_v1_1 嵌入内容待审核）。原件保留 E 盘。
+- [Batch02 独立 checkpoint](https://github.com/ccczzzh/CoupleJudge/tree/checkpoint/2026-12-01-assets-batch02)：4d2117ff9b9f8d76ad1ea25a7c61a66e5df16251。GitHub 独立核对 branch head 与18个新增路径；owner 报告原始字节与独立远程二进制恢复 SHA256 均 18/18 PASS_SCOPED。CJ-LL-024 防护复用，无新报错。
+- 累计两个独立 checkpoint 分支，23/237 原始优先候选上传并恢复通过（非累计分支）；2 个暂缓，212 个尚未进入审核批次，2683 个其他原始候选待分类。不得把重复文件、未审核项或数据库视为已备份。
+- Baseline Registry v1.14（102 records），Lessons Learned v3.3 不变。后续 Batch03 须排除前两批已处理路径及相同 SHA256（含暂缓内容），复核最新 main 和清单后再选。整体资产保护与日终交接仍 INCOMPLETE，原业务门禁不变。
+
 ## 1. 当前状态与最短恢复路径
 
 **最近日终交接：[2026-11-30 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-30_EOD.md)。** 下次先核对main、最新准则/LL/registry、关机后Docker资源身份及待补日终保护事项；继续 **RESUME-04A.2-A-R3-P2** 离线runner准备，[A-R3方案](docs/BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md)已完成，实际执行另批。禁止创建/启动/删除、源卷读写、安装/拉取。
