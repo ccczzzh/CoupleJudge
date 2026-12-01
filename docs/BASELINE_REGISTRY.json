@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.29",
+  "version": "1.30",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,15 +30,15 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 122,
+    "distinct_64_hex_values": 125,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
       "REPORT_SHA256": 17,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 34,
+      "MANIFEST_SHA256": 36,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 8,
+      "ARCHIVE_SHA256": 9,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 13,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 7,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 101,
-    "total_records": 147,
+    "file_sha256_count": 104,
+    "total_records": 150,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2265,6 +2265,33 @@
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH12_SOURCE_REVIEW_REGISTER": {
+      "type": "MANIFEST_SHA256",
+      "value": "867d912c26ef05653f861b572406f605fba235ae0d0391b38a3075f6f2f13220",
+      "object": "Documentation/Archive/Batch12_Source_Review_20261201_191427_a203d1d4/SOURCE_REVIEW_REGISTER.csv",
+      "note": "Owner reports 77/77 distinct source contents and 193/193 source paths verified, 40 review candidates and 37 security holds. Keyword prefilter only; no upload approval.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH12_CANDIDATE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "a3ef7fa808d0edc34f78b1243238c1cc19ea4b8a2b5562698b15f21052a76cd5",
+      "object": "Documentation/Archive/Batch12_Source_Review_20261201_191427_a203d1d4/CANDIDATE_MANIFEST.csv",
+      "note": "40 candidates passed preliminary keyword filter; actual content review and owner confidentiality check required before sharing or GitHub approval.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH12_REVIEW_ZIP": {
+      "type": "ARCHIVE_SHA256",
+      "value": "299bd420a904700bd0da762fba8e62aed2c1e47075449d7e5a28c85f5f340a82",
+      "object": "Documentation/Archive/Batch12_Source_Review_20261201_191427_a203d1d4/BATCH12_REVIEW.zip",
+      "note": "Owner reports ZIP verification PASS, candidate bytes match manifest. Local review package only; not an approved GitHub archive; no new uploads or recovery.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
     }
   },
   "network_baseline": {
@@ -2578,6 +2605,13 @@
       "change": "Register Batch11 frozen inventory reconciliation, unique content review, metadata-only holds and safe summary (147 records). 891 remaining entries reconciled, 593 distinct hashed contents, 87 metadata-only entries; final disposition pending. Runtime pins unchanged.",
       "prior_registry_blob": "b09bd953e93ef9dbf3fa45f98abeb06551fb3ca1",
       "prior_main_commit": "cb212b7d71381bbb5c74f75a3d4b88fc617eadc3"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.30",
+      "change": "Register Batch12 source prefilter evidence (150 records), 77 contents/193 paths verified; 40 review candidates, 37 security holds. Content approval and new remote protection pending. Runtime pins unchanged.",
+      "prior_registry_blob": "e9a9788f6d1b02e9bff31619065b71aafa51c536",
+      "prior_main_commit": "7a3c397772d5d575b665607e5ec550f659d2874b"
     }
   ],
   "diagnostic_image_inventory": {
