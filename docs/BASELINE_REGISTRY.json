@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.39",
+  "version": "1.40",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,11 +30,11 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 145,
+    "distinct_64_hex_values": 146,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 22,
+      "REPORT_SHA256": 23,
       "SCRIPT_SHA256": 19,
       "MANIFEST_SHA256": 51,
       "TOOL_SHA256": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 9,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 125,
-    "total_records": 177,
+    "file_sha256_count": 126,
+    "total_records": 178,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2535,6 +2535,15 @@
       "note": "CJ-LL-027 D1 nine individual read-only Docker queries exit0; source identity, volume binding and volume metadata PASS; source exited, zero active consumers. Original failure NOT_REPRODUCED; cause unknown. Observation at D1 only; no actual database consistency, backup/restore or runtime pin promotion.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": []
+    },
+    "ASSET_CHECKPOINT_FINAL_GATE_R2_ACCEPTANCE": {
+      "type": "REPORT_SHA256",
+      "value": "f0ca8193c24aca04c5621f5c1609a43a2696b25ad1f317043e46f6b9e4135c50",
+      "object": "CoupleJudge_Recovery_Verification/FINAL_ASSET_GATE_R2_20261201_200517_5ace83b6/FINAL_ASSET_ACCEPTANCE_R2.json",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected",
+      "note": "Owner-reported final asset evidence gate PASS_SCOPED: frozen inventory 2962/2962 byte recovery evidence, 2263 remote recovery rows, 2247 remote-indexed paths, 16 local sensitive maps, 697 local ordinary files, two nested roots, 18 extra local evidence files, eight checkpoint heads, four indexes, ten historical remote manifest hashes/counts and zero unknown new entries. D1 metadata evidence separately verified; no live Docker or database recovery in R2. Nonapproved assets retained locally only. Same-disk protection limitations and Git semantic validation not tested.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
     }
   },
   "network_baseline": {
@@ -2918,6 +2927,13 @@
       "change": "Register CJ-LL-027 D1 read-only diagnostic evidence (177 records); original failure not reproduced, cause unknown. No Docker runtime pin changes; database recovery remains untested.",
       "prior_registry_blob": "a1079dfb166a308587224bf92d391ac6289e78b8",
       "prior_main_commit": "2db99673632db5e4114b40ec1831367e0f29e798"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.40",
+      "change": "Register final R2 scoped acceptance evidence (178 records). Frozen asset byte-recovery evidence reconciled; original CJ-LL-027 cause unknown; database recovery and runtime pins unchanged.",
+      "prior_registry_blob": "d40d3e843d5f2118a4ceee1aa71d6383e503b605",
+      "prior_main_commit": "185e558e2dd3b603d16920816f267f9bb3b69e94"
     }
   ],
   "diagnostic_image_inventory": {
