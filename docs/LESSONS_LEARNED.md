@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.27  
+**Version:** 3.28  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -520,6 +520,8 @@
 
 - **2026-12-01 D2 bounded review:** Owner D3.4-ADAPTER-D2 run 20261201_225120_5325054f at main b94a23f8aa40e8d41990c1055f99b2487d59163f, std1.6/LL3.26/registry1.52, DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED, error NONE, schema fixtures 4/4, Git sync and historical SHA PASS; 17 expected IDs, original 14 historical status running3/exited11. Four pinned reports matched: R1.1 PREFLIGHT matched2/Running coverage2; DIAG matched14/Status coverage14; INSPECT FIELDS matched14/Status coverage14; R1_D4 matched0 by scanner. All complete-state sets0, conflicts0. One additional candidate checked, no hits/skips/parse errors/truncation. Source Testing/Scripts/CJ_Historical_Adapter_D2_20261201_225120_c0af4842.py SHA256 ae6721d4b7ac72e40d37b7a1d60e6982cde8fe016347226834275532cebe55e6; report Testing/Runs/CJ_HISTORICAL_ADAPTER_D2_20261201_225120_5325054f/RESULTS.json SHA256 a364bb944f4688f235596f893d87d756a5787e9006bb7aaa91019695f7104579. No Docker/DB/F access; no operational approval. Local bytes not independently inspected. Scanner recognizes explicit full-ID rows and supported schemas only; same-document field coverage is not proof of a single observation. No complete sets found, no cross-report merge. Recommend ending bounded search, not exhaustive or an evidence waiver. 031 remains OPEN. D3 propose immutable historical identity/attributes, timestamped partial state with UNKNOWN, separate complete fresh read-only candidate, exact pre/post endpoint comparisons and strict source/helper/consumer checks. Owner approval required for new policy, actual capture and operational promotion separately. Historical network hash NOT_TESTED, 015/018 OPEN, V1_NO_GO.
 
+- **2026-12-01 D3 owner decision and contract:** owner explicitly agreed to end this bounded historical state evidence search and approve four-layer contract plus Collector V1.1 offline development and acceptance. Preserve original evidence gaps; no blanket historical equivalence or operational waiver. Formal design [CJ-DOCKER-LAYERED-1.0](BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md), commit 26f8028fbc0572270e414a98b13b8b3bb62dd374, blob 1e84db578908f5cbaee0cb9179a7b22b01a27e55, independently read back. Distinguish immutable historical identity, timestamped partial state with UNKNOWN, complete fresh candidate, separately approved operational baseline; strict source/helper/consumer isolation and exact endpoint guards retained. 031 OPEN until implemented and reviewed; 015/018 OPEN. V1.0 unchanged. D4 versioned adapter/replay implementation and D5 actual offline regression pending; transport/live capture and baseline approval separately gated. No Docker/DB/F access or runtime authority.
+
 <a id="cj-ll-032"></a>
 ### CJ-LL-032 — Assistant metadata precheck mistyped registry blob
 
@@ -617,3 +619,4 @@
 | 2026-12-01 | 3.25 | Actual R2 checkpoint restoration 4/4 and Windows collector 30/30 PASS; 029/030 RESOLVED_SCOPED; historical report hash/shape observed, adapter/live capture pending. |
 | 2026-12-01 | 3.26 | Record D1 historical 14+3 identities PASS, new 031 historical state evidence and v1.0 contract gap; bounded evidence review pending. |
 | 2026-12-01 | 3.27 | D2 bounded evidence search 4/4 pins PASS, no complete state sets; 031 OPEN; record and correct assistant metadata precheck typo 032. |
+| 2026-12-01 | 3.28 | Record owner-approved end of bounded search and four-layer contract; design readback PASS, D4/D5 offline implementation/test pending. |
