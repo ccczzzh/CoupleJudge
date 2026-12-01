@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.48",
+  "version": "1.49",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,12 +30,12 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 168,
+    "distinct_64_hex_values": 170,
     "counts_by_type": {
       "FILE_SHA256": 20,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 34,
-      "SCRIPT_SHA256": 25,
+      "REPORT_SHA256": 35,
+      "SCRIPT_SHA256": 26,
       "MANIFEST_SHA256": 52,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 12,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 10,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 147,
-    "total_records": 206,
+    "file_sha256_count": 149,
+    "total_records": 208,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2865,6 +2865,24 @@
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "verification": "REMOTE_READBACK_ORIGINAL_GIT_BLOB_MATCH; LOCAL_RECOVERY_PENDING",
       "source_refs": []
+    },
+    "CJ_COLLECTOR_RECOVERY_R1_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "eff1c346a3794c911f1f4d1937c392bcd185d1f638ee346584a880b4102a44b9",
+      "object": "Testing/Scripts/CJ_Collector_Recovery_20261201_223836_7216a46f.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local bytes not independently inspected; failed recovery before fetch",
+      "source_refs": [],
+      "note": "CJ-LL-030; preserve failed evidence, not authorized executable baseline."
+    },
+    "CJ_COLLECTOR_RECOVERY_R1_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "a46a41e062a96bfd3576cbca775a8bbe0c7afd5f3659bcdf980ac82a7ed236ef",
+      "object": "Testing/Runs/CJ_COLLECTOR_RECOVERY_20261201_223836_a2415adf/RESULTS.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local bytes not independently inspected; failed recovery before fetch",
+      "source_refs": [],
+      "note": "CJ-LL-030; preserve failed evidence, not authorized executable baseline."
     }
   },
   "network_baseline": {
@@ -3352,6 +3370,13 @@
       "change": "Register collector checkpoint commit, branch and four exact source blobs; preserve existing source SHA256; no runtime pin change.",
       "prior_registry_blob": "deb5cbe51601aa4905180845120438c21b77c4f8",
       "prior_main_commit": "dc356bd797b5d2b46295f3d52b7be9863efcb75d"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.49",
+      "change": "Record failed checkpoint recovery script and report hashes; origin classification pending; no operational pin changes.",
+      "prior_registry_blob": "0f403e31c361916d91842dc65bc5f83ae9376b62",
+      "prior_main_commit": "0b23067ca6c15c624f26c7cf698253097d1a661e"
     }
   ],
   "diagnostic_image_inventory": {
@@ -3581,6 +3606,15 @@
         "source_key": "CJ_DOCKER_COLLECTOR_V1_MANIFEST",
         "blob_key": "CJ_DOCKER_COLLECTOR_V1_MANIFEST_BLOB"
       }
-    ]
+    ],
+    "recovery_attempt": {
+      "status": "REVIEW_REQUIRED",
+      "error": "UNEXPECTED_ORIGIN",
+      "run_id": "20261201_223836_a2415adf",
+      "script_key": "CJ_COLLECTOR_RECOVERY_R1_SCRIPT",
+      "report_key": "CJ_COLLECTOR_RECOVERY_R1_REPORT",
+      "actual_origin": "NOT_REPORTED",
+      "recovered_count": 0
+    }
   }
 }
