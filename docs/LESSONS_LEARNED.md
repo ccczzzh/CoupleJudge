@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.2  
+**Version:** 3.3  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -64,7 +64,7 @@
 | [CJ-LL-021](#cj-ll-021) | 2026-11-30 | D4-R3登记库镜像状态与读取合同不一致 | RESOLVED_SCOPED |
 | [CJ-LL-022](#cj-ll-022) | 2026-12-01 | Git inventory long-path warnings and dependency noise | RESOLVED_SCOPED |
 | [CJ-LL-023](#cj-ll-023) | 2026-12-01 | Relative .NET file path resolution failure | RESOLVED_SCOPED |
-| [CJ-LL-024](#cj-ll-024) | 2026-12-01 | Batch01 remote archive restore SHA256 mismatch | OPEN |
+| [CJ-LL-024](#cj-ll-024) | 2026-12-01 | Batch01 remote archive restore SHA256 mismatch | RESOLVED_SCOPED |
 
 ## 3. Detailed records / 详细记录
 
@@ -388,7 +388,12 @@
 - Impact: source recovery NOT PASSED; uploaded checkpoint retained. No basis to claim repository corruption or a complete project restore.
 - Suspected cause: archive/working-tree line-ending or other byte transformation; not established. Prior staged raw blob comparison passed per owner report. Compare exact remote Git blob bytes against approved hashes, compare failed output including line endings, and inspect attributes/configuration if needed.
 - Proposed correction: binary-safe Git cat-file blob extraction from independently fetched commit, new isolated output directory, verify exact SHA256 and size before writing and read back; retain first failed run. Do not rewrite checkpoint, change global Git configuration, run restored scripts or touch databases.
-- Status: OPEN; diagnostic and actual retest not yet executed.
+- Initial status: OPEN; diagnostic and actual retest were pending.
+- 2026-12-01 R2 owner-reported actual retest: original failed manifest and approved review manifest verified; independently fetched repository verified; raw Git blobs 5/5 matched approved SHA256; first restored files differed only by line endings 5/5. Binary-safe cat-file extraction and readback 5/5 SHA256 matched, source sizes checked. No checkpoint rewrite, recovered script execution, database change or F-drive access reported.
+- R2 evidence: Batch01_R2_20261201_175408_778a38bd/DIAGNOSTIC.csv and RESTORE_VERIFICATION_R2.csv; restore manifest SHA256 2915cb00f60f140bdf16569ee0cb01774faced0ea1777a1762754fd3164c238b. Local evidence not independently inspected.
+- Confirmed byte-level cause: line-ending-only differences in the first recovered output, not corruption of stored Git blobs. Exact configuration/conversion step not isolated.
+- Prevention: independently fetch pinned commit, extract blobs as binary bytes (no text pipeline), verify approved size and SHA256 before writing and after readback into new isolated directory; preserve failed reports.
+- Current status: RESOLVED_SCOPED for five historical source files only. No database, runtime, dependency, full project or release recovery acceptance. Original 0/5 failure remains recorded.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -457,3 +462,4 @@
 | 2026-12-01 | 3.0 | Record CJ-LL-023 and prepare absolute-path fix. |
 | 2026-12-01 | 3.1 | Record owner-reported R2 scoped retest for CJ-LL-022/023; both RESOLVED_SCOPED, asset content review pending. |
 | 2026-12-01 | 3.2 | Record CJ-LL-024 Batch01 restore 0/5 SHA256 failure; diagnosis pending. |
+| 2026-12-01 | 3.3 | CJ-LL-024 R2 actual 5/5 binary-safe restore; line-ending-only differences confirmed; scoped resolution. |
