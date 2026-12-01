@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.15",
+  "version": "1.16",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,29 +30,29 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 91,
+    "distinct_64_hex_values": 95,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
       "REPORT_SHA256": 11,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 12,
+      "MANIFEST_SHA256": 15,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 5,
+      "ARCHIVE_SHA256": 6,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 13,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 5,
+      "GIT_COMMIT": 6,
       "GIT_TREE": 1,
       "GIT_BLOB": 1,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
-      "GIT_BRANCH": 4,
+      "GIT_BRANCH": 5,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 70,
-    "total_records": 107,
+    "file_sha256_count": 74,
+    "total_records": 113,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -1905,6 +1905,60 @@
       "note": "38/38 SHA256 restored from independent remote fetch using raw Git blobs. No script execution, DB changes or F-drive access reported. Historical source recovery only.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": []
+    },
+    "ASSET_CHECKPOINT_20261201_BATCH04_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "a79b4c5dd5f70ec34cd0e7e807e12c623350374c",
+      "object": "Batch04 checkpoint commit",
+      "verification": "GITHUB_BRANCH_HEAD_AND_28_ADDED_PATHS_VERIFIED",
+      "note": "GitHub comparison confirms exactly 28 added source/document paths in one commit; owner reports binary-safe recovery 28/28 PASS_SCOPED.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_20261201_BATCH04_BRANCH": {
+      "type": "GIT_BRANCH",
+      "value": "checkpoint/2026-12-01-assets-batch04",
+      "object": "Batch04 independent checkpoint branch",
+      "verification": "GITHUB_BRANCH_HEAD_VERIFIED",
+      "note": "Noncumulative. Keep prior three branches independently.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH04_REVIEW_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "f0d5ce33cca375ea713e668d289f00b7efd430469e13aa39aa3c58aee54070bd",
+      "object": "Documentation/Archive/Batch04_Review_20261201_181021_8e80cc57/BATCH04_MANIFEST.csv",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently rehashed in this update",
+      "note": "36 unique candidates; 28 archived and eight JSON evidence files held. No execution or runtime acceptance.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH04_REVIEW_ZIP": {
+      "type": "ARCHIVE_SHA256",
+      "value": "406d85b64ae3442c1c4f5608c157a056a8b4501c71d954ade681d363b0b2c843",
+      "object": "Documentation/Archive/Batch04_Review_20261201_181021_8e80cc57/BATCH04_REVIEW.zip",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently rehashed in this update",
+      "note": "Local review package; not approved for GitHub upload.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH04_RECONCILIATION": {
+      "type": "MANIFEST_SHA256",
+      "value": "7d3838bd374a94b1bf8d417de50b5399f8d9d9e80c76cc335b2f1104df44b78e",
+      "object": "Documentation/Archive/Batch04_Review_20261201_181021_8e80cc57/ASSET_RECONCILIATION.csv",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently rehashed in this update",
+      "note": "237 rows: 65 previous, 8 duplicate content, 36 Batch04 candidates, 128 security review required. Duplicate path recovery and security review pending.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH04_RESTORE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "56cc7c492fa7da2d2bd008a05c57a2b3cef80b1d478243f9ae33ea4a58b72c7e",
+      "object": "CoupleJudge_Recovery_Verification/Batch04_20261201_181345_ab37a256/RESTORE_VERIFICATION.csv",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently rehashed in this update",
+      "note": "28/28 source/document files restored from independent remote fetch; no historical script execution, DB changes or F-drive access reported. Not full project/database recovery.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
     }
   },
   "network_baseline": {
@@ -2120,6 +2174,13 @@
       "change": "Register Batch03 branch/commit, review manifest/package and restore manifest (107 records). Owner-reported binary recovery 38/38 PASS_SCOPED, two held; cumulative 61 source files across three independent branches. Existing runtime pins unchanged.",
       "prior_registry_blob": "e656c511ad01300dcd5850bddba30a9861982f7e",
       "prior_main_commit": "6825b8080205e55ac4a14933062807ee130ca056"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.16",
+      "change": "Register Batch04 branch/commit, review manifest/package, reconciliation and restore manifest (113 records). Owner-reported 28/28 binary recovery PASS_SCOPED, eight held; cumulative 89 assets across four independent branches. Runtime pins unchanged.",
+      "prior_registry_blob": "4d78b2b673470d53f5bf759061b26f7d14104c21",
+      "prior_main_commit": "8646fb708da6756b990a72f5a8aac54ce601df9a"
     }
   ],
   "diagnostic_image_inventory": {
