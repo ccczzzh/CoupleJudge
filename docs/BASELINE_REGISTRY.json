@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.20",
+  "version": "1.21",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,15 +30,15 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 102,
+    "distinct_64_hex_values": 106,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 12,
+      "REPORT_SHA256": 13,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 20,
+      "MANIFEST_SHA256": 22,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 7,
+      "ARCHIVE_SHA256": 8,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 13,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 6,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 81,
-    "total_records": 123,
+    "file_sha256_count": 85,
+    "total_records": 127,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2049,6 +2049,42 @@
       "note": "16/16 raw-byte restoration, 105 unique contents and 111 original paths recoverable in tested scope, including six earlier verified duplicate mappings. Four Batch06 candidates held. No database or full-project recovery.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH07_ENVIRONMENT_DATA_REVIEW": {
+      "type": "MANIFEST_SHA256",
+      "value": "0a006a2d7df6cd233319818ad59fa81efe10f981397e7f0f305af4f528ad22f4",
+      "object": "Documentation/Archive/Batch07_Review_20261201_183408_ec283968/ENVIRONMENT_DATA_REVIEW.csv",
+      "note": "Owner reports 43/43 candidate hash checks PASS; 25 ENVIRONMENT_HOLD, 11 SENSITIVE_VALUE_HOLD, 4 SOURCE_MANUAL_REVIEW, 3 DATA_MANUAL_REVIEW. Classification only; detailed queue stays local.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH07_SAFE_SUMMARY": {
+      "type": "REPORT_SHA256",
+      "value": "ac01bf31c159fcb717d807737cdab9b642d7c8ae8ab99cca2b49673f01df0129",
+      "object": "Documentation/Archive/Batch07_Review_20261201_183408_ec283968/SAFE_SUMMARY.json",
+      "note": "Six synthetic classification tests PASS per owner; no new upload or restore.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH07_REVIEW_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "14b1a5c8f0fbdd759ec581932270775b0411a15ef1f5633036e826819d290fd0",
+      "object": "Documentation/Archive/Batch07_Review_20261201_183408_ec283968/BATCH07_MANIFEST.csv",
+      "note": "Four source candidates for local confidentiality and content review, not upload approval.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH07_REVIEW_ZIP": {
+      "type": "ARCHIVE_SHA256",
+      "value": "c06af5c7e7f3d8d259d81258ed274312d004da1c5ffc6e1561fb8234ac554c2c",
+      "object": "Documentation/Archive/Batch07_Review_20261201_183408_ec283968/BATCH07_REVIEW.zip",
+      "note": "Owner-reported byte verification PASS; keep local until confidentiality review, not approved for GitHub.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
     }
   },
   "network_baseline": {
@@ -2299,6 +2335,13 @@
       "change": "Register Batch06 independent source checkpoint and restoration manifest (123 records). Owner-reported 16/16 restore, 105 unique contents and 111 verified original paths. Runtime pins unchanged.",
       "prior_registry_blob": "8de29d62723fc7e64f4caf77a2992d088601bcf9",
       "prior_main_commit": "3ad40b9578cbdfa8196a77dba0ae4a09eadd6e52"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.21",
+      "change": "Register Batch07 local environment/data triage report, safe summary and source review manifest/package (127 records). Owner reports 43/43 hashes and 6/6 synthetic tests PASS; no new source upload or restore. Runtime pins unchanged.",
+      "prior_registry_blob": "05a507812b66bddaac47120aadcfeaf79bd4a4f6",
+      "prior_main_commit": "f7ad1060dc611efa1990d45076b2d236a294dcaf"
     }
   ],
   "diagnostic_image_inventory": {
