@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.10",
+  "version": "1.11",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -42,17 +42,17 @@
       "CONTAINER_ID": 3,
       "NETWORK_ID": 13,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 2,
+      "GIT_COMMIT": 3,
       "GIT_TREE": 1,
       "GIT_BLOB": 1,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
-      "GIT_BRANCH": 1,
+      "GIT_BRANCH": 2,
       "LOCAL_PATH": 2
     },
     "file_sha256_count": 63,
-    "total_records": 94,
+    "total_records": 96,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -1788,6 +1788,24 @@
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently rehashed",
       "note": "2026-12-01 user-reported pre-review at main c706532a1f9a243d9d8054ad9631ae02ea75fc9c: 237/237 hashes, 0 read errors, 109 no keyword flags, 128 flagged, 40 duplicate groups; 0 approved for upload. Not a verified backup or restore manifest."
+    },
+    "ASSET_CHECKPOINT_20261201_BATCH01_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "2edc97f2e67f81e860badcdb8ac08a7777a40086",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "2026-12-01 asset checkpoint batch01",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_REMOTE_HEAD; GITHUB_COMPARE_VERIFIED_BRANCH_DIFF",
+      "note": "Owner-reported push and 5/5 SHA256/staged byte checks; GitHub compare independently confirms exactly five added Python paths. Historical source checkpoint only; actual remote restore pending; no execution or release authorization."
+    },
+    "ASSET_CHECKPOINT_20261201_BATCH01_BRANCH": {
+      "type": "GIT_BRANCH",
+      "value": "checkpoint/2026-12-01-assets-batch01",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "2026-12-01 asset checkpoint batch01 branch",
+      "source_refs": [],
+      "verification": "GITHUB_COMPARE_VERIFIED_BRANCH_DIFF; RECHECK LIVE HEAD BEFORE RESTORE",
+      "note": "Owner-reported push and 5/5 SHA256/staged byte checks; GitHub compare independently confirms exactly five added Python paths. Historical source checkpoint only; actual remote restore pending; no execution or release authorization."
     }
   },
   "network_baseline": {
@@ -1968,6 +1986,13 @@
       "change": "CJ-STD-001 v1.5 storage policy: retire BACKUP_ROOT to historical reference, add E_LOCAL_SNAPSHOT_ROOT and CHECKPOINT_REVIEW_20261201_MANIFEST; preserve failed F-drive report and all existing runtime pins. 94 records; user-reported review only, zero approved uploads.",
       "prior_registry_blob": "9d966355fd34d36a35c7153dcecb1e371f06680d",
       "prior_main_commit": "c706532a1f9a243d9d8054ad9631ae02ea75fc9c"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.11",
+      "change": "Register batch01 checkpoint branch and commit (96 records). Five historical scripts uploaded; actual isolated remote restore and remaining asset review pending. Runtime pins unchanged.",
+      "prior_registry_blob": "aa1d35fd572173609b3cf4204e8edd3e483c1417",
+      "prior_main_commit": "c4f376ae4cd47aaa3557a98de289596afcd2a1c0"
     }
   ],
   "diagnostic_image_inventory": {
