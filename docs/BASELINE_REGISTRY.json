@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.30",
+  "version": "1.31",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,29 +30,29 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 125,
+    "distinct_64_hex_values": 126,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
       "REPORT_SHA256": 17,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 36,
+      "MANIFEST_SHA256": 37,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 9,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 13,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 8,
+      "GIT_COMMIT": 9,
       "GIT_TREE": 1,
       "GIT_BLOB": 4,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
-      "GIT_BRANCH": 7,
+      "GIT_BRANCH": 8,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 104,
-    "total_records": 150,
+    "file_sha256_count": 105,
+    "total_records": 153,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2292,6 +2292,33 @@
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_20261201_BATCH12_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "435195a06beef949f7eeb180fc474d1bf504c182",
+      "object": "Batch12 historical source checkpoint",
+      "verification": "GITHUB_BRANCH_HEAD_AND_38_ADDED_PATHS_VERIFIED",
+      "note": "Independent GitHub comparison confirms one commit with 38 added paths; owner reports 38/38 canonical source bytes and 113/113 isolated path recovery PASS_SCOPED. No execution or release authorization.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_20261201_BATCH12_BRANCH": {
+      "type": "GIT_BRANCH",
+      "value": "checkpoint/2026-12-01-assets-batch12",
+      "object": "Batch12 independent checkpoint branch",
+      "verification": "GITHUB_BRANCH_HEAD_VERIFIED",
+      "note": "Noncumulative, preserve previous six checkpoint branches. 38 historical source and build evidence files, 75 duplicate mappings awaiting review.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH12_RESTORE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "d26efadf555295442974003b099594c8654dfbd9950cfa391351e841f15691c8",
+      "object": "CoupleJudge_Recovery_Verification/Batch12_20261201_191933_cd1f055b/RESTORE_VERIFICATION.csv",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected",
+      "note": "Owner reports 113/113 original paths and actual remote restore, including 38 direct paths and 75 pending duplicate mappings. Cumulative 2184 verified, 2093 indexed, 778 remaining of 2962 frozen entries. Held sources excluded.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
     }
   },
   "network_baseline": {
@@ -2612,6 +2639,13 @@
       "change": "Register Batch12 source prefilter evidence (150 records), 77 contents/193 paths verified; 40 review candidates, 37 security holds. Content approval and new remote protection pending. Runtime pins unchanged.",
       "prior_registry_blob": "e9a9788f6d1b02e9bff31619065b71aafa51c536",
       "prior_main_commit": "7a3c397772d5d575b665607e5ec550f659d2874b"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.31",
+      "change": "Register verified Batch12 checkpoint branch, commit and owner-reported restore manifest (153 records); 38 direct files and 113 recovered paths, 75 duplicate maps pending. Runtime pins unchanged.",
+      "prior_registry_blob": "2edf675fb415de1be4500bbf1bc21749b070ccd2",
+      "prior_main_commit": "90afda013ddb946a9ea1d5e0fcbdeae7218abc94"
     }
   ],
   "diagnostic_image_inventory": {
