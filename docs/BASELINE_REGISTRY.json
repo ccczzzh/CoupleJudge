@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.22",
+  "version": "1.23",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,13 +30,13 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 107,
+    "distinct_64_hex_values": 110,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 13,
+      "REPORT_SHA256": 14,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 23,
+      "MANIFEST_SHA256": 25,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 8,
       "CONTAINER_ID": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 7,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 86,
-    "total_records": 130,
+    "file_sha256_count": 89,
+    "total_records": 133,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2112,6 +2112,33 @@
       "note": "3/3 raw-byte restoration; cumulative 108 distinct contents and 114 verified original paths including six duplicate mappings. One Batch07 source held. Not full project/database recovery.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH08_DISPOSITION_REGISTER": {
+      "type": "MANIFEST_SHA256",
+      "value": "d8bb736df89dd91417d1374872e84491736f72fb7e8425a7bc85e8325e4e3240",
+      "object": "Documentation/Archive/Batch08_Disposition_20261201_184224_7587b611/ASSET_DISPOSITION_REGISTER.csv",
+      "note": "Owner reports 237/237 original path hashes and 83/83 remaining distinct contents reconciled; 191 distinct contents, 108 protected. Pending disposition categories: 25 environment, 34 sensitive value, 17 previously held, 3 data, 4 archive/large. Recommendations only; no new approval.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH08_DUPLICATE_RESTORE": {
+      "type": "MANIFEST_SHA256",
+      "value": "be43e51f7956b5a7a3b321fa3216e186bfccc6c2737a79056e9dca1cca56fdc0",
+      "object": "CoupleJudge_Recovery_Verification/Batch08_20261201_184224_7587b611/DUPLICATE_RESTORE_VERIFICATION.csv",
+      "note": "Owner reports 13/13 duplicate paths restored, including 6 retests and 7 new paths; 33 remaining duplicate paths. 121 original paths verified recoverable in tested scope. Seven new mappings require content review and independent remote preservation.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH08_SAFE_SUMMARY": {
+      "type": "REPORT_SHA256",
+      "value": "cf94c74ae7a03460ed9808a8eb4e2a035b37b4a5331a998af0a53de446269ed1",
+      "object": "Documentation/Archive/Batch08_Disposition_20261201_184224_7587b611/SAFE_SUMMARY.json",
+      "note": "Owner-reported local integrity 237/237, six checkpoint heads PASS, 83 pending contents reconciled, no new source upload or database change. Local-only physical disk failure risk retained.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
     }
   },
   "network_baseline": {
@@ -2376,6 +2403,13 @@
       "change": "Register Batch07 independent source checkpoint and restore manifest (130 records). Owner-reported 3/3 restore, 108 distinct contents and 114 verified original paths. Retry after CJ-LL-025 registration; runtime pins unchanged.",
       "prior_registry_blob": "7aff9eba09b8958b5e49f25de72b6365df0daf4c",
       "prior_main_commit": "504a10113ab02ef09081800ee12b67f81d10049a"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.23",
+      "change": "Register Batch08 disposition register, duplicate restore manifest and summary (133 records). Owner reports 13 duplicate paths restored (7 new), 121 original paths verified recoverable, 108 unique contents protected. New mapping publication and pending dispositions remain open. Runtime pins unchanged.",
+      "prior_registry_blob": "ba1069c26bcd0e7fabaed551206ba7ea8ee73270",
+      "prior_main_commit": "5170fb31a7debff53f5cef60c51e70bd8f0c72d4"
     }
   ],
   "diagnostic_image_inventory": {
