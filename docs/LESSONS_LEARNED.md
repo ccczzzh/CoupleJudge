@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.5  
+**Version:** 3.6  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -67,6 +67,8 @@
 | [CJ-LL-024](#cj-ll-024) | 2026-12-01 | Batch01 remote archive restore SHA256 mismatch | RESOLVED_SCOPED |
 
 | [CJ-LL-025](#cj-ll-025) | 2026-12-01 | Batch07 registry update connector internal error | RESOLVED_SCOPED |
+
+| [CJ-LL-026](#cj-ll-026) | 2026-12-01 | Batch09 untracked non-regular filesystem entry | OPEN |
 
 ## 3. Detailed records / 详细记录
 
@@ -411,6 +413,17 @@
 - Correction: state verification before retry avoided a duplicate or blind write. Same update succeeded on retry; no underlying connector cause established, no claim of permanent infrastructure fix.
 - Current status: RESOLVED_SCOPED for this registry update only. Preserve initial failure. No Windows, source, runtime or database recovery acceptance implied.
 
+<a id="cj-ll-026"></a>
+### CJ-LL-026 — Batch09 untracked non-regular filesystem entry
+
+- Date: 2026-12-01. Stage: Batch09 CLASSIFICATION; main 6ac4f21c857617d8dd05207ab4628adfa5bf1874, Baseline Registry v1.24.
+- Observed (owner-reported): baseline, previous inventory, untracked enumeration and main blob indexing reached completion; classification stopped with RuntimeError: Non-regular file. Overall STOPPED.
+- Triggering assertion: stat.S_ISREG(before.st_mode) was false after the path safety check. The initial report omitted the actual path, mode, and entry type, so the specific cause is not yet established. A Git nested-repository directory entry is one hypothesis, not a confirmed diagnosis.
+- Impact: Batch09 inventory and classification not accepted; no final inventory/summary was produced by the reported run. Existing six checkpoints and Batch08 results remain unchanged. No authorization to delete, move, follow links or open a nested repository.
+- Proposed diagnosis: read the same untracked list with NUL delimiters and core.longpaths=true; inspect each path component using lstat, refuse reparse points and symbolic links without traversal, classify non-regular entries by mode and directory marker, capture relative path/type in local-only evidence. Distinguish directory entries from regular files and missing/unsafe entries. Do not read their contents, recurse into them, or treat them as excluded without recording.
+- Proposed correction: account for every enumerated entry in the inventory, with explicit metadata-only HOLD status for verified non-regular entries; stop on unresolved read/identity errors. Separate actual file counts from directory/other entry counts; preserve initial failure and run a real retry after diagnosis.
+- Status: OPEN. Diagnosis and actual corrected inventory retry pending.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -481,3 +494,4 @@
 | 2026-12-01 | 3.3 | CJ-LL-024 R2 actual 5/5 binary-safe restore; line-ending-only differences confirmed; scoped resolution. |
 | 2026-12-01 | 3.4 | Record CJ-LL-025 assistant-side registry update internal error; readback confirms intended update absent; retry pending. |
 | 2026-12-01 | 3.5 | CJ-LL-025 recorded before retry; registry v1.22 update and independent readback passed; underlying connector cause unknown, RESOLVED_SCOPED. |
+| 2026-12-01 | 3.6 | Record CJ-LL-026 Batch09 classification failure on non-regular entry; root cause not established; diagnostic pending. |
