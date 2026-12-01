@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.50",
+  "version": "1.51",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,12 +30,12 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 170,
+    "distinct_64_hex_values": 174,
     "counts_by_type": {
       "FILE_SHA256": 20,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 35,
-      "SCRIPT_SHA256": 26,
+      "REPORT_SHA256": 38,
+      "SCRIPT_SHA256": 27,
       "MANIFEST_SHA256": 52,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 12,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 10,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 149,
-    "total_records": 208,
+    "file_sha256_count": 153,
+    "total_records": 212,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -1157,7 +1157,12 @@
           "line": 12
         }
       ],
-      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn"
+      "verification": "RECORDED_IN_PINNED_REPOSITORY_DOCS; local object not rehashed this turn",
+      "latest_local_verification": {
+        "status": "OWNER_REPORTED_HASH_PASS",
+        "run_id": "20261201_224208_80221a3f",
+        "scope": "Original report bytes verified by local launcher; shape only, no independent connector inspection."
+      }
     },
     "R1_D6_1_FAILED_A_REPORT": {
       "type": "REPORT_SHA256",
@@ -2699,6 +2704,10 @@
         "commit": "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386",
         "blob": "252071fcf591cc8c577c9a3d5abf2ef017e2f7ff",
         "verification": "Remote content exact original ZIP byte Git blob match; local recovery pending"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_224202_45b7eda8"
       }
     },
     "CJ_DOCKER_COLLECTOR_V1_TESTS": {
@@ -2716,6 +2725,10 @@
         "commit": "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386",
         "blob": "bc4907992c2e51bf4f1e889209bce7eafd66e200",
         "verification": "Remote content exact original ZIP byte Git blob match; local recovery pending"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_224202_45b7eda8"
       }
     },
     "CJ_DOCKER_COLLECTOR_V1_LAUNCHER": {
@@ -2733,6 +2746,10 @@
         "commit": "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386",
         "blob": "bf9592e6615eb54167ba1d55d95f28d68106ffcf",
         "verification": "Remote content exact original ZIP byte Git blob match; local recovery pending"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_224202_45b7eda8"
       }
     },
     "CJ_DOCKER_COLLECTOR_V1_MANIFEST": {
@@ -2750,6 +2767,10 @@
         "commit": "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386",
         "blob": "bfbcb6ac1c50685733814a5de7df6614520e049b",
         "verification": "Remote content exact original ZIP byte Git blob match; local recovery pending"
+      },
+      "local_observation": {
+        "status": "OWNER_REPORTED_EXACT_CHECKPOINT_BYTES_HASH_MATCH",
+        "run_id": "20261201_224202_45b7eda8"
       }
     },
     "CJ_DOCKER_COLLECTOR_V1_PACKAGE": {
@@ -2883,6 +2904,46 @@
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local bytes not independently inspected; failed recovery before fetch",
       "source_refs": [],
       "note": "CJ-LL-030; preserve failed evidence, not authorized executable baseline."
+    },
+    "CJ_COLLECTOR_RECOVERY_R2_SCRIPT": {
+      "type": "SCRIPT_SHA256",
+      "value": "8e5bc47cf5e9f4282dda5e20e9d28129520ff86dffbce0ada3910205f9ad04bd",
+      "object": "Testing/Scripts/CJ_Collector_Recovery_R2_20261201_224202_48dc459f.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "reviewed_main_commit": "f4ae42c3fa0301bc20d1a926dd95c41743707bb9",
+      "note": "Scoped checkpoint recovery and Windows synthetic acceptance; not runtime authorization."
+    },
+    "CJ_COLLECTOR_RECOVERY_R2_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "42387fa8aee411af59d001204e7d1508b400c0a1a83a592b94d87b1a1510e9bb",
+      "object": "Testing/Runs/CJ_COLLECTOR_RECOVERY_20261201_224202_45b7eda8/RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "reviewed_main_commit": "f4ae42c3fa0301bc20d1a926dd95c41743707bb9",
+      "note": "Scoped checkpoint recovery and Windows synthetic acceptance; not runtime authorization."
+    },
+    "CJ_DOCKER_COLLECTOR_V1_WINDOWS_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "ed70a6b75a8137f1b3d9bf86230daeb1d3814f80dd081c2d29895dc2f1318652",
+      "object": "Testing/Runs/CJ_DOCKER_COLLECTOR_PREP_20261201_224208_80221a3f/FINAL_RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "reviewed_main_commit": "f4ae42c3fa0301bc20d1a926dd95c41743707bb9",
+      "note": "Scoped checkpoint recovery and Windows synthetic acceptance; not runtime authorization."
+    },
+    "CJ_DOCKER_COLLECTOR_V1_WINDOWS_INNER_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "74e428a5c4857fbbd1bbebcd81b541bcddf9f39eb64482b2a7ff495b8e8b5b6d",
+      "object": "Testing/Runs/CJ_DOCKER_COLLECTOR_PREP_20261201_224208_80221a3f/Actual/RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local bytes not independently inspected",
+      "source_refs": [],
+      "reviewed_main_commit": "f4ae42c3fa0301bc20d1a926dd95c41743707bb9",
+      "note": "Scoped checkpoint recovery and Windows synthetic acceptance; not runtime authorization."
     }
   },
   "network_baseline": {
@@ -3384,6 +3445,13 @@
       "change": "Append origin classifier diagnosis to failed recovery evidence; no new runtime or source pins; R2 actual retest pending.",
       "prior_registry_blob": "ca875897703213c993ec537f141150bcf4793081",
       "prior_main_commit": "296bb39102a3188f5f30d751cda8a404d2a50406"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.51",
+      "change": "Register R2 recovery and Windows collector source/report evidence, scoped local checkpoint recovery and historical report shape; no operational network pin change.",
+      "prior_registry_blob": "097b752f9263d46d09597814f0e72d8d6709b7e8",
+      "prior_main_commit": "8b1aee8c81b3b93d732ac8937e315646fe6fdb5f"
     }
   ],
   "diagnostic_image_inventory": {
@@ -3587,11 +3655,11 @@
     "test_run": "20261201_222333_1c959bae",
     "test_result": "30/30 PASS, Python3.13.5 isolated Linux; 66 inert responses in positive fixture",
     "historical_reference_key": "R1_1_INSPECT_FIELDS_REPORT",
-    "historical_adapter": "NOT_IMPLEMENTED; Windows hash and shape review pending",
+    "historical_adapter": "NOT_IMPLEMENTED; R1.1 report hash and schema observed by owner; row values not inspected by connector",
     "live_capture": "NOT_IMPLEMENTED",
     "full_runtime_guard": "NOT_TESTED",
-    "windows_offline": "PENDING",
-    "source_checkpoint": "REMOTE_VERIFIED_4_OF_4_LOCAL_RECOVERY_PENDING",
+    "windows_offline": "OWNER_REPORTED_PASS_SCOPED_SYNTHETIC_30_OF_30",
+    "source_checkpoint": "REMOTE_VERIFIED_AND_OWNER_REPORTED_LOCAL_RECOVERY_4_OF_4",
     "baseline_approved": false,
     "execution_authorized": false,
     "checkpoint_commit_key": "CJ_DOCKER_COLLECTOR_V1_CHECKPOINT_COMMIT",
@@ -3627,9 +3695,64 @@
         "source": "OWNER_REPORTED_CONSOLE_ONLY",
         "git_exit_code": 0,
         "origin_modified": false,
-        "actual_retest": "PENDING",
+        "actual_retest": "PASS_SCOPED_R2",
         "scope": "Exact case-insensitive same GitHub repository with .git suffix; no raw URL disclosed"
       }
+    },
+    "recovery_r2": {
+      "status": "PASS_SCOPED",
+      "run_id": "20261201_224202_45b7eda8",
+      "script_key": "CJ_COLLECTOR_RECOVERY_R2_SCRIPT",
+      "report_key": "CJ_COLLECTOR_RECOVERY_R2_REPORT",
+      "recovered_count": 4,
+      "dependency_hash": "PASS",
+      "origin_modified": false,
+      "exit_code": 0,
+      "source": "OWNER_REPORTED"
+    },
+    "windows_offline_evidence": {
+      "run_id": "20261201_224208_80221a3f",
+      "python": "3.13.15",
+      "tests": 30,
+      "passed": 30,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "sources_unchanged": true,
+      "child_exit_code": 0,
+      "report_keys": [
+        "CJ_DOCKER_COLLECTOR_V1_WINDOWS_REPORT",
+        "CJ_DOCKER_COLLECTOR_V1_WINDOWS_INNER_REPORT"
+      ],
+      "historical_report_hash": "PASS",
+      "historical_report_shape": {
+        "CONTAINERS": {
+          "count": 14,
+          "first_row_keys": [
+            "configured_ports",
+            "id",
+            "image",
+            "listed_state",
+            "mount_types",
+            "mysql_tmpfs",
+            "name",
+            "network_count",
+            "runtime_ports",
+            "state"
+          ]
+        },
+        "IMAGES": {
+          "count": 3,
+          "first_row_keys": [
+            "available",
+            "id"
+          ]
+        },
+        "FIELD_ERRORS": {
+          "count": 0
+        }
+      },
+      "source": "OWNER_REPORTED"
     }
   }
 }
