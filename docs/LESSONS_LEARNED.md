@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.10  
+**Version:** 3.11  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -448,6 +448,8 @@
 - Confirmed correction at diagnostic scope: individual read-only queries with command labels and actual exit code plus separate local stderr evidence/hash all passed. Original compound command was not identically rerun; original error did not recur in D1, exact native failure/root cause unknown. Do not claim daemon was down, template was invalid, or root cause fixed.
 - Next correction: independent asset-only final gate with full pinned evidence coverage and explicit retention exclusions; D1 is separate metadata evidence, not proof of consistency, a physical database backup or recovery. No source start/read/write, container creation/removal, installation/pull or runtime pin promotion authorized.
 - Current status: NOT_REPRODUCED (original cause remains open); D1 diagnostic PASS_SCOPED; final asset-only retry pending. Prior failed combined run preserved.
+- Owner-reported R2 actual retest (2026-12-01, main 8cc93df4d727d2deee5975506a5a533b39515f38): separate file-asset evidence gate PASS_SCOPED; eight checkpoint heads and four indexes, ten historical remote manifest hashes and row counts (2263 rows), recent remote/local/nested evidence and frozen inventory 2962/2962 reconciled; 18 additional local evidence files accounted; zero unknown new entries. D1 diagnostic report hash and nine successful queries rechecked as recorded evidence; no live Docker recheck in R2. Final report CoupleJudge_Recovery_Verification/FINAL_ASSET_GATE_R2_20261201_200517_5ace83b6/FINAL_ASSET_ACCEPTANCE_R2.json, SHA256 f0ca8193c24aca04c5621f5c1609a43a2696b25ad1f317043e46f6b9e4135c50 (owner-reported, local file not independently inspected).
+- Corrected acceptance architecture verified at R2 scope: independent file evidence gate no longer depends on a live Docker query, D1 recorded metadata evidence kept separate, original R1 failure retained. R2 rechecked registered manifests, not a new full byte restore or live database test. No Docker commands, DB changes, asset uploads, deletion or F access reported. The original native inspect failure remains NOT_REPRODUCED, cause unknown; only the diagnostic/reporting and separate-gate workflow correction is PASS_SCOPED. Database consistency and actual recovery remain open; no runtime operation authorization.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -524,3 +526,4 @@
 | 2026-12-01 | 3.8 | CJ-LL-026 R2 complete actual inventory PASS_SCOPED; two directory holds accounted for, original failure preserved. |
 | 2026-12-01 | 3.9 | Record CJ-LL-027 FINAL ASSET GATE Docker inspect failure before retry; native exit/stderr omitted, root cause unknown; separate read-only diagnosis and file acceptance retest pending. |
 | 2026-12-01 | 3.10 | CJ-LL-027 D1 actual nine individual queries exit0, source exited and zero active consumers; original failure NOT_REPRODUCED, cause unknown; independent asset gate retry pending. |
+| 2026-12-01 | 3.11 | CJ-LL-027 R2 independent asset evidence gate actual PASS_SCOPED; D1 metadata evidence verified separately, original inspect failure remains NOT_REPRODUCED with unknown cause. No database recovery claim. |
