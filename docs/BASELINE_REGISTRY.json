@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.31",
+  "version": "1.32",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -44,7 +44,7 @@
       "IMAGE_ID": 5,
       "GIT_COMMIT": 9,
       "GIT_TREE": 1,
-      "GIT_BLOB": 4,
+      "GIT_BLOB": 5,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
@@ -52,7 +52,7 @@
       "LOCAL_PATH": 2
     },
     "file_sha256_count": 105,
-    "total_records": 153,
+    "total_records": 154,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2315,8 +2315,17 @@
       "type": "MANIFEST_SHA256",
       "value": "d26efadf555295442974003b099594c8654dfbd9950cfa391351e841f15691c8",
       "object": "CoupleJudge_Recovery_Verification/Batch12_20261201_191933_cd1f055b/RESTORE_VERIFICATION.csv",
-      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected",
-      "note": "Owner reports 113/113 original paths and actual remote restore, including 38 direct paths and 75 pending duplicate mappings. Cumulative 2184 verified, 2093 indexed, 778 remaining of 2962 frozen entries. Held sources excluded.",
+      "verification": "UPLOADED_CSV_SHA256_AND_113_ROW_REVIEW_VERIFIED; actual local isolated recovery owner-reported",
+      "note": "Owner reports 113/113 original paths and actual remote restore, including 38 direct paths and 75 pending duplicate mappings. Cumulative 2184 verified, 2093 indexed, 778 remaining of 2962 frozen entries. Held sources excluded. Subsequent 75 duplicate maps published and independently read back; see ASSET_CHECKPOINT_BATCH12_REMOTE_DUPLICATE_MAP.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH12_REMOTE_DUPLICATE_MAP": {
+      "type": "GIT_BLOB",
+      "value": "3cd44ed61b3636cf31f199f57595f561f1fafd24",
+      "object": "docs/recovery/DUPLICATE_RECOVERY_MAP_2026-12-01_BATCH12.json",
+      "verification": "UPLOADED_CSV_SHA256_VERIFIED; SOURCE_PATHS_MATCH_38_ADDED_FILES; EXACT_PREPUBLICATION_GIT_BLOB_AND_REMOTE_CONTENT_READBACK",
+      "note": "Published c1b5699d2ba72ddd666d2c008df64d0f0fe416f3; JSON SHA256 b1df37b37da2d66d0a07251c7975fdd5621f4e7eb52e0902d129dda71118f377. All 75 duplicate maps approved, 19 canonical files among 38 directly archived files. 113 owner-reported restored paths; cumulative 2184 verified, 2168 remote indexed; 16 earlier mapping holds remain local.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": []
     }
@@ -2646,6 +2655,13 @@
       "change": "Register verified Batch12 checkpoint branch, commit and owner-reported restore manifest (153 records); 38 direct files and 113 recovered paths, 75 duplicate maps pending. Runtime pins unchanged.",
       "prior_registry_blob": "2edf675fb415de1be4500bbf1bc21749b070ccd2",
       "prior_main_commit": "90afda013ddb946a9ea1d5e0fcbdeae7218abc94"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.32",
+      "change": "Register Batch12 remote duplicate index (154 records); uploaded 113-row manifest independently reviewed and 75 approved maps published with exact Git blob verified. Cumulative 2184 verified, 2168 indexed, 16 earlier local mapping holds; 778 pending entries. Runtime pins unchanged.",
+      "prior_registry_blob": "90a8bdeef8872f864232f46fb968559affe9d670",
+      "prior_main_commit": "c1b5699d2ba72ddd666d2c008df64d0f0fe416f3"
     }
   ],
   "diagnostic_image_inventory": {
