@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.15  
+**Version:** 3.16  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -290,6 +290,8 @@
 
 - **2026-12-01 PSReadLine discovery follow-up (owner-reported):** HISTORICAL_SCRIPT_DISCOVERY returned NOT_FOUND, zero matches for function Canonical-Json in current ConsoleHost_history.txt, Error NONE. No historical script executed, Docker commands, DB writes or F access reported. Console-only result; no new report file/hash asserted. Search did not cover every session or history format. Original algorithm remains unrecovered; historical configuration comparison NOT_TESTED. Recommend owner review of separately versioned, offline-tested new canonicalization method and fresh baseline evidence; no assertion of equivalence to old hashes, no pin promotion, no runtime permission. CJ-LL-015/018 remain OPEN.
 
+- **2026-12-01 owner decision and new method offline evidence:** owner explicitly approved stopping repetitive source search, offline development and acceptance of a new validator, and CJ-STD-001 v1.6 source-first requirements (standard commit `aea799af6b8ffeda8a2120337af4baea0f7da600`). CJ-NET-VALIDATOR 1.0 / CJ-NET-CANON-1 prepared as independent Python stdlib candidate: strict ID/name/set, unapproved candidate registry adapter, empty member/default bridge attributes, two snapshot full equality, canonical ASCII compact sorted-key JSON (array order preserved, integer/string/bool/null, duplicate keys and noninteger numbers rejected); config projection excludes Id/Created only, separate options/IPAM hashes. Saved exact source before actual isolated Linux Python 3.13.5 execution; 30/30 synthetic cases PASS twice, saved launcher run `20261201_221332_2911f6dd`, exit0, source hashes unchanged, report SHA256 `6549f7a8939e2bf442d2b6dc01d38e6ce8ba4f69cd0d774136aff270a5aafb21`. Package SHA256 `870d8e4e82ceafdac3987be4a0eac564e0bfe1e744fcc4ff11de237d928c5ab9`, ZIP integrity checked. No live Docker/DB/F access; synthetic inputs do not establish actual runtime or historical configuration equality. Candidate source package delivered separately; not yet saved/verified on owner E drive or committed to GitHub checkpoint. Registry adapter is specific to the current blocked PRECHECK-02 schema; live capture and full container/volume/image guards separate. No new operational baseline approved. CJ-LL-015/018 remain OPEN; historical hash comparison NOT_TESTED; D3 local offline recheck pending.
+
 <a id="cj-ll-016"></a>
 ### CJ-LL-016 — Native argument shape guard rejects legitimate JSON templates
 
@@ -467,7 +469,7 @@
 
 - **Observed (owner console):** `REPORT_SAVE = "CONSOLE_ONLY"` pasted as a command, CommandNotFoundException / ObjectNotFound. The assistant had displayed it as an illustrative code block rather than clearly labeling it non-executable. No project or Docker/DB mutation reported; no numeric process exit code supplied.
 - **Correction:** clarified it was a historical report field, not a command; provided separately labeled read-only history search, which returned NOT_FOUND / Error NONE. This does not prove the historical script is lost.
-- **Prevention:** explicitly label non-executable examples as text; distinguish copyable executable instructions, save exact future development/test source and version references before execution; no claim of independently validated preservation until actual evidence. Status OPEN for preventive workflow verification; no historical script replay required.
+- **Prevention:** explicitly label non-executable examples as text; distinguish copyable executable instructions, save exact future development/test source and version references before execution; no claim of independently validated preservation until actual evidence. Status OPEN for preventive workflow verification; no historical script replay required. 2026-12-01 owner approved v1.6; new synthetic candidate saved before execution and launcher evidence retained in isolated environment; local E-drive adoption and end-of-day traceability not yet verified.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -549,3 +551,4 @@
 | 2026-12-01 | 3.13 | PRECHECK-02-D1 identifies fifth bridge candidate; nine IDs unchanged, historical configuration comparison pending; 015/018 remain OPEN. |
 | 2026-12-01 | 3.14 | D2-PREP scoped source discovery found zero candidates; exact historical inline runner source required; no network pin promotion. |
 | 2026-12-01 | 3.15 | Record negative PSReadLine discovery under 015 and assistant instruction ambiguity 028; propose new offline-tested method subject to owner review. No runtime pin changes. |
+| 2026-12-01 | 3.16 | Record owner approval, v1.6 and actual synthetic CJ-NET-CANON-1 tests 30/30 twice; local offline verification and runtime review pending; no operational pin change. |
