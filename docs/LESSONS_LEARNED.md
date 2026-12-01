@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.7  
+**Version:** 3.8  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -68,7 +68,7 @@
 
 | [CJ-LL-025](#cj-ll-025) | 2026-12-01 | Batch07 registry update connector internal error | RESOLVED_SCOPED |
 
-| [CJ-LL-026](#cj-ll-026) | 2026-12-01 | Batch09 untracked non-regular filesystem entry | DIAGNOSED / FIX_PREPARED |
+| [CJ-LL-026](#cj-ll-026) | 2026-12-01 | Batch09 untracked non-regular filesystem entry | RESOLVED_SCOPED |
 
 ## 3. Detailed records / 详细记录
 
@@ -426,7 +426,11 @@
 - Owner-reported D1 (2026-12-01, main 123b43a3165281ed97dfedde434968964d990bf3): 2961 untracked entries, 2959 regular files, 2 DIRECTORY_WITH_GIT_MARKER; no other abnormal types reported. Entry accounting PASS. No non-regular contents read or nested repository traversal. Evidence: Documentation/Archive/Batch09_D1_20261201_185419_1dabdda6/NON_REGULAR_ENTRY_DIAGNOSTIC.csv, SHA256 47a2859af0a0be3d55e95e8f4d40d276aae4fc89e6a502979d2e4bb45584b569 (owner-reported; local file not independently inspected).
 - Confirmed in D1 scope: Git enumeration includes two directory entries with .git markers, incompatible with the previous all-regular-file assumption. Exact first failing path was not captured in R1. No assertion about nested repository content, validity or remote protection.
 - Fix prepared: pin and recheck D1 diagnostic, validate path components using lstat without following links; account for the two directories as metadata-only nested-repository HOLD, do not recurse or read their contents. Keep strict rejection for unexpected entry types or missing/changed identities. Report regular files separately; perform complete Batch09 classification retry before closing.
-- Current status: DIAGNOSED / FIX_PREPARED; actual corrected inventory retry pending.
+- Prepared status: DIAGNOSED / FIX_PREPARED; actual corrected inventory retry pending.
+- Owner-reported R2 actual retest (2026-12-01, main c4094a315a20a9c1dc061a7e9498bbd48a2c1e05): D1 diagnostic SHA256 PASS, two directory identities 2/2 PASS, 2962 untracked entries (2960 regular files and two nested-repository directory holds); all 237 priority paths present; 2725 other entries classified (2638 hashed, 87 metadata only), entry accounting PASS. Six checkpoint heads verified by local script. Overall PASS_SCOPED. No nested repository traversal, non-regular content reads, script execution, database change, deletion or F-drive access reported.
+- Evidence: Documentation/Archive/Batch09_R2_20261201_185656_ede074a5/OTHER_ASSET_INVENTORY.csv, SHA256 60dd55b854ca461039f7e58bcb065aef9b40eb3c71bb16e90f2e2638c387f277; SAFE_SUMMARY.json, SHA256 43e111d404ee02dd4ccf221deaeebcb526bc4ceb7a4ebddaf3fe93cdfd2bf402 (owner-reported, local files not independently inspected).
+- Prevention: separate regular files from directory entries before reading; retain explicit metadata-only holds and stop on unexpected types or identity changes; pin diagnostic evidence, use NUL-delimited Git paths and validate filesystem components. Do not assume directory contents or protection from a .git marker.
+- Current status: RESOLVED_SCOPED for the corrected inventory of these entries. Original failure retained; nested repository contents/remote protection, historical exact path set, other content review and actual remote recovery remain unverified.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -500,3 +504,4 @@
 | 2026-12-01 | 3.5 | CJ-LL-025 recorded before retry; registry v1.22 update and independent readback passed; underlying connector cause unknown, RESOLVED_SCOPED. |
 | 2026-12-01 | 3.6 | Record CJ-LL-026 Batch09 classification failure on non-regular entry; root cause not established; diagnostic pending. |
 | 2026-12-01 | 3.7 | CJ-LL-026 D1 reports two directory entries with Git markers; prepare explicit metadata-only holds and full inventory retry. |
+| 2026-12-01 | 3.8 | CJ-LL-026 R2 complete actual inventory PASS_SCOPED; two directory holds accounted for, original failure preserved. |
