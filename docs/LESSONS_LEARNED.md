@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.26  
+**Version:** 3.27  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -79,6 +79,8 @@
 | [CJ-LL-030](#cj-ll-030) | 2026-12-01 | Checkpoint recovery origin string mismatch | RESOLVED_SCOPED — .git allowlist correction and actual recovery PASS |
 
 | [CJ-LL-031](#cj-ll-031) | 2026-12-01 | Historical container state evidence incompatible with Collector v1.0 full reference contract | OPEN — missing evidence; no fabricated fields or guard relaxation |
+
+| [CJ-LL-032](#cj-ll-032) | 2026-12-01 | Assistant metadata precheck mistyped registry blob | RESOLVED_SCOPED — corrected expected value after readback |
 
 ## 3. Detailed records / 详细记录
 
@@ -516,6 +518,13 @@
 - **Impact:** identity reconciliation passed, not full historical container state acceptance. Collector v1.0 was reviewed at checkpoint 2151289ccf6b18702c0b0e2f3f5db7d9c1d79386; its synthetic contract requires all 17 rows to contain Image and complete six-field State and pins registry 1.46. Current registry is newer; do not execute this core as a live guard. This is an evidence/contract gap rather than a failed D1 execution.
 - **Next:** bounded search of existing historical evidence for missing state fields (exact pinned source, provenance and matching full IDs, no raw secret output); check actual historical status values, name/image and other comparable fields. If insufficient, explicitly record unknowns and propose independent fresh read-only candidate observations, with historical vs newly observed fields distinguished and owner approval of any policy/baseline transition. No fabricated exit codes/timestamps or blanket substitution, no silent weakening of exact comparison; actual capture and operational approval separate. Preserve 015/018 OPEN and V1_NO_GO. Revised adapter/collector contract needs distinct version and offline regressions before use.
 
+- **2026-12-01 D2 bounded review:** Owner D3.4-ADAPTER-D2 run 20261201_225120_5325054f at main b94a23f8aa40e8d41990c1055f99b2487d59163f, std1.6/LL3.26/registry1.52, DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED, error NONE, schema fixtures 4/4, Git sync and historical SHA PASS; 17 expected IDs, original 14 historical status running3/exited11. Four pinned reports matched: R1.1 PREFLIGHT matched2/Running coverage2; DIAG matched14/Status coverage14; INSPECT FIELDS matched14/Status coverage14; R1_D4 matched0 by scanner. All complete-state sets0, conflicts0. One additional candidate checked, no hits/skips/parse errors/truncation. Source Testing/Scripts/CJ_Historical_Adapter_D2_20261201_225120_c0af4842.py SHA256 ae6721d4b7ac72e40d37b7a1d60e6982cde8fe016347226834275532cebe55e6; report Testing/Runs/CJ_HISTORICAL_ADAPTER_D2_20261201_225120_5325054f/RESULTS.json SHA256 a364bb944f4688f235596f893d87d756a5787e9006bb7aaa91019695f7104579. No Docker/DB/F access; no operational approval. Local bytes not independently inspected. Scanner recognizes explicit full-ID rows and supported schemas only; same-document field coverage is not proof of a single observation. No complete sets found, no cross-report merge. Recommend ending bounded search, not exhaustive or an evidence waiver. 031 remains OPEN. D3 propose immutable historical identity/attributes, timestamped partial state with UNKNOWN, separate complete fresh read-only candidate, exact pre/post endpoint comparisons and strict source/helper/consumer checks. Owner approval required for new policy, actual capture and operational promotion separately. Historical network hash NOT_TESTED, 015/018 OPEN, V1_NO_GO.
+
+<a id="cj-ll-032"></a>
+### CJ-LL-032 — Assistant metadata precheck mistyped registry blob
+
+- First D2 evidence registration returned BLOCKED_CHANGED before any write. Expected registry blob string omitted a96 compared with actual db8ba86949811c7c9037fe6454296a6a96a67e34. Independent readback confirmed unchanged main b94a23f8aa40e8d41990c1055f99b2487d59163f and all three original document blobs; no remote conflict. Corrected exact expected blob after rereading and precondition matched on this retry. Preserve fail-closed guard; use exact retrieved SHA, not shortened/transcribed values. RESOLVED_SCOPED for precheck, actual updates independently verified separately. No local execution or runtime authorization.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -607,3 +616,4 @@
 | 2026-12-01 | 3.24 | Confirm owner-reported HTTPS .git suffix classification for 030; guarded R2 correction/retest pending, no runtime authorization. |
 | 2026-12-01 | 3.25 | Actual R2 checkpoint restoration 4/4 and Windows collector 30/30 PASS; 029/030 RESOLVED_SCOPED; historical report hash/shape observed, adapter/live capture pending. |
 | 2026-12-01 | 3.26 | Record D1 historical 14+3 identities PASS, new 031 historical state evidence and v1.0 contract gap; bounded evidence review pending. |
+| 2026-12-01 | 3.27 | D2 bounded evidence search 4/4 pins PASS, no complete state sets; 031 OPEN; record and correct assistant metadata precheck typo 032. |
