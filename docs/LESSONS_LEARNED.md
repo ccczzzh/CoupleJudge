@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.16  
+**Version:** 3.17  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -73,6 +73,8 @@
 | [CJ-LL-027](#cj-ll-027) | 2026-12-01 | FINAL ASSET GATE Docker read-only inspect failure | NOT_REPRODUCED — D1 read-only fields PASS; original cause unknown |
 
 | [CJ-LL-028](#cj-ll-028) | 2026-12-01 | Assistant illustrative status marker mistaken for PowerShell command | OPEN — instruction clarified; prevention pending verification |
+
+| [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Network validator local source paths absent | OPEN — delivery placement and local verification pending |
 
 ## 3. Detailed records / 详细记录
 
@@ -471,6 +473,13 @@
 - **Correction:** clarified it was a historical report field, not a command; provided separately labeled read-only history search, which returned NOT_FOUND / Error NONE. This does not prove the historical script is lost.
 - **Prevention:** explicitly label non-executable examples as text; distinguish copyable executable instructions, save exact future development/test source and version references before execution; no claim of independently validated preservation until actual evidence. Status OPEN for preventive workflow verification; no historical script replay required. 2026-12-01 owner approved v1.6; new synthetic candidate saved before execution and launcher evidence retained in isolated environment; local E-drive adoption and end-of-day traceability not yet verified.
 
+<a id="cj-ll-029"></a>
+### CJ-LL-029 — Network validator source files absent at expected local paths
+
+- **Observed (owner console):** D3.3 preparation; Git remote/main/local HEAD matched `f2af5246be526beb72e307c82dcebcd835e07e36` after fast-forward, tracked status initially clean. Get-FileHash -Algorithm SHA256 -LiteralPath for three registered files under Testing/Scripts/CJ_Network_Validator_v1.0 returned Resolve-Path PathNotFound / ItemNotFoundException. Numeric exit code not supplied. No Python execution shown. Local offline acceptance not executed; no live Docker or database action authorized.
+- **Diagnosis:** Candidate source was separately delivered in ZIP, not in main. Assistant independently reopened the delivered ZIP in its isolated environment: 16 entries, registered archive SHA256 870d8e4e82ceafdac3987be4a0eac564e0bfe1e744fcc4ff11de237d928c5ab9 matches; all three expected paths present. Whether local ZIP is downloaded, extracted or nested one level too deep is UNKNOWN, not a confirmed cause. Related file-acquisition prevention CJ-LL-019; distinct delivery-path issue.
+- **Correction plan:** verify the actual downloaded archive hash against registry, extract to designated E-drive project root without overwriting existing files or following unexpected links, preserve original archive, verify source paths and all three registered SHA256 values, and only then run the saved offline launcher. Reuse exact existing candidate, no new algorithm or pin; do not run the launcher until prerequisites pass. Local test and provenance/retest pending. Keep GitHub source checkpoint pending review. No Docker/DB/F access, no new baseline promotion. OPEN.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -552,3 +561,4 @@
 | 2026-12-01 | 3.14 | D2-PREP scoped source discovery found zero candidates; exact historical inline runner source required; no network pin promotion. |
 | 2026-12-01 | 3.15 | Record negative PSReadLine discovery under 015 and assistant instruction ambiguity 028; propose new offline-tested method subject to owner review. No runtime pin changes. |
 | 2026-12-01 | 3.16 | Record owner approval, v1.6 and actual synthetic CJ-NET-CANON-1 tests 30/30 twice; local offline verification and runtime review pending; no operational pin change. |
+| 2026-12-01 | 3.17 | Record CJ-LL-029 local candidate source PathNotFound; original ZIP layout/hash verified in isolation, local placement and retest pending. |
