@@ -42,6 +42,13 @@
 - 46个重复路径中6个有已保护内容的远程映射候选、40个仍 LOCAL_ONLY_PENDING；路径恢复尚未执行，不能计入实际恢复。12个此前暂缓的不同内容继续保留。
 - Baseline Registry v1.17（116 records）记录安全队列、重复映射及安全摘要的 owner-reported SHA256，Lessons Learned v3.3 不变。下一步先对20个 SOURCE_REVIEW 内容进行本地确认，明确同意分享后再作逐文件内容审核；可并行验证6个重复路径的隔离恢复。不得传输真实秘密、私人数据、未审核归档。另2683个其他原始候选待分类，日终交接仍 INCOMPLETE；原业务门禁与 A-R3-P2 离线准备限制不变。
 
+### Batch06 阶段性追加（2026-12-01）
+
+- Owner 实测：20个 SOURCE_REVIEW 候选原始 SHA256 20/20 PASS，审核 ZIP 字节验证 PASS。仅准备本地审核包，尚未批准分享或上传 GitHub。
+- 使用两份独立远端仓库的原始 Git blob，6个重复路径实际隔离恢复 SHA256 6/6 PASS_SCOPED；未重复上传源码。累计89份不同内容、95/237个原始路径实际验证可恢复；46个重复路径中剩余40个尚待恢复。已验证6项的恢复映射仍只在 E 盘，须审核后远端保存映射，未形成独立远程映射保护。
+- Baseline Registry v1.18（119 records）登记审核包、清单、重复恢复证据的 owner-reported SHA256；Lessons Learned v3.3 不变，无本地新报错。未执行历史脚本、修改原始文件或数据库、删除文件或访问 F 盘。
+- 下一步：本地确认20个源码候选无真实秘密或私人数据后分享可审核内容，逐文件审核再决定 checkpoint；6项恢复映射单独审核，仅允许非敏感路径、SHA256、branch/commit等恢复必需字段远端保存。其余70份安全候选及12份此前暂缓内容仍待处理，另2683个其他原始候选待分类。日终交接 INCOMPLETE；原业务门禁与 A-R3-P2 离线准备限制不变。
+
 ## 1. 当前状态与最短恢复路径
 
 **最近日终交接：[2026-11-30 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-30_EOD.md)。** 下次先核对main、最新准则/LL/registry、关机后Docker资源身份及待补日终保护事项；继续 **RESUME-04A.2-A-R3-P2** 离线runner准备，[A-R3方案](docs/BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md)已完成，实际执行另批。禁止创建/启动/删除、源卷读写、安装/拉取。
