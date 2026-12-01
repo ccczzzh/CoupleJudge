@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-12-01（Europe/London），Batch16两个嵌套仓库结构诊断；冻结2962条目，2263远端实际恢复、697同盘实际恢复、2嵌套目录待字节快照恢复；2247远端索引。CJ-STD-001 v1.5、LL v3.8、Registry v1.37；DAILY_CLOSEOUT INCOMPLETE。A-R3-P2离线准备，执行未授权。
+更新：2026-12-01（Europe/London），Batch17冻结资产2962/2962指定范围字节恢复完成（2263远端、697同盘普通文件、2同盘嵌套目录），最终排除范围及日终签核待验；2247远端索引，16敏感映射本地。CJ-STD-001 v1.5、LL v3.8、Registry v1.38；A-R3-P2离线准备，数据库恢复未执行，V1_NO_GO。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -188,6 +188,13 @@
 - Owner 实测2/2嵌套目录结构诊断 PASS_SCOPED，均为本地 .git 目录，分别465/637个普通文件、199/337个目录、6694837/7413659 bytes；合计1102文件、536目录、14108496 bytes。报告范围内无重解析点、数据库类文件、外部 Git 引用标记及其他阻断项；E盘容量足够两份副本。无新报错、嵌套 Git 命令、外部引用跟随、上传、原件修改、数据库操作或 F 盘访问。
 - Baseline Registry v1.37（172 records）登记三份 owner-reported SHA256，LL v3.8 不变。Batch17 允许仅对固定清单两个目录进行 E 盘本地逐文件原始字节快照及独立目录恢复，保留 .git 和空目录；复核精确树结构、文件大小、SHA256、重解析点与外部引用边界。禁止执行嵌套 Git/项目代码、上传私密内容或复制活跃数据库。不宣称 Git 对象语义、外部依赖、ACL 或跨物理盘灾难恢复通过。
 - 冻结普通文件2960/2960恢复通过，两个目录内容恢复尚未实测；日终3/4项待最终处置和验收。数据库恢复另按原门禁；V1_NO_GO、A-R3-P2 执行未授权保持不变。
+
+### Batch17 嵌套仓库字节恢复（2026-12-01）
+
+- Owner 实测2/2嵌套目录完整字节快照及隔离恢复，1102/1102文件、536/536目录、14108496 bytes、Git元数据字节一致 PASS_SCOPED。未执行嵌套 Git、跟随外部引用、上传、修改原件、删除、访问 F 盘或修改数据库；Git语义、ACL、运行功能与独立物理磁盘灾难恢复未验收。LL v3.8 无新报错；Baseline Registry v1.38（176 records）登记四份 owner-reported SHA256。
+- 冻结库存2962/2962条目已实现指定范围实际字节恢复（2263远端源恢复、697同E盘普通文件、2同E盘嵌套目录）；2247条具远端独立索引/直接路径，16条已实测的敏感路径映射仍本地；18份冻结后登记审核证据另已通过同盘恢复。八个独立非累计 checkpoint 共199代表文件、四个恢复索引保留。100%仅冻结字节恢复覆盖，不代表全部内容允许上传、完整项目、Git对象语义或数据库恢复。
+- 下一步 FINAL ASSET GATE：按固定登记指纹核对八分支/四索引、冻结清单及 Batch12/14/15/17覆盖，确认新增项、明确非批准内容作为本地保留排除范围（不声称已全面审查为安全），生成最终日终验收证据。§7.2 数据库一致性备份/隔离恢复是在相关风险操作前的独立门禁，不以文件恢复替代；按11-30交接仅允许本机 Docker 只读资源身份/状态诊断，禁止启动、创建、删除、安装/拉取、源卷内容读写或自动提升运行基线。若执行环境不可用或存在差异则报告，不强行操作。实际数据库恢复尚未执行；原 A-R3-P2 离线准备门禁及 V1_NO_GO 保持。
+- 今日资产验收尚待最终排除范围与最终证据签核，历史 INCOMPLETE 交接保留；在最终日终签核前不追溯改为 COMPLETE。现行 E盘+GitHub 规范不要求将敏感资产上传，也不保证本地保留资产抵御 E盘损坏。
 
 ## 1. 当前状态与最短恢复路径
 
