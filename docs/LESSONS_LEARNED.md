@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.1  
+**Version:** 3.2  
 **Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -64,6 +64,7 @@
 | [CJ-LL-021](#cj-ll-021) | 2026-11-30 | D4-R3登记库镜像状态与读取合同不一致 | RESOLVED_SCOPED |
 | [CJ-LL-022](#cj-ll-022) | 2026-12-01 | Git inventory long-path warnings and dependency noise | RESOLVED_SCOPED |
 | [CJ-LL-023](#cj-ll-023) | 2026-12-01 | Relative .NET file path resolution failure | RESOLVED_SCOPED |
+| [CJ-LL-024](#cj-ll-024) | 2026-12-01 | Batch01 remote archive restore SHA256 mismatch | OPEN |
 
 ## 3. Detailed records / 详细记录
 
@@ -378,6 +379,17 @@
 - 2026-12-01 R2 owner-reported retest (main a40a0fb399cb487c6fb2a245b9bc2d3abfb912cc): absolute Git info/exclude path validated, 16 rules added and read back, exclusion configuration PASS; subsequent inventory exit 0 and stderr 0 lines. Original failure retained.
 - Current status: RESOLVED_SCOPED for the tested local exclusion operation. Use validated absolute filesystem paths in future; no claim of general filesystem or application acceptance.
 
+<a id="cj-ll-024"></a>
+### CJ-LL-024 — Batch01 remote archive restore SHA256 mismatch
+
+- Date: 2026-12-01. Stage: independent E-drive remote source recovery, Batch01.
+- Observed (owner-reported): main/registry 1.11 sync, remote checkpoint and independent fetch PASS; checkpoint 2edc97f2e67f81e860badcdb8ac08a7777a40086; git archive ZIP extraction produced 5 files but 0/5 SHA256 matched; Overall STOPPED, Restore verification failed.
+- Evidence: Batch01_20261201_175155_4eb64bf2/RESTORE_VERIFICATION.csv, SHA256 3a9dc8056bfeae3f1a0867b54ef98f5c352d71866f9a0909c70011bebbf368b0.
+- Impact: source recovery NOT PASSED; uploaded checkpoint retained. No basis to claim repository corruption or a complete project restore.
+- Suspected cause: archive/working-tree line-ending or other byte transformation; not established. Prior staged raw blob comparison passed per owner report. Compare exact remote Git blob bytes against approved hashes, compare failed output including line endings, and inspect attributes/configuration if needed.
+- Proposed correction: binary-safe Git cat-file blob extraction from independently fetched commit, new isolated output directory, verify exact SHA256 and size before writing and read back; retain first failed run. Do not rewrite checkpoint, change global Git configuration, run restored scripts or touch databases.
+- Status: OPEN; diagnostic and actual retest not yet executed.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -444,3 +456,4 @@
 | 2026-12-01 | 2.9 | Record CJ-LL-022 Git inventory warnings; retest pending. |
 | 2026-12-01 | 3.0 | Record CJ-LL-023 and prepare absolute-path fix. |
 | 2026-12-01 | 3.1 | Record owner-reported R2 scoped retest for CJ-LL-022/023; both RESOLVED_SCOPED, asset content review pending. |
+| 2026-12-01 | 3.2 | Record CJ-LL-024 Batch01 restore 0/5 SHA256 failure; diagnosis pending. |
