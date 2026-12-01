@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.36",
+  "version": "1.37",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,13 +30,13 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 137,
+    "distinct_64_hex_values": 140,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 19,
+      "REPORT_SHA256": 20,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 46,
+      "MANIFEST_SHA256": 48,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 10,
       "CONTAINER_ID": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 9,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 117,
-    "total_records": 169,
+    "file_sha256_count": 120,
+    "total_records": 172,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2463,6 +2463,33 @@
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH16_NESTED_DIAGNOSTIC": {
+      "type": "MANIFEST_SHA256",
+      "value": "57e8d2b66ccc40560954b03866f4bf88b481698347cf340777ba2f3658ab2e77",
+      "object": "CoupleJudge_Recovery_Verification/Batch16_Nested_Diagnostic_20261201_194826_e67046ad/NESTED_DIAGNOSTIC.csv",
+      "note": "Owner reports 2/2 nested structure candidates, both .git directories; 465/637 regular files, 199/337 directories, 6694837/7413659 bytes. No reported reparse, database-like file or external marker blockers in scanned scope. Contents and Git functionality not verified.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH16_NESTED_INVENTORY": {
+      "type": "MANIFEST_SHA256",
+      "value": "2a46fbf2426f1f748c1992807ec933a13187c01a3b79e936f2b1e3dd21aa5549",
+      "object": "CoupleJudge_Recovery_Verification/Batch16_Nested_Diagnostic_20261201_194826_e67046ad/NESTED_INVENTORY.csv",
+      "note": "Owner-reported metadata inventory of 1102 regular files and 536 directories; 14108496 bytes. No SHA256 content verification in Batch16. Local-only sensitive repository paths and Git metadata; no upload approval.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH16_SAFE_SUMMARY": {
+      "type": "REPORT_SHA256",
+      "value": "b6a51009816e224002973faddf686d595180ebe2b533fa7cac76d0bbf56ec950",
+      "object": "CoupleJudge_Recovery_Verification/Batch16_Nested_Diagnostic_20261201_194826_e67046ad/SAFE_SUMMARY.json",
+      "note": "Owner reports sufficient E space (97280430080 free bytes), two structural candidates, no Git pointer followed or nested Git execution, no uploads/DB changes/F access. Snapshot/restore not yet performed.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
     }
   },
   "network_baseline": {
@@ -2825,6 +2852,13 @@
       "change": "Register Batch15 local retention and isolated byte recovery evidence (169 records). 697 frozen ordinary files and 18 new evidence files verified in same-E-drive snapshots/restores; two nested directories remain uninspected; no database recovery or independent disk protection. Runtime pins unchanged.",
       "prior_registry_blob": "15e423819bdfede63a0b73472536685df4914ddb",
       "prior_main_commit": "6d6d400f428f5e1210c16066c385c33d10b7663d"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.37",
+      "change": "Register Batch16 nested repository structural diagnostics (172 records); two candidates, 1102 regular files, 536 directories, 14108496 bytes, local snapshot and isolated byte restore pending. Runtime pins unchanged.",
+      "prior_registry_blob": "a8a19b083e4389539a6829bf8a1b53f2521c123d",
+      "prior_main_commit": "566f6b1053d59d63d5ec186b61c211da2152bced"
     }
   ],
   "diagnostic_image_inventory": {
