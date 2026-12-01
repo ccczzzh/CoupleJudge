@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.16",
+  "version": "1.17",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,13 +30,13 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 95,
+    "distinct_64_hex_values": 98,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 11,
+      "REPORT_SHA256": 12,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 15,
+      "MANIFEST_SHA256": 17,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 6,
       "CONTAINER_ID": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 5,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 74,
-    "total_records": 113,
+    "file_sha256_count": 77,
+    "total_records": 116,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -1959,6 +1959,33 @@
       "note": "28/28 source/document files restored from independent remote fetch; no historical script execution, DB changes or F-drive access reported. Not full project/database recovery.",
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH05_SECURITY_QUEUE": {
+      "type": "MANIFEST_SHA256",
+      "value": "0c86b231bf4cb716ccfd3b778631fa87801453908d4bc7204a1e2a7c2a5cbd4d",
+      "object": "Documentation/Archive/Batch05_Security_20261201_181701_5c6300ba/SECURITY_REVIEW_QUEUE.csv",
+      "note": "Owner reports 128 flagged paths, 90 distinct contents: 20 SOURCE_REVIEW, 39 ENVIRONMENT_REVIEW, 23 SENSITIVE_VALUE_REVIEW, 4 DATA_REVIEW, 3 ARCHIVE_HOLD, 1 LARGE_FILE_HOLD. Regex triage only, not content approval. Keep detailed queue local.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH05_DUPLICATE_MAP": {
+      "type": "MANIFEST_SHA256",
+      "value": "373e07d44bdea83ed634bf74799b633d6193e17e797c931e0a0f2c9c81a44902",
+      "object": "Documentation/Archive/Batch05_Security_20261201_181701_5c6300ba/DUPLICATE_RECOVERY_MAP.csv",
+      "note": "46 duplicate paths, six remote content mapping candidates and 40 local-only pending. Actual path restore not performed. Keep detailed map local until separately reviewed.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_BATCH05_SAFE_SUMMARY": {
+      "type": "REPORT_SHA256",
+      "value": "2964a2211fc79b4a1ed17189c9b19e559ac4fa203c2ed2156b9d0225691a4b55",
+      "object": "Documentation/Archive/Batch05_Security_20261201_181701_5c6300ba/SAFE_SUMMARY.json",
+      "note": "Owner-reported scan: five synthetic checks PASS, all 237 local asset hashes PASS, 191 unique contents, 89 protected unique contents, four checkpoint branch heads PASS, zero approved uploads. Not a backup or security acceptance.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
     }
   },
   "network_baseline": {
@@ -2181,6 +2208,13 @@
       "change": "Register Batch04 branch/commit, review manifest/package, reconciliation and restore manifest (113 records). Owner-reported 28/28 binary recovery PASS_SCOPED, eight held; cumulative 89 assets across four independent branches. Runtime pins unchanged.",
       "prior_registry_blob": "4d78b2b673470d53f5bf759061b26f7d14104c21",
       "prior_main_commit": "8646fb708da6756b990a72f5a8aac54ce601df9a"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.17",
+      "change": "Register Batch05 local security triage queue, duplicate mapping candidates and summary (116 records). Owner reports 237/237 local hash verification and four checkpoint heads PASS; no new source upload or restore. Runtime pins unchanged.",
+      "prior_registry_blob": "88d437153d811d010b63e2319abe9a4150761334",
+      "prior_main_commit": "a3955c661d3afa73f7a7e21fe6fac99ea3a821e1"
     }
   ],
   "diagnostic_image_inventory": {
