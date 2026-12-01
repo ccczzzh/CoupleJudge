@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.21",
+  "version": "1.22",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,29 +30,29 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 106,
+    "distinct_64_hex_values": 107,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
       "REPORT_SHA256": 13,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 22,
+      "MANIFEST_SHA256": 23,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 8,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 13,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 7,
+      "GIT_COMMIT": 8,
       "GIT_TREE": 1,
       "GIT_BLOB": 2,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
-      "GIT_BRANCH": 6,
+      "GIT_BRANCH": 7,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 85,
-    "total_records": 127,
+    "file_sha256_count": 86,
+    "total_records": 130,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -2085,6 +2085,33 @@
       "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected"
+    },
+    "ASSET_CHECKPOINT_20261201_BATCH07_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "c0dadd631e0740e3179876c597bc4dd1bdee0d76",
+      "object": "Batch07 source checkpoint commit",
+      "verification": "GITHUB_BRANCH_HEAD_AND_3_ADDED_PATHS_VERIFIED",
+      "note": "One commit adding three reviewed historical Python files; owner reports 3/3 independent binary-safe recovery PASS_SCOPED. No execution or database acceptance.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_20261201_BATCH07_BRANCH": {
+      "type": "GIT_BRANCH",
+      "value": "checkpoint/2026-12-01-assets-batch07",
+      "object": "Batch07 independent source checkpoint",
+      "verification": "GITHUB_BRANCH_HEAD_VERIFIED",
+      "note": "Noncumulative; retain Batch01–04 and Batch06 independently.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
+    },
+    "ASSET_CHECKPOINT_BATCH07_RESTORE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "c5d73b93e316021ffacd066ab3bc28ffeb58d90bf3d1ff61ed0c04e8e18c71e5",
+      "object": "CoupleJudge_Recovery_Verification/Batch07_20261201_183802_bea365b5/RESTORE_VERIFICATION.csv",
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently inspected",
+      "note": "3/3 raw-byte restoration; cumulative 108 distinct contents and 114 verified original paths including six duplicate mappings. One Batch07 source held. Not full project/database recovery.",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "source_refs": []
     }
   },
   "network_baseline": {
@@ -2342,6 +2369,13 @@
       "change": "Register Batch07 local environment/data triage report, safe summary and source review manifest/package (127 records). Owner reports 43/43 hashes and 6/6 synthetic tests PASS; no new source upload or restore. Runtime pins unchanged.",
       "prior_registry_blob": "05a507812b66bddaac47120aadcfeaf79bd4a4f6",
       "prior_main_commit": "f7ad1060dc611efa1990d45076b2d236a294dcaf"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.22",
+      "change": "Register Batch07 independent source checkpoint and restore manifest (130 records). Owner-reported 3/3 restore, 108 distinct contents and 114 verified original paths. Retry after CJ-LL-025 registration; runtime pins unchanged.",
+      "prior_registry_blob": "7aff9eba09b8958b5e49f25de72b6365df0daf4c",
+      "prior_main_commit": "504a10113ab02ef09081800ee12b67f81d10049a"
     }
   ],
   "diagnostic_image_inventory": {
