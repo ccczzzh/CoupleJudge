@@ -49,6 +49,12 @@
 - Baseline Registry v1.18（119 records）登记审核包、清单、重复恢复证据的 owner-reported SHA256；Lessons Learned v3.3 不变，无本地新报错。未执行历史脚本、修改原始文件或数据库、删除文件或访问 F 盘。
 - 下一步：本地确认20个源码候选无真实秘密或私人数据后分享可审核内容，逐文件审核再决定 checkpoint；6项恢复映射单独审核，仅允许非敏感路径、SHA256、branch/commit等恢复必需字段远端保存。其余70份安全候选及12份此前暂缓内容仍待处理，另2683个其他原始候选待分类。日终交接 INCOMPLETE；原业务门禁与 A-R3-P2 离线准备限制不变。
 
+### Batch06 审核及远端映射补充（2026-12-01）
+
+- 本次实际读取 owner 上传的 BATCH06_REVIEW.zip 及 DUPLICATE_RESTORE_VERIFICATION.csv，核对两附件与内嵌清单 SHA256；20/20 文件大小、SHA256、Python AST 解析通过。静态检查及上下文审核发现 B05-015、019、038、048 包含历史业务请求关联哈希，四项暂缓原样上传；其余16项批准私有仓库历史源码存档，不授权执行。静态审核有漏报可能，原始文件保留。
+- 六条非敏感重复路径映射已保存 [远端恢复索引](docs/recovery/DUPLICATE_RECOVERY_MAP_2026-12-01_BATCH06.json)，GitHub 回读内容一致，canonical 分支 Batch02/03 的 head 已独立核实。实际恢复结果仍来自 owner 本地实测。89份不同内容、95/237个原始路径；16项新增源码 checkpoint 和独立恢复尚待执行。
+- Baseline Registry v1.19（120 records），Lessons Learned v3.3 不变。下一步同步 main 后按已审核清单和原始字节进行16项隔离 checkpoint 与恢复；不得上传其余4项、原始 ZIP 或真实敏感数据。整体日终交接及业务门禁仍 INCOMPLETE/V1_NO_GO。
+
 ## 1. 当前状态与最短恢复路径
 
 **最近日终交接：[2026-11-30 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-30_EOD.md)。** 下次先核对main、最新准则/LL/registry、关机后Docker资源身份及待补日终保护事项；继续 **RESUME-04A.2-A-R3-P2** 离线runner准备，[A-R3方案](docs/BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md)已完成，实际执行另批。禁止创建/启动/删除、源卷读写、安装/拉取。
