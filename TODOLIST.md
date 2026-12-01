@@ -136,6 +136,13 @@
 - 下一步：核对本地清单与固定审核包、38份代表文件及113个成员的 SHA256；独立 checkpoint/2026-12-01-assets-batch12 仅添加38份代表文件，精确暂存范围，远端独立 fetch/raw blob 隔离恢复113条路径并复核；其余75条重复路径映射先本地保留待审核。不可据此运行历史测试或合并 main。现有2071实际恢复、2055远端索引及891待处置数量在实测前不变。
 - Baseline Registry v1.30（150 records）已包含审核包指纹，Lessons Learned v3.8 不变；日终交接 INCOMPLETE，业务门禁及 A-R3-P2 离线准备限制不变。
 
+### Batch12 源码存档验收（2026-12-01）
+
+- Owner 实测38/38批准源码原始字节、113/113原始路径、隔离暂存、独立 fetch、38/38远端源码及113/113实际隔离恢复全部 PASS_SCOPED。GitHub 独立核实 [Batch12 checkpoint](https://github.com/ccczzzh/CoupleJudge/tree/checkpoint/2026-12-01-assets-batch12) head 435195a06beef949f7eeb180fc474d1bf504c182，相对批准 main 仅新增38个文件。保留此前六个非累计 checkpoint 分支。
+- Baseline Registry v1.31（153 records）登记 branch、commit 和 owner-reported 恢复清单 SHA256；Lessons Learned v3.8 不变。未上传审核 ZIP 或暂缓源码、修改 main 源码或原件、执行历史脚本、删除文件、修改数据库或访问 F 盘。实际恢复结果依据 owner 本地实测。
+- 冻结2962条目中累计2184路径实际验证恢复（73.73%），2093路径具远端索引或直接源路径（70.66%）；75条本轮重复路径映射待审核，16条此前敏感名称映射继续本地暂缓，778条目待处置。下一步审核75条映射的实际内容再决定远端保存；403份文档证据仍待审核，其他暂缓项保留，不自动批准上传或删除。
+- 日终交接仍 INCOMPLETE，可明确记录未完成事项后正常结束工作；V1_NO_GO、业务门禁、A-R3-P2 离线准备限制不变。
+
 ## 1. 当前状态与最短恢复路径
 
 **最近日终交接：[2026-11-30 EOD Handover](docs/BTWN_V1_0_Daily_Handover_2026-11-30_EOD.md)。** 下次先核对main、最新准则/LL/registry、关机后Docker资源身份及待补日终保护事项；继续 **RESUME-04A.2-A-R3-P2** 离线runner准备，[A-R3方案](docs/BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md)已完成，实际执行另批。禁止创建/启动/删除、源卷读写、安装/拉取。
