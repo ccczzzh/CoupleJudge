@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-12-01（Europe/London），冻结资产2962/2962指定范围字节恢复，最终综合 R1 inspect 失败；D1 九项只读查询通过，源 exited、活动消费者0，原原因未知。CJ-STD-001 v1.5、LL v3.10、Registry v1.39；R2 文件最终验收待执行；数据库恢复未执行，V1_NO_GO。
+更新：2026-12-01（Europe/London），FINAL ASSET GATE R2 PASS_SCOPED，冻结资产2962/2962恢复证据通过；四项日终资产验收PASS，DAILY_CLOSEOUT COMPLETE（限定范围），最终本地同步待验。CJ-STD-001 v1.5、LL v3.11、Registry v1.40；数据库恢复未执行，A-R3-P2离线准备，V1_NO_GO。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -203,9 +203,16 @@
 - 后续 R2 仅独立文件资产最终验收：全面核对既有恢复证据、清单、远端分支/索引、当前未跟踪范围及本地保留排除理由，另引用已登记 D1 观察，不重新执行 Docker。不得将原 R1 失败改成 PASS，不自动接受未审核内容为远程上传候选。R2 实测及最终日终签核待完成。
 - 数据库一致性、独立实际恢复及历史运行风险未关闭，任何风险操作前仍适用原恢复门禁；现有数据库只读观察不证明持久卷内容或数据库可用性。A-R3-P2 离线准备及 V1_NO_GO 不变。
 
+### 2026-12-01 最终日终签核（FINAL ASSET GATE R2）
+
+- Owner 实测 R2 PASS_SCOPED：8/8 checkpoint、4/4恢复索引、10/10历史远端恢复清单指纹与行数、2263远端恢复路径证据、697普通文件同盘恢复、2嵌套目录同盘恢复、18新增审核证据、2962/2962冻结条目对账及恢复证据、未知新增项0。2247远端索引/直接路径；16敏感映射仅本地。R2 核对既有证据，不重新执行全部恢复；D1元数据证据通过但无实时Docker复查。未批准及未充分审阅内容明确排除于远端上传，按Batch15/17本地保留，历史源码仅存档。
+- GitHub 再次独立核实8分支及4索引一致，199代表文件；LL v3.11 登记R2实际复测，027原inspect原因未知/NOT_REPRODUCED，工作流纠正限定通过；Registry v1.40（178 records）登记最终报告SHA256（owner-reported）。无新增错误、Docker命令、数据库变化、资产上传、删除或F盘访问报告。
+- [12-01 FINAL Daily Handover](docs/BTWN_V1_0_Daily_Handover_2026-12-01_FINAL.md) 已创建并精确回读；保留阶段性交接及历史日终状态。四项日终资产验收均PASS（第3批准存档范围、第4冻结资产字节范围）；DAILY_CLOSEOUT=COMPLETE，最终文档本地同步仍待owner实测。不得把日终完成解释为独立物理盘灾难恢复、嵌套Git语义、完整项目运行或数据库恢复通过。
+- 下一次只需增量资产验收，不重复整套冻结库存恢复。业务恢复返回 A-R3-P2 离线准备，先按E盘+GitHub政策修订旧A-R3方案F盘安排；Docker资源基线及全部原有门禁须重新核对。数据库一致性备份和独立恢复尚未执行，相关风险操作之前必须完成，不授权原库启动/源卷读写/容器创建删除/安装拉取；V1_NO_GO及其他历史P0风险不变。开发百分比不因资产保护上调。
+
 ## 1. 当前状态与最短恢复路径
 
-**最近阶段性交接：[2026-12-01 Daily Handover](docs/BTWN_V1_0_Daily_Handover_2026-12-01_EOD.md)。** 前一日历史交接：[2026-11-30 EOD](docs/BTWN_V1_0_Daily_Handover_2026-11-30_EOD.md)。 下次先核对main、最新准则/LL/registry、关机后Docker资源身份及待补日终保护事项；继续 **RESUME-04A.2-A-R3-P2** 离线runner准备，[A-R3方案](docs/BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md)已完成，实际执行另批。禁止创建/启动/删除、源卷读写、安装/拉取。
+**最近最终日终交接：[2026-12-01 FINAL Handover](docs/BTWN_V1_0_Daily_Handover_2026-12-01_FINAL.md)。** 当日阶段性交接及历史：[12-01 EOD](docs/BTWN_V1_0_Daily_Handover_2026-12-01_EOD.md)、[11-30 EOD](docs/BTWN_V1_0_Daily_Handover_2026-11-30_EOD.md)。 下次先核对main、最新准则/LL/registry、Docker资源身份及尚未解决的数据库保护风险；只做新增资产增量验收；继续 **RESUME-04A.2-A-R3-P2** 离线runner准备，[A-R3方案](docs/BTWN_Recovery_R1_Cold_TAR_Acceptance_Plan_v1.0.md)已完成，实际执行另批。禁止创建/启动/删除、源卷读写、安装/拉取。
 
 | 指标 | 截止状态 |
 |---|---|
