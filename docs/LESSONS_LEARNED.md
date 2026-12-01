@@ -2,8 +2,8 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 2.8  
-**Created / updated:** 2026-11-30 (Europe/London)  
+**Version:** 2.9  
+**Created / updated:** 2026-12-01 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
 
@@ -62,6 +62,8 @@
 | [CJ-LL-019](#cj-ll-019) | 2026-11-30 | D4 本地基线登记库文件缺失 | RESOLVED_SCOPED |
 | [CJ-LL-020](#cj-ll-020) | 2026-11-30 | D4-D1 MOUNTS_SAFE 挂载检查失败 | RESOLVED_SCOPED |
 | [CJ-LL-021](#cj-ll-021) | 2026-11-30 | D4-R3登记库镜像状态与读取合同不一致 | RESOLVED_SCOPED |
+
+| [CJ-LL-022](#cj-ll-022) | 2026-12-01 | Git inventory long-path warnings and dependency noise | OPEN |
 
 ## 3. Detailed records / 详细记录
 
@@ -348,6 +350,18 @@
 
 - **2026-11-30 D4-R3-R2 actual retest:** 20261130_224406_4b708434, V1.7 pinned registry integrity PASS, all 21 records PASS including both historical image records, six contract fixtures PASS (valid, missing, wrong type, status, length, hex), exact five-image comparison PASS before and after; 10 mount and 8 network fixtures also PASS. RA-066 project-scoped runtime evidence PASS, independent generic acceptance pending. No new contract error; original V1.6 failure retained. Initial Git lookup128 followed by verified fetch is expected. **Current status:** RESOLVED_SCOPED.
 
+### CJ-LL-022 - Git inventory long-path warnings
+
+- Date: 2026-12-01.
+- Evidence: owner-reported local Git inventory at dc759884.
+- Observed: four Filename too long warnings inside nested node_modules paths.
+- Inventory: 147294 discovered files, including 144374 dependency/cache candidates and 2920 other candidates.
+- Impact: inventory completeness not established despite script PASS.
+- Suspected cause: Windows/Git long-path handling and missing dependency exclusion rules.
+- Proposed mitigation: scoped local Git exclusions and long-path-enabled rescan.
+- Prevention: capture stderr and exit codes separately; do not treat exit zero as proof of complete enumeration.
+- Status: OPEN. Content review and actual retest remain pending.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -411,3 +425,4 @@
 | 2026-11-30 | 2.6 | 新增CJ-LL-021，V1.6两镜像状态遗漏；V1.7限定纠正，21项静态合同通过，实际重试待执行。 |
 | 2026-11-30 | 2.7 | D4-R3-R2核心能力16/16、登记合同21/21实测通过，017/021限定解决；第三次bridge替换符合条件待owner审核，015/018保持OPEN。 |
 | 2026-11-30 | 2.8 | owner接受D4限定结果及第四代bridge基线，V1.9；A-R3正式TAR验收方案准备，不授权实施，015/018继续OPEN。 |
+| 2026-12-01 | 2.9 | Record CJ-LL-022 Git inventory warnings; retest pending. |
