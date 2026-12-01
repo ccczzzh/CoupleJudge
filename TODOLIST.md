@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-12-01（Europe/London），Batch12远端索引闭环；冻结2962条目，2184路径实际恢复、2168远端索引、16本地敏感映射、778待处置。CJ-STD-001 v1.5、LL v3.8、Registry v1.32；阶段性交接 DAILY_CLOSEOUT INCOMPLETE，最终本地同步待验。A-R3-P2离线准备，执行未授权。
+更新：2026-12-01（Europe/London），Batch13剩余资产集中预审；冻结2962条目，2184路径实际恢复、2168远端索引、16本地敏感映射、778待处置；另12条新增项待核对。CJ-STD-001 v1.5、LL v3.8、Registry v1.33；DAILY_CLOSEOUT INCOMPLETE，owner 要求继续两项 PENDING。A-R3-P2离线准备，执行未授权。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -148,6 +148,13 @@
 - 已实际读取上传的113条恢复 CSV，SHA256 与登记库一致；38条直接路径及75条重复映射的大小/指纹/源修订一致，75条映射指向19个远端源文件。GitHub 独立核实 Batch12 checkpoint head 及38个新增路径；未发现额外需要排除的私人路径字段。生成 [Batch12 远端索引](docs/recovery/DUPLICATE_RECOVERY_MAP_2026-12-01_BATCH12.json)，发布前 Git blob 与独立从附件生成的索引完全一致，发布后精确回读75条记录通过。
 - Baseline Registry v1.32（154 records），Lessons Learned v3.8 不变。冻结2962条目中2184路径实际恢复验证（73.73%）、2168远端索引或直接源路径（73.19%）；16条早期敏感映射仅本地，778条目待处置。七个独立 checkpoint 共146代表文件，不能仅保留最后一分支。无新增业务代码合并、数据库操作或 F 盘访问。
 - [2026-12-01 Daily Handover](docs/BTWN_V1_0_Daily_Handover_2026-12-01_EOD.md) 已提交并精确回读。四项日终记录：TODO/LL/registry、交接文档限定 PASS；源码整体审核与资产/数据库恢复 PENDING，DAILY_CLOSEOUT=INCOMPLETE。当前记录为阶段性交接，owner 是否结束当日工作未确认；若继续需追加记录。最终本地同步待 owner 实测。下一次先核验基线与待保护资产，优先403份文档证据；原业务门禁及 A-R3-P2 离线准备限制不变，未授权 Docker 或数据库操作。
+
+### Batch13 剩余资产集中预审（2026-12-01）
+
+- Owner 明确要求继续完成四项日终验收中的两项 PENDING，不以阶段性交接结束工作。Owner 实测778/778剩余冻结条目对账、691/691 SHA256 复核、7/7 checkpoint head、审核 ZIP 完整性通过；555份不同内容中226份/259路径进入实际内容审核，329份/432路径本地暂缓，87条目仅元数据登记（含2个不遍历的嵌套仓库）。未新增报错、上传、恢复、删除、执行历史脚本、修改原件/数据库或访问 F 盘。
+- 新发现12个冻结库存之后新增条目（截至 Batch13 报告生成前），须单独核对；不得推定全部为审核报告或遗漏后续新增内容。Baseline Registry v1.33（160 records）登记六份 owner-reported SHA256，其中 metadata hold 与 Batch11 指纹相同；Lessons Learned v3.8 不变。
+- 下一步：owner 本地确认226份候选无私人信息后提供审核包作实际内容审核；仅批准内容可进入独立 checkpoint、原始字节复核、实际隔离恢复和映射保存。432条暂缓路径与87条仅元数据条目需明确排除/保留理由及本地验收，另16条既有敏感映射仍本地。12条新增项与后续报告集中对账。不得把预筛结果视为最终批准或内容恢复证明。
+- 当前冻结2962条目中2184条实际恢复、2168条远端索引、778条待处置，均未改变。日终仍 INCOMPLETE；前一阶段性交接保留，最终验收后另作补充；数据库保护和独立恢复须单独遵守已有授权及风险门禁，V1_NO_GO 和 A-R3-P2 未授权执行状态不变。
 
 ## 1. 当前状态与最短恢复路径
 
