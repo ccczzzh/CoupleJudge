@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-12-01（Europe/London），Batch17冻结资产2962/2962指定范围字节恢复完成（2263远端、697同盘普通文件、2同盘嵌套目录），最终排除范围及日终签核待验；2247远端索引，16敏感映射本地。CJ-STD-001 v1.5、LL v3.8、Registry v1.38；A-R3-P2离线准备，数据库恢复未执行，V1_NO_GO。
+更新：2026-12-01（Europe/London），冻结资产2962/2962指定范围字节恢复，最终综合 R1 inspect 失败；D1 九项只读查询通过，源 exited、活动消费者0，原原因未知。CJ-STD-001 v1.5、LL v3.10、Registry v1.39；R2 文件最终验收待执行；数据库恢复未执行，V1_NO_GO。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -195,6 +195,13 @@
 - 冻结库存2962/2962条目已实现指定范围实际字节恢复（2263远端源恢复、697同E盘普通文件、2同E盘嵌套目录）；2247条具远端独立索引/直接路径，16条已实测的敏感路径映射仍本地；18份冻结后登记审核证据另已通过同盘恢复。八个独立非累计 checkpoint 共199代表文件、四个恢复索引保留。100%仅冻结字节恢复覆盖，不代表全部内容允许上传、完整项目、Git对象语义或数据库恢复。
 - 下一步 FINAL ASSET GATE：按固定登记指纹核对八分支/四索引、冻结清单及 Batch12/14/15/17覆盖，确认新增项、明确非批准内容作为本地保留排除范围（不声称已全面审查为安全），生成最终日终验收证据。§7.2 数据库一致性备份/隔离恢复是在相关风险操作前的独立门禁，不以文件恢复替代；按11-30交接仅允许本机 Docker 只读资源身份/状态诊断，禁止启动、创建、删除、安装/拉取、源卷内容读写或自动提升运行基线。若执行环境不可用或存在差异则报告，不强行操作。实际数据库恢复尚未执行；原 A-R3-P2 离线准备门禁及 V1_NO_GO 保持。
 - 今日资产验收尚待最终排除范围与最终证据签核，历史 INCOMPLETE 交接保留；在最终日终签核前不追溯改为 COMPLETE。现行 E盘+GitHub 规范不要求将敏感资产上传，也不保证本地保留资产抵御 E盘损坏。
+
+### FINAL ASSET GATE R1 失败及 D1 诊断（2026-12-01）
+
+- R1 owner 实测：前四阶段完成，第五 DATABASE_METADATA_GATE 报 RuntimeError: Docker read-only query failed: inspect，Overall STOPPED；未产生最终验收报告。即时登记 CJ-LL-027 于 LL v3.9，并独立回读。原 wrapper 未保留精确调用、退出码及 stderr，原始根因未知。
+- D1 owner 实测9/9单项只读查询 exit0；源容器及镜像身份、卷绑定及卷元数据通过，源 exited、活动消费者0。该时点 metadata gate SOURCE_STOPPED_NO_ACTIVE_CONSUMER；未读源卷内容、未修改 Docker/DB、未访问 F。原复合命令未完全同样重跑；CJ-LL-027 NOT_REPRODUCED（原因未明），LL v3.10；Registry v1.39（177 records）登记 D1 报告 owner-reported SHA256。
+- 后续 R2 仅独立文件资产最终验收：全面核对既有恢复证据、清单、远端分支/索引、当前未跟踪范围及本地保留排除理由，另引用已登记 D1 观察，不重新执行 Docker。不得将原 R1 失败改成 PASS，不自动接受未审核内容为远程上传候选。R2 实测及最终日终签核待完成。
+- 数据库一致性、独立实际恢复及历史运行风险未关闭，任何风险操作前仍适用原恢复门禁；现有数据库只读观察不证明持久卷内容或数据库可用性。A-R3-P2 离线准备及 V1_NO_GO 不变。
 
 ## 1. 当前状态与最短恢复路径
 
