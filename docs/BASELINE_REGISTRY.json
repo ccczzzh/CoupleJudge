@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.12",
+  "version": "1.13",
   "updated": "2026-12-01",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -30,13 +30,13 @@
         "blob_sha": "7242ba32d06963da71943d66b1434fa8c0e71182"
       }
     ],
-    "distinct_64_hex_values": 85,
+    "distinct_64_hex_values": 86,
     "counts_by_type": {
       "FILE_SHA256": 19,
       "GATE_SHA256": 3,
       "REPORT_SHA256": 11,
       "SCRIPT_SHA256": 19,
-      "MANIFEST_SHA256": 7,
+      "MANIFEST_SHA256": 8,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 4,
       "CONTAINER_ID": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 2,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 64,
-    "total_records": 97,
+    "file_sha256_count": 65,
+    "total_records": 98,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -1796,7 +1796,7 @@
       "object": "2026-12-01 asset checkpoint batch01",
       "source_refs": [],
       "verification": "OWNER_REPORTED_REMOTE_HEAD; GITHUB_COMPARE_VERIFIED_BRANCH_DIFF",
-      "note": "Owner-reported push and 5/5 SHA256/staged byte checks; GitHub compare independently confirms exactly five added Python paths. Historical source checkpoint only; actual remote restore pending; no execution or release authorization."
+      "note": "Owner-reported push and 5/5 SHA256/staged byte checks; GitHub compare independently confirms exactly five added Python paths. Historical source checkpoint only; actual remote restore pending; no execution or release authorization. Subsequent owner-reported R2 binary restore 5/5 PASS_SCOPED; see ASSET_CHECKPOINT_BATCH01_R2_RESTORE_MANIFEST and CJ-LL-024. The earlier pending state is historical."
     },
     "ASSET_CHECKPOINT_20261201_BATCH01_BRANCH": {
       "type": "GIT_BRANCH",
@@ -1805,7 +1805,7 @@
       "object": "2026-12-01 asset checkpoint batch01 branch",
       "source_refs": [],
       "verification": "GITHUB_COMPARE_VERIFIED_BRANCH_DIFF; RECHECK LIVE HEAD BEFORE RESTORE",
-      "note": "Owner-reported push and 5/5 SHA256/staged byte checks; GitHub compare independently confirms exactly five added Python paths. Historical source checkpoint only; actual remote restore pending; no execution or release authorization."
+      "note": "Owner-reported push and 5/5 SHA256/staged byte checks; GitHub compare independently confirms exactly five added Python paths. Historical source checkpoint only; actual remote restore pending; no execution or release authorization. Subsequent owner-reported R2 binary restore 5/5 PASS_SCOPED; see ASSET_CHECKPOINT_BATCH01_R2_RESTORE_MANIFEST and CJ-LL-024. The earlier pending state is historical."
     },
     "ASSET_CHECKPOINT_BATCH01_FAILED_RESTORE_MANIFEST": {
       "type": "MANIFEST_SHA256",
@@ -1815,6 +1815,15 @@
       "source_refs": [],
       "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently rehashed",
       "note": "CJ-LL-024, failed archive restore 0/5 matches; never use as a successful recovery manifest. Preserve original failure."
+    },
+    "ASSET_CHECKPOINT_BATCH01_R2_RESTORE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "2915cb00f60f140bdf16569ee0cb01774faced0ea1777a1762754fd3164c238b",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "object": "CoupleJudge_Recovery_Verification/Batch01_R2_20261201_175408_778a38bd/RESTORE_VERIFICATION_R2.csv",
+      "source_refs": [],
+      "verification": "OWNER_REPORTED_LOCAL_SHA256; local file not independently rehashed",
+      "note": "CJ-LL-024 R2: raw blobs 5/5, line-ending-only differences 5/5, restored SHA256 5/5; scoped source recovery only."
     }
   },
   "network_baseline": {
@@ -2009,6 +2018,13 @@
       "change": "Register failed Batch01 archive restore manifest as historical evidence (97 records); no runtime pin changed; recovery remains failed, CJ-LL-024 OPEN.",
       "prior_registry_blob": "aebe0e75a0247cfaa7944fe52f9c9356b903744c",
       "prior_main_commit": "42d1c57c00b138992a26eb6959818b9f24702367"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.13",
+      "change": "Register successful Batch01 R2 binary-safe restore manifest (98 records). Preserve original failed manifest and runtime pins. Scope: five source files only.",
+      "prior_registry_blob": "0e3a2e548f5e399d390b4ff4718cc58d5786763d",
+      "prior_main_commit": "7e8b2fe286ff740892291c5d4db04436f1e6b799"
     }
   ],
   "diagnostic_image_inventory": {
