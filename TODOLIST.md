@@ -1,6 +1,6 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-更新：2026-12-01（Europe/London），PRECHECK-02-D1 确认默认bridge替换 / CJ-LL-015 OPEN，LL v3.27、Registry v1.53、CJ-STD-001 v1.6；D2限定证据搜索4/4报告指纹PASS、无完整状态记录，031 OPEN，D3分层契约待审核。此前日终：FINAL ASSET GATE R2 PASS_SCOPED，冻结资产2962/2962恢复证据通过；四项日终资产验收PASS，DAILY_CLOSEOUT COMPLETE（限定范围），最终本地同步待验。CJ-STD-001 v1.5、LL v3.11、Registry v1.40；数据库恢复未执行，A-R3-P2离线准备，V1_NO_GO。
+更新：2026-12-01（Europe/London），PRECHECK-02-D1 确认默认bridge替换 / CJ-LL-015 OPEN，LL v3.28、Registry v1.54、CJ-STD-001 v1.6；owner批准结束限定搜索及四层契约，D3设计已保存，D4/D5离线开发验收待做，031 OPEN。此前日终：FINAL ASSET GATE R2 PASS_SCOPED，冻结资产2962/2962恢复证据通过；四项日终资产验收PASS，DAILY_CLOSEOUT COMPLETE（限定范围），最终本地同步待验。CJ-STD-001 v1.5、LL v3.11、Registry v1.40；数据库恢复未执行，A-R3-P2离线准备，V1_NO_GO。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
 > 本文件为仓库唯一当前主 TODO。汇总 11-27《结构化审计结果》可恢复的当日进度、后续对话的实测报告、main 原 TODO 与 B4 handover。旧版逐字归档见 [pre-E5C-access-update](archive/todolist/TODOLIST_2026-11-27_pre-E5C-access-update.md)。记录真实进度不等于将候选业务代码合并 main；本次更新仅文档。R4 更新前快照见 [pre-device-prep-R4-close](archive/todolist/TODOLIST_2026-11-27_pre-device-prep-R4-close.md)；R5 A/B 核心验收更新前快照见 [pre-E5C-core-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-core-AB-pass.md)；扩展双端验收更新前快照见 [pre-E5C-extended-AB-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5C-extended-AB-pass.md)；证据冻结更新前快照见 [pre-E5C-evidence-freeze](archive/todolist/TODOLIST_2026-11-27_pre-E5C-evidence-freeze.md)；正式签核更新前快照见 [pre-E5C-final-gate](archive/todolist/TODOLIST_2026-11-27_pre-E5C-final-gate.md)；E5D 基线更新前快照见 [pre-E5D-baseline-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-baseline-pass.md)；重绑 UI 更新前快照见 [pre-E5D-rebind-ui-pass](archive/todolist/TODOLIST_2026-11-27_pre-E5D-rebind-ui-pass.md)。
@@ -243,6 +243,8 @@
 - D3.4-ADAPTER-D1 owner实测run `20261201_224723_153c88f1`，Git及历史报告SHA PASS，14/14完整历史ID、3后续ID、0重叠、17唯一，历史镜像14/14在已登记5镜像集合。历史state为str，完整六字段对象0/14，后续三容器state/exit/oom 3/3、起止时间2/3。历史实际state值未报告，不猜测。LL3.26新增031证据/契约缺口，registry1.52新增脚本/报告2个SHA。旧collector v1.0仅合成验收、固定registry1.46；先限定查找既有状态证据、再区分已证实历史字段与新只读候选观察，若不足须owner另审基线/契约变更，不自动放宽门禁。015/018 OPEN，真实采集未授权，历史配置hash NOT_TESTED，V1_NO_GO。
 
 - D3.4-ADAPTER-D2 owner实测run `20261201_225120_5325054f`，4/4指定报告SHA、4/4 fixture PASS，历史14容器running3/exited11，17预期ID；四报告完整状态字段集合0，额外候选1/1检查、命中0、解析错/跳过/冲突0、未截断。LL3.27、Registry1.53登记两指纹及限定发现；031 OPEN。助手首次写前Blob预检录入错误安全停止，无写入；回读确认远端未变，修正预检032限定解决。搜索非全量，同文件字段覆盖不代表单次观测。建议结束限定搜索，D3分层契约：历史身份及部分状态（UNKNOWN保留）、完整新只读候选、正式运行基线分开，owner另审契约调整，实际采集及运行基线审批分别授权；015/018 OPEN，历史配置hash NOT_TESTED，V1_NO_GO。
+
+- D3 owner明确批准结束限定历史状态证据搜索及四层契约/Collector V1.1离线开发验收。正式契约 [CJ-DOCKER-LAYERED-1.0](docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md)，commit `26f8028fbc0572270e414a98b13b8b3bb62dd374`、blob `1e84db578908f5cbaee0cb9179a7b22b01a27e55`，远端回读PASS。LL3.28/Registry1.54登记设计与授权，不改变现有运行pins。L1历史身份、L2带来源/时间部分历史状态UNKNOWN、L3完整新只读候选、L4单独审批正式基线。严格17/5/10/1资源集合、源/helper隔离、双快照及不自动批准；历史哈希NOT_TESTED。D4独立版本适配器和replay比较器及D5实测回归待做；实际CLI传输及真实采集另审/授权。031/015/018 OPEN，V1_NO_GO。
 
 ## 1. 当前状态与最短恢复路径
 
