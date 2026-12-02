@@ -1,7 +1,7 @@
 # CoupleJudge — Development File Storage Standard
 
 **Standard ID:** CJ-STD-001  
-**Version:** 1.8  
+**Version:** 1.9  
 **Effective date:** 2026-12-02  
 **Status:** Active  
 **Scope:** All CoupleJudge / BTWN development, testing, security review and release-preparation work, including B4, B5 and subsequent stages.
@@ -147,6 +147,7 @@ Changes to directory conventions, retention rules, or allowed exceptions MUST be
 | 1.6 | 2026-12-01 | Owner-approved mandatory source-before-execution, reproducible algorithm provenance, final report and daily traceability (§11); prior v1.5 policy retained. [Exact v1.5 revision](https://github.com/ccczzzh/CoupleJudge/blob/9257d27308fbdb87d2987addc25b0f3dcaa04482/docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) |
 | 1.7 | 2026-12-02 | Owner-approved Docker/Windows daily lifecycle: pre-start checks, controlled container startup, database protection before Windows shutdown/restart, and post-reboot verification (§12). No Docker execution or database mutation is authorized by this documentation change. |
 | 1.8 | 2026-12-02 | Expand Docker daily operating instructions with explicit Windows shutdown/restart steps, read-only inspection, volume protection and precedence of active recovery restrictions. |
+| 1.9 | 2026-12-02 | Add a linked Windows + Docker operator procedure with explicit stop conditions for Windows shutdown/restart while protected resources or unresolved database recovery risks remain; no runtime operation authorized. |
 
 ## 9. Mandatory Lessons Learned gates / 强制经验复用与报错闭环
 
@@ -237,6 +238,8 @@ Effective 2026-12-01, explicitly approved by the owner. Applies to all new human
 ## 12. Docker and Windows daily lifecycle / Docker 与 Windows 日常启停规范
 
 Effective 2026-12-02, as confirmed by the project owner. Applies to all CoupleJudge development machines using Docker Desktop on Windows. The owner normally shuts down or restarts Windows directly. This section defines a safe operating procedure; it is not permission to start, stop, recreate, migrate, prune or otherwise mutate any specific container, volume or database. Existing stage-specific authorizations, recovery gates and baseline checks remain controlling.
+
+For the step-by-step owner workflow, including explicit Windows shutdown/restart stop conditions, see the companion [Windows + Docker Daily Operating Procedure](WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md). This procedure supplements, and does not override, this standard.
 
 ### 12.1 Core principles
 
