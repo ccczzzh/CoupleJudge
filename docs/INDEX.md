@@ -42,6 +42,7 @@
 | [Development](development/) | 开发过程与实施资料 |
 | [Technical](technical/) | 技术说明和专题资料 |
 | [Standards](standards/) | 项目开发、文件管理和交接标准 |
+| [Windows + Docker Daily Operating Procedure](standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md) | Windows 日常开机、Docker 检查、开发期间边界、关机/重启前停止条件及重启后核验 |
 
 ## 5. 历史和专题资料
 
@@ -66,4 +67,4 @@
 
 ---
 
-**Last updated:** 2026-12-01 (Europe/London)
+**Last updated:** 2026-12-02 (Europe/London)
