@@ -719,3 +719,11 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - [ ] 4 F盘本日增量备份及实际R1数据库冷备份，尚未执行。
 - [ ] 5 本日增量SHA256及实际恢复、R1 DB独立恢复，尚未执行。
 - DAILY_CLOSEOUT=INCOMPLETE；最后实测17容器全exited，但关机前未实时核验；用户计划正常关机，不保证未验证资产可恢复。禁止手动启动、停止、删除或清理保护资源；后续重启只读复核，差异先登记。
+
+
+## 2026-12-02 Windows + Docker 操作手册（文档更新）
+
+- 新增 [Windows + Docker Daily Operating Procedure](docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md)，将 Windows 日常关机/重启习惯、Docker 启动前只读检查、容器/Volume 身份核验、运行期间操作边界、关机前停止条件及重启后核验整理为独立操作手册。
+- 同步更新 [CJ-STD-001 v1.9](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)、[文档索引](docs/INDEX.md) 和 [README](README.md)，确保新文件与现有规范、入口文件之间均有相互导航链接。
+- 本次仅修改 GitHub 文档；未执行 Docker 命令，未启动/停止/重启 Docker Desktop 或容器，未修改 MySQL，未创建或验证数据库备份/恢复。
+- 当前数据库备份/恢复风险、V1_NO_GO 及最新 Handover 中的受保护资源限制保持不变。Windows 关机/重启如会停止仍受保护的运行中资源，必须先取得明确的资源级批准；不得以直接关闭 Windows 绕过限制。
