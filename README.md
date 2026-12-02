@@ -192,4 +192,4 @@ npm.cmd run dev:weapp
 - [Windows + Docker Daily Operating Procedure](./docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md)：Windows 开发前检查、Docker Desktop 启动边界、开发期间安全规则、Windows 关机/重启停止条件，以及重启后的只读核验。
 - [CJ-STD-001 Development File Storage Standard](./docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)：该操作手册所遵循的正式开发标准。若两者或最新 Handover 存在冲突，以最严格、最新的已批准限制为准。
 
-**重要：** 当前数据库备份/恢复风险和受保护 Docker 资源的限制不会因本操作手册发布而解除。执行前必须读取 [主 TODO](./TODOLIST.md)、[最新 Daily Handover](./docs/) 、[Lessons Learned](./docs/LESSONS_LEARNED.md) 和 [Baseline Registry](./docs/BASELINE_REGISTRY.json)。
+**重要：** 当前数据库备份/恢复风险和受保护 Docker 资源的限制不会因本操作手册发布而解除。执行前必须读取 [主 TODO](./TODOLIST.md)、[最新 Daily Handover（2026-12-01 快照）](./docs/BTWN_V1_0_Daily_Handover_2026-12-01_EOD.md) 、[Lessons Learned](./docs/LESSONS_LEARNED.md) 和 [Baseline Registry](./docs/BASELINE_REGISTRY.json)。
