@@ -1,5 +1,13 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
+## 2026-12-02 多 ChatGPT 账号 / 多设备协作规则（文档已建立）
+
+- 新增 [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md)，明确多个独立 ChatGPT 账号不会自动共享聊天记录、Memory、上传文件或连接权限；GitHub 当前提交内容是跨账号唯一共享项目事实来源。
+- 规范建议角色（协调、实现、独立审查、文档、测试规划）、任务分配、每个任务独立分支、Pull Request、独立审查、owner 最终批准、冲突避免及跨账号交接模板。
+- 同步将该政策接入根目录 [AGENTS.md](AGENTS.md)、[文档索引](docs/INDEX.md) 和 [README](README.md)。新账号必须独立执行 AGENTS.md 的完整 preflight；无法读取必需文档时停止依赖该文档的工作，不得从另一账号的聊天记忆猜测。
+- 本次为 owner 批准的文档治理变更；仅修改项目文档，不修改业务源码、数据库、Docker 资源、部署配置或发行门禁。V1_NO_GO、G02_S2_P0_OPEN、F5C2_READ_TIMING_RISK_OPEN 及既有运行限制保持不变。
+- 后续协作默认使用独立分支 + PR；仅小型文档修订可在 owner 明确授权时直接提交。禁止多账号同时编辑同一文件/分支，禁止用第二账号绕过任何已有权限或安全限制。
+
 更新：2026-12-01（Europe/London），PRECHECK-02-D1 确认默认bridge替换 / CJ-LL-015 OPEN，LL v3.36、Registry v1.60、CJ-STD-001 v1.6；D5-C派生内容3/3对账及指纹登记、格式测试7/7，7条挂载及1条宿主端口表示未知，031 OPEN。此前日终：FINAL ASSET GATE R2 PASS_SCOPED，冻结资产2962/2962恢复证据通过；四项日终资产验收PASS，DAILY_CLOSEOUT COMPLETE（限定范围），最终本地同步待验。CJ-STD-001 v1.5、LL v3.11、Registry v1.40；数据库恢复未执行，A-R3-P2离线准备，V1_NO_GO。
 状态：**开发中 / V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN**。
 
