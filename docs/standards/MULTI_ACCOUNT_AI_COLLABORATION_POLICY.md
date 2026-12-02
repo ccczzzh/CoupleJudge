@@ -1,7 +1,7 @@
 # Multi-Account AI Collaboration Policy
 
 **Policy ID:** CJ-AI-COLLAB-001  
-**Version:** 1.0  
+**Version:** 1.1  
 **Effective date:** 2026-12-02  
 **Status:** Active  
 **Applies to:** The project owner’s multiple ChatGPT accounts and devices, other AI assistants, coding agents, human contributors and reviewers.
@@ -38,33 +38,64 @@ Before starting, every account must independently complete the mandatory preflig
 
 At task closeout, the contributing account must update the appropriate repository records, including TODO and Daily Handover when applicable. Record the task, changed paths, branch and commit/PR, tests actually run, evidence, unresolved risks and the next action. Never put secrets or private user data in these records.
 
-## 4. Suggested account roles
+## 4. Adopted central AI team and responsibilities
 
-The owner may assign different roles to different accounts or devices. These are working suggestions, not permanent permissions:
+**Operating model:** Centralised. The project owner remains the Product Owner and final approver. The paid ChatGPT account is the single coordination point. The assignments below are the adopted default for this project; they do not grant repository, runtime or production permissions.
 
-| Role | Typical work | Boundaries |
-|---|---|---|
-| Coordinator account | Break down work, assign tasks, reconcile decisions and maintain TODO | Does not override approved scope or gates |
-| Implementation account | Inspect and implement an assigned change | Works on an isolated branch; no unapproved production/runtime actions |
-| Review account | Independently inspect diffs, requirements and test evidence | Must review source and evidence, not rely on the implementer's summary |
-| Documentation account | Update architecture, standards, handover and navigation | Must preserve historical records and link new documents |
-| Test-planning account | Design test cases and review coverage | A proposed test is not an executed test or PASS |
+| Contributor | Adopted role | Primary responsibilities | Explicit boundaries |
+|---|---|---|---|
+| Project owner | Product Owner / Final Approver | Product priorities, scope decisions, risk acceptance, approval of PRs and release decisions | Retains final authority; AI recommendations are not approval |
+| ChatGPT paid account | AI Project Manager / Technical Coordinator | Read current project state; define bounded task packets and acceptance criteria; assign work; reconcile competing proposals; maintain TODO/handover; monitor dependencies and release gates | Does not self-approve or self-merge; cannot waive scope, security, operational or release gates |
+| Codex | Repository Coding Agent / Primary Implementer | Execute assigned code changes in an isolated branch; inspect repository; implement fixes; run authorised tests; prepare commits and PRs with evidence | One bounded task at a time; no direct main edits, self-merge, unapproved Docker/database/deployment actions or release decisions |
+| Claude Web | Technical Design & Code-Drafting Assistant | Analyse architecture; propose implementation designs; draft code, patches, test plans and review responses; explain trade-offs | Treat as a web assistant, not Claude Code. Do not assume local filesystem, shell, test execution or direct repository write access. Any patch must be applied through the owner's approved workflow or an assigned coding agent |
+| ChatGPT free account | Independent QA / Security Reviewer | Independently inspect actual diffs and source; review authentication, authorisation, relationship isolation, privacy, idempotency, failure paths, test coverage and acceptance evidence | Must inspect the actual branch/PR and evidence, not only a developer summary. Does not approve or merge |
+| Meta Muse | Research Assistant (research-only) | Research official WeChat platform rules, privacy/deployment requirements, authoritative technical documentation and competitor/reference material; return source links, dates and concise findings | No code implementation, repository write, secrets, user data, database, Docker, deployment or production access |
 
-One account may perform more than one role, but an independent review should preferably be performed by a different account/session that has inspected the actual diff and evidence.
+**Codex is the default implementation executor** because the selected Claude mode is Claude Web, not Claude Code. Claude Web remains a strong design and code-drafting contributor. If Claude's product capabilities change, do not silently expand its permissions; the owner must approve a policy update first.
+
+### 4.1 Task routing
+
+- Architecture, priorities, task decomposition, dependency decisions and project status → ChatGPT paid coordinator.
+- Repository-level implementation and authorised test execution → Codex.
+- Complex design alternatives, code drafting, patch proposals and technical explanation → Claude Web.
+- Independent diff, security, privacy and test-evidence review → ChatGPT free.
+- External facts, official platform guidance and technical/market research → Meta Muse.
+- Product scope, risk acceptance, PR merge and release approval → project owner only.
+
+The coordinator may ask Claude Web for a design or patch before Codex implements it, but must identify which output is authoritative. Do not let both contributors independently edit the same files for one task.
+
+### 4.2 Standard task lifecycle
+
+1. **Coordinator brief:** ChatGPT paid records task ID, purpose, scope, acceptance criteria, source documents, permitted files/actions, prohibited actions, owner and expected evidence.
+2. **Implementation:** Codex works in a dedicated branch. Claude Web may provide a design/patch proposal, but does not become a second concurrent writer.
+3. **Evidence:** the implementer reports exact changed paths, commit/PR, commands actually run, test results, evidence locations, limitations and open risks. PREPARED is not PASS.
+4. **Independent review:** ChatGPT free fetches the actual PR diff and relevant files, checks the acceptance criteria and evidence, and records findings as blocking/non-blocking.
+5. **Coordinator reconciliation:** ChatGPT paid resolves comments, checks scope and current TODO/handover/gates, and presents a concise decision pack.
+6. **Owner decision:** only the owner approves merge and any separately controlled side effect. After merge, the coordinator records the resulting commit and updates applicable project records.
+7. **Research lane:** Muse may run in parallel only for non-sensitive research tasks; findings must include source URLs, publication/update dates where available, and a distinction between official facts and interpretation.
+
+### 4.3 Independence and disagreement
+
+- The QA reviewer must not rely solely on the implementer's summary. It must inspect the actual diff and the test evidence.
+- Claude Web may challenge Codex's design, and Codex may identify flaws in a Claude proposal; neither proposal is authoritative until reconciled against repository rules and owner decisions.
+- For security, data integrity, architecture, product scope or release-gate disagreements, stop the affected work and ask the owner. Do not average conflicting opinions.
+- Do not assign two AI contributors to edit the same file or branch concurrently. Use one writer and separate reviewers.
+- An AI role is a task responsibility, not a GitHub identity or proof of a human reviewer. Do not invent GitHub usernames or assign PR reviewers unless the owner has confirmed the actual account identity.
 
 ## 5. Task assignment and Git workflow
 
-1. The owner or coordinator defines one bounded task, acceptance criteria, relevant files and prohibited actions.
-2. The assigned account reads current `main`, [AGENTS.md](../../AGENTS.md), this policy and all mandatory preflight documents.
-3. Before editing, it checks the current branch, latest `main` commit and working-tree status. It does not assume another device has no uncommitted work.
-4. Each independent implementation task uses its own clearly named branch, for example `ai/account-a/<task>` or `ai/account-b/<task>`. Branch names identify the task/device role, not private account credentials.
-5. Do not have two accounts edit the same file or branch concurrently. Assign one writer per file/task. If work overlaps, coordinate first and divide the files or sequence the changes.
-6. Push changes and open a Pull Request to `main`. Include purpose, changed files, acceptance criteria, tests/evidence, risks and any deferred work.
-7. A reviewer independently reads the PR diff and relevant source files, checks conflicts and evaluates evidence. CI success alone does not prove product acceptance.
-8. Only the owner or an explicitly authorised maintainer approves and merges. Do not self-merge, force-push, rewrite history or bypass required checks unless separately authorised.
-9. After merge, each active device/account synchronizes from the new `main` before starting dependent work. If a branch is behind, update it using the approved non-destructive Git workflow; do not overwrite newer work.
+1. ChatGPT paid creates a bounded task packet with task ID, owner, contributor role, current main commit, relevant documents, exact scope, acceptance criteria, allowed actions, prohibited actions and required evidence.
+2. Before work, the assigned contributor independently reads current `main`, [AGENTS.md](../../AGENTS.md), this policy and every applicable mandatory preflight document.
+3. Codex is the default repository writer and uses one dedicated task branch, for example `ai/codex/<task-id>`. Do not use account email addresses or credentials in branch names.
+4. Claude Web may prepare a patch or implementation proposal. Unless the owner has separately verified and authorised a specific repository integration, treat its output as a proposal to be reviewed/applied by Codex or the owner—not as a committed change.
+5. ChatGPT free performs an independent review of the actual diff and evidence. It must not be the sole reviewer of a patch it authored.
+6. Meta Muse research tasks use a separate research brief and deliver source links, dates, findings, confidence and unresolved questions. Research findings do not alter product scope or technical baselines automatically.
+7. Open a PR to `main` for repository changes. Include purpose, changed files, task ID, acceptance criteria, tests actually run, evidence, limitations, risks and deferred work.
+8. The coordinator reconciles review findings and checks current TODO, latest Handover and release gates. Only the owner approves and merges. No AI may self-approve, self-merge, force-push, rewrite history or bypass required checks.
+9. After merge, record the merge commit and update applicable TODO/Daily Handover/standards. Every contributor must refresh from the new `main` before dependent work.
+10. Do not let two contributors edit the same file or branch concurrently. If overlap or a changed blob is detected, stop, refetch and reconcile rather than overwriting newer work.
 
-For a tiny owner-approved documentation correction, a direct commit may be explicitly authorised. That exception must not become the default for application code, database, security, deployment or release changes.
+A direct documentation commit is permitted only when the owner explicitly authorises that specific exception. It is not the default workflow.
 
 ## 6. Conflict and duplicate-work control
 
@@ -123,6 +154,7 @@ Before doing anything, read the repository-root AGENTS.md and the Multi-Account 
 
 Treat the current committed GitHub repository as the only shared project source of truth. Do not assume this account shares chat history or memory with my other ChatGPT accounts. Check the latest main commit, existing branches and open PRs before proposing changes.
 
+My assigned role is: [Coordinator / Codex Implementer / Claude Web Design & Code Drafting / ChatGPT QA / Muse Research].
 My assigned task is: [describe one bounded task].
 My permitted scope is: [state files/actions allowed].
 Do not edit the same file or branch concurrently with another account. Use an isolated branch and PR unless I explicitly authorise a small direct documentation commit.
@@ -139,4 +171,4 @@ Do not perform Docker lifecycle actions, database state changes, migrations, res
 
 ---
 
-**Initial adoption:** approved by the project owner on 2026-12-02. The initial policy and navigation updates are documentation-only; they do not authorise application-code, database, Docker, deployment or release activity.
+**Team configuration adopted:** approved by the project owner on 2026-12-02 (centralised coordination; Codex implementation; Claude Web design/code drafting; ChatGPT free independent QA; Meta Muse research-only). This policy update is documentation-only; it does not authorise application-code, database, Docker, deployment or release activity.
