@@ -193,3 +193,18 @@ npm.cmd run dev:weapp
 - [CJ-STD-001 Development File Storage Standard](./docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)：该操作手册所遵循的正式开发标准。若两者或最新 Handover 存在冲突，以最严格、最新的已批准限制为准。
 
 **重要：** 当前数据库备份/恢复风险和受保护 Docker 资源的限制不会因本操作手册发布而解除。执行前必须读取 [主 TODO](./TODOLIST.md)、[最新 Daily Handover（2026-12-01 快照）](./docs/BTWN_V1_0_Daily_Handover_2026-12-01_EOD.md) 、[Lessons Learned](./docs/LESSONS_LEARNED.md) 和 [Baseline Registry](./docs/BASELINE_REGISTRY.json)。
+
+
+## AI coding assistants — mandatory project rules
+
+Any AI assistant or coding agent working on this repository (including ChatGPT/Codex, Claude Code, Gemini, Cursor and GitHub Copilot) must follow the repository-wide [AGENTS.md](./AGENTS.md) before making changes. Tool-specific instruction entry points are also provided:
+
+- [AGENTS.md — canonical rules for all AI tools](./AGENTS.md)
+- [Claude Code](./CLAUDE.md)
+- [Gemini](./GEMINI.md)
+- [GitHub Copilot](./.github/copilot-instructions.md)
+- [Cursor](./.cursor/rules/couplejudge.mdc)
+
+These entry points require the AI to read the current [main TODO](./TODOLIST.md), newest committed [Daily Handover](./docs/), [Lessons Learned](./docs/LESSONS_LEARNED.md), [Baseline Registry](./docs/BASELINE_REGISTRY.json), [CJ-STD-001](./docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md), [Windows + Docker procedure](./docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md), [whole-program scope](./docs/product/BTWN_PROGRAM_SCOPE_POLICY.md) and [V1.0 release scope](./docs/product/BTWN_V1_0_RELEASE_SCOPE.md), plus task-specific technical documents.
+
+**Important limitation:** repository instruction files improve automatic discovery but cannot force every third-party AI product or custom agent to load them. If an AI tool does not automatically read repository instructions, explicitly ask it to read the root AGENTS.md and all mandatory linked documents before it inspects, edits, runs or deploys anything.
