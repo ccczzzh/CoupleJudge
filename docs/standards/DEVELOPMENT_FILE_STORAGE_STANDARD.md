@@ -1,7 +1,7 @@
 # CoupleJudge — Development File Storage Standard
 
 **Standard ID:** CJ-STD-001  
-**Version:** 1.6  
+**Version:** 1.7  
 **Effective date:** 2026-12-01  
 **Status:** Active  
 **Scope:** All CoupleJudge / BTWN development, testing, security review and release-preparation work, including B4, B5 and subsequent stages.
@@ -133,7 +133,7 @@ Initial adoption: 2026-11-27 TODO/handover exist, but checkpoint and verified in
 
 ## 8. Change control / 版本管理
 
-Changes to directory conventions, retention rules, or allowed exceptions MUST be documented in a new revision of this standard and committed to GitHub. Until superseded, version 1.6 is the default for all future CoupleJudge development scripts and test instructions.
+Changes to directory conventions, retention rules, or allowed exceptions MUST be documented in a new revision of this standard and committed to GitHub. Until superseded, version 1.7 is the default for all future CoupleJudge development scripts and test instructions.
 
 | Version | Date | Change |
 | --- | --- | --- |
@@ -145,6 +145,7 @@ Changes to directory conventions, retention rules, or allowed exceptions MUST be
 | 1.5 | 2026-12-01 | Owner-approved E-drive and GitHub storage policy; discontinue mandatory F-drive backups; four-item daily closeout; preserve checkpoint, SHA256, recovery, confidentiality, Lessons Learned and baseline gates. |
 
 | 1.6 | 2026-12-01 | Owner-approved mandatory source-before-execution, reproducible algorithm provenance, final report and daily traceability (§11); prior v1.5 policy retained. [Exact v1.5 revision](https://github.com/ccczzzh/CoupleJudge/blob/9257d27308fbdb87d2987addc25b0f3dcaa04482/docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) |
+| 1.7 | 2026-12-02 | Owner-approved Docker/Windows daily lifecycle: pre-start checks, controlled container startup, database protection before Windows shutdown/restart, and post-reboot verification (§12). No Docker execution or database mutation is authorized by this documentation change. |
 
 ## 9. Mandatory Lessons Learned gates / 强制经验复用与报错闭环
 
@@ -230,3 +231,59 @@ Effective 2026-12-01, explicitly approved by the owner. Applies to all new human
 
 - Within existing four-item daily closeout (§7), item 1 reconciles every new run with executable source path/hash and report/evidence; item 3 reviews eligible source and helpers for checkpoint storage; item 4 verifies approved remote recovery and local-only evidence. Missing required source or evidence is PENDING/FAIL unless a documented, justified non-applicability applies. Record exceptions and recovery plan. Preserve v1.5 historical closeouts as dated scope, not retroactive acceptance under v1.6.
 - Independently review reproducible tools before reusable-asset publication. All §5 confidentiality, §7 checkpoint, §9 error lifecycle and §10 baseline gates remain in force. No new F-drive requirement, automatic deployment, database mutation, or authorization for Docker execution is introduced.
+
+
+## 12. Docker and Windows daily lifecycle / Docker 与 Windows 日常启停规范
+
+Effective 2026-12-02, as confirmed by the project owner. Applies to all CoupleJudge development machines using Docker Desktop on Windows. The owner normally shuts down or restarts Windows directly. This section defines a safe operating procedure; it is not permission to start, stop, recreate, migrate, prune or otherwise mutate any specific container, volume or database. Existing stage-specific authorizations, recovery gates and baseline checks remain controlling.
+
+### 12.1 Core principles
+
+- Docker Desktop / Docker Engine is the runtime for containerized services; closing Windows or Docker Desktop normally stops running containers. It does not by itself imply that images, containers or named volumes have been deleted.
+- Container state and database persistence are separate. A container may stop while a correctly mounted named volume remains; data stored only in a container writable layer, tmpfs, or an unverified mount may not survive container replacement or shutdown.
+- Never infer persistence from a container name, container ID, healthy status, successful restart, or the mere presence of a volume. Confirm the actual database data mount and approved baseline/evidence.
+- Do not add unnecessary daily stop/start cycles. Do not recreate containers to solve a routine startup issue. Start only the exact approved services needed for the current task.
+- A documentation update or a successful Docker Desktop launch does not constitute database backup, recovery validation, runtime acceptance or release approval.
+
+### 12.2 Before development / 每日启动前
+
+1. Open Docker Desktop and wait until Docker Engine reports that it is running. If it fails to start, stop and record the actual error; do not reset Docker Desktop or reinstall it as a first response.
+2. Confirm the intended local repository root and current Git branch/commit. Review the latest main TODO, this active standard, Lessons Learned and Baseline Registry as required by §§9–10.
+3. Perform read-only inventory first. Suitable inspection commands include `docker info`, `docker ps -a` and `docker volume ls`. From the approved project directory, `docker compose ps` may be used only if that Compose project and file are already established and authorized.
+4. Compare container, image, network and volume identities with the current approved registry entries and task handover. Record unexpected resources, missing resources, changed IDs, mount differences or ambiguous states. Do not guess a replacement baseline.
+5. Start only the specifically authorized services required for the task. Do not run a broad `docker compose up`, start every stopped container, or start historical/recovery environments merely because they are listed.
+6. Confirm the required service is actually ready using the approved health/readiness check. A running container alone is not proof that MySQL is ready or that the API can safely use it.
+
+### 12.3 During development / 开发中
+
+- Keep Docker running only while the task needs containerized services. Editors, Git operations and work on files that do not depend on Docker may continue without Docker Engine.
+- Avoid simultaneous database migrations, backup/restore, schema changes and container lifecycle operations. Complete and verify one controlled operation before starting another.
+- Before any database write, migration, restore, container replacement or other state-changing action, confirm the target database/container/volume identity, current task authorization and required consistent backup/recovery gate.
+- Do not use `docker system prune`, `docker volume prune`, `docker container prune`, `docker image prune`, `docker compose down -v`, or any command that removes volumes or data as routine maintenance. In particular, never run `docker system prune -a --volumes` on the CoupleJudge development environment.
+- If a service unexpectedly exits, preserve the error and relevant logs, record the failure under §9.2 before a normal retry, and diagnose the exact resource. Do not repeatedly restart it or change resource configuration speculatively.
+
+### 12.4 Before Windows shutdown or restart / Windows 关机或重启前
+
+Because Windows shutdown stops Docker Desktop and its running containers, complete this checklist before selecting Shut down or Restart:
+
+1. Save source files and test evidence to their designated project locations; preserve the exact script/source and run record required by §11.
+2. Confirm no test, migration, restore, backup, bulk write or other database operation is still running. Wait for an approved operation to finish; do not interrupt it.
+3. Identify whether any MySQL instance contains data that must survive the shutdown. Confirm its actual data mount is persistent and matches the approved baseline; do not assume this from the container name or configuration template.
+4. If the database is volatile, its persistence is unknown, or the required backup/recovery gate is not satisfied, do not intentionally stop/recreate the container or proceed with database mutations. First follow the separately authorized recovery procedure to create a transactionally consistent backup and verify its integrity/recovery as required. If that cannot be completed, record the blocked state and do not claim the data is protected. A Windows shutdown will still stop Docker; do not treat forced OS shutdown as a safe database-stop method.
+5. Once the database protection gate is satisfied and no state-changing operation remains active, Windows may be shut down or restarted normally. There is no need to remove containers or volumes first.
+6. Record any incomplete closeout as PENDING/FAIL under the existing daily closeout rules; do not mark an unverified backup or shutdown condition PASS.
+
+### 12.5 After Windows starts again / 重启后恢复
+
+1. Open Docker Desktop and wait for Docker Engine readiness.
+2. Before starting anything, perform read-only checks of the current container and volume inventory, and compare them with the approved registry and latest handover. Do not assume all containers auto-started or that every stopped container should be started.
+3. Start only the authorized services required for the next task. Use the established project-specific startup procedure; do not recreate containers or volumes to make the screen appear healthy.
+4. Verify MySQL readiness and the expected database/schema using the approved non-destructive checks. Verify the API health/readiness endpoint and one appropriately scoped authenticated read-only check if authorized.
+5. If a container, volume, mount, database/schema, network, image or data state differs from the recorded baseline, stop dependent work. Preserve outputs and register the discrepancy/error under §9 before any repair or retry. Do not reset Docker Desktop, prune resources, restore over the current database or switch to a historical container without explicit approval.
+6. Resume normal development only after the relevant environment and data-protection gates are verified. Docker startup success is not evidence that a database backup can be restored.
+
+### 12.6 Safe-command boundary / 命令边界
+
+The inspection commands listed in this section are examples of read-only inventory. Any command that starts/stops/restarts containers, runs Compose lifecycle actions, changes configuration, executes SQL writes, migrates/restores a database, removes resources or changes Docker Desktop settings is a state-changing operation and requires the existing task authorization and baseline precheck. Do not copy illustrative commands into a terminal without first confirming the exact project, target resource and approved procedure.
+
+This section does not declare any currently stopped CoupleJudge container safe to start, any current MySQL data persistent, or any backup/recovery gate complete. The latest TODO and evidence remain authoritative for those facts.
