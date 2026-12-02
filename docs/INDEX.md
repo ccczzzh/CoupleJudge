@@ -14,7 +14,7 @@
 | [主开发 TODO](../TODOLIST.md) | 唯一当前开发任务与证据状态 |
 | [Lessons Learned](LESSONS_LEARNED.md) | 故障、根因、修复、复测和预防措施 |
 | [Baseline Registry](BASELINE_REGISTRY.json) | 固定基线及版本记录 |
-| [Multi-Account AI Collaboration Policy](standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) | 多个 ChatGPT 账号/设备及其他 AI 协作者之间的任务分配、Git 分支、审查和交接规则 |
+| [Multi-Account AI Collaboration Policy](standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) | 正式集中式 AI 团队：ChatGPT 付费统筹、Codex 编码、Claude Web 方案/代码草拟、ChatGPT 免费独立 QA、Meta Muse 研究；含权限边界、任务路由和 PR 流程 |
 
 ## 2. 产品范围与发行规划
 
@@ -46,7 +46,7 @@
 | [Technical](technical/) | 技术说明和专题资料 |
 | [Standards](standards/) | 项目开发、文件管理和交接标准 |
 | [Windows + Docker Daily Operating Procedure](standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md) | Windows 日常开机、Docker 检查、开发期间边界、关机/重启前停止条件及重启后核验 |
-| [Multi-Account AI Collaboration Policy](standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) | 多 ChatGPT 账号跨设备协作、共享项目基线、分支隔离、PR 审查及交接 |
+| [Multi-Account AI Collaboration Policy](standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) | AI 团队职责、集中式任务分配、独立分支、PR 审查和跨账号交接 |
 
 ## 5. 历史和专题资料
 
