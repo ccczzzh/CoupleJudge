@@ -1,6 +1,18 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
-## 2026-12-02 多 ChatGPT 账号 / 多设备协作规则（文档已建立）
+## 2026-12-02 正式集中式 AI 团队配置（owner 已选择并批准）
+
+- 正式模式：**Centralised**。用户为 Product Owner / Final Approver；ChatGPT 付费账号为 AI Project Manager / Technical Coordinator。
+- **Codex**：Repository Coding Agent / Primary Implementer，承担默认仓库级编码、授权测试、独立任务分支和 PR。
+- **Claude Web**：Technical Design & Code-Drafting Assistant，负责架构分析、实现设计、代码/patch 草拟和测试方案；不得假设其具备 Claude Code 的本地 shell、文件系统、测试执行或 GitHub 写权限。
+- **ChatGPT 免费账号**：Independent QA / Security Reviewer，必须独立读取真实 PR diff、源文件和测试证据，不可只依赖开发者总结。
+- **Meta Muse**：Research Assistant（research-only），负责官方微信平台规则、隐私/部署要求、技术文档和竞品资料研究；不参与代码写入，不接触 secrets、用户数据、数据库、Docker 或生产环境。
+- 固定工作流：ChatGPT 付费拆解任务 → Codex 实施（Claude Web 可先提供设计/patch，但同一文件只能有一个 writer）→ ChatGPT 免费独立审查 → ChatGPT 付费协调整改和门禁 → 用户批准 PR merge。Muse 可并行做非敏感资料研究。
+- 任何 AI 不得自我批准/合并，不得绕过现有 Docker、数据库、恢复、部署、scope 或 release gates；新增 AI 不增加任何权限。所有仓库变更默认独立分支 + PR。
+- 已更新 [AI 协作政策 v1.1](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md)、[AGENTS.md](AGENTS.md)、[文档索引](docs/INDEX.md) 和 [README](README.md)。本次仅为文档治理，不修改业务源码、数据库、Docker、部署或 release 状态；V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN 保持不变。
+- 当前 preflight 参考：2026-12-01 EOD Handover（DAILY_CLOSEOUT=INCOMPLETE；RESUME-04A.2-A-R3-P2 为 PENDING / EXECUTION_NOT_AUTHORIZED）、Lessons Learned v3.36、Baseline Registry v1.60、CJ-STD-001 v1.9。上述资料为本次文档任务的已读取版本，不构成对任何受控运行操作的授权。
+
+## 2026-12-02 多 ChatGPT 账号 / 多设备协作规则（初始版本，已由下方正式团队配置细化）
 
 - 新增 [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md)，明确多个独立 ChatGPT 账号不会自动共享聊天记录、Memory、上传文件或连接权限；GitHub 当前提交内容是跨账号唯一共享项目事实来源。
 - 规范建议角色（协调、实现、独立审查、文档、测试规划）、任务分配、每个任务独立分支、Pull Request、独立审查、owner 最终批准、冲突避免及跨账号交接模板。
