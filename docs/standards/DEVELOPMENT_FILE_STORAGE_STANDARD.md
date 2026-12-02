@@ -146,6 +146,7 @@ Changes to directory conventions, retention rules, or allowed exceptions MUST be
 
 | 1.6 | 2026-12-01 | Owner-approved mandatory source-before-execution, reproducible algorithm provenance, final report and daily traceability (§11); prior v1.5 policy retained. [Exact v1.5 revision](https://github.com/ccczzzh/CoupleJudge/blob/9257d27308fbdb87d2987addc25b0f3dcaa04482/docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) |
 | 1.7 | 2026-12-02 | Owner-approved Docker/Windows daily lifecycle: pre-start checks, controlled container startup, database protection before Windows shutdown/restart, and post-reboot verification (§12). No Docker execution or database mutation is authorized by this documentation change. |
+| 1.8 | 2026-12-02 | Expand Docker daily operating instructions with explicit Windows shutdown/restart steps, read-only inspection, volume protection and precedence of active recovery restrictions. |
 
 ## 9. Mandatory Lessons Learned gates / 强制经验复用与报错闭环
 
