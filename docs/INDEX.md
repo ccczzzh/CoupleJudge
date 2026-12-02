@@ -9,6 +9,8 @@
 | 文档 | 用途 |
 |---|---|
 | [项目 README](../README.md) | 产品介绍、技术概览、当前状态和主要入口 |
+| [AGENTS.md — AI 开发总规则](../AGENTS.md) | 所有 AI 编程工具必须读取的统一规则入口 |
+| [Claude Code instructions](../CLAUDE.md) · [Gemini instructions](../GEMINI.md) · [GitHub Copilot instructions](../.github/copilot-instructions.md) · [Cursor rule](../.cursor/rules/couplejudge.mdc) | 各 AI 工具的自动加载入口，均指向 AGENTS.md |
 | [主开发 TODO](../TODOLIST.md) | 唯一当前开发任务与证据状态 |
 | [Lessons Learned](LESSONS_LEARNED.md) | 故障、根因、修复、复测和预防措施 |
 | [Baseline Registry](BASELINE_REGISTRY.json) | 固定基线及版本记录 |
