@@ -5,7 +5,7 @@ alwaysApply: true
 
 # AI project instructions — BTWN / CoupleJudge
 
-Before any work in this repository, read the repository-root [AGENTS.md](../AGENTS.md) in full and follow its mandatory preflight, safety controls, documentation rules and response requirements.
+Before any work in this repository, read the repository-root [AGENTS.md](../../AGENTS.md) in full and follow its mandatory preflight, safety controls, documentation rules and response requirements.
 
 AGENTS.md and the current linked project documents are the canonical rules. Do not duplicate or independently reinterpret project policy in this file. If your environment does not automatically load AGENTS.md, explicitly open it and all required linked documents before proceeding.
 
