@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.44  
+**Version:** 3.45  
 **Created / updated:** 2026-12-03 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -636,6 +636,8 @@
 - **2026-12-03 actual Windows R2 joint acceptance:** Owner actual Windows run 20261203_221800_a2c90644, Python3.11.9, PASS_SCOPED_SYNTHETIC_REVIEW_REQUIRED, child 20261203_221800_8a6fdb6f exit0 PR22_LOCAL_SYNC_PASS_SCOPED, no error. 44 Git calls; 10 governance, 24 registry, 11 old source, 5 prior evidence, 3 AB R2 failure evidence, 7 R2 package, 8 R3 package, 5 R3 evidence all pass per launcher gate. Ten reported R2 file sizes and hashes independently matched exact Windows ZIP; both delivery archives SHA256/CRC verified. Source-before/after checks enforced by reviewed runner. Outer supplied JSON independently reconstructed LF/final newline SHA256 exact 8e9027e919d70366dcad24f4a0839290abe109eb8112e02ffc6300cce7bfc644. Child report b325cda1aba85a359a4f316c8ddba18e541c0948b765174d3962d32b82516fdc validated by launcher; child full JSON and raw local bytes not independently read. 88/88 inherited A/B, 89/89 C, 23/23 helper exit0, 200/200, zero failures/errors/skips/expected failures/unexpected successes reported. Windows A/B log eedfb3cc1f03bb6851c428039e4b2501d3d9115b98cd46049ee4138ef1b517c6, C log 487648b2c807f2712a6e6704ed27571671225a358d8f78566c6f6d1db00c4b39, helper stdout 526f1be8aeba4c5a04f55e64109c65ed1b256020475b3bf8274ccf34d9f71e6c, sync stdout d17eaf57074216b521cbbb7db9b4c4850f4fe3af81b31b8a090d83e8b075af5d separately referenced; raw Windows logs not read. Windows log hashes differ from current isolated counterparts; no byte-equality claim. Original isolated build 15/15 not rerun by Windows. Exact R1 failure archive hash retained; no historical launcher rerun.
 - **Disposition:** CJ-LL-037 RESOLVED_SCOPED proposed based on isolated exact-set build checks and actual Windows package/manifest acceptance with all 200 synthetic tests. Original R1 builder error remains immutable. LL_RETEST=PASS_SCOPED_NEW_SYNTHETIC_ONLY, LL_ERROR_RECORD=NONE_REPORTED_BY_THIS_RUN. Formal status closure pending owner-approved PR23 exact merge/readback. Not live Docker, actual CLI compatibility, historical configuration equivalence or operational baseline. All six historical gates remain open.
 
+- **2026-12-03 subsequent P1-D build / regression:** owner-approved PR23 merged at 9f3c7e8d6a0a997034004614a2cedd207894dca6, exact 3/3 main readback; CJ-LL-037 RESOLVED_SCOPED, 035/036 retain scoped closure. P1-D R1 reuses reviewed exact-set manifest build guard (15/15 actual isolated); four earlier A/B/C source/test bytes unchanged, three original ZIPs exact, 13/13 package bytes verified against saved execution source. Actual isolated run 20261203_223212_5faa3356 Python3.13.5 exit0: 88/88 A/B, 89/89 C, 65/65 D, 27/27 helper; total284 incl. build, zero failures/errors/skips/expected failures/unexpected successes. 30 registry rows independently match exact main. No new build/test error. Report SHA256 144e8bd47884122df47e0ff67c5cfca8fb7a93be6309bebe7a63b1a10d6a493f; Windows ZIP c2c37b48c95cef8be3ae2ff87f399c40355606e8e5ce0d353c4a7d899b1e7f97, isolated ZIP c25295251e41dfebbf942d761dd098767cbbef509fc6890d77276f68064ff2e2. Windows joint 269 cases and local sync NOT_EXECUTED. Keep draft unmerged pending pinned PR23 Windows run unless new error requires registration. No historic semantic mapping or proof of independent capture/continuity, no operational gate change. Original failures retained. No new error ID.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -751,3 +753,4 @@
 | 2026-12-03 | 3.43 | Register CJ-LL-037 actual P1-C R1 build assertion failure before retry; 8 intended files vs 7, manifest absent, no tests, original source preserved. |
 | 2026-12-03 | 3.44 | CJ-LL-037 R2 215/215 isolated, Windows pending; append 025 connector recurrence and reconciliation. |
 | 2026-12-03 | 3.44 draft | Actual Windows P1-C R2 200/200, ten package pins, all sync gates pass; propose 037 scoped closure, preserve original build failure and 025 connector recurrence. |
+| 2026-12-03 | 3.45 | P1-D R1 actual isolated 284/284 incl. 15 build, previous scoped fixes retained, Windows pending, no new observed error. |
