@@ -74,7 +74,7 @@
 
 | [CJ-LL-028](#cj-ll-028) | 2026-12-01 | Assistant illustrative status marker mistaken for PowerShell command | OPEN — instruction clarified; prevention pending verification |
 
-| [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Candidate source paths absent | RESOLVED_SCOPED — checkpoint restoration 4/4 and Windows offline 30/30 |
+| [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Candidate source paths absent | OPEN — R2 Windows delivery recurrence; earlier scoped recovery retained |
 
 | [CJ-LL-030](#cj-ll-030) | 2026-12-01 | Checkpoint recovery origin string mismatch | RESOLVED_SCOPED — .git allowlist correction and actual recovery PASS |
 
@@ -506,6 +506,8 @@
 
 - **2026-12-01 actual corrective recovery:** Owner-reported R2 run 20261201_224202_45b7eda8 at main f4ae42c3fa0301bc20d1a926dd95c41743707bb9; standard1.6/LL3.24/registry1.50; origin unchanged, exact checkpoint 2151289ccf6b18702c0b0e2f3f5db7d9c1d79386; original R1 source hash verified and retained, four collector source/manifest hashes matched, isolated run copies retained, dependency hash PASS, recovery child exit0, overall PASS_SCOPED. R2 source Testing/Scripts/CJ_Collector_Recovery_R2_20261201_224202_48dc459f.py SHA256 8e5bc47cf5e9f4282dda5e20e9d28129520ff86dffbce0ada3910205f9ad04bd; recovery report Testing/Runs/CJ_COLLECTOR_RECOVERY_20261201_224202_45b7eda8/RESULTS.json SHA256 42387fa8aee411af59d001204e7d1508b400c0a1a83a592b94d87b1a1510e9bb. Collector Windows run 20261201_224208_80221a3f Python3.13.15 exit0, 30/30 PASS, 0 failures/errors/skips, sources unchanged; FINAL_RESULTS SHA256 ed70a6b75a8137f1b3d9bf86230daeb1d3814f80dd081c2d29895dc2f1318652; inner report SHA256 74e428a5c4857fbbd1bbebcd81b541bcddf9f39eb64482b2a7ff495b8e8b5b6d. Historical R1.1 report hash PASS and shape reported: CONTAINERS list[14] keys configured_ports,id,image,listed_state,mount_types,mysql_tmpfs,name,network_count,runtime_ports,state; IMAGES list[3] keys available,id; FIELD_ERRORS list[0]. No raw record values disclosed. Historical report schema observed, not adapter implementation or proof of historical configuration equality. All local evidence owner-reported; connector did not independently inspect local bytes. No Docker commands/DB writes/F access or new baseline approval. CJ-LL-029 RESOLVED_SCOPED for both tool deliveries; checkpoint byte recovery demonstrated for the four collector files only, not entire project or all dependencies. Original manual placement failure cause remains unknown.
 
+- **2026-12-03 recurrence — R2 Windows acquisition:** owner console at PS C:\Users\Cui shows Python311 cannot open the exact expected `Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1AB_R2/run_p1ab.py`, Errno 2; numeric process exit not supplied. Launcher did not start, no R2 Windows run ID, test, Git synchronization or report from this attempt. Independently reopened delivered Windows ZIP, SHA256 `3b0bd1fe374d355c5ccd53a139552b32051a01f9368f6ddbbf7bcfe6843b0f05` exact, ZIP integrity PASS, seven expected entries including the launcher at its correct relative path. Actual local download/extraction/path state UNKNOWN; extra outer extraction directory is a hypothesis only. Reopen 029 for this occurrence; previous successful recovery remains historical. Correct acquisition without overwrite or links, verify expected local directory and manifest, preserve archive, no new algorithm or source revision. Read-only path confirmation pending; no test retry or new implementation performed. Record in existing PR20 draft, keep exact pinned PR19 main unchanged; LL_ERROR_RECORD=PENDING_SYNC until approved documentation reconciliation. No Docker/DB/F drive. R2 isolated 88/88 unchanged.
+
 <a id="cj-ll-030"></a>
 ### CJ-LL-030 — Checkpoint recovery origin string mismatch
 
@@ -698,3 +700,4 @@
 | 2026-12-03 | 3.39 | P0 Windows actual 44/44, 10/10 governance, 11/11 source and 3/3 evidence; propose 034 scoped closure after PR17 merge/readback, preserve original transcript gap; new document PR pending. |
 | 2026-12-03 | 3.40 | Register CJ-LL-035 before retry: L3-P1AB R1 isolated 69/70 FAIL, preserve exact source/report/archive; explicit depth guard correction proposed, retest pending, no operational gate changes. |
 | 2026-12-03 | 3.41 | CJ-LL-035 R2 isolated 88/88 plus helper 8/8 PASS; original R1 preserved; Windows retest pending, keep OPEN; no gate promotion. Draft must remain unmerged until pinned Windows retest. |
+| 2026-12-03 | 3.41 draft | Append CJ-LL-029 recurrent R2 launcher Errno 2; archive exact and intact, local placement unknown, no Windows execution. |
