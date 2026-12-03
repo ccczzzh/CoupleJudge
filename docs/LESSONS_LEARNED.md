@@ -88,6 +88,8 @@
 
 | [CJ-LL-035](#cj-ll-035) | 2026-12-03 | L3-P1AB R1 deep JSON rejection stage/code mismatch | OPEN |
 
+| [CJ-LL-036](#cj-ll-036) | 2026-12-03 | R2 Windows sync helper failure and incorrect P0 evidence path | OPEN |
+
 ## 3. Detailed records / 详细记录
 
 <a id="cj-ll-001"></a>
@@ -593,6 +595,14 @@
 - **Evidence:** report SHA256 `02e7745858330daba50ae1937b257c97ffb932c4d13e602bdcfa45efff20dc63`; test log `05bf236963c91557f35aedc94d5d11e76efca0223baaf050655a5840cbd49a21`; manifest `fdb79aebef3e667b66aa7f612c4602d9938fb463ac92a880863c4705f3caa518`; Windows candidate ZIP `3b0bd1fe374d355c5ccd53a139552b32051a01f9368f6ddbbf7bcfe6843b0f05` (7 entries), isolated evidence ZIP `68565ab6670348fb04bfa7a6864118a48b7b3ded196c560f61f12bedbf040d4c` (12 entries). ZIP integrity and content verification PASS; original R1 ZIP embedded unchanged. Local owner Windows sync/recovery/retest NOT_EXECUTED. No archive uploaded to GitHub.
 - **Disposition:** LL_RETEST=PASS_SCOPED_ISOLATED; keep CJ-LL-035 OPEN pending actual Windows retest and evidence registration. This draft proposes LL3.41. Do not merge before Windows R2 execution because launcher pins PR19 main/registry1.63/LL3.40. After owner Windows result, add evidence to this same proposal, review precise head then obtain merge approval. No P1-C/D dependent implementation until registry registration/readback. All six historical gates, 0/8 semantics, 015/018/031 OPEN, V1_NO_GO and existing prohibitions unchanged.
 
+<a id="cj-ll-036"></a>
+### CJ-LL-036 — R2 Windows sync helper failure and incorrect P0 evidence path
+
+- **Observed:** Owner Windows run `20261203_210142_2cffdd53`, Python 3.11.9, WINDOWS_GIT_SYNC_THEN_SYNTHETIC, BLOCKED, error PR19_SYNC_FAILED, sync_exit 1, test_count 0. Outer report `Testing/Runs/CJ_V11_L3_P1AB_R2_20261203_210142_2cffdd53/RESULTS.json` owner-reported SHA256 `0a15cbd48649e940f483cca9bcab28d37e99011707246ee790b6093fd1389c09`; seven source/package pins match delivered candidate. SYNC.stdout owner-reported SHA256 `8ec5eb17459d6773cf7bf0e51711656054bf15eabc9226f70f55bac60c85e903`; stderr empty SHA256. Actual child report not yet supplied, outer local_sync NOT_EXECUTED is not proof that the child did not fast-forward main before failure.
+- **Confirmed static defect:** Exact R2 ZIP rehashed to registered SHA256 and integrity checked. Its `sync_pr19.py` EVIDENCE entry incorrectly uses `Testing/Runs/CJ_V11_L3_P0_SYNC_R2_20261203_203247_914eca64/RESULTS.json` instead of registered `Testing/Runs/CJ_V11_L3_P0_SYNC_R1_20261203_203247_914eca64/RESULTS.json` for the same P0 report hash. Independently read current main registry1.63, key CJ_DOCKER_COLLECTOR_V11_L3_P0_SYNC_R1_REPORT; correct path verified. Actual child failure stage not yet confirmed; do not infer it from the outer error or fix by renaming historical evidence. Prior helper self-test counted pins but did not compare registry objects.
+- **Next diagnostic only:** Read existing outer run SYNC.stdout, verify its hash, inspect child report and stage; no script rerun or source modification. After evidence review, prepare separate corrected helper/launcher revision using exact registry object and path contract checks; retain R2 bytes and failed reports; no weakening. Error registration pending main reconciliation; no normal retry yet. No Docker, DB, F drive or release.
+- **Related 029 recurrence:** owner report demonstrates successful canonical launcher start and seven matching source/package hashes; file placement now corrected within scope, original missing-file cause still unknown. Do not confuse this with passing sync or tests. 029 scoped resolution proposed pending evidence registration. 035 Windows parser retest remains NOT_EXECUTED.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -701,3 +711,4 @@
 | 2026-12-03 | 3.40 | Register CJ-LL-035 before retry: L3-P1AB R1 isolated 69/70 FAIL, preserve exact source/report/archive; explicit depth guard correction proposed, retest pending, no operational gate changes. |
 | 2026-12-03 | 3.41 | CJ-LL-035 R2 isolated 88/88 plus helper 8/8 PASS; original R1 preserved; Windows retest pending, keep OPEN; no gate promotion. Draft must remain unmerged until pinned Windows retest. |
 | 2026-12-03 | 3.41 draft | Append CJ-LL-029 recurrent R2 launcher Errno 2; archive exact and intact, local placement unknown, no Windows execution. |
+| 2026-12-03 | 3.41 draft | Record R2 Windows blocked before tests, CJ-LL-036; verified wrong static P0 evidence path, actual child gate pending; preserve all reports and no retry. |
