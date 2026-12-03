@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.39  
+**Version:** 3.40  
 **Created / updated:** 2026-12-03 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -85,6 +85,8 @@
 | [CJ-LL-033](#cj-ll-033) | 2026-12-01 | D4-C documentation sync interrupted by tool-call limit | RESOLVED_SCOPED — missing TODO write and readback PASS |
 
 | [CJ-LL-034](#cj-ll-034) | 2026-12-03 | Stale local governance precheck and inline evidence preservation gap | RESOLVED_SCOPED |
+
+| [CJ-LL-035](#cj-ll-035) | 2026-12-03 | L3-P1AB R1 deep JSON rejection stage/code mismatch | OPEN |
 
 ## 3. Detailed records / 详细记录
 
@@ -573,6 +575,18 @@
 
 - **Actual reconciliation:** separate bounded update succeeded for missing TODO at commit b85fbd9d9a77c875db324a1f21bf72bfc807a027, blob a9b55983778d6bc437d16aa27947fcb7da691c50, exact readback PASS; verified registry1.57 unchanged, original successful source and document writes retained. No replay of completed writes or runtime work. RESOLVED_SCOPED for documentation synchronization only. Prevention: limit verification batches, check confirmed results after interruption and resume only missing operations.
 
+<a id="cj-ll-035"></a>
+### CJ-LL-035 — L3-P1AB R1 deep JSON rejection stage/code mismatch
+
+- **Observed / stage:** 2026-12-03, owner-authorized L3-P1-A/B offline implementation. Actual isolated non-Windows run `20261203_204211_46aca621`, Python 3.13.5, `python -I -B run_p1ab.py --isolated-synthetic`, exit 1, 70 tests / 69 pass / 1 failure / 0 errors / 0 skipped, BLOCKED. Reviewed main `e6977a430cf01831b2843badc007994ea7565e78`, LL3.39 / registry1.62; PR18 merged/read back, Windows sync not executed.
+- **Expected / actual:** `test_deep_json` expected MALFORMED_JSON, actual CONTAINER_ID_SHAPE. A 1500-level nested JSON array decoded on this Python build and was subsequently rejected by the schema. No acceptance of the invalid resource input; failed rejection-stage/code assertion. No live transport, Docker or database call.
+- **Confirmed diagnosis / limit:** Decoder depth behavior is not a reliable independent nesting guard. The new candidate did not define a deterministic nesting bound before decoding, and the test assumed an interpreter-specific error. Cross-version behavior and corrected guard not yet tested. Do not mislabel the rejected invalid input as accepted, or the 69/70 test run as PASS.
+- **Preserved evidence:** Run RESULTS.json SHA256 `5f330f8651d584ac2afbe5787f6ee9ecdf25623f6c68d2f835df82497318647c`; TESTS.txt SHA256 `369b8006a2e633d4f69b0c6beadd1c474f0f05fc11e2335cabb2674f1cb7f793`; SOURCE_SHA256.txt SHA256 `10498e8da17260013f583c401bbf2c626ae95c28d4962f5bd43b5904624678c2`. Exact source and failure evidence archived in `CJ_L3_P1AB_R1_FAILED_EVIDENCE.zip`, SHA256 `1f1f7ab3689e9e98508eef251bdf56be14e869c9d9134066c9dc78ac6e7bd3a3`, 15 entries ZIP integrity PASS. Isolated source-before-execution, not evidence of Windows project storage. Archive delivered separately, not uploaded to GitHub; local recovery pending. Preserve R1 unchanged; do not run it as an accepted candidate.
+- **Correction plan, not implemented:** R2 separate version/path, explicit pre-decode depth bound (proposed 16), quote/escape-aware bounded scan and stable limit error; retain all original tests, correct the one assertion to verify deterministic rejection, add boundary cases and brackets/escapes inside strings, positive/negative regression. Do not weaken input safety. No retry before error and baseline registration merge/readback.
+- **Retest:** NOT_EXECUTED. R1 remains BLOCKED, R2 source/test not executed. P1 authorization already granted within offline scope; actual Windows sync and later offline acceptance separate from isolated result.
+- **Prevention:** Require explicit parser resource limits, version-independent error contract and depth boundary tests before acceptance. Preserve both failure and successful correction evidence; no runtime inference.
+- **Status:** OPEN; LL_ERROR_RECORD=PENDING_SYNC and BASELINE_UPDATE=PENDING_SYNC until owner-approved documentation merge/readback. Six historical gates remain OPEN, historical mapping 0/8; CJ-LL-015/018/031 OPEN, V1_NO_GO, DB recovery NOT_TESTED. No Docker, database, F-drive, historical runner, operational baseline promotion, business merge or release authorization.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -678,3 +692,4 @@
 | 2026-12-03 | 3.37 | Record CJ-LL-034 stale local governance read failure and retrospective precheck preservation; eight-field follow-up and local sync not executed, main merge/readback pending. |
 | 2026-12-03 | 3.38 | Owner accepts D5-C 8FIELD R1 limited retest; document 034 correction evidence, residual original transcript gap and 031 8/8 shape/0/8 semantics; no operational gate change; PR merge/readback pending. |
 | 2026-12-03 | 3.39 | P0 Windows actual 44/44, 10/10 governance, 11/11 source and 3/3 evidence; propose 034 scoped closure after PR17 merge/readback, preserve original transcript gap; new document PR pending. |
+| 2026-12-03 | 3.40 | Register CJ-LL-035 before retry: L3-P1AB R1 isolated 69/70 FAIL, preserve exact source/report/archive; explicit depth guard correction proposed, retest pending, no operational gate changes. |
