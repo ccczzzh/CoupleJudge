@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.67",
+  "version": "1.68",
   "updated": "2026-12-03",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -32,13 +32,13 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 49,
+      "FILE_SHA256": 57,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 68,
-      "SCRIPT_SHA256": 65,
-      "MANIFEST_SHA256": 59,
+      "REPORT_SHA256": 69,
+      "SCRIPT_SHA256": 70,
+      "MANIFEST_SHA256": 60,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 23,
+      "ARCHIVE_SHA256": 25,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 13,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 268,
-    "total_records": 350,
+    "file_sha256_count": 285,
+    "total_records": 367,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -71,9 +71,10 @@
       "2026-12-03 R3 Windows: five new evidence references, same test log hash at distinct isolated/Windows objects; actual owner Windows 88+20 and all sync pins reported PASS, outer supplied JSON independently hashed exact, child and raw streams not independently read. 035/036 proposed scoped closure; no operational pins changed.",
       "2026-12-03 P1-C R1: eight immutable build-failure evidence references; candidate manifest absent, no tests or local sync executed. Retrospective report not full original terminal transcript. Previous exact R3 archive and pure A/B source hashes reused; no runtime pin changes.",
       "2026-12-03 P1-C R2: thirteen new isolated build/synthetic candidate evidence references. 15+88+89+23 PASS; old failure archive and four source files unchanged; actual Windows pending, no runtime pins changed.",
-      "2026-12-03 P1-C R2 Windows: six evidence references; owner-reported 88+89+23 PASS, exact outer JSON hash independently reconstructed, ten file hashes/sizes match verified delivered ZIP; child/raw logs not independently read. 15 isolated build checks not repeated on Windows. 037 scoped closure proposed; no operational pin changes."
+      "2026-12-03 P1-C R2 Windows: six evidence references; owner-reported 88+89+23 PASS, exact outer JSON hash independently reconstructed, ten file hashes/sizes match verified delivered ZIP; child/raw logs not independently read. 15 isolated build checks not repeated on Windows. 037 scoped closure proposed; no operational pin changes.",
+      "2026-12-03 P1-D R1: 17 new isolated build/synthetic candidate references. 15+88+89+65+27 PASS; four original A/B/C sources and three archive pins retained; Windows pending. No real historical mapping or independent capture/continuity inference; no operational pin change."
     ],
-    "distinct_64_hex_values_records_only": 277
+    "distinct_64_hex_values_records_only": 294
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -4599,6 +4600,193 @@
       "method": "CJ-DOCKER-LAYERED-1.0",
       "version": "1.1-L3-P1C-R2",
       "reviewed_main_commit": "2ee4b924a00d29ec333ba957b6f6f30e3d05ca87"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_README": {
+      "type": "FILE_SHA256",
+      "value": "e4b07d0f6c3ce855ea0cd0f34596fa9d017bef87e8c5ceb29bd2a3c9724d40d4",
+      "object": "CJ_Docker_Collector_v1.1_L3_P1D_R1/README.md",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "ad0c5477bd962e5912e10b6e339b8aa30212fcca892f5f1d20a9daf7954ce2fb",
+      "object": "CJ_Docker_Collector_v1.1_L3_P1D_R1/SOURCE_SHA256.txt",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_COMPARATOR": {
+      "type": "SCRIPT_SHA256",
+      "value": "385e5cd053bb7d6a2977d8a5524261d40aec7db2829cdd31bf41d32816d20fad",
+      "object": "CJ_Docker_Collector_v1.1_L3_P1D_R1/endpoint_compare.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_TEST_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "d1f17ea07caee2d4f8966f6bff6a9c552e2f330dd08ec75d584fccc3a3dc36c6",
+      "object": "CJ_Docker_Collector_v1.1_L3_P1D_R1/test_endpoint_compare.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_RUNNER": {
+      "type": "SCRIPT_SHA256",
+      "value": "385f2aba03dcafd7172f42fced17956017556b272be8d47846ee5d6823b88e7b",
+      "object": "CJ_Docker_Collector_v1.1_L3_P1D_R1/run_p1d.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_SYNC_HELPER": {
+      "type": "SCRIPT_SHA256",
+      "value": "995477f62092ece98f6f4d5770b6a8674b461c7a045fc5ebd9bc27f078e8ad8c",
+      "object": "CJ_Docker_Collector_v1.1_L3_P1D_R1/sync_pr23.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "144e8bd47884122df47e0ff67c5cfca8fb7a93be6309bebe7a63b1a10d6a493f",
+      "object": "CJ_V11_L3_P1D_R1_20261203_223212_5faa3356/RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_AB_TEST_LOG": {
+      "type": "FILE_SHA256",
+      "value": "88c4b9291b5a0101d87589f187fcb7d30bbff35be4f12b5815ca0e26874879f4",
+      "object": "CJ_V11_L3_P1D_R1_20261203_223212_5faa3356/TESTS.txt",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_C_TEST_LOG": {
+      "type": "FILE_SHA256",
+      "value": "647d99d047836b954b35261a89c9c345fd4e5ddd7ea20e40f60f8abfd15a4c39",
+      "object": "CJ_V11_L3_P1D_R1_20261203_223212_5faa3356/PROJECTION_TESTS.txt",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_D_TEST_LOG": {
+      "type": "FILE_SHA256",
+      "value": "bbf1fc0958cb0ff502915cdb651b4c74fdf68628d214e153442a36c4567bee2f",
+      "object": "CJ_V11_L3_P1D_R1_20261203_223212_5faa3356/ENDPOINT_TESTS.txt",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_SYNC_SELFTEST": {
+      "type": "FILE_SHA256",
+      "value": "cc7a83c8c527ffaf46ee1a38b3c8c7e159840282fbafe8b6cc70b5cc7ce654a5",
+      "object": "CJ_V11_L3_P1D_R1_20261203_223212_5faa3356/SYNC_HELPER_SELFTEST.stdout",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_BUILD_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "9391326752f05bfbfc88cf9a5919f1deb00889d2e6ffd19e2ccce1b6a2da0d1f",
+      "object": "BUILD_SOURCE/build_cj_l3_p1d_r1.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_BUILD_LOG": {
+      "type": "FILE_SHA256",
+      "value": "8becc3e4879fbac3b28294ffdf6c9b5091fbd0063739fa3765d9c45d60a73d63",
+      "object": "BUILD_EVIDENCE/CJ_P1D_R1_BUILD.txt",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_RUN_STDOUT": {
+      "type": "FILE_SHA256",
+      "value": "dc2c007975c00a6e516a48baa0ebc29359004b017b198d71aa9bb8c6ff383748",
+      "object": "RUN_EVIDENCE/CJ_P1D_R1_RUN.txt",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_REGISTRY_BUILD_INPUT": {
+      "type": "FILE_SHA256",
+      "value": "173d53c9a2b7bff9f0e4af55a64a5307e548f12a8f637ce88c62b82bc1472779",
+      "object": "BUILD_INPUTS/c_registry_rows.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_WINDOWS_PACKAGE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "c2c37b48c95cef8be3ae2ff87f399c40355606e8e5ce0d353c4a7d899b1e7f97",
+      "object": "CJ_L3_P1D_R1_WINDOWS.zip",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_ISOLATED_EVIDENCE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "c25295251e41dfebbf942d761dd098767cbbef509fc6890d77276f68064ff2e2",
+      "object": "CJ_L3_P1D_R1_ISOLATED_EVIDENCE.zip",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS_BUILD_AND_SYNTHETIC_EVIDENCE; Windows pending; not operational pin",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1D-R1",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
     }
   },
   "network_baseline": {
@@ -5240,6 +5428,13 @@
       "change": "Add actual P1-C R2 Windows 200/200 and six evidence references; 037 scoped closure proposed, retain original failure; no operational change.",
       "prior_registry_blob": "fae0198dc5101937d6527df8f9ad158a9ec1b501",
       "prior_main_commit": "2ee4b924a00d29ec333ba957b6f6f30e3d05ca87"
+    },
+    {
+      "date": "2026-12-03",
+      "version": "1.68",
+      "change": "P1-D R1 actual isolated 284/284 incl. build, 17 evidence references, Windows 269 pending; no operational changes.",
+      "prior_registry_blob": "9b80212fa14be2f43932c4222d4111efc793c282",
+      "prior_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6"
     }
   ],
   "diagnostic_image_inventory": {
@@ -6643,6 +6838,97 @@
         "baseline_approved": false,
         "release": "V1_NO_GO"
       }
+    },
+    "l3_p1d_r1": {
+      "status": "ISOLATED_PASS_SCOPED_WINDOWS_PENDING",
+      "source": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS",
+      "run_id": "20261203_223212_5faa3356",
+      "python": "3.13.5",
+      "reviewed_main_commit": "9f3c7e8d6a0a997034004614a2cedd207894dca6",
+      "pr23_merge_readback": "PASS_3_OF_3",
+      "evidence_keys": [
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_README",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_MANIFEST",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_COMPARATOR",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_TEST_SOURCE",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_RUNNER",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_SYNC_HELPER",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_REPORT",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_AB_TEST_LOG",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_C_TEST_LOG",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_D_TEST_LOG",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_SYNC_SELFTEST",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_BUILD_SOURCE",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_BUILD_LOG",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_RUN_STDOUT",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_REGISTRY_BUILD_INPUT",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_WINDOWS_PACKAGE",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_ISOLATED_EVIDENCE"
+      ],
+      "unchanged_core_keys": [
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1C_R1_PROJECTION",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1C_R1_TEST_SOURCE",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1AB_R2_TRANSPORT_SOURCE",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1AB_R2_TEST_SOURCE"
+      ],
+      "embedded_archive_keys": [
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1C_R1_FAILED_ARCHIVE",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1AB_R3_WINDOWS_PACKAGE",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1C_R2_WINDOWS_PACKAGE"
+      ],
+      "core_and_archives_byte_identical": true,
+      "build_tests": 15,
+      "build_passed": 15,
+      "build_exit": 0,
+      "manifest_input_files": 12,
+      "package_files": 13,
+      "source_before_after": "PASS_ISOLATED_13_OF_13",
+      "registry_contract_rows": 30,
+      "contract_sha256": "78edd1e8c913a1998d47e490cdf4773d8f69b60d78e0a0586a0daf2b7604e3b3",
+      "contract_registry_independent_match": true,
+      "c_archive_metadata_match": true,
+      "ab_tests": 88,
+      "ab_passed": 88,
+      "c_tests": 89,
+      "c_passed": 89,
+      "d_tests": 65,
+      "d_passed": 65,
+      "helper_tests": 27,
+      "helper_passed": 27,
+      "total_isolated_checks": 284,
+      "windows_expected_tests": 269,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "exit_code": 0,
+      "windows_package_entries": 13,
+      "isolated_evidence_entries": 26,
+      "archive_integrity": "PASS_BOTH",
+      "archive_remote_upload": "NOT_EXECUTED",
+      "local_windows_sync": "NOT_EXECUTED",
+      "owner_windows_retest": "NOT_EXECUTED",
+      "new_error": "NONE_REPORTED_BY_THIS_RUN",
+      "baseline_update": "PENDING_SYNC",
+      "merge_order": "WINDOWS_AT_PR23_FIRST_UNLESS_NEW_FAILURE_REQUIRES_REGISTRATION",
+      "endpoint_scope": "SYNTHETIC_ENDPOINT_COMPARISON_ONLY",
+      "capture_independence": "NOT_VERIFIED",
+      "intervening_activity": "NOT_VERIFIED",
+      "historical_representation": "SEPARATE_SYNTHETIC_PROVENANCE_CHECK_AND_AGGREGATE_TAGS_ONLY",
+      "historical_semantics_resolved": 0,
+      "unverified_gates": [
+        "SOURCE_FULL_CONFIG",
+        "DEPENDENCY_HELPER_FULL_CONFIG",
+        "FAILED_HELPER_FULL_CONFIG",
+        "HISTORICAL_ATTRIBUTE_MAPPING",
+        "NORMALIZED_PROJECTION_TRANSPORT",
+        "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+      ],
+      "semantic_mapping_approved": false,
+      "runtime": "NOT_EXECUTED",
+      "baseline_approved": false,
+      "release": "V1_NO_GO"
     }
   }
 }
