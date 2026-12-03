@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.38  
+**Version:** 3.39  
 **Created / updated:** 2026-12-03 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -84,7 +84,7 @@
 
 | [CJ-LL-033](#cj-ll-033) | 2026-12-01 | D4-C documentation sync interrupted by tool-call limit | RESOLVED_SCOPED — missing TODO write and readback PASS |
 
-| [CJ-LL-034](#cj-ll-034) | 2026-12-03 | Stale local governance precheck and inline evidence preservation gap | OPEN |
+| [CJ-LL-034](#cj-ll-034) | 2026-12-03 | Stale local governance precheck and inline evidence preservation gap | RESOLVED_SCOPED |
 
 ## 3. Detailed records / 详细记录
 
@@ -562,6 +562,9 @@
 - **Review disposition:** stale-checkout/local AGENTS missing fix RETEST=PASS_SCOPED for three checked governance files and exact revision; cause confirmed as outdated checkout, not general filesystem issue. New workflow addresses prior source-preservation gap in scope, but original missing full transcript remains a permanent evidence limitation. Keep CJ-LL-034 OPEN pending this PR's owner merge/readback and final scoped status decision; no new Windows execution error reported. Do not expand to all governance files, local untracked content, or runtime acceptance. LL_ERROR_RECORD=PENDING_SYNC for this update; no normal dependent implementation until merge/readback.
 - **Related 031 evidence (not closure):** 8/8 shapes inspected, 0/8 semantics resolved; seven nonempty mount strings have bind token and delimiters but exact mapping unknown; one configured host_port is empty string, meaning UNKNOWN. No historical mapping, full config, transport or baseline approval. All six existing gates, 015/018/031 OPEN, V1_NO_GO and database recovery NOT_TESTED remain. Layer 3 design only in TODO; actual implementation/live capture and Layer 4 promotion separate approval. No Docker/DB/F drive/historical runner execution.
 
+- **2026-12-03 P0 follow-up / scoped closure proposal:** PR #17 merged at `96c753e7be34f88f1f66cb50eff64f38f1f74062`, 3/3 exact remote files. Owner Windows run `20261203_203247_914eca64`, Python 3.11.9, LOCAL_P0_EVIDENCE_READY_REVIEW_REQUIRED; local_sync PASS_SCOPED; 44/44 Git commands exit0; head before `75bde2922414cc31318adf5bc888453a7fae3924`, target and both remote observations exact; tracked clean, 10/10 commit/worktree governance blobs, 11/11 old source/manifest SHA256 and 3/3 prior evidence SHA256. Independent report reconstruction SHA256, delivered launcher SHA256 and reported head/remote/10 blob stdout hashes match. `Testing/Scripts/CJ_L3_P0_Sync_R1.py` SHA256 `b36868e9a13a1ecd23c8a9c342e7c003ef2c7b112beac485577d0dc3ebc1ccd2`; `Testing/Runs/CJ_V11_L3_P0_SYNC_R1_20261203_203247_914eca64/RESULTS.json` SHA256 `7675b77bfaa24f11c1bf5a9ebb525c7836b71f4efc4a3b306114922a62d1db36`. New launcher stores source and raw Git output locally; actual E-drive byte checks are owner-reported; private streams and run SOURCE.py not independently inspected.
+- **Current disposition:** RESOLVED_SCOPED proposed for outdated checkout/local governance and subsequent saved-source workflow, supported by actual bounded retests and merged/read-back PR #17. Original inline transcript preservation failure remains permanently recorded, not retroactively fixed; no broader runtime or historical equivalence. This new disposition is pending owner merge/readback of this proposal. No new Windows execution error. CJ-LL-015/018/031 and all six historical gates remain OPEN; 0/8 semantic resolution, V1_NO_GO. No Docker, DB, F-drive or historical runner execution. L3-P1 already conditionally authorized but canonical registry update/readback pending before dependent implementation.
+
 <a id="cj-ll-033"></a>
 ### CJ-LL-033 — D4-C documentation sync interrupted by tool-call limit
 
@@ -674,3 +677,4 @@
 
 | 2026-12-03 | 3.37 | Record CJ-LL-034 stale local governance read failure and retrospective precheck preservation; eight-field follow-up and local sync not executed, main merge/readback pending. |
 | 2026-12-03 | 3.38 | Owner accepts D5-C 8FIELD R1 limited retest; document 034 correction evidence, residual original transcript gap and 031 8/8 shape/0/8 semantics; no operational gate change; PR merge/readback pending. |
+| 2026-12-03 | 3.39 | P0 Windows actual 44/44, 10/10 governance, 11/11 source and 3/3 evidence; propose 034 scoped closure after PR17 merge/readback, preserve original transcript gap; new document PR pending. |

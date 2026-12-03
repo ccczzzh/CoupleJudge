@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.61",
+  "version": "1.62",
   "updated": "2026-12-03",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,8 +34,8 @@
     "counts_by_type": {
       "FILE_SHA256": 26,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 56,
-      "SCRIPT_SHA256": 45,
+      "REPORT_SHA256": 57,
+      "SCRIPT_SHA256": 46,
       "MANIFEST_SHA256": 55,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 15,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 13,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 201,
-    "total_records": 283,
+    "file_sha256_count": 203,
+    "total_records": 285,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -62,9 +62,10 @@
       "No password, token, authentication verifier, raw log, database contents, private review contents, or user identifiers imported. Already documented non-secret artifact hashes only.",
       "Historical references are not execution authorization or current resource pins. Full historical 14-container set lives in R1_1_INSPECT_FIELDS_REPORT; verify hash before reading. Fourth-generation bridge approved for preparation baseline only; further replacement and execution require separate review. Prior approvals preserved.",
       "2026-12-01 additions: documented E snapshot path and owner-reported pre-review manifest hash; original source_main_commit and historical source_refs retained. F backup root retired from active daily policy; no actual backup or recovery verified.",
-      "2026-12-03 D5-C follow-up: previous distinct_64_hex_values aggregate 215 differs from 210 unique exact 64-hex record values in v1.60. Preserve the legacy scope aggregate and separately record exact current records-only distinct count (213); do not reinterpret the original scanned-document inventory as a new scan. Three new evidence references only; no runtime pins changed."
+      "2026-12-03 D5-C follow-up: previous distinct_64_hex_values aggregate 215 differs from 210 unique exact 64-hex record values in v1.60. Preserve the legacy scope aggregate and separately record exact current records-only distinct count (213); do not reinterpret the original scanned-document inventory as a new scan. Three new evidence references only; no runtime pins changed.",
+      "2026-12-03 L3 P0: two new evidence references, exact records-only distinct 64-hex count 215; legacy scanned-document aggregate retained with original scope. No historical records or runtime pins replaced."
     ],
-    "distinct_64_hex_values_records_only": 213
+    "distinct_64_hex_values_records_only": 215
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -3853,6 +3854,28 @@
       "method": "CJ-DOCKER-LAYERED-1.0",
       "version": "1.1-D5C-8FIELD-R1",
       "reviewed_main_commit": "75bde2922414cc31318adf5bc888453a7fae3924"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P0_SYNC_R1_RUNNER": {
+      "type": "SCRIPT_SHA256",
+      "value": "b36868e9a13a1ecd23c8a9c342e7c003ef2c7b112beac485577d0dc3ebc1ccd2",
+      "object": "Testing/Scripts/CJ_L3_P0_Sync_R1.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "DELIVERED_SOURCE_INDEPENDENT_SHA256_MATCHES_OWNER_REPORTED_WINDOWS_SOURCE_PIN; local run SOURCE.py not independently read",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P0-SYNC-R1",
+      "reviewed_main_commit": "96c753e7be34f88f1f66cb50eff64f38f1f74062"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P0_SYNC_R1_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "7675b77bfaa24f11c1bf5a9ebb525c7836b71f4efc4a3b306114922a62d1db36",
+      "object": "Testing/Runs/CJ_V11_L3_P0_SYNC_R1_20261203_203247_914eca64/RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_ACTUAL_WINDOWS_RESULT; supplied JSON independently reconstructed LF plus final newline SHA256 exact; 44 command results, target/predecessor/remote and 10 governance stdout hashes reconciled; original local bytes and private streams not independently accessed",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P0-SYNC-R1",
+      "reviewed_main_commit": "96c753e7be34f88f1f66cb50eff64f38f1f74062"
     }
   },
   "network_baseline": {
@@ -4431,6 +4454,13 @@
       "change": "Register retrospective precheck and owner-accepted D5-C 8FIELD R1 script/report evidence; 26/26 Git commands, 3/3 scoped governance, 8/8 structure, 0/8 semantics; no live or baseline approval. Existing records preserved; separate distinct exact records-only count.",
       "prior_registry_blob": "d74bdd528ddda5d64e57dd0733b80310b9515778",
       "prior_main_commit": "75bde2922414cc31318adf5bc888453a7fae3924"
+    },
+    {
+      "date": "2026-12-03",
+      "version": "1.62",
+      "change": "Register actual Windows Layer 3 P0 sync/verification source and report; 44/44 Git commands, 10/10 governance, 11/11 old sources, 3/3 earlier evidence; no live transport or operational baseline approval.",
+      "prior_registry_blob": "ed0ff5d804de0bd83bf15194f5e7745a44cf6538",
+      "prior_main_commit": "96c753e7be34f88f1f66cb50eff64f38f1f74062"
     }
   ],
   "diagnostic_image_inventory": {
@@ -5334,6 +5364,44 @@
       ],
       "layer_3": "DESIGN_ONLY_IMPLEMENTATION_AND_LIVE_NOT_AUTHORIZED",
       "live_capture": "NOT_EXECUTED",
+      "baseline_approved": false,
+      "release": "V1_NO_GO"
+    },
+    "l3_p0": {
+      "status": "LOCAL_EVIDENCE_PASS_SCOPED_REGISTRY_UPDATE_PENDING_SYNC",
+      "source": "OWNER_REPORTED_ACTUAL_WINDOWS; supplied report and delivered launcher independently hashed",
+      "run_id": "20261203_203247_914eca64",
+      "python": "3.11.9",
+      "runner_key": "CJ_DOCKER_COLLECTOR_V11_L3_P0_SYNC_R1_RUNNER",
+      "report_key": "CJ_DOCKER_COLLECTOR_V11_L3_P0_SYNC_R1_REPORT",
+      "head_before": "75bde2922414cc31318adf5bc888453a7fae3924",
+      "head_after": "96c753e7be34f88f1f66cb50eff64f38f1f74062",
+      "checkpoint": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
+      "git_commands": 44,
+      "git_commands_exit_zero": 44,
+      "governance_blobs_matched": 10,
+      "old_source_sha256_matched": 11,
+      "remote_checkpoint_blobs_matched": 11,
+      "prior_evidence_sha256_matched": 3,
+      "report_sha256_reconstructed": "PASS",
+      "delivered_source_sha256": "PASS",
+      "head_remote_blob_stdout_hashes": "PASS",
+      "original_local_bytes": "OWNER_REPORTED_NOT_INDEPENDENTLY_ACCESSED",
+      "private_git_streams": "LOCAL_ONLY_NOT_INDEPENDENTLY_INSPECTED",
+      "baseline_precheck": "PASS_SCOPED",
+      "baseline_update": "PENDING_SYNC",
+      "ll_034": "RESOLVED_SCOPED_PROPOSED; original transcript gap retained",
+      "historical_semantics_resolved": 0,
+      "unverified_gates": [
+        "SOURCE_FULL_CONFIG",
+        "DEPENDENCY_HELPER_FULL_CONFIG",
+        "FAILED_HELPER_FULL_CONFIG",
+        "HISTORICAL_ATTRIBUTE_MAPPING",
+        "NORMALIZED_PROJECTION_TRANSPORT",
+        "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+      ],
+      "layer3_p1": "OWNER_AUTHORIZED_CONDITIONAL_PENDING_REGISTRATION_NOT_EXECUTED",
+      "runtime": "NOT_EXECUTED",
       "baseline_approved": false,
       "release": "V1_NO_GO"
     }
