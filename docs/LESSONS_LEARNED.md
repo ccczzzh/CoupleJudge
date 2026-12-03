@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.42  
+**Version:** 3.43  
 **Created / updated:** 2026-12-03 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -89,6 +89,8 @@
 | [CJ-LL-035](#cj-ll-035) | 2026-12-03 | L3-P1AB R1 deep JSON rejection stage/code mismatch | RESOLVED_SCOPED |
 
 | [CJ-LL-036](#cj-ll-036) | 2026-12-03 | R2 Windows sync helper failure and incorrect P0 evidence path | RESOLVED_SCOPED |
+
+| [CJ-LL-037](#cj-ll-037) | 2026-12-03 | P1-C R1 builder manifest input count mismatch | OPEN |
 
 ## 3. Detailed records / 详细记录
 
@@ -615,6 +617,14 @@
 - **2026-12-03 actual Windows R3 sync retest:** Owner Windows R3 run 20261203_214124_42f6683d, Python3.11.9, PASS_SCOPED_SYNTHETIC_REVIEW_REQUIRED, sync child 20261203_214124_dfb37134 exit0, PR20_LOCAL_SYNC_PASS_SCOPED, no error, local_sync PASS_SCOPED. Reported 44 Git calls, 10 governance, 19 registry references, 11 old source, 5 prior evidence (including corrected P0 R1 report), 3 prior R2 failure evidence, 7 old R2 package pins all passed per launcher gate; 8/8 R3 package files verified against delivered ZIP independent byte/size hashes, both delivered R3 ZIP archives exact registered SHA256 and integrity PASS. Saved source pre/post verification enforced by reviewed launcher; actual owner E-drive bytes and child raw Git streams not independently read. 88/88 unchanged core tests, 20/20 helper selftests exit0, zero failures/errors/skips/expected failures/unexpected successes; test-log SHA256 equals isolated run. Supplied outer JSON reconstructed independently with LF and final newline, SHA256 exact 70444d536f55eb15d360136a74c9181296ccb02e26c53ea7a517decf6a454f4f. Child report SHA256 c39bd1f6473a141113d6d0db4a0621f84f82e2d26a5444280fbe29e8f588cd16 verified by outer launcher per reviewed source; child full JSON not independently provided. SYNC.stdout SHA256 24201144383c5727f889d8ab86f66d70111b256afdeba2b4d121b0d14ba3bcd1 and helper stdout SHA256 299779d7536ec37081909d0af8f1e23ba93f8d7b775f03cb90a9e1362df913f8 owner-reported; raw bytes not independently read. No new error reported, BASELINE_PRECHECK PASS_SCOPED_LOCAL_OFFLINE_PINS, BASELINE_UPDATE PENDING_SYNC. Original R1/R2 failures retained.
 - **Disposition:** CJ-LL-036 RESOLVED_SCOPED proposed for exact registry reference validation, corrected P0 path and actual Windows sync gate; original failed R2 evidence hashes match per R3. CJ-LL-035 scoped resolution proposed as above. Success path of outer child report handling verified; post-sync-failure branch on Windows not independently re-exercised, prior blocked R2 retained. No claim of live transport, operational baseline or release. LL_ERROR_RECORD=NONE_REPORTED_BY_THIS_RUN; LL_RETEST=PASS_SCOPED_NEW_SYNTHETIC_ONLY; merge/readback pending for proposed status.
 
+<a id="cj-ll-037"></a>
+### CJ-LL-037 — P1-C R1 builder manifest input count mismatch
+
+- **Actual build failure / diagnosis:** PR21 owner-approved merge ecaa90022f4c23e0ed029a1b24d0b8b9535d92a2 at 21:45:38 UTC, exact 3/3 main readback, LL3.42 / registry1.65 (323 records). CJ-LL-035 and 036 RESOLVED_SCOPED. P1-C R1 independent draft source written: strict bounded UTF-8/JSON typed synthetic single-endpoint projection, fixed invented 17/5/1/10 resource inventory, six state fields, selected role config/mount checks, local historical raw representations with missing/null/empty/UNKNOWN tags, redacted count/status-only public summary, 89 planned test methods/cases (static AST count only). No full historical equivalence, actual CLI or endpoint comparator. Exact original R3 package verified and included, unchanged A/B transport.py and test_transport.py. New sync helper static 24-row registry contract SHA256 410acd06c00f0e0346cef715340091957481d2641e2b1d002ad7b6b1112a5c97 independently matched current main extraction; proposed 23 helper checks, NOT_EXECUTED. P1-C build source saved before execution. Actual command python -I -B /mnt/data/build_cj_l3_p1c_r1.py exited 1 at line55: AssertionError, actual eight candidate input files but assertion expected seven. Manifest not written, no candidate test or Git sync executed. Confirmed stale hardcoded count, not runtime/test failure; candidate AST parses, runner FILES exact eight-name set. No retry, preserve failed candidate and builder. Retrospective failure report SHA256 bccea01b6b9064ef710d22ac9a75ee6b754c60aede831e416e7798a7a4e5a793 (not original terminal transcript), build source SHA256 d11430a71cc6fae7d14d3a4640c51dfbeb5ee960ab4468413005b5276f1ddb6f, immutable failed evidence ZIP SHA256 c6ed1c4e109f715e97794f59aad998ed387ad797eb7eb1df128bf1a6fed86bce, 10 entries CRC PASS. Archive delivered separately; no candidate/archive uploaded to GitHub or recovered on Windows.
+- **Confirmed cause:** stale literal count 7 in final builder assertion, eight intended candidate files exist (README, runner, helper, projection, projection tests, two retained A/B sources, original R3 ZIP). Candidate runner FILES has exactly those eight names; SOURCE_SHA256.txt absent. Do not count this as failed projection test or successful execution. No safety check relaxed.
+- **Proposed correction:** new version/path, derive exact expected input name set from reviewed contract and independently compare to runner FILES; reject missing/extra/duplicate files before manifest generation, verify output manifest coverage and actual hashes; retain original builder and draft. Separate positive/negative package tests before runtime candidate tests, no change to existing safety assertions; pin new approved main and re-review registry. Retest NOT_EXECUTED.
+- **Status:** OPEN / LL_ERROR_RECORD=PENDING_SYNC, registration before normal retry; no Docker, DB, F access, old runners, baseline promotion or release. 035/036 remain RESOLVED_SCOPED, historical failure records retained.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -727,3 +737,4 @@
 | 2026-12-03 | 3.41 draft | Confirm CJ-LL-036 actual child failure: Git sync PASS, 44/44, 10/10, 11/11, evidence 4/5; wrong P0 path sole failed pin; 029 scoped recovery proposed; R3 pending approved registration. |
 | 2026-12-03 | 3.42 | R3 isolated 88/88 +20/20 and independent registry contract 19/19; preserve R1/R2; 036 and 035 OPEN Windows pending. |
 | 2026-12-03 | 3.42 draft | Actual Windows R3 88/88 +20/20, all sync pins pass, propose 035/036 scoped closure; preserve R1/R2 failures and all operational gates. |
+| 2026-12-03 | 3.43 | Register CJ-LL-037 actual P1-C R1 build assertion failure before retry; 8 intended files vs 7, manifest absent, no tests, original source preserved. |
