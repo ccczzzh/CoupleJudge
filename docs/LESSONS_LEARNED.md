@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.40  
+**Version:** 3.41  
 **Created / updated:** 2026-12-03 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -587,6 +587,10 @@
 - **Prevention:** Require explicit parser resource limits, version-independent error contract and depth boundary tests before acceptance. Preserve both failure and successful correction evidence; no runtime inference.
 - **Status:** OPEN; LL_ERROR_RECORD=PENDING_SYNC and BASELINE_UPDATE=PENDING_SYNC until owner-approved documentation merge/readback. Six historical gates remain OPEN, historical mapping 0/8; CJ-LL-015/018/031 OPEN, V1_NO_GO, DB recovery NOT_TESTED. No Docker, database, F-drive, historical runner, operational baseline promotion, business merge or release authorization.
 
+- **2026-12-03 R2 actual isolated retest:** PR #19 merged and exact 3/3 main readback at `34e599163b6c183d58523d4d5b87781a52557624` before repair, LL3.40/registry1.63. R1 ZIP SHA256 reverified, 15/15 archive entries integrity PASS, six candidate source/manifest files byte-identical to saved run source and original isolated files; original report/log SHA256 match. R1 retained, never executed. R2 separate version, explicit quote/escape-aware pre-decode structural nesting limit 16, fixed JSON_DEPTH_LIMIT, malformed brackets/unterminated strings rejected; existing line/byte, JSON duplicate-key and resource shape checks retained. AST comparison verifies 69/70 original test bodies identical, one original deep input assertion updated to deterministic error; all original inputs and other safety assertions retained. 18 additional tests. Actual run `20261203_205103_a3ac488c` Python3.13.5, isolated, exit0, 88/88 PASS; separate sync helper 8/8 PASS; source pre/post byte verification PASS. No live CLI, historical runner or DB execution.
+- **Evidence:** report SHA256 `02e7745858330daba50ae1937b257c97ffb932c4d13e602bdcfa45efff20dc63`; test log `05bf236963c91557f35aedc94d5d11e76efca0223baaf050655a5840cbd49a21`; manifest `fdb79aebef3e667b66aa7f612c4602d9938fb463ac92a880863c4705f3caa518`; Windows candidate ZIP `3b0bd1fe374d355c5ccd53a139552b32051a01f9368f6ddbbf7bcfe6843b0f05` (7 entries), isolated evidence ZIP `68565ab6670348fb04bfa7a6864118a48b7b3ded196c560f61f12bedbf040d4c` (12 entries). ZIP integrity and content verification PASS; original R1 ZIP embedded unchanged. Local owner Windows sync/recovery/retest NOT_EXECUTED. No archive uploaded to GitHub.
+- **Disposition:** LL_RETEST=PASS_SCOPED_ISOLATED; keep CJ-LL-035 OPEN pending actual Windows retest and evidence registration. This draft proposes LL3.41. Do not merge before Windows R2 execution because launcher pins PR19 main/registry1.63/LL3.40. After owner Windows result, add evidence to this same proposal, review precise head then obtain merge approval. No P1-C/D dependent implementation until registry registration/readback. All six historical gates, 0/8 semantics, 015/018/031 OPEN, V1_NO_GO and existing prohibitions unchanged.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -693,3 +697,4 @@
 | 2026-12-03 | 3.38 | Owner accepts D5-C 8FIELD R1 limited retest; document 034 correction evidence, residual original transcript gap and 031 8/8 shape/0/8 semantics; no operational gate change; PR merge/readback pending. |
 | 2026-12-03 | 3.39 | P0 Windows actual 44/44, 10/10 governance, 11/11 source and 3/3 evidence; propose 034 scoped closure after PR17 merge/readback, preserve original transcript gap; new document PR pending. |
 | 2026-12-03 | 3.40 | Register CJ-LL-035 before retry: L3-P1AB R1 isolated 69/70 FAIL, preserve exact source/report/archive; explicit depth guard correction proposed, retest pending, no operational gate changes. |
+| 2026-12-03 | 3.41 | CJ-LL-035 R2 isolated 88/88 plus helper 8/8 PASS; original R1 preserved; Windows retest pending, keep OPEN; no gate promotion. Draft must remain unmerged until pinned Windows retest. |
