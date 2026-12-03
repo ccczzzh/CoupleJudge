@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.60",
-  "updated": "2026-12-01",
+  "version": "1.61",
+  "updated": "2026-12-03",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -34,8 +34,8 @@
     "counts_by_type": {
       "FILE_SHA256": 26,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 54,
-      "SCRIPT_SHA256": 44,
+      "REPORT_SHA256": 56,
+      "SCRIPT_SHA256": 45,
       "MANIFEST_SHA256": 55,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 15,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 13,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 198,
-    "total_records": 280,
+    "file_sha256_count": 201,
+    "total_records": 283,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -61,8 +61,10 @@
       "References describe recorded evidence, not freshly measured local files. All source_refs line numbers refer to source_main_commit, not moving main.",
       "No password, token, authentication verifier, raw log, database contents, private review contents, or user identifiers imported. Already documented non-secret artifact hashes only.",
       "Historical references are not execution authorization or current resource pins. Full historical 14-container set lives in R1_1_INSPECT_FIELDS_REPORT; verify hash before reading. Fourth-generation bridge approved for preparation baseline only; further replacement and execution require separate review. Prior approvals preserved.",
-      "2026-12-01 additions: documented E snapshot path and owner-reported pre-review manifest hash; original source_main_commit and historical source_refs retained. F backup root retired from active daily policy; no actual backup or recovery verified."
-    ]
+      "2026-12-01 additions: documented E snapshot path and owner-reported pre-review manifest hash; original source_main_commit and historical source_refs retained. F backup root retired from active daily policy; no actual backup or recovery verified.",
+      "2026-12-03 D5-C follow-up: previous distinct_64_hex_values aggregate 215 differs from 210 unique exact 64-hex record values in v1.60. Preserve the legacy scope aggregate and separately record exact current records-only distinct count (213); do not reinterpret the original scanned-document inventory as a new scan. Three new evidence references only; no runtime pins changed."
+    ],
+    "distinct_64_hex_values_records_only": 213
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -3818,6 +3820,39 @@
       "version": "1.1-D5C",
       "reviewed_main_commit": "da6387678209c9eee3e07e8cebad82897e62c899",
       "size": 820
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5C_FOLLOWUP_PRECHECK": {
+      "type": "REPORT_SHA256",
+      "value": "9c3902c7630de229225fa8bf6caccb149b2012e453acec5d381526503205cbd1",
+      "object": "Testing/Runs/CJ_V11_D5_FOLLOWUP_PRECHECK_20261203_034/PRECHECK.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED_RETROSPECTIVE_PRECHECK_SUMMARY; not original transcript or source-before-execution proof",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5C-8FIELD-R1",
+      "reviewed_main_commit": "75bde2922414cc31318adf5bc888453a7fae3924"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5C_8FIELD_R1_RUNNER": {
+      "type": "SCRIPT_SHA256",
+      "value": "7bf675a56dd7031405683aa22ef76eb10eb6c9e1cefac978d061a44af5262613",
+      "object": "Testing/Scripts/CJ_D5C_8Field_Review_R1.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "DELIVERED_SOURCE_INDEPENDENT_SHA256_MATCHES_OWNER_REPORTED_WINDOWS_SOURCE_PIN; local E-drive SOURCE.py not independently read",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5C-8FIELD-R1",
+      "reviewed_main_commit": "75bde2922414cc31318adf5bc888453a7fae3924"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_D5C_8FIELD_R1_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "12d03ed602584e6fb3885bccc483c5f3d0df112f72a4c492ecaf3e2a909dee14",
+      "object": "Testing/Runs/CJ_V11_D5C_8FIELD_R1_20261203_201613_c691ffe3/RESULTS.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "OWNER_REPORTED_ACTUAL_WINDOWS_RESULT; supplied JSON independently reconstructed LF plus final newline SHA256 exact; 26 command results and target/three remote governance stdout hashes reconciled; original local bytes not independently accessed",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-D5C-8FIELD-R1",
+      "reviewed_main_commit": "75bde2922414cc31318adf5bc888453a7fae3924"
     }
   },
   "network_baseline": {
@@ -4389,6 +4424,13 @@
       "change": "Register D5-C runner/report and three reconstructed derived artifact fingerprints; mount/port format gaps remain, no operational pins changed.",
       "prior_registry_blob": "8bcc9c7c4ea7f21f03a682940e682105b7a4b954",
       "prior_main_commit": "cc61b13aa67757e1bab0ad49850e9333d6e517a2"
+    },
+    {
+      "date": "2026-12-03",
+      "version": "1.61",
+      "change": "Register retrospective precheck and owner-accepted D5-C 8FIELD R1 script/report evidence; 26/26 Git commands, 3/3 scoped governance, 8/8 structure, 0/8 semantics; no live or baseline approval. Existing records preserved; separate distinct exact records-only count.",
+      "prior_registry_blob": "d74bdd528ddda5d64e57dd0733b80310b9515778",
+      "prior_main_commit": "75bde2922414cc31318adf5bc888453a7fae3924"
     }
   ],
   "diagnostic_image_inventory": {
@@ -5230,6 +5272,70 @@
       ],
       "live_capture": "NOT_IMPLEMENTED",
       "baseline_approved": false
+    },
+    "d5c_8field_r1": {
+      "status": "OWNER_ACCEPTED_PASS_SCOPED_DOCUMENTATION_PR_PENDING",
+      "source": "OWNER_REPORTED_ACTUAL_WINDOWS; supplied report and delivered script hash independently checked",
+      "run_id": "20261203_201613_c691ffe3",
+      "python": "3.11.9",
+      "precheck_key": "CJ_DOCKER_COLLECTOR_V11_D5C_FOLLOWUP_PRECHECK",
+      "runner_key": "CJ_DOCKER_COLLECTOR_V11_D5C_8FIELD_R1_RUNNER",
+      "report_key": "CJ_DOCKER_COLLECTOR_V11_D5C_8FIELD_R1_REPORT",
+      "head_before": "da6387678209c9eee3e07e8cebad82897e62c899",
+      "head_after": "75bde2922414cc31318adf5bc888453a7fae3924",
+      "git_commands": 26,
+      "git_commands_exit_zero": 26,
+      "governance_files_matched": 3,
+      "local_governance_sync": "PASS_SCOPED",
+      "tracked_clean_before_after": true,
+      "report_sha256_reconstructed": "PASS",
+      "source_sha256_delivered": "PASS",
+      "historical_report_sha256": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+      "fields_inspected": 8,
+      "resolved_semantics": 0,
+      "mount_rows": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        12
+      ],
+      "mount_lengths": [
+        14,
+        27,
+        14,
+        16,
+        27,
+        27,
+        27
+      ],
+      "mount_known_token": "bind",
+      "mount_shape": "all seven contain semicolon colon slash; no digits whitespace control; semantics UNKNOWN",
+      "host_port": {
+        "report_row": 8,
+        "port_index": 1,
+        "length": 0,
+        "representation": "EMPTY_STRING",
+        "semantics": "UNKNOWN"
+      },
+      "earlier_running_observations": "SEPARATE",
+      "historical_attribute_mapping": "FORMAT_DIAGNOSTIC_ONLY",
+      "semantic_mapping_approved": false,
+      "ll_034": "OPEN_PENDING_MERGE_READBACK; scoped local sync correction verified, original transcript gap retained",
+      "unverified_gates": [
+        "SOURCE_FULL_CONFIG",
+        "DEPENDENCY_HELPER_FULL_CONFIG",
+        "FAILED_HELPER_FULL_CONFIG",
+        "HISTORICAL_ATTRIBUTE_MAPPING",
+        "NORMALIZED_PROJECTION_TRANSPORT",
+        "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+      ],
+      "layer_3": "DESIGN_ONLY_IMPLEMENTATION_AND_LIVE_NOT_AUTHORIZED",
+      "live_capture": "NOT_EXECUTED",
+      "baseline_approved": false,
+      "release": "V1_NO_GO"
     }
   }
 }

@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.37  
+**Version:** 3.38  
 **Created / updated:** 2026-12-03 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -557,6 +557,11 @@
 - **Prevention:** Check file existence and local revision before reading newly introduced governance files; read current pinned remote instructions first; record errors even when the surrounding command group exits zero; save complete diagnostic source before execution.
 - **Status:** OPEN. Documentation-only correction proposed through a dedicated branch/PR; owner approval required for merge under CJ-AI-COLLAB-001 section 5. No main self-merge or operational approval implied.
 
+- **2026-12-03 owner-accepted bounded retest:** PR #16 merged/read back at `75bde2922414cc31318adf5bc888453a7fae3924`. Actual Windows run `20261203_201613_c691ffe3` (Python 3.11.9), DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED, local governance sync PASS_SCOPED. 26/26 Git calls exit 0; root/branch/origin, clean tracked state, no in-progress Git operation, exact remote/FETCH_HEAD and fast-forward ancestry, added-path collision guard, final HEAD/clean tracked state, 3/3 commit/worktree blobs and evidence paths untracked. HEAD `da6387678209c9eee3e07e8cebad82897e62c899` -> `75bde2922414cc31318adf5bc888453a7fae3924`. Independent remote readback and recomputation of target/three Git stdout hashes matched supplied report.
+- **Evidence:** launcher `Testing/Scripts/CJ_D5C_8Field_Review_R1.py` SHA256 `7bf675a56dd7031405683aa22ef76eb10eb6c9e1cefac978d061a44af5262613` (delivered source independently hashed); `Testing/Runs/CJ_V11_D5C_8FIELD_R1_20261203_201613_c691ffe3/RESULTS.json` SHA256 `12d03ed602584e6fb3885bccc483c5f3d0df112f72a4c492ecaf3e2a909dee14` (supplied JSON reconstructed LF+final newline independently matched). Launcher saves SOURCE.py before commands; owner report source pin matches; local E-drive source copy and full raw stdout/stderr bytes not independently accessed. Git stdout/stderr hashes and exit status are recorded, not the complete original streams. No retrospective source-before-execution credit for earlier inline command group; preserve prior PRECHECK.json and original failure.
+- **Review disposition:** stale-checkout/local AGENTS missing fix RETEST=PASS_SCOPED for three checked governance files and exact revision; cause confirmed as outdated checkout, not general filesystem issue. New workflow addresses prior source-preservation gap in scope, but original missing full transcript remains a permanent evidence limitation. Keep CJ-LL-034 OPEN pending this PR's owner merge/readback and final scoped status decision; no new Windows execution error reported. Do not expand to all governance files, local untracked content, or runtime acceptance. LL_ERROR_RECORD=PENDING_SYNC for this update; no normal dependent implementation until merge/readback.
+- **Related 031 evidence (not closure):** 8/8 shapes inspected, 0/8 semantics resolved; seven nonempty mount strings have bind token and delimiters but exact mapping unknown; one configured host_port is empty string, meaning UNKNOWN. No historical mapping, full config, transport or baseline approval. All six existing gates, 015/018/031 OPEN, V1_NO_GO and database recovery NOT_TESTED remain. Layer 3 design only in TODO; actual implementation/live capture and Layer 4 promotion separate approval. No Docker/DB/F drive/historical runner execution.
+
 <a id="cj-ll-033"></a>
 ### CJ-LL-033 — D4-C documentation sync interrupted by tool-call limit
 
@@ -668,3 +673,4 @@
 | 2026-12-01 | 3.36 | D5-C derived content3/3 reconciled, seven format fixtures passed, seven mount and one host-port representations unresolved; preserve 031 OPEN. |
 
 | 2026-12-03 | 3.37 | Record CJ-LL-034 stale local governance read failure and retrospective precheck preservation; eight-field follow-up and local sync not executed, main merge/readback pending. |
+| 2026-12-03 | 3.38 | Owner accepts D5-C 8FIELD R1 limited retest; document 034 correction evidence, residual original transcript gap and 031 8/8 shape/0/8 semantics; no operational gate change; PR merge/readback pending. |
