@@ -74,7 +74,7 @@
 
 | [CJ-LL-028](#cj-ll-028) | 2026-12-01 | Assistant illustrative status marker mistaken for PowerShell command | OPEN — instruction clarified; prevention pending verification |
 
-| [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Candidate source paths absent | OPEN — R2 Windows delivery recurrence; earlier scoped recovery retained |
+| [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Candidate source paths absent | RESOLVED_SCOPED — canonical R2 launcher started; initial cause UNKNOWN |
 
 | [CJ-LL-030](#cj-ll-030) | 2026-12-01 | Checkpoint recovery origin string mismatch | RESOLVED_SCOPED — .git allowlist correction and actual recovery PASS |
 
@@ -603,6 +603,9 @@
 - **Next diagnostic only:** Read existing outer run SYNC.stdout, verify its hash, inspect child report and stage; no script rerun or source modification. After evidence review, prepare separate corrected helper/launcher revision using exact registry object and path contract checks; retain R2 bytes and failed reports; no weakening. Error registration pending main reconciliation; no normal retry yet. No Docker, DB, F drive or release.
 - **Related 029 recurrence:** owner report demonstrates successful canonical launcher start and seven matching source/package hashes; file placement now corrected within scope, original missing-file cause still unknown. Do not confuse this with passing sync or tests. 029 scoped resolution proposed pending evidence registration. 035 Windows parser retest remains NOT_EXECUTED.
 
+- **2026-12-03 actual child report diagnosis:** Owner Windows child run 20261203_210142_95028fe5, Python3.11.9, BLOCKED / LOCAL_PIN_REVIEW_REQUIRED, local_sync PASS_SCOPED; 44/44 Git commands exit0, fast-forward 96c753e7be34f88f1f66cb50eff64f38f1f74062 -> 34e599163b6c183d58523d4d5b87781a52557624, clean tracked state and exact remote pre/post, 10/10 governance blobs, 11/11 historical source pins, 4/5 prior evidence. Only missing path Testing/Runs/CJ_V11_L3_P0_SYNC_R2_20261203_203247_914eca64/RESULTS.json, actual null. Correct registry object Testing/Runs/CJ_V11_L3_P0_SYNC_R1_20261203_203247_914eca64/RESULTS.json; static typo confirmed as actual stopping cause. Correct file still requires fresh hash verification. Supplied child JSON reconstructed LF plus final newline SHA256 independently matches b7c642f82ac6152043cd0481ffc9c48b0548fd827bdefca30861d8f6fce49727. Owner Get-FileHash for SYNC.stdout matches outer reported 8ec5eb17459d6773cf7bf0e51711656054bf15eabc9226f70f55bac60c85e903; raw stdout bytes not independently reconstructed. Outer report SHA256 0a15cbd48649e940f483cca9bcab28d37e99011707246ee790b6093fd1389c09 owner-reported, outer tests 0, local_sync NOT_EXECUTED reflects failed child exit rather than actual Git sync. All 16 static source/evidence references reviewed against registry keys/objects/values; only P0 report path differs.
+- **Disposition:** CJ-LL-036 OPEN, confirmed cause, no corrected run. Prior 029 recovery now RESOLVED_SCOPED proposed based on actual launcher start and seven matching pins; prior failure retained. CJ-LL-035 Windows retest NOT_EXECUTED. Earlier PR20 merge ordering superseded: merge/readback this exact updated failure registration before R3 normal repair/retest. R3 must pin newly approved main, validate stable registry key/type/object/hash for every reference and retain R2 failure; no relaxation, no live action.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -712,3 +715,4 @@
 | 2026-12-03 | 3.41 | CJ-LL-035 R2 isolated 88/88 plus helper 8/8 PASS; original R1 preserved; Windows retest pending, keep OPEN; no gate promotion. Draft must remain unmerged until pinned Windows retest. |
 | 2026-12-03 | 3.41 draft | Append CJ-LL-029 recurrent R2 launcher Errno 2; archive exact and intact, local placement unknown, no Windows execution. |
 | 2026-12-03 | 3.41 draft | Record R2 Windows blocked before tests, CJ-LL-036; verified wrong static P0 evidence path, actual child gate pending; preserve all reports and no retry. |
+| 2026-12-03 | 3.41 draft | Confirm CJ-LL-036 actual child failure: Git sync PASS, 44/44, 10/10, 11/11, evidence 4/5; wrong P0 path sole failed pin; 029 scoped recovery proposed; R3 pending approved registration. |
