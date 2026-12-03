@@ -2,8 +2,8 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.36  
-**Created / updated:** 2026-12-01 (Europe/London)  
+**Version:** 3.37  
+**Created / updated:** 2026-12-03 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
 
@@ -83,6 +83,8 @@
 | [CJ-LL-032](#cj-ll-032) | 2026-12-01 | Assistant metadata precheck mistyped registry blob | RESOLVED_SCOPED — corrected expected value after readback |
 
 | [CJ-LL-033](#cj-ll-033) | 2026-12-01 | D4-C documentation sync interrupted by tool-call limit | RESOLVED_SCOPED — missing TODO write and readback PASS |
+
+| [CJ-LL-034](#cj-ll-034) | 2026-12-03 | Stale local governance precheck and inline evidence preservation gap | OPEN |
 
 ## 3. Detailed records / 详细记录
 
@@ -541,6 +543,20 @@
 
 - First D2 evidence registration returned BLOCKED_CHANGED before any write. Expected registry blob string omitted a96 compared with actual db8ba86949811c7c9037fe6454296a6a96a67e34. Independent readback confirmed unchanged main b94a23f8aa40e8d41990c1055f99b2487d59163f and all three original document blobs; no remote conflict. Corrected exact expected blob after rereading and precondition matched on this retry. Preserve fail-closed guard; use exact retrieved SHA, not shortened/transcribed values. RESOLVED_SCOPED for precheck, actual updates independently verified separately. No local execution or runtime authorization.
 
+
+<a id="cj-ll-034"></a>
+### CJ-LL-034 — D5-C follow-up local governance precheck on stale checkout
+
+- **Observed:** 2026-12-03, D5-C bounded eight-field follow-up. Initial read-only command `Get-Content -LiteralPath AGENTS.md` in the canonical project root returned PathNotFound. The same command group subsequently returned local HEAD `da6387678209c9eee3e07e8cebad82897e62c899` and no tracked changes; the group's final exit code was 0, which does not erase the PowerShell read error. No diagnostic runner was executed.
+- **Confirmed context:** GitHub main was independently read at `986fcaff6b72bfad29a5652352c4bccd142816bf`, where AGENTS.md exists and CJ-STD-001 is v1.9. Local branch is main and origin matches the expected repository. Local checkout predates these governance additions; remote retrieval supplies the current instructions but does not prove local synchronization.
+- **Assistant workflow gap:** Read-only preflight commands were issued inline before preserving a local command transcript under section 11. The original transcript remains in the task tool record; the local preservation below is retrospective and is not source-before-execution PASS. No historical evidence was overwritten.
+- **Impact:** LL_ERROR_RECORD=PENDING_SYNC until this reviewed documentation update is merged and read back on main. Eight-field inspection, mapping implementation and tests remain NOT_EXECUTED. Existing D5-C evidence, registry pins, UNKNOWN classifications and release gates remain unchanged.
+- **Correction prepared:** Preserve the exact precheck/error and local versus remote revision distinction; use a saved, reviewed launcher for subsequent Git synchronization and field diagnostics. Verify expected origin, tracked-clean state, absence of conflicting untracked destination files, exact remote revision, and fast-forward ancestry before any local sync; preserve originals. No Docker, database or F-drive access.
+- **Preserved evidence:** `Testing/Runs/CJ_V11_D5_FOLLOWUP_PRECHECK_20261203_034/PRECHECK.json`, SHA256 `9c3902c7630de229225fa8bf6caccb149b2012e453acec5d381526503205cbd1`, saved and rehashed locally. This is a retrospective summary, not a full original terminal transcript or a completed field run.
+- **Retest:** NOT_EXECUTED. Local synchronization and local AGENTS readback pending. Remote document readback is a read-only observation, not a local fix.
+- **Prevention:** Check file existence and local revision before reading newly introduced governance files; read current pinned remote instructions first; record errors even when the surrounding command group exits zero; save complete diagnostic source before execution.
+- **Status:** OPEN. Documentation-only correction proposed through a dedicated branch/PR; owner approval required for merge under CJ-AI-COLLAB-001 section 5. No main self-merge or operational approval implied.
+
 <a id="cj-ll-033"></a>
 ### CJ-LL-033 — D4-C documentation sync interrupted by tool-call limit
 
@@ -650,3 +666,5 @@
 | 2026-12-01 | 3.34 | D5-A Windows recovery11/11 and synthetic72/72 plus actual historical adapter17/5 PASS_SCOPED; remaining mapping/configuration gates preserved. |
 | 2026-12-01 | 3.35 | D5-B actual V1.0 30/30 and prior V1.1 72/72 evidence verified; earlier preflight separated; partial mapping and remaining gates retained. |
 | 2026-12-01 | 3.36 | D5-C derived content3/3 reconciled, seven format fixtures passed, seven mount and one host-port representations unresolved; preserve 031 OPEN. |
+
+| 2026-12-03 | 3.37 | Record CJ-LL-034 stale local governance read failure and retrospective precheck preservation; eight-field follow-up and local sync not executed, main merge/readback pending. |

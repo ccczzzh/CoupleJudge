@@ -1,5 +1,13 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
+## 2026-12-03 D5-C follow-up precheck — PENDING_SYNC
+
+- Owner requested bounded, redacted review of the seven unresolved mount strings and one host-port field under current CJ-STD-001. Reviewed remote main: `986fcaff6b72bfad29a5652352c4bccd142816bf`; standard v1.9, LL v3.36, registry v1.60. No field inspection or mapping test has run in this follow-up.
+- Initial local AGENTS.md read returned PathNotFound; local HEAD remains `da6387678209c9eee3e07e8cebad82897e62c899`, main branch, tracked clean. Remote current instructions were retrieved successfully. CJ-LL-034 records the error and the retrospective preservation of inline precheck commands; local synchronization and retest remain pending.
+- This documentation proposal registers the precheck issue before normal implementation resumes. Under CJ-STD-001 section 9.2 and CJ-AI-COLLAB-001 section 5, merge/readback on main requires owner approval. Next: synchronize the reviewed documentation safely with a preserved launcher, then inspect only the eight fixed historical fields, retain UNKNOWN where semantics cannot be established, and preserve hashed source/results in a unique E-drive run directory.
+- No Docker command, database operation, F-drive access, historical runner execution, baseline approval or release change. Existing six unverified gates, CJ-LL-015/018/031 and V1_NO_GO remain unchanged.
+
+
 ## 2026-12-02 多 ChatGPT 账号 / 多设备协作规则（文档已建立）
 
 - 新增 [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md)，明确多个独立 ChatGPT 账号不会自动共享聊天记录、Memory、上传文件或连接权限；GitHub 当前提交内容是跨账号唯一共享项目事实来源。
