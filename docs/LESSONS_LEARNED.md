@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.40  
+**Version:** 3.41  
 **Created / updated:** 2026-12-03 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -74,7 +74,7 @@
 
 | [CJ-LL-028](#cj-ll-028) | 2026-12-01 | Assistant illustrative status marker mistaken for PowerShell command | OPEN — instruction clarified; prevention pending verification |
 
-| [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Candidate source paths absent | RESOLVED_SCOPED — checkpoint restoration 4/4 and Windows offline 30/30 |
+| [CJ-LL-029](#cj-ll-029) | 2026-12-01 | Candidate source paths absent | RESOLVED_SCOPED — canonical R2 launcher started; initial cause UNKNOWN |
 
 | [CJ-LL-030](#cj-ll-030) | 2026-12-01 | Checkpoint recovery origin string mismatch | RESOLVED_SCOPED — .git allowlist correction and actual recovery PASS |
 
@@ -87,6 +87,8 @@
 | [CJ-LL-034](#cj-ll-034) | 2026-12-03 | Stale local governance precheck and inline evidence preservation gap | RESOLVED_SCOPED |
 
 | [CJ-LL-035](#cj-ll-035) | 2026-12-03 | L3-P1AB R1 deep JSON rejection stage/code mismatch | OPEN |
+
+| [CJ-LL-036](#cj-ll-036) | 2026-12-03 | R2 Windows sync helper failure and incorrect P0 evidence path | OPEN |
 
 ## 3. Detailed records / 详细记录
 
@@ -506,6 +508,8 @@
 
 - **2026-12-01 actual corrective recovery:** Owner-reported R2 run 20261201_224202_45b7eda8 at main f4ae42c3fa0301bc20d1a926dd95c41743707bb9; standard1.6/LL3.24/registry1.50; origin unchanged, exact checkpoint 2151289ccf6b18702c0b0e2f3f5db7d9c1d79386; original R1 source hash verified and retained, four collector source/manifest hashes matched, isolated run copies retained, dependency hash PASS, recovery child exit0, overall PASS_SCOPED. R2 source Testing/Scripts/CJ_Collector_Recovery_R2_20261201_224202_48dc459f.py SHA256 8e5bc47cf5e9f4282dda5e20e9d28129520ff86dffbce0ada3910205f9ad04bd; recovery report Testing/Runs/CJ_COLLECTOR_RECOVERY_20261201_224202_45b7eda8/RESULTS.json SHA256 42387fa8aee411af59d001204e7d1508b400c0a1a83a592b94d87b1a1510e9bb. Collector Windows run 20261201_224208_80221a3f Python3.13.15 exit0, 30/30 PASS, 0 failures/errors/skips, sources unchanged; FINAL_RESULTS SHA256 ed70a6b75a8137f1b3d9bf86230daeb1d3814f80dd081c2d29895dc2f1318652; inner report SHA256 74e428a5c4857fbbd1bbebcd81b541bcddf9f39eb64482b2a7ff495b8e8b5b6d. Historical R1.1 report hash PASS and shape reported: CONTAINERS list[14] keys configured_ports,id,image,listed_state,mount_types,mysql_tmpfs,name,network_count,runtime_ports,state; IMAGES list[3] keys available,id; FIELD_ERRORS list[0]. No raw record values disclosed. Historical report schema observed, not adapter implementation or proof of historical configuration equality. All local evidence owner-reported; connector did not independently inspect local bytes. No Docker commands/DB writes/F access or new baseline approval. CJ-LL-029 RESOLVED_SCOPED for both tool deliveries; checkpoint byte recovery demonstrated for the four collector files only, not entire project or all dependencies. Original manual placement failure cause remains unknown.
 
+- **2026-12-03 recurrence — R2 Windows acquisition:** owner console at PS C:\Users\Cui shows Python311 cannot open the exact expected `Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1AB_R2/run_p1ab.py`, Errno 2; numeric process exit not supplied. Launcher did not start, no R2 Windows run ID, test, Git synchronization or report from this attempt. Independently reopened delivered Windows ZIP, SHA256 `3b0bd1fe374d355c5ccd53a139552b32051a01f9368f6ddbbf7bcfe6843b0f05` exact, ZIP integrity PASS, seven expected entries including the launcher at its correct relative path. Actual local download/extraction/path state UNKNOWN; extra outer extraction directory is a hypothesis only. Reopen 029 for this occurrence; previous successful recovery remains historical. Correct acquisition without overwrite or links, verify expected local directory and manifest, preserve archive, no new algorithm or source revision. Read-only path confirmation pending; no test retry or new implementation performed. Record in existing PR20 draft, keep exact pinned PR19 main unchanged; LL_ERROR_RECORD=PENDING_SYNC until approved documentation reconciliation. No Docker/DB/F drive. R2 isolated 88/88 unchanged.
+
 <a id="cj-ll-030"></a>
 ### CJ-LL-030 — Checkpoint recovery origin string mismatch
 
@@ -586,6 +590,21 @@
 - **Retest:** NOT_EXECUTED. R1 remains BLOCKED, R2 source/test not executed. P1 authorization already granted within offline scope; actual Windows sync and later offline acceptance separate from isolated result.
 - **Prevention:** Require explicit parser resource limits, version-independent error contract and depth boundary tests before acceptance. Preserve both failure and successful correction evidence; no runtime inference.
 - **Status:** OPEN; LL_ERROR_RECORD=PENDING_SYNC and BASELINE_UPDATE=PENDING_SYNC until owner-approved documentation merge/readback. Six historical gates remain OPEN, historical mapping 0/8; CJ-LL-015/018/031 OPEN, V1_NO_GO, DB recovery NOT_TESTED. No Docker, database, F-drive, historical runner, operational baseline promotion, business merge or release authorization.
+
+- **2026-12-03 R2 actual isolated retest:** PR #19 merged and exact 3/3 main readback at `34e599163b6c183d58523d4d5b87781a52557624` before repair, LL3.40/registry1.63. R1 ZIP SHA256 reverified, 15/15 archive entries integrity PASS, six candidate source/manifest files byte-identical to saved run source and original isolated files; original report/log SHA256 match. R1 retained, never executed. R2 separate version, explicit quote/escape-aware pre-decode structural nesting limit 16, fixed JSON_DEPTH_LIMIT, malformed brackets/unterminated strings rejected; existing line/byte, JSON duplicate-key and resource shape checks retained. AST comparison verifies 69/70 original test bodies identical, one original deep input assertion updated to deterministic error; all original inputs and other safety assertions retained. 18 additional tests. Actual run `20261203_205103_a3ac488c` Python3.13.5, isolated, exit0, 88/88 PASS; separate sync helper 8/8 PASS; source pre/post byte verification PASS. No live CLI, historical runner or DB execution.
+- **Evidence:** report SHA256 `02e7745858330daba50ae1937b257c97ffb932c4d13e602bdcfa45efff20dc63`; test log `05bf236963c91557f35aedc94d5d11e76efca0223baaf050655a5840cbd49a21`; manifest `fdb79aebef3e667b66aa7f612c4602d9938fb463ac92a880863c4705f3caa518`; Windows candidate ZIP `3b0bd1fe374d355c5ccd53a139552b32051a01f9368f6ddbbf7bcfe6843b0f05` (7 entries), isolated evidence ZIP `68565ab6670348fb04bfa7a6864118a48b7b3ded196c560f61f12bedbf040d4c` (12 entries). ZIP integrity and content verification PASS; original R1 ZIP embedded unchanged. Local owner Windows sync/recovery/retest NOT_EXECUTED. No archive uploaded to GitHub.
+- **Disposition:** LL_RETEST=PASS_SCOPED_ISOLATED; keep CJ-LL-035 OPEN pending actual Windows retest and evidence registration. This draft proposes LL3.41. Do not merge before Windows R2 execution because launcher pins PR19 main/registry1.63/LL3.40. After owner Windows result, add evidence to this same proposal, review precise head then obtain merge approval. No P1-C/D dependent implementation until registry registration/readback. All six historical gates, 0/8 semantics, 015/018/031 OPEN, V1_NO_GO and existing prohibitions unchanged.
+
+<a id="cj-ll-036"></a>
+### CJ-LL-036 — R2 Windows sync helper failure and incorrect P0 evidence path
+
+- **Observed:** Owner Windows run `20261203_210142_2cffdd53`, Python 3.11.9, WINDOWS_GIT_SYNC_THEN_SYNTHETIC, BLOCKED, error PR19_SYNC_FAILED, sync_exit 1, test_count 0. Outer report `Testing/Runs/CJ_V11_L3_P1AB_R2_20261203_210142_2cffdd53/RESULTS.json` owner-reported SHA256 `0a15cbd48649e940f483cca9bcab28d37e99011707246ee790b6093fd1389c09`; seven source/package pins match delivered candidate. SYNC.stdout owner-reported SHA256 `8ec5eb17459d6773cf7bf0e51711656054bf15eabc9226f70f55bac60c85e903`; stderr empty SHA256. Actual child report not yet supplied, outer local_sync NOT_EXECUTED is not proof that the child did not fast-forward main before failure.
+- **Confirmed static defect:** Exact R2 ZIP rehashed to registered SHA256 and integrity checked. Its `sync_pr19.py` EVIDENCE entry incorrectly uses `Testing/Runs/CJ_V11_L3_P0_SYNC_R2_20261203_203247_914eca64/RESULTS.json` instead of registered `Testing/Runs/CJ_V11_L3_P0_SYNC_R1_20261203_203247_914eca64/RESULTS.json` for the same P0 report hash. Independently read current main registry1.63, key CJ_DOCKER_COLLECTOR_V11_L3_P0_SYNC_R1_REPORT; correct path verified. Actual child failure stage not yet confirmed; do not infer it from the outer error or fix by renaming historical evidence. Prior helper self-test counted pins but did not compare registry objects.
+- **Next diagnostic only:** Read existing outer run SYNC.stdout, verify its hash, inspect child report and stage; no script rerun or source modification. After evidence review, prepare separate corrected helper/launcher revision using exact registry object and path contract checks; retain R2 bytes and failed reports; no weakening. Error registration pending main reconciliation; no normal retry yet. No Docker, DB, F drive or release.
+- **Related 029 recurrence:** owner report demonstrates successful canonical launcher start and seven matching source/package hashes; file placement now corrected within scope, original missing-file cause still unknown. Do not confuse this with passing sync or tests. 029 scoped resolution proposed pending evidence registration. 035 Windows parser retest remains NOT_EXECUTED.
+
+- **2026-12-03 actual child report diagnosis:** Owner Windows child run 20261203_210142_95028fe5, Python3.11.9, BLOCKED / LOCAL_PIN_REVIEW_REQUIRED, local_sync PASS_SCOPED; 44/44 Git commands exit0, fast-forward 96c753e7be34f88f1f66cb50eff64f38f1f74062 -> 34e599163b6c183d58523d4d5b87781a52557624, clean tracked state and exact remote pre/post, 10/10 governance blobs, 11/11 historical source pins, 4/5 prior evidence. Only missing path Testing/Runs/CJ_V11_L3_P0_SYNC_R2_20261203_203247_914eca64/RESULTS.json, actual null. Correct registry object Testing/Runs/CJ_V11_L3_P0_SYNC_R1_20261203_203247_914eca64/RESULTS.json; static typo confirmed as actual stopping cause. Correct file still requires fresh hash verification. Supplied child JSON reconstructed LF plus final newline SHA256 independently matches b7c642f82ac6152043cd0481ffc9c48b0548fd827bdefca30861d8f6fce49727. Owner Get-FileHash for SYNC.stdout matches outer reported 8ec5eb17459d6773cf7bf0e51711656054bf15eabc9226f70f55bac60c85e903; raw stdout bytes not independently reconstructed. Outer report SHA256 0a15cbd48649e940f483cca9bcab28d37e99011707246ee790b6093fd1389c09 owner-reported, outer tests 0, local_sync NOT_EXECUTED reflects failed child exit rather than actual Git sync. All 16 static source/evidence references reviewed against registry keys/objects/values; only P0 report path differs.
+- **Disposition:** CJ-LL-036 OPEN, confirmed cause, no corrected run. Prior 029 recovery now RESOLVED_SCOPED proposed based on actual launcher start and seven matching pins; prior failure retained. CJ-LL-035 Windows retest NOT_EXECUTED. Earlier PR20 merge ordering superseded: merge/readback this exact updated failure registration before R3 normal repair/retest. R3 must pin newly approved main, validate stable registry key/type/object/hash for every reference and retain R2 failure; no relaxation, no live action.
 
 ## 4. Reusable prevention checklist / 可复用预防清单
 
@@ -693,3 +712,7 @@
 | 2026-12-03 | 3.38 | Owner accepts D5-C 8FIELD R1 limited retest; document 034 correction evidence, residual original transcript gap and 031 8/8 shape/0/8 semantics; no operational gate change; PR merge/readback pending. |
 | 2026-12-03 | 3.39 | P0 Windows actual 44/44, 10/10 governance, 11/11 source and 3/3 evidence; propose 034 scoped closure after PR17 merge/readback, preserve original transcript gap; new document PR pending. |
 | 2026-12-03 | 3.40 | Register CJ-LL-035 before retry: L3-P1AB R1 isolated 69/70 FAIL, preserve exact source/report/archive; explicit depth guard correction proposed, retest pending, no operational gate changes. |
+| 2026-12-03 | 3.41 | CJ-LL-035 R2 isolated 88/88 plus helper 8/8 PASS; original R1 preserved; Windows retest pending, keep OPEN; no gate promotion. Draft must remain unmerged until pinned Windows retest. |
+| 2026-12-03 | 3.41 draft | Append CJ-LL-029 recurrent R2 launcher Errno 2; archive exact and intact, local placement unknown, no Windows execution. |
+| 2026-12-03 | 3.41 draft | Record R2 Windows blocked before tests, CJ-LL-036; verified wrong static P0 evidence path, actual child gate pending; preserve all reports and no retry. |
+| 2026-12-03 | 3.41 draft | Confirm CJ-LL-036 actual child failure: Git sync PASS, 44/44, 10/10, 11/11, evidence 4/5; wrong P0 path sole failed pin; 029 scoped recovery proposed; R3 pending approved registration. |
