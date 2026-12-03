@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.43  
+**Version:** 3.44  
 **Created / updated:** 2026-12-03 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -90,7 +90,7 @@
 
 | [CJ-LL-036](#cj-ll-036) | 2026-12-03 | R2 Windows sync helper failure and incorrect P0 evidence path | RESOLVED_SCOPED |
 
-| [CJ-LL-037](#cj-ll-037) | 2026-12-03 | P1-C R1 builder manifest input count mismatch | OPEN |
+| [CJ-LL-037](#cj-ll-037) | 2026-12-03 | P1-C R1 builder manifest input count mismatch | RESOLVED_SCOPED |
 
 ## 3. Detailed records / 详细记录
 
@@ -450,6 +450,10 @@
 - Correction: state verification before retry avoided a duplicate or blind write. Same update succeeded on retry; no underlying connector cause established, no claim of permanent infrastructure fix.
 - Current status: RESOLVED_SCOPED for this registry update only. Preserve initial failure. No Windows, source, runtime or database recovery acceptance implied.
 
+- **2026-12-03 recurrence — P1-C R2 governance draft:** multi-file connector call returned `UNKNOWN: RemoteProtocolError: Server disconnected without sending a response`; no complete batch receipt. Diagnostic branch comparison showed one commit, only TODO changed, blob 99568ee4fc1811c450e6019469619683de3a5ecf; LL and registry still exact PR22 blobs. Underlying transport cause unknown. Reconcile only missing documents on the isolated documentation branch, verify contents and final compare before PR. No normal development retry or runtime operation; main unchanged; registration pending owner merge. Original 025 retained.
+
+- **2026-12-03 recurrence disposition:** missing LL/registry updates were completed on the same isolated branch after diagnostic readback; three-document comparison and registry old-record preservation verified before opening PR23 at 84598eef0d362708c1eaa5d932f96c3366571da1. Scope RESOLVED_SCOPED for that connector interruption, no underlying outage cause established. Main registration pending owner-approved PR23 merge. Preserve original recurrence.
+
 <a id="cj-ll-026"></a>
 ### CJ-LL-026 — Batch09 untracked non-regular filesystem entry
 
@@ -625,6 +629,13 @@
 - **Proposed correction:** new version/path, derive exact expected input name set from reviewed contract and independently compare to runner FILES; reject missing/extra/duplicate files before manifest generation, verify output manifest coverage and actual hashes; retain original builder and draft. Separate positive/negative package tests before runtime candidate tests, no change to existing safety assertions; pin new approved main and re-review registry. Retest NOT_EXECUTED.
 - **Status:** OPEN / LL_ERROR_RECORD=PENDING_SYNC, registration before normal retry; no Docker, DB, F access, old runners, baseline promotion or release. 035/036 remain RESOLVED_SCOPED, historical failure records retained.
 
+- **2026-12-03 R2 isolated correction:** PR22 owner-approved merge 2ee4b924a00d29ec333ba957b6f6f30e3d05ca87 at 22:02:33 UTC, exact 3/3 main readback, LL3.43 / registry1.66 (331 records). P1-C R2 independently recovered exact R1 failure ZIP and all eight archived candidate inputs, verified original local bytes; original builder/report preserved in embedded ZIP, CRC and exact archive hash checked. Builder saved before execution, replaces stale numeric assertion with exact reviewed filename set, independent AST runner FILES agreement, duplicate/missing/extra/wrong-name/traversal and manifest syntax/coverage/hash rejection, real directory exact set and regular-file check before writing manifest; 15/15 build selftests PASS and build exit0. Nine input files plus manifest, including exact original R1 failure ZIP and original A/B R3 ZIP. projection.py/test_projection.py/transport.py/test_transport.py byte-identical to R1, no modified test expectation. Actual isolated run 20261203_220438_9da2c096, Python3.13.5, python -I -B run_p1c.py --isolated-synthetic, exit0: 88/88 A/B, 89/89 C, 23/23 helper, all zero failures/errors/skips; separately 15/15 build checks, total215. Saved ten file bytes verified after tests. C public projection accepts invented exact 17/5/1/10 inventory, full six-field synthetic state and selected role configuration, historical raw representation tags and fixed count/status-only report. Module version remains R1 because bytes unchanged; launcher version R2. No live CLI or actual historical mapping/equivalence, no endpoint comparison. Independent canonical Registry extraction 24 rows SHA256 410acd06c00f0e0346cef715340091957481d2641e2b1d002ad7b6b1112a5c97 matches helper; separate R1 failure archive key/type/object/value/status verified. Helper pins exact PR22 target, accepts last verified PR20, PR21, or target only; checks 10 governance, 24 prior reference rows (11 source/5 prior/3 R2 failed/5 R3 evidence), 7 R2 and 8 R3 package pins, and R1-C embedded archive. Windows branch NOT_EXECUTED; new package exact-file-set runtime guard, no directory/extra file accepted. No historical launcher run.
+- **Evidence:** Report 1e8656306a7d9b437cd4732fdb5b3ffd911835940355a428ddbc999c71535c2b; A/B log 05bf236963c91557f35aedc94d5d11e76efca0223baaf050655a5840cbd49a21; C log d4317c8d49b83d49c860b0483b780d9ae7bc4c7d7c5cfc81722d79c95a9d79af; helper stdout 1329a1be5a40bf098bb9ef9bcadcf64771d6418bdcee477de05996fa90d16b7e; manifest f2b1baa21da55ed09b62d3f3b619dd3794963d18ac54b2af503e0ac9349f04f1; builder 85da4698f6ea67da2cce0e2d1410d1016dfdfaaf7b8f5f6e80ecbcb4c339b17c; build stdout 9d0313866a4f47b8250486319c2b114ff3a2eddff7eea3b24d2955aa0a05e273; run stdout 0135902238bb2fa47f956d549721e418bcb038fe0f8ede7cc0c15e649d74d37a. Windows ZIP dec27afd284d635b8668401afe1b68229ab0077c4d0807f0ae743fd50f1a4841 (10 entries), isolated ZIP e3b8ca339662b5d2d886ea44fa099ae709aa7aceb8fd5e38b29a7c7664152410 (19 entries). Both archives independently compared to exact source files, CRC PASS, delivered separately, not uploaded to GitHub.
+- **Disposition:** CJ-LL-037 LL_RETEST=PASS_SCOPED_ISOLATED; keep OPEN pending actual Windows joint package acceptance. Old failed build preserved verbatim. Windows launcher checks exact package and runs 200 synthetic cases; isolated build 15 checks are not repeated by that launcher. No new build/test error. Keep draft unmerged until Windows at pinned PR22 target unless new failure requires registration. All historic gates unchanged.
+
+- **2026-12-03 actual Windows R2 joint acceptance:** Owner actual Windows run 20261203_221800_a2c90644, Python3.11.9, PASS_SCOPED_SYNTHETIC_REVIEW_REQUIRED, child 20261203_221800_8a6fdb6f exit0 PR22_LOCAL_SYNC_PASS_SCOPED, no error. 44 Git calls; 10 governance, 24 registry, 11 old source, 5 prior evidence, 3 AB R2 failure evidence, 7 R2 package, 8 R3 package, 5 R3 evidence all pass per launcher gate. Ten reported R2 file sizes and hashes independently matched exact Windows ZIP; both delivery archives SHA256/CRC verified. Source-before/after checks enforced by reviewed runner. Outer supplied JSON independently reconstructed LF/final newline SHA256 exact 8e9027e919d70366dcad24f4a0839290abe109eb8112e02ffc6300cce7bfc644. Child report b325cda1aba85a359a4f316c8ddba18e541c0948b765174d3962d32b82516fdc validated by launcher; child full JSON and raw local bytes not independently read. 88/88 inherited A/B, 89/89 C, 23/23 helper exit0, 200/200, zero failures/errors/skips/expected failures/unexpected successes reported. Windows A/B log eedfb3cc1f03bb6851c428039e4b2501d3d9115b98cd46049ee4138ef1b517c6, C log 487648b2c807f2712a6e6704ed27571671225a358d8f78566c6f6d1db00c4b39, helper stdout 526f1be8aeba4c5a04f55e64109c65ed1b256020475b3bf8274ccf34d9f71e6c, sync stdout d17eaf57074216b521cbbb7db9b4c4850f4fe3af81b31b8a090d83e8b075af5d separately referenced; raw Windows logs not read. Windows log hashes differ from current isolated counterparts; no byte-equality claim. Original isolated build 15/15 not rerun by Windows. Exact R1 failure archive hash retained; no historical launcher rerun.
+- **Disposition:** CJ-LL-037 RESOLVED_SCOPED proposed based on isolated exact-set build checks and actual Windows package/manifest acceptance with all 200 synthetic tests. Original R1 builder error remains immutable. LL_RETEST=PASS_SCOPED_NEW_SYNTHETIC_ONLY, LL_ERROR_RECORD=NONE_REPORTED_BY_THIS_RUN. Formal status closure pending owner-approved PR23 exact merge/readback. Not live Docker, actual CLI compatibility, historical configuration equivalence or operational baseline. All six historical gates remain open.
+
 ## 4. Reusable prevention checklist / 可复用预防清单
 
 | Rule | Linked records | Status |
@@ -738,3 +749,5 @@
 | 2026-12-03 | 3.42 | R3 isolated 88/88 +20/20 and independent registry contract 19/19; preserve R1/R2; 036 and 035 OPEN Windows pending. |
 | 2026-12-03 | 3.42 draft | Actual Windows R3 88/88 +20/20, all sync pins pass, propose 035/036 scoped closure; preserve R1/R2 failures and all operational gates. |
 | 2026-12-03 | 3.43 | Register CJ-LL-037 actual P1-C R1 build assertion failure before retry; 8 intended files vs 7, manifest absent, no tests, original source preserved. |
+| 2026-12-03 | 3.44 | CJ-LL-037 R2 215/215 isolated, Windows pending; append 025 connector recurrence and reconciliation. |
+| 2026-12-03 | 3.44 draft | Actual Windows P1-C R2 200/200, ten package pins, all sync gates pass; propose 037 scoped closure, preserve original build failure and 025 connector recurrence. |
