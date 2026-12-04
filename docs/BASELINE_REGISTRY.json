@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.70",
+  "version": "1.71",
   "updated": "2026-12-03",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -32,13 +32,13 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 95,
+      "FILE_SHA256": 98,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 78,
-      "SCRIPT_SHA256": 82,
+      "REPORT_SHA256": 80,
+      "SCRIPT_SHA256": 86,
       "MANIFEST_SHA256": 64,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 29,
+      "ARCHIVE_SHA256": 30,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 13,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 352,
-    "total_records": 434,
+    "file_sha256_count": 362,
+    "total_records": 444,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -78,9 +78,10 @@
       "2026-12-04 P1-E R1 Windows blocked: three reported evidence hashes; exact outer report reconstructed; child stdout and stderr raw local bytes not read, root cause pending. No Windows synthetic tests or operational pin changes.",
       "2026-12-04 P1-E R1 saved child diagnostic: exact reconstructed child report hash; all 44 recorded Git calls and governance 10 PASS, local sync PASS_SCOPED; contract object mismatch confirmed from original saved builder/source versus pinned registry. Actual local bytes not independently accessed. R2 not executed; no operational pin changes.",
       "2026-12-04 P1-E R2: 21 isolated references; exact canonical registry projection matches 41 rows, original pure R1 failure reproduced, 341/341 isolated including 17 build; Windows pending. No runtime pins changed.",
-      "2026-12-04 P1-E R2 Windows 324/324: ten new evidence references, reconstructed outer report exact, original Windows child/raw streams not independently read; CJ-LL-038 scoped resolution proposed. No runtime pins changed."
+      "2026-12-04 P1-E R2 Windows 324/324: ten new evidence references, reconstructed outer report exact, original Windows child/raw streams not independently read; CJ-LL-038 scoped resolution proposed. No runtime pins changed.",
+      "2026-12-04 P1-F R1 build blocked before candidate creation, 11 prechecks passed, exit1, 0 tests executed; ten evidence references, draft source not accepted. R2 proposed; no operational pins changed."
     ],
-    "distinct_64_hex_values_records_only": 352
+    "distinct_64_hex_values_records_only": 362
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -5530,6 +5531,116 @@
       "method": "CJ-DOCKER-LAYERED-1.0",
       "version": "1.1-L3-P1E-R2",
       "reviewed_main_commit": "72a3594d7e228f843f643aa96d9134849f562cad"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_BUILDER": {
+      "type": "SCRIPT_SHA256",
+      "value": "191e2dccd924ac05d0861a2fd64a0663a2961689d500673dbbb1f0d98d723c75",
+      "object": "BUILD_SOURCE/build_f.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_FAILURE; DRAFT SOURCE NOT TESTED; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1F-R1",
+      "reviewed_main_commit": "50f017c089695bfa56710224fb7ac23e5f2ada45"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_INTEGRATION_DRAFT": {
+      "type": "SCRIPT_SHA256",
+      "value": "f49e6219f1580dbaa256088a553f723bd6199d676b302a89b73de2ea22ceeea5",
+      "object": "BUILD_SOURCE/integrated_pipeline.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_FAILURE; DRAFT SOURCE NOT TESTED; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1F-R1",
+      "reviewed_main_commit": "50f017c089695bfa56710224fb7ac23e5f2ada45"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_TEST_DRAFT": {
+      "type": "SCRIPT_SHA256",
+      "value": "11206638051d862412030dc51ec919001c59af1483500ec74a8dcfdfc808de97",
+      "object": "BUILD_SOURCE/test_integrated_pipeline.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_FAILURE; DRAFT SOURCE NOT TESTED; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1F-R1",
+      "reviewed_main_commit": "50f017c089695bfa56710224fb7ac23e5f2ada45"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_PACKAGER": {
+      "type": "SCRIPT_SHA256",
+      "value": "fbeba8cf344f3ee7064883fc94473dcbce265e6acbb38a3e1e7527f96ca4743b",
+      "object": "BUILD_SOURCE/package_failed_f.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_FAILURE; DRAFT SOURCE NOT TESTED; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1F-R1",
+      "reviewed_main_commit": "50f017c089695bfa56710224fb7ac23e5f2ada45"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_PREFLIGHT": {
+      "type": "REPORT_SHA256",
+      "value": "02b2b55c3895017217561f25d20305ae2754b80708c1eb39cc598d46ac8bfb4f",
+      "object": "BUILD_EVIDENCE/PREFLIGHT.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_FAILURE; DRAFT SOURCE NOT TESTED; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1F-R1",
+      "reviewed_main_commit": "50f017c089695bfa56710224fb7ac23e5f2ada45"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_BUILD_STDOUT": {
+      "type": "FILE_SHA256",
+      "value": "ab89c84e196c6de9266e4362c1b8bb8f282acbebed1a2baebcabefe2ed1fc403",
+      "object": "BUILD_EVIDENCE/BUILD.stdout",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_FAILURE; DRAFT SOURCE NOT TESTED; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1F-R1",
+      "reviewed_main_commit": "50f017c089695bfa56710224fb7ac23e5f2ada45"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_BUILD_STDERR": {
+      "type": "FILE_SHA256",
+      "value": "b40a0afd0435f787a596a817e9d7ebe415bec798d76037a7595a42ff44b9c058",
+      "object": "BUILD_EVIDENCE/BUILD.stderr",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_FAILURE; DRAFT SOURCE NOT TESTED; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1F-R1",
+      "reviewed_main_commit": "50f017c089695bfa56710224fb7ac23e5f2ada45"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_BUILD_EXIT": {
+      "type": "FILE_SHA256",
+      "value": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "object": "BUILD_EVIDENCE/BUILD.exit",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_FAILURE; DRAFT SOURCE NOT TESTED; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1F-R1",
+      "reviewed_main_commit": "50f017c089695bfa56710224fb7ac23e5f2ada45"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_FAILURE_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "069cc35febade02ab3a0c11653168a7bea25e6aa8dd8dc5b27011037744f4633",
+      "object": "BUILD_EVIDENCE/FAILURE_REPORT.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_FAILURE; DRAFT SOURCE NOT TESTED; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1F-R1",
+      "reviewed_main_commit": "50f017c089695bfa56710224fb7ac23e5f2ada45"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_FAILED_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "8c1484212596b070ea9f08bb6fcc228634ac296bb6d6aa8482f477dc7d248ef8",
+      "object": "CJ_L3_P1F_R1_BUILD_FAILED_EVIDENCE.zip",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_FAILURE; DRAFT SOURCE NOT TESTED; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1F-R1",
+      "reviewed_main_commit": "50f017c089695bfa56710224fb7ac23e5f2ada45"
     }
   },
   "network_baseline": {
@@ -6220,6 +6331,13 @@
       "change": "Actual P1-E R2 Windows 324/324 and 10 new evidence references; CJ-LL-038 RESOLVED_SCOPED proposed, original R1 failure preserved, no operational changes.",
       "prior_registry_blob": "192fa894ceb3d4d51feaba5e3db6a367261605f0",
       "prior_main_commit": "72a3594d7e228f843f643aa96d9134849f562cad"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.71",
+      "change": "CJ-LL-039 P1-F R1 actual build failure and confirmed static cause; preserve ten evidence refs, no retry, no operational change.",
+      "prior_registry_blob": "a8a2409c37639f087d02cb99076678fb528af783",
+      "prior_main_commit": "50f017c089695bfa56710224fb7ac23e5f2ada45"
     }
   ],
   "diagnostic_image_inventory": {
@@ -8052,6 +8170,60 @@
         "release": "V1_NO_GO",
         "next_stage": "P1_F_PREPARATION_PENDING_APPROVED_REGISTRATION"
       }
+    },
+    "l3_p1f_r1": {
+      "status": "BUILD_BLOCKED",
+      "source": "ASSISTANT_ACTUAL_ISOLATED_NON_WINDOWS",
+      "reviewed_main_commit": "50f017c089695bfa56710224fb7ac23e5f2ada45",
+      "pr26_merge_readback": "PASS_3_OF_3",
+      "ll": "CJ-LL-039 OPEN_ROOT_CAUSE_CONFIRMED_PROPOSED",
+      "python": "3.13.5",
+      "evidence_keys": [
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_BUILDER",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_INTEGRATION_DRAFT",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_TEST_DRAFT",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_PACKAGER",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_PREFLIGHT",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_BUILD_STDOUT",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_BUILD_STDERR",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_BUILD_EXIT",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_FAILURE_REPORT",
+        "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R1_FAILED_ARCHIVE"
+      ],
+      "original_r2_files_unchanged": 28,
+      "original_r2_archives_verified": 2,
+      "registry_contract_rows": 51,
+      "contract_sha256": "9a9752c808dbf6d9acce54ede539e1ae820d929c313f5e0dff70bbd0c282dbbe",
+      "independent_canonical_match": true,
+      "build_checks_passed": 11,
+      "build_exit": 1,
+      "build_completed": false,
+      "candidate_directory_created": false,
+      "manifest_generated": false,
+      "tests_executed": 0,
+      "planned_f_tests": 32,
+      "root_cause": "AMBIGUOUS_QUOTED_HISTORICAL_FIXTURE_FILENAME_AFTER_NEW_PACKAGE_PIN_INSERTION",
+      "error": "AssertionError replacement not exact REGISTRY_CONTRACT_41.json",
+      "failed_archive_entries": 11,
+      "failed_archive_bytes": 14103643,
+      "archive_integrity": "PASS",
+      "retest": "NOT_EXECUTED",
+      "local_windows_sync": "NOT_EXECUTED",
+      "source_checkpoint": "PENDING_REVIEW",
+      "daily_closeout": "INCOMPLETE",
+      "next_stage": "P1_F_R2_PROPOSED_AFTER_FAILURE_REGISTRATION",
+      "unverified_gates": [
+        "SOURCE_FULL_CONFIG",
+        "DEPENDENCY_HELPER_FULL_CONFIG",
+        "FAILED_HELPER_FULL_CONFIG",
+        "HISTORICAL_ATTRIBUTE_MAPPING",
+        "NORMALIZED_PROJECTION_TRANSPORT",
+        "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+      ],
+      "historical_semantics_resolved": 0,
+      "runtime": "NOT_EXECUTED",
+      "baseline_approved": false,
+      "release": "V1_NO_GO"
     }
   }
 }
