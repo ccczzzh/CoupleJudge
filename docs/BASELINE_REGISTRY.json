@@ -32,13 +32,13 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 114,
+      "FILE_SHA256": 116,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 82,
-      "SCRIPT_SHA256": 93,
-      "MANIFEST_SHA256": 66,
+      "REPORT_SHA256": 83,
+      "SCRIPT_SHA256": 96,
+      "MANIFEST_SHA256": 67,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 32,
+      "ARCHIVE_SHA256": 33,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 13,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 391,
-    "total_records": 473,
+    "file_sha256_count": 399,
+    "total_records": 481,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -80,9 +80,10 @@
       "2026-12-04 P1-E R2: 21 isolated references; exact canonical registry projection matches 41 rows, original pure R1 failure reproduced, 341/341 isolated including 17 build; Windows pending. No runtime pins changed.",
       "2026-12-04 P1-E R2 Windows 324/324: ten new evidence references, reconstructed outer report exact, original Windows child/raw streams not independently read; CJ-LL-038 scoped resolution proposed. No runtime pins changed.",
       "2026-12-04 P1-F R1 build blocked before candidate creation, 11 prechecks passed, exit1, 0 tests executed; ten evidence references, draft source not accepted. R2 proposed; no operational pins changed.",
-      "2026-12-04 P1-F R2 actual 383/383 isolated including 23 build; original R1 ambiguity reproduced and corrected, 51-row independent contract matches, 29 new refs; checkpoint and Windows pending. No runtime pins changed."
+      "2026-12-04 P1-F R2 actual 383/383 isolated including 23 build; original R1 ambiguity reproduced and corrected, 51-row independent contract matches, 29 new refs; checkpoint and Windows pending. No runtime pins changed.",
+      "2026-12-04 P1-F R2 checkpoint preparation: exact 31 reviewed source members plus index; local bare Git simulation 32/32 recovery, actual GitHub push/E drive recovery/Windows regression pending. No runtime pins changed."
     ],
-    "distinct_64_hex_values_records_only": 385
+    "distinct_64_hex_values_records_only": 392
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -5961,6 +5962,94 @@
       "method": "CJ-DOCKER-LAYERED-1.0",
       "version": "1.1-L3-P1F-R2",
       "reviewed_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "0cb753f384e30331807e769f0ab526f741bbc69139515bcda5d499e7fcc01539",
+      "object": "CJ_P1F_R2_CHECKPOINT.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_LOCAL_GIT_SIMULATION; ACTUAL_GITHUB_AND_WINDOWS_PENDING; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-PREP",
+      "reviewed_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_PLAN": {
+      "type": "MANIFEST_SHA256",
+      "value": "7c2004fd58809728e5854d02e9f55e2852800505460f6568f415c195184dd115",
+      "object": "PLAN.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_LOCAL_GIT_SIMULATION; ACTUAL_GITHUB_AND_WINDOWS_PENDING; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-PREP",
+      "reviewed_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_PLAN_BUILDER": {
+      "type": "SCRIPT_SHA256",
+      "value": "63c1c8de6c83d33e59c75d7c2b15ad512f87726a27d8bd5aee7a900c644715cc",
+      "object": "make_plan.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_LOCAL_GIT_SIMULATION; ACTUAL_GITHUB_AND_WINDOWS_PENDING; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-PREP",
+      "reviewed_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_TEST_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "3b3391e60bb74bc2fe007c7cfc71094b0395e076228bc5ca07de693055fbe251",
+      "object": "test_checkpoint.py",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_LOCAL_GIT_SIMULATION; ACTUAL_GITHUB_AND_WINDOWS_PENDING; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-PREP",
+      "reviewed_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_TEST_STDOUT": {
+      "type": "FILE_SHA256",
+      "value": "4bc7ec9cbef7633e836208c9d5fa65784957ecebaf7d005b4397a0901b136f3c",
+      "object": "FINAL_TEST.stdout",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_LOCAL_GIT_SIMULATION; ACTUAL_GITHUB_AND_WINDOWS_PENDING; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-PREP",
+      "reviewed_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_TEST_STDERR": {
+      "type": "FILE_SHA256",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "FINAL_TEST.stderr",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_LOCAL_GIT_SIMULATION; ACTUAL_GITHUB_AND_WINDOWS_PENDING; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-PREP",
+      "reviewed_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_PREPARATION_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "bc608c53749b80cefab2a26ff2724f1170dea4a79da31f15b7a038388e405208",
+      "object": "PREPARATION_REPORT.json",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_LOCAL_GIT_SIMULATION; ACTUAL_GITHUB_AND_WINDOWS_PENDING; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-PREP",
+      "reviewed_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_PREPARATION_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "cb99a4539bc1292e674993b526cc275aa8a8a1bef587751b6b1ff1b4b95df9ac",
+      "object": "CJ_P1F_R2_CHECKPOINT_PREPARATION_EVIDENCE.zip",
+      "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_LOCAL_GIT_SIMULATION; ACTUAL_GITHUB_AND_WINDOWS_PENDING; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-PREP",
+      "reviewed_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
     }
   },
   "network_baseline": {
@@ -6664,6 +6753,13 @@
       "version": "1.72",
       "change": "CJ-LL-039 P1-F R2 actual isolated targeted correction and full 383/383 checks including build; 29 refs, 444 old unchanged; checkpoint/Windows pending.",
       "prior_registry_blob": "05ce3db51710d1edf2bc2813cf17598c9bee06aa",
+      "prior_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.72 draft",
+      "change": "Eight P1-F R2 checkpoint preparation references; local simulation only, actual GitHub/E drive pending.",
+      "prior_registry_blob": "5ab3ee33cd30d559ce170574a281601e2819dce8",
       "prior_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
     }
   ],
@@ -8645,7 +8741,39 @@
       "historical_semantics_resolved": 0,
       "runtime": "NOT_EXECUTED",
       "baseline_approved": false,
-      "release": "V1_NO_GO"
+      "release": "V1_NO_GO",
+      "checkpoint_preparation": {
+        "status": "PREPARED_LOCAL_SIMULATION_PASS_ACTUAL_PENDING",
+        "source": "ASSISTANT_ACTUAL_ISOLATED_LOCAL_GIT",
+        "reviewed_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f",
+        "reviewed_pr28_head": "66b2997ed4b52d93f4bcce3c6a663b103063e6c5",
+        "evidence_keys": [
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_SOURCE",
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_PLAN",
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_PLAN_BUILDER",
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_TEST_SOURCE",
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_TEST_STDOUT",
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_TEST_STDERR",
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_PREPARATION_REPORT",
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_PREP_PREPARATION_ARCHIVE"
+        ],
+        "candidate_pins_matched": 38,
+        "reviewed_source_members": 31,
+        "expected_checkpoint_files": 32,
+        "local_only_nested_archives": 10,
+        "excluded_evidence_members": 78,
+        "synthetic_check_groups": 6,
+        "synthetic_recovered_files": 32,
+        "synthetic_git_calls": 269,
+        "exit_code": 0,
+        "actual_github_push": "NOT_EXECUTED",
+        "actual_e_drive_recovery": "NOT_EXECUTED",
+        "owner_windows_retest": "NOT_EXECUTED",
+        "daily_closeout": "INCOMPLETE",
+        "runtime": "NOT_EXECUTED",
+        "baseline_approved": false,
+        "release": "V1_NO_GO"
+      }
     }
   }
 }
