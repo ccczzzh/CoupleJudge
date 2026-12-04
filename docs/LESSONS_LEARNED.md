@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.66  
+**Version:** 3.67  
 **Created / updated:** 2026-12-04 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -992,6 +992,8 @@
 - Status OPEN for prevention review; no candidate test/retry acceptance. Never weaken stderr/exit gates or overwrite failed evidence.
 
 - Governance publication follow-up: LL branch update succeeded at 333f8ad4bff54215cd2572cdc9e40979d9e06fbf; subsequent TODO update used a mistyped account link identifier and returned Unknown tool. Exact branch readback confirmed LL blob 268357ebd262e9844be8b0578c6386c69141e5ad and unchanged TODO blob ea9252bdb9cb5fa80ff148c7ce2c2cc391b01fcf. Append this recurrence before corrected TODO attempt; use one stored schema-listed account identifier. No candidate execution or main mutation occurred in the failed call.
+
+- 2026-12-04 PR46 governance-publication recurrence (CJ-LL-052 OPEN): after owner-attested independent review of exact head a148c5bf57d97f507c0f5da5a480f27748a80103 was recorded, the assistant invoked the merge connector with repo_full_name instead of its required repository_full_name. Local schema validation rejected the call before any remote merge mutation; actual process exit N/A. Exact main 9e6cdd4e947f2334a7af193ce9718a0ddccf63bf and unmerged PR46 head read back unchanged. Redacted recurrence review comment 6191129418 was posted before the corrected governance publication attempt. Re-read the current action schema, supplied repository_full_name, expected exact head and rechecked owner-review record, main and mergeability; GitHub then reported merged=true, commit 3fab22b2b20257401dd9a6aff5183ad0d60e9422. Actual remote main, both parent commits and all three governance file blobs/full text independently read back against the approved candidate by the publication session; Registry1.87/663 unchanged, LL3.66 canonical. This is a scoped successful governance publication, not R2 launcher or CJ-LL-049 retest. Original tool failure retained in chat/PR; no raw logs uploaded, no invented exit code. Prevention: inspect current schema before every action, validate required names and approved refs before mutation. LL_RETEST=PASS_SCOPED for corrected connector publication only; CJ-LL-052 remains OPEN. Canonical follow-up requires independent review and authorized merge/readback before normal R2-A1 R2 implementation or retry. No Docker, DB, F-drive operations, business merge or release. V1_NO_GO.
 
 #### L3-P2 R2 preflight deviation record — shared evidence and continuation limits
 - Owner approved synchronizing the reviewed redacted draft on 2026-12-04. Local immutable draft: Testing/Reports/CJ_L3P2_R2_PREFLIGHT_f66dedf02149409284fa22f6a57a1255/LL_ENTRY_DRAFT.txt, SHA256 ca12278c1f2f3e029b3180e8aeb85fa2dc89758d4d75c38630cd87c7c0f1d23a; FINAL_REPORT.json in the same directory SHA256 ea408916937504aa179f4a3b7e8929c0faaabd9a041e9819f3378d23094623c9. Both were written as new files and exact text readback/hash completed, outer shell exit0. These are redacted preflight records, not executable source or candidate acceptance.
