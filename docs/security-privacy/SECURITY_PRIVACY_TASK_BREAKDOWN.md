@@ -1,8 +1,8 @@
 # CoupleJudge — Security & Privacy Engineering Task Breakdown
 
 **Document ID:** CJ-SEC-DEV-002  
-**Version:** 1.0  
-**Date:** 2026-12-04  
+**Version:** 1.1  
+**Date:** 2026-12-04 (implementation-status update)  
 **Parent policy:** [CJ-SEC-DEV-001 — Secure Development & Privacy Engineering Priority Policy](SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md)  
 **Applies to:** CoupleJudge / BTWN V1.0 software implementation, verification and release preparation  
 **Scope:** Application security, secure coding, access control, data protection, privacy engineering and release verification. Excludes company formation and commercial operations.
@@ -240,7 +240,197 @@ P2 exclusions do not remove baseline controls such as HTTPS, secure sessions, da
 
 Dependencies may require limited parallel work, but no P1 task may jump ahead of P0 without explicit Owner approval. If a P0 task is blocked, report the blocker and continue only with independent P0 tasks; do not fill the gap with P1/P2 scope.
 
-## 16. Related canonical documents
+## 16. Implementation status register — snapshot 2026-12-04
+
+This section records the implementation status of **every classified subtask**, including P0, P1 and P2. It supplements (does not replace) the priority and acceptance criteria in Sections 2–15.
+
+### 16.1 Status definitions and evidence rules
+
+| Status | Meaning |
+|---|---|
+| **IMPLEMENTED** | The required implementation is present and the available evidence supports that the defined scope is complete. This label does not by itself mean release acceptance. |
+| **PARTIAL** | Some relevant implementation or tests exist, but one or more required behaviours, routes, environments or acceptance checks remain outstanding. |
+| **NOT IMPLEMENTED** | Available project records explicitly identify the required implementation as outstanding, deferred or not integrated. |
+| **NOT VERIFIED** | Available evidence is insufficient to determine whether the task is complete. Treat as open; do not assume it is implemented. |
+| **P1 — NOT STARTED** | Not implemented; exact-item Owner approval is required before any development. |
+| **P2 — EXCLUDED** | Not implemented by policy and must not be developed under the current V1.0 scope. |
+
+**Important interpretation:** No subtask is promoted to IMPLEMENTED merely because a similarly named function, draft route, candidate guard, design document or historical test exists. A complete P0 requires the acceptance criteria in its original row plus current, relevant evidence. Historical or mock-identity tests are not equivalent to live WeChat or production acceptance.
+
+**Evidence baseline:** repository `main` and the source/docs available on 2026-12-04, including [Main TODO](../../TODOLIST.md), [README release status](../../README.md), [Step 09 API & Security Status](../technical/STEP09_API_SECURITY.md), relevant API/service source and prior scoped test records. The README's detailed engineering snapshot is dated 2026-11-28; it is used only where its limitations are explicit. The 2026-12-04 Main TODO continues to state V1_NO_GO. This is a bounded documentation/source review, not a fresh full-repository security audit, test execution, production inspection or independent restore exercise.
+
+### 16.2 SEC-01 — WeChat identity and session security
+
+| ID | Priority | Implementation status | Evidence / remaining work |
+|---|---|---|---|
+| SEC-01.1 | P0 | **PARTIAL** | Server-side `jscode2session` exchange exists in `backend/app/services/wechat_auth.py`; Step 09 still records verified login/session integration as outstanding. Verify the exact registered HTTP route and real mini-program flow. |
+| SEC-01.2 | P0 | **PARTIAL** | `get_current_user_id` derives the actor from a server-side session and decision APIs do not use body-supplied user IDs as identity. Live trusted login is not yet accepted, and complete endpoint coverage is unverified. |
+| SEC-01.3 | P0 | **PARTIAL** | AppID/AppSecret are read from server environment variables and the exchange function avoids returning/persisting session_key. Repository-wide secret exposure, runtime secret injection, rotation and all-log verification remain open. |
+| SEC-01.4 | P0 | **PARTIAL** | Random bearer tokens, token-hash storage, expiry and user binding exist in auth source. Live login route integration, production HTTPS and full issuance/rejection acceptance remain open. |
+| SEC-01.5 | P0 | **PARTIAL** | Expiry checks and current-session logout/revocation code exist. Full restoration, multi-session behaviour, revocation races and real-account tests are not accepted. |
+| SEC-01.6 | P0 | **PARTIAL** | Several protected routers use `get_current_user_id`; complete inventory and proof that every protected route fails closed are outstanding. |
+| SEC-01.7 | P0 | **NOT VERIFIED** | Step 09 says integration tests override authentication with synthetic principals. No complete current negative-test evidence for real, expired, revoked, forged and reused credentials was established in this review. |
+| SEC-01.8 | P1 | **P1 — NOT STARTED** | No approved implementation identified. Owner approval required before development. |
+| SEC-01.9 | P2 | **P2 — EXCLUDED** | Custom independent MFA is excluded from V1.0. |
+
+### 16.3 SEC-02 — Server-side API authorisation
+
+| ID | Priority | Implementation status | Evidence / remaining work |
+|---|---|---|---|
+| SEC-02.1 | P0 | **PARTIAL** | Existing route summaries and API routers provide a starting inventory; a complete current protected-endpoint/field-permission matrix has not been accepted. |
+| SEC-02.2 | P0 | **PARTIAL** | Decision reads check couple membership and writes use current-membership business-write guards. All endpoints and all object types still require verification. |
+| SEC-02.3 | P0 | **PARTIAL** | Current active membership is checked in the business-write service. Complete PAUSED/UNLINKED read and write behaviour across every dependent endpoint remains open. |
+| SEC-02.4 | P0 | **PARTIAL** | Cross-couple checks exist in core decision paths; complete isolation for invitations, outcomes, feedback, Love Bank, history and all IDs is not yet evidenced. |
+| SEC-02.5 | P0 | **PARTIAL** | Some explicit response schemas and private-field filtering exist. Full field-level policy and mass-assignment coverage across all request schemas are unverified. |
+| SEC-02.6 | P0 | **PARTIAL** | Core decision access uses non-disclosing 404 behaviour and business writes fail closed for several relationship errors. Full endpoint side-effect and ambiguity tests remain open. |
+| SEC-02.7 | P0 | **NOT VERIFIED** | Historical scoped authorisation tests exist, but a current complete wrong-user/IDOR matrix for all methods and resources was not established. |
+| SEC-02.8 | P1 | **P1 — NOT STARTED** | No separate general-purpose policy engine approved or required. Do not begin without exact Owner approval. |
+| SEC-02.9 | P2 | **P2 — EXCLUDED** | Enterprise gateway/service mesh is excluded absent a separately approved measured need. |
+
+### 16.4 SEC-03 — Private proposal and feedback isolation
+
+| ID | Priority | Implementation status | Evidence / remaining work |
+|---|---|---|---|
+| SEC-03.1 | P0 | **PARTIAL** | A/B proposal ownership and reporter-owned legacy feedback handling exist in source. A complete field-by-field ownership register aligned to every schema/API is not evidenced. |
+| SEC-03.2 | P0 | **PARTIAL** | Some decision and feedback responses filter private fields; the current release summary still lists eleven protected GETs and paused/unlinked/rebound access as outstanding verification. |
+| SEC-03.3 | P0 | **PARTIAL** | Proposal writes use the authenticated actor and business-write guard. All nested, patch and alternate write paths require complete negative testing. |
+| SEC-03.4 | P0 | **PARTIAL** | Explicit response construction exists in core decision/outcome APIs. Complete serializer, history, recommendation and export-path filtering is not verified. |
+| SEC-03.5 | P0 | **NOT VERIFIED** | The WeChat exchange code avoids logging its secret-bearing request URL, but a repository-wide log/exception/analytics/test-artifact review has not been evidenced. |
+| SEC-03.6 | P0 | **PARTIAL** | Historical two-account and privacy regression evidence exists, but it does not cover the complete current endpoint/state matrix or current release candidate. |
+| SEC-03.7 | P1 | **P1 — NOT STARTED** | No field-level application encryption implementation approved. Owner approval and threat-model justification required. |
+| SEC-03.8 | P2 | **P2 — EXCLUDED** | E2EE redesign is excluded from the current server-mediated V1.0 workflow. |
+
+### 16.5 SEC-04 — Pause, unlink, rebind and stale access
+
+| ID | Priority | Implementation status | Evidence / remaining work |
+|---|---|---|---|
+| SEC-04.1 | P0 | **PARTIAL** | G01 unlink candidate/service work and historical scoped tests exist. Main release notes state the unified authenticated HTTP path is not finally integrated; draft unlink routes remain unregistered and migration 0009 remains disabled. |
+| SEC-04.2 | P0 | **NOT IMPLEMENTED** | Immediate revocation across old shared resources is still an explicit release gate; complete integrated enforcement is not evidenced. |
+| SEC-04.3 | P0 | **NOT VERIFIED** | Approved PAUSED policy exists, but complete enforcement across all reads/writes, private feedback and Love Bank is not accepted. |
+| SEC-04.4 | P0 | **NOT IMPLEMENTED** | Main release notes retain stale-ID and UNLINKED access as open integration/acceptance work. |
+| SEC-04.5 | P0 | **PARTIAL** | Historical rebind and scoped database tests exist. Complete current route, cache, history and cross-relationship isolation acceptance remains open. |
+| SEC-04.6 | P0 | **NOT IMPLEMENTED** | G03 personal-data export remains an open release gate; no accepted separate authenticated post-unlink export flow was evidenced. |
+| SEC-04.7 | P0 | **NOT VERIFIED** | The policy distinguishes unlink from account deletion. A complete implemented account lifecycle and proof that unlink never triggers unintended deletion were not established. |
+| SEC-04.8 | P0 | **NOT VERIFIED** | Historical race tests exist, but current unified route/session-revocation/rebind race acceptance remains outstanding. |
+| SEC-04.9 | P1 | **P1 — NOT STARTED** | Additional history UI is not evidenced or approved. |
+| SEC-04.10 | P2 | **P2 — EXCLUDED** | Automatic destructive deletion on unlink is expressly excluded by the approved policy. |
+
+### 16.6 SEC-05 — ASGI lifecycle, concurrency and consistency
+
+| ID | Priority | Implementation status | Evidence / remaining work |
+|---|---|---|---|
+| SEC-05.1 | P0 | **NOT IMPLEMENTED** | `F5C2_READ_TIMING_RISK_OPEN` remains a release gate. Candidate safeguards and historical scoped experiments do not establish complete formal integration. |
+| SEC-05.2 | P0 | **PARTIAL** | Request-context mechanisms such as `ContextVar` and candidate send guards exist. Complete multi-request/multi-worker isolation and integrated acceptance remain open. |
+| SEC-05.3 | P0 | **PARTIAL** | Current membership checks and candidate response-boundary guards exist. Full eleven-GET/nine-write path coverage and stale-permission race proof remain open. |
+| SEC-05.4 | P0 | **PARTIAL** | Transaction scopes and database-specific locking code exist. Complete MySQL migration/transaction integration and unlink-versus-write consistency acceptance remain open. |
+| SEC-05.5 | P0 | **PARTIAL** | Several historical targeted concurrency tests passed in bounded scenarios. Current complete workflow, slow-client, cancellation, retry and lost-response matrix is not accepted. |
+| SEC-05.6 | P1 | **P1 — NOT STARTED** | Broad load/soak testing has not been approved or evidenced. Owner approval required. |
+| SEC-05.7 | P2 | **P2 — EXCLUDED** | A separate distributed-lock platform is excluded without a measured architecture requirement. |
+
+### 16.7 SEC-06 — Input, API and deployment security
+
+| ID | Priority | Implementation status | Evidence / remaining work |
+|---|---|---|---|
+| SEC-06.1 | P0 | **PARTIAL** | Pydantic request schemas and field constraints exist in core APIs. Complete untrusted-input and state-transition coverage across all endpoints is not verified. |
+| SEC-06.2 | P0 | **NOT VERIFIED** | SQLAlchemy/ORM usage exists, but no complete review of raw SQL, dynamic query construction and injection-negative tests was established. |
+| SEC-06.3 | P0 | **PARTIAL** | Explicit request schemas and server-derived actor IDs exist in core paths. Complete allowlist/mass-assignment audit is outstanding. |
+| SEC-06.4 | P0 | **PARTIAL** | Several APIs return controlled client errors and the WeChat exchange suppresses secret-bearing exception details. A complete error-path/stack-trace disclosure review is not evidenced. |
+| SEC-06.5 | P0 | **PARTIAL** | WeChat secrets are read from environment variables and a credential-remediation design is recorded. Production secret injection, rotation, least privilege and complete leak checks are not accepted. |
+| SEC-06.6 | P0 | **NOT VERIFIED** | HTTPS is a release requirement, but no accepted live production endpoint, certificate and WeChat request-domain verification is available. |
+| SEC-06.7 | P0 | **PARTIAL** | An isolated MySQL environment and internal-network restrictions are described in recovery records. Production database topology, credentials and access controls are not approved/accepted. |
+| SEC-06.8 | P0 | **NOT IMPLEMENTED** | Step 09 explicitly defers rate limiting and abuse controls. Implement proportionate limits on login and invitation-sensitive endpoints. |
+| SEC-06.9 | P0 | **NOT VERIFIED** | No current deployed-dependency inventory plus critical/high vulnerability disposition was established in this review. |
+| SEC-06.10 | P1 | **P1 — NOT STARTED** | Expanded scanning/static-analysis pipeline is not approved. |
+| SEC-06.11 | P1 | **P1 — NOT STARTED** | Advanced WAF/bot-management is not approved or evidenced. |
+| SEC-06.12 | P2 | **P2 — EXCLUDED** | Kubernetes/microservices/service mesh/multi-region infrastructure is excluded from V1.0 absent a measured need. |
+
+### 16.8 PRI-01 — Data minimisation and privacy transparency
+
+| ID | Priority | Implementation status | Evidence / remaining work |
+|---|---|---|---|
+| PRI-01.1 | P0 | **PARTIAL** | Product scope and privacy policies identify key data categories, but a complete current schema/API-to-purpose/access/retention/deletion inventory is not evidenced. |
+| PRI-01.2 | P0 | **PARTIAL** | V1.0 scope excludes several unnecessary product features and analytics. Verify actual schema, logs, telemetry and deployed dependencies against the minimisation rule. |
+| PRI-01.3 | P0 | **NOT VERIFIED** | No evidence establishes that the current in-product privacy notice fully matches actual data flows, retention and partner visibility. |
+| PRI-01.4 | P0 | **PARTIAL** | Private proposal/feedback boundaries exist in design and some API responses. Complete independent partner privacy enforcement remains open. |
+| PRI-01.5 | P0 conditional | **NOT VERIFIED — CONDITIONAL** | No blanket consent implementation should be assumed. First document the applicable processing basis; add consent evidence only if consent is the selected/required basis. |
+| PRI-01.6 | P0 conditional | **NOT VERIFIED — CONDITIONAL** | 18+ is the approved product scope, but evidence of a deployed minimal age declaration gate was not established. Do not collect ID or full DOB by default. |
+| PRI-01.7 | P2 | **P2 — EXCLUDED** | Behavioural tracking, clickstream profiling and relationship scoring are excluded. |
+| PRI-01.8 | P1 | **P1 — NOT STARTED** | Advanced privacy dashboard is not approved; required user-rights handling remains P0 and cannot be deferred. |
+
+### 16.9 PRI-02 — User rights, account lifecycle, retention and deletion
+
+| ID | Priority | Implementation status | Evidence / remaining work |
+|---|---|---|---|
+| PRI-02.1 | P0 | **NOT IMPLEMENTED** | Account deletion remains an explicit G02–G05 release gap. No accepted end-to-end account deletion flow was evidenced. |
+| PRI-02.2 | P0 | **PARTIAL** | Logout and unlink have distinct code/policy paths. Account deletion is not yet implemented as a complete separate lifecycle. |
+| PRI-02.3 | P0 | **NOT IMPLEMENTED** | Personal-data access/export remains an explicit release gap; no accepted authenticated export workflow was evidenced. |
+| PRI-02.4 | P0 | **NOT IMPLEMENTED** | Complete deletion/anonymisation across dependent records, caches and derived data remains open. |
+| PRI-02.5 | P0 | **NOT VERIFIED** | Approved policy establishes privacy boundaries, but implemented shared-record rights-conflict handling is not accepted. |
+| PRI-02.6 | P0 | **NOT IMPLEMENTED** | A complete approved and implemented data-category retention schedule was not evidenced. |
+| PRI-02.7 | P0 | **PARTIAL** | Backup/recovery design and isolated MySQL preparation exist. Successful independent restore, backup expiry and deletion propagation are not accepted. |
+| PRI-02.8 | P0 | **NOT IMPLEMENTED** | No complete authenticated deletion/export request audit trail was evidenced. |
+| PRI-02.9 | P1 | **P1 — NOT STARTED** | Extra export formats/scheduled exports are not approved. |
+| PRI-02.10 | P1 | **P1 — NOT STARTED** | Crypto-shredding is not approved and is not a default V1.0 requirement. |
+
+### 16.10 PRI-03 — Logging, backup and recovery
+
+| ID | Priority | Implementation status | Evidence / remaining work |
+|---|---|---|---|
+| PRI-03.1 | P0 | **PARTIAL** | Some code paths deliberately avoid logging secret-bearing request URLs. Repository-wide exclusion of all private content, tokens and secrets is not verified. |
+| PRI-03.2 | P0 | **NOT IMPLEMENTED** | Step 09 lists audit logging as deferred. Implement the minimum safe security-event records without private content. |
+| PRI-03.3 | P0 | **NOT VERIFIED** | Log access controls, retention and tamper/exposure protection have not been accepted. |
+| PRI-03.4 | P0 | **PARTIAL** | Isolated backup target and access-protection design work are recorded. Production backup encryption, permissions and operational verification remain open. |
+| PRI-03.5 | P0 | **NOT IMPLEMENTED** | Latest project release records still state that successful independent backup/restore evidence is absent or not accepted. |
+| PRI-03.6 | P0 | **NOT VERIFIED** | Restore/rollback design exists in recovery work, but an accepted executable application-and-database rollback procedure has not been demonstrated. |
+| PRI-03.7 | P0 | **PARTIAL** | A simple `/health` endpoint exists, but it explicitly does not prove database readiness. Critical failure detection and production monitoring are not accepted. |
+| PRI-03.8 | P2 | **P2 — EXCLUDED** | Enterprise SIEM/SOC and 24/7 operations are excluded from V1.0. |
+| PRI-03.9 | P1 | **P1 — NOT STARTED** | Advanced dashboard/alert correlation is not approved. |
+
+### 16.11 QA-01 to QA-03 — Verification, independent review and release evidence
+
+| ID | Priority | Implementation status | Evidence / remaining work |
+|---|---|---|---|
+| QA-01.1 | P0 | **PARTIAL** | Auth/authorisation regression tests exist, but Step 09 notes synthetic dependency overrides and no complete real-auth negative suite acceptance. |
+| QA-01.2 | P0 | **PARTIAL** | Historical private-field regression tests exist; current all-endpoint/two-real-account coverage is not accepted. |
+| QA-01.3 | P0 | **PARTIAL** | Historical pause/unlink/rebind tests exist, but latest release notes retain G01 and stale-resource access as open gates. |
+| QA-01.4 | P0 | **PARTIAL** | Targeted concurrency/idempotency tests have passed in limited historical scenarios; F5C2 and weak-network/double-POST acceptance remain open. |
+| QA-01.5 | P0 | **NOT IMPLEMENTED** | G02–G05 deletion/export/retention lifecycle tests cannot be accepted while the underlying lifecycle is incomplete. |
+| QA-01.6 | P0 | **NOT IMPLEMENTED** | Production-equivalent versioned migration and clean-database acceptance remain open. |
+| QA-01.7 | P0 | **NOT IMPLEMENTED** | Real two-WeChat-account/device release E2E is explicitly outstanding; synthetic auth tests are not equivalent. |
+| QA-01.8 | P0 | **NOT IMPLEMENTED** | Independent successful backup restore and integrity acceptance remain outstanding. |
+| QA-02.1 | P0 | **NOT VERIFIED** | No accepted exact V1.0 release-candidate commit/build/config plus complete current test-evidence package was established. |
+| QA-02.2 | P0 | **NOT VERIFIED** | Governance reviews of documentation/other work do not substitute for independent review of the exact critical security/privacy implementation diff and its tests. |
+| QA-02.3 | P0 | **NOT VERIFIED** | Release-blocking issues remain open; no exact release candidate with all confirmed vulnerabilities fixed and retested is accepted. |
+| QA-02.4 | P1 | **P1 — NOT STARTED** | Broad DAST/fuzzing/external penetration test is not approved. A confirmed vulnerability found by any route still requires P0 remediation. |
+| QA-02.5 | P1 | **P1 — NOT STARTED** | Broad scale/soak certification is not approved. |
+| QA-02.6 | P2 | **P2 — EXCLUDED** | Formal enterprise certification programme is excluded absent a concrete requirement. |
+
+### 16.12 Additional production safety requirements
+
+| Production control | Priority | Implementation status | Evidence / remaining work |
+|---|---|---|---|
+| Persistent supported production database; no ephemeral system of record | P0 | **NOT IMPLEMENTED** | A separate MySQL environment has been prepared, but production business schema, migration and accepted persistent production operation are not established. |
+| Versioned/reviewed production schema migrations | P0 | **NOT IMPLEMENTED** | Migration chain and production-equivalent migration acceptance remain open; migration 0009 is explicitly disabled in the release notes. |
+| Protected production secrets and least privilege | P0 | **PARTIAL** | Environment-based secret handling exists; production secret injection, rotation and full least-privilege acceptance remain open. |
+| HTTPS and valid production request-domain | P0 | **NOT VERIFIED** | No accepted live production HTTPS/request-domain verification was established. |
+| Basic health/error monitoring and critical failure detection | P0 | **PARTIAL** | Simple health endpoint exists; it is not database readiness and does not demonstrate production critical-failure monitoring. |
+| Exact production commit/build/config record | P0 | **NOT VERIFIED** | No accepted production release build/config evidence was established. |
+| Application/database rollback path | P0 | **NOT VERIFIED** | Recovery design exists, but an accepted end-to-end rollback exercise is not evidenced. |
+| Basic incident handling and support/contact route | P0 | **NOT VERIFIED** | No accepted V1.0 operational incident/support route was established. |
+| Safe duplicate requests/retries/uncertain network outcomes | P0 | **PARTIAL** | Some CAS/idempotency mechanisms and scoped tests exist; weak-network/double-POST and lost-response acceptance remain open. |
+
+### 16.13 Status summary and release interpretation
+
+- **No P0 subtask is marked IMPLEMENTED in this snapshot.** Several P0 tasks are PARTIAL because code and scoped tests exist, but the complete acceptance criteria have not been demonstrated.
+- P0 items marked NOT VERIFIED must be treated as open until evidence is supplied; they are not presumed complete.
+- P1 items are NOT STARTED unless an exact item has separately documented Owner approval. No such approval was identified in this snapshot.
+- P2 items remain EXCLUDED and must not be developed under the current V1.0 policy.
+- The current release remains **V1_NO_GO**. This register does not authorise code changes, database operations, Docker actions, deployment, migration activation or release.
+- Status changes require an evidence reference: exact commit/path, test identifier and actual result, environment, limitations, and (where relevant) independent review. Update the status only after the acceptance criteria for that specific row are met.
+
+---
+
+## 17. Related canonical documents
 
 - [Parent Secure Development & Privacy Engineering Priority Policy](SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md)
 - [Main TODO — implementation status and open blockers](../../TODOLIST.md)
@@ -253,4 +443,4 @@ Dependencies may require limited parallel work, but no P1 task may jump ahead of
 ---
 
 **Owner priority rule:** P0 first. Ask the Owner before each P1. Do not develop P2.  
-**Status disclaimer:** This is a task classification and acceptance plan, not evidence that any task is implemented, tested or accepted.
+**Status disclaimer:** This document contains a dated, bounded implementation-status snapshot. Status labels are evidence-qualified and do not replace the task-specific acceptance criteria or formal release acceptance. Reassess against the exact current main/release-candidate commit before changing any status.
