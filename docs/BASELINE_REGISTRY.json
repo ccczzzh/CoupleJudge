@@ -34,7 +34,7 @@
     "counts_by_type": {
       "FILE_SHA256": 116,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 83,
+      "REPORT_SHA256": 84,
       "SCRIPT_SHA256": 96,
       "MANIFEST_SHA256": 67,
       "TOOL_SHA256": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 13,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 399,
-    "total_records": 481,
+    "file_sha256_count": 400,
+    "total_records": 482,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -81,9 +81,10 @@
       "2026-12-04 P1-E R2 Windows 324/324: ten new evidence references, reconstructed outer report exact, original Windows child/raw streams not independently read; CJ-LL-038 scoped resolution proposed. No runtime pins changed.",
       "2026-12-04 P1-F R1 build blocked before candidate creation, 11 prechecks passed, exit1, 0 tests executed; ten evidence references, draft source not accepted. R2 proposed; no operational pins changed.",
       "2026-12-04 P1-F R2 actual 383/383 isolated including 23 build; original R1 ambiguity reproduced and corrected, 51-row independent contract matches, 29 new refs; checkpoint and Windows pending. No runtime pins changed.",
-      "2026-12-04 P1-F R2 checkpoint preparation: exact 31 reviewed source members plus index; local bare Git simulation 32/32 recovery, actual GitHub push/E drive recovery/Windows regression pending. No runtime pins changed."
+      "2026-12-04 P1-F R2 checkpoint preparation: exact 31 reviewed source members plus index; local bare Git simulation 32/32 recovery, actual GitHub push/E drive recovery/Windows regression pending. No runtime pins changed.",
+      "2026-12-04 checkpoint actual Windows PRECHECK BLOCKED TRACKED_DIRTY; one owner-reported full report hash (raw bytes not read); no checkpoint push or restore. Diagnosis pending; no runtime pin changes."
     ],
-    "distinct_64_hex_values_records_only": 392
+    "distinct_64_hex_values_records_only": 393
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -6050,6 +6051,17 @@
       "method": "CJ-STD-001-7.1-7.2",
       "version": "1.1-L3-P1F-R2-CHECKPOINT-PREP",
       "reviewed_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_WINDOWS_BLOCKED_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "5de8fb45fe61322d522be6f66834a6300ceb1aebcf919ffc93f35b1aab64dd0a",
+      "object": "Testing/Runs/CJ_L3_P1F_R2_CHECKPOINT_20261204_094752_9e1b8e0a9207/RESULTS.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED_COMPACT_WINDOWS_BLOCKED; FULL_REPORT_RAW_BYTES_NOT_READ_OR_RECONSTRUCTED",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-PREP",
+      "reviewed_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
     }
   },
   "network_baseline": {
@@ -6760,6 +6772,13 @@
       "version": "1.72 draft",
       "change": "Eight P1-F R2 checkpoint preparation references; local simulation only, actual GitHub/E drive pending.",
       "prior_registry_blob": "5ab3ee33cd30d559ce170574a281601e2819dce8",
+      "prior_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.72 draft",
+      "change": "CJ-LL-040 proposed OPEN, actual checkpoint tracked worktree block, one reported failure reference; no retry or operational change.",
+      "prior_registry_blob": "c9525b168c2e6962c2940291334457529bd68abb",
       "prior_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
     }
   ],
@@ -8766,6 +8785,34 @@
         "synthetic_recovered_files": 32,
         "synthetic_git_calls": 269,
         "exit_code": 0,
+        "actual_github_push": "NOT_EXECUTED",
+        "actual_e_drive_recovery": "NOT_EXECUTED",
+        "owner_windows_retest": "NOT_EXECUTED",
+        "daily_closeout": "INCOMPLETE",
+        "runtime": "NOT_EXECUTED",
+        "baseline_approved": false,
+        "release": "V1_NO_GO"
+      },
+      "checkpoint_windows_blocked": {
+        "status": "BLOCKED",
+        "stage": "PRECHECK",
+        "source": "OWNER_REPORTED_COMPACT_ACTUAL_WINDOWS",
+        "run_id": "20261204_094752_9e1b8e0a9207",
+        "python": "3.11.9",
+        "git": "2.55.0.windows.4",
+        "reviewed_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f",
+        "local_head_before": "72a3594d7e228f843f643aa96d9134849f562cad",
+        "source_hash": "INDEPENDENT_MATCH",
+        "error": "TRACKED_DIRTY",
+        "git_steps_count": 7,
+        "restored_count": 0,
+        "evidence_keys": [
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_WINDOWS_BLOCKED_REPORT"
+        ],
+        "full_report_verification": "OWNER_REPORTED_ONLY",
+        "diagnostic": "SAVED_STEP_0007_STATUS_PENDING",
+        "root_cause": "UNKNOWN_PENDING_STATUS_AND_CONFIGURATION_REVIEW",
+        "ll": "CJ-LL-040 OPEN_PROPOSED",
         "actual_github_push": "NOT_EXECUTED",
         "actual_e_drive_recovery": "NOT_EXECUTED",
         "owner_windows_retest": "NOT_EXECUTED",
