@@ -1,5 +1,11 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
+## 2026-12-04 L3-P2 R2-A1 R1 — LAUNCHER FAILURE / R2 CORRECTION PENDING
+
+- PR45 merged/readback main 9e6cdd4e947f2334a7af193ce9718a0ddccf63bf; LL3.65/Registry1.87/663 canonical before this candidate. CJ-LL-054 OPEN proposed (LL3.66): R1 run CJ_L3P2_R2A1_R1_20261204_144534_038c6c6ef112 failed before child start on Windows PowerShell5.1; interactive continuation printed invalid child exit0 and contradictory BLOCKED/PASS. Actual child exit N/A, outer NOT_MEASURED; reject PASS. Original source/manifest and partial run/report assets retained as reported; exact local bytes not independently checked.
+- Owner installation and actual launch PowerShell7.6.10 reported PASS_SCOPED for environment only. Launcher correction/retest NOT_EXECUTED. After independent review, owner-authorized merge and readback, prepare R2 in a new revision with single fail-closed execution block, verified executable/start/exit, separate streams, explicit missing-output/report handling, one final result at end, synthetic failure/positive tests before real sync. Recheck current governance commit, preserve original approved technical pin; no normal retry before reconciliation. Registry unchanged, no new hash claims in this candidate.
+- Local main sync NOT_EXECUTED; governance blobs 0/10, historical allowlist NOT_GENERATED, historical review and R2 offline tests NOT_EXECUTED. CJ-LL-049 through 054 remain OPEN, six historical gates OPEN, historical17/17, CJ45 816/816, P2ABC34/34 inherited only, semantics0/8; no Docker/DB/F-drive operations, business merge, operational promotion or release; V1_NO_GO. PR36 and other proposals remain unmerged.
+
 ## 2026-12-04 L3-P2 R2 — PR44 GOVERNANCE RECONCILIATION / INDEPENDENT REVIEW GATE
 
 - CJ-LL-053 OPEN: PR44 merged at4cd0bf4866561021882f3c8f5a651b97ad7a50e0 with zero review submissions/comments; author diff/readback checks did not satisfy independent pre-merge review. Original PR, merge, reports and approved1d3dbb63d88f4ce8c2c559178567f785d558199c pins preserved. Any review of PR44 now is POST_MERGE; this corrective candidate requires genuine separate review before its own merge.
