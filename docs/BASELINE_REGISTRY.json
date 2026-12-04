@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.82",
+  "version": "1.83",
   "updated": "2026-12-04",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -32,13 +32,13 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 148,
+      "FILE_SHA256": 149,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 98,
-      "SCRIPT_SHA256": 129,
-      "MANIFEST_SHA256": 77,
+      "REPORT_SHA256": 102,
+      "SCRIPT_SHA256": 136,
+      "MANIFEST_SHA256": 78,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 44,
+      "ARCHIVE_SHA256": 46,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 500,
-    "total_records": 586,
+    "file_sha256_count": 515,
+    "total_records": 601,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -92,9 +92,10 @@
       "2026-12-04 CJ-LL-045 owner Explorer path-length extraction failure on auxiliary evidence ZIP; two delivered ZIP identities observed, owner local verification pending. No operational pin changes. Prior OWNER package historical after governance update.",
       "2026-12-04 R3.9 evidence recovery R1: three historical references; owner console copy size/hash match original registry pin, delivered recovery script independently hashed, report raw bytes and original failed artifacts not independently inspected. Original NOT_RECHECKED console preserved. CJ-LL-045 remains OPEN for general path compatibility; CJ-LL-046 file-mode scoped retest. No operational pin changes or Windows joint acceptance.",
       "2026-12-04 R4.0 R1 blocked CJ-LL-042 recurrence: seven historical fingerprints, source and failure bytes rechecked; 23 child build assertions printed, no clean acceptance, 360 joint tests NOT_EXECUTED, historical409 unchanged; no operational pins changed.",
-      "2026-12-04 R4.0 R2 scoped 383/383 clean system interpreter mitigation, 14 historical references including untested PowerShell draft; exact 176 indexed archive files verified; 20+6 historical checks missing sources, not executed; path projection not Windows actual; 042 OPEN, 047 scoped static and isolated correction, no operational pin changes."
+      "2026-12-04 R4.0 R2 scoped 383/383 clean system interpreter mitigation, 14 historical references including untested PowerShell draft; exact 176 indexed archive files verified; 20+6 historical checks missing sources, not executed; path projection not Windows actual; 042 OPEN, 047 scoped static and isolated correction, no operational pin changes.",
+      "2026-12-04 R4.0 R3 actual389 historical+8 new checks, original20 not executed; both input ZIPs verified; CJ-LL-048 setup syntax failure and compile-only fix, no normal retry yet. 15 historical references; Windows and PowerShell NOT_TESTED; no operational pin change."
     ],
-    "distinct_64_hex_values_records_only": 474
+    "distinct_64_hex_values_records_only": 489
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -7234,6 +7235,177 @@
       "method": "CJ-STD-001-9-10-11",
       "version": "R4.0-R2",
       "reviewed_main_commit": "53124dca88ffd02e4795b6fb27d1e7f8a47e3e82"
+    },
+    "CJ_R40_R3_OWNER_PREPARE": {
+      "type": "SCRIPT_SHA256",
+      "object": "RECOVERED_ORIGINAL/build_joint_candidate.py",
+      "value": "4c1abba2eb7c19543043308847ede899b0439d65372445b89d71e5a28c6a0173",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R3_SCOPED_389_PLUS_8_AND_RECOVERED_ORIGINAL_SOURCE_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529"
+    },
+    "CJ_R40_R3_OWNER_GATE": {
+      "type": "SCRIPT_SHA256",
+      "object": "RECOVERED_ORIGINAL/test_owner_recovery_gate.py",
+      "value": "d73a90138721c6f706169166390a916efd840bd7d22e98ce2a5a910819f5b3cd",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R3_SCOPED_389_PLUS_8_AND_RECOVERED_ORIGINAL_SOURCE_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529"
+    },
+    "CJ_R40_R3_ADAPTED_GATE": {
+      "type": "SCRIPT_SHA256",
+      "object": "test_owner_recovery_gate_r43.py",
+      "value": "42831268b7b849827bd621f12bb9e9ab452a2035b225473d6a2976c03dd28fa4",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R3_SCOPED_389_PLUS_8_AND_RECOVERED_ORIGINAL_SOURCE_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529"
+    },
+    "CJ_R40_R3_RUNNER": {
+      "type": "SCRIPT_SHA256",
+      "object": "CJ43/run_joint_r43.py",
+      "value": "ed03266b90425f9d5e4f6071586329b2c758242838f47d84c3e2e37a4c70c14c",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R3_SCOPED_389_PLUS_8_AND_RECOVERED_ORIGINAL_SOURCE_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529"
+    },
+    "CJ_R40_R3_HELPER": {
+      "type": "SCRIPT_SHA256",
+      "object": "CJ43/sync_joint_r43.py",
+      "value": "e6b5b6ef31bb88f28ea85234be12ac4d4e4164b4b318df86f6e17f7bce225c1b",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R3_SCOPED_389_PLUS_8_AND_RECOVERED_ORIGINAL_SOURCE_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529"
+    },
+    "CJ_R40_R3_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "object": "CJ43/R43_SHA256.txt",
+      "value": "7d8b8180da0dc7e928fc82c9e6efbb20d623557b8a37f9817b7c319e8a51cf6d",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R3_SCOPED_389_PLUS_8_AND_RECOVERED_ORIGINAL_SOURCE_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529"
+    },
+    "CJ_R40_R3_JOINT_REPORT": {
+      "type": "REPORT_SHA256",
+      "object": "CJ43_20261204_124415_09d036b4836e/RESULTS.json",
+      "value": "e623a85c5e563f47902b57d185b4d5aeef9b1daac035d735dceee496637d7550",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R3_SCOPED_389_PLUS_8_AND_RECOVERED_ORIGINAL_SOURCE_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529"
+    },
+    "CJ_R40_R3_COMPAT_REPORT": {
+      "type": "REPORT_SHA256",
+      "object": "COMPAT.json",
+      "value": "55a071f426209089264981fe68eb2919ca0338b69acd1581ef13a2bee1c6ba3f",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R3_SCOPED_389_PLUS_8_AND_RECOVERED_ORIGINAL_SOURCE_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529"
+    },
+    "CJ_R40_R3_REPORT": {
+      "type": "REPORT_SHA256",
+      "object": "FINAL_REPORT.json",
+      "value": "7d54fd06819168bc83c685eef2c668bb8a77490abf17e236df7e66f1e682e4c0",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R3_SCOPED_389_PLUS_8_AND_RECOVERED_ORIGINAL_SOURCE_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529"
+    },
+    "CJ_R40_R3_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "object": "CJ_R40_R3_SCOPED_EVIDENCE_09d036b4836e.zip",
+      "value": "5be010fb40d45d8b90cb6c02a18e9752450657b90825d40ebbee200c5a232012",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R3_SCOPED_389_PLUS_8_AND_RECOVERED_ORIGINAL_SOURCE_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529",
+      "size": 99965783
+    },
+    "CJ_R40_R3_PREP_FAILED_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "object": "setup.py",
+      "value": "b3f3f56ff923bf5162f2c2f4069e2e1489e99e75587206a6ff1935b1bf036fcc",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_BLOCKED_PREPARATION_SYNTAX_ERROR_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529",
+      "size": 5139
+    },
+    "CJ_R40_R3_PREP_FAILED_STDERR": {
+      "type": "FILE_SHA256",
+      "object": "SETUP.stderr",
+      "value": "814629831c90ac75c808ce7b41602a11684dc9903aba255154fc47e145725a8f",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_BLOCKED_PREPARATION_SYNTAX_ERROR_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529",
+      "size": 473
+    },
+    "CJ_R40_R3_PREP_FIXED_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "object": "setup_r2_static_only.py",
+      "value": "fa084ec48c051f3053cd8b0d245ef10bcaa2944f9bb341af0f0f2b7c832b1802",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "COMPILE_ONLY_NOT_EXECUTED",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529",
+      "size": 5092
+    },
+    "CJ_R40_R3_PREP_FAILED_REPORT": {
+      "type": "REPORT_SHA256",
+      "object": "preparation/FINAL_REPORT.json",
+      "value": "8021cdf2d945137bf264442a28179c1b06563a16f9485d83892124985e183d01",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_BLOCKED_PREPARATION_SYNTAX_ERROR_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529",
+      "size": 1429
+    },
+    "CJ_R40_R3_PREP_FAILED_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "object": "CJ_R40_R3_Preparation_Blocked_Evidence_o1AwhvEX.zip",
+      "value": "150f762b8ed496e7d8ebfd0aad271ed8b42297bedaf02403bfb35f2a2cdb35a3",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_BLOCKED_PREPARATION_SYNTAX_ERROR_EVIDENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R3",
+      "reviewed_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529",
+      "size": 6743
     }
   },
   "network_baseline": {
@@ -8036,6 +8208,13 @@
       "change": "R4.0 R2 383 scoped pass, CJ-LL-042 mitigation and CJ-LL-047 correction; 14 historical references; all 572 prior records unchanged; no operational changes.",
       "prior_registry_blob": "91e34eb9339351cab4203168e81e8867f2846999",
       "prior_main_commit": "53124dca88ffd02e4795b6fb27d1e7f8a47e3e82"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.83",
+      "change": "R4.0 R3 scoped397 tests and CJ-LL-048 blocked preparation; 15 historical refs; all586 existing records unchanged.",
+      "prior_registry_blob": "2cdd948a8c6cf2fc99dd3eb1e9b63abf91f3692d",
+      "prior_main_commit": "806fedc533f74d5e8502064e994502bbc0a06529"
     }
   ],
   "diagnostic_image_inventory": {
