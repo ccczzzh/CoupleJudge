@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.76",
+  "version": "1.77",
   "updated": "2026-12-04",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,25 +34,25 @@
     "counts_by_type": {
       "FILE_SHA256": 142,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 92,
-      "SCRIPT_SHA256": 112,
-      "MANIFEST_SHA256": 71,
+      "REPORT_SHA256": 93,
+      "SCRIPT_SHA256": 113,
+      "MANIFEST_SHA256": 72,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 38,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 15,
-      "GIT_TREE": 1,
-      "GIT_BLOB": 26,
+      "GIT_COMMIT": 16,
+      "GIT_TREE": 2,
+      "GIT_BLOB": 27,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
-      "GIT_BRANCH": 13,
+      "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 459,
-    "total_records": 541,
+    "file_sha256_count": 462,
+    "total_records": 548,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -86,9 +86,10 @@
       "2026-12-04 checkpoint tool R2 actual build exit0, regression exit1 after seven groups passed, CP04 native clean failed, four targeted groups not executed. Separate fixture diagnosis, not repair acceptance. Original temp fixture/per-step raw streams removed by test cleanup; stdout/stderr/source retained and two diagnostic fixtures preserved. 22 new refs, no runtime pins changed.",
       "2026-12-04 R3 original-group harness 12/12 isolated retest, supplementary failure retention, 293 Git calls; environment startup anomaly CJ-LL-042 OPEN. Nine historical evidence refs, no runtime pins changed; formal governance adaptation, actual GitHub/E recovery and Windows acceptance pending.",
       "2026-12-04 R3.6 adaptation build exit0, test exit1 final journal aggregation scope assertion after 25 group outputs PASS; read-only diagnostic 468 exact current call journals, 8 additional synthetic historic pairs. CJ-LL-043/044 OPEN; no runtime pins changed; actual remote checkpoint/E drive/Windows pending.",
-      "2026-12-04 R3.6 R2 isolated 31/31 PASS exit0, 468 current journals plus eight historical synthetic stream pairs separately verified, five negative validator tests. Ten historical evidence refs; CJ-LL-043/044 RESOLVED_SCOPED, 039/040/041/042 OPEN. Actual GitHub checkpoint/E recovery/Windows pending; no runtime pin changes."
+      "2026-12-04 R3.6 R2 isolated 31/31 PASS exit0, 468 current journals plus eight historical synthetic stream pairs separately verified, five negative validator tests. Ten historical evidence refs; CJ-LL-043/044 RESOLVED_SCOPED, 039/040/041/042 OPEN. Actual GitHub checkpoint/E recovery/Windows pending; no runtime pin changes.",
+      "2026-12-04 actual owner Windows R3 checkpoint/recovery report exact, 277/277 exit0, 32/32 remote bytes independently verified, E-drive recovery owner-reported only; 7 historical refs, no operational pins changed; joint acceptance pending."
     ],
-    "distinct_64_hex_values_records_only": 438
+    "distinct_64_hex_values_records_only": 441
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -6715,6 +6716,83 @@
       "method": "CJ-STD-001-7.1-7.2-9-11",
       "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6-R2",
       "reviewed_main_commit": "4bbe51a4c22db9e312f1370e66da3088eeaa7b98"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_OWNER_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "0a9c3f61fef1c576c270ce2a9b72c9acaf0a2e93dd24b42b7135733a5b5872a4",
+      "object": "RESULTS.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_ACTUAL_WINDOWS_REPORT_EXACT_HASH; INDEPENDENT_GITHUB_SOURCE_BYTES_AND_SCOPE_VERIFIED; LOCAL_RAW_STREAMS_NOT_INDEPENDENTLY_READ; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-OWNER",
+      "reviewed_main_commit": "e82479f2b0298f49ba5b054118d0820c8bd8ddfe"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_OWNER_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "9b889ca3166dfa0a328068fe88b16a2b8478bedd2e56498248ee605c6f8b6025",
+      "object": "CJ_P1F_R2_CHECKPOINT_R3_OWNER.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_ACTUAL_FILE_HASH_MATCH_AND_EXACT_REPORT; HISTORICAL_EXECUTION_SOURCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-OWNER",
+      "reviewed_main_commit": "e82479f2b0298f49ba5b054118d0820c8bd8ddfe"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_OWNER_INDEX": {
+      "type": "MANIFEST_SHA256",
+      "value": "79115c89825ce689710a8071ef61a204480f74b08b049031a6aa8e8fcfffb3bd",
+      "object": "CHECKPOINT_INDEX.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_ACTUAL_WINDOWS_REPORT_EXACT_HASH; INDEPENDENT_GITHUB_SOURCE_BYTES_AND_SCOPE_VERIFIED; LOCAL_RAW_STREAMS_NOT_INDEPENDENTLY_READ; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-OWNER",
+      "reviewed_main_commit": "e82479f2b0298f49ba5b054118d0820c8bd8ddfe"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_OWNER_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "1c02ba7657f07eff55b2b85e06c13b9ebaa60011",
+      "object": "source-only archival checkpoint commit",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_ACTUAL_WINDOWS_REPORT_EXACT_HASH; INDEPENDENT_GITHUB_SOURCE_BYTES_AND_SCOPE_VERIFIED; LOCAL_RAW_STREAMS_NOT_INDEPENDENTLY_READ; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-OWNER",
+      "reviewed_main_commit": "e82479f2b0298f49ba5b054118d0820c8bd8ddfe"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_OWNER_TREE": {
+      "type": "GIT_TREE",
+      "value": "0e5eacc646e7037b4321082a1d4aa91064a1973e",
+      "object": "owner-reported checkpoint tree, report stdout hash exact",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORT_EXACT_HASH_AND_RECONSTRUCTED_STDOUT_DIGEST; TREE_NOT_INDEPENDENTLY_FETCHED",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-OWNER",
+      "reviewed_main_commit": "e82479f2b0298f49ba5b054118d0820c8bd8ddfe"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_OWNER_INDEX_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "bc28f6079161648ea8bdf8298288a1a73d372790",
+      "object": "CHECKPOINT_INDEX.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_ACTUAL_WINDOWS_REPORT_EXACT_HASH; INDEPENDENT_GITHUB_SOURCE_BYTES_AND_SCOPE_VERIFIED; LOCAL_RAW_STREAMS_NOT_INDEPENDENTLY_READ; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-OWNER",
+      "reviewed_main_commit": "e82479f2b0298f49ba5b054118d0820c8bd8ddfe"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_OWNER_BRANCH": {
+      "type": "GIT_BRANCH",
+      "value": "checkpoint/2026-12-04-l3-p1f-r2-cp-r3-owner-20261204_104232_f89b24c7ef9a",
+      "object": "archival checkpoint branch, observed exact commit",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_ACTUAL_WINDOWS_REPORT_EXACT_HASH; INDEPENDENT_GITHUB_SOURCE_BYTES_AND_SCOPE_VERIFIED; LOCAL_RAW_STREAMS_NOT_INDEPENDENTLY_READ; NOT_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-OWNER",
+      "reviewed_main_commit": "e82479f2b0298f49ba5b054118d0820c8bd8ddfe"
     }
   },
   "network_baseline": {
@@ -7475,6 +7553,13 @@
       "change": "R3.6 R2 isolated scoped PASS, CJ-LL-043/044 scoped remediation; ten new historical evidence refs, all 531 prior records immutable; no operational promotion.",
       "prior_registry_blob": "251c008bddc00161f9b83e69e36c5c9db6888e04",
       "prior_main_commit": "4bbe51a4c22db9e312f1370e66da3088eeaa7b98"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.77",
+      "change": "Actual owner R3 checkpoint/recovery scoped result, 7 historical refs, 541 existing records immutable; joint acceptance pending.",
+      "prior_registry_blob": "8d0b6da8f27cff052c6afd7dc800af93d7473072",
+      "prior_main_commit": "e82479f2b0298f49ba5b054118d0820c8bd8ddfe"
     }
   ],
   "diagnostic_image_inventory": {
