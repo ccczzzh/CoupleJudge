@@ -23,36 +23,47 @@ V1.0 is not intended to be a complete couples social platform. Its success crite
 - **OPTIONAL — Post-launch:** can be deferred to V1.1 or later.
 - **OUT OF SCOPE — Do not build for V1.0:** explicitly excluded unless the product owner approves a scope change.
 
+
+### 2.1 Internal priority tiers for MUST items
+
+The original MUST classification remains unchanged: every item in Sections 3–6 remains within the V1.0 release scope. The following P0/P1/P2 labels are a second-level execution and verification priority; they do **not** silently remove an item from scope or convert it into OPTIONAL.
+
+- **P0 — Critical release gate:** core identity/relationship correctness, private-data isolation, core decision lifecycle, persistent business data, migration/recovery, and the minimum real-account evidence. Any P0 item not implemented and evidenced means **NO-GO**.
+- **P1 — High-priority release readiness:** important supporting behaviour, operational controls, failure handling, platform configuration, and broader regression evidence. Complete before release unless the release owner records a specific, justified exception and residual-risk acceptance. A P1 label is not an automatic waiver.
+- **P2 — Lower-sequence MUST:** necessary completeness, maintainability, support, or release-administration work that can follow P0/P1 in the implementation sequence. It remains a V1.0 MUST and must be completed before GO unless the release owner formally changes the scope baseline.
+
+Priority is not implementation status. Track status separately as **IMPLEMENTED / PARTIAL / NOT IMPLEMENTED / NOT VERIFIED**, with evidence and acceptance criteria. Do not infer completion from a priority label.
+
 ## 3. MUST: core user journey
 
 ### 3.1 Account and relationship
 
-- [ ] A user can authenticate using the supported WeChat login flow.
-- [ ] Session creation, restoration, expiry, logout, and revocation behave correctly.
-- [ ] A user can create and share a couple invitation.
-- [ ] The invited partner can accept or reject it; pending and terminal states are clear.
-- [ ] The application represents the current couple membership accurately.
-- [ ] Unbinding is controlled, authenticated, and has clearly defined effects on old shared data.
-- [ ] A user cannot bind into an invalid or conflicting relationship state.
+- [ ] **[P1]** A user can authenticate using the supported WeChat login flow.
+- [ ] **[P1]** Session creation, restoration, expiry, logout, and revocation behave correctly.
+- [ ] **[P1]** A user can create and share a couple invitation.
+- [ ] **[P1]** The invited partner can accept or reject it; pending and terminal states are clear.
+- [ ] **[P1]** The application represents the current couple membership accurately.
+- [ ] **[P1]** Unbinding is controlled, authenticated, and has clearly defined effects on old shared data.
+- [ ] **[P1]** A user cannot bind into an invalid or conflicting relationship state.
 
 ### 3.2 Decision workflow
 
-- [ ] Either partner can create a decision case.
-- [ ] Both partners can submit their own proposal, reasons, preferences, and constraints.
-- [ ] One partner cannot read the other's private proposal before the workflow makes it available.
-- [ ] The recommendation is explainable and generated/persisted consistently for the decision cycle.
-- [ ] A user can submit an outcome.
-- [ ] Each partner can independently confirm or raise an objection.
-- [ ] The system distinguishes an outcome being submitted from a mutually confirmed decision.
-- [ ] A revision creates a controlled new decision state and requires the appropriate reconfirmation.
-- [ ] Users can view permitted decision history and details.
-- [ ] Core actions provide clear success, pending, and failure feedback.
+- [ ] **[P1]** Either partner can create a decision case.
+- [ ] **[P1]** Both partners can submit their own proposal, reasons, preferences, and constraints.
+- [ ] **[P1]** One partner cannot read the other's private proposal before the workflow makes it available.
+- [ ] **[P1]** The recommendation is explainable and generated/persisted consistently for the decision cycle.
+- [ ] **[P1]** A user can submit an outcome.
+- [ ] **[P1]** Each partner can independently confirm or raise an objection.
+- [ ] **[P1]** The system distinguishes an outcome being submitted from a mutually confirmed decision.
+- [ ] **[P1]** A revision creates a controlled new decision state and requires the appropriate reconfirmation.
+- [ ] **[P1]** Users can view permitted decision history and details.
+- [ ] **[P1]** Core actions provide clear success, pending, and failure feedback.
 
 ### 3.3 Existing supporting capabilities
 
-- [ ] Basic Love Bank totals are correct and do not double-count a decision.
-- [ ] Private feedback, if retained in the frozen V1.0 product scope, is visible only to its author and is excluded from recommendation weighting unless an explicitly approved design says otherwise.
-- [ ] Safety-support routing is limited to the product's stated low-risk boundary. It must not claim to diagnose danger or replace emergency/professional support.
+- [ ] **[P1]** Basic Love Bank totals are correct and do not double-count a decision.
+- [ ] **[P1]** Private feedback, if retained in the frozen V1.0 product scope, is visible only to its author and is excluded from recommendation weighting unless an explicitly approved design says otherwise.
+- [ ] **[P1]** Safety-support routing is limited to the product's stated low-risk boundary. It must not claim to diagnose danger or replace emergency/professional support.
 
 The authoritative functional baseline remains the approved V1.0 scope freeze and the current main TODO. This document does not silently add new functionality to that frozen baseline.
 
@@ -60,48 +71,48 @@ The authoritative functional baseline remains the approved V1.0 scope freeze and
 
 ### 4.1 Authentication and authorisation
 
-- [ ] The backend validates the real authenticated identity on every protected request.
-- [ ] Client-supplied user IDs are never accepted as proof of identity.
-- [ ] Every protected read and write performs server-side ownership and relationship checks.
-- [ ] Cross-couple access is denied for cases, proposals, outcomes, feedback, Love Bank data, and relationship information.
-- [ ] Session expiry, logout, revocation, unbinding, rebinding, and concurrent requests do not leave stale private access.
-- [ ] Private responses are not sent after access has been invalidated, within the supported request/response lifecycle.
-- [ ] Negative tests prove that unauthorised and wrong-couple access is rejected.
+- [ ] **[P1]** The backend validates the real authenticated identity on every protected request.
+- [ ] **[P1]** Client-supplied user IDs are never accepted as proof of identity.
+- [ ] **[P1]** Every protected read and write performs server-side ownership and relationship checks.
+- [ ] **[P1]** Cross-couple access is denied for cases, proposals, outcomes, feedback, Love Bank data, and relationship information.
+- [ ] **[P1]** Session expiry, logout, revocation, unbinding, rebinding, and concurrent requests do not leave stale private access.
+- [ ] **[P1]** Private responses are not sent after access has been invalidated, within the supported request/response lifecycle.
+- [ ] **[P1]** Negative tests prove that unauthorised and wrong-couple access is rejected.
 
 ### 4.2 Data lifecycle
 
-- [ ] Unbinding rules define access to historical shared records and are enforced by the backend.
-- [ ] Account closure/deletion has a user-accessible and operationally executable process.
-- [ ] Data access/export and deletion requests are handled where applicable under the law and platform requirements.
-- [ ] Retention, anonymisation/deletion, and backup expiry rules are documented.
-- [ ] Privacy notice and user-facing disclosures match actual application behaviour.
-- [ ] The product collects no behavioural analytics by default.
-- [ ] Logs do not contain passwords, tokens, raw private proposals, private feedback, or unnecessary personal data.
+- [ ] **[P1]** Unbinding rules define access to historical shared records and are enforced by the backend.
+- [ ] **[P1]** Account closure/deletion has a user-accessible and operationally executable process.
+- [ ] **[P1]** Data access/export and deletion requests are handled where applicable under the law and platform requirements.
+- [ ] **[P1]** Retention, anonymisation/deletion, and backup expiry rules are documented.
+- [ ] **[P1]** Privacy notice and user-facing disclosures match actual application behaviour.
+- [ ] **[P1]** The product collects no behavioural analytics by default.
+- [ ] **[P1]** Logs do not contain passwords, tokens, raw private proposals, private feedback, or unnecessary personal data.
 
 ### 4.3 Persistence and recovery
 
-- [ ] Production uses a persistent, supported database; temporary container storage or ephemeral SQLite is not the production system of record.
-- [ ] Production schema migrations are versioned, reviewed, and tested against the intended database engine/version.
-- [ ] Backup jobs and backup destinations are defined and access-controlled.
-- [ ] A backup has been restored into an independent environment and the restored business data has been checked.
-- [ ] Restore and rollback instructions are documented and executable.
-- [ ] Duplicate requests, retries, concurrent writes, and uncertain network outcomes cannot silently create duplicate or inconsistent business records.
-- [ ] Critical database and service failures can be detected.
+- [ ] **[P1]** Production uses a persistent, supported database; temporary container storage or ephemeral SQLite is not the production system of record.
+- [ ] **[P1]** Production schema migrations are versioned, reviewed, and tested against the intended database engine/version.
+- [ ] **[P1]** Backup jobs and backup destinations are defined and access-controlled.
+- [ ] **[P1]** A backup has been restored into an independent environment and the restored business data has been checked.
+- [ ] **[P1]** Restore and rollback instructions are documented and executable.
+- [ ] **[P1]** Duplicate requests, retries, concurrent writes, and uncertain network outcomes cannot silently create duplicate or inconsistent business records.
+- [ ] **[P1]** Critical database and service failures can be detected.
 
 A named database engine is not itself a release requirement. MySQL is the current project direction; a verified persistent production database and tested recovery capability are the requirements.
 
 ## 5. MUST: production and platform readiness
 
-- [ ] Production backend and database are deployed in the intended hosting environment.
-- [ ] HTTPS is enabled and certificate renewal/expiry is managed.
-- [ ] Secrets and production credentials are stored outside source control and protected by least privilege.
-- [ ] WeChat mini-program request domains and required platform settings are configured.
-- [ ] Required filing, qualification, privacy, security, and platform review obligations for the actual deployment and launch market are checked and completed.
-- [ ] The production build is reproducible and its exact commit/build/configuration are recorded.
-- [ ] A health check and basic service/error monitoring are operational.
-- [ ] A rollback path exists for application and database changes.
-- [ ] A support/contact route and basic incident handling process exist.
-- [ ] Release notes and version identification are prepared.
+- [ ] **[P1]** Production backend and database are deployed in the intended hosting environment.
+- [ ] **[P1]** HTTPS is enabled and certificate renewal/expiry is managed.
+- [ ] **[P1]** Secrets and production credentials are stored outside source control and protected by least privilege.
+- [ ] **[P1]** WeChat mini-program request domains and required platform settings are configured.
+- [ ] **[P1]** Required filing, qualification, privacy, security, and platform review obligations for the actual deployment and launch market are checked and completed.
+- [ ] **[P1]** The production build is reproducible and its exact commit/build/configuration are recorded.
+- [ ] **[P1]** A health check and basic service/error monitoring are operational.
+- [ ] **[P1]** A rollback path exists for application and database changes.
+- [ ] **[P1]** A support/contact route and basic incident handling process exist.
+- [ ] **[P1]** Release notes and version identification are prepared.
 
 Do not infer that a service is production-ready merely because it starts locally or passes a mock test.
 
@@ -113,28 +124,28 @@ The following evidence must be tied to the exact release candidate:
 
 Use two independent, real WeChat accounts and separate devices or independently controlled sessions.
 
-- [ ] Login and session restoration for both accounts.
-- [ ] Invitation creation and acceptance.
-- [ ] Decision creation.
-- [ ] Independent proposal submission.
-- [ ] Recommendation generation and retrieval.
-- [ ] Outcome submission and two-person confirmation.
-- [ ] Objection and revision/reconfirmation.
-- [ ] History and Love Bank consistency.
-- [ ] Unbinding and the defined historical-data behaviour.
-- [ ] Logout, re-login, and session revocation behaviour.
+- [ ] **[P1]** Login and session restoration for both accounts.
+- [ ] **[P1]** Invitation creation and acceptance.
+- [ ] **[P1]** Decision creation.
+- [ ] **[P1]** Independent proposal submission.
+- [ ] **[P1]** Recommendation generation and retrieval.
+- [ ] **[P1]** Outcome submission and two-person confirmation.
+- [ ] **[P1]** Objection and revision/reconfirmation.
+- [ ] **[P1]** History and Love Bank consistency.
+- [ ] **[P1]** Unbinding and the defined historical-data behaviour.
+- [ ] **[P1]** Logout, re-login, and session revocation behaviour.
 
 ### 6.2 Security and failure-path tests
 
-- [ ] Anonymous request rejection.
-- [ ] Wrong-user and wrong-couple access rejection.
-- [ ] Attempts to access old case IDs after unbinding/rebinding.
-- [ ] Private feedback isolation.
-- [ ] Duplicate POST and idempotent retry behaviour.
-- [ ] Slow network, timeout, client retry, and lost-response handling.
-- [ ] Concurrent proposal, confirmation, revision, and unbinding interactions.
-- [ ] Database migration on a clean production-equivalent database.
-- [ ] Independent backup restoration and business-data integrity check.
+- [ ] **[P1]** Anonymous request rejection.
+- [ ] **[P1]** Wrong-user and wrong-couple access rejection.
+- [ ] **[P1]** Attempts to access old case IDs after unbinding/rebinding.
+- [ ] **[P1]** Private feedback isolation.
+- [ ] **[P1]** Duplicate POST and idempotent retry behaviour.
+- [ ] **[P1]** Slow network, timeout, client retry, and lost-response handling.
+- [ ] **[P1]** Concurrent proposal, confirmation, revision, and unbinding interactions.
+- [ ] **[P1]** Database migration on a clean production-equivalent database.
+- [ ] **[P1]** Independent backup restoration and business-data integrity check.
 
 ### 6.3 Evidence quality
 
@@ -153,13 +164,13 @@ A passing mock, synthetic identity test, static review, or historical test does 
 
 These are desirable, but must be prioritised after all MUST gates:
 
-- [ ] Clear onboarding and concise explanation of how a shared decision works.
-- [ ] Accessible typography, colour contrast, and touch targets.
-- [ ] Helpful empty states and actionable error messages.
-- [ ] Basic performance checks on supported devices.
-- [ ] Minimal support diagnostics that do not expose private content.
-- [ ] A concise user guide or FAQ.
-- [ ] A small controlled beta before broad public promotion.
+- [ ] **[P1]** Clear onboarding and concise explanation of how a shared decision works.
+- [ ] **[P1]** Accessible typography, colour contrast, and touch targets.
+- [ ] **[P1]** Helpful empty states and actionable error messages.
+- [ ] **[P1]** Basic performance checks on supported devices.
+- [ ] **[P1]** Minimal support diagnostics that do not expose private content.
+- [ ] **[P1]** A concise user guide or FAQ.
+- [ ] **[P1]** A small controlled beta before broad public promotion.
 
 A SHOULD item may be deferred only if it does not undermine core usability, privacy, security, data integrity, platform compliance, or service recovery.
 
