@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.64  
+**Version:** 3.65  
 **Created / updated:** 2026-12-04 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -997,3 +997,10 @@
 - Owner approved synchronizing the reviewed redacted draft on 2026-12-04. Local immutable draft: Testing/Reports/CJ_L3P2_R2_PREFLIGHT_f66dedf02149409284fa22f6a57a1255/LL_ENTRY_DRAFT.txt, SHA256 ca12278c1f2f3e029b3180e8aeb85fa2dc89758d4d75c38630cd87c7c0f1d23a; FINAL_REPORT.json in the same directory SHA256 ea408916937504aa179f4a3b7e8929c0faaabd9a041e9819f3378d23094623c9. Both were written as new files and exact text readback/hash completed, outer shell exit0. These are redacted preflight records, not executable source or candidate acceptance.
 - Reviewed baseline remains 1d3dbb63d88f4ce8c2c559178567f785d558199c, LL3.63/Registry1.86/655/CJ-STD-001 1.9. This reconciliation increments LL only; Registry, runtime pins and historical artifacts remain unchanged. Retain original reviewed pins and record any later governance commit separately.
 - P2 R2 implementation, source manifest, bounded historical evidence review, offline acceptance and P2-D proposal are NOT_EXECUTED. After canonical synchronization/readback, resume the owner's approved offline scope with complete preflight. Independent review and separate L4 approval remain required. CJ-LL-049 OPEN, cause UNKNOWN, reproduction NOT_EXECUTED; historical 17/17, CJ45 816/816 and P2ABC 34/34 inherited only; 0/8 semantics, six gates OPEN, V1_NO_GO.
+
+
+### CJ-LL-053 — PR44 merged without verifiable independent pre-merge review (OPEN)
+- On 2026-12-04 PR44 head e08aa7f3543ca7e15cb49936d082f9e535965adf was merged as 4cd0bf4866561021882f3c8f5a651b97ad7a50e0 after the owner requested the next step. The author performed diff and byte readback checks, but GitHub review submissions and comments were zero. Author rechecking and merge authorization did not satisfy CJ-AI-COLLAB-001 section 5 independent review. Owner independently confirmed the same facts and explicitly authorized this corrective governance workflow and later R2 continuation.
+- Existing CJ-LL-050/051/052 cover stale refs, recursive inventory and tool errors; none records this distinct merge-review bypass. Cause confirmed at workflow level: the author treated authorization to merge as sufficient to proceed without the required separate review. Preserve the original PR/merge and all prior reports; no rollback, rewritten history, retroactive pre-merge review or claim of previous compliance.
+- Remediation in progress: verify exactly three owner-named local artifacts with finite paths, byte size, SHA256 and two reads; append applicable evidence references under CJ-STD-001 section 10.2 without changing any of the original655 records or runtime pins. Corrective candidate must receive a separate review of the exact candidate commit before authorized merge and remote readback. A separate agent review is labeled as such; it is not a GitHub human approval.
+- Governance gate PENDING_INDEPENDENT_REVIEW_AND_READBACK. Any later review of PR44 is explicitly POST_MERGE. New corrective PR review is PRE_MERGE only for that exact new candidate. LL_RETEST=NOT_EXECUTED at initial registration; full R2 normal implementation remains blocked until reconciliation passes. Original reviewed baseline1d3dbb63d88f4ce8c2c559178567f785d558199c retained separately from governance main4cd0bf4866561021882f3c8f5a651b97ad7a50e0. CJ-LL-049 OPEN; V1_NO_GO.
