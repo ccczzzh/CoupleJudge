@@ -48,7 +48,15 @@
 | [Windows + Docker Daily Operating Procedure](standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md) | Windows 日常开机、Docker 检查、开发期间边界、关机/重启前停止条件及重启后核验 |
 | [Multi-Account AI Collaboration Policy](standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) | 多 ChatGPT 账号跨设备协作、共享项目基线、分支隔离、PR 审查及交接 |
 
-## 5. 历史和专题资料
+## 5. 安全与隐私工程
+
+| 文档 | 用途 |
+|---|---|
+| [Secure Development & Privacy Engineering Priority Policy](security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md) | CoupleJudge 软件安全编码、身份认证、权限隔离、隐私数据生命周期，以及 P0 优先、P1 需 Owner 批准、P2 不开发的强制规则 |
+| [Step 09 API & Security Status](technical/STEP09_API_SECURITY.md) | 当前 API 身份认证、服务端授权及安全实现状态 |
+| [Approved pause/unlink data-access policy](ss/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md) | 暂停、解绑后历史数据及私人反馈访问边界 |
+
+## 6. 历史和专题资料
 
 | 目录 | 用途 |
 |---|---|
@@ -56,7 +64,7 @@
 | [Ideas](ideas/) | 尚未承诺进入发行版本的产品想法 |
 | [SS](ss/) | 范围冻结、安全、隐私及专项说明 |
 
-## 6. 文档优先级与冲突处理
+## 7. 文档优先级与冲突处理
 
 当文档内容不一致时，按以下原则判断：
 
