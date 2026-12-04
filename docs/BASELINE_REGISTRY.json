@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.85",
+  "version": "1.86",
   "updated": "2026-12-04",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -32,13 +32,13 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 149,
+      "FILE_SHA256": 158,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 112,
-      "SCRIPT_SHA256": 156,
-      "MANIFEST_SHA256": 82,
+      "REPORT_SHA256": 114,
+      "SCRIPT_SHA256": 159,
+      "MANIFEST_SHA256": 84,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 49,
+      "ARCHIVE_SHA256": 50,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 552,
-    "total_records": 638,
+    "file_sha256_count": 569,
+    "total_records": 655,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -95,9 +95,10 @@
       "2026-12-04 R4.0 R2 scoped 383/383 clean system interpreter mitigation, 14 historical references including untested PowerShell draft; exact 176 indexed archive files verified; 20+6 historical checks missing sources, not executed; path projection not Windows actual; 042 OPEN, 047 scoped static and isolated correction, no operational pin changes.",
       "2026-12-04 R4.0 R3 actual389 historical+8 new checks, original20 not executed; both input ZIPs verified; CJ-LL-048 setup syntax failure and compile-only fix, no normal retry yet. 15 historical references; Windows and PowerShell NOT_TESTED; no operational pin change.",
       "2026-12-04 R4.0 R3.1 actual409 historical+8 isolated+8 owner Windows compatibility=425 scoped; 16 historical references; owner report exact bytes verified, owner raw fixtures not independently read. No Windows joint acceptance or operational pin change.",
-      "2026-12-04 R4.0 R5 CJ45 isolated417 + prior CJ44 probe8 + actual CJ45 Windows383 and launcher8 =816 scoped execution checks, not distinct cases; 21 historical references, raw sync child reference report-declared only. No operational pin or release gate change; preserve candidate historical reviewed main without rebase solely for governance updates."
+      "2026-12-04 R4.0 R5 CJ45 isolated417 + prior CJ44 probe8 + actual CJ45 Windows383 and launcher8 =816 scoped execution checks, not distinct cases; 21 historical references, raw sync child reference report-declared only. No operational pin or release gate change; preserve candidate historical reviewed main without rebase solely for governance updates.",
+      "2026-12-04 P2-A.2 actual historical report bytes matched existing R1_1_INSPECT_FIELDS_REPORT (9322 bytes); 14+3 unique references17; no live identity proof or historical semantics resolution. P2ABC child34/34, outer1 UNKNOWN CJ-LL-049 OPEN, no retry. 17 new historical refs, 638 previous records unchanged; no operational pin change."
     ],
-    "distinct_64_hex_values_records_only": 522
+    "distinct_64_hex_values_records_only": 535
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -7830,6 +7831,210 @@
       "method": "CJ-STD-001-9-10-11",
       "version": "R4.0-R4/R5",
       "reviewed_main_commit": "dcdf719e57776dea5eef3dd3abd8efaf358ea4b2"
+    },
+    "CJ_L3_P2_ABC_R1_GATE": {
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/P2ABC/p2_gate.py",
+      "value": "0d6a127c9990125a371b3256173cbc8d75b0f02624b08f24c77caf887df8c5f6",
+      "size": 7040,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_P2ABC_R1_ARCHIVE_REHASHED; CHILD_34_PASS_OUTER_STATUS_1_UNRESOLVED; NO_LIVE_AUTHORITY",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_TEST_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/P2ABC/test_p2_gate.py",
+      "value": "64c80fc31de0c7aa8e4cc249891b2fc092a479e47be8b7b26825cbba870f32ab",
+      "size": 7635,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_P2ABC_R1_ARCHIVE_REHASHED; CHILD_34_PASS_OUTER_STATUS_1_UNRESOLVED; NO_LIVE_AUTHORITY",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_SOURCE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "object": "Testing/Scripts/P2ABC/SOURCE_SHA256.txt",
+      "value": "0968e51545bf81935e90c8af4293b374d398ba3b983fde80799790d01bf69fa8",
+      "size": 238,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_P2ABC_R1_ARCHIVE_REHASHED; CHILD_34_PASS_OUTER_STATUS_1_UNRESOLVED; NO_LIVE_AUTHORITY",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_REPORT": {
+      "type": "REPORT_SHA256",
+      "object": "Testing/Runs/P2ABC_R1/FINAL_REPORT.json",
+      "value": "9241318f6e043fcaa5502fc21edca40cd77c63aa96e501cb0083a4197f24f031",
+      "size": 2288,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_P2ABC_R1_ARCHIVE_REHASHED; CHILD_34_PASS_OUTER_STATUS_1_UNRESOLVED; NO_LIVE_AUTHORITY",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_OUTER_DISCREPANCY": {
+      "type": "FILE_SHA256",
+      "object": "Testing/Runs/P2ABC_R1/OUTER_EXECUTION_DISCREPANCY.txt",
+      "value": "f3395b5a47785fe767455ace5c065532ed8f11b440516e826875d3f9df177553",
+      "size": 674,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_P2ABC_R1_ARCHIVE_REHASHED; CHILD_34_PASS_OUTER_STATUS_1_UNRESOLVED; NO_LIVE_AUTHORITY",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_TEST_STDOUT": {
+      "type": "FILE_SHA256",
+      "object": "Testing/Runs/P2ABC_R1/TEST.stdout",
+      "value": "4169b16f5827486a4d7787d90cb6e7b2c135c37c65dcac1708def0442c7fdf06",
+      "size": 2609,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_P2ABC_R1_ARCHIVE_REHASHED; CHILD_34_PASS_OUTER_STATUS_1_UNRESOLVED; NO_LIVE_AUTHORITY",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_TEST_STDERR": {
+      "type": "FILE_SHA256",
+      "object": "Testing/Runs/P2ABC_R1/TEST.stderr",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_P2ABC_R1_ARCHIVE_REHASHED; CHILD_34_PASS_OUTER_STATUS_1_UNRESOLVED; NO_LIVE_AUTHORITY",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_TEST_EXIT": {
+      "type": "FILE_SHA256",
+      "object": "Testing/Runs/P2ABC_R1/TEST.exit",
+      "value": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_P2ABC_R1_ARCHIVE_REHASHED; CHILD_34_PASS_OUTER_STATUS_1_UNRESOLVED; NO_LIVE_AUTHORITY",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_EVIDENCE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "object": "P2ABC_R1/EVIDENCE_MANIFEST.json",
+      "value": "f5969dcff3a70942185dd323e4ddee7500c44276547c6d840fc5b47b930e9203",
+      "size": 2570,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_P2ABC_R1_ARCHIVE_REHASHED; CHILD_34_PASS_OUTER_STATUS_1_UNRESOLVED; NO_LIVE_AUTHORITY",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_EVIDENCE_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "object": "CJ_L3_P2_ABC_R1_Offline_Preparation.zip",
+      "value": "fe62490acd995142fdcdb6e78a02b69877c92ff07b1e55a5c9b2bd9cb354d1c6",
+      "size": 33599,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_P2ABC_R1_ARCHIVE_REHASHED; CHILD_34_PASS_OUTER_STATUS_1_UNRESOLVED; NO_LIVE_AUTHORITY",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_P2D_PLAN": {
+      "type": "FILE_SHA256",
+      "object": "Development/Stage/P2A/P2_D_CONDITIONAL_PLAN.md",
+      "value": "ebb783c3e9458683bd6039480c454b8fcb9b32be51ca873e44db678ac4e7a0ab",
+      "size": 5216,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_P2ABC_R1_ARCHIVE_REHASHED; CHILD_34_PASS_OUTER_STATUS_1_UNRESOLVED; NO_LIVE_AUTHORITY",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_ARGV_PLAN": {
+      "type": "FILE_SHA256",
+      "object": "Development/Stage/P2A/PROPOSED_INVENTORY_ARGV_DESCRIPTIONS.json",
+      "value": "3d9b61f5a595ed0f61d2a0bb9a716ad58d8331f733189cfac4941f512d29038b",
+      "size": 1347,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_P2ABC_R1_ARCHIVE_REHASHED; CHILD_34_PASS_OUTER_STATUS_1_UNRESOLVED; NO_LIVE_AUTHORITY",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_A2_AUDIT_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "object": "CJ_P2_A2_20261204_R1/audit_history.py",
+      "value": "b7f5d725623eb11504b421f76e5bf7aed9cd31f94c996686c4db78f4f81f6d15",
+      "size": 7659,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_SCOPED_HISTORICAL_REFERENCE_AUDIT; NOT_LIVE_OR_CANDIDATE_RETEST",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_A2_AUDIT_REPORT": {
+      "type": "REPORT_SHA256",
+      "object": "CJ_P2_A2_20261204_R1/HISTORICAL_REVIEW.json",
+      "value": "e18825877f707d523ecee8f20420c6a6648e95606cf8eda104ca66bebcecfbba",
+      "size": 2307,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_SCOPED_HISTORICAL_REFERENCE_AUDIT; NOT_LIVE_OR_CANDIDATE_RETEST",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_A2_AUDIT_STDOUT": {
+      "type": "FILE_SHA256",
+      "object": "CJ_P2_A2_20261204_R1/AUDIT.stdout",
+      "value": "20a334a277e1e6457ff837b9b527a94725fbce7fd2e0e02781f682ff58e81001",
+      "size": 157,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_SCOPED_HISTORICAL_REFERENCE_AUDIT; NOT_LIVE_OR_CANDIDATE_RETEST",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_A2_AUDIT_STDERR": {
+      "type": "FILE_SHA256",
+      "object": "CJ_P2_A2_20261204_R1/AUDIT.stderr",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_SCOPED_HISTORICAL_REFERENCE_AUDIT; NOT_LIVE_OR_CANDIDATE_RETEST",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_ABC_R1_A2_AUDIT_EXIT": {
+      "type": "FILE_SHA256",
+      "object": "CJ_P2_A2_20261204_R1/AUDIT.exit",
+      "value": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2,
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_SCOPED_HISTORICAL_REFERENCE_AUDIT; NOT_LIVE_OR_CANDIDATE_RETEST",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "L3-P2-ABC-R1/A2",
+      "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
     }
   },
   "network_baseline": {
@@ -8653,6 +8858,13 @@
       "change": "R4.0 R5 final CJ45 scoped closeout, 21 historical refs, all617 existing records unchanged; no operational changes.",
       "prior_registry_blob": "8d3d2757e933bd460a8a03e7483b50df7b09c97f",
       "prior_main_commit": "dcdf719e57776dea5eef3dd3abd8efaf358ea4b2"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.86",
+      "change": "P2-A.2 verified historical identity reference and recorded P2ABC R1 outer discrepancy; 17 historical refs; all638 prior records unchanged.",
+      "prior_registry_blob": "35e6ba180d0415d0370f2641cbf73fa8ce1fbab8",
+      "prior_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
     }
   ],
   "diagnostic_image_inventory": {
