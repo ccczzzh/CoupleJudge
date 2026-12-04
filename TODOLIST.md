@@ -1,5 +1,10 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
+## 2026-12-04 L3-P2 R2-A1 — PR46 MERGED / CJ-LL-052 PUBLICATION FOLLOW-UP
+
+- PR46 exact owner-reviewed candidate merged as 3fab22b2b20257401dd9a6aff5183ad0d60e9422; LL3.66, Registry1.87/663, all three governance file blobs/full text read back MATCH. CJ-LL-054 OPEN; PowerShell7.6.10 environment launch owner-reported PASS_SCOPED only. R1 invalid PASS remains rejected, local sync and R2 launcher retest NOT_EXECUTED.
+- CJ-LL-052 recurrence during PR46 merge: wrong connector argument name rejected before remote mutation; original refs unchanged, redacted PR review comment recorded before correction, subsequent correctly named merge and exact remote readback succeeded. LL3.67 candidate appends the event to existing CJ-LL-052; all historical text/Registry unchanged. Independent review and authorized canonical merge/readback required before normal R2-A1 R2 work. CJ-LL-049 through 054 OPEN; no operational promotion or product acceptance; V1_NO_GO.
+
 ## 2026-12-04 L3-P2 R2-A1 R1 — LAUNCHER FAILURE / R2 CORRECTION PENDING
 
 - PR45 merged/readback main 9e6cdd4e947f2334a7af193ce9718a0ddccf63bf; LL3.65/Registry1.87/663 canonical before this candidate. CJ-LL-054 OPEN proposed (LL3.66): R1 run CJ_L3P2_R2A1_R1_20261204_144534_038c6c6ef112 failed before child start on Windows PowerShell5.1; interactive continuation printed invalid child exit0 and contradictory BLOCKED/PASS. Actual child exit N/A, outer NOT_MEASURED; reject PASS. Original source/manifest and partial run/report assets retained as reported; exact local bytes not independently checked.
