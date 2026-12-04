@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.79",
+  "version": "1.80",
   "updated": "2026-12-04",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,11 +34,11 @@
     "counts_by_type": {
       "FILE_SHA256": 144,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 95,
-      "SCRIPT_SHA256": 118,
+      "REPORT_SHA256": 96,
+      "SCRIPT_SHA256": 119,
       "MANIFEST_SHA256": 74,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 41,
+      "ARCHIVE_SHA256": 42,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 476,
-    "total_records": 562,
+    "file_sha256_count": 479,
+    "total_records": 565,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -89,9 +89,10 @@
       "2026-12-04 R3.6 R2 isolated 31/31 PASS exit0, 468 current journals plus eight historical synthetic stream pairs separately verified, five negative validator tests. Ten historical evidence refs; CJ-LL-043/044 RESOLVED_SCOPED, 039/040/041/042 OPEN. Actual GitHub checkpoint/E recovery/Windows pending; no runtime pin changes.",
       "2026-12-04 actual owner Windows R3 checkpoint/recovery report exact, 277/277 exit0, 32/32 remote bytes independently verified, E-drive recovery owner-reported only; 7 historical refs, no operational pins changed; joint acceptance pending.",
       "2026-12-04 R3.9 isolated joint candidate preparation: 20+23+360+6 PASS, original 38 rebuilt exact; twelve historical refs; Windows actual pending, no operational pin changes.",
-      "2026-12-04 CJ-LL-045 owner Explorer path-length extraction failure on auxiliary evidence ZIP; two delivered ZIP identities observed, owner local verification pending. No operational pin changes. Prior OWNER package historical after governance update."
+      "2026-12-04 CJ-LL-045 owner Explorer path-length extraction failure on auxiliary evidence ZIP; two delivered ZIP identities observed, owner local verification pending. No operational pin changes. Prior OWNER package historical after governance update.",
+      "2026-12-04 R3.9 evidence recovery R1: three historical references; owner console copy size/hash match original registry pin, delivered recovery script independently hashed, report raw bytes and original failed artifacts not independently inspected. Original NOT_RECHECKED console preserved. CJ-LL-045 remains OPEN for general path compatibility; CJ-LL-046 file-mode scoped retest. No operational pin changes or Windows joint acceptance."
     ],
-    "distinct_64_hex_values_records_only": 455
+    "distinct_64_hex_values_records_only": 457
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -6951,6 +6952,41 @@
       "method": "SHA256 exact delivered ZIP bytes; CJ-STD-001-9-10-11",
       "version": "1.1-L3-P1F-JOINT-R3-OWNER",
       "reviewed_main_commit": "eafb1186997a331f0e8c9a6b04c1339a6635bb34"
+    },
+    "CJ_R39_EVIDENCE_RECOVERY_R1_SCRIPT": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11; owner console scoped recovery; no operational pin",
+      "version": "R3.9-EVIDENCE-RECOVERY-R1",
+      "reviewed_main_commit": "662dfabe7904c6f73f1b5ad9d3b358b6329a1860",
+      "type": "SCRIPT_SHA256",
+      "value": "268c9d4bdb1e3cf434d9cc9494ab9a6c93785216fb563b63c7263c4cf2934ea1",
+      "object": "CJ_R3_9_Evidence_Recovery_R1.ps1",
+      "size": 7253,
+      "verification": "DELIVERED_SOURCE_INDEPENDENTLY_HASHED_MATCHES_OWNER_CONSOLE; FILE_MODE_SCOPED_RETEST"
+    },
+    "CJ_R39_EVIDENCE_RECOVERY_R1_REPORT": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11; owner console scoped recovery; no operational pin",
+      "version": "R3.9-EVIDENCE-RECOVERY-R1",
+      "reviewed_main_commit": "662dfabe7904c6f73f1b5ad9d3b358b6329a1860",
+      "type": "REPORT_SHA256",
+      "value": "6d2f3a6cb1d242787c1922cb2f13027f52c3a71b5f2bccd16b798ad105b4f073",
+      "object": "Testing/Runs/CJ_R39_REC_20261204_111947_5350a68d/FINAL_REPORT.json",
+      "verification": "OWNER_CONSOLE_REPORTED_SHA256; RAW_JSON_NOT_INDEPENDENTLY_READ"
+    },
+    "CJ_R39_EVIDENCE_RECOVERY_R1_PRESERVED_ARCHIVE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11; owner console scoped recovery; no operational pin",
+      "version": "R3.9-EVIDENCE-RECOVERY-R1",
+      "reviewed_main_commit": "662dfabe7904c6f73f1b5ad9d3b358b6329a1860",
+      "type": "ARCHIVE_SHA256",
+      "value": "9a9494842a095b980414c8c26234e8dc12367681a4caa1180e87b535f46fb34f",
+      "size": 100035892,
+      "object": "Testing/Runs/CJ_R39_REC_20261204_111947_5350a68d/CJ_R3_9_OWNER_ISOLATED_EVIDENCE.zip",
+      "verification": "OWNER_CONSOLE_COPY_INTEGRITY_PASS; SIZE_AND_SHA_MATCH_HISTORICAL_ORIGINAL_PIN; LOCAL_BYTES_NOT_INDEPENDENTLY_READ; NO_EXTRACTION_OR_WINDOWS_JOINT_ACCEPTANCE"
     }
   },
   "network_baseline": {
@@ -7732,6 +7768,13 @@
       "change": "CJ-LL-045 auxiliary ZIP path-length error and two historical archive refs; preserve all 560 prior records; no operational changes.",
       "prior_registry_blob": "8ab4d64719cabe96aae89a6f9a4a7a53467a4110",
       "prior_main_commit": "eafb1186997a331f0e8c9a6b04c1339a6635bb34"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.80",
+      "change": "R3.9 scoped evidence recovery and CJ-LL-046; three historical references; all 562 prior records unchanged; no operational pin changes.",
+      "prior_registry_blob": "2cb62e8c152adfe7536008906b9273d1b34723c4",
+      "prior_main_commit": "662dfabe7904c6f73f1b5ad9d3b358b6329a1860"
     }
   ],
   "diagnostic_image_inventory": {
