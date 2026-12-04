@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.76  
+**Version:** 3.77  
 **Created / updated:** 2026-12-04 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -596,6 +596,10 @@
 
 - **Actual reconciliation:** separate bounded update succeeded for missing TODO at commit b85fbd9d9a77c875db324a1f21bf72bfc807a027, blob a9b55983778d6bc437d16aa27947fcb7da691c50, exact readback PASS; verified registry1.57 unchanged, original successful source and document writes retained. No replay of completed writes or runtime work. RESOLVED_SCOPED for documentation synchronization only. Prevention: limit verification batches, check confirmed results after interruption and resume only missing operations.
 
+- **2026-12-04 recurrence — PR54 LL3.76 publication (G54-B05):** After the structured replacement tree ea92ad1a9e66d2a5ad096cd1f1d4d1f3aa019eb9 and candidate commit 4ee14ce7225ee95acd575b248e6154ecdc177143 had been created and pre-publication comparisons/content checks passed (incremental 3 authorized documents, cumulative 4, 5/5 document/Registry/INDEX comparisons MATCH), the assistant connector returned "Code Mode exceeded the maximum number of tool calls." The branch-ref update had not been executed/confirmed in that batch. This was the same orchestration call-budget class as the historical 2026-12-01 CJ-LL-033 event, not a Git tree, source, Windows, or database failure. No native process exit code applies. Preserve all earlier records and confirmed writes.
+- **Actual recovery / readback:** In a separate bounded batch, fresh remote reads confirmed main cad354471c676a45a0fce31aabee8b3671e2a921 and PR54 branch/head c7eb89e0c7e326edb3a74d291dac6fc2213b848b unchanged, draft/open and not merged. Then only the outstanding ref update was performed with force=false and expected_sha=c7eb89e0c7e326edb3a74d291dac6fc2213b848b; success=true. A separate readback batch confirmed PR54 and branch at 4ee14ce7225ee95acd575b248e6154ecdc177143, main unchanged, draft and unmerged; exact five blobs matched: TODO ab43b9b880bebb5d15114ed97f130c5b3dbdf88e, LL 83ae966e7b3a32ce853e18b18cc60c0abcdc4e8d, EOD handover 6d9b34cee588d9ee998a34940f52f577c3b91024, Registry 7ffed106305a012d6a84a9cc41e51f2da01ba06b (1.88/674), INDEX 956c112b9ec6efc176a6302d65f26fdefc7d3d9b. No repeated tree/commit creation, no rejected local R3 publication, no runtime or operational change. Evidence is actual connector results, not a Windows retest.
+- **Disposition / prevention:** Actual recovery of this occurrence PASS_SCOPED for the candidate publication only; historical RESOLVED_SCOPED remains preserved. Do not intentionally reproduce the tool limit or repeat successful writes. Separate preparation, comparison, publication and readback into bounded batches, confirm exact refs and object identities between batches, stop on mismatch, resume only the confirmed missing authorized operation. G54-B05 was identified in the LL3.76 same-session review (14/15 PASS, 1 FAIL); this LL3.77 candidate adds the missing event. LL_ERROR_RECORD=PENDING_SYNC until independent exact-HEAD review, explicit owner merge and canonical readback. No automatic merge, no new error ID, no technical gate change.
+
 <a id="cj-ll-035"></a>
 ### CJ-LL-035 — L3-P1AB R1 deep JSON rejection stage/code mismatch
 
@@ -1165,3 +1169,5 @@
 - Same-drive local8/8 and memory6/6 preserved. Source Checkpoint R2 NOT_EXECUTED, remote restore0/25, F2 NOT_STARTED, DAILY_CLOSEOUT INCOMPLETE, SHUTDOWN_AUTHORIZATION NOT_ESTABLISHED, RELEASE_GATE V1_NO_GO. Registry1.88/674 unchanged; LL_ERROR_RECORD=PENDING_SYNC until reviewed canonical main merge/readback.
 
 - Version history: 3.76 (2026-12-04), replacement documentation candidate after failed local R3; append CJ-LL-064/065, fix G54-B01-B04, retain 3.74/3.75 history and every prior technical status. No independent exact-HEAD approval or main merge implied.
+
+- Version history: 3.77 (2026-12-04), append dated CJ-LL-033 recurrence and actual bounded recovery evidence for G54-B05; synchronize TODO, EOD handover and PR description. Preserve 3.74–3.76 history, CJ-LL-059–065 statuses and Registry1.88/674. Candidate only; independent review and canonical merge/readback PENDING.
