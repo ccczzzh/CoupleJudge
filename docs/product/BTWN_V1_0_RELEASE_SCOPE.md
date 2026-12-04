@@ -245,6 +245,7 @@ These are dated repository records, not a fresh execution or independent retest 
 
 - [Whole-Program Scope Policy](BTWN_PROGRAM_SCOPE_POLICY.md)
 - [Secure Development & Privacy Engineering Priority Policy](../security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md)
+- [Security & Privacy Engineering Task Breakdown](../security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md)
 - [Step 09 API & Security Status](../technical/STEP09_API_SECURITY.md)
 - [Main TODO](../../TODOLIST.md)
 - [Repository README](../../README.md)
