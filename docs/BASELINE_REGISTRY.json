@@ -32,9 +32,9 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 73,
+      "FILE_SHA256": 75,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 73,
+      "REPORT_SHA256": 74,
       "SCRIPT_SHA256": 78,
       "MANIFEST_SHA256": 62,
       "TOOL_SHA256": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 13,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 317,
-    "total_records": 399,
+    "file_sha256_count": 320,
+    "total_records": 402,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -74,9 +74,10 @@
       "2026-12-03 P1-C R2 Windows: six evidence references; owner-reported 88+89+23 PASS, exact outer JSON hash independently reconstructed, ten file hashes/sizes match verified delivered ZIP; child/raw logs not independently read. 15 isolated build checks not repeated on Windows. 037 scoped closure proposed; no operational pin changes.",
       "2026-12-03 P1-D R1: 17 new isolated build/synthetic candidate references. 15+88+89+65+27 PASS; four original A/B/C sources and three archive pins retained; Windows pending. No real historical mapping or independent capture/continuity inference; no operational pin change.",
       "2026-12-03 P1-D R1 Windows: seven new evidence references; owner-reported 88+89+65+27 PASS, independently reconstructed outer JSON SHA256 exact, all 13 reported file sizes/hashes match verified delivered ZIP. Child/raw streams not independently read. 15 isolated build checks not repeated on Windows. No real historical mapping, independent capture or operational pin changes.",
-      "2026-12-03 P1-E R1: 25 isolated candidate evidence references, 17+88+89+65+46+31 PASS, both original D archives and 13 original package files unchanged. Windows joint acceptance pending; injected faults are synthetic, no durability/ACL/platform-equivalence or actual CLI claim. No runtime pin changes."
+      "2026-12-03 P1-E R1: 25 isolated candidate evidence references, 17+88+89+65+46+31 PASS, both original D archives and 13 original package files unchanged. Windows joint acceptance pending; injected faults are synthetic, no durability/ACL/platform-equivalence or actual CLI claim. No runtime pin changes.",
+      "2026-12-04 P1-E R1 Windows blocked: three reported evidence hashes; exact outer report reconstructed; child stdout and stderr raw local bytes not read, root cause pending. No Windows synthetic tests or operational pin changes."
     ],
-    "distinct_64_hex_values_records_only": 324
+    "distinct_64_hex_values_records_only": 326
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -5141,6 +5142,39 @@
       "method": "CJ-DOCKER-LAYERED-1.0",
       "version": "1.1-L3-P1E-R1",
       "reviewed_main_commit": "4ebdda461cd15930499596226ef5b7c3d44726b2"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1E_R1_WINDOWS_BLOCKED_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "c1b0c839e0a9e2d0e3775fc9ad4496be4ea7c27df48aa7fcd241025ef7e6ab06",
+      "object": "Testing/Runs/CJ_V11_L3_P1E_R1_20261204_085322_bf1fbd2350aa/RESULTS.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED_WINDOWS_BLOCKED; INDEPENDENT_RECONSTRUCTION_EXACT; ORIGINAL_LOCAL_BYTES_NOT_READ",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1E-R1",
+      "reviewed_main_commit": "4ebdda461cd15930499596226ef5b7c3d44726b2"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1E_R1_WINDOWS_BLOCKED_SYNC_STDOUT": {
+      "type": "FILE_SHA256",
+      "value": "66640a6166959e79cf4a02f621b2467983ae8dcacdab5715b30f3dbe25bd0a16",
+      "object": "Testing/Runs/CJ_V11_L3_P1E_R1_20261204_085322_bf1fbd2350aa/SYNC.stdout",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED_WINDOWS_BLOCKED_STREAM_HASH; RAW_BYTES_NOT_INDEPENDENTLY_READ",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1E-R1",
+      "reviewed_main_commit": "4ebdda461cd15930499596226ef5b7c3d44726b2"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1E_R1_WINDOWS_BLOCKED_SYNC_STDERR": {
+      "type": "FILE_SHA256",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "Testing/Runs/CJ_V11_L3_P1E_R1_20261204_085322_bf1fbd2350aa/SYNC.stderr",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED_WINDOWS_BLOCKED_STREAM_HASH; RAW_BYTES_NOT_INDEPENDENTLY_READ",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1E-R1",
+      "reviewed_main_commit": "4ebdda461cd15930499596226ef5b7c3d44726b2"
     }
   },
   "network_baseline": {
@@ -5802,6 +5836,13 @@
       "version": "1.69",
       "change": "P1-E R1 isolated 336/336 incl. 17 build, 25 evidence references, Windows 319 pending; no operational changes.",
       "prior_registry_blob": "2e47f3efad9035f83bb1960c9961e8beb6312daa",
+      "prior_main_commit": "4ebdda461cd15930499596226ef5b7c3d44726b2"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.69 draft",
+      "change": "P1-E R1 actual Windows BLOCKED, 0/319 executed, CJ-LL-038 proposed OPEN; 3 failure evidence refs; root cause pending.",
+      "prior_registry_blob": "6fc86db258d9ed94b9506f913d6a27837971cfc6",
       "prior_main_commit": "4ebdda461cd15930499596226ef5b7c3d44726b2"
     }
   ],
@@ -7444,7 +7485,33 @@
       ],
       "runtime": "NOT_EXECUTED",
       "baseline_approved": false,
-      "release": "V1_NO_GO"
+      "release": "V1_NO_GO",
+      "windows_blocked": {
+        "status": "BLOCKED",
+        "source": "OWNER_REPORTED_ACTUAL_WINDOWS",
+        "run_id": "20261204_085322_bf1fbd2350aa",
+        "python": "3.11.9",
+        "reviewed_main_commit": "4ebdda461cd15930499596226ef5b7c3d44726b2",
+        "evidence_keys": [
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1E_R1_WINDOWS_BLOCKED_REPORT",
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1E_R1_WINDOWS_BLOCKED_SYNC_STDOUT",
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1E_R1_WINDOWS_BLOCKED_SYNC_STDERR"
+        ],
+        "outer_report_hash": "INDEPENDENT_RECONSTRUCTION_EXACT",
+        "source_package_pins_matched": 21,
+        "sync_exit": 1,
+        "outer_error": "SYNC_FAILED",
+        "outer_local_sync": "NOT_EXECUTED",
+        "child_actual_git_state": "UNKNOWN_PENDING_CHILD_REPORT",
+        "tests_executed": 0,
+        "tests_expected": 319,
+        "root_cause": "UNKNOWN_PENDING_CHILD_REPORT",
+        "ll": "CJ-LL-038 OPEN_PROPOSED",
+        "retest": "NOT_EXECUTED",
+        "runtime": "NOT_EXECUTED",
+        "baseline_approved": false,
+        "release": "V1_NO_GO"
+      }
     }
   }
 }
