@@ -2,8 +2,8 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.50  
-**Created / updated:** 2026-12-03 (Europe/London)  
+**Version:** 3.51  
+**Created / updated:** 2026-12-04 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
 
@@ -862,3 +862,12 @@
 ### CJ-LL-041 — synthetic CRLF fixture index stat mismatch (OPEN proposed)
 
 - Independent failure cause: new isolated test fixture used checkout-index without -u; subsequent native clean check failed. Separate diagnosis described above. Original failed test source, stdout/stderr and exit preserved; temporary per-call raw streams unavailable. Test setup and preservation correction proposed; no normal retry yet. LL_PRECHECK=REVIEWED_SCOPED_3.49; LL_ERROR_RECORD=PENDING_SYNC; LL_RETEST=FAIL_BLOCKED_BY_FIXTURE; BASELINE_UPDATE=PENDING_SYNC.
+
+
+#### CJ-LL-040 / CJ-LL-041 — R3 isolated original-group retest
+
+- 2026-12-04 R3 original-group isolated retest at exact reviewed main f041dedbeba52527bab112034e1391c0a48c186d (PR29 merged; CJ-LL-041 formally registered). CJ-STD-001 v1.9, LL3.50, registry1.73. Both original F R2 delivery archives and original 77-member R2 failure archive exact SHA256/CRC; previous scoped R3 archive 5907177742a11b794cd58e51d05b06aeffe87addd1154661ac2c096addc03b54, 97 members, retained. Exact unchanged R2 checkpoint tool 6054923f64430bfe5d1ae5406ddb5ef47c51ef6e1ff87755c5353e027a613026. R3 harness test_checkpoint_r3.py SHA256 a18eea214fbd3e9cd64686c359d745e17566d715db9d08a005387193a97a8cbe; saved before execution. Actual python -I -B test_checkpoint_r3.py with isolated run directory and two pinned original F R2 archives, Python3.13.5/Git2.47.3, exit0. All 12 original groups PASS, 38 candidate/3 build sources/78 excluded evidence members, 32/32 local bare Git independent raw blob recovery; genuine staged/unstaged edits and scope/overwrite/path/branch guards retained. Synthetic checkout-index -a -f -u plus index stat assertion resolves fixture-specific CP04; original forced-false reproduction and native clean pre/post verified. Retained fixture directories, supplementary expected failure exit128 and call journal/streams verified 293/293 (292 exit0, 1 expected exit128). Actual GitHub, actual Windows and owner original failure pin verification NOT_EXECUTED; local test calls publish(check_gov=False), current formal governance pins and prior owner-evidence branch still pending. Original lost R2 temporary fixture remains unavailable. CJ-LL-040/041 PASS_SCOPED isolated only, both OPEN pending formal adaptation/review; 039 OPEN, prior 383/383 retained. Full archive CJ_R3_20261204_2e50da5c57_FULL_ORIGINAL_GROUPS_EVIDENCE.zip SHA256 47959ba0fbf631e7708b7babfa5d1b030fd94a45ff5531b277542179b606eec2, 1538884 bytes, 1395 members, CRC PASS, independently rechecked 1394/1394 manifest member size/SHA256. FINAL_REPORT.json 65c1b10bf12306230fc93e9df1f7cbb99595e0648085ba6c413f000ee47faaa0. Raw evidence remains local, no upload.
+
+### CJ-LL-042 — isolated Python startup environment anomaly (OPEN)
+
+- CJ-LL-042 OPEN — isolated Python startup environment anomaly (2026-12-04). TEST.stderr SHA256 0858511e5820c11277b4e59e0671df4cdd9fe516812ef658845d63c8649e1dbf records "Spreadsheet runtime warmup failed during python startup" and artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection. Actual test process exit0, all 12 original groups plus supplementary expected failure passed; no evidence the exception failed a CoupleJudge assertion. Trace points to environment spreadsheet startup component, ultimate cause and reproducibility not diagnosed. Do not suppress stderr, rewrite history or infer clean formal acceptance. Preserve original streams, source, archive and exit; after approved registration use isolated reviewed interpreter startup check, record actual outcome and rerun applicable regression with clean evidence; no spreadsheet dependency or environment patch introduced into project. New normal implementation/retry requires this registration/readback first. LL_RETEST=PASS_SCOPED_WITH_ENVIRONMENT_ERROR; 042 OPEN. No runtime/DB/F access, actual CLI/live capture, old launchers, operational promotion, business merge or release. Six historical gates OPEN, 0/8 semantics, G02_S2_P0_OPEN, F5C2_READ_TIMING_RISK_OPEN, DB recovery NOT_TESTED, V1_NO_GO; TASK_CLOSEOUT/DAILY_CLOSEOUT INCOMPLETE.
