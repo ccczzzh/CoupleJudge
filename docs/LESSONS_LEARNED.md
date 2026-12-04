@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.73  
+**Version:** 3.77  
 **Created / updated:** 2026-12-04 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -95,6 +95,13 @@
 | [CJ-LL-056](#cj-ll-056) | 2026-12-04 | A.5 Batch01 R1 UTF-8 BOM compatibility and historical projection coverage | RESOLVED_SCOPED |
 | [CJ-LL-057](#cj-ll-057) | 2026-12-04 | A.5 Batch02 R1 exact path failure diagnostic information loss | OPEN / PARTIALLY_DIAGNOSED |
 | [CJ-LL-058](#cj-ll-058) | 2026-12-04 | A.5 Batch02 R1.1 metadata path race and evidence persistence state conflation | OPEN / DIAGNOSED |
+| [CJ-LL-059](#cj-ll-059) | 2026-12-04 | Downloaded unsigned closeout script blocked | RESOLVED_SCOPED |
+| [CJ-LL-060](#cj-ll-060) | 2026-12-04 | Cross-version diagnostic quoting / relative path | RESOLVED_SCOPED |
+| [CJ-LL-061](#cj-ll-061) | 2026-12-04 | Closeout R1 PRECHECK / automatic-variable collision | OPEN / PARTIALLY_DIAGNOSED |
+| [CJ-LL-062](#cj-ll-062) | 2026-12-04 | R1.2 nested evidence semantics / invalid fixture | OPEN / DIAGNOSED (static) |
+| [CJ-LL-063](#cj-ll-063) | 2026-12-04 | Source checkpoint R1 Git file-version string mismatch | OPEN / DIAGNOSED |
+| [CJ-LL-064](#cj-ll-064) | 2026-12-04 | PR54 documentation review findings G54-B01-B04 | OPEN / DIAGNOSED |
+| [CJ-LL-065](#cj-ll-065) | 2026-12-04 | Governance R3 CRLF corruption of Git tree paths | OPEN / DIAGNOSED |
 
 ## 3. Detailed records / 详细记录
 
@@ -588,6 +595,10 @@
 - **Diagnostic:** separate readback confirmed LL3.31 blob 4acd8c0d8e397b6c126a49aa8d3750d9adfe92b7, registry1.57 blob 09b950be2921287e01b0e3c37e16fdab5470e096 (269 records), TODO still original e0d58c7f164d70f25b25a6057cadaf1d8c6bea53. This is assistant orchestration call limit, not GitHub content conflict. Preserve verified writes, split future verification and document updates into bounded calls; retry only missing TODO with refreshed preconditions, independently read back. OPEN pending sync completion. No operational approval.
 
 - **Actual reconciliation:** separate bounded update succeeded for missing TODO at commit b85fbd9d9a77c875db324a1f21bf72bfc807a027, blob a9b55983778d6bc437d16aa27947fcb7da691c50, exact readback PASS; verified registry1.57 unchanged, original successful source and document writes retained. No replay of completed writes or runtime work. RESOLVED_SCOPED for documentation synchronization only. Prevention: limit verification batches, check confirmed results after interruption and resume only missing operations.
+
+- **2026-12-04 recurrence — PR54 LL3.76 publication (G54-B05):** After the structured replacement tree ea92ad1a9e66d2a5ad096cd1f1d4d1f3aa019eb9 and candidate commit 4ee14ce7225ee95acd575b248e6154ecdc177143 had been created and pre-publication comparisons/content checks passed (incremental 3 authorized documents, cumulative 4, 5/5 document/Registry/INDEX comparisons MATCH), the assistant connector returned "Code Mode exceeded the maximum number of tool calls." The branch-ref update had not been executed/confirmed in that batch. This was the same orchestration call-budget class as the historical 2026-12-01 CJ-LL-033 event, not a Git tree, source, Windows, or database failure. No native process exit code applies. Preserve all earlier records and confirmed writes.
+- **Actual recovery / readback:** In a separate bounded batch, fresh remote reads confirmed main cad354471c676a45a0fce31aabee8b3671e2a921 and PR54 branch/head c7eb89e0c7e326edb3a74d291dac6fc2213b848b unchanged, draft/open and not merged. Then only the outstanding ref update was performed with force=false and expected_sha=c7eb89e0c7e326edb3a74d291dac6fc2213b848b; success=true. A separate readback batch confirmed PR54 and branch at 4ee14ce7225ee95acd575b248e6154ecdc177143, main unchanged, draft and unmerged; exact five blobs matched: TODO ab43b9b880bebb5d15114ed97f130c5b3dbdf88e, LL 83ae966e7b3a32ce853e18b18cc60c0abcdc4e8d, EOD handover 6d9b34cee588d9ee998a34940f52f577c3b91024, Registry 7ffed106305a012d6a84a9cc41e51f2da01ba06b (1.88/674), INDEX 956c112b9ec6efc176a6302d65f26fdefc7d3d9b. No repeated tree/commit creation, no rejected local R3 publication, no runtime or operational change. Evidence is actual connector results, not a Windows retest.
+- **Disposition / prevention:** Actual recovery of this occurrence PASS_SCOPED for the candidate publication only; historical RESOLVED_SCOPED remains preserved. Do not intentionally reproduce the tool limit or repeat successful writes. Separate preparation, comparison, publication and readback into bounded batches, confirm exact refs and object identities between batches, stop on mismatch, resume only the confirmed missing authorized operation. G54-B05 was identified in the LL3.76 same-session review (14/15 PASS, 1 FAIL); this LL3.77 candidate adds the missing event. LL_ERROR_RECORD=PENDING_SYNC until independent exact-HEAD review, explicit owner merge and canonical readback. No automatic merge, no new error ID, no technical gate change.
 
 <a id="cj-ll-035"></a>
 ### CJ-LL-035 — L3-P1AB R1 deep JSON rejection stage/code mismatch
@@ -1097,3 +1108,66 @@
 - Required new tests: retain D01-D15 as unexecuted plan, review/revise against real implementation; HRESULT_FROM_WIN32 2/3/5, bounded nested exception chain/truncation, wrong leaf type, leaf/ancestor reparse, leaf metadata failure, size mismatch, six-path complete synthetic flow, actual Windows handle/race fixtures isolated from historical files, per-report write/readback/hash failure, final-report fallback, launcher start failure/nonzero/timeout and actual stream/exit capture. Native PowerShell7.6.10 Parser and applicable helper build/fixture tests required, independent review of revised exact source and launcher before execution of real historical metadata. Synthetic fixtures only within approved new E-drive directories; no historical substitution or reparse traversal. No claim that source design or planned tests passed; LL_RETEST=NOT_EXECUTED. R1.2 not yet implemented or executed.
 - Candidate LL3.73 registers CJ-LL-058 OPEN/DIAGNOSED (static defects, not runtime proof). Canonical registration pending independent exact-HEAD review, authorized merge and remote readback. Preserve CJ-LL-049 OPEN UNKNOWN, 050-053 OPEN, 054-056 RESOLVED_SCOPED, 057 OPEN/PARTIALLY_DIAGNOSED. Registry1.88/674 unchanged; original technical baseline 1d3dbb63d88f4ce8c2c559178567f785d558199c unchanged. R1 17/17 retained, five actual tests not executed, Batch01 77 cumulative test records/335 nodes, R3 19/19 and54/54, historical child34/34 and outer status1, historical17/17 and CJ45 816/816 inherited only. Semantics0/8, six gates OPEN, A.5 incomplete, A.6/R2-B pending, P2-D not ready, V1_NO_GO. No historical content/hash reads, ZIP, other8 items, recursive search, Docker/DB/F drive, historical execution/writes, private evidence upload, business-source merge, operational promotion or release.
 - Version history: 3.73 (2026-12-04) add CJ-LL-058 only, preserve all prior records and Registry1.88/674.
+
+#### CJ-LL-058 — 2026-12-04 R1.2 F1 follow-up (owner-transmitted independent review)
+- A–E original candidates now exist; A core SHA256 661bc7e8ea7247bddeb617db1098238160579dff93d34e74180147dbd89f5bfa, complete ZIP 112577 bytes SHA256 fa72b33eb5c130c7ca5d7fddd9df58b2ebdead01f5dc9913c68b162abb725026. F1 review COMPLETE_REPORTED, not independent Windows execution or GitHub approval. Preserve prior R1.1 rejection. A native API/rights/error mapping, A–B adapter, C/D object identity and TOCTOU, D/E actual containment/IPC/immutable evidence and independent race observation remain open; A13/A14 OPEN. Underlying original failure UNKNOWN, no historical gate closure. F2 proposal REM-01–12/F2-0–5 only; missing full A-01–08 and NEW-01–03 text requires mapping. LL_RETEST=NOT_EXECUTED. E31/D01 tracked in CJ-LL-062.
+
+#### CJ-LL-052 — 2026-12-04 closeout candidate preparation guard events
+- Concurrent directory query returned 404, exact failing request not isolated; no inference of directory absence. First in-memory governance preparation failed its preservation guard before branch/tree/commit/PR creation. Exact subcondition not isolated; preserve BLOCKED result, no remote mutation in that attempt. New preparation uses uniquely located insertion offsets, exact prefix/suffix reconstruction, pinned base blobs and bounded diff; not an automatic retry of a failed remote write. CJ-LL-052 remains OPEN.
+
+<a id="cj-ll-059"></a>
+### CJ-LL-059 — Downloaded unsigned closeout script blocked (RESOLVED_SCOPED)
+- Owner R1 launch SecurityError before execution. Original R1 8905 bytes SHA256 657b359525aa765ae8dd76f4d0b65db90a9a20c82bb10447e2b1e356459190d2 matched. Host Windows PowerShell5.1 Unrestricted; actual pwsh7.6.10 RemoteSigned, MachinePolicy/UserPolicy Undefined, NotSigned, ZoneId=3. Exact file-specific Unblock-File after identity check, post-hash MATCH, R1 actually started. R2 native parser and source/post-unblock MATCH, exit0. No global policy change or elevation reported. Scoped to these exact files/environment, not general permission to unblock or bypass signatures; verify source, zone and actual host policy first.
+
+<a id="cj-ll-060"></a>
+### CJ-LL-060 — Diagnostic quoting and relative-path failure (RESOLVED_SCOPED)
+- Cross-version nested command ParserError at unquoted regex; corrected split command returned pwsh7.6.10/RemoteSigned. Relative file query from wrong current directory PathNotFound; absolute-path hash/zone check succeeded. Explanatory source fragments copied without initialized variables yielded INVALID_MANIFEST_ENTRY, NullArray and null Join-Path, not evidence of corrupted manifest. Preserve original outputs. Prevent with one complete runnable command, explicit non-runnable examples, exact absolute path, native parser and actual child exit.
+
+<a id="cj-ll-061"></a>
+### CJ-LL-061 — Closeout R1 PRECHECK / automatic-variable collision (OPEN / PARTIALLY_DIAGNOSED)
+- R1 after unblock PRECHECK BLOCKED, PropertyNotFoundException HRESULT -2146233087, verified0, exit1. Exact original failure line UNKNOWN. R1 source lines79–82 reuse case-insensitive automatic variable Matches around regex; confirmed defect but original actual cause not proven. Preserve R1 and failed output.
+- R2 source 17693 bytes SHA256 2d015252b7b2df8a3bf444e34cd2d59ccffd98235e1f380b9c8704f740e26e7f. Owner Windows run CJ_A5_R12_F1_CLOSEOUT_20261204_R2_7548a4ba4042452682a79e30bb625fa5, native Parser PASS, source/post-unblock MATCH, actual exit0. R201_LEGACY_COLLISION, R202_VALID_ENTRY, R203_MISSING_ENTRY, R204_DUPLICATE_ENTRY, R205_INVALID_HASH, R206_INVALID_SIZE PASS. All8 saved/snapshot/isolated restore MATCH. LOCAL_CLOSEOUT_REPORT.json SHA256 4cece427a3167bef65c2076d3b0b6f0ccc5c055a4132948263b322319b50b989 owner local readback MATCH; raw report not independently rehashed. Scoped defect retest PASS, not replay or exact original cause. No need to rerun R1. Prevent automatic variable collisions, explicit initialization, per-stage diagnostics, source pins/native parser and targeted regressions, no overwrite. Same disk only; no ACL, native race, DB or GitHub recovery.
+
+<a id="cj-ll-062"></a>
+### CJ-LL-062 — R1.2 nested evidence semantics / invalid fixture (OPEN / DIAGNOSED)
+- F1 static review: D EvidenceOk incomplete nested C schema, D01 positive fixture empty primary, E31 multiple possible rejection conditions. Original D launcher SHA256 9ef307171252f2092f290a05bbc04c56a23081ec971b11fedd03762dd2653d58; D tests 84623b2f838d1faf1a14f65450cbd4c8fbb1d3ede4c522dd914bb58bba817897; E runner eefebf3c96a86d4369cebcebaa443a0fca3d51a35b7e06bde07cd21c36ca2a5e. No actual runtime false acceptance demonstrated. Future approved F2: C-generated valid positive sample, single-variable negative cases, complete schema/semantic check and immutable evidence. LL_RETEST=NOT_EXECUTED; V1_NO_GO.
+- Candidate version 3.74 (2026-12-04), append 059–062 and F1/guard follow-ups; prior records and Registry1.88/674 unchanged. Independent exact-HEAD review and owner-authorized merge/readback required.
+
+
+<a id="cj-ll-063"></a>
+### CJ-LL-063 - Source checkpoint R1 Git file-version string mismatch (OPEN / DIAGNOSED)
+
+- Owner actual Windows run CJ_R12_F1_CHECKPOINT_20261204_80f112ce105d43f5b270bad9b6400483 stopped at PRECHECK. ERROR=GIT_FILE_VERSION_MISMATCH, actual exit1, PUSH_ATTEMPTED=False, REMOTE_HEAD_VERIFIED=False, REMOTE_RESTORED=0/25. Remote branch search returned no matching checkpoint branch. No source extraction or push completed.
+- Read-only diagnosis confirmed Git SHA256 c470d205517c7a53ceca321df16a6e4549fcd52b576ab4d09536d36f26fda5a9 MATCH. FileVersion and ProductVersion are 2.55.0.windows.4. Numeric version fields are 2,55,0,4.
+- Root cause: R1 incorrectly compared the display string with 2.55.0.4. This is a validation-format defect, not evidence of binary drift. Preserve CJ-LL-055 historical scoped resolution.
+- R2 correction prepared: exact binary hash retained, display strings and numeric fields verified separately, runtime version guard retained, error-location reporting improved.
+- Prepared R2 SHA256 edda720aa6eea6587eb19e0115c87e135b213dca33066776f988d52d91be2492, size 44965 bytes. NOT_EXECUTED. Rebind to the new canonical governance baseline after reviewed merge and readback.
+- Preserve original failure evidence. No R1 retry, policy lowering, reinstall, elevation, path fallback or automatic rollback.
+- GitHub checkpoint and remote isolated recovery remain PENDING. E-drive R2 local8/8 and memory6/6 scoped results remain valid. F2 NOT AUTHORIZED. RELEASE_GATE=V1_NO_GO.
+
+#### CJ-LL-052 - Governance connector follow-up
+
+- Prior compare request rejected due to incorrect parameter name. Corrected read-only comparison confirmed the four authorized documentation paths. No automatic mutation retry. Prior OPEN status unchanged.
+
+- Candidate LL3.75 adds CJ-LL-063 and the connector follow-up. Preserve all prior records, Registry1.88/674 and historical gate states. Independent exact-HEAD review and owner-authorized merge/readback remain required.
+
+
+<a id="cj-ll-064"></a>
+### CJ-LL-064 — PR54 documentation review findings G54-B01-B04 (OPEN / DIAGNOSED)
+
+- Same-session evidence-based governance review of exact prior candidate c7eb89e0c7e326edb3a74d291dac6fc2213b848b: 12 PASS, 3 FAIL, 0 UNVERIFIED across the 15 documentation checks as reported in that review; not a separate-account independent signoff or independent Windows execution. G54-B01: blank rows before CJ-LL-059 and 063 broke the index table. G54-B02: LL3.75 candidate summary referenced 059–062 rather than 059–063. G54-B03: handover self-link resolved under docs/docs. G54-B04: exact resume entry and environment conditions incomplete under CJ-STD-001 §7. Preserve prior review and all original records; do not alter the historical 3.74/3.75 descriptions.
+- Local Governance R3 corrections prepared, but its tree construction failed the scope guard; see CJ-LL-065. This replacement candidate corrects both new index breaks, current record-range summaries, the self-link and the gated resume instructions using only the three authorized documents. Clarifies 25 proposed source-checkpoint assets and distinct local vs source R2 names; inherited status and Registry remain unchanged. Review same exact new candidate before closure; LL_RETEST=PENDING. No automatic merge.
+- Existing CJ-STD-001 §8 historical default-version wording discrepancy (1.8 versus active header 1.9) and older table formatting remain out of scope; no standard change is authorized here. Record as existing documentation observation, not a changed operational baseline.
+
+<a id="cj-ll-065"></a>
+### CJ-LL-065 — Governance R3 CRLF corruption of Git tree paths (OPEN / DIAGNOSED)
+
+- Owner actual Windows run CJ_PR54_LL376_de25c713fbc34c44931fb63131948454. Source CJ_20261204_PR54_Governance_R3.ps1, 20627 bytes, SHA256 0f1deca205e3c14425775031633123aad0eb30e131b6e0444abaebe1f69c5361 (original delivery bytes independently rehashed). Owner reported E-drive preservation MATCH, native Parser PASS, post-unblock MATCH, Git identity/remote baseline MATCH, original docs3/3 MATCH, corrections prepared. Stage EXACT_TREE_COMMIT; CHANGED_COUNT_MISMATCH; actual exit1; PUSH_ATTEMPTED=False, REMOTE_HEAD_VERIFIED=False. Local rejected candidate 62e37431f16c8d3981b4b70dea8977bcb33bb2e4 is not an approved remote commit. Preserve it and all R3 source/evidence; do not push, delete, overwrite or rerun.
+- Local report relative reference Testing/Runs/CJ_PR54_LL376_de25c713fbc34c44931fb63131948454/GOVERNANCE_R3_REPORT.json, SHA256 d3d75d443d2a88b8751339621cc3d1ac14cf4586ebe128f359720c4fde5d5e7b (owner-reported local readback MATCH; raw report not independently rehashed). Owner read-only diagnosis: Git call25 diff-tree exit0, 2248 returned paths, all three allowed paths present, 2245 unexpected; 1128 quoted paths, 1124 with escaped CR, 1110 with CR before directory separator, 42 with CR at filename end (overlapping categories). These are path-diff counts, not proof that 2248 file bodies changed.
+- Static review of exact R3: line57 streams string-array input via PowerShell text pipeline to native Git; lines196 and200 invoke mktree --missing; lines203–204 scope guard correctly stopped before push. Report line33 is the generic Require throw, not the true failed check. Windows CRLF contamination of tree-entry names is supported by the owner path diagnostics and the development-side reported LF/CRLF synthetic reproduction; not a full replay or bytewise reconstruction of every changed path. No evidence of Git binary drift or a main mutation.
+- Correction strategy: retire this candidate implementation from execution; use structured GitHub tree entries relative to the exact pinned parent tree, modify only three authorized files, create a new commit with the exact prior HEAD as parent, verify full diff and contents before any non-force ref update, then verify remote branch, main, Registry, INDEX and content again. No mktree text transport, no push of rejected candidate, no relaxation of count/path guards. Future local tree tools must use a byte-safe input contract and independent LF/CRLF, unusual-name and exact-tree fixtures. Direct connector replacement is not a successful Windows R3 retest. LL_RETEST=NOT_EXECUTED for R3; exact replacement candidate review and canonical merge/readback PENDING.
+- Same-drive local8/8 and memory6/6 preserved. Source Checkpoint R2 NOT_EXECUTED, remote restore0/25, F2 NOT_STARTED, DAILY_CLOSEOUT INCOMPLETE, SHUTDOWN_AUTHORIZATION NOT_ESTABLISHED, RELEASE_GATE V1_NO_GO. Registry1.88/674 unchanged; LL_ERROR_RECORD=PENDING_SYNC until reviewed canonical main merge/readback.
+
+- Version history: 3.76 (2026-12-04), replacement documentation candidate after failed local R3; append CJ-LL-064/065, fix G54-B01-B04, retain 3.74/3.75 history and every prior technical status. No independent exact-HEAD approval or main merge implied.
+
+- Version history: 3.77 (2026-12-04), append dated CJ-LL-033 recurrence and actual bounded recovery evidence for G54-B05; synchronize TODO, EOD handover and PR description. Preserve 3.74–3.76 history, CJ-LL-059–065 statuses and Registry1.88/674. Candidate only; independent review and canonical merge/readback PENDING.
