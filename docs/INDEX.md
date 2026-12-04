@@ -53,6 +53,7 @@
 | 文档 | 用途 |
 |---|---|
 | [Secure Development & Privacy Engineering Priority Policy](security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md) | CoupleJudge 软件安全编码、身份认证、权限隔离、隐私数据生命周期，以及 P0 优先、P1 需 Owner 批准、P2 不开发的强制规则 |
+| [Security & Privacy Engineering Task Breakdown](security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md) | 将安全开发工作包拆成可执行子任务，逐项标注 P0/P1/P2 和验收标准 |
 | [Step 09 API & Security Status](technical/STEP09_API_SECURITY.md) | 当前 API 身份认证、服务端授权及安全实现状态 |
 | [Approved pause/unlink data-access policy](ss/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md) | 暂停、解绑后历史数据及私人反馈访问边界 |
 
