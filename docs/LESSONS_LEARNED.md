@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.69  
+**Version:** 3.70  
 **Created / updated:** 2026-12-04 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -91,6 +91,8 @@
 | [CJ-LL-036](#cj-ll-036) | 2026-12-03 | R2 Windows sync helper failure and incorrect P0 evidence path | RESOLVED_SCOPED |
 
 | [CJ-LL-037](#cj-ll-037) | 2026-12-03 | P1-C R1 builder manifest input count mismatch | RESOLVED_SCOPED |
+
+| [CJ-LL-056](#cj-ll-056) | 2026-12-04 | A.5 Batch01 R1 UTF-8 BOM compatibility and historical projection coverage | OPEN / DIAGNOSED |
 
 ## 3. Detailed records / 详细记录
 
@@ -1040,3 +1042,13 @@
 
 #### 2026-12-04 governance candidate preparation guard event — exact registry version anchor
 - During preparation of this three-file candidate, read-only in-memory generation returned BLOCKED: exact registry text anchors. A global literal version anchor matched twice (top-level and a nested historical version1.87); guard stopped before branch creation or any write. Confirmed by exact pinned text inspection. Recorded in this candidate before any normal A.5 implementation. Corrective generation uses the uniquely indented top-level line, parses candidate JSON, validates all 663 existing record objects and all other root objects outside authorized version/scope/record insertion are unchanged, and validates exact totals. No historical version rewritten. This is a scoped preparation guard result, not a Windows R3 failure or runtime retest; retain the earlier fail-closed outcome. Future registry updates must scope version anchors to root fields and validate structural preservation rather than replacing global literals.
+
+<a id="cj-ll-056"></a>
+### CJ-LL-056 — A.5 Batch01 R1 UTF-8 BOM compatibility and historical projection coverage (OPEN / DIAGNOSED)
+- 2026-12-04 owner-reported Windows run CJ_L3P2_R2A5_BATCH01_R1_20261204_155225_9e383064009e. FINAL_GATE=BLOCKED, exit1. 10/10 safety checks PASS, 2/2 authorized historical reports attempted/read/hash-matched, JSON parse 1/2, 53 Git calls reported; 94 projection evidence entries from the successfully parsed report retained. These are reported scoped results, not independent reruns or evidence of complete semantic coverage.
+- Exact existing Registry references (1.88/674 unchanged): R1_1_INSPECT_FIELDS_REPORT, Testing/Reports/RECOVERY_R1_1_INSPECT_FIELDS_20261128_205012_a8b75ff2.json, owner-reported 9322 bytes, SHA256 01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8; R1_D4_REPORT, Testing/Reports/RECOVERY_R1_2_D4_20261128_213908_44bf1186.json, owner-reported 8409 bytes, SHA256 d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062. Owner reported original pre/post fingerprints MATCH. D4 prefix EF BB BF and parser rejected 0xEF as invalid start; confirmed scoped UTF-8 BOM compatibility defect, not a hash mismatch or proof of invalid historical JSON. Raw historical bytes not independently available to this reviewer. Preserve both originals; no encoding rewrite.
+- Separate confirmed coverage defect: R1 generic projection did not cover all required dedicated historical structures/role bindings. Preserve all 94 prior entries and unknown dispositions; do not infer identity from order, generic key aliases or count, or upgrade 0/8 historical semantics. Exact raw schema and field-level coverage must be checked against the two fingerprint-bound inputs; no fabricated mapping.
+- Preserve complete R1 source, manifests, streams, failures and effective results in their original locations, including Testing/Scripts/CJ_L3P2_R2A5_BATCH01_R1_20261204_155225_9e383064009e/a5_batch01_r1.ps1 and Testing/Reports/CJ_L3P2_R2A5_BATCH01_R1_20261204_155225_9e383064009e/FINAL_REPORT.json and HISTORICAL_EVIDENCE_REVIEW.json in the same report directory. R1 evidence hashes not newly asserted; no upload or overwrite.
+- R2 required after reviewed authorized governance merge and remote readback: new isolated revision; strict UTF-8 decoding with exactly one valid initial BOM removed in memory only; reject malformed/truncated/repeated BOM, invalid UTF-8 and duplicate JSON keys; verify original raw-byte identity, path/size and post-read fingerprints, retain existing strict security gates. Explicit report-specific structures and identity/role binding, redacted outputs only; distinguish missing, redacted, unbound and unknown. Targeted positive/negative/boundary and projection regression checks, retain the 94 prior evidence entries without treating them as new R2 passes. Do not rerun completed R3 suite. Consolidate terminal results at end. LL_RETEST=NOT_EXECUTED; A.5 Batch01 R2 pending, A.6 and R2-B pending. Other 14 allowlist entries deferred/excluded.
+- CJ-LL-049 OPEN UNKNOWN; 050-053 unchanged; 054/055 RESOLVED_SCOPED only. Inherited historical17/17, CJ45 816/816 and P2ABC34/34, historical semantics0/8, six historical gates OPEN. No operational promotion, no Docker, DB, F drive, recursive search, historical source execution, historical file changes, business-source merge, deployment or release. V1_NO_GO.
+- Version history: 3.70 (2026-12-04), add CJ-LL-056 only; prior records and Registry 1.88/674 preserved.
