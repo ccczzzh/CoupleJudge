@@ -15,7 +15,8 @@ Do not start implementation, tests, retries, database work, Docker operations, r
 6. Read the [Windows + Docker Daily Operating Procedure](docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md) before any Windows/Docker lifecycle or database-related work.
 7. Read the [Whole-Program Scope Policy](docs/product/BTWN_PROGRAM_SCOPE_POLICY.md) and [V1.0 Release Scope](docs/product/BTWN_V1_0_RELEASE_SCOPE.md) before proposing or implementing product features.
 8. Read relevant task-specific architecture, API, database, security, privacy, deployment and test documents linked from the [Documentation Index](docs/INDEX.md).
-9. When work is shared across the owner's ChatGPT accounts/devices or multiple AI contributors, read and follow the [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md).
+9. Read and follow the [Secure Development & Privacy Engineering Priority Policy](docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md): P0 first, ask the Owner before implementing any P1, and do not develop P2.
+10. When work is shared across the owner's ChatGPT accounts/devices or multiple AI contributors, read and follow the [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md).
 
 If any required source is unavailable, stale, contradictory or cannot be verified, state the gap and stop dependent normal implementation. Do not invent a replacement baseline, infer PASS, or silently continue.
 
@@ -47,6 +48,8 @@ If any required source is unavailable, stale, contradictory or cannot be verifie
 - Database schema changes, migrations, imports, writes, restores, credential changes and data deletion require explicit task authorization and the applicable backup/recovery gate.
 - A backup is not proven valid until the required independent restore and verification evidence passes. Never label a backup or restore PASS based only on file existence, exit code or hash.
 - Preserve existing data and failed evidence. Never overwrite the only copy of source, reports, backups or recovery evidence.
+
+- Follow the [Secure Development & Privacy Engineering Priority Policy](docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md): prioritise approved P0 work; ask the Owner and obtain explicit item-specific approval before any P1 implementation; do not implement, prototype or scaffold P2 items. Existing V1.0 MUST/security release blockers remain P0 and cannot be downgraded by contributors.
 
 ## 5. Docker, Windows and runtime safety
 
@@ -109,6 +112,7 @@ Start at [docs/INDEX.md](docs/INDEX.md). Key canonical sources:
 - [Windows + Docker Daily Operating Procedure](docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md)
 - [Whole-Program Scope Policy](docs/product/BTWN_PROGRAM_SCOPE_POLICY.md)
 - [V1.0 Release Scope](docs/product/BTWN_V1_0_RELEASE_SCOPE.md)
+- [Secure Development & Privacy Engineering Priority Policy](docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md)
 - [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md)
 
 Reading this file is only the start. The mandatory preflight requires reading the current source documents and verifying their revisions before each task.
