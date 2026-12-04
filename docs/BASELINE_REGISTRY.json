@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.80",
+  "version": "1.81",
   "updated": "2026-12-04",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -32,13 +32,13 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 144,
+      "FILE_SHA256": 145,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 96,
-      "SCRIPT_SHA256": 119,
-      "MANIFEST_SHA256": 74,
+      "REPORT_SHA256": 97,
+      "SCRIPT_SHA256": 122,
+      "MANIFEST_SHA256": 75,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 42,
+      "ARCHIVE_SHA256": 43,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 479,
-    "total_records": 565,
+    "file_sha256_count": 486,
+    "total_records": 572,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -90,9 +90,10 @@
       "2026-12-04 actual owner Windows R3 checkpoint/recovery report exact, 277/277 exit0, 32/32 remote bytes independently verified, E-drive recovery owner-reported only; 7 historical refs, no operational pins changed; joint acceptance pending.",
       "2026-12-04 R3.9 isolated joint candidate preparation: 20+23+360+6 PASS, original 38 rebuilt exact; twelve historical refs; Windows actual pending, no operational pin changes.",
       "2026-12-04 CJ-LL-045 owner Explorer path-length extraction failure on auxiliary evidence ZIP; two delivered ZIP identities observed, owner local verification pending. No operational pin changes. Prior OWNER package historical after governance update.",
-      "2026-12-04 R3.9 evidence recovery R1: three historical references; owner console copy size/hash match original registry pin, delivered recovery script independently hashed, report raw bytes and original failed artifacts not independently inspected. Original NOT_RECHECKED console preserved. CJ-LL-045 remains OPEN for general path compatibility; CJ-LL-046 file-mode scoped retest. No operational pin changes or Windows joint acceptance."
+      "2026-12-04 R3.9 evidence recovery R1: three historical references; owner console copy size/hash match original registry pin, delivered recovery script independently hashed, report raw bytes and original failed artifacts not independently inspected. Original NOT_RECHECKED console preserved. CJ-LL-045 remains OPEN for general path compatibility; CJ-LL-046 file-mode scoped retest. No operational pin changes or Windows joint acceptance.",
+      "2026-12-04 R4.0 R1 blocked CJ-LL-042 recurrence: seven historical fingerprints, source and failure bytes rechecked; 23 child build assertions printed, no clean acceptance, 360 joint tests NOT_EXECUTED, historical409 unchanged; no operational pins changed."
     ],
-    "distinct_64_hex_values_records_only": 457
+    "distinct_64_hex_values_records_only": 462
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -6987,6 +6988,84 @@
       "size": 100035892,
       "object": "Testing/Runs/CJ_R39_REC_20261204_111947_5350a68d/CJ_R3_9_OWNER_ISOLATED_EVIDENCE.zip",
       "verification": "OWNER_CONSOLE_COPY_INTEGRITY_PASS; SIZE_AND_SHA_MATCH_HISTORICAL_ORIGINAL_PIN; LOCAL_BYTES_NOT_INDEPENDENTLY_READ; NO_EXTRACTION_OR_WINDOWS_JOINT_ACCEPTANCE"
+    },
+    "CJ_R40_R1_RUNNER": {
+      "type": "SCRIPT_SHA256",
+      "object": "run_joint_r4.py",
+      "value": "3e4a9ec923be88219eabe06ce4fcf720ef30c89f5ed2f236d94dad623919f242",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_ISOLATED_R40_R1_BLOCKED_ENVIRONMENT_RECURRENCE; SAVED_BYTES_REHASHED; NOT_OPERATIONAL_PIN_OR_WINDOWS_ACCEPTANCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R1",
+      "reviewed_main_commit": "8b5c0de4780242e4f7c98e2ee6249b36a72604ba"
+    },
+    "CJ_R40_R1_HELPER": {
+      "type": "SCRIPT_SHA256",
+      "object": "sync_joint_r4.py",
+      "value": "c9b0ba410da8fa5c6fdc6460d6d64f4040e3c209f59af8636a7ada1bf8ecd282",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_ISOLATED_R40_R1_BLOCKED_ENVIRONMENT_RECURRENCE; SAVED_BYTES_REHASHED; NOT_OPERATIONAL_PIN_OR_WINDOWS_ACCEPTANCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R1",
+      "reviewed_main_commit": "8b5c0de4780242e4f7c98e2ee6249b36a72604ba"
+    },
+    "CJ_R40_R1_BUILDER": {
+      "type": "SCRIPT_SHA256",
+      "object": "revalidate_build_r4.py",
+      "value": "b351c2d0f672718f153d3830f167fa2939bdbe199334bd223d807980392e3590",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_ISOLATED_R40_R1_BLOCKED_ENVIRONMENT_RECURRENCE; SAVED_BYTES_REHASHED; NOT_OPERATIONAL_PIN_OR_WINDOWS_ACCEPTANCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R1",
+      "reviewed_main_commit": "8b5c0de4780242e4f7c98e2ee6249b36a72604ba"
+    },
+    "CJ_R40_R1_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "object": "R4_SHA256.txt",
+      "value": "fb0ef2d2d7f425fe71d0da6ade5e6c4f52f3a93a16e30b7c3f528045dae199aa",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_ISOLATED_R40_R1_BLOCKED_ENVIRONMENT_RECURRENCE; SAVED_BYTES_REHASHED; NOT_OPERATIONAL_PIN_OR_WINDOWS_ACCEPTANCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R1",
+      "reviewed_main_commit": "8b5c0de4780242e4f7c98e2ee6249b36a72604ba"
+    },
+    "CJ_R40_R1_REPORT": {
+      "type": "REPORT_SHA256",
+      "object": "CJ40_20261204_114226_6076d284c165/RESULTS.json",
+      "value": "fbf289e32d8a67f5a5db48e6666b33d6a79b9be92e6514f946f6036b534801c3",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_ISOLATED_R40_R1_BLOCKED_ENVIRONMENT_RECURRENCE; SAVED_BYTES_REHASHED; NOT_OPERATIONAL_PIN_OR_WINDOWS_ACCEPTANCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R1",
+      "reviewed_main_commit": "8b5c0de4780242e4f7c98e2ee6249b36a72604ba"
+    },
+    "CJ_R40_R1_BUILD_STDERR": {
+      "type": "FILE_SHA256",
+      "object": "CJ40_20261204_114226_6076d284c165/BUILD_REVALIDATION.stderr",
+      "value": "0858511e5820c11277b4e59e0671df4cdd9fe516812ef658845d63c8649e1dbf",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_ISOLATED_R40_R1_BLOCKED_ENVIRONMENT_RECURRENCE; SAVED_BYTES_REHASHED; NOT_OPERATIONAL_PIN_OR_WINDOWS_ACCEPTANCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R1",
+      "reviewed_main_commit": "8b5c0de4780242e4f7c98e2ee6249b36a72604ba"
+    },
+    "CJ_R40_R1_BLOCKED_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "object": "CJ_R40_R1_BLOCKED_EVIDENCE_5c48df7d.zip",
+      "value": "6cde33b618686fb134f33a4c47dfa362913d3403b24809082044bddc09ad6fab",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_ISOLATED_R40_R1_BLOCKED_ENVIRONMENT_RECURRENCE; SAVED_BYTES_REHASHED; NOT_OPERATIONAL_PIN_OR_WINDOWS_ACCEPTANCE",
+      "source_refs": [],
+      "method": "CJ-STD-001-9-10-11",
+      "version": "R4.0-R1",
+      "reviewed_main_commit": "8b5c0de4780242e4f7c98e2ee6249b36a72604ba",
+      "size": 98847878
     }
   },
   "network_baseline": {
@@ -7775,6 +7854,13 @@
       "change": "R3.9 scoped evidence recovery and CJ-LL-046; three historical references; all 562 prior records unchanged; no operational pin changes.",
       "prior_registry_blob": "2cb62e8c152adfe7536008906b9273d1b34723c4",
       "prior_main_commit": "662dfabe7904c6f73f1b5ad9d3b358b6329a1860"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.81",
+      "change": "CJ-LL-042 R4.0 R1 recurrence; seven immutable historical evidence references; all 565 prior records unchanged; no operational changes.",
+      "prior_registry_blob": "4dc52b5569436d153933c358bafe923e6be31cf0",
+      "prior_main_commit": "8b5c0de4780242e4f7c98e2ee6249b36a72604ba"
     }
   ],
   "diagnostic_image_inventory": {
