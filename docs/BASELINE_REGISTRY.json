@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.78",
+  "version": "1.79",
   "updated": "2026-12-04",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -38,7 +38,7 @@
       "SCRIPT_SHA256": 118,
       "MANIFEST_SHA256": 74,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 39,
+      "ARCHIVE_SHA256": 41,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 474,
-    "total_records": 560,
+    "file_sha256_count": 476,
+    "total_records": 562,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -88,9 +88,10 @@
       "2026-12-04 R3.6 adaptation build exit0, test exit1 final journal aggregation scope assertion after 25 group outputs PASS; read-only diagnostic 468 exact current call journals, 8 additional synthetic historic pairs. CJ-LL-043/044 OPEN; no runtime pins changed; actual remote checkpoint/E drive/Windows pending.",
       "2026-12-04 R3.6 R2 isolated 31/31 PASS exit0, 468 current journals plus eight historical synthetic stream pairs separately verified, five negative validator tests. Ten historical evidence refs; CJ-LL-043/044 RESOLVED_SCOPED, 039/040/041/042 OPEN. Actual GitHub checkpoint/E recovery/Windows pending; no runtime pin changes.",
       "2026-12-04 actual owner Windows R3 checkpoint/recovery report exact, 277/277 exit0, 32/32 remote bytes independently verified, E-drive recovery owner-reported only; 7 historical refs, no operational pins changed; joint acceptance pending.",
-      "2026-12-04 R3.9 isolated joint candidate preparation: 20+23+360+6 PASS, original 38 rebuilt exact; twelve historical refs; Windows actual pending, no operational pin changes."
+      "2026-12-04 R3.9 isolated joint candidate preparation: 20+23+360+6 PASS, original 38 rebuilt exact; twelve historical refs; Windows actual pending, no operational pin changes.",
+      "2026-12-04 CJ-LL-045 owner Windows Explorer path length error; exact supplied archive CRC verified, evidence remains archive-only, no actual Windows retest; two historical refs, no operational change."
     ],
-    "distinct_64_hex_values_records_only": 453
+    "distinct_64_hex_values_records_only": 455
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -6926,6 +6927,28 @@
       "method": "CJ-STD-001-7.1-7.2-9-11",
       "version": "1.1-L3-P1F-JOINT-R3-R1",
       "reviewed_main_commit": "67c2bbd76b3fca3f5b9ceabf44329357f10da013"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_JOINT_R3_PR34_EVIDENCE_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "9a9494842a095b980414c8c26234e8dc12367681a4caa1180e87b535f46fb34f",
+      "object": "CJ_R3_9_OWNER_ISOLATED_EVIDENCE.zip",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_EXACT_ARCHIVE_SHA256_SIZE_CRC_AND_PATH_LENGTH_REVIEW; OWNER_EXTRACTION_ERROR_REPORTED; NOT_ACTUAL_WINDOWS_ACCEPTANCE_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-JOINT-R3-PR34",
+      "reviewed_main_commit": "eafb1186997a331f0e8c9a6b04c1339a6635bb34"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_JOINT_R3_PR34_OLD_EXECUTION_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "9ae66642926a9104318cf4354373a6f838bd20a9e7c4697d74d0f32cff12ef33",
+      "object": "CJ_L3_P1F_R2_JOINT_R3_OWNER_WINDOWS.zip",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_EXACT_ARCHIVE_SHA256_SIZE_CRC_AND_PATH_LENGTH_REVIEW; OWNER_EXTRACTION_ERROR_REPORTED; NOT_ACTUAL_WINDOWS_ACCEPTANCE_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-JOINT-R3-PR34",
+      "reviewed_main_commit": "eafb1186997a331f0e8c9a6b04c1339a6635bb34"
     }
   },
   "network_baseline": {
@@ -7700,6 +7723,13 @@
       "change": "R3.9 isolated joint candidate 20+23+360+6 PASS, twelve historical evidence refs, all 548 prior records immutable.",
       "prior_registry_blob": "7f523479253eaa1d7e382812bdd616aa5147d858",
       "prior_main_commit": "67c2bbd76b3fca3f5b9ceabf44329357f10da013"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.79",
+      "change": "CJ-LL-045 path length error and original PR34 archive identities; two historical refs, all 560 prior records immutable.",
+      "prior_registry_blob": "8ab4d64719cabe96aae89a6f9a4a7a53467a4110",
+      "prior_main_commit": "eafb1186997a331f0e8c9a6b04c1339a6635bb34"
     }
   ],
   "diagnostic_image_inventory": {
