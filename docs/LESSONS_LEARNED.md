@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.74  
+**Version:** 3.75  
 **Created / updated:** 2026-12-04 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -100,6 +100,8 @@
 | [CJ-LL-060](#cj-ll-060) | 2026-12-04 | Cross-version diagnostic quoting / relative path | RESOLVED_SCOPED |
 | [CJ-LL-061](#cj-ll-061) | 2026-12-04 | Closeout R1 PRECHECK / automatic-variable collision | OPEN / PARTIALLY_DIAGNOSED |
 | [CJ-LL-062](#cj-ll-062) | 2026-12-04 | R1.2 nested evidence semantics / invalid fixture | OPEN / DIAGNOSED (static) |
+
+| [CJ-LL-063](#cj-ll-063) | 2026-12-04 | Source checkpoint R1 Git file-version string mismatch | OPEN / DIAGNOSED |
 
 ## 3. Detailed records / 详细记录
 
@@ -1126,3 +1128,21 @@
 ### CJ-LL-062 — R1.2 nested evidence semantics / invalid fixture (OPEN / DIAGNOSED)
 - F1 static review: D EvidenceOk incomplete nested C schema, D01 positive fixture empty primary, E31 multiple possible rejection conditions. Original D launcher SHA256 9ef307171252f2092f290a05bbc04c56a23081ec971b11fedd03762dd2653d58; D tests 84623b2f838d1faf1a14f65450cbd4c8fbb1d3ede4c522dd914bb58bba817897; E runner eefebf3c96a86d4369cebcebaa443a0fca3d51a35b7e06bde07cd21c36ca2a5e. No actual runtime false acceptance demonstrated. Future approved F2: C-generated valid positive sample, single-variable negative cases, complete schema/semantic check and immutable evidence. LL_RETEST=NOT_EXECUTED; V1_NO_GO.
 - Candidate version 3.74 (2026-12-04), append 059–062 and F1/guard follow-ups; prior records and Registry1.88/674 unchanged. Independent exact-HEAD review and owner-authorized merge/readback required.
+
+
+<a id="cj-ll-063"></a>
+### CJ-LL-063 - Source checkpoint R1 Git file-version string mismatch (OPEN / DIAGNOSED)
+
+- Owner actual Windows run CJ_R12_F1_CHECKPOINT_20261204_80f112ce105d43f5b270bad9b6400483 stopped at PRECHECK. ERROR=GIT_FILE_VERSION_MISMATCH, actual exit1, PUSH_ATTEMPTED=False, REMOTE_HEAD_VERIFIED=False, REMOTE_RESTORED=0/25. Remote branch search returned no matching checkpoint branch. No source extraction or push completed.
+- Read-only diagnosis confirmed Git SHA256 c470d205517c7a53ceca321df16a6e4549fcd52b576ab4d09536d36f26fda5a9 MATCH. FileVersion and ProductVersion are 2.55.0.windows.4. Numeric version fields are 2,55,0,4.
+- Root cause: R1 incorrectly compared the display string with 2.55.0.4. This is a validation-format defect, not evidence of binary drift. Preserve CJ-LL-055 historical scoped resolution.
+- R2 correction prepared: exact binary hash retained, display strings and numeric fields verified separately, runtime version guard retained, error-location reporting improved.
+- Prepared R2 SHA256 edda720aa6eea6587eb19e0115c87e135b213dca33066776f988d52d91be2492, size 44965 bytes. NOT_EXECUTED. Rebind to the new canonical governance baseline after reviewed merge and readback.
+- Preserve original failure evidence. No R1 retry, policy lowering, reinstall, elevation, path fallback or automatic rollback.
+- GitHub checkpoint and remote isolated recovery remain PENDING. E-drive R2 local8/8 and memory6/6 scoped results remain valid. F2 NOT AUTHORIZED. RELEASE_GATE=V1_NO_GO.
+
+#### CJ-LL-052 - Governance connector follow-up
+
+- Prior compare request rejected due to incorrect parameter name. Corrected read-only comparison confirmed the four authorized documentation paths. No automatic mutation retry. Prior OPEN status unchanged.
+
+- Candidate LL3.75 adds CJ-LL-063 and the connector follow-up. Preserve all prior records, Registry1.88/674 and historical gate states. Independent exact-HEAD review and owner-authorized merge/readback remain required.
