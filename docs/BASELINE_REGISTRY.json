@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.86",
+  "version": "1.87",
   "updated": "2026-12-04",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -32,11 +32,11 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 158,
+      "FILE_SHA256": 161,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 114,
-      "SCRIPT_SHA256": 159,
-      "MANIFEST_SHA256": 84,
+      "REPORT_SHA256": 117,
+      "SCRIPT_SHA256": 160,
+      "MANIFEST_SHA256": 85,
       "TOOL_SHA256": 1,
       "ARCHIVE_SHA256": 50,
       "CONTAINER_ID": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 569,
-    "total_records": 655,
+    "file_sha256_count": 577,
+    "total_records": 663,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -96,9 +96,10 @@
       "2026-12-04 R4.0 R3 actual389 historical+8 new checks, original20 not executed; both input ZIPs verified; CJ-LL-048 setup syntax failure and compile-only fix, no normal retry yet. 15 historical references; Windows and PowerShell NOT_TESTED; no operational pin change.",
       "2026-12-04 R4.0 R3.1 actual409 historical+8 isolated+8 owner Windows compatibility=425 scoped; 16 historical references; owner report exact bytes verified, owner raw fixtures not independently read. No Windows joint acceptance or operational pin change.",
       "2026-12-04 R4.0 R5 CJ45 isolated417 + prior CJ44 probe8 + actual CJ45 Windows383 and launcher8 =816 scoped execution checks, not distinct cases; 21 historical references, raw sync child reference report-declared only. No operational pin or release gate change; preserve candidate historical reviewed main without rebase solely for governance updates.",
-      "2026-12-04 P2-A.2 actual historical report bytes matched existing R1_1_INSPECT_FIELDS_REPORT (9322 bytes); 14+3 unique references17; no live identity proof or historical semantics resolution. P2ABC child34/34, outer1 UNKNOWN CJ-LL-049 OPEN, no retry. 17 new historical refs, 638 previous records unchanged; no operational pin change."
+      "2026-12-04 P2-A.2 actual historical report bytes matched existing R1_1_INSPECT_FIELDS_REPORT (9322 bytes); 14+3 unique references17; no live identity proof or historical semantics resolution. P2ABC child34/34, outer1 UNKNOWN CJ-LL-049 OPEN, no retry. 17 new historical refs, 638 previous records unchanged; no operational pin change.",
+      "2026-12-04 PR44 governance reconciliation: eight local evidence/source references after exact three-file verification. All655 prior records and runtime pins unchanged; separate retrospective review does not become pre-merge PR44 review. No R2 candidate test or operational acceptance."
     ],
-    "distinct_64_hex_values_records_only": 535
+    "distinct_64_hex_values_records_only": 543
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -8035,6 +8036,158 @@
       "method": "CJ-STD-001-9-10-11",
       "version": "L3-P2-ABC-R1/A2",
       "reviewed_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    "CJ_L3_P2_R2_GOV_VERIFY_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/CJ_P2R2_GOV_R1_20261204_8d14c6/verify_governance.ps1",
+      "size": 3671,
+      "value": "6b7debfcb4bf4f47d535eae5ac1bfc29005f3e598a35a77ce7df17ab873abbb2",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_LOCAL_GOVERNANCE_EVIDENCE_BYTES_SHA256_READBACK; NOT_CANDIDATE_OR_OPERATIONAL_ACCEPTANCE",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-053"
+        }
+      ],
+      "method": "CJ-P2R2-GOV-EVIDENCE-1",
+      "version": "L3-P2-R2-GOV-R1",
+      "reviewed_main_commit": "4cd0bf4866561021882f3c8f5a651b97ad7a50e0",
+      "original_approved_main_commit": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+      "run_id": "CJ_P2R2_GOV_R1_20261204_8d14c6"
+    },
+    "CJ_L3_P2_R2_GOV_SOURCE_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "object": "Testing/Scripts/CJ_P2R2_GOV_R1_20261204_8d14c6/SOURCE_MANIFEST.json",
+      "size": 456,
+      "value": "f5135b3787058d5febf418f8ddcd675851c9a77040a54723a6c935980cbfc237",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_LOCAL_GOVERNANCE_EVIDENCE_BYTES_SHA256_READBACK; NOT_CANDIDATE_OR_OPERATIONAL_ACCEPTANCE",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-053"
+        }
+      ],
+      "method": "CJ-P2R2-GOV-EVIDENCE-1",
+      "version": "L3-P2-R2-GOV-R1",
+      "reviewed_main_commit": "4cd0bf4866561021882f3c8f5a651b97ad7a50e0",
+      "original_approved_main_commit": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+      "run_id": "CJ_P2R2_GOV_R1_20261204_8d14c6"
+    },
+    "CJ_L3_P2_R2_GOV_ALLOWLIST": {
+      "type": "FILE_SHA256",
+      "object": "Testing/Runs/CJ_P2R2_GOV_R1_20261204_8d14c6/ALLOWLIST.json",
+      "size": 713,
+      "value": "369b35f7abf21f33e06c12682f17d5f585370620b6d3acb0b7b4c618ec6bdf48",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_LOCAL_GOVERNANCE_EVIDENCE_BYTES_SHA256_READBACK; NOT_CANDIDATE_OR_OPERATIONAL_ACCEPTANCE",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-053"
+        }
+      ],
+      "method": "CJ-P2R2-GOV-EVIDENCE-1",
+      "version": "L3-P2-R2-GOV-R1",
+      "reviewed_main_commit": "4cd0bf4866561021882f3c8f5a651b97ad7a50e0",
+      "original_approved_main_commit": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+      "run_id": "CJ_P2R2_GOV_R1_20261204_8d14c6"
+    },
+    "CJ_L3_P2_R2_GOV_VERIFY_REPORT": {
+      "type": "REPORT_SHA256",
+      "object": "Testing/Runs/CJ_P2R2_GOV_R1_20261204_8d14c6/EVIDENCE_VERIFICATION.json",
+      "size": 2281,
+      "value": "ea3299149468fbb94a3cd07e410ef8479f82c7cd5fc0f5f1d5085f5f32db07fa",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_LOCAL_GOVERNANCE_EVIDENCE_BYTES_SHA256_READBACK; NOT_CANDIDATE_OR_OPERATIONAL_ACCEPTANCE",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-053"
+        }
+      ],
+      "method": "CJ-P2R2-GOV-EVIDENCE-1",
+      "version": "L3-P2-R2-GOV-R1",
+      "reviewed_main_commit": "4cd0bf4866561021882f3c8f5a651b97ad7a50e0",
+      "original_approved_main_commit": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+      "run_id": "CJ_P2R2_GOV_R1_20261204_8d14c6"
+    },
+    "CJ_L3_P2_R2_GOV_EXECUTION_RECORD": {
+      "type": "FILE_SHA256",
+      "object": "Testing/Runs/CJ_P2R2_GOV_R1_20261204_8d14c6/EXECUTION_RECORD.json",
+      "size": 3328,
+      "value": "dc112ad7d289eb635f42c55ae0d096ec13f9e40bda2d21991f82bf16e0e3bd8e",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_LOCAL_GOVERNANCE_EVIDENCE_BYTES_SHA256_READBACK; NOT_CANDIDATE_OR_OPERATIONAL_ACCEPTANCE",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-053"
+        }
+      ],
+      "method": "CJ-P2R2-GOV-EVIDENCE-1",
+      "version": "L3-P2-R2-GOV-R1",
+      "reviewed_main_commit": "4cd0bf4866561021882f3c8f5a651b97ad7a50e0",
+      "original_approved_main_commit": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+      "run_id": "CJ_P2R2_GOV_R1_20261204_8d14c6"
+    },
+    "CJ_L3_P2_R2_PREFLIGHT_REPORT": {
+      "type": "REPORT_SHA256",
+      "object": "Testing/Reports/CJ_L3P2_R2_PREFLIGHT_f66dedf02149409284fa22f6a57a1255/FINAL_REPORT.json",
+      "size": 1949,
+      "value": "ea408916937504aa179f4a3b7e8929c0faaabd9a041e9819f3378d23094623c9",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_LOCAL_GOVERNANCE_EVIDENCE_BYTES_SHA256_READBACK; NOT_CANDIDATE_OR_OPERATIONAL_ACCEPTANCE",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-053"
+        }
+      ],
+      "method": "CJ-P2R2-GOV-EVIDENCE-1",
+      "version": "L3-P2-R2-GOV-R1",
+      "reviewed_main_commit": "4cd0bf4866561021882f3c8f5a651b97ad7a50e0",
+      "original_approved_main_commit": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+      "run_id": "CJ_P2R2_GOV_R1_20261204_8d14c6"
+    },
+    "CJ_L3_P2_R2_PREFLIGHT_LL_DRAFT": {
+      "type": "FILE_SHA256",
+      "object": "Testing/Reports/CJ_L3P2_R2_PREFLIGHT_f66dedf02149409284fa22f6a57a1255/LL_ENTRY_DRAFT.txt",
+      "size": 2491,
+      "value": "ca12278c1f2f3e029b3180e8aeb85fa2dc89758d4d75c38630cd87c7c0f1d23a",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_LOCAL_GOVERNANCE_EVIDENCE_BYTES_SHA256_READBACK; NOT_CANDIDATE_OR_OPERATIONAL_ACCEPTANCE",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-053"
+        }
+      ],
+      "method": "CJ-P2R2-GOV-EVIDENCE-1",
+      "version": "L3-P2-R2-GOV-R1",
+      "reviewed_main_commit": "4cd0bf4866561021882f3c8f5a651b97ad7a50e0",
+      "original_approved_main_commit": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+      "run_id": "CJ_P2R2_GOV_R1_20261204_8d14c6"
+    },
+    "CJ_L3_P2_R2_SYNC_REPORT": {
+      "type": "REPORT_SHA256",
+      "object": "Testing/Reports/CJ_L3P2_R2_SYNC_2c9f88c421824f28b777995e8d8f436f/FINAL_REPORT.json",
+      "size": 3012,
+      "value": "7c4cf2a3fa0d760cc7ca40928ed8d45713d66f8209b04a496c7f957d81191035",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ACTUAL_LOCAL_GOVERNANCE_EVIDENCE_BYTES_SHA256_READBACK; NOT_CANDIDATE_OR_OPERATIONAL_ACCEPTANCE",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-053"
+        }
+      ],
+      "method": "CJ-P2R2-GOV-EVIDENCE-1",
+      "version": "L3-P2-R2-GOV-R1",
+      "reviewed_main_commit": "4cd0bf4866561021882f3c8f5a651b97ad7a50e0",
+      "original_approved_main_commit": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+      "run_id": "CJ_P2R2_GOV_R1_20261204_8d14c6"
     }
   },
   "network_baseline": {
@@ -8865,6 +9018,13 @@
       "change": "P2-A.2 verified historical identity reference and recorded P2ABC R1 outer discrepancy; 17 historical refs; all638 prior records unchanged.",
       "prior_registry_blob": "35e6ba180d0415d0370f2641cbf73fa8ce1fbab8",
       "prior_main_commit": "24be227b3b7ea70e5adeeda728f850bedb0ebb6a"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.87",
+      "change": "CJ-LL-053 PR44 review omission reconciliation: eight evidence refs; all655 prior records unchanged.",
+      "prior_registry_blob": "d91daeddbfcf0f91f077873877862c4f1736bdd3",
+      "prior_main_commit": "4cd0bf4866561021882f3c8f5a651b97ad7a50e0"
     }
   ],
   "diagnostic_image_inventory": {
