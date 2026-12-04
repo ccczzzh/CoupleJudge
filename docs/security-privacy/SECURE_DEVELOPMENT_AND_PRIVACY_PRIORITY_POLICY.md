@@ -28,6 +28,7 @@ This policy is a security/privacy engineering companion, not a replacement for p
 - [Whole-Program Scope Policy](../product/BTWN_PROGRAM_SCOPE_POLICY.md) defines enduring product scope and default exclusions.
 - [Step 09 API & Security Status](../technical/STEP09_API_SECURITY.md) records the current API/authentication implementation status.
 - [Approved pause/unlink data-access policy](../ss/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md) defines the approved historical-data access rules; its code status and open gaps must be checked separately.
+- [Security & Privacy Engineering Task Breakdown](SECURITY_PRIVACY_TASK_BREAKDOWN.md) — task-level P0/P1/P2 classification and acceptance criteria.
 - [CJ-STD-001 Development File Storage Standard](../standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) governs development evidence, repository workflow and change controls.
 - [Lessons Learned](../LESSONS_LEARNED.md) and the [Baseline Registry](../BASELINE_REGISTRY.json) remain mandatory pre-development references.
 
@@ -50,6 +51,10 @@ If this policy conflicts with an existing approved V1.0 MUST requirement, the MU
 - P1 approval is item-specific. Approval of one P1 task does not authorise other P1 tasks.
 - P2 remains excluded unless the Owner explicitly changes its classification in the relevant project document.
 - Priority controls implementation order; they do not replace mandatory preflight, testing, review, backup/recovery, evidence or release gates.
+
+## 3.2 Task-level breakdown
+
+The implementable subtask classification and acceptance criteria are maintained in the companion [Security & Privacy Engineering Task Breakdown](SECURITY_PRIVACY_TASK_BREAKDOWN.md). Contributors must classify each subtask individually; a parent work package may contain P0, P1 and P2 items. The companion document is subordinate to this policy and the approved [V1.0 Release Scope](../product/BTWN_V1_0_RELEASE_SCOPE.md).
 
 ## 4. P0 — minimum security and privacy engineering baseline
 
