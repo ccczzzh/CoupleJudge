@@ -17,3 +17,7 @@
 - Actual recommendation, outcome tracking, Love Bank, and feedback APIs.
 
 The endpoint integration tests are designed to catch mistakes in auth and access control, not as proof of production-level security.
+
+## Related security development policy
+
+Implementation priority and required engineering controls are governed by the [Secure Development & Privacy Engineering Priority Policy](../security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md): P0 work first, P1 implementation only after explicit Owner approval, and P2 not developed. This link does not change the implementation status stated above; check the [Main TODO](../../TODOLIST.md) and current code/test evidence.
