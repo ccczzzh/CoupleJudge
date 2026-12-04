@@ -174,6 +174,7 @@ npm.cmd run dev:weapp
 ## 7. 文档、开发规范与历史归档
 
 - **[BTWN 文档总索引](./docs/INDEX.md)**：产品范围、V1.0 发行门禁、开发规范、技术资料与历史归档的统一导航。
+- [安全开发与隐私工程优先级政策](./docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md)：P0 优先开发；P1 开发前必须取得 Owner 明确批准；P2 不开发。
 - [整个程序范围政策](./docs/product/BTWN_PROGRAM_SCOPE_POLICY.md) · [V1.0 发行范围与 GO/NO-GO 清单](./docs/product/BTWN_V1_0_RELEASE_SCOPE.md)。
 
 - [Lessons Learned 报错与经验台账](./docs/LESSONS_LEARNED.md)：每次报错及时登记，修复后补根因、修复方式、实际复测证据及预防措施。 
@@ -205,7 +206,7 @@ Any AI assistant or coding agent working on this repository (including ChatGPT/C
 - [GitHub Copilot](./.github/copilot-instructions.md)
 - [Cursor](./.cursor/rules/couplejudge.mdc)
 
-These entry points require the AI to read the current [main TODO](./TODOLIST.md), newest committed [Daily Handover](./docs/), [Lessons Learned](./docs/LESSONS_LEARNED.md), [Baseline Registry](./docs/BASELINE_REGISTRY.json), [CJ-STD-001](./docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md), [Windows + Docker procedure](./docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md), [whole-program scope](./docs/product/BTWN_PROGRAM_SCOPE_POLICY.md) and [V1.0 release scope](./docs/product/BTWN_V1_0_RELEASE_SCOPE.md), plus task-specific technical documents.
+These entry points require the AI to read the current [main TODO](./TODOLIST.md), newest committed [Daily Handover](./docs/), [Lessons Learned](./docs/LESSONS_LEARNED.md), [Baseline Registry](./docs/BASELINE_REGISTRY.json), [CJ-STD-001](./docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md), [Windows + Docker procedure](./docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md), [whole-program scope](./docs/product/BTWN_PROGRAM_SCOPE_POLICY.md) and [V1.0 release scope](./docs/product/BTWN_V1_0_RELEASE_SCOPE.md), plus the [Secure Development & Privacy Engineering Priority Policy](./docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md) and task-specific technical documents.
 
 **Important limitation:** repository instruction files improve automatic discovery but cannot force every third-party AI product or custom agent to load them. If an AI tool does not automatically read repository instructions, explicitly ask it to read the root AGENTS.md and all mandatory linked documents before it inspects, edits, runs or deploys anything.
 
