@@ -1,5 +1,12 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
+## 2026-12-04 L3-P2 R2-A1 — R2 LAUNCHER 9/9 / GIT LOCATION FAILURE / R3 PENDING
+
+- Current reviewed governance main bff149a4374b0ea3e0d1d678a9ef3cb2c0137b63, LL3.67, Registry1.87/663, CJ-STD-001 1.9. Candidate LL3.68 records CJ-LL-054 scoped actual synthetic retest and new CJ-LL-055 OPEN. Original technical pin 1d3dbb63d88f4ce8c2c559178567f785d558199c unchanged.
+- Owner Windows R2 run CJ_L3P2_R2A1_R2_20261204_150933_62332d61b381: source saved/syntax PASS, synthetic launcher 9/9 PASS, real Sync child started/exit1/stderr0, controller BLOCKED and report readback MATCH reported. Inner RESULT error GIT_EXECUTABLE_NOT_FOUND, zero Git calls, local HEAD/remote unverified, local sync NOT_EXECUTED, governance0/10, allowlist NOT_PREPARED. Exact reported hashes/paths recorded in LL; raw local bytes not independently inspected, no registry update authorized. Retain all original files and scoped successes.
+- Owner discovery returned exactly one Git application D:\Program Files\Git\cmd\git.exe, file version2.55.0.4; approved this exact path for R3 conditional on path/component safety, executable SHA256, file/runtime version and pre/post identity checks. R3 not yet prepared or executed. After independent candidate review, authorized merge and remote readback, implement dependency preflight, validated inner error propagation and applicable synthetic regression before actual exact governance-only sync. Preserve all earlier safety gates; all terminal results at end. No broad D drive scan, F-drive operation, Docker, database, business-source merge, operational promotion or release.
+- CJ-LL-049 through 055 OPEN, historical17/17, CJ45 816/816, P2ABC34/34 inherited only, semantics0/8, six historical gates OPEN. R2 technical offline tests0, bounded historical review NOT_EXECUTED, P2-D not ready; V1_NO_GO. PR36 and unrelated proposals remain unmerged.
+
 ## 2026-12-04 L3-P2 R2-A1 — PR46 MERGED / CJ-LL-052 PUBLICATION FOLLOW-UP
 
 - PR46 exact owner-reviewed candidate merged as 3fab22b2b20257401dd9a6aff5183ad0d60e9422; LL3.66, Registry1.87/663, all three governance file blobs/full text read back MATCH. CJ-LL-054 OPEN; PowerShell7.6.10 environment launch owner-reported PASS_SCOPED only. R1 invalid PASS remains rejected, local sync and R2 launcher retest NOT_EXECUTED.
