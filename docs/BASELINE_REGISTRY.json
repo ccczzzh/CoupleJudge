@@ -6787,6 +6787,13 @@
       "change": "CJ-LL-040 owner reproduced config-dependent tracked status; byte-level CRLF-only cause pending, no retry, no new reference pins.",
       "prior_registry_blob": "a3656993a205254e9f26d8443e3a3088e58556e9",
       "prior_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.72 draft",
+      "change": "CJ-LL-040 owner EOL and CR-ignored diff confirms scoped root cause; no reference pins changed, repair/retry pending approved registration.",
+      "prior_registry_blob": "02b27e6e3ad26a7d885c0d75558c4fb28b66ddd7",
+      "prior_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
     }
   ],
   "diagnostic_image_inventory": {
@@ -8817,9 +8824,9 @@
           "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_WINDOWS_BLOCKED_REPORT"
         ],
         "full_report_verification": "OWNER_REPORTED_ONLY",
-        "diagnostic": "OWNER_REPRODUCED_CONFIG_DEPENDENT_STATUS",
-        "root_cause": "CONFIG_DEPENDENCE_CONFIRMED_CRLF_ONLY_HYPOTHESIS_PENDING_BYTE_LEVEL_CHECK",
-        "ll": "CJ-LL-040 OPEN_PROPOSED",
+        "diagnostic": "OWNER_REPRODUCED_CONFIG_DEPENDENT_STATUS_AND_EOL_DIFF",
+        "root_cause": "CONFIRMED_SCOPED_FORCED_AUTOCRLF_FALSE_ACTIVE_WORKTREE_CRLF_FALSE_POSITIVE",
+        "ll": "CJ-LL-040 OPEN_ROOT_CAUSE_CONFIRMED_SCOPED_PROPOSED",
         "actual_github_push": "NOT_EXECUTED",
         "actual_e_drive_recovery": "NOT_EXECUTED",
         "owner_windows_retest": "NOT_EXECUTED",
@@ -8834,7 +8841,11 @@
         ],
         "default_status": "EMPTY_OWNER_OBSERVED",
         "forced_autocrlf_false_status": "THREE_UNSTAGED_M_OWNER_OBSERVED",
-        "retest": "READ_ONLY_DIAGNOSTIC_ONLY_NO_CHECKPOINT_RETRY"
+        "retest": "READ_ONLY_DIAGNOSTIC_ONLY_NO_CHECKPOINT_RETRY",
+        "eol_index": "LF_ALL_THREE",
+        "eol_worktree": "CRLF_ALL_THREE",
+        "ignore_cr_at_eol_diff_exit": 0,
+        "repair": "PROPOSED_NOT_EXECUTED_PENDING_APPROVED_FAILURE_REGISTRATION"
       }
     }
   }
