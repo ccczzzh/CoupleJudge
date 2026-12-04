@@ -6780,6 +6780,13 @@
       "change": "CJ-LL-040 proposed OPEN, actual checkpoint tracked worktree block, one reported failure reference; no retry or operational change.",
       "prior_registry_blob": "c9525b168c2e6962c2940291334457529bd68abb",
       "prior_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.72 draft",
+      "change": "CJ-LL-040 owner reproduced config-dependent tracked status; byte-level CRLF-only cause pending, no retry, no new reference pins.",
+      "prior_registry_blob": "a3656993a205254e9f26d8443e3a3088e58556e9",
+      "prior_main_commit": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f"
     }
   ],
   "diagnostic_image_inventory": {
@@ -8810,8 +8817,8 @@
           "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_WINDOWS_BLOCKED_REPORT"
         ],
         "full_report_verification": "OWNER_REPORTED_ONLY",
-        "diagnostic": "SAVED_STEP_0007_STATUS_PENDING",
-        "root_cause": "UNKNOWN_PENDING_STATUS_AND_CONFIGURATION_REVIEW",
+        "diagnostic": "OWNER_REPRODUCED_CONFIG_DEPENDENT_STATUS",
+        "root_cause": "CONFIG_DEPENDENCE_CONFIRMED_CRLF_ONLY_HYPOTHESIS_PENDING_BYTE_LEVEL_CHECK",
         "ll": "CJ-LL-040 OPEN_PROPOSED",
         "actual_github_push": "NOT_EXECUTED",
         "actual_e_drive_recovery": "NOT_EXECUTED",
@@ -8819,7 +8826,15 @@
         "daily_closeout": "INCOMPLETE",
         "runtime": "NOT_EXECUTED",
         "baseline_approved": false,
-        "release": "V1_NO_GO"
+        "release": "V1_NO_GO",
+        "affected_paths": [
+          "TODOLIST.md",
+          "docs/BASELINE_REGISTRY.json",
+          "docs/LESSONS_LEARNED.md"
+        ],
+        "default_status": "EMPTY_OWNER_OBSERVED",
+        "forced_autocrlf_false_status": "THREE_UNSTAGED_M_OWNER_OBSERVED",
+        "retest": "READ_ONLY_DIAGNOSTIC_ONLY_NO_CHECKPOINT_RETRY"
       }
     }
   }
