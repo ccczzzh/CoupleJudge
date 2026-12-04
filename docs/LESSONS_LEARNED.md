@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.73  
+**Version:** 3.74  
 **Created / updated:** 2026-12-04 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -95,6 +95,11 @@
 | [CJ-LL-056](#cj-ll-056) | 2026-12-04 | A.5 Batch01 R1 UTF-8 BOM compatibility and historical projection coverage | RESOLVED_SCOPED |
 | [CJ-LL-057](#cj-ll-057) | 2026-12-04 | A.5 Batch02 R1 exact path failure diagnostic information loss | OPEN / PARTIALLY_DIAGNOSED |
 | [CJ-LL-058](#cj-ll-058) | 2026-12-04 | A.5 Batch02 R1.1 metadata path race and evidence persistence state conflation | OPEN / DIAGNOSED |
+
+| [CJ-LL-059](#cj-ll-059) | 2026-12-04 | Downloaded unsigned closeout script blocked | RESOLVED_SCOPED |
+| [CJ-LL-060](#cj-ll-060) | 2026-12-04 | Cross-version diagnostic quoting / relative path | RESOLVED_SCOPED |
+| [CJ-LL-061](#cj-ll-061) | 2026-12-04 | Closeout R1 PRECHECK / automatic-variable collision | OPEN / PARTIALLY_DIAGNOSED |
+| [CJ-LL-062](#cj-ll-062) | 2026-12-04 | R1.2 nested evidence semantics / invalid fixture | OPEN / DIAGNOSED (static) |
 
 ## 3. Detailed records / 详细记录
 
@@ -1097,3 +1102,27 @@
 - Required new tests: retain D01-D15 as unexecuted plan, review/revise against real implementation; HRESULT_FROM_WIN32 2/3/5, bounded nested exception chain/truncation, wrong leaf type, leaf/ancestor reparse, leaf metadata failure, size mismatch, six-path complete synthetic flow, actual Windows handle/race fixtures isolated from historical files, per-report write/readback/hash failure, final-report fallback, launcher start failure/nonzero/timeout and actual stream/exit capture. Native PowerShell7.6.10 Parser and applicable helper build/fixture tests required, independent review of revised exact source and launcher before execution of real historical metadata. Synthetic fixtures only within approved new E-drive directories; no historical substitution or reparse traversal. No claim that source design or planned tests passed; LL_RETEST=NOT_EXECUTED. R1.2 not yet implemented or executed.
 - Candidate LL3.73 registers CJ-LL-058 OPEN/DIAGNOSED (static defects, not runtime proof). Canonical registration pending independent exact-HEAD review, authorized merge and remote readback. Preserve CJ-LL-049 OPEN UNKNOWN, 050-053 OPEN, 054-056 RESOLVED_SCOPED, 057 OPEN/PARTIALLY_DIAGNOSED. Registry1.88/674 unchanged; original technical baseline 1d3dbb63d88f4ce8c2c559178567f785d558199c unchanged. R1 17/17 retained, five actual tests not executed, Batch01 77 cumulative test records/335 nodes, R3 19/19 and54/54, historical child34/34 and outer status1, historical17/17 and CJ45 816/816 inherited only. Semantics0/8, six gates OPEN, A.5 incomplete, A.6/R2-B pending, P2-D not ready, V1_NO_GO. No historical content/hash reads, ZIP, other8 items, recursive search, Docker/DB/F drive, historical execution/writes, private evidence upload, business-source merge, operational promotion or release.
 - Version history: 3.73 (2026-12-04) add CJ-LL-058 only, preserve all prior records and Registry1.88/674.
+
+#### CJ-LL-058 — 2026-12-04 R1.2 F1 follow-up (owner-transmitted independent review)
+- A–E original candidates now exist; A core SHA256 661bc7e8ea7247bddeb617db1098238160579dff93d34e74180147dbd89f5bfa, complete ZIP 112577 bytes SHA256 fa72b33eb5c130c7ca5d7fddd9df58b2ebdead01f5dc9913c68b162abb725026. F1 review COMPLETE_REPORTED, not independent Windows execution or GitHub approval. Preserve prior R1.1 rejection. A native API/rights/error mapping, A–B adapter, C/D object identity and TOCTOU, D/E actual containment/IPC/immutable evidence and independent race observation remain open; A13/A14 OPEN. Underlying original failure UNKNOWN, no historical gate closure. F2 proposal REM-01–12/F2-0–5 only; missing full A-01–08 and NEW-01–03 text requires mapping. LL_RETEST=NOT_EXECUTED. E31/D01 tracked in CJ-LL-062.
+
+#### CJ-LL-052 — 2026-12-04 closeout candidate preparation guard events
+- Concurrent directory query returned 404, exact failing request not isolated; no inference of directory absence. First in-memory governance preparation failed its preservation guard before branch/tree/commit/PR creation. Exact subcondition not isolated; preserve BLOCKED result, no remote mutation in that attempt. New preparation uses uniquely located insertion offsets, exact prefix/suffix reconstruction, pinned base blobs and bounded diff; not an automatic retry of a failed remote write. CJ-LL-052 remains OPEN.
+
+<a id="cj-ll-059"></a>
+### CJ-LL-059 — Downloaded unsigned closeout script blocked (RESOLVED_SCOPED)
+- Owner R1 launch SecurityError before execution. Original R1 8905 bytes SHA256 657b359525aa765ae8dd76f4d0b65db90a9a20c82bb10447e2b1e356459190d2 matched. Host Windows PowerShell5.1 Unrestricted; actual pwsh7.6.10 RemoteSigned, MachinePolicy/UserPolicy Undefined, NotSigned, ZoneId=3. Exact file-specific Unblock-File after identity check, post-hash MATCH, R1 actually started. R2 native parser and source/post-unblock MATCH, exit0. No global policy change or elevation reported. Scoped to these exact files/environment, not general permission to unblock or bypass signatures; verify source, zone and actual host policy first.
+
+<a id="cj-ll-060"></a>
+### CJ-LL-060 — Diagnostic quoting and relative-path failure (RESOLVED_SCOPED)
+- Cross-version nested command ParserError at unquoted regex; corrected split command returned pwsh7.6.10/RemoteSigned. Relative file query from wrong current directory PathNotFound; absolute-path hash/zone check succeeded. Explanatory source fragments copied without initialized variables yielded INVALID_MANIFEST_ENTRY, NullArray and null Join-Path, not evidence of corrupted manifest. Preserve original outputs. Prevent with one complete runnable command, explicit non-runnable examples, exact absolute path, native parser and actual child exit.
+
+<a id="cj-ll-061"></a>
+### CJ-LL-061 — Closeout R1 PRECHECK / automatic-variable collision (OPEN / PARTIALLY_DIAGNOSED)
+- R1 after unblock PRECHECK BLOCKED, PropertyNotFoundException HRESULT -2146233087, verified0, exit1. Exact original failure line UNKNOWN. R1 source lines79–82 reuse case-insensitive automatic variable Matches around regex; confirmed defect but original actual cause not proven. Preserve R1 and failed output.
+- R2 source 17693 bytes SHA256 2d015252b7b2df8a3bf444e34cd2d59ccffd98235e1f380b9c8704f740e26e7f. Owner Windows run CJ_A5_R12_F1_CLOSEOUT_20261204_R2_7548a4ba4042452682a79e30bb625fa5, native Parser PASS, source/post-unblock MATCH, actual exit0. R201_LEGACY_COLLISION, R202_VALID_ENTRY, R203_MISSING_ENTRY, R204_DUPLICATE_ENTRY, R205_INVALID_HASH, R206_INVALID_SIZE PASS. All8 saved/snapshot/isolated restore MATCH. LOCAL_CLOSEOUT_REPORT.json SHA256 4cece427a3167bef65c2076d3b0b6f0ccc5c055a4132948263b322319b50b989 owner local readback MATCH; raw report not independently rehashed. Scoped defect retest PASS, not replay or exact original cause. No need to rerun R1. Prevent automatic variable collisions, explicit initialization, per-stage diagnostics, source pins/native parser and targeted regressions, no overwrite. Same disk only; no ACL, native race, DB or GitHub recovery.
+
+<a id="cj-ll-062"></a>
+### CJ-LL-062 — R1.2 nested evidence semantics / invalid fixture (OPEN / DIAGNOSED)
+- F1 static review: D EvidenceOk incomplete nested C schema, D01 positive fixture empty primary, E31 multiple possible rejection conditions. Original D launcher SHA256 9ef307171252f2092f290a05bbc04c56a23081ec971b11fedd03762dd2653d58; D tests 84623b2f838d1faf1a14f65450cbd4c8fbb1d3ede4c522dd914bb58bba817897; E runner eefebf3c96a86d4369cebcebaa443a0fca3d51a35b7e06bde07cd21c36ca2a5e. No actual runtime false acceptance demonstrated. Future approved F2: C-generated valid positive sample, single-variable negative cases, complete schema/semantic check and immutable evidence. LL_RETEST=NOT_EXECUTED; V1_NO_GO.
+- Candidate version 3.74 (2026-12-04), append 059–062 and F1/guard follow-ups; prior records and Registry1.88/674 unchanged. Independent exact-HEAD review and owner-authorized merge/readback required.

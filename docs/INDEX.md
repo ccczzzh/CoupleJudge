@@ -32,6 +32,7 @@
 |---|---|
 | [G01 / B54 Go-NoGo Matrix](BTWN_G01_B54_Go_NoGo_Matrix_20261121.md) | 指定 G01/B54 范围的发布门禁矩阵 |
 | [Latest Daily Handover](.) | 最新日终交接目录；选择日期最新且已提交的文件 |
+| [2026-12-04 EOD](BTWN_V1_0_Daily_Handover_2026-12-04_EOD.md) | F1 / R2 closeout evidence; incomplete closeout |
 | [Main TODO release section](../TODOLIST.md) | 当前 P0/P1 风险和发行状态 |
 | [V1.0 Release Scope](product/BTWN_V1_0_RELEASE_SCOPE.md) | V1.0 总体发行验收清单 |
 
