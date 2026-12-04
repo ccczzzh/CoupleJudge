@@ -34,7 +34,7 @@
     "counts_by_type": {
       "FILE_SHA256": 75,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 74,
+      "REPORT_SHA256": 75,
       "SCRIPT_SHA256": 78,
       "MANIFEST_SHA256": 62,
       "TOOL_SHA256": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 13,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 320,
-    "total_records": 402,
+    "file_sha256_count": 321,
+    "total_records": 403,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -75,9 +75,10 @@
       "2026-12-03 P1-D R1: 17 new isolated build/synthetic candidate references. 15+88+89+65+27 PASS; four original A/B/C sources and three archive pins retained; Windows pending. No real historical mapping or independent capture/continuity inference; no operational pin change.",
       "2026-12-03 P1-D R1 Windows: seven new evidence references; owner-reported 88+89+65+27 PASS, independently reconstructed outer JSON SHA256 exact, all 13 reported file sizes/hashes match verified delivered ZIP. Child/raw streams not independently read. 15 isolated build checks not repeated on Windows. No real historical mapping, independent capture or operational pin changes.",
       "2026-12-03 P1-E R1: 25 isolated candidate evidence references, 17+88+89+65+46+31 PASS, both original D archives and 13 original package files unchanged. Windows joint acceptance pending; injected faults are synthetic, no durability/ACL/platform-equivalence or actual CLI claim. No runtime pin changes.",
-      "2026-12-04 P1-E R1 Windows blocked: three reported evidence hashes; exact outer report reconstructed; child stdout and stderr raw local bytes not read, root cause pending. No Windows synthetic tests or operational pin changes."
+      "2026-12-04 P1-E R1 Windows blocked: three reported evidence hashes; exact outer report reconstructed; child stdout and stderr raw local bytes not read, root cause pending. No Windows synthetic tests or operational pin changes.",
+      "2026-12-04 P1-E R1 saved child diagnostic: exact reconstructed child report hash; all 44 recorded Git calls and governance 10 PASS, local sync PASS_SCOPED; contract object mismatch confirmed from original saved builder/source versus pinned registry. Actual local bytes not independently accessed. R2 not executed; no operational pin changes."
     ],
-    "distinct_64_hex_values_records_only": 326
+    "distinct_64_hex_values_records_only": 327
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -5175,6 +5176,17 @@
       "method": "CJ-DOCKER-LAYERED-1.0",
       "version": "1.1-L3-P1E-R1",
       "reviewed_main_commit": "4ebdda461cd15930499596226ef5b7c3d44726b2"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1E_R1_WINDOWS_BLOCKED_CHILD_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "fac5d7cc5394774f38d333b0e3f064e4bc79e1bbae960ea0ffebb1ffed9fe6c1",
+      "object": "Testing/Runs/CJ_V11_L3_P1E_PR24_SYNC_R1_20261204_085322_96e260c0/RESULTS.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED_WINDOWS_BLOCKED_CHILD; INDEPENDENT_JSON_RECONSTRUCTION_EXACT; ORIGINAL_LOCAL_BYTES_NOT_READ",
+      "source_refs": [],
+      "method": "CJ-DOCKER-LAYERED-1.0",
+      "version": "1.1-L3-P1E-R1",
+      "reviewed_main_commit": "4ebdda461cd15930499596226ef5b7c3d44726b2"
     }
   },
   "network_baseline": {
@@ -5843,6 +5855,13 @@
       "version": "1.69 draft",
       "change": "P1-E R1 actual Windows BLOCKED, 0/319 executed, CJ-LL-038 proposed OPEN; 3 failure evidence refs; root cause pending.",
       "prior_registry_blob": "6fc86db258d9ed94b9506f913d6a27837971cfc6",
+      "prior_main_commit": "4ebdda461cd15930499596226ef5b7c3d44726b2"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.69 draft",
+      "change": "Confirm CJ-LL-038 root cause, add child evidence reference, preserve all existing records; R2 proposed only.",
+      "prior_registry_blob": "01b929f1d8869e6a6ea1e98d0d358a6c7679adb4",
       "prior_main_commit": "4ebdda461cd15930499596226ef5b7c3d44726b2"
     }
   ],
@@ -7495,22 +7514,34 @@
         "evidence_keys": [
           "CJ_DOCKER_COLLECTOR_V11_L3_P1E_R1_WINDOWS_BLOCKED_REPORT",
           "CJ_DOCKER_COLLECTOR_V11_L3_P1E_R1_WINDOWS_BLOCKED_SYNC_STDOUT",
-          "CJ_DOCKER_COLLECTOR_V11_L3_P1E_R1_WINDOWS_BLOCKED_SYNC_STDERR"
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1E_R1_WINDOWS_BLOCKED_SYNC_STDERR",
+          "CJ_DOCKER_COLLECTOR_V11_L3_P1E_R1_WINDOWS_BLOCKED_CHILD_REPORT"
         ],
         "outer_report_hash": "INDEPENDENT_RECONSTRUCTION_EXACT",
         "source_package_pins_matched": 21,
         "sync_exit": 1,
         "outer_error": "SYNC_FAILED",
         "outer_local_sync": "NOT_EXECUTED",
-        "child_actual_git_state": "UNKNOWN_PENDING_CHILD_REPORT",
+        "child_actual_git_state": "PASS_SCOPED_AT_RECORDED_OBSERVATION",
         "tests_executed": 0,
         "tests_expected": 319,
-        "root_cause": "UNKNOWN_PENDING_CHILD_REPORT",
-        "ll": "CJ-LL-038 OPEN_PROPOSED",
+        "root_cause": "CONFIRMED_GLOBAL_BUILDER_REPLACEMENT_MUTATED_HISTORICAL_OBJECT",
+        "ll": "CJ-LL-038 OPEN_ROOT_CAUSE_CONFIRMED_PROPOSED",
         "retest": "NOT_EXECUTED",
         "runtime": "NOT_EXECUTED",
         "baseline_approved": false,
-        "release": "V1_NO_GO"
+        "release": "V1_NO_GO",
+        "child_run_id": "20261204_085322_96e260c0",
+        "child_report_hash": "INDEPENDENT_RECONSTRUCTION_EXACT",
+        "child_status": "BLOCKED",
+        "child_error": "REGISTRY_OBJECT_MISMATCH",
+        "git_calls_exit0": 44,
+        "governance_pass": 10,
+        "registry_contract_rows_validated_reported": 0,
+        "mismatch_key": "CJ_DOCKER_COLLECTOR_V11_L3_P1D_R1_WINDOWS_SYNC_REPORT",
+        "wrong_object": "Testing/Runs/CJ_V11_L3_P1E_PR24_SYNC_R1_20261203_224457_91ba421b/RESULTS.json",
+        "correct_object": "Testing/Runs/CJ_V11_L3_P1D_PR23_SYNC_R1_20261203_224457_91ba421b/RESULTS.json",
+        "r2": "PROPOSED_NOT_EXECUTED_PENDING_FAILURE_REGISTRATION"
       }
     }
   }
