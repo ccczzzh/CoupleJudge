@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.74",
+  "version": "1.75",
   "updated": "2026-12-04",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -32,13 +32,13 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 131,
+      "FILE_SHA256": 139,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 88,
-      "SCRIPT_SHA256": 103,
-      "MANIFEST_SHA256": 69,
+      "REPORT_SHA256": 90,
+      "SCRIPT_SHA256": 109,
+      "MANIFEST_SHA256": 70,
       "TOOL_SHA256": 1,
-      "ARCHIVE_SHA256": 36,
+      "ARCHIVE_SHA256": 37,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 13,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 431,
-    "total_records": 513,
+    "file_sha256_count": 449,
+    "total_records": 531,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -84,9 +84,10 @@
       "2026-12-04 P1-F R2 checkpoint preparation: exact 31 reviewed source members plus index; local bare Git simulation 32/32 recovery, actual GitHub push/E drive recovery/Windows regression pending. No runtime pins changed.",
       "2026-12-04 checkpoint actual Windows PRECHECK BLOCKED TRACKED_DIRTY; one owner-reported full report hash (raw bytes not read); no checkpoint push or restore. Diagnosis pending; no runtime pin changes.",
       "2026-12-04 checkpoint tool R2 actual build exit0, regression exit1 after seven groups passed, CP04 native clean failed, four targeted groups not executed. Separate fixture diagnosis, not repair acceptance. Original temp fixture/per-step raw streams removed by test cleanup; stdout/stderr/source retained and two diagnostic fixtures preserved. 22 new refs, no runtime pins changed.",
-      "2026-12-04 R3 original-group harness 12/12 isolated retest, supplementary failure retention, 293 Git calls; environment startup anomaly CJ-LL-042 OPEN. Nine historical evidence refs, no runtime pins changed; formal governance adaptation, actual GitHub/E recovery and Windows acceptance pending."
+      "2026-12-04 R3 original-group harness 12/12 isolated retest, supplementary failure retention, 293 Git calls; environment startup anomaly CJ-LL-042 OPEN. Nine historical evidence refs, no runtime pins changed; formal governance adaptation, actual GitHub/E recovery and Windows acceptance pending.",
+      "2026-12-04 R3.6 adaptation build exit0, test exit1 final journal aggregation scope assertion after 25 group outputs PASS; read-only diagnostic 468 exact current call journals, 8 additional synthetic historic pairs. CJ-LL-043/044 OPEN; no runtime pins changed; actual remote checkpoint/E drive/Windows pending."
     ],
-    "distinct_64_hex_values_records_only": 416
+    "distinct_64_hex_values_records_only": 430
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -6405,6 +6406,204 @@
       "method": "CJ-STD-001-7.1-7.2-9-11",
       "version": "1.1-L3-P1F-R2-CHECKPOINT-HARNESS-R3",
       "reviewed_main_commit": "f041dedbeba52527bab112034e1391c0a48c186d"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "b37b3ab77b93c41f5fb7863229a53ca6db494b5e6a11dd8c8cf22603694c676b",
+      "object": "CJ_R3_6_BASELINE_ADAPTATION_FAILED_EVIDENCE.zip",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_CANDIDATE": {
+      "type": "SCRIPT_SHA256",
+      "value": "979c2f23504579157b868c242e82118912137f30f46513f60538c0bc53f4a817",
+      "object": "CJ_P1F_R2_CHECKPOINT_R3.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_TEST": {
+      "type": "SCRIPT_SHA256",
+      "value": "72967d8fdf53d137e3b7ceefcdeeda97b3346d7b2961c1846c6cb4374b880095",
+      "object": "test_checkpoint_r3_6.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_BUILD": {
+      "type": "SCRIPT_SHA256",
+      "value": "d1eac230a7e524731404b414246920dd43980262c97c9b56c76fb95fc9e654d8",
+      "object": "build_checkpoint_r3.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_TEST_BUILDER": {
+      "type": "SCRIPT_SHA256",
+      "value": "87c35d92b9554ecf7df44a1cae2a1d3c9359ed022f8ace33a0310567f56deeab",
+      "object": "build_regression_r3.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_PREFLIGHT": {
+      "type": "REPORT_SHA256",
+      "value": "fb13e2f5581818c87b2a9779e55f0743740575ccff0ea456bda124de4a5d03f6",
+      "object": "PREFLIGHT.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "bad6b3ef87d03a505253189fbd687fd891a10954aa5d87d7326657ad00e7b2e7",
+      "object": "FINAL_REPORT.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "69a08985a182a89e1b67c2f83635c864c2c7ed896e6175dfa31931b94c421aa2",
+      "object": "SHA256_MANIFEST.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_TEST_STDOUT": {
+      "type": "FILE_SHA256",
+      "value": "a7c49fe88c1658c13d87565354a9874d0be6708b5029bbea03f396a4951765bf",
+      "object": "TEST.stdout",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_TEST_STDERR": {
+      "type": "FILE_SHA256",
+      "value": "5af3855da5387535bb1e0f38f37eedb5131c30c2fd6d3df655a278e3cf5db90c",
+      "object": "TEST.stderr",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_TEST_EXIT": {
+      "type": "FILE_SHA256",
+      "value": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "object": "TEST.exit",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_JOURNAL_DIAG_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "5f987e5f02ca6c14c291c4c84c630bdca0228b7eb4325654b90972b1cba2ed4a",
+      "object": "diagnose_journal_scope.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_JOURNAL_DIAG_STDOUT": {
+      "type": "FILE_SHA256",
+      "value": "b571dbcbf66d04e2db598dd11ada88e4d2e8633d07822c431905f6d1c1690b77",
+      "object": "JOURNAL_DIAG.stdout",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_JOURNAL_DIAG_STDERR": {
+      "type": "FILE_SHA256",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "JOURNAL_DIAG.stderr",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_JOURNAL_DIAG_EXIT": {
+      "type": "FILE_SHA256",
+      "value": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "object": "JOURNAL_DIAG.exit",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_INTERPRETER_DIAG_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "5b47a48d21f247d8cc80dc5eeab4704cb207d23d6cd33b09379cdad141054f82",
+      "object": "diagnose_interpreter.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_INTERPRETER_DIAG_STDOUT": {
+      "type": "FILE_SHA256",
+      "value": "a60e0f24e8b253d0d1c38b2379ffdb1458983b8f26d7839893dba6022115c6fe",
+      "object": "DIAGNOSTIC.stdout",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
+    },
+    "CJ_DOCKER_COLLECTOR_V11_L3_P1F_R2_CHECKPOINT_R3_6_FAILED_INTERPRETER_DIAG_STDERR": {
+      "type": "FILE_SHA256",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "DIAGNOSTIC.stderr",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_ACTUAL_ISOLATED_BUILD_AND_FAILED_TEST; DIAGNOSTIC_SCOPE_ONLY; NOT_ACCEPTED_OR_OPERATIONAL_PIN",
+      "source_refs": [],
+      "method": "CJ-STD-001-7.1-7.2-9-11",
+      "version": "1.1-L3-P1F-R2-CHECKPOINT-R3-6",
+      "reviewed_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
     }
   },
   "network_baseline": {
@@ -7151,6 +7350,13 @@
       "change": "R3 isolated original-group retest and CJ-LL-042 environment error; 9 new historical evidence refs, all 504 prior records preserved; no operational promotion.",
       "prior_registry_blob": "a75707389cf1db27a9d5621e3bfb3943c2126269",
       "prior_main_commit": "f041dedbeba52527bab112034e1391c0a48c186d"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.75",
+      "change": "R3.6 failed journal aggregate; CJ-LL-043/044 OPEN and CJ-LL-042 scoped diagnostic; 18 new historical evidence refs; 513 prior records immutable; no operational promotion.",
+      "prior_registry_blob": "4f3f7618c5bb022a7f310f1f738049b17cab30d5",
+      "prior_main_commit": "c7c82b68738603418d7e1f762d3e417c2ca72b2b"
     }
   ],
   "diagnostic_image_inventory": {
