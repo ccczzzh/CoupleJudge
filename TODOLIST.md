@@ -1,5 +1,9 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
+## 2026-12-05 EOD — B5.3 F06/R3.3 continuation (documentation candidate)
+
+- PR70 merged and read back; historical governance review traceability recorded in [PR70 comment](https://github.com/ccczzzh/CoupleJudge/pull/70#issuecomment-7447290637), accepted as historical evidence per Owner-provided Codex summary, not new independent signoff. R3.3 design/isolated implementation/synthetic tests authorized; Windows-local conflict check and CLAIM_GATE incomplete. First task 2026-12-06: complete remaining scoped local path/claim checks and proceed to isolated R3.3 candidate only if gates pass. See [EOD handover](docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md). R3.3 NOT_GENERATED, tests 18 NOT_EXECUTED; F06 FAIL, F05/F02 BLOCKED, FULL_INTEGRATION BLOCKED, R1.2 PAUSED, V1_NO_GO. DAILY_CLOSEOUT INCOMPLETE; SHUTDOWN_AUTHORIZATION NOT_ESTABLISHED. No new operational authorization.
+
 ## 2026-12-05 R1.2 F1 — SOURCE-ONLY CHECKPOINT PASS_SCOPED / FINAL DOCUMENTATION CANDIDATE
 
 - Current source-asset protection result supersedes earlier pending checkpoint descriptions below, which remain historical. PR58 merged at `9ed749cd5271e22b6891558b33aff3cbbd5b5773`, canonical readback5/5, LL3.78. Owner Windows checkpoint run `CJ_R12_F1_CHECKPOINT_20261204_R2B_PR58_5e4c82cb7473456abb5b6e013df21e44`: source hash/native Parser/Git metadata PASS, push true, remote head verified true, isolated restore25/25, COMPLETE_SCOPED, PASS_SCOPED_SOURCE_BYTES, child exit0. Owner report SHA256 `7d99087201e845fa3d1d2d3dd2c5a9beb26dfd94e7c39b228196090087f9dc64`; raw local report and restored bytes not independently inspected.

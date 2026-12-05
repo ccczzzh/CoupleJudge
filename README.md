@@ -210,3 +210,6 @@ These entry points require the AI to read the current [main TODO](./TODOLIST.md)
 **Important limitation:** repository instruction files improve automatic discovery but cannot force every third-party AI product or custom agent to load them. If an AI tool does not automatically read repository instructions, explicitly ask it to read the root AGENTS.md and all mandatory linked documents before it inspects, edits, runs or deploys anything.
 
 For work across multiple ChatGPT accounts and devices, follow the [Multi-Account AI Collaboration Policy](./docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md). ChatGPT accounts do not automatically share chat history or memory; GitHub is the canonical shared project workspace. Use separate task branches and Pull Requests to prevent concurrent edits from overwriting one another.
+
+
+**2026-12-05 EOD coordination:** [Daily Handover](./docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) — R3.3 Windows-local preflight/claim pending; no release or shutdown authorization. Follow latest approved main and TODO; historical snapshots remain unchanged.
