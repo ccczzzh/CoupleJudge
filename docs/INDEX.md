@@ -49,7 +49,15 @@
 | [Windows + Docker Daily Operating Procedure](standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md) | Windows 日常开机、Docker 检查、开发期间边界、关机/重启前停止条件及重启后核验 |
 | [Multi-Account AI Collaboration Policy](standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) | 多 ChatGPT 账号跨设备协作、共享项目基线、分支隔离、PR 审查及交接 |
 
-## 5. 历史和专题资料
+## 5. 管理与 AI 工作区治理
+
+| 文档 | 用途 |
+|---|---|
+| [Workspace and File Governance Standard](standards/CJ_WORKSPACE_AND_FILE_GOVERNANCE.md) | 多 AI、多账号、同一账号多对话/工作区的身份、任务交接、文件主写入者和冲突治理规则 |
+| [CJ Workspace Registry](management/CJ_WORKSPACE_REGISTRY.json) | AI 贡献者、账号标签、活跃工作区和文件分配的轻量注册表；不存储凭据或聊天正文 |
+| [Multi-Account AI Collaboration Policy](standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) | 账号角色、权限边界、跨账号 Git 工作流和 Owner 最终审批 |
+
+## 6. 历史和专题资料
 
 | 目录 | 用途 |
 |---|---|
@@ -57,7 +65,7 @@
 | [Ideas](ideas/) | 尚未承诺进入发行版本的产品想法 |
 | [SS](ss/) | 范围冻结、安全、隐私及专项说明 |
 
-## 6. 文档优先级与冲突处理
+## 7. 文档优先级与冲突处理
 
 当文档内容不一致时，按以下原则判断：
 
@@ -72,4 +80,4 @@
 
 ---
 
-**Last updated:** 2026-12-02 (Europe/London)
+**Last updated:** 2026-12-05 (Europe/London)
