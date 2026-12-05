@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.91",
+  "version": "1.92",
   "updated": "2026-12-05",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -32,12 +32,12 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 163,
+      "FILE_SHA256": 164,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 129,
-      "SCRIPT_SHA256": 165,
+      "REPORT_SHA256": 130,
+      "SCRIPT_SHA256": 166,
       "MANIFEST_SHA256": 87,
-      "TOOL_SHA256": 5,
+      "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 53,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 605,
-    "total_records": 691,
+    "file_sha256_count": 611,
+    "total_records": 697,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -101,9 +101,10 @@
       "2026-12-04 R2-A1 R3 actual Windows scoped synchronization: 11 historical references, five independently hashed uploaded original files and six exact size/SHA256 CRLF reconstructions from owner collection. All 663 prior record objects unchanged; legacy scanned-document aggregate retained. Actual launcher 19/19, Git54 recorded calls plus separate version probe, governance10/10, allowlist metadata16/16, sync child exit0; raw streams/per-call outputs not independently read, outer interactive exit NOT_MEASURED. CJ-LL-054/055 scoped resolution only. No operational pin or release gate change.",
       "2026-12-05 B5.3 R3: two historical evidence references and two proposed scoped expected executable identities. Exact uploaded report and delivered source independently rehashed; local executable and raw stream bytes not independently inspected. Expected identities require explicit owner adoption and current recheck; no product, integration or release acceptance.",
       "2026-12-05 B5.3 R3.1: two historical source/report references; exact original bytes rehashed, actual owner Windows wrapper positive/negative PASS_SCOPED, overall preflight BLOCKED at local state; remote doc-only ancestry and CRLF projection verified, local sync/remaining inventory not executed. No operational pin changes.",
-      "2026-12-05 B5.3 integration R1: nine historical source/report/archive/stream references independently rehashed, one system Python interpreter owner-observed unapproved hash. Prior successful doc-only sync/preflight reused; 97 recorded Git calls and 24 target identities PASS, two loader errors, no actual business tests or Taro build. No operational pin changes. Existing project venv interpreter identity and five dist-info versions subsequently owner-observed, not approved or runtime-validated."
+      "2026-12-05 B5.3 integration R1: nine historical source/report/archive/stream references independently rehashed, one system Python interpreter owner-observed unapproved hash. Prior successful doc-only sync/preflight reused; 97 recorded Git calls and 24 target identities PASS, two loader errors, no actual business tests or Taro build. No operational pin changes. Existing project venv interpreter identity and five dist-info versions subsequently owner-observed, not approved or runtime-validated.",
+      "2026-12-05 B5.3 resume R1: exact two historical source/report references rehashed, four base-runtime/cfg references owner-observed unapproved. Incorrect historical system-Python binding confirmed; 15 recorded Git calls exit0, zero Python calls, no backend/Taro tests. Preserve all prior evidence and owner scoped launcher adoption; no operational pin changes."
     ],
-    "distinct_64_hex_values_records_only": 571
+    "distinct_64_hex_values_records_only": 577
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -8685,6 +8686,111 @@
       ],
       "reviewed_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
       "date": "2026-12-05"
+    },
+    "CJ_B53_INTEGRATION_RESUME_R1_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_FILE_BYTES_SHA256_AND_SIZE_REHASHED; HISTORICAL_SCOPE_ONLY",
+      "object": "Testing/Scripts/CJ_B53_INTEGRATION_RESUME_R1.ps1",
+      "value": "1fe96c3bd5bb73e322333c0bdb246f157c1d4b4abc41b803723c4bf5de2e6b20",
+      "size": 25593,
+      "run_id": "CJ_B53_INTEGRATION_RESUME_20261205_185913_cdbaf4c1f9df42c3a4299cb8d99a51a5",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-069 — B5.3 resume incorrect historical base runtime binding (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "a389bd9f8dda1c9eec2207bf9ad63ce4f574a652"
+    },
+    "CJ_B53_INTEGRATION_RESUME_R1_BLOCKED_REPORT": {
+      "type": "REPORT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_FILE_BYTES_SHA256_AND_SIZE_REHASHED; HISTORICAL_SCOPE_ONLY",
+      "object": "Testing/Runs/CJ_B53_INTEGRATION_RESUME_20261205_185913_cdbaf4c1f9df42c3a4299cb8d99a51a5/FINAL_REPORT.json",
+      "value": "f4f53daf4996316e038aa12eb1723b216509f940f209035510ccbf41247e43b4",
+      "size": 12301,
+      "run_id": "CJ_B53_INTEGRATION_RESUME_20261205_185913_cdbaf4c1f9df42c3a4299cb8d99a51a5",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-069 — B5.3 resume incorrect historical base runtime binding (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "a389bd9f8dda1c9eec2207bf9ad63ce4f574a652"
+    },
+    "CJ_B53_PROJECT_VENV_CFG_CANDIDATE": {
+      "type": "FILE_SHA256",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED_READ_ONLY_FILE_SHA256_AND_CONFIGURATION_OR_FILE_VERSION; RAW_BYTES_NOT_INDEPENDENTLY_READ; NO_RUNTIME_OR_IMPORT_VALIDATION",
+      "object": ".venv/pyvenv.cfg",
+      "value": "97c01973f045303c8e0a51f494262e840f2acd6d9171fc575ba8407e83b480e8",
+      "date": "2026-12-05",
+      "scope": "B5.3 existing project venv base runtime identity only; independent review, explicit owner adoption of exact observations, canonical merge/readback and fresh identity/isolation/dependency checks required before dependent normal tests; no system PATH fallback",
+      "observed_config": {
+        "home": "D:/Python 3",
+        "version": "3.13.15",
+        "executable": "D:/Python 3/python.exe",
+        "include-system-site-packages": false
+      },
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-069 — B5.3 resume incorrect historical base runtime binding (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "a389bd9f8dda1c9eec2207bf9ad63ce4f574a652"
+    },
+    "CJ_B53_PROJECT_VENV_BASE_EXE_CANDIDATE": {
+      "type": "TOOL_SHA256",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED_READ_ONLY_FILE_SHA256_AND_CONFIGURATION_OR_FILE_VERSION; RAW_BYTES_NOT_INDEPENDENTLY_READ; NO_RUNTIME_OR_IMPORT_VALIDATION",
+      "object": "D:/Python 3/python.exe",
+      "value": "85b71d8c6ec1905935f74be0c9869aae198d00e98f39df699ec66f9c5a84cecd",
+      "date": "2026-12-05",
+      "scope": "B5.3 existing project venv base runtime identity only; independent review, explicit owner adoption of exact observations, canonical merge/readback and fresh identity/isolation/dependency checks required before dependent normal tests; no system PATH fallback",
+      "observed_file_version": "3.13.15",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-069 — B5.3 resume incorrect historical base runtime binding (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "a389bd9f8dda1c9eec2207bf9ad63ce4f574a652"
+    },
+    "CJ_B53_PROJECT_VENV_BASE_STABLE_DLL_CANDIDATE": {
+      "type": "TOOL_SHA256",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED_READ_ONLY_FILE_SHA256_AND_CONFIGURATION_OR_FILE_VERSION; RAW_BYTES_NOT_INDEPENDENTLY_READ; NO_RUNTIME_OR_IMPORT_VALIDATION",
+      "object": "D:/Python 3/python3.dll",
+      "value": "76e7fd69a01081726308317d6e502721c2ba6792b48880dc1ef649c755788db7",
+      "date": "2026-12-05",
+      "scope": "B5.3 existing project venv base runtime identity only; independent review, explicit owner adoption of exact observations, canonical merge/readback and fresh identity/isolation/dependency checks required before dependent normal tests; no system PATH fallback",
+      "observed_file_version": "3.13.15",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-069 — B5.3 resume incorrect historical base runtime binding (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "a389bd9f8dda1c9eec2207bf9ad63ce4f574a652"
+    },
+    "CJ_B53_PROJECT_VENV_BASE_VERSION_DLL_CANDIDATE": {
+      "type": "TOOL_SHA256",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED_READ_ONLY_FILE_SHA256_AND_CONFIGURATION_OR_FILE_VERSION; RAW_BYTES_NOT_INDEPENDENTLY_READ; NO_RUNTIME_OR_IMPORT_VALIDATION",
+      "object": "D:/Python 3/python313.dll",
+      "value": "e820bf024efd2b56bb2b82791e6b6ddc7303f070f8e72cba7637482a8a906238",
+      "date": "2026-12-05",
+      "scope": "B5.3 existing project venv base runtime identity only; independent review, explicit owner adoption of exact observations, canonical merge/readback and fresh identity/isolation/dependency checks required before dependent normal tests; no system PATH fallback",
+      "observed_file_version": "3.13.15",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-069 — B5.3 resume incorrect historical base runtime binding (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "a389bd9f8dda1c9eec2207bf9ad63ce4f574a652"
     }
   },
   "network_baseline": {
@@ -9543,6 +9649,13 @@
       "change": "CJ-LL-068 actual integration dependency loader failure and existing venv inventory; nine historical references and two observed unapproved Python identities. All 680 prior records unchanged.",
       "prior_registry_blob": "643bd44f9d34577529c8d34e9cb88fb22d3bc23d",
       "prior_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831"
+    },
+    {
+      "date": "2026-12-05",
+      "version": "1.92",
+      "change": "CJ-LL-069 actual resume wrong base-runtime binding; two historical references and four observed unapproved identities; all 691 prior records unchanged.",
+      "prior_registry_blob": "1800a93c69f30ba21c2127e9c344ce0cb29b4c37",
+      "prior_main_commit": "a389bd9f8dda1c9eec2207bf9ad63ce4f574a652"
     }
   ],
   "diagnostic_image_inventory": {
