@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.80  
+**Version:** 3.81  
 **Created / updated:** 2026-12-05 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1206,3 +1206,9 @@
 - Minimum correction after required canonical error registration: use structured GitHub tree entries with the two existing exact blobs and clean names, new child commit of the original checkpoint, verify exact two-path rename-only diff and both blob identities before non-force ref update, then read back remote paths and branch. No re-upload, force push, history deletion, source execution, F2, or main business merge. Preserve original failed commit; do not rerun defective script. Prevent recurrence by avoiding PowerShell text pipeline for Git tree input; enforce exact tree verification before push. Original Windows script retest NOT_EXECUTED; correction PENDING. Existing CJ-LL-065 OPEN/DIAGNOSED and all other technical statuses unchanged.
 
 - Version history: 3.80 (2026-12-05), append CJ-LL-065 recurrence only; preserve all prior records, Registry1.88/674, and release restrictions. Canonical publication pending applicable review and owner merge/readback.
+
+#### CJ-LL-065 — 2026-12-05 checkpoint filename correction evidence
+
+- Owner merged PR60 at `64f2c6dabc2cf40fcfddeead2753e344357e460f`; canonical LL3.80 blob `894f2291e41480643374a7d06e9d60aee597e654` read back. Owner screenshot shows merge and comment; independent-review evidence not established by that screenshot. Actual correction used structured GitHub tree `cfce8261196bb440f546748d02d959fc1b534b56` with two clean filenames and existing original blobs, no PowerShell text pipeline. New child commit `b26e88697a30c97fa1c36ada8af332e5d54a9f3d`, parent `3b6a1b2b0a6e989ef0c5c4f39ac77a8f3ba6b920`. Pre-update compare: exactly two renames from CR-suffixed paths, zero additions/deletions of source lines, both clean-path blobs matched. Non-force checkpoint ref update succeeded; remote head and both clean-path blobs read back 2/2 MATCH, main remained at PR60 merge commit. Original failure remains reachable as parent.
+- LL_RETEST=PASS_SCOPED_REMOTE_CHECKPOINT_PATH_AND_BLOB for this recurrence only. Original Windows script not rerun, independent local restoration and SHA256 rehash not executed; earlier CJ-LL-065 Windows R3 failure remains OPEN/DIAGNOSED. No new business development, source execution, F2, release change, deletion of history or main business merge. Prevent recurrence by using structured Git tree entries and checking exact filenames/blob identities before ref update; do not reuse unsafe mktree text transport.
+- Version history: 3.81 (2026-12-05), append actual scoped correction evidence to CJ-LL-065, preserving prior failures and unrelated technical gates. Canonical publication pending applicable review and owner merge/readback.
