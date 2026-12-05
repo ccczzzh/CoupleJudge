@@ -103,6 +103,7 @@ Start at [docs/INDEX.md](docs/INDEX.md). Key canonical sources:
 
 - [Main TODO](TODOLIST.md)
 - [Latest Daily Handover directory](docs/) — select the newest committed dated handover.
+- [2026-12-05 EOD handover](docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) — R3.3 continuation; verify approval and latest main before use.
 - [Lessons Learned](docs/LESSONS_LEARNED.md)
 - [Baseline Registry](docs/BASELINE_REGISTRY.json)
 - [CJ-STD-001 Development File Storage Standard](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)
