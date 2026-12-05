@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.79  
+**Version:** 3.80  
 **Created / updated:** 2026-12-05 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1198,3 +1198,11 @@
 - LL_RETEST=PASS_SCOPED_INVENTORY_CONTENT_ONLY; original console formatting repair/retest NOT_EXECUTED. Keep OPEN/PARTIALLY_DIAGNOSED, nonblocking for completed source-only checkpoint. If this summary code is needed again, use explicit classification-key projection and test nonempty categories/count reconciliation before reuse; no new development or rerun now.
 
 - Version history: 3.79 (2026-12-05), append actual CJ-LL-054/063 checkpoint retest and CJ-LL-066 display anomaly; preserve all previous records and Registry1.88/674. Candidate pending independent exact-HEAD review, owner merge and canonical readback. F2 NOT_STARTED; DAILY_CLOSEOUT INCOMPLETE; RELEASE_GATE V1_NO_GO; SHUTDOWN_AUTHORIZATION NOT_ESTABLISHED.
+
+#### CJ-LL-065 — 2026-12-05 two-script source synchronization recurrence
+
+- Owner actual PowerShell synchronization: both approved source SHA256 and Git blob checks passed; push created `checkpoint/2026-12-05-sync-two-scripts` at `3b6a1b2b0a6e989ef0c5c4f39ac77a8f3ba6b920`; remote fetch succeeded. Final `Compare-Object` tree guard threw `Remote file verification failed.` Original failure and remote commit preserved. Numeric process exit not supplied. Main remained `e43a0f106d8a0ca282ee55872ee69e91b95c6cac` in owner diagnostic.
+- Owner read-only `git -c core.quotePath=true ls-tree -r` returned exactly two file names with trailing escaped CR (`CJ_20261204_R2B_Preflight_PR58.ps1` and `CJ_R3_9_Evidence_Recovery_R1.ps1` each followed by CR), with expected blobs `c1cd0c1d117595bd8adc39e98d7621992d5be71b` and `70fa54b719f3fea8c2ca8386949363fda21dfd87`. Independent GitHub commit metadata confirmed both CR-suffixed paths; expected clean paths returned 404. Branch head verified. This is a recurrence of PowerShell text-pipeline CR contamination of `git mktree` paths, not a confirmed source-body change or GitHub outage. Remote normal-path recovery not yet passed.
+- Minimum correction after required canonical error registration: use structured GitHub tree entries with the two existing exact blobs and clean names, new child commit of the original checkpoint, verify exact two-path rename-only diff and both blob identities before non-force ref update, then read back remote paths and branch. No re-upload, force push, history deletion, source execution, F2, or main business merge. Preserve original failed commit; do not rerun defective script. Prevent recurrence by avoiding PowerShell text pipeline for Git tree input; enforce exact tree verification before push. Original Windows script retest NOT_EXECUTED; correction PENDING. Existing CJ-LL-065 OPEN/DIAGNOSED and all other technical statuses unchanged.
+
+- Version history: 3.80 (2026-12-05), append CJ-LL-065 recurrence only; preserve all prior records, Registry1.88/674, and release restrictions. Canonical publication pending applicable review and owner merge/readback.
