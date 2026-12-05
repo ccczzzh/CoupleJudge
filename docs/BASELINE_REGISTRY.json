@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.90",
+  "version": "1.91",
   "updated": "2026-12-05",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -32,13 +32,13 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 161,
+      "FILE_SHA256": 163,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 127,
-      "SCRIPT_SHA256": 163,
+      "REPORT_SHA256": 129,
+      "SCRIPT_SHA256": 165,
       "MANIFEST_SHA256": 87,
-      "TOOL_SHA256": 3,
-      "ARCHIVE_SHA256": 50,
+      "TOOL_SHA256": 5,
+      "ARCHIVE_SHA256": 53,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 594,
-    "total_records": 680,
+    "file_sha256_count": 605,
+    "total_records": 691,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -100,9 +100,10 @@
       "2026-12-04 PR44 governance reconciliation: eight local evidence/source references after exact three-file verification. All655 prior records and runtime pins unchanged; separate retrospective review does not become pre-merge PR44 review. No R2 candidate test or operational acceptance.",
       "2026-12-04 R2-A1 R3 actual Windows scoped synchronization: 11 historical references, five independently hashed uploaded original files and six exact size/SHA256 CRLF reconstructions from owner collection. All 663 prior record objects unchanged; legacy scanned-document aggregate retained. Actual launcher 19/19, Git54 recorded calls plus separate version probe, governance10/10, allowlist metadata16/16, sync child exit0; raw streams/per-call outputs not independently read, outer interactive exit NOT_MEASURED. CJ-LL-054/055 scoped resolution only. No operational pin or release gate change.",
       "2026-12-05 B5.3 R3: two historical evidence references and two proposed scoped expected executable identities. Exact uploaded report and delivered source independently rehashed; local executable and raw stream bytes not independently inspected. Expected identities require explicit owner adoption and current recheck; no product, integration or release acceptance.",
-      "2026-12-05 B5.3 R3.1: two historical source/report references; exact original bytes rehashed, actual owner Windows wrapper positive/negative PASS_SCOPED, overall preflight BLOCKED at local state; remote doc-only ancestry and CRLF projection verified, local sync/remaining inventory not executed. No operational pin changes."
+      "2026-12-05 B5.3 R3.1: two historical source/report references; exact original bytes rehashed, actual owner Windows wrapper positive/negative PASS_SCOPED, overall preflight BLOCKED at local state; remote doc-only ancestry and CRLF projection verified, local sync/remaining inventory not executed. No operational pin changes.",
+      "2026-12-05 B5.3 integration R1: nine historical source/report/archive/stream references independently rehashed, one system Python interpreter owner-observed unapproved hash. Prior successful doc-only sync/preflight reused; 97 recorded Git calls and 24 target identities PASS, two loader errors, no actual business tests or Taro build. No operational pin changes. Existing project venv interpreter identity and five dist-info versions subsequently owner-observed, not approved or runtime-validated."
     ],
-    "distinct_64_hex_values_records_only": 560
+    "distinct_64_hex_values_records_only": 571
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -8501,6 +8502,189 @@
       ],
       "reviewed_main_commit": "e0b960d8a6da8c7394a64320bab2e5bdfcc33ab1",
       "run_id": "CJ_B53_PREFLIGHT_R31_20261205_173505_1e6a3329783f45d8840fc33dbb12e0e9"
+    },
+    "CJ_B53_R31_RESUME_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_FILE_BYTES_SHA256_AND_SIZE_REHASHED; HISTORICAL_SCOPE_ONLY",
+      "object": "Testing/Scripts/CJ_B53_WINDOWS_PREFLIGHT_R3_1_RESUME.ps1",
+      "size": 27544,
+      "value": "ee0fb211d623e7357605c95ba8b5176502fb76ace9addaee8c0406591c50ea29",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-068 — B5.3 isolated integration interpreter dependency missing (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+      "run_id": "CJ_B53_PREFLIGHT_R31_RESUME_20261205_180912_ff47d9c627dd46ee841d53554af50941"
+    },
+    "CJ_B53_R31_RESUME_REPORT": {
+      "type": "REPORT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_FILE_BYTES_SHA256_AND_SIZE_REHASHED; HISTORICAL_SCOPE_ONLY",
+      "object": "Testing/Runs/CJ_B53_PREFLIGHT_R31_RESUME_20261205_180912_ff47d9c627dd46ee841d53554af50941/FINAL_REPORT.json",
+      "size": 36504,
+      "value": "37e2839b1df5f94f7b1579ea8eb6e8ba34fc43971e2d4df7298365faa0fda2cc",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-068 — B5.3 isolated integration interpreter dependency missing (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+      "run_id": "CJ_B53_PREFLIGHT_R31_RESUME_20261205_180912_ff47d9c627dd46ee841d53554af50941"
+    },
+    "CJ_B53_INTEGRATION_R1_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_FILE_BYTES_SHA256_AND_SIZE_REHASHED; HISTORICAL_SCOPE_ONLY",
+      "object": "CJ_B53_INTEGRATION_R1_20261205.zip",
+      "size": 29650,
+      "value": "b24c7ba556072ef757bd52bf856750979dec87ba2849c7ea50dbc45912a22540",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-068 — B5.3 isolated integration interpreter dependency missing (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+      "run_id": "CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e"
+    },
+    "CJ_B53_EDIT_GUARDS_R1_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_FILE_BYTES_SHA256_AND_SIZE_REHASHED; HISTORICAL_SCOPE_ONLY",
+      "object": "CJ_B53_EDIT_GUARDS_R1_20261205.zip",
+      "size": 185791,
+      "value": "c93dd9a72c462cfc6dc6e4b4cbbf80608af10dd1e60f4601585ea70f0a99fa83",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-068 — B5.3 isolated integration interpreter dependency missing (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+      "run_id": "CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e"
+    },
+    "CJ_B53_HISTORICAL_TEST_ADAPT_R1_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_FILE_BYTES_SHA256_AND_SIZE_REHASHED; HISTORICAL_SCOPE_ONLY",
+      "object": "CJ_B53_HISTORICAL_TEST_ADAPT_R1_20261205.zip",
+      "size": 21766,
+      "value": "f9d7b78f0bacc609e59844db092612e9bc3592dea18777ca56a71abbe15ac37c",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-068 — B5.3 isolated integration interpreter dependency missing (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+      "run_id": "CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e"
+    },
+    "CJ_B53_INTEGRATION_EXECUTE_R1_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_FILE_BYTES_SHA256_AND_SIZE_REHASHED; HISTORICAL_SCOPE_ONLY",
+      "object": "Testing/Scripts/CJ_B53_INTEGRATION_EXECUTE_R1.ps1",
+      "size": 121255,
+      "value": "ebc94918f13a80529d1731d321b167e36b251320bef3199ebc292ca49143ab25",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-068 — B5.3 isolated integration interpreter dependency missing (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+      "run_id": "CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e"
+    },
+    "CJ_B53_INTEGRATION_EXECUTE_R1_FAILED_REPORT": {
+      "type": "REPORT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_FILE_BYTES_SHA256_AND_SIZE_REHASHED; HISTORICAL_SCOPE_ONLY",
+      "object": "Testing/Runs/CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e/FINAL_REPORT.json",
+      "size": 72856,
+      "value": "c143ba5838c013e17168e011d9776ed8742666627448f420db012110ab1c4e96",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-068 — B5.3 isolated integration interpreter dependency missing (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+      "run_id": "CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e"
+    },
+    "CJ_B53_INTEGRATION_R1_BACKEND_STDOUT": {
+      "type": "FILE_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_FILE_BYTES_SHA256_AND_SIZE_REHASHED; HISTORICAL_SCOPE_ONLY",
+      "object": "Testing/Runs/CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e/backend-reviewed.stdout",
+      "size": 64,
+      "value": "0e47e5c282eead14c75f866dfc4a0cfd3a08dff07b947e77c1e52721d768448b",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-068 — B5.3 isolated integration interpreter dependency missing (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+      "run_id": "CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e"
+    },
+    "CJ_B53_INTEGRATION_R1_BACKEND_STDERR": {
+      "type": "FILE_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_FILE_BYTES_SHA256_AND_SIZE_REHASHED; HISTORICAL_SCOPE_ONLY",
+      "object": "Testing/Runs/CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e/backend-reviewed.stderr",
+      "size": 1844,
+      "value": "df6f6877dd1c021a7bd6f19df5b39b0bb7e988d1b4a7ee239c1422a231707e79",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-068 — B5.3 isolated integration interpreter dependency missing (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+      "run_id": "CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e"
+    },
+    "CJ_B53_R1_SYSTEM_PYTHON_OBSERVED": {
+      "type": "TOOL_SHA256",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED_FILE_HASH_VERSION_3_11_9_FROM_EXACT_HASH_VERIFIED_FAILURE_REPORT; EXECUTABLE_BYTES_NOT_INDEPENDENTLY_READ; NOT_APPROVED_FOR_RETRY",
+      "object": "%LOCALAPPDATA%/Programs/Python/Python311/python.exe",
+      "value": "5f7b89a612c9b8af1d6456cdfcd1dbe5ca630849e79aebced9bee9a6694952ec",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-068 — B5.3 isolated integration interpreter dependency missing (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+      "run_id": "CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e"
+    },
+    "CJ_B53_PROJECT_VENV_PYTHON_CANDIDATE": {
+      "type": "TOOL_SHA256",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED_READ_ONLY_FILE_HASH_AND_DIST_INFO_DIRECTORY_INVENTORY; DIRECT_DECLARED_VERSION_RANGES_MATCH_REQUIREMENTS; NO_INTERPRETER_EXECUTION_OR_IMPORT_VALIDATION; EXECUTABLE_BYTES_NOT_INDEPENDENTLY_READ",
+      "object": ".venv/Scripts/python.exe",
+      "value": "72b29481593c5da37c99248c82777fbfb56217ea7809b771bc760d0a9ecb179b",
+      "scope": "B5.3 isolated synthetic SQLite backend test candidate only; explicit owner adoption after independent review and canonical merge/readback; recheck actual path/hash, pyvenv.cfg and base runtime identity, isolated imports, dependency consistency and no production DB environment before tests; no system PATH fallback",
+      "observed_dist_info_versions": {
+        "SQLAlchemy": "2.1.4",
+        "fastapi": "0.143.1",
+        "uvicorn": "0.54.0",
+        "httpx": "0.28.1",
+        "alembic": "1.20.0"
+      },
+      "requirements_blob": "92f1f57f6ecf7a0d0ce5208ebd255a4dc1946ddf",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-068 — B5.3 isolated integration interpreter dependency missing (OPEN / DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+      "date": "2026-12-05"
     }
   },
   "network_baseline": {
@@ -9352,6 +9536,13 @@
       "change": "CJ-LL-067 R3.1 actual scoped wrapper retest and local baseline protective stop; two historical refs; all 678 prior records unchanged.",
       "prior_registry_blob": "32b5ac9c2f22de9ea6bc5705368cc2084e2a92af",
       "prior_main_commit": "e0b960d8a6da8c7394a64320bab2e5bdfcc33ab1"
+    },
+    {
+      "date": "2026-12-05",
+      "version": "1.91",
+      "change": "CJ-LL-068 actual integration dependency loader failure and existing venv inventory; nine historical references and two observed unapproved Python identities. All 680 prior records unchanged.",
+      "prior_registry_blob": "643bd44f9d34577529c8d34e9cb88fb22d3bc23d",
+      "prior_main_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831"
     }
   ],
   "diagnostic_image_inventory": {
