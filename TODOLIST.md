@@ -949,6 +949,8 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](archive/ha
 
 ### P0 — B5.3 隐私传输、锁资源、弱网与写入幂等
 
+- 2026-12-05 integration resume：R2 owner 实测15项直接 SQLite PASS_SCOPED，依赖/进程 exit0；原始 source/report 已回算精确 SHA，复用既有候选与24路径、预检、补丁证据，不重复执行。R3 原始38922 bytes SHA256 `446e0246e81b35923a27a4d4fcd3a4830bd7875897648bf2bfd68f364838dea2`，静态审查3 PASS/2 FAIL/3 BLOCKED（owner 转述），未获正式独立签核，禁止执行。F01–F06登记候选 CJ-LL-070/058/071/072/073；LL3.87 / Registry1.93/700 待独立审查、owner合并及main回读。R3.1 NOT_GENERATED；先正式对账，再最小修正并独立审查/Windows实测；Supervisor正向HTTP、完整后端、Taro仍未验收。FULL_INTEGRATION=BLOCKED，R1.2=PAUSED，V1_NO_GO。无真实DB、Docker、F盘、正式源码或发布操作。
+
 - [ ] 统一 F02/G01 锁顺序、事务、授权、ASGI 响应生命周期与 supervisor；以最终精确候选审查 12 私密 GET、9 私密写（以原 TODO 计数为基线，最终路由矩阵需核对），覆盖 pause/unlink/rebind、旧 ID、私人反馈、不同会话/关系的竞态。
 - [ ] 真传输层断连、慢客户端/发送超时、非合作取消、ASGI 等锁取消、worker/连接池耗尽、反向代理/TLS、操作系统退出和 supervisor 故障；验证取消任务与锁清理、无迟到私密响应、无事件循环阻塞；确定单 worker 容量及是否支持多 worker。不能声称网络字节送达和事务提交具有原子性。
 - [ ] 原 18766 双 POST/ACK 丢失：真实弱网、断网/重连、重复点击、请求落库但响应丢失、重复 payload/不同 payload key；覆盖创建决策/提案/建议/结果/确认/异议/修订/反馈/解绑等适用写路径。确保无重复状态或 Love Bank 计数，UI 正确恢复，明确幂等键持久化、重试与冲突规则。
