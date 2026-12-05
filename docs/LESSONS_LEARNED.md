@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.78  
+**Version:** 3.79  
 **Created / updated:** 2026-12-05 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -99,9 +99,10 @@
 | [CJ-LL-060](#cj-ll-060) | 2026-12-04 | Cross-version diagnostic quoting / relative path | RESOLVED_SCOPED |
 | [CJ-LL-061](#cj-ll-061) | 2026-12-04 | Closeout R1 PRECHECK / automatic-variable collision | OPEN / PARTIALLY_DIAGNOSED |
 | [CJ-LL-062](#cj-ll-062) | 2026-12-04 | R1.2 nested evidence semantics / invalid fixture | OPEN / DIAGNOSED (static) |
-| [CJ-LL-063](#cj-ll-063) | 2026-12-04 | Source checkpoint R1 Git file-version string mismatch | OPEN / DIAGNOSED |
+| [CJ-LL-063](#cj-ll-063) | 2026-12-04 | Source checkpoint R1 Git file-version string mismatch | RESOLVED_SCOPED (2026-12-05 actual checkpoint retest) |
 | [CJ-LL-064](#cj-ll-064) | 2026-12-04 | PR54 documentation review findings G54-B01-B04 | OPEN / DIAGNOSED |
 | [CJ-LL-065](#cj-ll-065) | 2026-12-04 | Governance R3 CRLF corruption of Git tree paths | OPEN / DIAGNOSED |
+| [CJ-LL-066](#cj-ll-066) | 2026-12-05 | Preflight blank inventory category console summary | OPEN / PARTIALLY_DIAGNOSED |
 
 ## 3. Detailed records / 详细记录
 
@@ -1181,3 +1182,19 @@
 - Version history: 3.77 (2026-12-04), append dated CJ-LL-033 recurrence and actual bounded recovery evidence for G54-B05; synchronize TODO, EOD handover and PR description. Preserve 3.74–3.76 history, CJ-LL-059–065 statuses and Registry1.88/674. Candidate only; independent review and canonical merge/readback PENDING.
 
 - Version history: 3.78 (2026-12-05), dated CJ-LL-054 wrong-host recurrence, actual owner environment correction and checkpoint rebind prerequisite; preserve all prior 3.77 records, Registry1.88/674, and technical restrictions. Candidate only, independent review and canonical merge/readback pending.
+
+
+#### CJ-LL-054 / CJ-LL-063 — 2026-12-05 actual F1 checkpoint scoped retest
+
+- PR58 merged at `9ed749cd5271e22b6891558b33aff3cbbd5b5773`, canonical readback5/5. Original launcher/Git metadata failures, previous source versions and evidence retained. Owner actual Windows preflight `CJ_20261204_R2B_PR58_PRECHECK_9e7004a115524e25bcfd727997e8349c` exit0, native Parser/source/post-unblock/input ZIP/Git identity/remote main MATCH; owner report SHA256 `0728786255043276d212b81ddadfea6ee460a6c609b0604e18fbbebce6657b7f`. Correct host used; no policy weakening or historical script rerun claimed.
+- Owner actual checkpoint `CJ_R12_F1_CHECKPOINT_20261204_R2B_PR58_5e4c82cb7473456abb5b6e013df21e44`: source SHA256 MATCH, native Parser PASS, GIT_VERSION_METADATA PASS, push true, remote head verified true, isolated restore25/25, COMPLETE_SCOPED / PASS_SCOPED_SOURCE_BYTES, exit0. Owner report SHA256 `7d99087201e845fa3d1d2d3dd2c5a9beb26dfd94e7c39b228196090087f9dc64`; raw local report/restored bytes not independently accessed. Independent remote branch/commit `checkpoint/2026-12-04-r12-f1-source-only-v1` / `22ccaf8f6035d6d022a67b7a87366382de14014e`, 25/25 Git blob IDs MATCH frozen source rows; no independent SHA256 rehash claimed. [Evidence handoff](https://github.com/ccczzzh/CoupleJudge/pull/58#issuecomment-7437318433).
+- LL_RETEST=PASS_SCOPED for CJ-LL-054 wrong-host recurrence and CJ-LL-063 corrected Git metadata/checkpoint path, not historical failed executable replay or general Windows acceptance. CJ-LL-063 RESOLVED_SCOPED on canonical merge/readback; prior OPEN heading retained as historical. No change to unrelated LL statuses. Preserve original failed runs and script fingerprints. F1 asset protection only, no runtime/business acceptance.
+
+<a id="cj-ll-066"></a>
+### CJ-LL-066 — Preflight blank inventory category console summary (OPEN / PARTIALLY_DIAGNOSED)
+
+- Owner actual preflight exit0 emitted `INVENTORY_CLASS_=11837`; saved inventory hash `d0fa9cb8604960355c627678ac07dec838649ea2284ac512623e603a5ac2d3a5`. Exact underlying formatting cause unconfirmed; possible ordered-dictionary property grouping mismatch, not established by reproduction. Original console/report retained; no claim of missing inventory fields or asset corruption.
+- Separate owner read-only verification of same saved inventory: hash MATCH, count11837, nonempty classifications11837, empty0; LOCAL_ONLY_OR_IGNORED_EXCLUDED8688, PINNED_INPUT_ZIP_LOCAL_ONLY1, PINNED_R2B_LOCAL_ONLY1, RELEVANT_DOWNLOAD_LOCAL_ONLY21, REPARSE_NOT_FOLLOWED_EXCLUDED1, UNTRACKED_EXCLUDED3125. Sum11837. No upload in this verification. Actual checkpoint subsequently passed as above; classification check is not independent privacy inspection. Private inventory and reports remain local.
+- LL_RETEST=PASS_SCOPED_INVENTORY_CONTENT_ONLY; original console formatting repair/retest NOT_EXECUTED. Keep OPEN/PARTIALLY_DIAGNOSED, nonblocking for completed source-only checkpoint. If this summary code is needed again, use explicit classification-key projection and test nonempty categories/count reconciliation before reuse; no new development or rerun now.
+
+- Version history: 3.79 (2026-12-05), append actual CJ-LL-054/063 checkpoint retest and CJ-LL-066 display anomaly; preserve all previous records and Registry1.88/674. Candidate pending independent exact-HEAD review, owner merge and canonical readback. F2 NOT_STARTED; DAILY_CLOSEOUT INCOMPLETE; RELEASE_GATE V1_NO_GO; SHUTDOWN_AUTHORIZATION NOT_ESTABLISHED.
