@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.82  
+**Version:** 3.83  
 **Created / updated:** 2026-12-05 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1221,3 +1221,10 @@
 
 
 - Version history: 3.82 (2026-12-05), append CJ-LL-044 recurrence and scoped delivery evidence only; preserve prior records and Registry1.88/674. Candidate pending independent review and owner merge/readback. Coordinate sequential reconciliation with open PR36; do not merge stale competing register revisions.
+
+### CJ-LL-067 — B5.3 R3 Git wrapper PowerShell pipeline output contamination (OPEN / DIAGNOSED)
+
+- 2026-12-05 owner actual saved R3 read-only diagnostic, run CJ_B53_PREFLIGHT_R3_20261205_170850_56ec472d58d641b6a60954a190bbb6c6, PowerShell 7.6.10 Core / RemoteSigned; exact R3 source a288d91efab9b9b254883e14495a5eb8393b553fa373474c369414ffef4d7323, 14258 bytes independently rehashed from delivered file; native Parser PASS and original R2 MATCH reported. Technical base f6ff398ae7d953fe2917eb1057907285df4fb15a; governance main 4dcacb0c5e37ea0d470b5b357a26a2c9448eb15f; LL3.82 / Registry1.88. Actual console exit1, stage GIT_IDENTITY_DIAGNOSTIC, error: Method invocation failed because [System.Threading.Tasks.VoidTaskResult] does not contain a method named 'Trim'. Uploaded original FINAL_REPORT.json 2229 bytes, SHA256 ae5b0d6ef8c3cb5a8fd0144444ba32d8e7af5bff7ea9bc3ec1770212a2ecaf95, independently rehashed exact. Report records one started Git --version call, exit0, no timeout, stdout29 bytes hash ee99ac837d332edd02242ee96dc88815573f74ae0c625bb5cde4f0f4adeaee20, stderr0 bytes hash e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855; raw streams not separately inspected. Subsequent repository/remote/dependency checks NOT_EXECUTED. No product mutation, push, DB, Docker, F-drive, backend test, Taro build or release reported.
+- Source diagnosis: Invoke-CheckedGit lines 97–98 invoke CopyToAsync task awaiter GetResult() without suppressing success-stream output; line157 invokes Trim() on wrapper output; actual exception identifies VoidTaskResult. Proposed minimal correction assign both results to $null, assert scalar string return in targeted synthetic positive/negative regression; native syntax alone cannot establish behavior. R3.1 not implemented or retested; LL_RETEST=NOT_EXECUTED. Preserve R2/R3 and original failed report/streams; no normal retry before canonical reconciliation.
+- Baseline evidence: same report records Git SHA256 c470d205517c7a53ceca321df16a6e4549fcd52b576ab4d09536d36f26fda5a9 at approved historical D:\Program Files\Git\cmd\git.exe, FileVersion/ProductVersion 2.55.0.windows.4; PowerShell SHA256 e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5 for the running PowerShell 7.6.10 binary measured via $PSHOME\pwsh.exe. Both match prior CJ-LL-054/055 and Git CJ-LL-063 evidence; local executable bytes not independently accessed, Git runtime stdout text not read separately. Registry1.89 candidate adds two scoped expected-identity references (subject to explicit owner adoption, canonical merge and fresh executable recheck) and two immutable evidence references, not vendor authenticity or runtime acceptance. Prior 674 objects unchanged. No formal preflight/integration authorization from historical hashes alone. B5.3 BLOCKED, R1.2 PAUSED, V1_NO_GO.
+- Version history: 3.83 (2026-12-05), distinct R3 return-value defect and necessary baseline reconciliation; retain CJ-LL-044 OPEN and all prior records. Candidate independent review, explicit owner adoption/merge and remote readback pending. PR36 remains untouched; reconcile overlapping stale register revisions sequentially.
