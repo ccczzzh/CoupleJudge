@@ -949,6 +949,8 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](archive/ha
 
 ### P0 — B5.3 隐私传输、锁资源、弱网与写入幂等
 
+- 2026-12-05 R3.1 已生成但静态审查 FAIL/BLOCKED：owner 转述4/1/1；原实施会话复核3 scoped PASS/1 FAIL/2 BLOCKED（非独立签核）。固定源码 9968460c597d1de3a088e7e79f4257beff251071，SHA256 `d2fff4596e77e8328d1cf30cff5b88e8cc870bd6aae8994e70d19eb4fa3afb86`；F06 Worker 启动认证与证据集不足，F02 Windows containment 前提待验证，F05 数据/约束断言不足。0010 原件已从精确 R1 内嵌补丁恢复，1507 bytes，Git blob `48b5d2a22859f01fe6dd09ab60ed743f55760f76` MATCH，审查副本 [checkpoint](https://github.com/ccczzzh/CoupleJudge/tree/b5fce0fda1781092158d3646d854348a51b87a6e/Development/Review/B53_INTEGRATION_RESUME_R3_1_20261205)；源缺失已解决，独立源码审查及实际迁移仍未完成。LL3.88 / Registry1.94/707 待正式审查合并回读；R3.1 禁止执行，R3.2 NOT_GENERATED。保留 R2 15项限定测试，不重跑；仅修复必要 P0，PR36 继续暂停；FULL_INTEGRATION=BLOCKED，R1.2=PAUSED，V1_NO_GO。
+
 - 2026-12-05 integration resume：R2 owner 实测15项直接 SQLite PASS_SCOPED，依赖/进程 exit0；原始 source/report 已回算精确 SHA，复用既有候选与24路径、预检、补丁证据，不重复执行。R3 原始38922 bytes SHA256 `446e0246e81b35923a27a4d4fcd3a4830bd7875897648bf2bfd68f364838dea2`，静态审查3 PASS/2 FAIL/3 BLOCKED（owner 转述），未获正式独立签核，禁止执行。F01–F06登记候选 CJ-LL-070/058/071/072/073；LL3.87 / Registry1.93/700 待独立审查、owner合并及main回读。R3.1 NOT_GENERATED；先正式对账，再最小修正并独立审查/Windows实测；Supervisor正向HTTP、完整后端、Taro仍未验收。FULL_INTEGRATION=BLOCKED，R1.2=PAUSED，V1_NO_GO。无真实DB、Docker、F盘、正式源码或发布操作。
 
 - [ ] 统一 F02/G01 锁顺序、事务、授权、ASGI 响应生命周期与 supervisor；以最终精确候选审查 12 私密 GET、9 私密写（以原 TODO 计数为基线，最终路由矩阵需核对），覆盖 pause/unlink/rebind、旧 ID、私人反馈、不同会话/关系的竞态。
