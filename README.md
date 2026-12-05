@@ -127,14 +127,14 @@
 在 PowerShell 中启动后端：
 
 ```powershell
-cd "E:\\Code\\Unity Hub\\Code\\CoupleJudge"
-& ".\\backend\\start-dev.ps1"
+cd "E:\Code\Unity Hub\Code\CoupleJudge"
+& ".\backend\start-dev.ps1"
 ```
 
 另开窗口构建微信小程序：
 
 ```powershell
-cd "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\frontend"
+cd "E:\Code\Unity Hub\Code\CoupleJudge\frontend"
 npm.cmd run dev:weapp
 ```
 
@@ -184,7 +184,7 @@ npm.cmd run dev:weapp
 - [历史 Handover](./archive/handover/README.md) · [历史 TODO](./archive/todolist/README.md) · [README 归档](./archive/readme/README.md) · [本次更新前中文原文](./archive/readme/README_2026-11-28_pre-recovery-EOD-refresh.md) · [英文原文](./archive/readme/README.en_2026-11-28_pre-recovery-EOD-refresh.md)。
 - **安全线：** 不自动修改 Review、业务候选、生产数据库或旧容器；不解除 `0009` 迁移保护、不启用未批准的 G01 Draft 路由；不上传凭据、Token、私密数据、SQL 或敏感日志；不自动部署或发布。
 
-**截至 2026-11-28：`D6_1_A_R2_PREPARED_NOT_VERIFIED | DAILY_CLOSEOUT_INCOMPLETE | R1_2_FORMAL_GATE_BLOCKED | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN | V1_NO_GO`.**
+**截至 2026-11-28：`D6_1_A_R2_PREPARED_NOT_VERIFIED | DAILY_CLOSEOUT_INCOMPLETE | R1_2_FORMAL_GATE_BLOCKED | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN | V1_NO_GO`。**
 
 ## Windows + Docker 日常操作
 
