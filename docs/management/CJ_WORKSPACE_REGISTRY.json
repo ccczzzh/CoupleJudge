@@ -1,0 +1,91 @@
+{
+  "registry_id": "CJ-AIMS-REGISTRY-001",
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-05",
+  "status": "OWNER_REVIEW_PENDING",
+  "authority": {
+    "canonical_project_state": "GitHub main",
+    "task_status_source": "TODOLIST.md",
+    "workspace_governance": "docs/standards/CJ_WORKSPACE_AND_FILE_GOVERNANCE.md",
+    "account_collaboration_policy": "docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md",
+    "owner_is_final_approver": true
+  },
+  "contributors": [
+    {
+      "contributor_id": "AI-CHATGPT-PAID",
+      "platform": "ChatGPT",
+      "account_label": "Paid ChatGPT account",
+      "role": "AI Project Manager / Technical Coordinator",
+      "default_access": "COORDINATION",
+      "permission_boundary": "Does not self-approve, self-merge or override Owner decisions."
+    },
+    {
+      "contributor_id": "AI-CODEX",
+      "platform": "Codex",
+      "account_label": null,
+      "role": "Primary Repository Implementer",
+      "default_access": "TASK_SCOPED_WRITE",
+      "permission_boundary": "Works on an isolated task branch and submits a PR; no unapproved runtime, database or deployment actions."
+    },
+    {
+      "contributor_id": "AI-CLAUDE-WEB",
+      "platform": "Claude Web",
+      "account_label": null,
+      "role": "Technical Design and Code-Drafting Assistant",
+      "default_access": "DESIGN_AND_DRAFT",
+      "permission_boundary": "Do not assume Claude Code, shell, local filesystem, test execution or GitHub write access."
+    },
+    {
+      "contributor_id": "AI-CHATGPT-FREE",
+      "platform": "ChatGPT",
+      "account_label": "Free ChatGPT account",
+      "role": "Independent QA / Security Reviewer",
+      "default_access": "READ_AND_REVIEW",
+      "permission_boundary": "Must inspect the actual PR diff, source and evidence; must not rely only on the implementer's summary."
+    },
+    {
+      "contributor_id": "AI-META-MUSE",
+      "platform": "Meta Muse",
+      "account_label": null,
+      "role": "Research Assistant",
+      "default_access": "RESEARCH_ONLY",
+      "permission_boundary": "No repository write, secrets, private user data, database, Docker or production access."
+    }
+  ],
+  "workspaces": [],
+  "registry_rules": {
+    "one_primary_writer_per_file": true,
+    "registry_is_technical_lock": false,
+    "inspect_open_prs_for_overlap": true,
+    "index_only_active_file_assignments": true,
+    "do_not_duplicate_task_status": true,
+    "do_not_store_credentials_or_chat_transcripts": true,
+    "workspace_id_pattern": "CJ-WS-NNN",
+    "allowed_workspace_statuses": [
+      "PLANNED",
+      "ACTIVE",
+      "PAUSED",
+      "BLOCKED",
+      "CLOSED",
+      "ARCHIVED"
+    ],
+    "allowed_file_access_values": [
+      "READ",
+      "WRITE",
+      "REVIEW"
+    ],
+    "allowed_file_assignment_statuses": [
+      "PROPOSED",
+      "IN_PROGRESS",
+      "COMPLETED",
+      "BLOCKED",
+      "RELEASED"
+    ]
+  },
+  "notes": [
+    "A single account may have multiple workspace records; each conversation/work context receives its own stable workspace_id.",
+    "The workspaces array is intentionally empty until actual conversation/workspace identities and assignments are registered. Do not invent workspace titles or URLs.",
+    "Contributor labels and roles are project coordination metadata, not proof of technical access or a grant of authority.",
+    "This registry is a coordination index, not a duplicate task tracker, document archive or enforced file-lock service."
+  ]
+}
