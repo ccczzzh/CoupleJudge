@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.89  
+**Version:** 3.90  
 **Created / updated:** 2026-12-05 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1007,6 +1007,14 @@
 - 2026-12-04: assistant executed `Get-ChildItem -LiteralPath "$p\Development","$p\Documentation","$p\Testing" -Recurse -File | Select-Object FullName,Length,LastWriteTime`, with $p equal to the canonical E-drive project root, before constructing a finite registered evidence allowlist. This violated the owner's explicit no-recursive-historical-search boundary. Output traversed historical run/dependency trees and was truncated. No claim of complete coverage, reparse containment, or independently proven absence of cross-drive traversal; no explicit F-drive command was issued.
 - The combined command reported process exit0, which does not establish compliant evidence review. Historical file content, candidate tests and recovered sources were not intentionally executed by the enumeration. Preserve the original chat evidence and failed preflight result; do not rerun or expand this search to reconstruct its scope.
 - Correction: use registry-derived exact paths, validate path segments, size/hash/provenance and reparse boundaries before evidence access; missing or ambiguous paths remain UNKNOWN / NOT_AVAILABLE_IN_APPROVED_SCOPE. Future bounded-reader positive/negative/security checks are pending. Status OPEN; LL_RETEST=NOT_EXECUTED. This is a workflow deviation, not a product defect or root-cause finding for CJ-LL-049.
+
+
+#### 2026-12-05 — CJ-LL-051 Windows R3.3 conflict precheck recurrence (OPEN)
+
+- At main `8dbebad14209726e1b14e654347539ed2fdeba5d`, filename discovery used `rg --files --hidden -g '!**/.git/**' | rg -i 'r3[._-]?3|claim_gate' | Select-Object -Last 70` from the project root. The two historical CJ45 test-directory boundaries returned access denied. The combined shell invocation returned 1. Filtering filenames downstream did not restrict traversal. Do not repeat discovery to reconstruct its reach.
+- Correction applied in this session: inspected named path segments and immediate child directory metadata at the known parent. The two historical entries had Directory attributes and empty link targets; the proposed new Development paths were absent and disjoint. No ACL changes. This bounded check does not establish exhaustive traversal history or close CJ-LL-051. LL_RETEST=NOT_EXECUTED.
+- During read-only preflight, `gh api` was unavailable and sandboxed remote lookups failed to connect. The GitHub connector returned the requested comment; permitted read-only Git queries returned both main identities. No failed lookup was treated as evidence of absence.
+- [Windows writer claim and review hold](https://github.com/ccczzzh/CoupleJudge/pull/71#issuecomment-7447602687). R3.3 NOT_GENERATED; 18 NOT_EXECUTED. No product status change. Register candidate 3.90; canonical synchronization pending independent review, owner merge and readback.
 
 ### CJ-LL-052 — L3-P2 R2 preflight connector and sandbox failures (OPEN)
 - 2026-12-04: GitHub fetch_commit call omitted required link_id and used incorrect commit argument; connector returned missing-link_id before any mutation. Original sandbox Git reads failed with dubious ownership; command-scoped safe.directory subsequently allowed reads. Sandbox ls-remote later failed exit1 with connection failure; authorized escalation of the same read-only query returned exit0 and the exact reviewed main. These preflight errors are separate from the historical child/outer discrepancy.
