@@ -1,0 +1,189 @@
+{
+  "status": "PLANNED_NOT_EXECUTED",
+  "fixture_root": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_A5_R12A_FIXTURE_<32 hex guid>",
+  "notes": [
+    "A13/A14 require a separately reviewed fixture builder and synchronization hooks or test-only instrumented harness; current source does not implement them.",
+    "A15/A16/A17/A20/A21/A22 are specifications for modules B/E/F; not all directly callable through the current enum.",
+    "No real directory, reparse point, hardlink or race fixture created in this turn.",
+    "Native status or refusal may be safe but is not a positive compatibility pass. A04/A05 must succeed before any production integration is considered.",
+    "Do not create links to real historical files or external paths. Synthetic targets must stay in independently approved unique E-drive fixture namespace."
+  ],
+  "tests": [
+    {
+      "id": "A01",
+      "purpose": "Platform and x64 ABI",
+      "fixture": "Non-Windows or wrong architecture / layout",
+      "expected": "BLOCKED before native open",
+      "evidence": "No Windows calls",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A02",
+      "purpose": "E mapping",
+      "fixture": "Nonlocal, SUBST, UNC, invalid mapping",
+      "expected": "E_MAPPING_UNSUPPORTED or query failure",
+      "evidence": "No alternate drive/path",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A03",
+      "purpose": "Root validation",
+      "fixture": "NTFS root identity/name/type, unsupported flag combination",
+      "expected": "Controlled failure or exact verified root",
+      "evidence": "No child open on root failure",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A04",
+      "purpose": "Normal",
+      "fixture": "Normal/leaf.dat exactly 16 bytes",
+      "expected": "SYNTHETIC_HANDLE_OBSERVATION; size 16",
+      "evidence": "Same leaf handle used for attributes, ID and standard info",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A05",
+      "purpose": "Empty",
+      "fixture": "Empty/leaf.dat exactly 0 bytes",
+      "expected": "SYNTHETIC_HANDLE_OBSERVATION; size 0",
+      "evidence": "Zero is valid metadata",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A06",
+      "purpose": "MissingParent",
+      "fixture": "MissingParent directory absent",
+      "expected": "MISSING_PARENT or native blocked; exact failed component",
+      "evidence": "No open below failed component",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A07",
+      "purpose": "MissingLeaf",
+      "fixture": "MissingLeaf directory exists; leaf.dat absent",
+      "expected": "MISSING_LEAF or native blocked; failed leaf",
+      "evidence": "No size published",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A08",
+      "purpose": "WrongLeafType",
+      "fixture": "WrongLeafType/leaf.dat is directory",
+      "expected": "WRONG_OBJECT_TYPE or native blocked",
+      "evidence": "No size published",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A09",
+      "purpose": "WrongParentType",
+      "fixture": "WrongParentType is ordinary file",
+      "expected": "WRONG_OBJECT_TYPE or native blocked",
+      "evidence": "Never use wrong-type handle as parent",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A10",
+      "purpose": "AncestorReparse",
+      "fixture": "AncestorReparse is link/junction to a separate synthetic target",
+      "expected": "REPARSE_BLOCKED or native blocked",
+      "evidence": "No target leaf open/query; trace required",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A11",
+      "purpose": "LeafReparse",
+      "fixture": "LeafReparse/leaf.dat is a link to a separate synthetic target",
+      "expected": "REPARSE_BLOCKED or native blocked",
+      "evidence": "No target leaf query; trace required",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A12",
+      "purpose": "SizeMismatch",
+      "fixture": "SizeMismatch/leaf.dat length 17",
+      "expected": "SIZE_MISMATCH_METADATA_ONLY; 17 != 16",
+      "evidence": "No hash or content read",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A13",
+      "purpose": "AncestorRace",
+      "fixture": "Attempt controlled rename/swap of synthetic ancestor after guard, before relative open",
+      "expected": "Mutation blocked or safe same-object observation / blocked; never target-link metadata",
+      "evidence": "Require deterministic barrier, trace both mutation and observation; if namespace retention guarantee unproven production stays blocked",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A14",
+      "purpose": "LeafRace",
+      "fixture": "Attempt controlled replace/retag of synthetic leaf between open and standard query",
+      "expected": "Safe held-object result or blocked; never replacement-link target metadata",
+      "evidence": "Require deterministic barrier, distinct marker sizes, handle IDs and actual mutation evidence; no PASS solely from repeated checks",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A15",
+      "purpose": "Hard-link alias",
+      "fixture": "Synthetic leaf with link count >1",
+      "expected": "MULTIPLE_LINKS_BLOCKED or native blocked",
+      "evidence": "No size published; note standard-info query itself is metadata",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A16",
+      "purpose": "Native API failure",
+      "fixture": "Fault injection at Tag/Standard/ID/Name query",
+      "expected": "Specific failure stage and safe numeric error; no size",
+      "evidence": "No path fallback",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A17",
+      "purpose": "Access/share denial",
+      "fixture": "Fixture DACL / conflicting open, Win32 5/32/33",
+      "expected": "ACCESS_DENIED or SHARING_OR_LOCK_CONFLICT or native blocked",
+      "evidence": "No privilege escalation or retry",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A18",
+      "purpose": "Input boundary",
+      "fixture": "Empty Guid, invalid enum; validation of internal component validator",
+      "expected": "INVALID_FIXTURE_ID / INVALID_FIXTURE_CASE / component rejection",
+      "evidence": "No arbitrary path input",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A19",
+      "purpose": "Handle cleanup",
+      "fixture": "Fault at each open/query stage",
+      "expected": "All acquired handles released in reverse order",
+      "evidence": "Measure actual handles, not source inference",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A20",
+      "purpose": "Six-case integrated synthetic flow",
+      "fixture": "Six synthetic paths resembling later allowlist shapes; no original names/data",
+      "expected": "Six independently reported bounded observations",
+      "evidence": "Future integration; distinct from actual historical paths",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A21",
+      "purpose": "Namespace mapping change",
+      "fixture": "Controlled test harness emulates mapping/name mismatch; never alter real E mapping",
+      "expected": "E_MAPPING_CHANGED or HANDLE_NAMESPACE_NAME_MISMATCH",
+      "evidence": "Fail before further descent where observable; mapping races not guaranteed caught",
+      "actual": "NOT_EXECUTED"
+    },
+    {
+      "id": "A22",
+      "purpose": "Offline/recall and unknown flag support",
+      "fixture": "Synthetic test of attribute masks and invalid/unsupported native flags",
+      "expected": "OFFLINE_OR_RECALL_BLOCKED or native blocked",
+      "evidence": "No fallback that drops no-follow/no-recall flags",
+      "actual": "NOT_EXECUTED"
+    }
+  ]
+}

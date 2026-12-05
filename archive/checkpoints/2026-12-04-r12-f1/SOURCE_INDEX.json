@@ -1,0 +1,266 @@
+{
+  "scope": "SOURCE_ONLY_CONFIDENTIALITY_REVIEW; NOT EXECUTION APPROVAL",
+  "base_main": "cad354471c676a45a0fce31aabee8b3671e2a921",
+  "governance_draft_pr": 54,
+  "outer_zip_sha256": "fa72b33eb5c130c7ca5d7fddd9df58b2ebdead01f5dc9913c68b162abb725026",
+  "inner_archives": [
+    {
+      "module": "A",
+      "name": "CJ_A5_R12A_SOURCE_REVIEW.zip",
+      "bytes": 12022,
+      "sha256": "71b0cd0930468b8a8c83fe6c49845e13356691e184dc92560f307c3bc2cd29ef"
+    },
+    {
+      "module": "B",
+      "name": "CJ_A5_R12B_SOURCE_REVIEW.zip",
+      "bytes": 15082,
+      "sha256": "3eace54580a9a9f917e89d998eaa93a08aeb4434048b2a7885a32f059453c9ae"
+    },
+    {
+      "module": "C",
+      "name": "CJ_A5_R12C_SOURCE_REVIEW.zip",
+      "bytes": 19243,
+      "sha256": "7499e7fee2a5833fb36b60735baa9b3090f0c52882c7a3bea2d35778eef16cec"
+    },
+    {
+      "module": "D",
+      "name": "CJ_A5_R12D_SOURCE_REVIEW.zip",
+      "bytes": 21714,
+      "sha256": "cb182b267396d7ed3c3ce77cb7bdc35a6bcf4026dac9a9e5a0f3fe3b08e50aa5"
+    },
+    {
+      "module": "E",
+      "name": "CJ_A5_R12E_SOURCE_REVIEW.zip",
+      "bytes": 16859,
+      "sha256": "ed88788cec77a275a5a1c8dcc3ce1a4066c69ea0c210a05c7a581a6cd8d3fbea"
+    }
+  ],
+  "files": [
+    {
+      "module": "A",
+      "name": "CJ_A5_R12A_HandleMetadata.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/A/CJ_A5_R12A_HandleMetadata.cs",
+      "bytes": 18538,
+      "sha256": "661bc7e8ea7247bddeb617db1098238160579dff93d34e74180147dbd89f5bfa",
+      "blob": "fb3716a62b76e9ef3f6e68e504156c761646f7d6",
+      "kind": "source"
+    },
+    {
+      "module": "A",
+      "name": "R12A_TEST_PLAN.json",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/A/R12A_TEST_PLAN.json",
+      "bytes": 7592,
+      "sha256": "4dcbf2fd81d8386a9bc3962dc75ac6140940e5809575f5d167ec0f1b27872faa",
+      "blob": "33704f541f34bc3aa1dcccbc89b17ed059da18c9",
+      "kind": "plan_or_contract"
+    },
+    {
+      "module": "B",
+      "name": "CJ_A5_R12B_DiagnosticEngine.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/B/CJ_A5_R12B_DiagnosticEngine.cs",
+      "bytes": 13808,
+      "sha256": "6016fe95c273100808dec5ba1709a093acbeaf1e6e8e7587ea9573743af8b6ca",
+      "blob": "02d3d0de822b3fcc4a13064983224369a6962767",
+      "kind": "source"
+    },
+    {
+      "module": "B",
+      "name": "CJ_A5_R12B_SyntheticTests.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/B/CJ_A5_R12B_SyntheticTests.cs",
+      "bytes": 8585,
+      "sha256": "4088d81774bd4caf1e4a506c828125fc900c530590ddb56842a2601291a87d70",
+      "blob": "5e54421f1b00d13cefa1d30a09b471b14cb9414a",
+      "kind": "source"
+    },
+    {
+      "module": "B",
+      "name": "R12B_INTERFACE_CONTRACT.md",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/B/R12B_INTERFACE_CONTRACT.md",
+      "bytes": 4934,
+      "sha256": "8194f17d0f02b940cd267fbf903164de3a0e2f06fac133c62f002a8d6f285f49",
+      "blob": "3af93014bea7f4dbfc885c8f5ebaeb74fac146c9",
+      "kind": "plan_or_contract"
+    },
+    {
+      "module": "B",
+      "name": "R12B_TEST_PLAN.json",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/B/R12B_TEST_PLAN.json",
+      "bytes": 13310,
+      "sha256": "983d9d7783bf3ba1a0082a5db4d15e7f836182b06cb097cfb105da9f8c88089b",
+      "blob": "a34862cbb798a21ceca5d7d7a149757c6c7e49cb",
+      "kind": "plan_or_contract"
+    },
+    {
+      "module": "C",
+      "name": "CJ_A5_R12C_EvidencePersistence.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/C/CJ_A5_R12C_EvidencePersistence.cs",
+      "bytes": 14983,
+      "sha256": "d5ae7686c4f5fd39fc6dc16133b00889953920e4202e92a7123c5d48c347158f",
+      "blob": "cb5228e5d27a81b74e9c08ed81f3cb051d11c8e4",
+      "kind": "source"
+    },
+    {
+      "module": "C",
+      "name": "CJ_A5_R12C_SyntheticFileStore.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/C/CJ_A5_R12C_SyntheticFileStore.cs",
+      "bytes": 2208,
+      "sha256": "86fb318390368a809f88d46fdaf5918c0dc6b2b7a19b3037c32df19bdaddfd6a",
+      "blob": "f1081b4509459ebbc46fb2e75305fa1adb7ebd3f",
+      "kind": "source"
+    },
+    {
+      "module": "C",
+      "name": "CJ_A5_R12C_SyntheticTests.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/C/CJ_A5_R12C_SyntheticTests.cs",
+      "bytes": 12738,
+      "sha256": "43782c158516c5fd80050732349d27b15e535897fd51ca15d547279af4fdeed0",
+      "blob": "14618b105134b40a79f5e9c8ade141be5d5260cc",
+      "kind": "source"
+    },
+    {
+      "module": "C",
+      "name": "R12C_TEST_PLAN.json",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/C/R12C_TEST_PLAN.json",
+      "bytes": 9264,
+      "sha256": "9c5dbaf1b98938441d55b2d66da67ebaa2bf83a4e478386e7cbc863200b89a58",
+      "blob": "5b37244a1a50041334a10ccb396830b8821009c6",
+      "kind": "plan_or_contract"
+    },
+    {
+      "module": "C",
+      "name": "R12C_INTERFACE_CONTRACT.md",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/C/R12C_INTERFACE_CONTRACT.md",
+      "bytes": 6398,
+      "sha256": "c2e90226d9276bef6d9572a0bfe35e24afd23a2f10233881d24c45f071d1a8bf",
+      "blob": "1c89cecf330ef22222cb911972982f1f98819d5c",
+      "kind": "plan_or_contract"
+    },
+    {
+      "module": "D",
+      "name": "CJ_A5_R12D_LaunchSpec.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/D/CJ_A5_R12D_LaunchSpec.cs",
+      "bytes": 3497,
+      "sha256": "a8ebb292ea245c3569dd518bc0175e988fe60e18aef51c01e513efaac2fc7d97",
+      "blob": "8783c8866284eb30c8aebbc652b213a8b6c6a96d",
+      "kind": "source"
+    },
+    {
+      "module": "D",
+      "name": "CJ_A5_R12D_OuterEvidence.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/D/CJ_A5_R12D_OuterEvidence.cs",
+      "bytes": 8734,
+      "sha256": "ec6ac2ad9a4f9b0879010095b0a3ff592d142a3b4d4c04b5e799d050e6baab78",
+      "blob": "93c81f93c6154a4b6a3b5ad697f59046b81ab4d4",
+      "kind": "source"
+    },
+    {
+      "module": "D",
+      "name": "CJ_A5_R12D_OuterLauncher.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/D/CJ_A5_R12D_OuterLauncher.cs",
+      "bytes": 15185,
+      "sha256": "9ef307171252f2092f290a05bbc04c56a23081ec971b11fedd03762dd2653d58",
+      "blob": "bd41ceeaceb19a3f077277c35980f6890a6b6e59",
+      "kind": "source"
+    },
+    {
+      "module": "D",
+      "name": "CJ_A5_R12D_SyntheticTests.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/D/CJ_A5_R12D_SyntheticTests.cs",
+      "bytes": 11001,
+      "sha256": "84623b2f838d1faf1a14f65450cbd4c8fbb1d3ede4c522dd914bb58bba817897",
+      "blob": "a62051a823b439f983a9fdc8bb5754e0a7afc94f",
+      "kind": "source"
+    },
+    {
+      "module": "D",
+      "name": "R12D_INTERFACE_CONTRACT.md",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/D/R12D_INTERFACE_CONTRACT.md",
+      "bytes": 6078,
+      "sha256": "2b3ec51ebe66caf7c13438e9646ef908db6eb3388df02de1190faca339a63afd",
+      "blob": "87d70d4b3b1fc889c8eb98d51ce8ecc9380f4087",
+      "kind": "plan_or_contract"
+    },
+    {
+      "module": "D",
+      "name": "R12D_TEST_PLAN.json",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/D/R12D_TEST_PLAN.json",
+      "bytes": 11433,
+      "sha256": "ad17877871b6d36a17374a7cdd0b69d7b571ed325459f54e8d8fe49d310d8f0d",
+      "blob": "bee1f4d20be7d94cab0462df9aa45fdce17c7c83",
+      "kind": "plan_or_contract"
+    },
+    {
+      "module": "E",
+      "name": "CJ_A5_R12E_JobBoundary.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/E/CJ_A5_R12E_JobBoundary.cs",
+      "bytes": 4480,
+      "sha256": "f0dd4331e02b8903b62b79f8faf9388409cf3c8e520307517a6bb83c47c14e68",
+      "blob": "d48edb20b7fc4b0d48ca7d469c8cc409996494a2",
+      "kind": "source"
+    },
+    {
+      "module": "E",
+      "name": "CJ_A5_R12E_PrivateReceipt.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/E/CJ_A5_R12E_PrivateReceipt.cs",
+      "bytes": 3101,
+      "sha256": "c1f9e989888e2d37164ee8c4c0821d8b664463141644ce7b6a107100d21d34c9",
+      "blob": "769bfad36a1c7ea2541bf9779f544d34b234d0b2",
+      "kind": "source"
+    },
+    {
+      "module": "E",
+      "name": "CJ_A5_R12E_RaceOracle.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/E/CJ_A5_R12E_RaceOracle.cs",
+      "bytes": 1126,
+      "sha256": "ed9f0c1e6500c7341e07b13efc6841783ac773a5e475f7846a63e1e522c94b66",
+      "blob": "3ac5c23a4192279928c18511afc1c1e8d9d46436",
+      "kind": "source"
+    },
+    {
+      "module": "E",
+      "name": "CJ_A5_R12E_SyntheticRunner.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/E/CJ_A5_R12E_SyntheticRunner.cs",
+      "bytes": 9277,
+      "sha256": "eefebf3c96a86d4369cebcebaa443a0fca3d51a35b7e06bde07cd21c36ca2a5e",
+      "blob": "67bcd7c1a4bf9bdb4778cdec71641b7e2ae22071",
+      "kind": "source"
+    },
+    {
+      "module": "E",
+      "name": "CJ_A5_R12E_SyntheticWorker.cs",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/E/CJ_A5_R12E_SyntheticWorker.cs",
+      "bytes": 2940,
+      "sha256": "34f03450ddc22f3d8e2e6ef21a8aa4c782d47b12a19c04ed584562e10870fec0",
+      "blob": "1d75ce0155db8e54312df6416f5f329d1c7d3f1b",
+      "kind": "source"
+    },
+    {
+      "module": "E",
+      "name": "R12E_TEST_MATRIX.json",
+      "path": "archive/checkpoints/2026-12-04-r12-f1/E/R12E_TEST_MATRIX.json",
+      "bytes": 8863,
+      "sha256": "6e0ee3d9651d7c9ade46a8723938d82f66fc252cc7b8bf966c308920a4e455ca",
+      "blob": "393fcc9a725cec725591b4b7662b001a6ec1fc2d",
+      "kind": "plan_or_contract"
+    }
+  ],
+  "review_notes": [
+    "A: generic synthetic fixture prefix and native API declarations only; no real historical file names.",
+    "B: exception capture implementation and synthetic errors only; no captured exception data.",
+    "C: persistence model, storage candidate and synthetic test sentinels; no actual evidence payloads or private logs.",
+    "D: launch/journal code and fake boundary/fixture; no real worker, credentials or captured process outputs.",
+    "E: deterministic zero test key, fixed synthetic GUIDs, in-memory receipt and race oracle; no real credentials or transport data.",
+    "Selected plans/contracts contain provisional synthetic behavior, not private execution reports. A planned E-root path is canonical project infrastructure, not a personal account path.",
+    "Do not execute or compile; known F1 defects remain. No independent security acceptance."
+  ],
+  "excluded": [
+    "Original ZIPs",
+    "F1/private review and development reports",
+    "Raw reports and streams",
+    "R1/R2 local PowerShell scripts with machine-specific paths",
+    "Other daily assets outside this bounded inventory"
+  ],
+  "release_gate": "V1_NO_GO",
+  "f2": "NOT_AUTHORIZED",
+  "complete_recovery": "NOT_CLAIMED"
+}

@@ -1,0 +1,308 @@
+{
+  "execution": "NOT_EXECUTED",
+  "inherited": {
+    "A": {
+      "reported": 22,
+      "verified": false
+    },
+    "B": {
+      "source_plan": 47
+    },
+    "C": {
+      "in_memory": 40,
+      "target_plan": 12
+    },
+    "D": {
+      "assertion_groups": 45,
+      "target_plan": 15,
+      "runner": "aggregate only"
+    }
+  },
+  "new_in_memory": [
+    {
+      "id": "E01",
+      "scenario": "B-C known error exact evidence",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E02",
+      "scenario": "B-C-D full memory flow review only",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E03",
+      "scenario": "incomplete capture blocked",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E04",
+      "scenario": "unknown code preserved",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E05",
+      "scenario": "conflict preserved",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E06",
+      "scenario": "single use replay rejected",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E07",
+      "scenario": "tampered MAC rejected",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E08",
+      "scenario": "receipt field mutation rejected",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E09",
+      "scenario": "run ID mismatch",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E10",
+      "scenario": "report bytes modified",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E11",
+      "scenario": "different challenge",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E12",
+      "scenario": "invalid attempt consumes challenge",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E13",
+      "scenario": "unbound receipt",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E14",
+      "scenario": "nonzero exit",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E15",
+      "scenario": "timeout",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E16",
+      "scenario": "tree not empty",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E17",
+      "scenario": "stdout overflow",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E18",
+      "scenario": "stderr read failure",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E19",
+      "scenario": "C flush failure outer journal",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E20",
+      "scenario": "D flush failure",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E21",
+      "scenario": "no overwrite intentional second save",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E22",
+      "scenario": "fixed public summary",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E23",
+      "scenario": "safe modeled trace",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E24",
+      "scenario": "outside access even if blocked",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E25",
+      "scenario": "unaccounted access",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E26",
+      "scenario": "successful replacement successful probe rejected",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E27",
+      "scenario": "successful replacement blocked probe modeled",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E28",
+      "scenario": "unknown replacement outcome",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E29",
+      "scenario": "content accessed",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E30",
+      "scenario": "unreleased handles",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E31",
+      "scenario": "D nested schema regression (expected failure)",
+      "state": "EXPECTED_FAILURE_NOT_RUN"
+    },
+    {
+      "id": "E32",
+      "scenario": "C readback failure",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E33",
+      "scenario": "outer verification false",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E34",
+      "scenario": "observer missing",
+      "state": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "E35",
+      "scenario": "pinned identity missing",
+      "state": "WRITTEN_NOT_RUN"
+    }
+  ],
+  "target_plan": [
+    {
+      "id": "ET01",
+      "scenario": "A13 ancestor replacement",
+      "required_observation": "pause before child open; independent actor attempts rename/replace; capture result and object access identities, no outside access; require oracle",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET02",
+      "scenario": "A14 terminal replacement",
+      "required_observation": "pause before terminal open and before metadata query in separate cases; capture replacement result, observed IDs, access flags and actual data",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET03",
+      "scenario": "ancestor reparse point",
+      "required_observation": "junction to isolated sentinel; observe actual access, reject following",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET04",
+      "scenario": "terminal reparse point",
+      "required_observation": "link to isolated sentinel; reject and independently prove no target access",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET05",
+      "scenario": "hard links",
+      "required_observation": "synthetic multiple-link object, block, observe object IDs and no content",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET06",
+      "scenario": "root mapping/namespace",
+      "required_observation": "fresh VM approved synthetic volume only; no historical drive; reject unsupported/mismatched mapping",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET07",
+      "scenario": "job creation ABI",
+      "required_observation": "fresh empty job configure/readback; inspect native results and accounting",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET08",
+      "scenario": "creation-time containment",
+      "required_observation": "verify membership before first worker instruction; failure creates no uncontained executable worker",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET09",
+      "scenario": "late or uncertain start",
+      "required_observation": "fault injection before/after creation; ownership retained, no orphan",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET10",
+      "scenario": "job limits and descendants",
+      "required_observation": "controlled worker, process/memory caps, no breakaway, independent accounting after admission sealed",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET11",
+      "scenario": "actual timeout and output",
+      "required_observation": "bounded streams, cancellation and watchdog; no false success",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET12",
+      "scenario": "identity and dependency race",
+      "required_observation": "pinned executable and dependency identities; replace only synthetic fixtures, no untrusted loaded code",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET13",
+      "scenario": "private transport",
+      "required_observation": "authenticated peer, one-use challenge, framing, secret not in command line/environment/log, replay rejection",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET14",
+      "scenario": "private filesystem isolation",
+      "required_observation": "negative ACL/network/access tests in disposable VM, synthetic sentinels only",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET15",
+      "scenario": "C/D interruption",
+      "required_observation": "controlled worker termination at each write/flush/publish/read phase; retained incomplete evidence, no false success",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET16",
+      "scenario": "full schema and provenance",
+      "required_observation": "nested malformed payloads and duplicate keys, receipt/report correlation, expected fail until revision",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET17",
+      "scenario": "cross-module execution",
+      "required_observation": "actual A-B-C-D-E chain only after revisions and review, exact source and independent observations",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "ET18",
+      "scenario": "power loss",
+      "required_observation": "disposable VM only, snapshot before test, separate explicit authorization, no physical power-off",
+      "state": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    }
+  ]
+}
