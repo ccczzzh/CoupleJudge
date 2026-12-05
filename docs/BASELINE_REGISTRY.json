@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.92",
+  "version": "1.93",
   "updated": "2026-12-05",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,8 +34,8 @@
     "counts_by_type": {
       "FILE_SHA256": 164,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 130,
-      "SCRIPT_SHA256": 166,
+      "REPORT_SHA256": 131,
+      "SCRIPT_SHA256": 168,
       "MANIFEST_SHA256": 87,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 53,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 611,
-    "total_records": 697,
+    "file_sha256_count": 614,
+    "total_records": 700,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -102,9 +102,10 @@
       "2026-12-05 B5.3 R3: two historical evidence references and two proposed scoped expected executable identities. Exact uploaded report and delivered source independently rehashed; local executable and raw stream bytes not independently inspected. Expected identities require explicit owner adoption and current recheck; no product, integration or release acceptance.",
       "2026-12-05 B5.3 R3.1: two historical source/report references; exact original bytes rehashed, actual owner Windows wrapper positive/negative PASS_SCOPED, overall preflight BLOCKED at local state; remote doc-only ancestry and CRLF projection verified, local sync/remaining inventory not executed. No operational pin changes.",
       "2026-12-05 B5.3 integration R1: nine historical source/report/archive/stream references independently rehashed, one system Python interpreter owner-observed unapproved hash. Prior successful doc-only sync/preflight reused; 97 recorded Git calls and 24 target identities PASS, two loader errors, no actual business tests or Taro build. No operational pin changes. Existing project venv interpreter identity and five dist-info versions subsequently owner-observed, not approved or runtime-validated.",
-      "2026-12-05 B5.3 resume R1: exact two historical source/report references rehashed, four base-runtime/cfg references owner-observed unapproved. Incorrect historical system-Python binding confirmed; 15 recorded Git calls exit0, zero Python calls, no backend/Taro tests. Preserve all prior evidence and owner scoped launcher adoption; no operational pin changes."
+      "2026-12-05 B5.3 resume R1: exact two historical source/report references rehashed, four base-runtime/cfg references owner-observed unapproved. Incorrect historical system-Python binding confirmed; 15 recorded Git calls exit0, zero Python calls, no backend/Taro tests. Preserve all prior evidence and owner scoped launcher adoption; no operational pin changes.",
+      "2026-12-05 B5.3 integration resume R2 scoped actual owner report and rejected R3 original source: three new historical references, exact uploaded bytes rehashed, no new operational pins or independent Windows execution. Static findings F01–F06 OPEN; R3.1 not generated. Legacy scanned-document aggregate retained."
     ],
-    "distinct_64_hex_values_records_only": 577
+    "distinct_64_hex_values_records_only": 580
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -8791,6 +8792,55 @@
         }
       ],
       "reviewed_main_commit": "a389bd9f8dda1c9eec2207bf9ad63ce4f574a652"
+    },
+    "CJ_B53_INTEGRATION_RESUME_R3_REJECTED_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_ORIGINAL_BYTES_REHASHED; STATIC_REVIEW_REJECTED; NOT_EXECUTED; NO_EXECUTION_AUTHORIZATION",
+      "object": "Testing/Scripts/CJ_B53_INTEGRATION_RESUME_R3.ps1",
+      "size": 38922,
+      "value": "446e0246e81b35923a27a4d4fcd3a4830bd7875897648bf2bfd68f364838dea2",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 — B5.3 integration resume R3 expanded executable-source binding (OPEN / STATIC DIAGNOSED)"
+        }
+      ],
+      "reviewed_main_commit": "a4bf3a4c2782653f5ce253fa439202e1369ab9e1",
+      "date": "2026-12-05"
+    },
+    "CJ_B53_INTEGRATION_RESUME_R2_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_SOURCE_BYTES_SHA256_AND_SIZE_REHASHED; OWNER_REPORTED_SCOPED_RUNTIME_ONLY",
+      "object": "Testing/Scripts/CJ_B53_INTEGRATION_RESUME_R2.ps1",
+      "size": 28865,
+      "value": "547f7400e1fbd9d5e0feaa26c13e42892f4594985cb5431d6d3afd3048782b0c",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-068 / CJ-LL-069 — 2026-12-05 owner R2 scoped retest evidence"
+        }
+      ],
+      "reviewed_main_commit": "a4bf3a4c2782653f5ce253fa439202e1369ab9e1",
+      "date": "2026-12-05"
+    },
+    "CJ_B53_INTEGRATION_RESUME_R2_SCOPED_REPORT": {
+      "type": "REPORT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_AVAILABLE_REPORT_BYTES_REHASHED_AND_PARSED; OWNER_REPORTED_OUTER_EXIT0; NO_INDEPENDENT_WINDOWS_RERUN",
+      "object": "Testing/Runs/CJ_B53_INTEGRATION_RESUME_20261205_192457_8b6e4abde68842bfbe18d2ac4cedf61c/FINAL_REPORT.json",
+      "size": 26006,
+      "value": "223f518b5bb4785fa7c87aa38702cd7d572bb41602ae9a7b577eba50f0687088",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-068 / CJ-LL-069 — 2026-12-05 owner R2 scoped retest evidence"
+        }
+      ],
+      "reviewed_main_commit": "a4bf3a4c2782653f5ce253fa439202e1369ab9e1",
+      "date": "2026-12-05",
+      "run_id": "CJ_B53_INTEGRATION_RESUME_20261205_192457_8b6e4abde68842bfbe18d2ac4cedf61c"
     }
   },
   "network_baseline": {
@@ -9656,6 +9706,13 @@
       "change": "CJ-LL-069 actual resume wrong base-runtime binding; two historical references and four observed unapproved identities; all 691 prior records unchanged.",
       "prior_registry_blob": "1800a93c69f30ba21c2127e9c344ce0cb29b4c37",
       "prior_main_commit": "a389bd9f8dda1c9eec2207bf9ad63ce4f574a652"
+    },
+    {
+      "date": "2026-12-05",
+      "version": "1.93",
+      "change": "B5.3 R2 scoped evidence and rejected R3 static findings; three historical references; all 697 prior records unchanged; no new operational pins.",
+      "prior_registry_blob": "b40293353a72f75ea2c7a0b8a02847b91a51c291",
+      "prior_main_commit": "a4bf3a4c2782653f5ce253fa439202e1369ab9e1"
     }
   ],
   "diagnostic_image_inventory": {
