@@ -1,5 +1,28 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
+## 2026-12-05 — CoupleJudge V1.0 最终开发工期指令
+
+项目最终开发截止时间固定为 2026年12月8日23:59（Europe/London），不得自行延长或推迟。
+
+自2026年12月5日起，项目进入最终开发冲刺阶段。
+
+1. 严格执行 ADGF P0 Only、Stable Process Minimalism、Ponytail、Reuse First、Anti-Recursion 和 Completion First。
+2. 冻结 V1.0 已批准范围，禁止新增功能、非必要重构、优化及治理任务。
+3. 所有 AI 以 GitHub 为唯一共享事实来源，检查现有任务、分支、PR、代码及测试证据，禁止重复开发。
+4. 已授权的连续任务自动推进，不设置重复审批。
+5. 合并必要预检、审查、验证及交接流程，保留强制安全与独立验收要求。
+6. 单一任务发生阻塞时，只暂停受影响的依赖链，其他无冲突且已授权的 P0 任务继续并行推进。
+7. 12月5日优先解除 R1.2-B 阻塞；12月6日推进核心业务及安全闭环；12月7日完成必要功能开发；12月8日完成最终验收及候选版本冻结。
+8. 每日交接只报告实际交付、有效测试证据、真实阻塞及下一项必要操作。
+9. 不得以治理活动数量替代软件开发进度。
+10. 不得为满足工期而降低安全标准、删除必要功能、跳过强制验收或虚构测试结果。
+11. 12月8日23:59必须提交最终验收结果。不得自行延长工期；若存在未解决的必要门禁，必须如实报告 NO-GO。
+12. 达到全部验收要求后立即停止正常开发，不自动启动下一版本。
+
+最终目标：在固定截止时间内完成 CoupleJudge V1.0 的全部必要开发任务及验收，最大限度减少非必要流程，将开发资源集中在真实软件交付上。
+
+执行边界：本工期指令不新增实施、编译、运行、合并、数据库或发布权限，不改变现有门禁及历史证据状态。现有 V1_NO_GO 保持，直至按既定规则完成验收及批准。
+
 ## 2026-12-05 R1.2 F1 — SOURCE-ONLY CHECKPOINT PASS_SCOPED / FINAL DOCUMENTATION CANDIDATE
 
 - Current source-asset protection result supersedes earlier pending checkpoint descriptions below, which remain historical. PR58 merged at `9ed749cd5271e22b6891558b33aff3cbbd5b5773`, canonical readback5/5, LL3.78. Owner Windows checkpoint run `CJ_R12_F1_CHECKPOINT_20261204_R2B_PR58_5e4c82cb7473456abb5b6e013df21e44`: source hash/native Parser/Git metadata PASS, push true, remote head verified true, isolated restore25/25, COMPLETE_SCOPED, PASS_SCOPED_SOURCE_BYTES, child exit0. Owner report SHA256 `7d99087201e845fa3d1d2d3dd2c5a9beb26dfd94e7c39b228196090087f9dc64`; raw local report and restored bytes not independently inspected.
