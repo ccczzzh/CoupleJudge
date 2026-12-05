@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.94",
+  "version": "1.95",
   "updated": "2026-12-05",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -32,17 +32,17 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 167,
+      "FILE_SHA256": 169,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 132,
-      "SCRIPT_SHA256": 169,
+      "REPORT_SHA256": 133,
+      "SCRIPT_SHA256": 171,
       "MANIFEST_SHA256": 87,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 53,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 17,
+      "GIT_COMMIT": 18,
       "GIT_TREE": 2,
       "GIT_BLOB": 28,
       "VOLUME_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 619,
-    "total_records": 707,
+    "file_sha256_count": 624,
+    "total_records": 713,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -104,9 +104,10 @@
       "2026-12-05 B5.3 integration R1: nine historical source/report/archive/stream references independently rehashed, one system Python interpreter owner-observed unapproved hash. Prior successful doc-only sync/preflight reused; 97 recorded Git calls and 24 target identities PASS, two loader errors, no actual business tests or Taro build. No operational pin changes. Existing project venv interpreter identity and five dist-info versions subsequently owner-observed, not approved or runtime-validated.",
       "2026-12-05 B5.3 resume R1: exact two historical source/report references rehashed, four base-runtime/cfg references owner-observed unapproved. Incorrect historical system-Python binding confirmed; 15 recorded Git calls exit0, zero Python calls, no backend/Taro tests. Preserve all prior evidence and owner scoped launcher adoption; no operational pin changes.",
       "2026-12-05 B5.3 integration resume R2 scoped actual owner report and rejected R3 original source: three new historical references, exact uploaded bytes rehashed, no new operational pins or independent Windows execution. Static findings F01–F06 OPEN; R3.1 not generated. Legacy scanned-document aggregate retained.",
-      "2026-12-05 B5.3 R3.1 failed static review and exact recovered Migration 0010 review copy: seven new evidence references (five SHA256, one blob, one commit), prior 700 records unchanged, six historical and one observed unapproved; no new operational pins or Windows validation. Legacy scanned-document aggregate retained."
+      "2026-12-05 B5.3 R3.1 failed static review and exact recovered Migration 0010 review copy: seven new evidence references (five SHA256, one blob, one commit), prior 700 records unchanged, six historical and one observed unapproved; no new operational pins or Windows validation. Legacy scanned-document aggregate retained.",
+      "2026-12-05 B5.3 R3.2 failed independent review, six historical references from exact prior uploaded artifacts and current fixed checkpoint blob/size readback, all 707 prior records unchanged, no operational pin or status promotions; no native or migration execution. Legacy scanned-document aggregate retained."
     ],
-    "distinct_64_hex_values_records_only": 585
+    "distinct_64_hex_values_records_only": 590
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -8964,6 +8965,111 @@
       "reviewed_main_commit": "62fcaba2f10496a31e9fe9f76c276c8434030cd8",
       "date": "2026-12-05",
       "previous_checkpoint": "9968460c597d1de3a088e7e79f4257beff251071"
+    },
+    "CJ_B53_INTEGRATION_RESUME_R32_REJECTED_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "PRIOR_EXACT_UPLOAD_SHA256_REFERENCE; CURRENT_FIXED_CHECKPOINT_GIT_BLOB_SIZE_MATCH; OWNER_TRANSMITTED_FAILED_REVIEW; NO_OPERATIONAL_PIN",
+      "object": "Development/Review/B53_INTEGRATION_RESUME_R3_2_20261205/CJ_B53_INTEGRATION_RESUME_R3_2.ps1",
+      "value": "2a7616682a0ec1bd22e1e8588b2cbb7ab17e44c83c17a4f9a04b040998bdcd9f",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-073 — 2026-12-05 B5.3 R3.2 failed independent review / trusted launch and approval boundary"
+        }
+      ],
+      "reviewed_main_commit": "7d90f5ac682e73f10e89a32686199014c6ead4b4",
+      "date": "2026-12-05",
+      "size": 86669,
+      "git_blob": "74770d65f55a9f4349b297e5efdc0896f909030e",
+      "checkpoint_commit": "736bf0e596d92483593cd79ee99f501eb634c319"
+    },
+    "CJ_B53_INTEGRATION_RESUME_R32_REJECTED_OBSERVER": {
+      "type": "SCRIPT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "PRIOR_EXACT_UPLOAD_SHA256_REFERENCE; CURRENT_FIXED_CHECKPOINT_GIT_BLOB_SIZE_MATCH; OWNER_TRANSMITTED_FAILED_REVIEW; NO_OPERATIONAL_PIN",
+      "object": "Development/Review/B53_INTEGRATION_RESUME_R3_2_20261205/CJ_B53_INTEGRATION_RESUME_R3_2_OBSERVER.ps1",
+      "value": "0d038ed4d891ba74ebbfe339e4064e505a0fae2054b2a857f0a04e08b878ca36",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-073 — 2026-12-05 B5.3 R3.2 failed independent review / trusted launch and approval boundary"
+        }
+      ],
+      "reviewed_main_commit": "7d90f5ac682e73f10e89a32686199014c6ead4b4",
+      "date": "2026-12-05",
+      "size": 28196,
+      "git_blob": "3310ba94c10e3e8f556f42c72498f777de08db1e",
+      "checkpoint_commit": "736bf0e596d92483593cd79ee99f501eb634c319"
+    },
+    "CJ_B53_INTEGRATION_RESUME_R32_SOURCE_DIFF": {
+      "type": "FILE_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "PRIOR_EXACT_UPLOAD_SHA256_REFERENCE; CURRENT_FIXED_CHECKPOINT_GIT_BLOB_SIZE_MATCH; OWNER_TRANSMITTED_FAILED_REVIEW; NO_OPERATIONAL_PIN",
+      "object": "Development/Review/B53_INTEGRATION_RESUME_R3_2_20261205/CJ_B53_INTEGRATION_RESUME_R3_2.diff",
+      "value": "530fccc98d5e44d2d4c12326ac439f6f0d51d310bbe90b0cbeac5c0c154518d0",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-073 — 2026-12-05 B5.3 R3.2 failed independent review / trusted launch and approval boundary"
+        }
+      ],
+      "reviewed_main_commit": "7d90f5ac682e73f10e89a32686199014c6ead4b4",
+      "date": "2026-12-05",
+      "size": 52942,
+      "git_blob": "d492a349b4301d26ecf39ab171383d9d82c5fe12",
+      "checkpoint_commit": "736bf0e596d92483593cd79ee99f501eb634c319"
+    },
+    "CJ_B53_INTEGRATION_RESUME_R32_STATIC_VALIDATION": {
+      "type": "REPORT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "PRIOR_EXACT_UPLOAD_SHA256_REFERENCE; CURRENT_FIXED_CHECKPOINT_GIT_BLOB_SIZE_MATCH; OWNER_TRANSMITTED_FAILED_REVIEW; NO_OPERATIONAL_PIN",
+      "object": "Development/Review/B53_INTEGRATION_RESUME_R3_2_20261205/CJ_B53_R3_2_VALIDATION.json",
+      "value": "2aa0d4cd1bb3b367e6b0604e71626c1602e6e9096c0b545b5ec4e41ae5ad0bbb",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-073 — 2026-12-05 B5.3 R3.2 failed independent review / trusted launch and approval boundary"
+        }
+      ],
+      "reviewed_main_commit": "7d90f5ac682e73f10e89a32686199014c6ead4b4",
+      "date": "2026-12-05",
+      "size": 4107,
+      "git_blob": "7bf6eb963c515e36d81f3f6ae7d1d67d54ca514d",
+      "checkpoint_commit": "736bf0e596d92483593cd79ee99f501eb634c319"
+    },
+    "CJ_B53_INTEGRATION_RESUME_R32_REVIEW_PACKET": {
+      "type": "FILE_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "PRIOR_EXACT_UPLOAD_SHA256_REFERENCE; CURRENT_FIXED_CHECKPOINT_GIT_BLOB_SIZE_MATCH; OWNER_TRANSMITTED_FAILED_REVIEW; NO_OPERATIONAL_PIN",
+      "object": "Development/Review/B53_INTEGRATION_RESUME_R3_2_20261205/CJ_B53_R3_2_INDEPENDENT_REVIEW.md",
+      "value": "0feba47032f355775c36b90be6046ca6db347f8311d3122e07690b8aa88f9bd1",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-073 — 2026-12-05 B5.3 R3.2 failed independent review / trusted launch and approval boundary"
+        }
+      ],
+      "reviewed_main_commit": "7d90f5ac682e73f10e89a32686199014c6ead4b4",
+      "date": "2026-12-05",
+      "size": 7263,
+      "git_blob": "d432d9792a1ae5c48dfcf1bb3fbb09a686827444",
+      "checkpoint_commit": "736bf0e596d92483593cd79ee99f501eb634c319"
+    },
+    "CJ_B53_R32_REJECTED_REVIEW_CHECKPOINT": {
+      "type": "GIT_COMMIT",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "FIXED_CHECKPOINT_TREE_5_OF_5_BLOB_SIZE_MATCH; OWNER_TRANSMITTED_FAILED_REVIEW; NO_EXECUTION_APPROVAL",
+      "object": "checkpoint/2026-12-05-b53-integration-r32-review",
+      "value": "736bf0e596d92483593cd79ee99f501eb634c319",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-073 — 2026-12-05 B5.3 R3.2 failed independent review / trusted launch and approval boundary"
+        }
+      ],
+      "reviewed_main_commit": "7d90f5ac682e73f10e89a32686199014c6ead4b4",
+      "date": "2026-12-05"
     }
   },
   "network_baseline": {
@@ -9843,6 +9949,13 @@
       "change": "B5.3 R3.1 review failure, exact 0010 source recovery, seven evidence references, all 700 prior records unchanged; no new operational pins.",
       "prior_registry_blob": "79a7d9cc7385c2fc27ddbed7f788a96f529a009c",
       "prior_main_commit": "62fcaba2f10496a31e9fe9f76c276c8434030cd8"
+    },
+    {
+      "date": "2026-12-05",
+      "version": "1.95",
+      "change": "B5.3 R3.2 rejected review/source/assembly evidence, six historical references, prior 707 records unchanged; no new operational pins.",
+      "prior_registry_blob": "b053f72de1559dd9e76077d0e09b55a36f18617b",
+      "prior_main_commit": "7d90f5ac682e73f10e89a32686199014c6ead4b4"
     }
   ],
   "diagnostic_image_inventory": {
