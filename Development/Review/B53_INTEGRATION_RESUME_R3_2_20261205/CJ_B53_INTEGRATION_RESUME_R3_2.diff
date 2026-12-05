@@ -1,0 +1,596 @@
+--- CJ_B53_INTEGRATION_RESUME_R3_1.ps1
++++ CJ_B53_INTEGRATION_RESUME_R3_2.ps1
+@@ -1,23 +1,22 @@
+ #Requires -Version 7.6.10
+-# R3.1 REVIEW CANDIDATE ONLY; independent exact-source approval and Windows validation required.
+-# PR68 canonical LL3.87 / Registry1.93; F01-F06 targeted correction.
+-# Original R3 and R2 evidence remain immutable. No full integration PASS.
+-# New bounded tests: uninstalled-supervisor HTTP rejection and owned synthetic SQLite migration.
+-# Does not execute historical supervised HTTP positive flows or Taro.
+-# Independent exact-source review and specific synthetic execution authorization required.
+-# No patch application, worktree creation, fetch/merge/push, install, real DB, Docker or release.
++# R3.2 REVIEW CANDIDATE ONLY; no execution without independent exact-source approval,
++# canonical adoption, Windows containment prerequisites and separate scoped authorization.
++# Single controller entry, no worker mode. Reviewed observer retains outer Job Object,
++# 30-minute lifetime, actual controller exit and independent evidence verification.
++# Controller-only output is provisional; no real DB, Docker, product change or release.
++[CmdletBinding(PositionalBinding=$false)]
+ param(
+     [Parameter(Mandatory)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$ExpectedSourceSha256,
++    [Parameter(Mandatory)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$ObserverSourceSha256,
+     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$ReviewReference,
++    [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string]$ApprovedGovernanceMain,
++    [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string]$ApprovedRegistryBlob,
+     [switch]$AuthorizeSyntheticMigration,
+-    [switch]$ExclusiveTrustedSession,
+-    [switch]$Worker,
+-    [string]$WorkerRunDir,
+-    [string]$WorkerNonce
++    [switch]$ExclusiveTrustedSession
+ )
+ Set-StrictMode -Version Latest
+ $ErrorActionPreference = 'Stop'
+-Write-Host "$([char]27)[1;38;2;0;160;210m===== B5.3 BACKEND INTEGRATION RESUME R3.1 =====$([char]27)[0m"
++Write-Host "$([char]27)[1;38;2;0;160;210m===== B5.3 BACKEND INTEGRATION RESUME R3.2 =====$([char]27)[0m"
+ $ProjectRoot = 'E:\Code\Unity Hub\Code\CoupleJudge'
+ $GitExe = 'D:\Program Files\Git\cmd\git.exe'
+ $TechnicalBase = 'f6ff398ae7d953fe2917eb1057907285df4fb15a'
+@@ -25,8 +24,21 @@
+ $PR66Main = 'a389bd9f8dda1c9eec2207bf9ad63ce4f574a652'
+ $R2GovernanceMain = 'a4bf3a4c2782653f5ce253fa439202e1369ab9e1'
+ $R2RegistryBlob = 'b40293353a72f75ea2c7a0b8a02847b91a51c291'
+-$GovernanceMain = '62fcaba2f10496a31e9fe9f76c276c8434030cd8'
+-$RegistryBlob = '79a7d9cc7385c2fc27ddbed7f788a96f529a009c'
++$PR68Main = '62fcaba2f10496a31e9fe9f76c276c8434030cd8'
++$PreparationMain = '7d90f5ac682e73f10e89a32686199014c6ead4b4'
++$PreparationRegistryBlob = 'b053f72de1559dd9e76077d0e09b55a36f18617b'
++$GovernanceMain = $ApprovedGovernanceMain.ToLowerInvariant()
++$RegistryBlob = $ApprovedRegistryBlob.ToLowerInvariant()
++$ExpectedSourceSha256=$ExpectedSourceSha256.ToLowerInvariant()
++$ObserverSourceSha256=$ObserverSourceSha256.ToLowerInvariant()
++$CurrentRegistryVersion='NOT_VERIFIED';$CurrentRegistryCount=$null;$CurrentLLVersion='NOT_VERIFIED'
++$RejectedR31SourceHash='d2fff4596e77e8328d1cf30cff5b88e8cc870bd6aae8994e70d19eb4fa3afb86'
++$RejectedR31Checkpoint='9968460c597d1de3a088e7e79f4257beff251071'
++$Recovered0010Checkpoint='b5fce0fda1781092158d3646d854348a51b87a6e'
++$ExpectedProbeHash='9e5b2243edaf56e1cba48c34255cf45654665114bc4572d201aabdc2b7aa38e8'
++$ExpectedHttpHash='cc365dc3ba19c695fb60c0ebdf7a1e4b5afba48a5b6cd672f0f57fbdffcb6982'
++$ExpectedMigrationHash='dd09967070ab80e014ac78d61e71a175b243d545fd3b097c37e47e52f8d1133f'
++$Expected0010Sha256='b787eb22804b64eacd6d47419ba3d46b44b36958d94360886ff888fb5d27fad1'
+ $OriginalR3Hash = '446e0246e81b35923a27a4d4fcd3a4830bd7875897648bf2bfd68f364838dea2'
+ $Candidate = Join-Path $ProjectRoot 'Development\Stage\B53_INT_d43591484b76'
+ $Venv = Join-Path $ProjectRoot '.venv'
+@@ -58,7 +70,7 @@
+ $Checks = [ordered]@{}
+ $GitCalls = [System.Collections.Generic.List[object]]::new()
+ $PythonCalls = [System.Collections.Generic.List[object]]::new()
+-$RunDir = $null; $ReportPath = $null; $ReportHash = $null; $ReportFailure = $null
++$RunDir = $null; $OwnedRun=$false; $ReportPath = $null; $ReportHash = $null; $ReportFailure = $null
+ $SourceHash = $null; $Stage = 'INITIAL'; $Status = 'BLOCKED'; $Failure = $null; $ExitCode = 1
+ $Backend = 'NOT_EXECUTED'; $TestExit = $null; $Dependency = 'NOT_EXECUTED'
+ $TargetPins = @'
+@@ -133,6 +145,15 @@
+     public sealed class Result { public bool Started; public bool TimedOut; public bool TreeEmpty; public long? ExitCode; public string PrimaryFailure; public string CleanupFailure; }
+     static uint Active(IntPtr job) { Accounting a; Require(QueryInformationJobObject(job,1,out a,(uint)Marshal.SizeOf<Accounting>(),IntPtr.Zero),"JOB_ACCOUNTING"); return a.active; }
+     static bool Drain(IntPtr job) { for(int i=0;i<200;i++){if(Active(job)==0)return true;System.Threading.Thread.Sleep(50);}return Active(job)==0; }
++    [DllImport("kernel32.dll",SetLastError=true)] static extern bool IsProcessInJob(IntPtr process,IntPtr job,[MarshalAs(UnmanagedType.Bool)] out bool member);
++    [DllImport("kernel32.dll")] static extern IntPtr GetCurrentProcess();
++    [DllImport("kernel32.dll",EntryPoint="QueryInformationJobObject",SetLastError=true)] static extern bool QueryCurrentLimits(IntPtr job,int kind,out ExtendedLimits info,uint size,IntPtr returned);
++    public static void RequireCurrentKillOnCloseJob() {
++        bool member; Require(IsProcessInJob(GetCurrentProcess(),IntPtr.Zero,out member),"CURRENT_JOB_MEMBERSHIP");
++        if(!member) throw new IOException("CONTROLLER_NOT_IN_JOB");
++        ExtendedLimits limits; Require(QueryCurrentLimits(IntPtr.Zero,9,out limits,(uint)Marshal.SizeOf<ExtendedLimits>(),IntPtr.Zero),"CURRENT_JOB_LIMITS");
++        if((limits.basic.flags&0x2000)==0 || (limits.basic.flags&0x1800)!=0) throw new IOException("CONTROLLER_JOB_LIMITS_REJECTED");
++    }
+     // Atomic job assignment + explicit inherited handle list, no uncontained Process.Start interval.
+     public static Result Run(string exe,string[] args,string cwd,Dictionary<string,string> env,string stdout,string stderr,uint timeout) {
+         var result=new Result(); IntPtr job=IntPtr.Zero,attrs=IntPtr.Zero,jobPtr=IntPtr.Zero,handles=IntPtr.Zero,environment=IntPtr.Zero; bool initialized=false; PI pi=new PI(); SafeFileHandle so=null,se=null,si=null;
+@@ -168,7 +189,7 @@
+ }
+ '@
+ 
+-$NativeHashExpected='8653634d1b5e76e3791b0ce4f85da1f3296680975dd753e01b0452b3a4124295'
++$NativeHashExpected='c56cd8d9a54c05dad7f0b33e6082585658db57b476fdcae196ae312f74eeeec1'
+ $HeldDirs=[Collections.Generic.Dictionary[string,Microsoft.Win32.SafeHandles.SafeFileHandle]]::new([StringComparer]::OrdinalIgnoreCase)
+ $HeldFiles=[Collections.Generic.Dictionary[string,IO.FileStream]]::new([StringComparer]::OrdinalIgnoreCase)
+ $Utf8=[Text.UTF8Encoding]::new($false,$true)
+@@ -264,7 +285,7 @@
+     $prefix = Join-Path $RunDir ('git-{0:D3}' -f $n)
+     $stdout = "$prefix.stdout"
+     $stderr = "$prefix.stderr"
+-    $record = [ordered]@{ number=$n; argv=@($Arguments); started=$false; exit_code=$null; timed_out=$false; stdout=$null; stderr=$null }
++    $record = [ordered]@{ number=$n; argv=@($Arguments); full_argv=@(); started=$false; exit_code=$null; timed_out=$false; stdout=$null; stderr=$null }
+     $GitCalls.Add($record)
+     $psi = [System.Diagnostics.ProcessStartInfo]::new()
+     $psi.FileName = $GitExe
+@@ -283,6 +304,7 @@
+     $psi.ArgumentList.Add($ProjectRoot)
+     foreach ($arg in $Arguments) { $psi.ArgumentList.Add($arg) }
+     $record.evidence_failure=$null;$record.tree_empty=$false;$record.primary_failure=$null;$record.cleanup_failure=$null
++    $record.full_argv=@($psi.ArgumentList)
+     $exit=Invoke-Contained $GitExe (@($psi.ArgumentList)) $ProjectRoot $psi.Environment $stdout $stderr 60000 $record
+     if($exit -ne 0){throw "GIT_CALL_${n}_FAILED"}
+     return (Read-LockedText $stdout)
+@@ -327,7 +349,7 @@
+ }
+ function Invoke-IsolatedPython {
+     param([string]$Name,[string]$WorkingDir,[string[]]$Arguments,[string]$TempPath)
+-    $record = [ordered]@{name=$Name;argv=@($Arguments);started=$false;exit_code=$null;timed_out=$false;stdout=$null;stderr=$null}
++    $record = [ordered]@{name=$Name;argv=@($Arguments);full_argv=@();started=$false;exit_code=$null;timed_out=$false;stdout=$null;stderr=$null}
+     $PythonCalls.Add($record)
+     $null=Assert-VenvRuntimeIdentity
+     $stdout=Join-Path $RunDir "$Name.stdout"; $stderr=Join-Path $RunDir "$Name.stderr"
+@@ -340,6 +362,7 @@
+     $psi.Environment['TEMP']=$TempPath; $psi.Environment['TMP']=$TempPath
+     foreach ($arg in @('-I','-B','-X','utf8','-u')+$Arguments) { $psi.ArgumentList.Add($arg) }
+     $record.evidence_failure=$null;$record.tree_empty=$false;$record.primary_failure=$null;$record.cleanup_failure=$null
++    $record.full_argv=@($psi.ArgumentList)
+     $exit=Invoke-Contained $Python @($psi.ArgumentList) $WorkingDir $psi.Environment $stdout $stderr 120000 $record
+     $null=Assert-VenvRuntimeIdentity
+     return $exit
+@@ -444,49 +467,134 @@
+     $Checks.projection_integrity='EXACT_MATCH'
+ }
+ 
+-# Parent launcher is deliberately the only supported entry point. Worker output is provisional.
+-if(-not $Worker){
+-    $outerExit=1;$outerError=$null;$outerReportHash=$null;$outerRun=$null;$workerRecord=$null
+-    try {
+-        if(-not $AuthorizeSyntheticMigration -or -not $ExclusiveTrustedSession -or [string]::IsNullOrWhiteSpace($ReviewReference)){throw 'EXTERNAL_REVIEW_AUTHORIZATION_AND_EXCLUSIVE_SESSION_REQUIRED'}
+-        Initialize-Native
+-        Lock-Directory $ProjectRoot
+-        if([IO.Path]::GetDirectoryName($PSCommandPath) -ne (Join-Path $ProjectRoot 'Testing\Scripts') -or [IO.Path]::GetFileName($PSCommandPath) -ne 'CJ_B53_INTEGRATION_RESUME_R3_1.ps1'){throw 'SOURCE_LOCATION_MISMATCH'}
+-        $f=Lock-File $PSCommandPath;$sourceSha=[B53R31Native]::Sha256($f)
+-        if($sourceSha -ne $ExpectedSourceSha256){throw 'SOURCE_SHA256_MISMATCH'}
+-        $sourceText=[B53R31Native]::ReadText($f);$tokens=$null;$parseErrors=$null
+-        $null=[Management.Automation.Language.Parser]::ParseInput($sourceText,[ref]$tokens,[ref]$parseErrors)
+-        if($parseErrors.Count){throw 'SOURCE_PARSER_FAILED'}
+-        $pwsh=Join-Path $PSHOME 'pwsh.exe'
+-        if([Environment]::ProcessPath -ne $pwsh -or (Get-LockedHash $pwsh) -ne $PwshHashExpected){throw 'REGISTERED_PWSH_IDENTITY_CHANGED'}
+-        $runs=Join-Path $ProjectRoot 'Testing\Runs';Lock-Directory $runs
+-        $outerRun=Join-Path $runs ('CJ_B53_INTEGRATION_RESUME_R31_'+[DateTime]::UtcNow.ToString('yyyyMMdd_HHmmss')+'_'+[Guid]::NewGuid().ToString('N'))
+-        New-OwnedDirectory $outerRun
+-        $f.Position=0;$mem=[IO.MemoryStream]::new();try{$f.CopyTo($mem);Save-NewBytes (Join-Path $outerRun 'SOURCE.ps1') ($mem.ToArray())}finally{$mem.Dispose();$f.Position=0}
+-        $nonce=[Guid]::NewGuid().ToString('N')
+-        Save-NewText (Join-Path $outerRun 'LAUNCH_BINDING.json') ((@{nonce=$nonce;source_sha256=$sourceSha;governance_main=$GovernanceMain;review_reference_owner_supplied=$ReviewReference;review_reference_verified_by_script=$false}|ConvertTo-Json)+"`n")
+-        $workerRecord=[ordered]@{started=$false;exit_code=$null;timed_out=$false;stdout=$null;stderr=$null;evidence_failure=$null;tree_empty=$false;primary_failure=$null;cleanup_failure=$null}
+-        $envCopy=[Collections.Generic.Dictionary[string,string]]::new([StringComparer]::OrdinalIgnoreCase)
+-        foreach($pair in [Environment]::GetEnvironmentVariables().GetEnumerator()){if(-not ([string]$pair.Key).StartsWith('=')){$envCopy.Add([string]$pair.Key,[string]$pair.Value)}}
+-        $argsWorker=@('-NoProfile','-NonInteractive','-File',$PSCommandPath,'-ExpectedSourceSha256',$sourceSha,'-ReviewReference',$ReviewReference,'-AuthorizeSyntheticMigration','-ExclusiveTrustedSession','-Worker','-WorkerRunDir',$outerRun,'-WorkerNonce',$nonce)
+-        $actual=Invoke-Contained $pwsh $argsWorker $ProjectRoot $envCopy (Join-Path $outerRun 'worker.stdout') (Join-Path $outerRun 'worker.stderr') 1800000 $workerRecord
+-        $wrPath=Join-Path $outerRun 'WORKER_REPORT.json';$wrHash=Get-LockedHash $wrPath;$wr=Read-LockedText $wrPath|ConvertFrom-Json
+-        if($actual -ne 0 -or $wr.intended_exit -ne $actual -or $wr.status -ne 'SCOPED_TESTS_COMPLETE_PENDING_LAUNCHER_VERIFICATION' -or $wr.backend_reviewed -ne 'REUSED_PASS_SCOPED_15_DIRECT_SQLITE' -or $wr.dependency -ne 'PASS_SCOPED_IMPORTS_AND_PIP_CHECK' -or $wr.source_sha256 -ne $sourceSha -or $wr.governance_main -ne $GovernanceMain -or $wr.registry_blob -ne $RegistryBlob -or $wr.checks.final_integrity -ne 'MATCH' -or $wr.checks.projection_integrity -ne 'EXACT_MATCH' -or $wr.http_negative -ne 'PASS_SCOPED_3_SUPERVISOR_ABSENT_REJECTIONS' -or $wr.sqlite_migration -ne 'PASS_SCOPED_FRESH_AND_0009_TO_0010'){throw 'WORKER_RESULT_NOT_ACCEPTABLE'}
+-        foreach($call in @($wr.git_calls)+@($wr.python_calls)){
+-            if(-not $call.started -or -not $call.tree_empty -or $call.exit_code -ne 0 -or $call.timed_out -or $call.primary_failure -or $call.cleanup_failure -or $call.evidence_failure){throw 'CHILD_RESULT_NOT_ACCEPTABLE'}
+-            foreach($stream in @('stdout','stderr')){$entry=$call.$stream;if($entry.file -notmatch '^[A-Za-z0-9-]+\.(stdout|stderr)$'){throw 'STREAM_NAME_REJECTED'};$path=Join-Path $outerRun $entry.file;$streamFile=Lock-File $path;if($streamFile.Length -ne $entry.bytes -or [B53R31Native]::Sha256($streamFile) -ne $entry.sha256){throw 'STREAM_EVIDENCE_MISMATCH'}}
++function Assert-RegisteredValues([object]$Registry) {
++    if($Registry.records.Count -ne $Registry.scope.total_records -or $Registry.records.Count -lt 710){throw 'APPROVED_REGISTRY_COUNT_MISMATCH'}
++    $expected=[ordered]@{
++        CJ_B53_INTEGRATION_RESUME_R32_SOURCE=@('SCRIPT_SHA256',$SourceHash,'Testing/Scripts/CJ_B53_INTEGRATION_RESUME_R3_2.ps1')
++        CJ_B53_INTEGRATION_RESUME_R32_OBSERVER=@('SCRIPT_SHA256',$ObserverSourceSha256,'Testing/Scripts/CJ_B53_INTEGRATION_RESUME_R3_2_OBSERVER.ps1')
++        CJ_B53_MIGRATION_0010_APPROVED_SOURCE=@('FILE_SHA256',$Expected0010Sha256,'backend/migrations/versions/0010_b53_edit_revision.py')
++        CJ_B53_WINDOWS_GIT_EXE=@('TOOL_SHA256',$GitHashExpected,$null)
++        CJ_B53_WINDOWS_PWSH_EXE=@('TOOL_SHA256',$PwshHashExpected,$null)
++        CJ_B53_PROJECT_VENV_PYTHON_CANDIDATE=@('TOOL_SHA256',$ExpectedPythonHash,$null)
++        CJ_B53_PROJECT_VENV_CFG_CANDIDATE=@('FILE_SHA256',$ExpectedCfgHash,$null)
++        CJ_B53_PROJECT_VENV_BASE_EXE_CANDIDATE=@('TOOL_SHA256',$ExpectedBaseHash,$null)
++        CJ_B53_PROJECT_VENV_BASE_STABLE_DLL_CANDIDATE=@('TOOL_SHA256',$ExpectedStableDllHash,$null)
++        CJ_B53_PROJECT_VENV_BASE_VERSION_DLL_CANDIDATE=@('TOOL_SHA256',$ExpectedVersionDllHash,$null)
++    }
++    foreach($key in $expected.Keys){
++        if(-not $Registry.records.ContainsKey($key)){throw ('APPROVED_REGISTRY_KEY_MISSING: '+$key)}
++        $r=$Registry.records[$key];$want=$expected[$key]
++        if($r.status -cne 'REFERENCE_CURRENT_RECHECK_REQUIRED' -or $r.type -cne $want[0] -or $r.value -cne $want[1] -or ($null -ne $want[2] -and $r.object -cne $want[2])){throw ('APPROVED_REGISTRY_PIN_MISMATCH: '+$key)}
++    }
++}
++
++function Assert-GovernanceBinding {
++    # Reviewed preparation baseline and later owner-approved exact canonical successor.
++    # No fetch, checkout or merge; required objects must already exist locally.
++    if($GovernanceMain -eq $PreparationMain){throw 'R32_CANONICAL_ADOPTION_REQUIRED'}
++    $null=Invoke-CheckedGit @('merge-base','--is-ancestor',$PreparationMain,$GovernanceMain)
++    $changed=@((Invoke-CheckedGit @('diff','--no-ext-diff','--no-textconv','--name-only','--no-renames',$PreparationMain,$GovernanceMain,'--')).Trim() -split '\r?\n')
++    $allowed=@('TODOLIST.md','docs/BASELINE_REGISTRY.json','docs/BTWN_V1_0_Daily_Handover_2026-12-04_EOD.md','docs/LESSONS_LEARNED.md')
++    if('docs/BASELINE_REGISTRY.json' -notin $changed -or @($changed|Where-Object{$_ -cnotin $allowed}).Count){throw 'UNAPPROVED_GOVERNANCE_SUCCESSOR_SCOPE'}
++    if((Invoke-CheckedGit @('rev-parse',($PreparationMain+':docs/BASELINE_REGISTRY.json'))).Trim() -cne $PreparationRegistryBlob){throw 'PREPARATION_REGISTRY_MISMATCH'}
++    if((Invoke-CheckedGit @('rev-parse',($GovernanceMain+':docs/BASELINE_REGISTRY.json'))).Trim() -cne $RegistryBlob){throw 'APPROVED_REGISTRY_BLOB_MISMATCH'}
++    $registryText=Invoke-CheckedGit @('cat-file','blob',$RegistryBlob)
++    $registryStream=Join-Path $RunDir $GitCalls[$GitCalls.Count-1].stdout.file
++    if([B53R31Native]::GitBlob((Lock-File $registryStream)) -cne $RegistryBlob){throw 'REGISTRY_STREAM_BLOB_MISMATCH'}
++    $registry=$registryText|ConvertFrom-Json -AsHashtable
++    Assert-RegisteredValues $registry
++    $ll=Invoke-CheckedGit @('cat-file','blob',($GovernanceMain+':docs/LESSONS_LEARNED.md'))
++    if($ll -notmatch '(?m)^\*\*Version:\*\* ([0-9]+\.[0-9]+)\s*$'){throw 'LL_VERSION_UNREADABLE'}
++    $script:CurrentLLVersion=$Matches[1];$script:CurrentRegistryVersion=[string]$registry.version;$script:CurrentRegistryCount=$registry.records.Count
++    $Checks.approved_registry='EXACT_CANONICAL_ADOPTION_PINS_MATCH'
++    $Checks.preparation_main=$PreparationMain
++    $Checks.approved_governance_main=$GovernanceMain
++    $Checks.approved_registry_blob=$RegistryBlob
++}
++
++function Assert-ExactArgv([string[]]$Actual,[string[]]$Expected) {
++    if($Actual.Count -ne $Expected.Count){throw 'ARGUMENT_COUNT_MISMATCH'}
++    for($i=0;$i -lt $Expected.Count;$i++){if($Actual[$i] -cne $Expected[$i]){throw 'ARGUMENT_VALUE_MISMATCH'}}
++}
++function Assert-CallEvidence([object]$Call,[string]$Root,[string]$Stem) {
++    if($Call.started -ne $true -or $Call.tree_empty -ne $true -or $null -eq $Call.exit_code -or $Call.exit_code -ne 0 -or $Call.timed_out -or $Call.primary_failure -or $Call.cleanup_failure -or $Call.evidence_failure){throw ('CHILD_RESULT_NOT_ACCEPTABLE: '+$Stem)}
++    foreach($stream in @('stdout','stderr')){
++        $entry=$Call.$stream;$name=$Stem+'.'+$stream
++        if($null -eq $entry -or $entry.file -cne $name -or $entry.sha256 -notmatch '^[0-9a-f]{64}$' -or $null -eq $entry.bytes){throw 'STREAM_IDENTITY_REJECTED'}
++        $f=Lock-File (Join-Path $Root $name)
++        if($f.Length -ne $entry.bytes -or [B53R31Native]::Sha256($f) -cne $entry.sha256){throw 'STREAM_EVIDENCE_MISMATCH'}
++    }
++}
++function Assert-RunEvidence([string]$Root,[object[]]$GitRecords,[object[]]$PythonRecords) {
++    # Expected success-path command vectors are independent of the submitted report.
++    $g=@('-C',$Candidate,'-c','core.autocrlf=false','-c','core.eol=lf')
++    $expected=[Collections.Generic.List[object]]::new()
++    $expected.Add([string[]]@('rev-parse','--show-toplevel'))
++    $expected.Add([string[]]@('config','--get','remote.origin.url'))
++    $expected.Add([string[]]@('ls-remote','--exit-code','origin','refs/heads/main'))
++    $expected.Add([string[]]@('merge-base','--is-ancestor',$PreparationMain,$GovernanceMain))
++    $expected.Add([string[]]@('diff','--no-ext-diff','--no-textconv','--name-only','--no-renames',$PreparationMain,$GovernanceMain,'--'))
++    $expected.Add([string[]]@('rev-parse',($PreparationMain+':docs/BASELINE_REGISTRY.json')))
++    $expected.Add([string[]]@('rev-parse',($GovernanceMain+':docs/BASELINE_REGISTRY.json')))
++    $expected.Add([string[]]@('cat-file','blob',$RegistryBlob))
++    $expected.Add([string[]]@('cat-file','blob',($GovernanceMain+':docs/LESSONS_LEARNED.md')))
++    $expected.Add([string[]]@('rev-parse','HEAD'))
++    $expected.Add([string[]]@('branch','--show-current'))
++    $expected.Add([string[]]@('status','--porcelain=v1','--untracked-files=no'))
++    $expected.Add([string[]]@('worktree','list','--porcelain'))
++    for($round=0;$round -lt 2;$round++){
++        $expected.Add([string[]]($g+@('rev-parse','HEAD')))
++        $expected.Add([string[]]($g+@('rev-parse','--show-toplevel')))
++        $expected.Add([string[]]($g+@('diff','--cached','--raw','--abbrev=40','--no-renames','--')))
++        $expected.Add([string[]]($g+@('diff','--no-ext-diff','--no-textconv','--name-only','--')))
++        $expected.Add([string[]]($g+@('ls-files','-v','--','backend','frontend')))
++        $expected.Add([string[]]($g+@('ls-files','--others','--exclude-standard','--','backend')))
++        $expected.Add([string[]]($g+@('ls-files','--others','--ignored','--exclude-standard','--','backend')))
++        $expected.Add([string[]]($g+@('ls-tree','-r','--full-tree',$TechnicalBase,'--','backend')))
++        if($round -eq 0){
++            $expected.Add([string[]]($g+@('hash-object','--no-filters','--',(Join-Path $Candidate 'backend\requirements.txt'))))
++            foreach($rel in @('backend/app/main.py','backend/app/database.py','backend/app/services/g01_send_supervisor_candidate.py','backend/migrations/env.py','backend/migrations/g01_sqlite_implementation.py','backend/migrations/versions/0010_b53_edit_revision.py')){
++                $expected.Add([string[]]($g+@('hash-object','--no-filters','--',(Join-Path $Candidate $rel))))
++            }
+         }
+-        foreach($pair in @(@('SOURCE.ps1',$sourceSha),@('native-helper.cs',$NativeHashExpected),@('venv-probe.py',$wr.checks.venv_probe_sha256),@('http-fail-closed.py',$wr.checks.http_helper_sha256),@('migration-synthetic.py',$wr.checks.migration_helper_sha256))){if((Get-LockedHash (Join-Path $outerRun $pair[0])) -ne $pair[1]){throw 'LAUNCHER_HELPER_EVIDENCE_MISMATCH'}}
+-        # Never label the outer script itself PASS before observing its actual OS exit independently.
+-        $report=[ordered]@{status='SCOPED_CHILD_VERIFIED_PENDING_ACTUAL_OUTER_EXIT';scope='R31_NEGATIVE_HTTP_AND_SYNTHETIC_MIGRATION_ONLY';source_sha256=$sourceSha;governance_main=$GovernanceMain;registry_blob=$RegistryBlob;registry_version='1.93';ll_version='3.87';worker_report_sha256=$wrHash;worker_actual_exit=$actual;worker=$workerRecord;native_helper_sha256=$NativeHashExpected;http_helper_sha256=$wr.checks.http_helper_sha256;migration_helper_sha256=$wr.checks.migration_helper_sha256;probe_sha256=$wr.checks.venv_probe_sha256;intended_outer_exit=0;actual_outer_exit='EXTERNAL_OBSERVATION_REQUIRED';full_integration='BLOCKED';r1_2='PAUSED';release_gate='V1_NO_GO';limitations=@('No independent review implied by supplied reference','New backend projection has a protected read/execute directory ACL; trusted exclusive Windows owner session required, including no concurrent dependency-tree writers; administrator or malicious same-user ACL changes outside containment claim','Installed dependencies observed and locked, vendor/transitive provenance not independently certified','Supervised positive HTTP, full backend, Taro not executed')}
+-        $outerReportHash=Publish-Report (Join-Path $outerRun 'FINAL_REPORT.json') $report
+-        $outerExit=0
+-    }catch{
+-        $outerError=$_.Exception.Message
+-        if($outerRun -and $HeldDirs.ContainsKey($outerRun)){try{$null=Publish-Report (Join-Path $outerRun 'LAUNCHER_FAILURE.json') ([ordered]@{status='BLOCKED';failure=$outerError;worker=$workerRecord;intended_outer_exit=1;full_integration='BLOCKED';release_gate='V1_NO_GO'})}catch{[Console]::Error.WriteLine('FAILURE_EVIDENCE_PERSISTENCE: '+$_.Exception.Message)}}
+-    }finally{Release-Locks}
+-    Write-Host "RUN_DIR=$outerRun";Write-Host "FINAL_REPORT_SHA256=$outerReportHash";Write-Host "FAILURE=$outerError";Write-Host "INTENDED_OUTER_EXIT=$outerExit";Write-Host 'ACTUAL_OUTER_EXIT=EXTERNAL_OBSERVATION_REQUIRED';Write-Host 'FULL_INTEGRATION=BLOCKED';Write-Host 'RELEASE_GATE=V1_NO_GO'
+-    exit $outerExit
++    }
++    $expected.Add([string[]]@('rev-parse','HEAD'))
++    $expected.Add([string[]]@('status','--porcelain=v1','--untracked-files=no'))
++    $expected.Add([string[]]@('worktree','list','--porcelain'))
++    $expected.Add([string[]]@('ls-remote','--exit-code','origin','refs/heads/main'))
++    if($expected.Count -ne 40 -or $GitRecords.Count -ne $expected.Count){throw 'GIT_CALL_SET_MISMATCH'}
++    for($i=0;$i -lt $expected.Count;$i++){
++        $c=$GitRecords[$i];$n=$i+1
++        if($c.number -ne $n){throw 'GIT_CALL_SEQUENCE_MISMATCH'}
++        Assert-ExactArgv $c.argv $expected[$i]
++        Assert-ExactArgv $c.full_argv (@('-C',$ProjectRoot)+$expected[$i])
++        Assert-CallEvidence $c $Root ('git-{0:D3}' -f $n)
++    }
++    $backend=Join-Path $Root 'backend-projection\backend'
++    $pExpected=@(
++        @{name='venv-probe';argv=@((Join-Path $Root 'venv-probe.py'),$Venv,$ExpectedBaseExe,$Candidate)},
++        @{name='pip-check';argv=@('-m','pip','check')},
++        @{name='http-fail-closed';argv=@((Join-Path $Root 'http-fail-closed.py'),$backend)},
++        @{name='migration-synthetic';argv=@((Join-Path $Root 'migration-synthetic.py'),$backend,$Root)}
++    )
++    if($PythonRecords.Count -ne 4){throw 'PYTHON_CALL_SET_MISMATCH'}
++    for($i=0;$i -lt 4;$i++){
++        $c=$PythonRecords[$i];$want=$pExpected[$i]
++        if($c.name -cne $want.name){throw 'PYTHON_CALL_SEQUENCE_MISMATCH'}
++        Assert-ExactArgv $c.argv $want.argv
++        Assert-ExactArgv $c.full_argv (@('-I','-B','-X','utf8','-u')+$want.argv)
++        Assert-CallEvidence $c $Root $want.name
++    }
++    foreach($pair in @(@('SOURCE.ps1',$SourceHash),@('native-helper.cs',$NativeHashExpected),@('venv-probe.py',$ExpectedProbeHash),@('http-fail-closed.py',$ExpectedHttpHash),@('migration-synthetic.py',$ExpectedMigrationHash))){
++        if((Get-LockedHash (Join-Path $Root $pair[0])) -cne $pair[1]){throw 'INDEPENDENT_EXPECTED_HELPER_HASH_MISMATCH'}
++    }
++    $reg=Join-Path $Root 'git-008.stdout'
++    if([B53R31Native]::GitBlob((Lock-File $reg)) -cne $RegistryBlob){throw 'REGISTRY_EVIDENCE_BLOB_MISMATCH'}
++    Assert-RegisteredValues (Read-LockedText $reg|ConvertFrom-Json -AsHashtable)
++    if('HTTP_NEGATIVE_CASES=3' -cnotin ((Read-LockedText (Join-Path $Root 'http-fail-closed.stdout')) -split '\r?\n')){throw 'HTTP_SUMMARY_MISMATCH'}
++    foreach($line in @('PASS_SYNTHETIC_MIGRATION=migration-fresh','PASS_SYNTHETIC_MIGRATION=migration-from-0009','PASS_DEFAULT_NOTNULL_FK=migration-fresh','PASS_DEFAULT_NOTNULL_FK=migration-from-0009','MIGRATION_SCENARIOS=2','MIGRATION_SCHEMA_AND_CONSTRAINT_COVERAGE=2')){
++        if($line -cnotin ((Read-LockedText (Join-Path $Root 'migration-synthetic.stdout')) -split '\r?\n')){throw 'MIGRATION_SUMMARY_MISMATCH'}
++    }
+ }
+ 
+ try {
+@@ -496,20 +604,26 @@
+     if (-not $AuthorizeSyntheticMigration -or -not $ExclusiveTrustedSession -or [string]::IsNullOrWhiteSpace($ReviewReference)) {throw 'EXTERNAL_REVIEW_AUTHORIZATION_AND_EXCLUSIVE_SESSION_REQUIRED'}
+     if (-not $IsWindows -or $PSVersionTable.PSEdition -ne 'Core' -or $PSVersionTable.PSVersion.ToString() -ne '7.6.10') {throw 'WINDOWS_POWERSHELL_VERSION_MISMATCH'}
+     Initialize-Native
++    [B53R31Native]::RequireCurrentKillOnCloseJob()
++    $Checks.controller_job='KILL_ON_CLOSE_NO_BREAKAWAY_CHECKED'
+     Lock-Directory $ProjectRoot; Assert-ExactPath $PSCommandPath
+-    if ((Split-Path -Parent $PSCommandPath) -ne (Join-Path $ProjectRoot 'Testing\Scripts') -or (Split-Path -Leaf $PSCommandPath) -ne 'CJ_B53_INTEGRATION_RESUME_R3_1.ps1') {throw 'SOURCE_LOCATION_MISMATCH'}
++    if ((Split-Path -Parent $PSCommandPath) -ne (Join-Path $ProjectRoot 'Testing\Scripts') -or (Split-Path -Leaf $PSCommandPath) -ne 'CJ_B53_INTEGRATION_RESUME_R3_2.ps1') {throw 'SOURCE_LOCATION_MISMATCH'}
+     $SourceHash=(Get-LockedHash $PSCommandPath)
+     if ($SourceHash -ne $ExpectedSourceSha256) {throw 'SOURCE_SHA256_MISMATCH'}
+     $tokens=$null;$parseErrors=$null
+     $null=[System.Management.Automation.Language.Parser]::ParseFile($PSCommandPath,[ref]$tokens,[ref]$parseErrors)
+     if ($parseErrors.Count -ne 0) {throw 'SOURCE_PARSER_FAILED'}
+     $runs=Join-Path $ProjectRoot 'Testing\Runs'; Assert-ExactPath $runs
+-    if(-not $Worker){throw 'WORKER_ONLY_REQUIRES_OUTER_LAUNCHER'}
+-    if($WorkerNonce -notmatch '^[a-f0-9]{32}$' -or [IO.Path]::GetDirectoryName($WorkerRunDir) -ne $runs -or [IO.Path]::GetFileName($WorkerRunDir) -notmatch '^CJ_B53_INTEGRATION_RESUME_R31_[0-9]{8}_[0-9]{6}_[a-f0-9]{32}$'){throw 'WORKER_RUN_IDENTITY_MISMATCH'}
+-    $RunDir=$WorkerRunDir;Lock-Directory $RunDir
+-    $launch=Read-LockedText (Join-Path $RunDir 'LAUNCH_BINDING.json')|ConvertFrom-Json
+-    if($launch.nonce -ne $WorkerNonce -or $launch.source_sha256 -ne $SourceHash -or $launch.governance_main -ne $GovernanceMain){throw 'WORKER_LAUNCH_BINDING_MISMATCH'}
++    $pwsh=Join-Path $PSHOME 'pwsh.exe'
++    if([Environment]::ProcessPath -ne $pwsh -or (Get-LockedHash $pwsh) -ne $PwshHashExpected){throw 'REGISTERED_PWSH_IDENTITY_CHANGED'}
++    $RunDir=Join-Path $runs ('CJ_B53_INTEGRATION_RESUME_R32_'+[DateTime]::UtcNow.ToString('yyyyMMdd_HHmmss')+'_'+[Guid]::NewGuid().ToString('N'))
++    New-OwnedDirectory $RunDir; $OwnedRun=$true
++    $sourceFile=Lock-File $PSCommandPath
++    $mem=[IO.MemoryStream]::new()
++    try{$sourceFile.Position=0;$sourceFile.CopyTo($mem);Save-NewBytes (Join-Path $RunDir 'SOURCE.ps1') ($mem.ToArray())}finally{$mem.Dispose();$sourceFile.Position=0}
+     if((Get-LockedHash (Join-Path $RunDir 'SOURCE.ps1')) -ne $SourceHash){throw 'PRESERVED_SOURCE_MISMATCH'}
++    $Checks.entrypoint='SINGLE_CONTROLLER_NO_WORKER_MODE'
++    $Checks.observer_identity_is_expected_not_parent_authentication=$true
+     $original=Join-Path $ProjectRoot 'Testing\Scripts\CJ_B53_INTEGRATION_RESUME_R3.ps1'
+     if((Get-LockedHash $original) -ne $OriginalR3Hash){throw 'ORIGINAL_R3_HISTORY_MISMATCH'}
+     Save-NewText (Join-Path $RunDir 'native-helper.cs') $NativeCode
+@@ -546,8 +660,9 @@
+     $origin=(Invoke-CheckedGit @('config','--get','remote.origin.url')).Trim()
+     if ($origin -notin @('https://github.com/ccczzzh/CoupleJudge','https://github.com/ccczzzh/CoupleJudge.git')) {throw 'ORIGIN_MISMATCH'}
+     if ((Invoke-CheckedGit @('ls-remote','--exit-code','origin','refs/heads/main')).Trim() -ne ($GovernanceMain+"`trefs/heads/main")) {throw 'REMOTE_MAIN_CHANGED'}
++    Assert-GovernanceBinding
+     $localMain=(Invoke-CheckedGit @('rev-parse','HEAD')).Trim()
+-    if ($localMain -notin @($PreviousMain,$PR66Main,$R2GovernanceMain,$GovernanceMain) -or (Invoke-CheckedGit @('branch','--show-current')).Trim() -ne 'main' -or -not [string]::IsNullOrWhiteSpace((Invoke-CheckedGit @('status','--porcelain=v1','--untracked-files=no')))) {throw 'LOCAL_MAIN_STATE_CHANGED'}
++    if ($localMain -notin @($PreviousMain,$PR66Main,$R2GovernanceMain,$PR68Main,$PreparationMain,$GovernanceMain) -or (Invoke-CheckedGit @('branch','--show-current')).Trim() -ne 'main' -or -not [string]::IsNullOrWhiteSpace((Invoke-CheckedGit @('status','--porcelain=v1','--untracked-files=no')))) {throw 'LOCAL_MAIN_STATE_CHANGED'}
+     $Checks.local_main_before=$localMain; $Checks.canonical_main=$GovernanceMain; $Checks.canonical_registry_blob=$RegistryBlob
+     $Checks.local_sync='NOT_NEEDED_FOR_ISOLATED_TEST_NO_MUTATION'
+     Assert-ExactPath $Candidate; $g=@('-C',$Candidate,'-c','core.autocrlf=false','-c','core.eol=lf')
+@@ -571,6 +686,7 @@
+         $absolute=Join-Path $Candidate $path; Assert-ExactPath $absolute
+         if ((Invoke-CheckedGit ($g+@('hash-object','--no-filters','--',$absolute))).Trim() -ne $reviewedFiles[$path]) {throw 'REVIEWED_SOURCE_BLOB_MISMATCH'}
+     }
++    if((Get-LockedHash (Join-Path $Candidate 'backend/migrations/versions/0010_b53_edit_revision.py')) -cne $Expected0010Sha256){throw 'MIGRATION_0010_SHA256_MISMATCH'}
+     $Checks.remaining_entrypoint_blobs='MATCH'
+     $Stage='VENV_IDENTITY'
+     Assert-ExactPath $Python; Assert-ExactPath (Join-Path $Venv 'Lib\site-packages')
+@@ -606,6 +722,7 @@
+     $Stage='SEALED_BACKEND_PROJECTION'
+     $backendPath=New-BackendProjection
+     Assert-ProjectionClosure $backendPath
++    if((Get-LockedHash (Join-Path $backendPath 'migrations/versions/0010_b53_edit_revision.py')) -cne $Expected0010Sha256){throw 'PROJECTION_0010_SHA256_MISMATCH'}
+     $Stage='VENV_IMPORT_AND_DEPENDENCY_CHECK'
+     $probe=@'
+ import importlib, importlib.metadata as md, json, os, pathlib, site, sys
+@@ -635,6 +752,7 @@
+ '@
+     $probeFile=Join-Path $RunDir 'venv-probe.py';Save-NewText $probeFile $probe
+     $Checks.venv_probe_sha256=Get-LockedHash $probeFile
++    if($Checks.venv_probe_sha256 -cne $ExpectedProbeHash){throw 'PROBE_EXPECTED_HASH_MISMATCH'}
+     $Dependency='FAIL_OR_INTERRUPTED'
+     if ((Invoke-IsolatedPython 'venv-probe' $RunDir @($probeFile,$Venv,$baseExe,$Candidate) $temp) -ne 0) {throw 'VENV_IMPORT_OR_IDENTITY_FAILED'}
+     if ((Invoke-IsolatedPython 'pip-check' $RunDir @('-m','pip','check') $temp) -ne 0) {throw 'VENV_DEPENDENCY_CONSISTENCY_FAILED'}
+@@ -667,6 +785,7 @@
+     $httpFile=Join-Path $RunDir 'http-fail-closed.py'
+     Save-NewText $httpFile $httpCode
+     $Checks.http_helper_sha256=(Get-LockedHash $httpFile)
++    if($Checks.http_helper_sha256 -cne $ExpectedHttpHash){throw 'HTTP_EXPECTED_HASH_MISMATCH'}
+     if ((Invoke-IsolatedPython 'http-fail-closed' $backendPath @($httpFile,$backendPath) $temp) -ne 0) {throw 'HTTP_FAIL_CLOSED_NEGATIVE_FAILED'}
+     if ('HTTP_NEGATIVE_CASES=3' -notin ((Read-LockedText (Join-Path $RunDir 'http-fail-closed.stdout')) -split '\r?\n')) {throw 'HTTP_NEGATIVE_EVIDENCE_MISSING'}
+     $HttpScope='PASS_SCOPED_3_SUPERVISOR_ABSENT_REJECTIONS'
+@@ -727,14 +846,89 @@
+     return Config(str(backend/'alembic.ini'))
+ assert ScriptDirectory.from_config(config()).get_heads()==[HEAD], 'unexpected migration heads'
+ 
++def quote_name(name):
++    assert isinstance(name, str) and name and '\x00' not in name, 'invalid identifier'
++    return '"'+name.replace('"','""')+'"'
++
++
+ def snapshot(conn, table, columns=None):
+-    actual=tuple(sorted(r[1] for r in conn.execute('PRAGMA table_info('+table+')')))
+-    assert actual and all(c.isidentifier() for c in actual), 'unexpected column name'
++    actual=tuple(sorted(r[1] for r in conn.execute('PRAGMA table_info('+quote_name(table)+')')))
++    assert actual, 'missing table'
+     cols=actual if columns is None else columns
+     assert set(cols)<=set(actual), 'legacy column missing'
+-    quoted=','.join('"'+c+'"' for c in cols)
+-    rows=conn.execute('SELECT '+quoted+' FROM "'+table+'"').fetchall()
++    quoted=','.join(quote_name(c) for c in cols)
++    rows=conn.execute('SELECT '+quoted+' FROM '+quote_name(table)).fetchall()
+     return cols, sorted(rows,key=repr)
++
++
++def ddl_tokens(sql):
++    import re
++    return re.findall(r"""'(?:''|[^'])*'|"(?:""|[^"])*"|`(?:``|[^`])*`|\[[^\]]*\]|[A-Za-z_][A-Za-z_0-9]*|\d+|[^\s]""", sql)
++
++
++def without_edit_column(sql):
++    import re
++    pattern=r""",\s*(?:"edit_revision"|edit_revision)\s+INTEGER\s+(?:DEFAULT\s+(?:'1'|"1"|1)\s+NOT\s+NULL|NOT\s+NULL\s+DEFAULT\s+(?:'1'|"1"|1))(?=\s*[,\)])"""
++    matches=list(re.finditer(pattern,sql,re.I))
++    assert len(matches)==1, 'unexpected edit_revision DDL'
++    m=matches[0]
++    return sql[:m.start()]+sql[m.end():]
++
++
++def schema_snapshot(conn, omit_edit=False):
++    objects=conn.execute('SELECT type,name,tbl_name,sql FROM sqlite_schema ORDER BY type,name').fetchall()
++    tables=[name for kind,name,_,_ in objects if kind=='table' and not name.startswith('sqlite_')]
++    metadata={}
++    for table in tables:
++        q=quote_name(table)
++        columns=sorted((tuple(r[1:]) for r in conn.execute('PRAGMA table_xinfo('+q+')')
++                        if not (omit_edit and table=='decisions' and r[1]=='edit_revision')),key=repr)
++        fks=sorted(conn.execute('PRAGMA foreign_key_list('+q+')').fetchall(),key=repr)
++        indexes={}
++        for _,name,unique,origin,partial in conn.execute('PRAGMA index_list('+q+')'):
++            indexes[name]=(unique,origin,partial,tuple((r[0],*r[2:]) for r in conn.execute('PRAGMA index_xinfo('+quote_name(name)+')')))
++        metadata[table]=(columns,fks,indexes)
++    catalog=[]
++    for kind,name,table,sql in objects:
++        if omit_edit and kind=='table' and name=='decisions':
++            sql=without_edit_column(sql)
++        catalog.append((kind,name,table,None if sql is None else ddl_tokens(sql)))
++    return catalog,metadata
++
++
++def connect_checks(c):
++    c.execute('PRAGMA foreign_keys=ON')
++    assert c.execute('PRAGMA foreign_keys').fetchone()==(1,), 'foreign keys not enabled'
++
++
++def seed_relationship(c):
++    a,b,couple=[uuid.uuid4().hex for _ in range(3)]
++    for uid,name in [(a,'synthetic A'),(b,'synthetic B')]:
++        c.execute('INSERT INTO users(user_id,user_name,role,is_couple_linked,long_distance) VALUES (?,?,?,?,?)',(uid,name,'user',1,0))
++    c.execute('INSERT INTO couples(couple_id,partner_a_id,partner_b_id,status,version) VALUES (?,?,?,?,?)',(couple,a,b,'active',0))
++    for uid,side in [(a,'A'),(b,'B')]:
++        c.execute('INSERT INTO current_couple_memberships(user_id,couple_id,side,created_at) VALUES (?,?,?,?)',(uid,couple,side,'2026-01-01 00:00:00'))
++    return a,b,couple
++
++
++def insert_decision(c,case,actor,couple,title,revision=1):
++    c.execute('INSERT INTO decisions(case_id,created_by,couple_id,title,description,outcome_submitted,status,outcome_revision) VALUES (?,?,?,?,?,?,?,?)',
++              (case,actor,couple,title,'synthetic retained text',0,'created',revision))
++
++
++def require_rejection(c,sql,params,code):
++    c.execute('SAVEPOINT b53_constraint')
++    try:
++        try:
++            c.execute(sql,params)
++        except sqlite3.IntegrityError as exc:
++            assert exc.sqlite_errorcode==code, 'unexpected constraint error'
++        else:
++            raise AssertionError('required constraint accepted invalid insert')
++    finally:
++        c.execute('ROLLBACK TO b53_constraint')
++        c.execute('RELEASE b53_constraint')
++
+ 
+ def scenario(name, staged):
+     folder=run/name
+@@ -759,37 +953,55 @@
+             command.upgrade(config(),PREV)
+             regular_path(db)
+             with closing(sqlite3.connect(db)) as c:
++                connect_checks(c)
+                 assert c.execute('SELECT version_num FROM alembic_version').fetchall()==[(PREV,)]
+                 assert 'edit_revision' not in [r[1] for r in c.execute('PRAGMA table_info(decisions)')]
+-                c.execute('PRAGMA foreign_keys=ON')
+-                a,b,couple,case=[uuid.uuid4().hex for _ in range(4)]
+-                for uid,name in [(a,'synthetic A'),(b,'synthetic B')]:
+-                    c.execute('INSERT INTO users(user_id,user_name,role,is_couple_linked,long_distance) VALUES (?,?,?,?,?)',(uid,name,'user',1,0))
+-                c.execute('INSERT INTO couples(couple_id,partner_a_id,partner_b_id,status,version) VALUES (?,?,?,?,?)',(couple,a,b,'active',0))
+-                c.execute('INSERT INTO current_couple_memberships(user_id,couple_id,side,created_at) VALUES (?,?,?,?)',(a,couple,'A','2026-01-01 00:00:00'))
+-                c.execute('INSERT INTO current_couple_memberships(user_id,couple_id,side,created_at) VALUES (?,?,?,?)',(b,couple,'B','2026-01-01 00:00:00'))
+-                c.execute('INSERT INTO decisions(case_id,created_by,couple_id,title,outcome_submitted,status,outcome_revision) VALUES (?,?,?,?,?,?,?)',(case,a,couple,'synthetic B53',0,'created',1))
++                a,b,couple=seed_relationship(c)
++                case,case2=uuid.uuid4().hex,uuid.uuid4().hex
++                insert_decision(c,case,a,couple,'synthetic B53',1)
++                insert_decision(c,case2,b,couple,'synthetic B53 second',2)
++                c.execute('INSERT INTO outcome_reviews(case_id,user_id,confirmation,satisfaction_score) VALUES (?,?,?,?)',(case,a,'confirmed',4))
++                c.execute('INSERT INTO compromise_records(compromise_id,case_id,compromising_user_id,supported_user_id) VALUES (?,?,?,?)',(uuid.uuid4().hex,case,a,b))
++                c.execute('INSERT INTO outcome_revisions(case_id,revision,old_choice,new_choice,revised_by,reason,revised_at) VALUES (?,?,?,?,?,?,?)',(case,1,'A','B',a,'synthetic reason','2026-01-01 00:00:00'))
++                c.execute('INSERT INTO outcome_review_archives(case_id,revision,user_id,confirmation) VALUES (?,?,?,?)',(case,1,a,'confirmed'))
+                 c.commit()
+-                tables=('users','couples','current_couple_memberships','decisions')
++                prior_schema=schema_snapshot(c)
++                tables=tuple(t for t in prior_schema[1] if t!='alembic_version')
+                 before={table:snapshot(c,table) for table in tables}
+-                assert [len(before[t][1]) for t in tables]==[2,1,2,1], 'seeded row counts'
++                expected_counts={'users':2,'couples':1,'current_couple_memberships':2,'decisions':2,'outcome_reviews':1,'compromise_records':1,'outcome_revisions':1,'outcome_review_archives':1}
++                assert all(len(before[t][1])==count for t,count in expected_counts.items()), 'seeded row counts'
+             command.upgrade(config(),HEAD)
+         else:
+             command.upgrade(config(),HEAD)
+         regular_path(db)
+         with closing(sqlite3.connect(db)) as c:
++            connect_checks(c)
+             assert c.execute('SELECT version_num FROM alembic_version').fetchall()==[(HEAD,)]
+             columns=[r for r in c.execute('PRAGMA table_info(decisions)') if r[1]=='edit_revision']
+             assert len(columns)==1 and columns[0][2].upper()=='INTEGER' and columns[0][3]==1 and str(columns[0][4]).strip("'\"")== '1', 'edit_revision schema mismatch'
+             assert not c.execute('PRAGMA foreign_key_check').fetchall(), 'foreign key violations'
+             assert c.execute('PRAGMA integrity_check').fetchall()==[('ok',)], 'SQLite integrity failed'
+             if staged:
++                assert schema_snapshot(c,omit_edit=True)==prior_schema, 'legacy schema/constraint/index/catalog changed'
+                 for table,(cols,rows) in before.items():
+                     assert snapshot(c,table,cols)==(cols,rows), 'legacy named-column data changed: '+table
+                     if table!='decisions': assert snapshot(c,table)[0]==cols, 'related schema changed: '+table
+-                assert c.execute('SELECT case_id,edit_revision FROM decisions').fetchall()==[(case,1)], 'legacy revision backfill incorrect'
++                assert sorted(c.execute('SELECT case_id,edit_revision FROM decisions').fetchall())==sorted([(case,1),(case2,1)]), 'legacy revision backfill incorrect'
+                 assert set(snapshot(c,'decisions')[0])==set(before['decisions'][0])|{'edit_revision'}, 'unexpected decision schema delta'
++            else:
++                a,b,couple=seed_relationship(c)
++            # Behavioral checks use new synthetic records and exact expected error codes.
++            new_case=uuid.uuid4().hex
++            insert_decision(c,new_case,a,couple,'synthetic default')
++            assert c.execute('SELECT edit_revision FROM decisions WHERE case_id=?',(new_case,)).fetchall()==[(1,)], 'insert default mismatch'
++            require_rejection(c,'INSERT INTO decisions(case_id,created_by,couple_id,title,outcome_submitted,status,outcome_revision,edit_revision) VALUES (?,?,?,?,?,?,?,?)',
++                              (uuid.uuid4().hex,a,couple,'synthetic null',0,'created',1,None),sqlite3.SQLITE_CONSTRAINT_NOTNULL)
++            require_rejection(c,'INSERT INTO decisions(case_id,created_by,couple_id,title,outcome_submitted,status,outcome_revision) VALUES (?,?,?,?,?,?,?)',
++                              (uuid.uuid4().hex,uuid.uuid4().hex,couple,'synthetic invalid FK',0,'created',1),sqlite3.SQLITE_CONSTRAINT_FOREIGNKEY)
++            assert not c.execute('PRAGMA foreign_key_check').fetchall(), 'post-fixture foreign key violations'
++            c.rollback()
+         print('PASS_SYNTHETIC_MIGRATION='+name)
++        print('PASS_DEFAULT_NOTNULL_FK='+name)
+     finally:
+         for key in keys: os.environ.pop(key,None)
+         if db_handle is not None: k32.CloseHandle(db_handle)
+@@ -799,13 +1011,16 @@
+ scenario('migration-fresh',False)
+ scenario('migration-from-0009',True)
+ print('MIGRATION_SCENARIOS=2')
++print('MIGRATION_SCHEMA_AND_CONSTRAINT_COVERAGE=2')
+ '@
+     $migrationFile=Join-Path $RunDir 'migration-synthetic.py'
+     Save-NewText $migrationFile $migrationCode
+     $Checks.migration_helper_sha256=(Get-LockedHash $migrationFile)
++    if($Checks.migration_helper_sha256 -cne $ExpectedMigrationHash){throw 'MIGRATION_EXPECTED_HASH_MISMATCH'}
+     if ((Invoke-IsolatedPython 'migration-synthetic' $backendPath @($migrationFile,$backendPath,$RunDir) $temp) -ne 0) {throw 'SYNTHETIC_MIGRATION_FAILED'}
+     if ('MIGRATION_SCENARIOS=2' -notin ((Read-LockedText (Join-Path $RunDir 'migration-synthetic.stdout')) -split '\r?\n')) {throw 'MIGRATION_EVIDENCE_MISSING'}
+-    $MigrationScope='PASS_SCOPED_FRESH_AND_0009_TO_0010'
++    if('MIGRATION_SCHEMA_AND_CONSTRAINT_COVERAGE=2' -cnotin ((Read-LockedText (Join-Path $RunDir 'migration-synthetic.stdout')) -split '\r?\n')){throw 'MIGRATION_CONSTRAINT_EVIDENCE_MISSING'}
++    $MigrationScope='PASS_SCOPED_FRESH_AND_0009_TO_0010_SCHEMA_FK_DEFAULTS'
+     $Stage='FINAL_INTEGRITY'
+     Assert-CandidateUnchanged
+     if ((Invoke-CheckedGit @('rev-parse','HEAD')).Trim() -ne $localMain -or -not [string]::IsNullOrWhiteSpace((Invoke-CheckedGit @('status','--porcelain=v1','--untracked-files=no')))) {throw 'MAIN_TRACKED_STATE_CHANGED'}
+@@ -815,22 +1030,25 @@
+     $Checks.dependency_closure_after=Get-DependencyClosure
+     if($Checks.dependency_closure_before.sha256 -ne $Checks.dependency_closure_after.sha256 -or $Checks.dependency_closure_before.count -ne $Checks.dependency_closure_after.count){throw 'DEPENDENCY_CLOSURE_CHANGED'}
+     foreach($pair in @(@($PSCommandPath,$SourceHash),@((Join-Path $RunDir 'SOURCE.ps1'),$SourceHash),@((Join-Path $RunDir 'native-helper.cs'),$NativeHashExpected),@($probeFile,$Checks.venv_probe_sha256),@($httpFile,$Checks.http_helper_sha256),@($migrationFile,$Checks.migration_helper_sha256))){if((Get-LockedHash $pair[0]) -ne $pair[1]){throw 'FINAL_EXECUTABLE_EVIDENCE_MISMATCH'}}
+-    $Checks.final_integrity='MATCH';$Stage='COMPLETE_SCOPED_R31_WORKER';$Status='SCOPED_TESTS_COMPLETE_PENDING_LAUNCHER_VERIFICATION';$ExitCode=0
++    if((Invoke-CheckedGit @('ls-remote','--exit-code','origin','refs/heads/main')).Trim() -ne ($GovernanceMain+[char]9+'refs/heads/main')){throw 'REMOTE_MAIN_CHANGED_DURING_RUN'}
++    Assert-RunEvidence $RunDir ($GitCalls.ToArray()) ($PythonCalls.ToArray())
++    $Checks.complete_call_and_fixed_helper_evidence='MATCH_40_GIT_4_PYTHON'
++    $Checks.final_integrity='MATCH';$Stage='COMPLETE_SCOPED_R32_CONTROLLER';$Status='SCOPED_CHILDREN_VERIFIED_PENDING_EXTERNAL_OBSERVER';$ExitCode=0
+ } catch { $Failure=$_.Exception.Message }
+ finally {
+-    if ($null -ne $RunDir) {
++    if ($OwnedRun) {
+         try {
+-            $ReportPath=Join-Path $RunDir 'WORKER_REPORT.json'
+-            $report=[ordered]@{status=$Status;stage=$Stage;failure=$Failure;intended_exit=$ExitCode;source_sha256=$SourceHash;scope='R31_REUSE_15_DIRECT_SQLITE_AND_TEST_HTTP_NEGATIVE_AND_SYNTHETIC_MIGRATION';technical_base=$TechnicalBase;governance_main=$GovernanceMain;ll_version='3.87';registry_version='1.93';registry_count=700;registry_blob=$RegistryBlob;prior_runtime_review=6205397326;prior_independent_review=6205310460;r3_review_reference_owner_supplied=$ReviewReference;r3_review_reference_verified_by_script=$false;owner_adoption='PR66_PR67_MERGE_SCOPED_VENV_AND_BASE';prior_report_sha256=$PriorReportHash;blocked_resume_report_sha256=$BlockedResumeReportHash;blocked_resume_source_sha256=$BlockedResumeSourceHash;candidate=$Candidate;checks=$Checks;git_calls=$GitCalls.ToArray();python_calls=$PythonCalls.ToArray();dependency=$Dependency;backend_reviewed=$Backend;backend_process_exit=$TestExit;r2_report_sha256=$R2ReportHash;http_negative=$HttpScope;sqlite_migration=$MigrationScope;supervised_http='NOT_EXECUTED';LL_RETEST='PRIOR_R2_EVIDENCE_NOT_RERUN';full_backend='NOT_EXECUTED';taro_build='NOT_EXECUTED';full_integration='BLOCKED';r1_2='PAUSED';release_gate='V1_NO_GO';limitations=@('Only scoped R3.1 tests; supervised positive HTTP, other historical regressions, production-engine migration, Taro and full acceptance remain pending; no independent review is inferred from supplied reference','Base EXE, both DLLs and cfg compared with PR67 owner-adopted identities; launcher compared with PR66; installed dependency provenance not certified by file hashes or pip check','No local main sync or product modification; no install, real DB, Docker, F drive, product push or release')}
++            $ReportPath=Join-Path $RunDir 'CONTROLLER_REPORT.json'
++            $report=[ordered]@{status=$Status;stage=$Stage;failure=$Failure;intended_exit=$ExitCode;source_sha256=$SourceHash;scope='R32_REUSE_15_DIRECT_SQLITE_NEGATIVE_HTTP_SYNTHETIC_SQLITE_ONLY';observer_source_sha256=$ObserverSourceSha256;preparation_main=$PreparationMain;rejected_r31_sha256=$RejectedR31SourceHash;rejected_r31_checkpoint=$RejectedR31Checkpoint;recovered_0010_checkpoint=$Recovered0010Checkpoint;actual_controller_exit='EXTERNAL_OBSERVATION_REQUIRED';mysql_migration='NOT_EXECUTED';technical_base=$TechnicalBase;governance_main=$GovernanceMain;ll_version=$CurrentLLVersion;registry_version=$CurrentRegistryVersion;registry_count=$CurrentRegistryCount;registry_blob=$RegistryBlob;prior_runtime_review=6205397326;prior_independent_review=6205310460;r32_review_reference_owner_supplied=$ReviewReference;r32_review_reference_verified_by_script=$false;owner_adoption='PR66_PR67_MERGE_SCOPED_VENV_AND_BASE';prior_report_sha256=$PriorReportHash;blocked_resume_report_sha256=$BlockedResumeReportHash;blocked_resume_source_sha256=$BlockedResumeSourceHash;candidate=$Candidate;checks=$Checks;git_calls=$GitCalls.ToArray();python_calls=$PythonCalls.ToArray();dependency=$Dependency;backend_reviewed=$Backend;backend_process_exit=$TestExit;r2_report_sha256=$R2ReportHash;http_negative=$HttpScope;sqlite_migration=$MigrationScope;supervised_http='NOT_EXECUTED';LL_RETEST='PRIOR_R2_EVIDENCE_NOT_RERUN';full_backend='NOT_EXECUTED';taro_build='NOT_EXECUTED';full_integration='BLOCKED';r1_2='PAUSED';release_gate='V1_NO_GO';limitations=@('Only scoped R3.2 tests; supervisor positive HTTP, MySQL migration, full backend, Taro and release pending; no independent review inferred; controller output remains provisional until exact reviewed observer and actual exit evidence','Base EXE, both DLLs and cfg compared with PR67 owner-adopted identities; launcher compared with PR66; installed dependency provenance not certified by file hashes or pip check','No local main sync or product modification; no install, real DB, Docker, F drive, product push or release','Trusted exclusive Windows owner session required; malicious same-user/admin ACL modification not protected; F02 native evidence mandatory','Controller job check is containment not exact-parent authentication; reviewed observer must launch controller with 30-minute deadline and verify actual exit; controller-only output never accepted')}
+             $ReportHash=Publish-Report $ReportPath $report
+ 
+-        } catch {$ReportFailure=$_.Exception.Message;$Status='BLOCKED_REPORT_FAILURE';$ExitCode=1;try{$null=Publish-Report (Join-Path $RunDir 'WORKER_REPORT_FAILURE.json') ([ordered]@{status=$Status;primary_failure=$Failure;report_failure=$ReportFailure;intended_exit=1;full_integration='BLOCKED';release_gate='V1_NO_GO'})}catch{[Console]::Error.WriteLine('WORKER_FALLBACK_PERSISTENCE_FAILED: '+$_.Exception.Message)}}
+-    }
+-    Release-Locks
+-    Write-Host '===== WORKER RESULT =====' -ForegroundColor Cyan
++        } catch {$ReportFailure=$_.Exception.Message;$Status='BLOCKED_REPORT_FAILURE';$ExitCode=1;try{$null=Publish-Report (Join-Path $RunDir 'CONTROLLER_REPORT_FAILURE.json') ([ordered]@{status=$Status;primary_failure=$Failure;report_failure=$ReportFailure;intended_exit=1;full_integration='BLOCKED';release_gate='V1_NO_GO'})}catch{[Console]::Error.WriteLine('CONTROLLER_FALLBACK_PERSISTENCE_FAILED: '+$_.Exception.Message)}}
++    }
++    try{Release-Locks}catch{$ReportFailure=$_.Exception.Message;$Status='BLOCKED_LOCK_RELEASE';$ExitCode=1;[Console]::Error.WriteLine('LOCK_RELEASE_FAILED: '+$ReportFailure)}
++    Write-Host '===== R3.2 CONTROLLER RESULT =====' -ForegroundColor Cyan
+     Write-Host "STATUS=$Status";Write-Host "STAGE=$Stage";Write-Host "FAILURE=$Failure";Write-Host "CANDIDATE=$Candidate"
+     Write-Host "DEPENDENCY=$Dependency";Write-Host "BACKEND_REVIEWED=$Backend";Write-Host "HTTP_NEGATIVE=$HttpScope";Write-Host "SQLITE_MIGRATION=$MigrationScope";Write-Host 'SUPERVISED_HTTP=NOT_EXECUTED'
+-    Write-Host "REPORT_PATH=$ReportPath";Write-Host "REPORT_SHA256=$ReportHash";Write-Host "REPORT_FAILURE=$ReportFailure";Write-Host "EXIT_CODE=$ExitCode"
++    Write-Host "RUN_DIR=$RunDir";Write-Host "REPORT_PATH=$ReportPath";Write-Host "REPORT_SHA256=$ReportHash";Write-Host "REPORT_FAILURE=$ReportFailure";Write-Host "EXIT_CODE=$ExitCode"
+     Write-Host 'FULL_INTEGRATION=BLOCKED';Write-Host 'RELEASE_GATE=V1_NO_GO'
+ }
+ exit $ExitCode

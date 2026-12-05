@@ -1,0 +1,70 @@
+{
+  "status": "CANDIDATE_GENERATED_STATIC_ONLY_NOT_APPROVED",
+  "preparation_main": "7d90f5ac682e73f10e89a32686199014c6ead4b4",
+  "preparation_registry": "1.94/707",
+  "preparation_ll": "3.88",
+  "source_r31_checkpoint": "9968460c597d1de3a088e7e79f4257beff251071",
+  "recovered_migration_checkpoint": "b5fce0fda1781092158d3646d854348a51b87a6e",
+  "source_r31_sha256": "d2fff4596e77e8328d1cf30cff5b88e8cc870bd6aae8994e70d19eb4fa3afb86",
+  "controller": {
+    "name": "CJ_B53_INTEGRATION_RESUME_R3_2.ps1",
+    "bytes": 86669,
+    "sha256": "2a7616682a0ec1bd22e1e8588b2cbb7ab17e44c83c17a4f9a04b040998bdcd9f",
+    "lines": 1054
+  },
+  "observer": {
+    "name": "CJ_B53_INTEGRATION_RESUME_R3_2_OBSERVER.ps1",
+    "bytes": 28196,
+    "sha256": "0d038ed4d891ba74ebbfe339e4064e505a0fae2054b2a857f0a04e08b878ca36",
+    "lines": 325
+  },
+  "diff": {
+    "name": "CJ_B53_INTEGRATION_RESUME_R3_2.diff",
+    "bytes": 52942,
+    "sha256": "530fccc98d5e44d2d4c12326ac439f6f0d51d310bbe90b0cbeac5c0c154518d0",
+    "hunks": 20,
+    "exact_reconstruction": "PASS"
+  },
+  "checks": {
+    "r31_original_sha256": "MATCH",
+    "target_pins_24": "EXACT_UNCHANGED",
+    "native_helper": "ORIGINAL_RUN_LOCK_CLEANUP_EXACT_PLUS_JOB_MEMBERSHIP_LIMIT_QUERY",
+    "probe_helper": "EXACT_UNCHANGED",
+    "http_helper": "EXACT_UNCHANGED",
+    "migration_helper_ast": "PASS",
+    "pure_ddl_text_fixtures": "6/6_PASS_NO_DATABASE",
+    "worker_public_parameters_and_launch_binding": "ABSENT_STATIC",
+    "observer_expected_controller_hash": "MATCH",
+    "fixed_expected_call_contract": "40_GIT_4_PYTHON_STATIC_NOT_RUN",
+    "native_powershell_parser": "NOT_EXECUTED_UNAVAILABLE",
+    "native_csharp_compile": "NOT_EXECUTED_UNAVAILABLE",
+    "windows_containment": "NOT_EXECUTED",
+    "migration_sqlite": "NOT_EXECUTED",
+    "mysql": "NOT_EXECUTED",
+    "prior_r2_tests_rerun": false
+  },
+  "helpers": {
+    "native": "c56cd8d9a54c05dad7f0b33e6082585658db57b476fdcae196ae312f74eeeec1",
+    "original_native": "8653634d1b5e76e3791b0ce4f85da1f3296680975dd753e01b0452b3a4124295",
+    "probe": "9e5b2243edaf56e1cba48c34255cf45654665114bc4572d201aabdc2b7aa38e8",
+    "http": "cc365dc3ba19c695fb60c0ebdf7a1e4b5afba48a5b6cd672f0f57fbdffcb6982",
+    "migration": "dd09967070ab80e014ac78d61e71a175b243d545fd3b097c37e47e52f8d1133f",
+    "migration_0010": "b787eb22804b64eacd6d47419ba3d46b44b36958d94360886ff888fb5d27fad1"
+  },
+  "assembly_diagnostics": [
+    "Initial remote assembly rejected before GitHub write: migration helper SHA256 differed from locally AST-checked exact source (observed e30882f2f42fc4bdf408b6333cae50bb1b830bcc98596f9dcc68398b0b0ce55e vs expected dd09967070ab80e014ac78d61e71a175b243d545fd3b097c37e47e52f8d1133f). Preserved mismatch in report; use exact local source and rehash; no generated candidate executed. Error record PENDING_SYNC, not runtime failure.",
+    "Local builder first py_compile failed on malformed Python triple-quoted assembly string; corrected delimiter before generation, no output or project execution. Pending error reconciliation.",
+    "Second builder stopped on exact source-location anchor whitespace mismatch after launcher removal; corrected anchor before artifact creation; no project execution."
+  ],
+  "review_required": true,
+  "canonical_adoption": "PENDING_SYNC",
+  "runtime_authorization": "NO",
+  "full_integration": "BLOCKED",
+  "release_gate": "V1_NO_GO",
+  "limitations": [
+    "Single controller; current Job membership/kill-on-close/no-breakaway checked but not proof of exact parent identity. Reviewed observer is required for accepted outer actual exit and 30-minute containment. Malicious same-identity/admin isolation not claimed.",
+    "F02 handle/ACL design unchanged, native Windows fixtures required. C# query addition not native-compiled.",
+    "R3.2 source/observer registration and adopted exact runtime/migration references require reviewed canonical successor and explicit owner adoption. No fetch/checkout/merge in scripts.",
+    "SQL DDL token matcher deliberately conservative; pure text tests are not SQLite execution or Alembic acceptance. MySQL NOT_EXECUTED."
+  ]
+}

@@ -1,0 +1,36 @@
+# CoupleJudge B5.3 integration resume R3.2 — review-only source candidate
+
+**DO NOT EXECUTE.** Independent exact-source review, canonical adoption, native Windows validation prerequisites and separate owner authorization remain mandatory. This is not F05/F06 acceptance or release approval.
+
+## Frozen basis
+- PR69 merge / preparation main `7d90f5ac682e73f10e89a32686199014c6ead4b4`, LL3.88, Registry1.94/707, blob `b053f72de1559dd9e76077d0e09b55a36f18617b`. Four canonical files read back exact, original700 records unchanged. PR36 remains untouched.
+- ADGF repo main `e7efc78301d5c7e650b6dcfc952d86fdbeca2ebf`, ADGF1.0 / CJ-STD-001 1.9; applicable LL058/070/072/073/044/048. No new batch.
+- R3.1 rejected source checkpoint `9968460c597d1de3a088e7e79f4257beff251071`, SHA256 `d2fff4596e77e8328d1cf30cff5b88e8cc870bd6aae8994e70d19eb4fa3afb86`. Exact 0010 review source in [recovered checkpoint](https://github.com/ccczzzh/CoupleJudge/blob/b5fce0fda1781092158d3646d854348a51b87a6e/Development/Review/B53_INTEGRATION_RESUME_R3_1_20261205/0010_b53_edit_revision.py), 1507 bytes, Git blob `48b5d2a22859f01fe6dd09ab60ed743f55760f76`, SHA256 `b787eb22804b64eacd6d47419ba3d46b44b36958d94360886ff888fb5d27fad1`. Migration source unchanged.
+- Technical base f6ff398ae7d953fe2917eb1057907285df4fb15a; original24 target pins and 157-file backend manifest retained. R2 15 direct SQLite scoped evidence reused, no rerun.
+
+## Files
+- `CJ_B53_INTEGRATION_RESUME_R3_2.ps1`: 86669 bytes, SHA256 `2a7616682a0ec1bd22e1e8588b2cbb7ab17e44c83c17a4f9a04b040998bdcd9f`.
+- `CJ_B53_INTEGRATION_RESUME_R3_2_OBSERVER.ps1`: 28196 bytes, SHA256 `0d038ed4d891ba74ebbfe339e4064e505a0fae2054b2a857f0a04e08b878ca36`.
+- `CJ_B53_INTEGRATION_RESUME_R3_2.diff`: 52942 bytes, SHA256 `530fccc98d5e44d2d4c12326ac439f6f0d51d310bbe90b0cbeac5c0c154518d0`, 20 hunks, exact reconstruction verified.
+- `CJ_B53_R3_2_VALIDATION.json`: SHA256 `2aa0d4cd1bb3b367e6b0604e71626c1602e6e9096c0b545b5ec4e41ae5ad0bbb`.
+
+## Required technical review
+F06: Remove all public Worker/WorkerRunDir/WorkerNonce and LAUNCH_BINDING.json. Single full gated controller creates its own unique run directory. Add actual OS current-job query requiring Kill-on-close and no breakaway before any run directory or Git/Python call. This query does NOT authenticate exact parent, and a same-identity caller with arbitrary code rights is outside the trusted exclusive-session model. Only the reviewed observer launches the exact controller in its own atomically assigned Job Object (1800000ms deadline), records actual OS exit and verifies controller report, exact ordered 40 Git and 4 Python full argv, stream file names/hashes/lengths, fixed helper hashes, scope and canonical evidence. Direct controller output remains provisional and never accepted. Observer actual exit requires external OS observation. Reject if required threat model requires stronger same-SID/adversarial identity isolation or the single-entry + actual job + externally verified observer is insufficient. Native Run/cleanup/lock code preserved byte-identical; only current-job query added; review Windows P/Invoke and nested-job behavior.
+
+F05: Reuse actual migration 0010 (not mock). Exact Git blob plus SHA256 of candidate and projection. Two owned synthetic SQLite scenarios, fresh and 0009->0010. Foreign keys enabled/asserted on both check connections; two decisions plus reviews, compromises, revisions, archives seeded; all legacy user table data snapshots and catalog/column/PK/FK/index metadata compared, only exact new edit_revision DDL removed from comparison. Actual omitted default=1, expected NOT NULL and FK extended error codes checked, rollback probes. MySQL NOT_EXECUTED; no Docker. Conservative DDL comparison can fail closed; require actual dialect evidence before changing it. AST parse and 6 pure DDL text checks, not DB tests.
+
+F02: existing handle/reparse/hardlink/ACL/source projection unchanged; trusted exclusive Windows session and native containment evidence mandatory. No malicious same-user/admin security claim. F01/F03/F04 retained, actual native tests required, output provisional until observer exit. Check no report success on publication/cleanup failure.
+
+## Canonical adoption before any execution
+To avoid self-hash registration recursion, both scripts accept the explicit later owner-approved canonical main and registry blob. This must be actual remote main and a descendant of preparation main with changes only in the existing four governance files, and local Git objects must already exist. No automatic fetch or sync. Before Python calls require exact registered entries (no new operational authorization from this checkpoint):
+- CJ_B53_INTEGRATION_RESUME_R32_SOURCE: SCRIPT_SHA256 `2a7616682a0ec1bd22e1e8588b2cbb7ab17e44c83c17a4f9a04b040998bdcd9f`, object Testing/Scripts/CJ_B53_INTEGRATION_RESUME_R3_2.ps1, REFERENCE_CURRENT_RECHECK_REQUIRED.
+- CJ_B53_INTEGRATION_RESUME_R32_OBSERVER: SCRIPT_SHA256 `0d038ed4d891ba74ebbfe339e4064e505a0fae2054b2a857f0a04e08b878ca36`, object Testing/Scripts/CJ_B53_INTEGRATION_RESUME_R3_2_OBSERVER.ps1, REFERENCE_CURRENT_RECHECK_REQUIRED.
+- CJ_B53_MIGRATION_0010_APPROVED_SOURCE: FILE_SHA256 `b787eb22804b64eacd6d47419ba3d46b44b36958d94360886ff888fb5d27fad1`, object backend/migrations/versions/0010_b53_edit_revision.py, REFERENCE_CURRENT_RECHECK_REQUIRED; preserve observed recovered original.
+- Existing PR66/67 owner-adopted venv/python/cfg/base/DLL references still labeled OBSERVED_UNAPPROVED must be formally reconciled with exact existing owner adoption/evidence, preserving old registry history. No new runtime identity inferred, no unnecessary test rerun; actual runtime/tool identity checks remain.
+- Existing Git/pwsh operational references must still match. No auto-promotion. Independent exact-source review and owner approval precede adoption; no execution on preparation main.
+
+## Acceptance gates
+Independent reviewer reads fixed exact files and both repos' current governance; verify source/Diff and helper identities; examine no worker mode, current job check and exact-source observer, command sets, failure/report handling, timeout and actual exit, threat model; check all migration seed tables and DDL/FK/data/constraint checks. Native Windows parser, C# ABI, same-object/reparse/hardlink/rename/ACL, job membership, nested jobs, parent death/timeout/descendant cleanup, direct invocation/extra arguments, incomplete or tampered report/logs, publication/fallback faults must precede authorized scoped migration/HTTP tests. Record actual observer OS exit and evidence independently; never trust console PASS. No real DB, Docker, F-drive or product edits. No executable instructions in this packet.
+
+## Actual status
+Source generated, previous source exact, 24 pins unchanged, native existing Run/locks/cleanup preserved plus query, HTTP/probe exact, AST 3/3 and pure DDL 6/6 static/offline. First remote assembly hash mismatch retained in validation JSON; not executed and pending error reconciliation. PowerShell parser, C# native compile, Windows fixtures, migration and HTTP runtime NOT_EXECUTED. Independent review PENDING, canonical new references PENDING_SYNC; F05/F06 FIX_PREPARED_NOT_ACCEPTED; F02 BLOCKED; FULL_INTEGRATION BLOCKED; R1.2 PAUSED; V1_NO_GO.
