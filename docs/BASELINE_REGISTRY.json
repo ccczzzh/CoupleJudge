@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.89",
+  "version": "1.90",
   "updated": "2026-12-05",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,8 +34,8 @@
     "counts_by_type": {
       "FILE_SHA256": 161,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 126,
-      "SCRIPT_SHA256": 162,
+      "REPORT_SHA256": 127,
+      "SCRIPT_SHA256": 163,
       "MANIFEST_SHA256": 87,
       "TOOL_SHA256": 3,
       "ARCHIVE_SHA256": 50,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 592,
-    "total_records": 678,
+    "file_sha256_count": 594,
+    "total_records": 680,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -99,9 +99,10 @@
       "2026-12-04 P2-A.2 actual historical report bytes matched existing R1_1_INSPECT_FIELDS_REPORT (9322 bytes); 14+3 unique references17; no live identity proof or historical semantics resolution. P2ABC child34/34, outer1 UNKNOWN CJ-LL-049 OPEN, no retry. 17 new historical refs, 638 previous records unchanged; no operational pin change.",
       "2026-12-04 PR44 governance reconciliation: eight local evidence/source references after exact three-file verification. All655 prior records and runtime pins unchanged; separate retrospective review does not become pre-merge PR44 review. No R2 candidate test or operational acceptance.",
       "2026-12-04 R2-A1 R3 actual Windows scoped synchronization: 11 historical references, five independently hashed uploaded original files and six exact size/SHA256 CRLF reconstructions from owner collection. All 663 prior record objects unchanged; legacy scanned-document aggregate retained. Actual launcher 19/19, Git54 recorded calls plus separate version probe, governance10/10, allowlist metadata16/16, sync child exit0; raw streams/per-call outputs not independently read, outer interactive exit NOT_MEASURED. CJ-LL-054/055 scoped resolution only. No operational pin or release gate change.",
-      "2026-12-05 B5.3 R3: two historical evidence references and two proposed scoped expected executable identities. Exact uploaded report and delivered source independently rehashed; local executable and raw stream bytes not independently inspected. Expected identities require explicit owner adoption and current recheck; no product, integration or release acceptance."
+      "2026-12-05 B5.3 R3: two historical evidence references and two proposed scoped expected executable identities. Exact uploaded report and delivered source independently rehashed; local executable and raw stream bytes not independently inspected. Expected identities require explicit owner adoption and current recheck; no product, integration or release acceptance.",
+      "2026-12-05 B5.3 R3.1: two historical source/report references; exact original bytes rehashed, actual owner Windows wrapper positive/negative PASS_SCOPED, overall preflight BLOCKED at local state; remote doc-only ancestry and CRLF projection verified, local sync/remaining inventory not executed. No operational pin changes."
     ],
-    "distinct_64_hex_values_records_only": 558
+    "distinct_64_hex_values_records_only": 560
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -8468,6 +8469,38 @@
       "value": "e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5",
       "expected_runtime_version": "7.6.10",
       "expected_edition": "Core"
+    },
+    "CJ_B53_PREFLIGHT_R31_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/CJ_B53_WINDOWS_PREFLIGHT_R3_1.ps1",
+      "size": 18530,
+      "value": "932554a02bc3cf04e6c1a10496b41713086fa8e0b0ec8cc1e95dfa24b72d0d67",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_ORIGINAL_FILE_BYTES_SHA256_REHASHED; ACTUAL_OWNER_WINDOWS_SCOPED_WRAPPER_RETEST_ONLY; OVERALL_PREFLIGHT_BLOCKED",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-067 — 2026-12-05 R3.1 actual Windows scoped retest and local baseline protection"
+        }
+      ],
+      "reviewed_main_commit": "e0b960d8a6da8c7394a64320bab2e5bdfcc33ab1",
+      "run_id": "CJ_B53_PREFLIGHT_R31_20261205_173505_1e6a3329783f45d8840fc33dbb12e0e9"
+    },
+    "CJ_B53_PREFLIGHT_R31_BLOCKED_REPORT": {
+      "type": "REPORT_SHA256",
+      "object": "Testing/Runs/CJ_B53_PREFLIGHT_R31_20261205_173505_1e6a3329783f45d8840fc33dbb12e0e9/FINAL_REPORT.json",
+      "size": 9003,
+      "value": "f56484e2df66d8e382bca26f80f411bd8f7b46956ffcfb99ae5398b3fa613511",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_ORIGINAL_FILE_BYTES_SHA256_REHASHED; ACTUAL_OWNER_WINDOWS_SCOPED_WRAPPER_RETEST_ONLY; OVERALL_PREFLIGHT_BLOCKED",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-067 — 2026-12-05 R3.1 actual Windows scoped retest and local baseline protection"
+        }
+      ],
+      "reviewed_main_commit": "e0b960d8a6da8c7394a64320bab2e5bdfcc33ab1",
+      "run_id": "CJ_B53_PREFLIGHT_R31_20261205_173505_1e6a3329783f45d8840fc33dbb12e0e9"
     }
   },
   "network_baseline": {
@@ -9312,6 +9345,13 @@
       "change": "CJ-LL-067 R3 actual failed diagnostic: two immutable evidence references and two proposed scoped executable expected identities; all 674 prior records unchanged; owner adoption and current recheck required.",
       "prior_registry_blob": "7ffed106305a012d6a84a9cc41e51f2da01ba06b",
       "prior_main_commit": "4dcacb0c5e37ea0d470b5b357a26a2c9448eb15f"
+    },
+    {
+      "date": "2026-12-05",
+      "version": "1.90",
+      "change": "CJ-LL-067 R3.1 actual scoped wrapper retest and local baseline protective stop; two historical refs; all 678 prior records unchanged.",
+      "prior_registry_blob": "32b5ac9c2f22de9ea6bc5705368cc2084e2a92af",
+      "prior_main_commit": "e0b960d8a6da8c7394a64320bab2e5bdfcc33ab1"
     }
   ],
   "diagnostic_image_inventory": {
