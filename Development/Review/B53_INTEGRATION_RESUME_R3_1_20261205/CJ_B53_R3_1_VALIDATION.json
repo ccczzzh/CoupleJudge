@@ -1,0 +1,70 @@
+{
+  "status": "CANDIDATE_CREATED_STATIC_AND_PURE_HELPER_CHECKS_ONLY",
+  "source": "CJ_B53_INTEGRATION_RESUME_R3_1.ps1",
+  "bytes": 73812,
+  "sha256": "d2fff4596e77e8328d1cf30cff5b88e8cc870bd6aae8994e70d19eb4fa3afb86",
+  "original_sha256": "446e0246e81b35923a27a4d4fcd3a4830bd7875897648bf2bfd68f364838dea2",
+  "diff": "CJ_B53_INTEGRATION_RESUME_R3_1.diff",
+  "diff_sha256": "3a9ed20cf401350ab42a330796dcc4064e7810b74bbe1648904acdfd8925cb2a",
+  "main": "62fcaba2f10496a31e9fe9f76c276c8434030cd8",
+  "registry": "1.93",
+  "ll": "3.87",
+  "local_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "checks": {
+    "original_r3_two_copies": "MATCH",
+    "r2_source_and_three_report_copies": "MATCH",
+    "24_staged_pins": "24/24 MATCH",
+    "http_negative_helper": "EXACT_ORIGINAL_BYTES (normalized here-string)",
+    "migration_safety_markers": "PRESENT (static only)",
+    "current_and_historical_pin_separation": "MATCH_STATIC"
+  },
+  "helpers": {
+    "probe": {
+      "bytes": 1932,
+      "sha256": "9e5b2243edaf56e1cba48c34255cf45654665114bc4572d201aabdc2b7aa38e8",
+      "python_compile": "PASS"
+    },
+    "httpCode": {
+      "bytes": 946,
+      "sha256": "cc365dc3ba19c695fb60c0ebdf7a1e4b5afba48a5b6cd672f0f57fbdffcb6982",
+      "python_compile": "PASS"
+    },
+    "migrationCode": {
+      "bytes": 7848,
+      "sha256": "cd982f5e4c3cc8feb1bda7c49082039f55cca59c3f7287299652a445a43035c0",
+      "python_compile": "PASS"
+    },
+    "NativeCode": {
+      "bytes": 12624,
+      "sha256": "8653634d1b5e76e3791b0ce4f85da1f3296680975dd753e01b0452b3a4124295",
+      "csharp_compile": "NOT_EXECUTED"
+    }
+  },
+  "pure_snapshot_fixtures": {
+    "reordered_columns": "PASS",
+    "reordered_rows": "PASS",
+    "mutated_related_row": "PASS",
+    "missing_related_row": "PASS",
+    "extra_related_row": "PASS",
+    "missing_legacy_column": "PASS"
+  },
+  "native_powershell_parser": "NOT_EXECUTED_UNAVAILABLE",
+  "native_csharp_compile": "NOT_EXECUTED_UNAVAILABLE",
+  "windows_runtime": "NOT_EXECUTED",
+  "independent_r31_review": "PENDING",
+  "r2_tests_rerun": false,
+  "real_db_docker_f_drive_product_code_touched": false,
+  "full_integration": "BLOCKED",
+  "release_gate": "V1_NO_GO",
+  "assembly_diagnostics": [
+    "First refinement builder failed before writing because its native here-string regex omitted a blank line; fixed assembly regex; no candidate executed.",
+    "Projection builder failed before writing due to mismatched insertion anchor (synthetic-temp line); corrected anchor; no candidate executed."
+  ],
+  "limitations": [
+    "Pure snapshot fixtures run against in-memory synthetic SQLite only, not Alembic/product migration.",
+    "Native Windows job, handle, ACL, report-fault and path-race tests still required; no independent approval.",
+    "Dependency closure observes and locks existing files; requires trusted exclusive session and no concurrent dependency-tree writers; no vendor provenance certification.",
+    "Actual outer OS exit requires external observation; final report remains provisional until then.",
+    "Local candidate and new reference hashes not yet synchronized to canonical registry; no execution until required independent review, registration and authorized readback."
+  ]
+}
