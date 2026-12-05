@@ -1,0 +1,59 @@
+{
+  "status": "BLOCKED",
+  "stage": "GIT_IDENTITY_DIAGNOSTIC",
+  "failure": "Method invocation failed because [System.Threading.Tasks.VoidTaskResult] does not contain a method named 'Trim'.",
+  "intended_exit": 1,
+  "scope": "READ_ONLY_DIAGNOSTIC_CANDIDATE",
+  "source_sha256": "A288D91EFAB9B9B254883E14495A5EB8393B553FA373474C369414FFEF4D7323",
+  "source_bytes": 14258,
+  "technical_base": "f6ff398ae7d953fe2917eb1057907285df4fb15a",
+  "governance_main": "4dcacb0c5e37ea0d470b5b357a26a2c9448eb15f",
+  "ll_version": "3.82",
+  "registry_version": "1.88",
+  "registry_blob": "7ffed106305a012d6a84a9cc41e51f2da01ba06b",
+  "LL_PRECHECK": "PASS_SCOPED_RECORD_RECONCILED",
+  "LL_ERROR_RECORD": "UPDATED_PR63",
+  "LL_RETEST": "NOT_EXECUTED",
+  "BASELINE_PRECHECK": "BLOCKED_MISSING_REGISTERED_EXECUTABLE_PINS",
+  "BASELINE_UPDATE": "PENDING_SYNC",
+  "git_sha256_observed": "C470D205517C7A53CECA321DF16A6E4549FCD52B576AB4D09536D36F26FDA5A9",
+  "pwsh_sha256_observed": "E94166ED9F376559C1359BAFB08BC49E463A494C330F67644EC1D9F1FFEB5EE5",
+  "checks": {
+    "powershell": "7.6.10",
+    "execution_policy": "RemoteSigned",
+    "source_parser": "PASS",
+    "original_r2": "MATCH",
+    "git_file_version": "2.55.0.windows.4",
+    "git_product_version": "2.55.0.windows.4"
+  },
+  "git_calls": [
+    {
+      "number": 1,
+      "argv": [
+        "--version"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-001.stdout",
+        "bytes": 29,
+        "sha256": "EE99AC837D332EDD02242EE96DC88815573F74AE0C625BB5CDE4F0F4ADEAEE20"
+      },
+      "stderr": {
+        "file": "git-001.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    }
+  ],
+  "limitations": [
+    "No approved operational executable pins in reviewed registry",
+    "Inventory only; no dependency execution or lockfile validation",
+    "No untracked scan or isolated worktree creation",
+    "No product source modification, push, Docker, database, F-drive, backend test, Taro build or release"
+  ],
+  "full_integration": "BLOCKED",
+  "r1_2": "PAUSED",
+  "release_gate": "V1_NO_GO"
+}
