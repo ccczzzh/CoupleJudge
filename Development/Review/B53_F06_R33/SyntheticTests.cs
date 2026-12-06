@@ -98,6 +98,7 @@ public sealed class SyntheticTests : IDisposable
         switch (i)
         {
             case 1:
+            {
                 var channel = new GrantChannel(issuer);
                 channel.ObserverConnected(a,sig);
                 b.Peer = b.Child;
@@ -110,6 +111,7 @@ public sealed class SyntheticTests : IDisposable
                     !audit.Contains(Convert.ToHexString(pipe.ToArray()[..32])) && Directory.GetFiles(dir).Length == 3);
                 Deny(() => issuer.Complete(Outcome), "no redemption");
                 break;
+            }
             case 2:
                 using (var foreign = ECDsa.Create(ECCurve.NamedCurves.nistP256))
                     Deny(() => issuer.Issue(a, foreign.SignData(a.Payload(), HashAlgorithmName.SHA256)), "signature");
