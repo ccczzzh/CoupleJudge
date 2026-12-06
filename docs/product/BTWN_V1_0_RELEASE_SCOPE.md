@@ -16,6 +16,8 @@ V1.0 is not intended to be a complete couples social platform. Its success crite
 
 **Release rule:** a feature marked essential must be implemented and supported by appropriate evidence before release. A document, design, candidate branch, mock test, or historical test result is not proof that the current production release passes.
 
+**Security/privacy implementation priority:** follow the [Secure Development & Privacy Engineering Priority Policy](../security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md). All existing MUST requirements remain mandatory P0 work for governance; the internal P0/P1/P2 and PP0/PP1/PP2 sequence labels below do not downgrade, defer or remove any MUST. Optional P1 implementation requires item-specific Owner approval; optional P2 is excluded.
+
 ## 2. Scope classifications
 
 - **MUST — Release blocker:** required for V1.0. If not implemented or not adequately verified, release remains NO-GO.
@@ -263,6 +265,9 @@ These are dated repository records, not a fresh execution or independent retest 
 
 ## 13. Related documents
 
+- [Secure Development & Privacy Engineering Priority Policy](../security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md)
+- [Security & Privacy Engineering Task Breakdown](../security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md)
+- [Step 09 API & Security Status](../technical/STEP09_API_SECURITY.md)
 - [Whole-Program Scope Policy](BTWN_PROGRAM_SCOPE_POLICY.md)
 - [Main TODO](../../TODOLIST.md)
 - [Repository README](../../README.md)

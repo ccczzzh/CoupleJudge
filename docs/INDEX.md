@@ -14,7 +14,7 @@
 | [主开发 TODO](../TODOLIST.md) | 唯一当前开发任务与证据状态 |
 | [Lessons Learned](LESSONS_LEARNED.md) | 故障、根因、修复、复测和预防措施 |
 | [Baseline Registry](BASELINE_REGISTRY.json) | 固定基线及版本记录 |
-| [Multi-Account AI Collaboration Policy](standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) | 多个 ChatGPT 账号/设备及其他 AI 协作者之间的任务分配、Git 分支、审查和交接规则 |
+| [Multi-Account AI Collaboration Policy](standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) | 集中式 AI 团队职责、跨账号/会话协作、单一写入者、审查及交接 |
 
 ## 2. 产品范围与发行规划
 
@@ -32,7 +32,7 @@
 |---|---|
 | [G01 / B54 Go-NoGo Matrix](BTWN_G01_B54_Go_NoGo_Matrix_20261121.md) | 指定 G01/B54 范围的发布门禁矩阵 |
 | [Latest Daily Handover](.) | 最新日终交接目录；选择日期最新且已提交的文件 |
-| [2026-12-05 EOD](BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) | PR70 reconciliation; R3.3 Windows-local CLAIM_GATE pending; closeout incomplete |
+| [2026-12-05 EOD](BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) | R3.3 continuation with Dec 6 update; current status in main TODO; closeout incomplete |
 | [2026-12-04 EOD](BTWN_V1_0_Daily_Handover_2026-12-04_EOD.md) | F1 / R2 closeout evidence; incomplete closeout |
 | [Main TODO release section](../TODOLIST.md) | 当前 P0/P1 风险和发行状态 |
 | [B5.3 创建决策防重 R1 — DELIVERY_STATUS](development/B53_CREATE_IDEMPOTENCY_R1_20261205/DELIVERY_STATUS.md) | 2026-12-05 候选交付快照；限定测试与未验收风险，非正式集成或发行通过 |
@@ -49,7 +49,8 @@
 | [Technical](technical/) | 技术说明和专题资料 |
 | [Standards](standards/) | 项目开发、文件管理和交接标准 |
 | [Windows + Docker Daily Operating Procedure](standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md) | Windows 日常开机、Docker 检查、开发期间边界、关机/重启前停止条件及重启后核验 |
-| [Multi-Account AI Collaboration Policy](standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) | 多 ChatGPT 账号跨设备协作、共享项目基线、分支隔离、PR 审查及交接 |
+| [Secure Development & Privacy Engineering Priority Policy](security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md) | 已批准安全隐私优先级及适用范围 |
+| [Security & Privacy Engineering Task Breakdown](security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md) | 现有安全隐私任务分解与历史状态快照；当前状态以 TODO 为准 |
 
 ## 5. 历史和专题资料
 
@@ -74,4 +75,4 @@
 
 ---
 
-**Last updated:** 2026-12-02 (Europe/London)
+**Last updated:** 2026-12-06 (Europe/London)
