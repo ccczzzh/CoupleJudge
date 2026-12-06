@@ -1,0 +1,51 @@
+test_bad_fixture_type (test_fault_evidence.Tests.test_bad_fixture_type) ... ok
+test_byte_limit (test_fault_evidence.Tests.test_byte_limit) ... ok
+test_byte_type (test_fault_evidence.Tests.test_byte_type) ... ok
+test_collision (test_fault_evidence.Tests.test_collision) ... ok
+test_complete_type (test_fault_evidence.Tests.test_complete_type) ... ok
+test_context_mismatch (test_fault_evidence.Tests.test_context_mismatch) ... ok
+test_directory_collision (test_fault_evidence.Tests.test_directory_collision) ... ok
+test_evidence_bound (test_fault_evidence.Tests.test_evidence_bound) ... ok
+test_exit_bool (test_fault_evidence.Tests.test_exit_bool) ... ok
+test_exit_huge (test_fault_evidence.Tests.test_exit_huge) ... ok
+test_fixed_argv_and_scope (test_fault_evidence.Tests.test_fixed_argv_and_scope) ... ok
+test_fsync_failure (test_fault_evidence.Tests.test_fsync_failure) ... ok
+test_invalid_utf8 (test_fault_evidence.Tests.test_invalid_utf8) ... ok
+test_malformed_json (test_fault_evidence.Tests.test_malformed_json) ... ok
+test_missing_exit (test_fault_evidence.Tests.test_missing_exit) ... ok
+test_missing_fixture (test_fault_evidence.Tests.test_missing_fixture) ... ok
+test_no_retry (test_fault_evidence.Tests.test_no_retry) ... ok
+test_non_directory (test_fault_evidence.Tests.test_non_directory) ... ok
+test_nonregular_injected (test_fault_evidence.Tests.test_nonregular_injected) ... ok
+test_nonzero (test_fault_evidence.Tests.test_nonzero) ... ok
+test_partial_hash (test_fault_evidence.Tests.test_partial_hash) ... ok
+test_partial_timeout_precedence (test_fault_evidence.Tests.test_partial_timeout_precedence) ... ok
+test_partial_valid_output (test_fault_evidence.Tests.test_partial_valid_output) ... ok
+test_partial_write_then_disk_full (test_fault_evidence.Tests.test_partial_write_then_disk_full) ... ok
+test_permission_failure (test_fault_evidence.Tests.test_permission_failure) ... ok
+test_projection_failure_and_evidence_failure (test_fault_evidence.Tests.test_projection_failure_and_evidence_failure) ... ok
+test_readback_mismatch (test_fault_evidence.Tests.test_readback_mismatch) ... ok
+test_readback_open_failure (test_fault_evidence.Tests.test_readback_open_failure) ... ok
+test_relative_root (test_fault_evidence.Tests.test_relative_root) ... ok
+test_reparse_injected_lstat (test_fault_evidence.Tests.test_reparse_injected_lstat) ... ok
+test_short_writes_completed (test_fault_evidence.Tests.test_short_writes_completed) ... ok
+test_stderr (test_fault_evidence.Tests.test_stderr) ... ok
+test_stderr_limit (test_fault_evidence.Tests.test_stderr_limit) ... ok
+test_success (test_fault_evidence.Tests.test_success) ... ok
+test_symlink_injected_lstat (test_fault_evidence.Tests.test_symlink_injected_lstat) ... ok
+test_time_huge (test_fault_evidence.Tests.test_time_huge) ... ok
+test_time_negative (test_fault_evidence.Tests.test_time_negative) ... ok
+test_time_type (test_fault_evidence.Tests.test_time_type) ... ok
+test_timeout_boundary (test_fault_evidence.Tests.test_timeout_boundary) ... ok
+test_timeout_elapsed (test_fault_evidence.Tests.test_timeout_elapsed) ... ok
+test_timeout_flag (test_fault_evidence.Tests.test_timeout_flag) ... ok
+test_two_errors (test_fault_evidence.Tests.test_two_errors) ... ok
+test_unique_runs (test_fault_evidence.Tests.test_unique_runs) ... ok
+test_unknown_operation (test_fault_evidence.Tests.test_unknown_operation) ... ok
+test_unsafe_names (test_fault_evidence.Tests.test_unsafe_names) ... ok
+test_write_zero (test_fault_evidence.Tests.test_write_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.076s
+
+OK

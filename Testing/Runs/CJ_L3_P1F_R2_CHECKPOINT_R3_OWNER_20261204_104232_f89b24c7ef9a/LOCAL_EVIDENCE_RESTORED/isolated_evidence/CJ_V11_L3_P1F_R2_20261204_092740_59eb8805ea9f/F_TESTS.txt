@@ -1,0 +1,37 @@
+test_chain_tamper (test_integrated_pipeline.Integration.test_chain_tamper) ... ok
+test_complete (test_integrated_pipeline.Integration.test_complete) ... ok
+test_container_binding (test_integrated_pipeline.Integration.test_container_binding) ... ok
+test_context_wrong (test_integrated_pipeline.Integration.test_context_wrong) ... ok
+test_dependency_script_invalid (test_integrated_pipeline.Integration.test_dependency_script_invalid) ... ok
+test_duplicate (test_integrated_pipeline.Integration.test_duplicate) ... ok
+test_endpoint_drift (test_integrated_pipeline.Integration.test_endpoint_drift) ... ok
+test_evidence_permission (test_integrated_pipeline.Integration.test_evidence_permission) ... ok
+test_extra_fixture (test_integrated_pipeline.Integration.test_extra_fixture) ... ok
+test_final_record_pending_not_pass (test_integrated_pipeline.Integration.test_final_record_pending_not_pass) ... ok
+test_final_save_failure (test_integrated_pipeline.Integration.test_final_save_failure) ... ok
+test_history_missing_pair (test_integrated_pipeline.Integration.test_history_missing_pair) ... ok
+test_history_unknown (test_integrated_pipeline.Integration.test_history_unknown) ... ok
+test_image_binding (test_integrated_pipeline.Integration.test_image_binding) ... ok
+test_malformed (test_integrated_pipeline.Integration.test_malformed) ... ok
+test_missing_fixture (test_integrated_pipeline.Integration.test_missing_fixture) ... ok
+test_network_binding (test_integrated_pipeline.Integration.test_network_binding) ... ok
+test_no_live_adapter (test_integrated_pipeline.Integration.test_no_live_adapter) ... ok
+test_nonzero (test_integrated_pipeline.Integration.test_nonzero) ... ok
+test_old_review_not_approval (test_integrated_pipeline.Integration.test_old_review_not_approval) ... ok
+test_order_independence (test_integrated_pipeline.Integration.test_order_independence) ... ok
+test_oversized (test_integrated_pipeline.Integration.test_oversized) ... ok
+test_parent_missing (test_integrated_pipeline.Integration.test_parent_missing) ... ok
+test_partial (test_integrated_pipeline.Integration.test_partial) ... ok
+test_primary_and_secondary (test_integrated_pipeline.Integration.test_primary_and_secondary) ... ok
+test_projection_invalid (test_integrated_pipeline.Integration.test_projection_invalid) ... ok
+test_redaction (test_integrated_pipeline.Integration.test_redaction) ... ok
+test_source_mount_invalid (test_integrated_pipeline.Integration.test_source_mount_invalid) ... ok
+test_stderr (test_integrated_pipeline.Integration.test_stderr) ... ok
+test_timeout (test_integrated_pipeline.Integration.test_timeout) ... ok
+test_two_unique_runs (test_integrated_pipeline.Integration.test_two_unique_runs) ... ok
+test_volume_binding (test_integrated_pipeline.Integration.test_volume_binding) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.490s
+
+OK

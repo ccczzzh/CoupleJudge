@@ -1,0 +1,254 @@
+{
+  "run_id": "20261204_092740_59eb8805ea9f",
+  "version": "1.1-L3-P1F-R2",
+  "python": "3.13.5",
+  "mode": "ISOLATED_NON_WINDOWS_SYNTHETIC",
+  "reviewed_main": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f",
+  "registry": "1.71",
+  "lessons_learned": "3.48",
+  "standard": "1.9",
+  "status": "PASS_SCOPED_SYNTHETIC_REVIEW_REQUIRED",
+  "local_sync": "NOT_EXECUTED",
+  "source_pins": {
+    "CJ_L3_P1AB_R3_WINDOWS.zip": {
+      "sha256": "2c275eb32b91e6cc86b9d9e825618cbc57541edb96b2c8244384a4b062f7b1d3",
+      "size": 77717
+    },
+    "CJ_L3_P1C_R1_BUILD_FAILED_EVIDENCE.zip": {
+      "sha256": "c6ed1c4e109f715e97794f59aad998ed387ad797eb7eb1df128bf1a6fed86bce",
+      "size": 94738
+    },
+    "CJ_L3_P1C_R2_WINDOWS.zip": {
+      "sha256": "dec27afd284d635b8668401afe1b68229ab0077c4d0807f0ae743fd50f1a4841",
+      "size": 184108
+    },
+    "CJ_L3_P1D_R1_ISOLATED_EVIDENCE.zip": {
+      "sha256": "c25295251e41dfebbf942d761dd098767cbbef509fc6890d77276f68064ff2e2",
+      "size": 395954
+    },
+    "CJ_L3_P1D_R1_WINDOWS.zip": {
+      "sha256": "c2c37b48c95cef8be3ae2ff87f399c40355606e8e5ce0d353c4a7d899b1e7f97",
+      "size": 373868
+    },
+    "CJ_L3_P1E_R1_ISOLATED_EVIDENCE.zip": {
+      "sha256": "e147ae5df4fe0d793952ba4411dff716b236093479e798db3e6b5ba588b5c3b5",
+      "size": 2348510
+    },
+    "CJ_L3_P1E_R1_WINDOWS.zip": {
+      "sha256": "eaebc54c7f8b481815bff788460f268a744d2623692ac65a91cea91ebc7aab23",
+      "size": 1163734
+    },
+    "CJ_L3_P1E_R2_ISOLATED_EVIDENCE.zip": {
+      "sha256": "6335746cd87d543b95cd5027431ff52ab28adfc3125c06efa3fa8fd2674de49e",
+      "size": 9403768
+    },
+    "CJ_L3_P1E_R2_WINDOWS.zip": {
+      "sha256": "3fba34a86e0ec7e1d429e3d87ce60b0df7223eb2f56f2a34f829d441f0eb3ade",
+      "size": 4690231
+    },
+    "CJ_L3_P1F_R1_BUILD_FAILED_EVIDENCE.zip": {
+      "sha256": "8c1484212596b070ea9f08bb6fcc228634ac296bb6d6aa8482f477dc7d248ef8",
+      "size": 14103643
+    },
+    "P1E_R2_README.md": {
+      "sha256": "4f8506fbe30d037ef99307180061a3544bf367c370d13077897f5d6f55ced24e",
+      "size": 630
+    },
+    "P1E_R2_SOURCE_SHA256.txt": {
+      "sha256": "35bc33dd624a15691cc5a68c7054e3deb01224b9dac6e3fc2a570f3856790b2a",
+      "size": 2324
+    },
+    "P1E_README.md": {
+      "sha256": "4c17f25436da32c5f521feca045c2f7d272a1e9654ad38d2fb234872b25c5895",
+      "size": 1994
+    },
+    "P1E_SOURCE_SHA256.txt": {
+      "sha256": "077e653d8b9a67fc3bab2d3c1db13a282f9f87d3224f2dd1fdcb25e7379a03b4",
+      "size": 1710
+    },
+    "P1F_R2_README.md": {
+      "sha256": "18dd9e2099ad7712ad0b947fbd15c92623e6f7fd1a655b48920e30b0bd0fd1ff",
+      "size": 563
+    },
+    "README.md": {
+      "sha256": "e4b07d0f6c3ce855ea0cd0f34596fa9d017bef87e8c5ceb29bd2a3c9724d40d4",
+      "size": 924
+    },
+    "REGISTRY_CONTRACT_41.json": {
+      "sha256": "705c32ea7cabbe4be8a77a994837fcea2f0525a7213797ac1852bade3d518584",
+      "size": 9856
+    },
+    "REGISTRY_CONTRACT_51.json": {
+      "sha256": "9a9752c808dbf6d9acce54ede539e1ae820d929c313f5e0dff70bbd0c282dbbe",
+      "size": 12394
+    },
+    "SOURCE_SHA256.txt": {
+      "sha256": "ad0c5477bd962e5912e10b6e339b8aa30212fcca892f5f1d20a9daf7954ce2fb",
+      "size": 1025
+    },
+    "endpoint_compare.py": {
+      "sha256": "385e5cd053bb7d6a2977d8a5524261d40aec7db2829cdd31bf41d32816d20fad",
+      "size": 5506
+    },
+    "fault_evidence.py": {
+      "sha256": "d8084d1859aee153ad382a570e20786d5e03ec2a90564855fe3d016d99bbb16c",
+      "size": 6944
+    },
+    "integrated_pipeline.py": {
+      "sha256": "2e1a55d84bf0e6f30b1b2710d2179ecec0408fc9d05e33455fcd1556a6aedfa7",
+      "size": 6915
+    },
+    "projection.py": {
+      "sha256": "05736c39b3e86b3464ed21479eeca66362babd1b8cdecc14575ba783d2aaf2c9",
+      "size": 10971
+    },
+    "run_p1d.py": {
+      "sha256": "385f2aba03dcafd7172f42fced17956017556b272be8d47846ee5d6823b88e7b",
+      "size": 14044
+    },
+    "run_p1e.py": {
+      "sha256": "9dde9d6fc78997af91224ae0c0cc9e5ec40fb22aa8e57ea651ed0c71487413ad",
+      "size": 10996
+    },
+    "run_p1e_r2.py": {
+      "sha256": "bba93c4f559ada97246058cb53965db8bd243aad572fc48abee088f91f21ddea",
+      "size": 12030
+    },
+    "run_p1f_r2.py": {
+      "sha256": "9529de63379e145f88670dca069198f08985b5ed191df2c6bf4b182a1a23dcac",
+      "size": 13966
+    },
+    "sync_pr23.py": {
+      "sha256": "995477f62092ece98f6f4d5770b6a8674b461c7a045fc5ebd9bc27f078e8ad8c",
+      "size": 27975
+    },
+    "sync_pr24.py": {
+      "sha256": "fe3c24d29359cc151e5158056e235c4a5c40b67f4bbad00dc8a8133d086d357e",
+      "size": 32525
+    },
+    "sync_pr25.py": {
+      "sha256": "d4f24b977e9be34eee309fcba1e580591918a2b2c623f79056891ba7290739b7",
+      "size": 38511
+    },
+    "sync_pr27.py": {
+      "sha256": "565def50a364f7982d76883aa08f7fcc30d18d7f46adc7f17862b35c371488fd",
+      "size": 46320
+    },
+    "test_endpoint_compare.py": {
+      "sha256": "d1f17ea07caee2d4f8966f6bff6a9c552e2f330dd08ec75d584fccc3a3dc36c6",
+      "size": 10094
+    },
+    "test_fault_evidence.py": {
+      "sha256": "5c7fa162253ef507aa6a6c7f37836bd1953f0453e71a893f08eea9355b1a7f3e",
+      "size": 10579
+    },
+    "test_integrated_pipeline.py": {
+      "sha256": "11206638051d862412030dc51ec919001c59af1483500ec74a8dcfdfc808de97",
+      "size": 9373
+    },
+    "test_projection.py": {
+      "sha256": "d9d279290c2f305879adee04033a62f394314f7778a3df86f2b7626c0c0ca3e2",
+      "size": 11987
+    },
+    "test_transport.py": {
+      "sha256": "c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e",
+      "size": 14365
+    },
+    "transport.py": {
+      "sha256": "2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46",
+      "size": 8986
+    },
+    "P1F_R2_SOURCE_SHA256.txt": {
+      "sha256": "89b8a8e4f4a54c5f989c014a1633e92842d1ee6f2695b302eab2b66fb512087e",
+      "size": 3229
+    }
+  },
+  "tests": {
+    "AB": {
+      "count": 88,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "passed": 88,
+      "log_sha256": "05bf236963c91557f35aedc94d5d11e76efca0223baaf050655a5840cbd49a21"
+    },
+    "C": {
+      "count": 89,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "passed": 89,
+      "log_sha256": "9dea5e4080a39e8bb8c5e88f100c7af661716b012c748dc3e262718f19df922c"
+    },
+    "D": {
+      "count": 65,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "passed": 65,
+      "log_sha256": "7798f0051dba05948165f05e7ddd4a48774d71e4e8da2c1f1f1d907ae95db605"
+    },
+    "E": {
+      "count": 46,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "passed": 46,
+      "log_sha256": "d5b8f67b6bf3ab5b56f3ff8719800416784a3e58adfd4d623950a36a42112416"
+    },
+    "F": {
+      "count": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "passed": 32,
+      "log_sha256": "e9af4a8311d3ea0b329b250863851fecf4e522f339baa0a70b4973f9e3eefc28"
+    }
+  },
+  "total_passed": 360,
+  "total_expected": 360,
+  "unverified_gates": [
+    "SOURCE_FULL_CONFIG",
+    "DEPENDENCY_HELPER_FULL_CONFIG",
+    "FAILED_HELPER_FULL_CONFIG",
+    "HISTORICAL_ATTRIBUTE_MAPPING",
+    "NORMALIZED_PROJECTION_TRANSPORT",
+    "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+  ],
+  "historical_semantics_resolved": 0,
+  "runtime": "NOT_EXECUTED",
+  "historical_runner": "NOT_EXECUTED",
+  "baseline_approved": false,
+  "release": "V1_NO_GO",
+  "actual_cli_compatibility": "NOT_TESTED",
+  "capture_independence": "NOT_VERIFIED",
+  "intervening_activity": "NOT_VERIFIED",
+  "windows_filesystem_behavior": "NOT_TESTED",
+  "durability": "FILE_FSYNC_AND_READBACK_ONLY_NOT_CRASH_OR_ACL_PROOF",
+  "LL_PRECHECK": "REVIEWED_3.48",
+  "LL_ERROR_RECORD": "NONE_REPORTED_BY_THIS_RUN",
+  "LL_RETEST": "PASS_SCOPED_NEW_SYNTHETIC_ONLY",
+  "BASELINE_UPDATE": "PENDING_SYNC",
+  "SYNC_HELPER_SELFTEST_argv": [
+    "/opt/pyvenv/bin/python",
+    "-I",
+    "-B",
+    "/mnt/data/CJ_P1F_R2_work/isolated_evidence/CJ_V11_L3_P1F_R2_20261204_092740_59eb8805ea9f/SOURCE/sync_pr27.py",
+    "--self-test"
+  ],
+  "SYNC_HELPER_SELFTEST_exit": 0,
+  "SYNC_HELPER_SELFTEST_stdout_sha256": "d449dc718aa05957747df3890c5061f467459244c93aee242ba6d8214dd28d87",
+  "SYNC_HELPER_SELFTEST_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "helper_passed": 40,
+  "f_samples_sha256": "2bac1b80fef54e00ff844fe42aa2a75b2f27c0845e78f30edd5608567d4b0e2d"
+}
