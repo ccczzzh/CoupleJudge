@@ -53,3 +53,7 @@ Live Docker/MySQL identities, mounts and protected-resource running state have N
 ## 6. Resume prompt
 
 Read the latest approved main and this handover (if unmerged, treat it as a coordination candidate only), then continue B5.3 F06/R3.3 from the Windows-local path conflict check and CLAIM_GATE. Do not repeat already valid PR70 review, R2 tests or source acquisition. Complete the already authorized isolated candidate and synthetic tests when gates pass; produce a concise summary and stop for fixed-HEAD independent review.
+
+## 7. 2026-12-06 continuation note (preserves the original EOD snapshot)
+
+The EOD was merged in PR71 at `8dbebad14209726e1b14e654347539ed2fdeba5d`. [Windows claim and scoped conflict-check report](https://github.com/ccczzzh/CoupleJudge/pull/71#issuecomment-7447602687) supersedes the original pending path/claim description; source is Owner/Codex reported, not independently read local bytes. Use the current top section of [main TODO](../TODOLIST.md) for the precise remaining PR71 review and CJ-LL-051 sync gates. After those existing gates and current-baseline applicability are satisfied, resume the already-authorized R3.3 isolated candidate and synthetic tests, not a new governance batch. Original gates and historical evidence above remain unchanged. No shutdown or release authority.

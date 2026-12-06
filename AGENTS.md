@@ -15,14 +15,15 @@ Do not start implementation, tests, retries, database work, Docker operations, r
 6. Read the [Windows + Docker Daily Operating Procedure](docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md) before any Windows/Docker lifecycle or database-related work.
 7. Read the [Whole-Program Scope Policy](docs/product/BTWN_PROGRAM_SCOPE_POLICY.md) and [V1.0 Release Scope](docs/product/BTWN_V1_0_RELEASE_SCOPE.md) before proposing or implementing product features.
 8. Read relevant task-specific architecture, API, database, security, privacy, deployment and test documents linked from the [Documentation Index](docs/INDEX.md).
-9. When work is shared across the owner's ChatGPT accounts/devices or multiple AI contributors, read and follow the [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md).
+9. When work spans accounts, devices, AI contributors or separate conversations/workspaces of the same account, read the [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md); use its existing task/claim records and default role assignments.
+10. Read the latest effective [shared development rules and ADGF](https://github.com/ccczzzh/Reusable-tools-and-code-files) (README, INDEX, CONTRIBUTING, STANDARD and applicable ADGF/assets) and the [Secure Development & Privacy Engineering Priority Policy](docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md). Apply approved P0-only scope, delivery-first execution and minimum necessary workflow; retain all project-specific mandatory gates.
 
 If any required source is unavailable, stale, contradictory or cannot be verified, state the gap and stop dependent normal implementation. Do not invent a replacement baseline, infer PASS, or silently continue.
 
 ## 2. Authority and conflict resolution
 
 - Actual current source code and current reproducible test evidence determine what is implemented and tested.
-- Root TODO.md is the sole current development-status record.
+- Root TODOLIST.md is the sole current development-status record.
 - The newest committed Daily Handover records the last known operational state, restrictions and next step.
 - Current approved scope/release documents govern product boundaries and release gates.
 - CJ-STD-001, Lessons Learned and Baseline Registry govern development controls, error closure and technical identity.
@@ -75,7 +76,7 @@ If any required source is unavailable, stale, contradictory or cannot be verifie
 - Before editing, inspect the current main branch version and related documents. Do not overwrite newer owner changes with stale local or chat copies.
 - Every material decision or change must be reflected in the appropriate canonical document(s), including TODO, Daily Handover, Lessons Learned, Baseline Registry, scope/release files and standards as applicable.
 - New documents MUST be linked from docs/INDEX.md and from relevant parent/entry documents (normally root README.md and this AGENTS.md). Related documents should link back where useful. Never create an orphan document.
-- For work involving multiple ChatGPT accounts/devices or concurrent AI contributors, follow the [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md); GitHub is the shared source of truth, not cross-account chat memory.
+- For work involving multiple accounts, devices, conversations/workspaces or concurrent AI contributors, follow the [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md); use one writer per task/file and the current canonical coordination record. GitHub is the shared source of truth, not chat memory.
 - Keep links relative and verify that every new or changed link resolves to the intended repository path.
 - Keep commits focused and descriptive. Do not force-push, rewrite history, delete branches or overwrite evidence without explicit approval.
 - Do not claim a GitHub update succeeded until the remote file is read back and the content/links are verified.
@@ -110,6 +111,7 @@ Start at [docs/INDEX.md](docs/INDEX.md). Key canonical sources:
 - [Windows + Docker Daily Operating Procedure](docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md)
 - [Whole-Program Scope Policy](docs/product/BTWN_PROGRAM_SCOPE_POLICY.md)
 - [V1.0 Release Scope](docs/product/BTWN_V1_0_RELEASE_SCOPE.md)
+- [Secure Development & Privacy Engineering Priority Policy](docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md)
 - [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md)
 
 Reading this file is only the start. The mandatory preflight requires reading the current source documents and verifying their revisions before each task.

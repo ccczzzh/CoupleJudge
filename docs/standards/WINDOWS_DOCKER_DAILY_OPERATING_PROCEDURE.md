@@ -43,6 +43,8 @@ When documents conflict, follow the most restrictive current instruction. Curren
 3. Record the reviewed document revisions/commit and applicable open restrictions before any state-changing action.
 4. Confirm the task actually needs Docker. Editing files, reviewing code and ordinary Git work do not inherently require Docker Engine.
 
+**Owner-reported Windows shell environment (2026-12-05):** PowerShell (`pwsh`) `CURRENT_VERSION=7.6.10`. This records the owner's current Windows development machine, consistent with the PowerShell 7.6.10 owner-run evidence in the [2026-12-04 EOD handover](../BTWN_V1_0_Daily_Handover_2026-12-04_EOD.md) and [master TODO](../../TODOLIST.md). Prepare scripts for this reported environment rather than assuming Windows PowerShell 5.1. Before dependent execution, check the actual `$PSVersionTable.PSVersion.ToString()` and all applicable executable identity, approved baseline and project preflight requirements. No new independent runtime verification, global version pin, upgrade, retry, source checkpoint, Docker/database action or release authority is established by this note. Existing operational restrictions and historical evidence are unchanged.
+
 ### 3.2 Start Docker Desktop only when needed
 
 1. If Docker is required and the latest handover authorizes its use, open Docker Desktop.

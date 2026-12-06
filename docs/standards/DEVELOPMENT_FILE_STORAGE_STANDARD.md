@@ -1,8 +1,8 @@
 # CoupleJudge — Development File Storage Standard
 
 **Standard ID:** CJ-STD-001  
-**Version:** 1.9  
-**Effective date:** 2026-12-02  
+**Version:** 1.10  
+**Effective date:** 2026-12-05  
 **Status:** Active  
 **Scope:** All CoupleJudge / BTWN development, testing, security review and release-preparation work, including B4, B5 and subsequent stages.
 
@@ -91,6 +91,19 @@ For every new development or security stage (B4, B5 and later), the mandatory Le
 
 This standard defines the required workflow. It does not itself create local directories, migrate existing files, modify Git exclusions, change application code, or enforce compliance automatically.
 
+### 6.1 Delivery-first execution and strict process minimization / 源码交付优先与严格流程最小化
+
+Owner instruction, 2026-12-05. Apply the latest effective [ADGF and reusable development rules](https://github.com/ccczzzh/Reusable-tools-and-code-files) with the current approved project rules. These controls apply to development and governance themselves.
+
+1. **Source delivery first / 源码开发优先：** Prioritize implementation of approved, necessary P0 functionality, root-cause bug fixes and required tests. Spend execution time and token budget on actual deliverables rather than avoidable coordination. Use Ponytail (minimum complete change) and Reuse First; do not develop optional improvements or introduce unnecessary dependencies or refactors.
+2. **Strict process minimization / 治理流程最小化：** Cancel unnecessary steps first; combine necessary preflight, deduplication, authorization, review, evidence and record updates where the approved rules allow. Reuse still-applicable prior checks, tests, approvals, code and evidence with explicit scope and validity; verify only the affected delta and any mandatory fresh checks. Do not invent extra steps, batches, approvals, reports or files. Any proposed addition must identify the mandatory P0 need, omission impact, scope and authority before execution.
+3. **Anti-recursion / 禁止治理递归：** Governance serves delivery. Do not turn routine governance, error recording, handover, baseline comparison or efficiency improvements into separate development projects or recursive governance tasks. Reuse existing canonical records and workflows. No new governance standard, management file or batch merely to implement this efficiency instruction.
+4. **Blocker discipline / 区分阻塞与非阻塞：** Pause dependent work only for a real blocker affecting current P0, core functionality, safety/privacy/data integrity, permissions or mandatory acceptance. Record non-blocking findings in existing records as applicable; defer them without interrupting authorized work. Independently ready, non-conflicting authorized P0 work may proceed if applicable project gates permit. Never relabel a mandatory gate as non-blocking to bypass it.
+5. **Continuous authorized execution / 连续自动推进：** Follow the established dependency order. After a task satisfies its required gates, proceed directly to the next ready, already authorized P0 without duplicate approval or a forced status-only stop. Stop at real blockers, new authority requirements or mandatory independent review/approval; do not extend scope or self-approve. Avoid unnecessary repeated summaries while preserving required records and evidence.
+6. **Completion and progress / 及时终止与真实进度：** When all approved P0 work is complete, stop normal development and enter final acceptance; do not automatically start P1/P2 or create work to use remaining tokens. Measure progress by implemented and verified core functionality, resolved defects and remaining mandatory release gaps, not by counts of batches, PRs, documents, approvals or tests. Report actual outcomes and untested/blocked items separately.
+
+All six controls preserve existing mandatory CJ-STD-001 §§7, 9–12, approved security/privacy/data-protection, independent review, authorization, baseline, testing, integration and release requirements. This documentation amendment does not authorize any runtime operation or new development scope, change any technical/operational baseline, accept prior missing reviews, or create an additional R3.3 prerequisite; apply it after required document review and authorized merge/readback, without repeating still-valid technical evidence merely because governance text changed.
+
 ## 7. Mandatory daily closeout / 每日开发结束强制交接
 
 Effective 2026-12-01, as confirmed by the project owner, every development day MUST complete and record the following four items before marking daily closeout complete. This is a development workflow requirement, not an automatic scheduled service and not release authorization.
@@ -133,7 +146,7 @@ Initial adoption: 2026-11-27 TODO/handover exist, but checkpoint and verified in
 
 ## 8. Change control / 版本管理
 
-Changes to directory conventions, retention rules, or allowed exceptions MUST be documented in a new revision of this standard and committed to GitHub. Until superseded, version 1.8 is the default for all future CoupleJudge development scripts and test instructions.
+Changes to directory conventions, retention rules, or allowed exceptions MUST be documented in a new revision of this standard and committed to GitHub. The latest approved revision on main is the default for all future CoupleJudge development scripts and test instructions; retain exact historical revision references for reproducibility.
 
 | Version | Date | Change |
 | --- | --- | --- |
@@ -148,6 +161,7 @@ Changes to directory conventions, retention rules, or allowed exceptions MUST be
 | 1.7 | 2026-12-02 | Owner-approved Docker/Windows daily lifecycle: pre-start checks, controlled container startup, database protection before Windows shutdown/restart, and post-reboot verification (§12). No Docker execution or database mutation is authorized by this documentation change. |
 | 1.8 | 2026-12-02 | Expand Docker daily operating instructions with explicit Windows shutdown/restart steps, read-only inspection, volume protection and precedence of active recovery restrictions. |
 | 1.9 | 2026-12-02 | Add a linked Windows + Docker operator procedure with explicit stop conditions for Windows shutdown/restart while protected resources or unresolved database recovery risks remain; no runtime operation authorized. |
+| 1.10 | 2026-12-05 | Owner-directed delivery-first execution and six strict process-minimization controls (§6.1); preserve all mandatory safety, evidence, review and release gates. Documentation only. |
 
 ## 9. Mandatory Lessons Learned gates / 强制经验复用与报错闭环
 

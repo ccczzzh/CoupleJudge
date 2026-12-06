@@ -9,7 +9,7 @@
 > **开发状态：2026-11-28（Europe/London）｜开发中，未发布。**  
 > **当前任务：`RECOVERY-R1.2-D6.1-A-R2` — 已准备，尚无实际备份通过证据。**  
 > **发布门禁：`V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN`。**  
-> 新独立 MySQL 环境已建立，凭据整改设计限定通过，数据库备份及隔离恢复尚未验收。唯一进度依据：[主 TODOLIST](./TODOLIST.md) · [最新 Handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。
+> 新独立 MySQL 环境已建立，凭据整改设计限定通过，数据库备份及隔离恢复尚未验收。唯一进度依据：[主 TODOLIST](./TODOLIST.md) · [2026-11-28 历史 Handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。
 
 > **11 月 30 日恢复开发更新：** 所有现有容器已停止；当前为 RESUME-04A.1-D2 标签读取只读诊断，逻辑备份仍阻塞。最新任务以 [主 TODO](./TODOLIST.md) 和 [Lessons Learned 报错与经验台账](./docs/LESSONS_LEARNED.md) 为准；下方 11 月 28 日快照为历史记录。
 
@@ -80,7 +80,7 @@
 | D6.2–D7 / R1.2-GATE | 容器替换、密码轮换、安全回归未授权；R1.2 正式门禁 BLOCKED |
 | R1.3–R1.7 | 迁移、持久性、正式备份恢复、安全回归、新业务基线均待另行审批 |
 
-**日终交接：INCOMPLETE。** R0 文件/Git 保护已验证，后续 R1 新脚本 checkpoint、增量备份及数据库实际恢复仍待完成。见 [最新交接](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。
+**日终交接：INCOMPLETE。** R0 文件/Git 保护已验证，后续 R1 新脚本 checkpoint、增量备份及数据库实际恢复仍待完成。见 [2026-11-28 历史交接](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md)。
 
 ### 3.3 历史 ASGI 私密 GET 竞态证据（截至 11 月 24 日）
 
@@ -178,7 +178,7 @@ npm.cmd run dev:weapp
 
 - [Lessons Learned 报错与经验台账](./docs/LESSONS_LEARNED.md)：每次报错及时登记，修复后补根因、修复方式、实际复测证据及预防措施。 
 
-- [主 TODOLIST](./TODOLIST.md) · [最新 Handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md) · [GO/NO-GO 矩阵](./docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md) · [持久化 MySQL 设计 v1.1](./docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md)。
+- [主 TODOLIST](./TODOLIST.md) · [2026-11-28 历史 Handover](./docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md) · [GO/NO-GO 矩阵](./docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md) · [持久化 MySQL 设计 v1.1](./docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md)。
 - [CJ-STD-001 开发文件与日终规范](./docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)：唯一主 TODO、每日 Handover 与原文归档、经审核 Git checkpoint、独立备份及实际恢复验证。
 - [可复用资产库](https://github.com/ccczzzh/Reusable-tools-and-code-files)：RA-001–036 为候选记录，按 RDC-STD-001/002/003 查重、脱敏、独立测试后收录；尚未全部审核或上传。
 - [历史 Handover](./archive/handover/README.md) · [历史 TODO](./archive/todolist/README.md) · [README 归档](./archive/readme/README.md) · [本次更新前中文原文](./archive/readme/README_2026-11-28_pre-recovery-EOD-refresh.md) · [英文原文](./archive/readme/README.en_2026-11-28_pre-recovery-EOD-refresh.md)。
@@ -192,7 +192,7 @@ npm.cmd run dev:weapp
 - [Windows + Docker Daily Operating Procedure](./docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md)：Windows 开发前检查、Docker Desktop 启动边界、开发期间安全规则、Windows 关机/重启停止条件，以及重启后的只读核验。
 - [CJ-STD-001 Development File Storage Standard](./docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)：该操作手册所遵循的正式开发标准。若两者或最新 Handover 存在冲突，以最严格、最新的已批准限制为准。
 
-**重要：** 当前数据库备份/恢复风险和受保护 Docker 资源的限制不会因本操作手册发布而解除。执行前必须读取 [主 TODO](./TODOLIST.md)、[最新 Daily Handover（2026-12-01 快照）](./docs/BTWN_V1_0_Daily_Handover_2026-12-01_EOD.md) 、[Lessons Learned](./docs/LESSONS_LEARNED.md) 和 [Baseline Registry](./docs/BASELINE_REGISTRY.json)。
+**重要：** 当前数据库备份/恢复风险和受保护 Docker 资源的限制不会因本操作手册发布而解除。执行前必须读取 [主 TODO](./TODOLIST.md)、[2026-12-01 历史 Daily Handover](./docs/BTWN_V1_0_Daily_Handover_2026-12-01_EOD.md) 、[Lessons Learned](./docs/LESSONS_LEARNED.md) 和 [Baseline Registry](./docs/BASELINE_REGISTRY.json)。
 
 
 ## AI coding assistants — mandatory project rules
@@ -209,7 +209,7 @@ These entry points require the AI to read the current [main TODO](./TODOLIST.md)
 
 **Important limitation:** repository instruction files improve automatic discovery but cannot force every third-party AI product or custom agent to load them. If an AI tool does not automatically read repository instructions, explicitly ask it to read the root AGENTS.md and all mandatory linked documents before it inspects, edits, runs or deploys anything.
 
-For work across multiple ChatGPT accounts and devices, follow the [Multi-Account AI Collaboration Policy](./docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md). ChatGPT accounts do not automatically share chat history or memory; GitHub is the canonical shared project workspace. Use separate task branches and Pull Requests to prevent concurrent edits from overwriting one another.
+For work across AI accounts, devices and separate conversations/workspaces, follow the [Multi-Account AI Collaboration Policy](./docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) for the Owner-selected central team roles and single-writer coordination. GitHub is the canonical shared project workspace, not chat memory. The [Secure Development & Privacy Engineering Priority Policy](./docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md) and [security/privacy task breakdown](./docs/security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md) govern applicable approved security work; use the main TODO for current status.
 
 
-**2026-12-05 EOD coordination:** [Daily Handover](./docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) — R3.3 Windows-local preflight/claim pending; no release or shutdown authorization. Follow latest approved main and TODO; historical snapshots remain unchanged.
+**Current development entry:** [main TODO](./TODOLIST.md) and [newest dated EOD handover and continuation notes](./docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md). Windows path/claim checks reported complete; existing review/error-sync gates pending. No release or shutdown authorization. Choose the newest committed handover on future days; historical snapshots remain evidence.
