@@ -6,9 +6,9 @@ using System.Text;
 
 namespace B53.R33;
 
-// The owner signs the resulting digest in Approval. The issuer independently
-// constructs it from locked file streams and a verified governing Git tree.
-public static class Manifest
+// Historical synthetic fixture format retained for the original 18 cases.
+// Production verification resolves the protected Git snapshot in Release.cs.
+internal static class Manifest
 {
     private static readonly string[] Paths = {
         "controller", "observer", "issuer", "AGENTS.md", "TODOLIST.md",

@@ -73,6 +73,22 @@ internal sealed class ProtectedStore : IDisposable
     }
     internal void HoldLedger(string issuerSid) => Hold(Ledger,true,issuerSid);
     internal void HoldFaultLedger(string issuerSid) => Hold(FaultLedger,true,issuerSid);
+    internal static void CheckPackageNames(IEnumerable<string> names)
+    {
+        var expected=new HashSet<string>(StringComparer.OrdinalIgnoreCase) {
+            "policy.json","manifest.json","manifest.sig","approval.json","objects","ledger","audit-fault",
+            "issuer.exe","observer.exe","controller.exe"
+        };
+        foreach(string name in names) if(!expected.Remove(name)) throw new InvalidDataException("unbound package sidecar");
+        if(expected.Count!=0) throw new InvalidDataException("incomplete package");
+    }
+    internal void CheckPackage()
+    {
+        Hold(Root,true);
+        // Exactly one protected directory level. Deny private DLLs, runtime
+        // config, .local redirects and other unmeasured neighbors of the images.
+        CheckPackageNames(Directory.EnumerateFileSystemEntries(Root).Select(Path.GetFileName));
+    }
     internal byte[] Read(string relative,int limit=4*1024*1024)
     {
         string path=Path.GetFullPath(Path.Combine(Root,relative));

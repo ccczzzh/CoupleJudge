@@ -71,6 +71,9 @@ public static class ReviewCases
                 other.SignData(manifest,HashAlgorithmName.SHA256)),typeof(InvalidDataException));
             Reject(()=>Bootstrap.VerifyRoot(p,"stale"u8.ToArray(),sig),typeof(InvalidDataException));
             Reject(()=>Bootstrap.Equal(Bootstrap.PolicyDigest(p),Bootstrap.PolicyDigest(p with {Epoch=2})),typeof(InvalidDataException));
+            var package=new[]{"policy.json","manifest.json","manifest.sig","approval.json","objects","ledger","audit-fault","issuer.exe","observer.exe","controller.exe"};
+            ProtectedStore.CheckPackageNames(package);
+            Reject(()=>ProtectedStore.CheckPackageNames(package.Append("issuer.dll")),typeof(InvalidDataException));
             break;
         }
         case 20: {
@@ -103,12 +106,14 @@ public static class ReviewCases
         }
         case 23: {
             var b=new ReportBinding(Guid.NewGuid(),"manifest",Guid.NewGuid(),new Peer("observer",1,10),new Peer("child",2,20));
-            byte[] bytes="report"u8.ToArray(); var frame=new PublishedReport(b,bytes,Bootstrap.Hash(bytes));
+            byte[] bytes=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b}); var frame=new PublishedReport(b,bytes,Bootstrap.Hash(bytes));
             WindowsGrantSession.AuthenticateReport(b,b.Observer,frame);
             foreach(var wrong in new[]{b with {Approval=Guid.NewGuid()},b with {Instance=Guid.NewGuid()},
                 b with {Manifest="other"},b with {Observer=b.Observer with {Created=11}},b with {Controller=b.Controller with {Pid=3}}})
                 Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Binding=wrong}),typeof(UnauthorizedAccessException));
             Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Controller,frame),typeof(UnauthorizedAccessException));
+            byte[] stale=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b with {Instance=Guid.NewGuid()}});
+            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,new PublishedReport(b,stale,Bootstrap.Hash(stale))),typeof(UnauthorizedAccessException));
             Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Bytes="altered"u8.ToArray()}),typeof(InvalidDataException));
             break;
         }

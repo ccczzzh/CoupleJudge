@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace B53.R33;
 
-internal sealed record ReportBinding(Guid Approval,string Manifest,Guid Instance,Peer Observer,Peer Controller);
+public sealed record ReportBinding(Guid Approval,string Manifest,Guid Instance,Peer Observer,Peer Controller);
 internal sealed record PublishedReport(ReportBinding Binding,byte[] Bytes,string Sha256);
 public static class WindowsGrantSession
 {
@@ -40,6 +40,15 @@ public static class WindowsGrantSession
         if(observed!=expected.Observer || frame.Binding!=expected || frame.Bytes==null || frame.Bytes.Length>1048576)
             throw new UnauthorizedAccessException("report publisher or launch");
         Bootstrap.Equal(Bootstrap.Hash(frame.Bytes),frame.Sha256);
+        using var json=JsonDocument.Parse(frame.Bytes);
+        int count=0;
+        foreach(var property in json.RootElement.EnumerateObject()) {
+            if(property.Name!="r33_binding") continue;
+            count++;
+            if(property.Value.Deserialize<ReportBinding>(Bootstrap.Json)!=expected)
+                throw new UnauthorizedAccessException("stale observer payload");
+        }
+        if(count!=1) throw new InvalidDataException("missing or duplicate report binding");
         return new ObservedRun(0,0,false,true,true,new MemoryStream(frame.Bytes,false),frame.Sha256);
     }
     internal sealed record Seal(byte[] Content,byte[] Signature);
@@ -68,6 +77,9 @@ public static class WindowsGrantSession
         using var store=new ProtectedStore();
         var (policy,release,ownerKey,record)=Bootstrap.Load(store);
         Bootstrap.Equal(Environment.ProcessPath,Path.Combine(ProtectedStore.Root,"issuer.exe"));
+        if(typeof(WindowsGrantSession).Assembly.IsDynamic || typeof(WindowsGrantSession).Assembly.Location.Length!=0)
+            throw new UnauthorizedAccessException("issuer must contain its reviewed implementation in the measured executable");
+        store.CheckPackage();
         store.HoldLedger(policy.Issuer);
         store.HoldFaultLedger(policy.Issuer);
         using var key=CngKey.Open("BTWN-R33-Audit-v1",CngProvider.MicrosoftSoftwareKeyStorageProvider);
@@ -153,7 +165,7 @@ public static class WindowsGrantSession
     }
     // Called only by the measured role image. Observer retains its live
     // connection until the issuer acknowledges its exact report bytes.
-    public static async Task RunObserver(Guid instance,Func<Task<byte[]>> reviewedObserver)
+    public static async Task RunObserver(Guid instance,Func<ReportBinding,Task<byte[]>> reviewedObserver)
     {
         using var store=new ProtectedStore();
         var policy=Bootstrap.Parse<RootPolicy>(store.Read("policy.json"));
@@ -162,7 +174,7 @@ public static class WindowsGrantSession
         var binding=Bootstrap.Parse<ReportBinding>(await ReadFrame(pipe,4096,ct.Token));
         using var me=LaunchedProcess.Query(Environment.ProcessId);
         if(binding.Instance!=instance || binding.Observer!=WindowsLaunchBoundary.Observe(me)) throw new UnauthorizedAccessException("observer binding");
-        byte[] report=await reviewedObserver().WaitAsync(ct.Token);
+        byte[] report=await reviewedObserver(binding).WaitAsync(ct.Token);
         await SendFrame(pipe,JsonSerializer.SerializeToUtf8Bytes(new PublishedReport(binding,report,Bootstrap.Hash(report))),ct.Token);
         await Hello(pipe,1,ct.Token);
     }

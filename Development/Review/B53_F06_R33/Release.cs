@@ -51,7 +51,12 @@ internal static class Bootstrap
         Equal(id.User.Value,p.Issuer);
         if(new WindowsPrincipal(id).IsInRole(WindowsBuiltInRole.Administrator) ||
             new[]{p.Issuer,p.Observer,p.Controller}.Distinct().Count()!=3) throw new UnauthorizedAccessException("role isolation");
-        foreach(string sid in new[]{p.Issuer,p.Observer,p.Controller}) Equal(new SecurityIdentifier(sid).Value,sid);
+        foreach(string sid in new[]{p.Issuer,p.Observer,p.Controller}) {
+            var identity=new SecurityIdentifier(sid);
+            if(identity.AccountDomainSid==null || !sid.StartsWith("S-1-5-21-",StringComparison.Ordinal))
+                throw new UnauthorizedAccessException("dedicated account SID required");
+            Equal(identity.Value,sid);
+        }
         byte[] manifest=store.Read("manifest.json");
         byte[] key=VerifyRoot(p,manifest,store.Read("manifest.sig",256));
         var release=Parse<Release>(manifest);
