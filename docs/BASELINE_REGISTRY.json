@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.95",
-  "updated": "2026-12-05",
+  "version": "1.96",
+  "updated": "2026-12-06",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -34,15 +34,15 @@
     "counts_by_type": {
       "FILE_SHA256": 169,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 133,
+      "REPORT_SHA256": 136,
       "SCRIPT_SHA256": 171,
       "MANIFEST_SHA256": 87,
       "TOOL_SHA256": 8,
-      "ARCHIVE_SHA256": 53,
+      "ARCHIVE_SHA256": 54,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 18,
+      "GIT_COMMIT": 20,
       "GIT_TREE": 2,
       "GIT_BLOB": 28,
       "VOLUME_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 624,
-    "total_records": 713,
+    "file_sha256_count": 628,
+    "total_records": 719,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -105,9 +105,10 @@
       "2026-12-05 B5.3 resume R1: exact two historical source/report references rehashed, four base-runtime/cfg references owner-observed unapproved. Incorrect historical system-Python binding confirmed; 15 recorded Git calls exit0, zero Python calls, no backend/Taro tests. Preserve all prior evidence and owner scoped launcher adoption; no operational pin changes.",
       "2026-12-05 B5.3 integration resume R2 scoped actual owner report and rejected R3 original source: three new historical references, exact uploaded bytes rehashed, no new operational pins or independent Windows execution. Static findings F01–F06 OPEN; R3.1 not generated. Legacy scanned-document aggregate retained.",
       "2026-12-05 B5.3 R3.1 failed static review and exact recovered Migration 0010 review copy: seven new evidence references (five SHA256, one blob, one commit), prior 700 records unchanged, six historical and one observed unapproved; no new operational pins or Windows validation. Legacy scanned-document aggregate retained.",
-      "2026-12-05 B5.3 R3.2 failed independent review, six historical references from exact prior uploaded artifacts and current fixed checkpoint blob/size readback, all 707 prior records unchanged, no operational pin or status promotions; no native or migration execution. Legacy scanned-document aggregate retained."
+      "2026-12-05 B5.3 R3.2 failed independent review, six historical references from exact prior uploaded artifacts and current fixed checkpoint blob/size readback, all 707 prior records unchanged, no operational pin or status promotions; no native or migration execution. Legacy scanned-document aggregate retained.",
+      "2026-12-06 PR75: six historical references only; rejected initial HEAD, current incremental HOLD HEAD, two developer-reported hashes without independently verified original bytes, two prior-coordinator verified evidence hashes. Preserve all 713 prior records and legacy scope aggregate. No operational pin, deployment acceptance or P0 status promotion."
     ],
-    "distinct_64_hex_values_records_only": 590
+    "distinct_64_hex_values_records_only": 594
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -9070,6 +9071,109 @@
       ],
       "reviewed_main_commit": "7d90f5ac682e73f10e89a32686199014c6ead4b4",
       "date": "2026-12-05"
+    },
+    "CJ_B53_R33_INITIAL_REJECTED_HEAD": {
+      "type": "GIT_COMMIT",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_GITHUB_COMPARE_AND_INDEPENDENT_FAIL_HOLD",
+      "object": "PR75 initial rejected source HEAD",
+      "value": "a03b84ad368ec8e412c9eee0a3798fdfd1daed33",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-06 B5.3 F06 R3.3 initial rejected review and incremental HOLD"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7455282640",
+      "reviewed_main_commit": "52dbf83421ed1de4021e38ce3dceb5d05bcada81",
+      "date": "2026-12-06",
+      "checkpoint_commit": "a03b84ad368ec8e412c9eee0a3798fdfd1daed33"
+    },
+    "CJ_B53_R33_INCREMENTAL_HOLD_HEAD": {
+      "type": "GIT_COMMIT",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_GITHUB_COMPARE_AND_INDEPENDENT_HOLD",
+      "object": "PR75 incremental source HEAD",
+      "value": "7f40f398ea216bc3dd3e8f3b181e1f9a3099bf32",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-06 B5.3 F06 R3.3 initial rejected review and incremental HOLD"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7455689706",
+      "reviewed_main_commit": "52dbf83421ed1de4021e38ce3dceb5d05bcada81",
+      "date": "2026-12-06",
+      "checkpoint_commit": "7f40f398ea216bc3dd3e8f3b181e1f9a3099bf32"
+    },
+    "CJ_B53_R33_INITIAL_SYNTHETIC_REPORT": {
+      "type": "REPORT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "DEVELOPER_REPORTED_HASH_RAW_BYTES_NOT_INDEPENDENTLY_VERIFIED",
+      "object": "PR75 initial 18-case synthetic report (developer-reported)",
+      "value": "f6f81165ec6f57d99ce80ecfe0399cb0ac534026572f4b5b5013166391b3d8e7",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-06 B5.3 F06 R3.3 initial rejected review and incremental HOLD"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75",
+      "reviewed_main_commit": "52dbf83421ed1de4021e38ce3dceb5d05bcada81",
+      "date": "2026-12-06",
+      "checkpoint_commit": "a03b84ad368ec8e412c9eee0a3798fdfd1daed33"
+    },
+    "CJ_B53_R33_CS8647_FAILURE_REPORT": {
+      "type": "REPORT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "DEVELOPER_REPORTED_HASH_RAW_BYTES_NOT_INDEPENDENTLY_VERIFIED",
+      "object": "PR75 prior CS8647 failure report (developer-reported)",
+      "value": "47092b83ebae18803c1894fee65758fb9b6abfdc52834f5e8fd10dda6e5a5c05",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-06 B5.3 F06 R3.3 initial rejected review and incremental HOLD"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7455483529",
+      "reviewed_main_commit": "52dbf83421ed1de4021e38ce3dceb5d05bcada81",
+      "date": "2026-12-06"
+    },
+    "CJ_B53_R33_INCREMENTAL_EVIDENCE_ZIP": {
+      "type": "ARCHIVE_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "PRIOR_COORDINATOR_REHASH_MATCH_FIXED_HEAD_HISTORICAL_ONLY",
+      "object": "PR75 incremental synthetic evidence Base64 ZIP",
+      "value": "9ad978cbaa02a140b6b6fc44bacad6fbb254276d18dfa2da3c5d90b504d62851",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-06 B5.3 F06 R3.3 initial rejected review and incremental HOLD"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7455766556",
+      "reviewed_main_commit": "52dbf83421ed1de4021e38ce3dceb5d05bcada81",
+      "date": "2026-12-06",
+      "size": 2957,
+      "checkpoint_commit": "7f40f398ea216bc3dd3e8f3b181e1f9a3099bf32"
+    },
+    "CJ_B53_R33_INCREMENTAL_SYNTHETIC_REPORT": {
+      "type": "REPORT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "PRIOR_COORDINATOR_REHASH_MATCH_FIXED_HEAD_12_OF_12_SOURCE_AND_BLOB",
+      "object": "PR75 incremental synthetic evidence results.json",
+      "value": "9e043b1c8de94c620eeb370bc35d4abedc69e709f1064687745448fa25028886",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-06 B5.3 F06 R3.3 initial rejected review and incremental HOLD"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7455766556",
+      "reviewed_main_commit": "52dbf83421ed1de4021e38ce3dceb5d05bcada81",
+      "date": "2026-12-06",
+      "size": 5867,
+      "checkpoint_commit": "7f40f398ea216bc3dd3e8f3b181e1f9a3099bf32"
     }
   },
   "network_baseline": {
@@ -9956,6 +10060,13 @@
       "change": "B5.3 R3.2 rejected review/source/assembly evidence, six historical references, prior 707 records unchanged; no new operational pins.",
       "prior_registry_blob": "b053f72de1559dd9e76077d0e09b55a36f18617b",
       "prior_main_commit": "7d90f5ac682e73f10e89a32686199014c6ead4b4"
+    },
+    {
+      "date": "2026-12-06",
+      "version": "1.96",
+      "change": "PR75 R3.3 initial FAIL and incremental HOLD; six historical references only, all 713 prior records unchanged; no new operational pins.",
+      "prior_registry_blob": "acb6b2ad8f5a7e1c9d5b81c7b9559b3005219828",
+      "prior_main_commit": "1008ebebf4ab23909c1a8a274b18925fbd526b87"
     }
   ],
   "diagnostic_image_inventory": {
