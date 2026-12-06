@@ -42,4 +42,3 @@ public static class Manifest
         return Convert.ToHexString(SHA256.HashData(bytes.ToArray()));
     }
 }
-

@@ -221,4 +221,3 @@ public sealed class SyntheticTests : IDisposable
         test.Cases(index);
     }
 }
-

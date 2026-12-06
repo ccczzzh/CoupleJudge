@@ -99,4 +99,3 @@ public sealed class WindowsLaunchBoundary : ILaunchBoundary
             TreeEmpty=evidence.TreeEmpty && counts.active==0 };
     }
 }
-

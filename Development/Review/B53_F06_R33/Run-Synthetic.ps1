@@ -31,4 +31,3 @@ $exitCode = [int]($null -ne $failure -or $results.Count -ne 18 -or @($results | 
 $results | ForEach-Object { Write-Output "$($_.id) $($_.name) $($_.status) $($_.detail)" }
 if ($failure) { Write-Output $failure }
 exit $exitCode
-

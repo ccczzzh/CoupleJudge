@@ -58,8 +58,8 @@ public static class WindowsGrantSession
 
     // The controller must finish this handshake before entering scoped work.
     // Its deployment bootstrap retains the independently authenticated issuer.
-    public static async Task EnterController(NamedPipeClientStream pipe, Process heldIssuer,
-        Peer trustedIssuer, CancellationToken deadline)
+    public static async Task RunController(NamedPipeClientStream pipe, Process heldIssuer,
+        Peer trustedIssuer, Func<CancellationToken,Task> reviewedControllerBody, CancellationToken deadline)
     {
         WindowsLaunchBoundary.CheckServer(pipe, heldIssuer, trustedIssuer);
         await pipe.WriteAsync(new byte[] { 2 }.AsMemory(), deadline);
@@ -76,6 +76,7 @@ public static class WindowsGrantSession
             if (ack[0] != 1) throw new UnauthorizedAccessException("issuer denied");
         }
         finally { CryptographicOperations.ZeroMemory(ticket); }
+        deadline.ThrowIfCancellationRequested();
+        await reviewedControllerBody(deadline);
     }
 }
-

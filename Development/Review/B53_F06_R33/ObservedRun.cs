@@ -38,4 +38,3 @@ public sealed record ObservedRun(int ObserverExit, int ControllerExit, bool Time
         return hash;
     }
 }
-
