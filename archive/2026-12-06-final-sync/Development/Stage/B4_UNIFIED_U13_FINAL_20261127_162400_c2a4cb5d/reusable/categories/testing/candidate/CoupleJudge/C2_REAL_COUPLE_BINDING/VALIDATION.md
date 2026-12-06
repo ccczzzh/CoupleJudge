@@ -1,0 +1,4 @@
+# C2.2–C2.3 real couple binding and database audit
+2026-11-26. User-reported before/after read-only audits both exit 0. Users 2→2, distinct WeChat identities 2→2, linked users 0→2, total and active couples 0→1, current memberships 0→2, invites and accepted invites 0→1, pending valid invites 0→0, self-linked couples 0→0, active couples with two distinct WeChat identities and linked flags 0→1. No private identifiers printed. Successful real binding core database gate; aggregate membership count alone does not prove exact membership-to-couple correspondence, simultaneous UI synchronization, replay rejection or concurrent invitation safety. Those checks and later unlink/rebind are separate. No raw identity data or codes archived. 
+The parameterized read-only audit reference preserves the tested SQL; wrapper not independently exercised. Use only authorized isolated test run, no production database. 
+G02_S2_P0_OPEN; V1_NO_GO.

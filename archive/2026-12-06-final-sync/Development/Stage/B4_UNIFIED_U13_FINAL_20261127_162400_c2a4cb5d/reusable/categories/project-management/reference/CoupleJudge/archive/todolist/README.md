@@ -1,0 +1,28 @@
+# 历史 ToDoList 归档（CoupleJudge / 之间 · BTWN）
+
+**归档建立：2026-11-24（Europe/London）**。此目录保存先前的任务计划与进度快照，不代表当前发布许可。**当前唯一维护的主清单**：仓库根目录 [TODOLIST.md](../../TODOLIST.md)。
+
+本目录保留早期从 `main` 根目录迁移的 7 份历史 TODO 和多次根目录 `TODOLIST.md` 原文快照。2026-11-24 新增 `pre-G4H3E2`：它是当日已有 3G-4G-2 主版在 3G-4H 进展写入前的逐字副本。历史文件不覆盖，具体变更可通过 Git 历史追溯。可通过 Git 历史进一步审计每份版本。
+
+| 原文件 | 归档文件 | 日期 / 版本 |
+|---|---|---|
+| `BTWN_Complete_Development_TODO_2026-11-07.md` | [BTWN_Complete_Development_TODO_2026-11-07.md](./BTWN_Complete_Development_TODO_2026-11-07.md) | 2026-11-07 |
+| `BTWN_Complete_Development_TODO_2026-11-08_revA.md` | [BTWN_Complete_Development_TODO_2026-11-08_revA.md](./BTWN_Complete_Development_TODO_2026-11-08_revA.md) | 2026-11-08 |
+| `BTWN_Complete_Development_TODO_2026-11-08_revB.md` | [BTWN_Complete_Development_TODO_2026-11-08_revB.md](./BTWN_Complete_Development_TODO_2026-11-08_revB.md) | 2026-11-08 |
+| `BTWN_Complete_Development_TODO_2026-11-14_revC.md` | [BTWN_Complete_Development_TODO_2026-11-14_revC.md](./BTWN_Complete_Development_TODO_2026-11-14_revC.md) | 2026-11-14 |
+| `BTWN_Complete_Development_TODO_2026-11-14_revD.md` | [BTWN_Complete_Development_TODO_2026-11-14_revD.md](./BTWN_Complete_Development_TODO_2026-11-14_revD.md) | 2026-11-14 |
+| `BTWN_Complete_Development_TODO_2026-11-14_revE.md` | [BTWN_Complete_Development_TODO_2026-11-14_revE.md](./BTWN_Complete_Development_TODO_2026-11-14_revE.md) | 2026-11-14 |
+| `BTWN_Complete_Development_TODO_2026-11-15_revF.md` | [BTWN_Complete_Development_TODO_2026-11-15_revF.md](./BTWN_Complete_Development_TODO_2026-11-15_revF.md) | 2026-11-15 |
+| `TODOLIST.md`（更新前） | [TODOLIST_2026-11-24_pre-G4G2.md](./TODOLIST_2026-11-24_pre-G4G2.md) | 2026-11-24 / 早期工作快照 |
+| `TODOLIST.md`（当日 3G-4G-2 主版，3G-4H 后更新前） | [TODOLIST_2026-11-24_pre-G4H3E2.md](./TODOLIST_2026-11-24_pre-G4H3E2.md) | 2026-11-24 / V4 全回归前快照 |
+
+| `TODOLIST.md`（2026-11-24 收工版） | [TODOLIST_2026-11-25_pre-B4_9B6C.md](./TODOLIST_2026-11-25_pre-B4_9B6C.md) | 2026-11-25 归档 / 原文截至 3G-4H-3E1-R2 |
+
+## 阅读与版本原则
+
+- 历史文件中的“当前进度”“当前文件路径”“已完成百分比”“TODO”“main 分支状态”等描述，**只对该版本编写时点成立**。
+- 历史 2026-11-24 收工 TODO 曾更新到 **`3G-4H-3E1-R2 V4 timeout security PASS`，`3G-4H-3E2 PENDING`**。早期快照截至 `3G-4G-2 PASS`；均不得与未来实测混淆。最新交接见 [`2026-11-24 Handover`](../../docs/BTWN_V1_0_Daily_Handover_2026-11-24.md)。
+- 百分比不是自动从勾选框计算，正式发布始终需全部 P0 及 GO/NO-GO 审批。
+- 历史快照保留原始 Git blob SHA，可在 GitHub 的文件历史及本次文档归档提交中核查。
+
+- 2026-11-25 最新主 TODO：[TODOLIST.md](../../TODOLIST.md)；[当日收工交接](../../docs/BTWN_V1_0_Daily_Handover_2026-11-25.md)。截至 B4.9B6B-R1 PASS，B4.9B6C-R1 已准备、未运行。旧根 TODO 的原始 blob SHA：`8019ec3ba70a9f277df8cd8f211241c3ce2d56c8`，本次直接复用该 blob。

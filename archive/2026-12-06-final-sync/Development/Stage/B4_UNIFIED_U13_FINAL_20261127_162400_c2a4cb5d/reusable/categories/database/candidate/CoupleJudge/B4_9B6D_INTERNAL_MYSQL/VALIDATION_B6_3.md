@@ -1,0 +1,7 @@
+# B4.9B6D-B6.3 migration validation — 2026-11-26
+
+User reported exit 0. Exact candidate migration source hashes verified; owned temporary helper with read-only migration mount and shared network namespace of previously owned internal MySQL. No published database ports. All nine revisions ran in order, final 0009_g01_unlink_lifecycle. Fifteen tables present, all empty, required G01 triggers present, helper removed, original candidate unchanged, MySQL retained running. No production migrations, no live credentials or data. Direct candidate upgrade functions, not Alembic CLI revision stamping. This is method evidence, not independent reusable-package validation.
+
+Reusable method: inspect and verify immutable local Docker image, owned DB ID/name/label/network, empty schema and exact source hashes; reject ambient DB variables; derive credentials in memory without printing them; use disposable helper with --network container:<verified DB ID>, read-only source mount and previously verified backend image. Set only the required synthetic test marker after confirming database host, database name, user and schema are as expected. Validate revision chain and invoke via Alembic Operations context. Check resulting table inventory, zero rows and expected triggers. Remove only the verified helper, retain owned DB on success. Preserve failure evidence and never blindly rerun MySQL DDL on partial schema (implicit commits). Cleanup of final DB remains pending.
+
+G02_S2_P0_OPEN; V1_NO_GO.

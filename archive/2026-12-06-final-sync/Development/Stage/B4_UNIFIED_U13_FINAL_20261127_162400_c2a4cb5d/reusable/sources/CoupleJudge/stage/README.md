@@ -1,0 +1,3 @@
+# CoupleJudge stage reference assets
+
+Historical, not approved production or standalone reusable packages. Original patches retain their versions and hashes; do not execute them against a different project. Extracted code is the last literal patch definition for each path in the recorded B4 sequence (excluding superseded B3A-R1). It is not a full candidate working tree or a new integration. The two historical migration ZIPs are R1, not latest validated migration baselines. B4.9B6C-R1 remains pending at the source checkpoint. Source: CoupleJudge_Reusable_Development_Assets_v1.0.md and the session artifacts. No private key, real database, runtime logs, node_modules or user data are intentionally included. Re-review all components before reuse.

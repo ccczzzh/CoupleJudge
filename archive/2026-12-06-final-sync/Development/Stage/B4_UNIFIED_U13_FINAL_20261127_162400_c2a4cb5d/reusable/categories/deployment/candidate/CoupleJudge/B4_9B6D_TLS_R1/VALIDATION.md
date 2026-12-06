@@ -1,0 +1,7 @@
+# B4.9B6D-B5.2 / B5.3 — LAN TLS validation (2026-11-26)
+
+User-reported certificate generation, chain and IP SAN validation, CA signing key deletion and evidence manifest: PASS. Windows verified HTTPS and rejection with an empty trust store: PASS. Both real phones (iOS and Android) completed TLS and received the synthetic health response; exit 0, temporary firewall removed. Android also reported multiple certificate_unknown alerts; browser trust is conditional on no user bypass, not evidence of trust by all app components. Local negative unknown_ca was expected. WeChat HTTPS, login, business data, production and external network not tested. No actual addresses, certificates, keys, fingerprints or logs are stored here.
+
+Reference method: generate a dedicated two-day RSA3072 CA (CA:TRUE, pathlen:0, keyCertSign/cRLSign), RSA2048 server leaf (CA:FALSE, serverAuth, IP SAN, SHA256), verify -purpose sslserver -verify_ip, convert CA to DER for authorized test devices, delete signing key in finally; keep leaf key access restricted, never commit it, remove it and device CA trust after the test. Trust installation expands system trust. No verification bypass. The generation reference is a new parameterized adaptation, not independently tested. The HTTPS probe reference only exposes synthetic text; the caller must provide a scoped temporary firewall rule and remove it in finally (see environment R3 reference). Server-side receipt alone does not prove client trust. No actual phone or production keys.
+
+G02_S2_P0_OPEN; V1_NO_GO.

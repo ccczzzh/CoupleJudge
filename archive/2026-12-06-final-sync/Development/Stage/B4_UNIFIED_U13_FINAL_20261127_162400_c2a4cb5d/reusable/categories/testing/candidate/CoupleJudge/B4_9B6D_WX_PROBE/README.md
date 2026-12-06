@@ -1,0 +1,4 @@
+# WeChat mini-program LAN network probe (candidate reference)
+User-reported dual real-device HTTP GET passed 2026-11-26 using an isolated native mini-program with a real authorized AppID, urlCheck true, and test-only endpoint. See [validation](../../../../environment/candidate/CoupleJudge/B4_9B6D_LAN_R3/VALIDATION.md). This redacted reference has no real AppID or endpoint. Use only authorized test identities, no auth/login, no data. Do not turn off TLS verification for real traffic. Adaptation not independently tested. Preview only, never publish.
+
+Files: [page script](pages/index/index.js), [app.json](app.json), [page markup](pages/index/index.wxml). Set actual LAN IPv4 and authorized AppID locally in a fresh isolated project, never commit private configuration. Server is a temporary diagnostic service. This is not a production network configuration.
