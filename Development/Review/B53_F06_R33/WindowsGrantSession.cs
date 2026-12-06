@@ -3,6 +3,7 @@ using System.Buffers.Binary;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Text.Json;
@@ -73,6 +74,32 @@ public static class WindowsGrantSession
     // Sole issuer entry. All inputs, including current approval, are selected
     // by protected offline provisioning. No command-line or peer policy input.
     public static async Task AuthorizeChild()
+    {
+        try { await RunProtected(); }
+        catch(Exception failure) {
+            // Independent Windows Application log for bootstrap failures and
+            // unavailable journals. Never register/configure a source here.
+            try { LogFailure(failure.GetType().Name); }
+            catch(Exception auditFailure) {throw new AggregateException("issuer and fallback audit failed",failure,auditFailure);}
+            throw;
+        }
+    }
+    [DllImport("advapi32",CharSet=CharSet.Unicode,SetLastError=true)]
+    private static extern IntPtr RegisterEventSourceW(string server,string source);
+    [DllImport("advapi32",CharSet=CharSet.Unicode,SetLastError=true)]
+    private static extern bool ReportEventW(IntPtr source,ushort type,ushort category,uint id,IntPtr sid,
+        ushort count,uint size,[MarshalAs(UnmanagedType.LPArray,ArraySubType=UnmanagedType.LPWStr)] string[] message,IntPtr raw);
+    [DllImport("advapi32")] private static extern bool DeregisterEventSource(IntPtr source);
+    private static void LogFailure(string kind)
+    {
+        IntPtr source=RegisterEventSourceW(null,"BTWN-R33-Issuer");
+        if(source==IntPtr.Zero) throw new System.ComponentModel.Win32Exception();
+        try {
+            if(!ReportEventW(source,1,0,3306,IntPtr.Zero,1,0,new[]{"R3.3 issuance denied: "+kind},IntPtr.Zero))
+                throw new System.ComponentModel.Win32Exception();
+        } finally {DeregisterEventSource(source);}
+    }
+    private static async Task RunProtected()
     {
         using var store=new ProtectedStore();
         var (policy,release,ownerKey,record)=Bootstrap.Load(store);
