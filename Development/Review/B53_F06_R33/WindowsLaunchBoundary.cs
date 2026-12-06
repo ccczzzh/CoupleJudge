@@ -10,12 +10,12 @@ namespace B53.R33;
 
 // Host retains ownership of all handles. One authenticated pipe connection per
 // call. The issuer serializes dispatch and selects the connection internally.
-public sealed class WindowsLaunchBoundary : ILaunchBoundary
+internal sealed class WindowsLaunchBoundary : ILaunchBoundary
 {
     // R3.2 native layouts and flags. Query the retained launch Job itself.
-    [StructLayout(LayoutKind.Sequential)] struct BasicLimits { public long perProcess,perJob; public uint flags; public UIntPtr minWorking,maxWorking; public uint activeLimit; public UIntPtr affinity; public uint priority,scheduling; }
-    [StructLayout(LayoutKind.Sequential)] struct IOCounts { public ulong a,b,c,d,e,f; }
-    [StructLayout(LayoutKind.Sequential)] struct ExtendedLimits { public BasicLimits basic; public IOCounts io; public UIntPtr processMem,jobMem,peakProcess,peakJob; }
+    [StructLayout(LayoutKind.Sequential)] internal struct BasicLimits { public long perProcess,perJob; public uint flags; public UIntPtr minWorking,maxWorking; public uint activeLimit; public UIntPtr affinity; public uint priority,scheduling; }
+    [StructLayout(LayoutKind.Sequential)] internal struct IOCounts { public ulong a,b,c,d,e,f; }
+    [StructLayout(LayoutKind.Sequential)] internal struct ExtendedLimits { public BasicLimits basic; public IOCounts io; public UIntPtr processMem,jobMem,peakProcess,peakJob; }
     [StructLayout(LayoutKind.Sequential)] struct Accounting { public long a,b,c,d; public uint faults,total,active,terminated; }
     [DllImport("kernel32", EntryPoint="QueryInformationJobObject", SetLastError=true)]
     private static extern bool Limits(SafeFileHandle job,int kind,out ExtendedLimits info,uint size,IntPtr returned);
@@ -49,7 +49,7 @@ public sealed class WindowsLaunchBoundary : ILaunchBoundary
     {
         get { using var identity = WindowsIdentity.GetCurrent(); return identity.User.Value; }
     }
-    private static Peer Observe(Process process)
+    internal static Peer Observe(Process process)
     {
         if (!OpenProcessToken(process.SafeHandle, 8, out var token)) throw new Win32Exception();
         using (token)
@@ -85,10 +85,16 @@ public sealed class WindowsLaunchBoundary : ILaunchBoundary
     {
         if (job.IsInvalid || job.IsClosed || child.HasExited) throw new UnauthorizedAccessException("inactive job");
         if (!IsProcessInJob(child.SafeHandle, job, out bool member)) throw new Win32Exception();
+        if (!IsProcessInJob(observer.SafeHandle, job, out bool observerMember)) throw new Win32Exception();
         if (!Limits(job,9,out var limits,(uint)Marshal.SizeOf<ExtendedLimits>(),IntPtr.Zero)) throw new Win32Exception();
-        if ((limits.basic.flags & 0x2000) == 0 || (limits.basic.flags & 0x1800) != 0)
-            throw new UnauthorizedAccessException("job limits");
+        ValidateContainment(observerMember,member,limits.basic.flags);
         return new Launch(Observe(observer), Observe(child), member, !observer.HasExited);
+    }
+
+    internal static void ValidateContainment(bool observerMember,bool childMember,uint flags)
+    {
+        if (!observerMember || !childMember || (flags & 0x2000)==0 || (flags & 0x1800)!=0)
+            throw new UnauthorizedAccessException("job limits");
     }
 
     internal ObservedRun MeasureExit(ObservedRun evidence)
@@ -97,5 +103,23 @@ public sealed class WindowsLaunchBoundary : ILaunchBoundary
         if (!Counts(job,1,out var counts,(uint)Marshal.SizeOf<Accounting>(),IntPtr.Zero)) throw new Win32Exception();
         return evidence with { ObserverExit=observer.ExitCode, ControllerExit=child.ExitCode,
             TreeEmpty=evidence.TreeEmpty && counts.active==0 };
+    }
+
+    internal static bool Empty(SafeFileHandle job)
+    {
+        if (!Counts(job,1,out var counts,(uint)Marshal.SizeOf<Accounting>(),IntPtr.Zero)) throw new Win32Exception();
+        return counts.active==0;
+    }
+    internal static Process Server(NamedPipeClientStream pipe,RootPolicy policy)
+    {
+        if (!GetNamedPipeServerProcessId(pipe.SafePipeHandle,out uint pid)) throw new Win32Exception();
+        var process=Process.GetProcessById(checked((int)pid));
+        try {
+            var peer=Observe(process);
+            Bootstrap.Equal(peer.Sid,policy.Issuer);
+            Bootstrap.Equal(process.MainModule.FileName,System.IO.Path.Combine(ProtectedStore.Root,"issuer.exe"));
+            CheckServer(pipe,process,peer);
+            return process;
+        } catch {process.Dispose();throw;}
     }
 }

@@ -1,82 +1,174 @@
 using System;
+using System.Buffers.Binary;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
 using System.Security.Cryptography;
+using System.Security.Principal;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Microsoft.Win32.SafeHandles;
 
 namespace B53.R33;
 
-// Source-only host entry. Handles, trust anchors, approved manifest, fixed
-// protected ledger and deadline belong to the external low-privilege issuer.
-// Each instance is for a single launch; the issuer owns and serializes both
-// authenticated connections. No untrusted request selects files or processes.
+internal sealed record ReportBinding(Guid Approval,string Manifest,Guid Instance,Peer Observer,Peer Controller);
+internal sealed record PublishedReport(ReportBinding Binding,byte[] Bytes,string Sha256);
 public static class WindowsGrantSession
 {
-    public static async Task AuthorizeChild(Process observer, Process child, SafeFileHandle job,
-        NamedPipeServerStream observerPipe, NamedPipeServerStream childPipe,
-        byte[] ownerPublicKey, string owner, string issuerSid, string observerSid, string childSid,
-        string approvedManifest, string ledger, Func<string> measureLockedManifest,
-        Approval approval, byte[] signature, Func<Launch, CancellationToken, Task<ObservedRun>> supervise,
-        CancellationToken deadline)
+    private static string PipeName(Guid id,string role) => "BTWN.R33."+id.ToString("N")+"."+role;
+    private static long Now() => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+    private static async Task<byte[]> ReadFrame(Stream pipe,int max,CancellationToken ct)
     {
-        using var ownedJob = job; // host transfers its sole non-inheritable job handle
-        using var lifetime = CancellationTokenSource.CreateLinkedTokenSource(deadline);
-        lifetime.CancelAfter(TimeSpan.FromMinutes(30)); // retained R3.2 upper bound
-        var token = lifetime.Token;
-        NamedPipeServerStream active = observerPipe;
-        var boundary = new WindowsLaunchBoundary(observer, child, job, () => active, measureLockedManifest);
-        var issuer = new GrantIssuer(ownerPublicKey, owner, issuerSid, observerSid, childSid,
-            approvedManifest, ledger, boundary, () => DateTimeOffset.UtcNow.ToUnixTimeSeconds());
-        var channel = new GrantChannel(issuer);
-        await observerPipe.WaitForConnectionAsync(token);
-        // RunAsClient impersonates the security context of the last message read.
-        var hello = new byte[1];
-        await observerPipe.ReadExactlyAsync(hello.AsMemory(), token);
-        if (hello[0] != 1) throw new InvalidDataException("observer hello");
-        channel.ObserverConnected(approval, signature);
-        Launch launched = boundary.HeldLaunch();
-        active = childPipe;
-        await childPipe.WaitForConnectionAsync(token);
-        await childPipe.ReadExactlyAsync(hello.AsMemory(), token);
-        if (hello[0] != 2) throw new InvalidDataException("child hello");
-        await channel.ChildConnected(childPipe, token);
-        var observed = await supervise(launched, token).WaitAsync(token);
-        token.ThrowIfCancellationRequested();
-        issuer.Complete(() => boundary.MeasureExit(observed));
+        var prefix=new byte[4];
+        await pipe.ReadExactlyAsync(prefix,ct);
+        int count=BinaryPrimitives.ReadInt32LittleEndian(prefix);
+        if(count<=0 || count>max) throw new InvalidDataException("frame size");
+        byte[] data=new byte[count];
+        await pipe.ReadExactlyAsync(data,ct);
+        return data;
+    }
+    private static async Task SendFrame(Stream pipe,byte[] data,CancellationToken ct)
+    {
+        byte[] prefix=new byte[4];
+        BinaryPrimitives.WriteInt32LittleEndian(prefix,data.Length);
+        await pipe.WriteAsync(prefix,ct);
+        await pipe.WriteAsync(data,ct);
+        await pipe.FlushAsync(ct);
+    }
+    internal static ObservedRun AuthenticateReport(ReportBinding expected,Peer observed,PublishedReport frame)
+    {
+        if(observed!=expected.Observer || frame.Binding!=expected || frame.Bytes==null || frame.Bytes.Length>1048576)
+            throw new UnauthorizedAccessException("report publisher or launch");
+        Bootstrap.Equal(Bootstrap.Hash(frame.Bytes),frame.Sha256);
+        return new ObservedRun(0,0,false,true,true,new MemoryStream(frame.Bytes,false),frame.Sha256);
+    }
+    private static void Audit(string dir,string name,object record,ECDsa key)
+    {
+        byte[] content=JsonSerializer.SerializeToUtf8Bytes(record);
+        byte[] signature=key.SignData(content,HashAlgorithmName.SHA256);
+        using var file=new FileStream(Path.Combine(dir,name),FileMode.CreateNew,FileAccess.Write,FileShare.None,4096,FileOptions.WriteThrough);
+        file.Write(JsonSerializer.SerializeToUtf8Bytes(new {content,signature}));
+        file.Flush(true);
     }
 
-    public static async Task EnterObserver(NamedPipeClientStream pipe, Process heldIssuer,
-        Peer trustedIssuer, CancellationToken deadline)
+    // Sole issuer entry. All inputs, including current approval, are selected
+    // by protected offline provisioning. No command-line or peer policy input.
+    public static async Task AuthorizeChild()
     {
-        WindowsLaunchBoundary.CheckServer(pipe, heldIssuer, trustedIssuer);
-        await pipe.WriteAsync(new byte[] { 1 }.AsMemory(), deadline);
-        await pipe.FlushAsync(deadline);
-    }
-
-    // The controller must finish this handshake before entering scoped work.
-    // Its deployment bootstrap retains the independently authenticated issuer.
-    public static async Task RunController(NamedPipeClientStream pipe, Process heldIssuer,
-        Peer trustedIssuer, Func<CancellationToken,Task> reviewedControllerBody, CancellationToken deadline)
-    {
-        WindowsLaunchBoundary.CheckServer(pipe, heldIssuer, trustedIssuer);
-        await pipe.WriteAsync(new byte[] { 2 }.AsMemory(), deadline);
-        await pipe.FlushAsync(deadline);
-        var ticket = new byte[32];
-        try
-        {
-            await pipe.ReadExactlyAsync(ticket.AsMemory(), deadline);
-            await pipe.WriteAsync(ticket.AsMemory(), deadline);
-            await pipe.FlushAsync(deadline);
-            var ack = new byte[1];
-            await pipe.ReadExactlyAsync(ack.AsMemory(), deadline);
-            WindowsLaunchBoundary.CheckServer(pipe, heldIssuer, trustedIssuer);
-            if (ack[0] != 1) throw new UnauthorizedAccessException("issuer denied");
+        using var store=new ProtectedStore();
+        var (policy,release,ownerKey,record)=Bootstrap.Load(store);
+        Bootstrap.Equal(Environment.ProcessPath,Path.Combine(ProtectedStore.Root,"issuer.exe"));
+        store.HoldLedger(policy.Issuer);
+        store.HoldFaultLedger(policy.Issuer);
+        using var key=CngKey.Open("BTWN-R33-Audit-v1",CngProvider.MicrosoftSoftwareKeyStorageProvider);
+        using var audit=new ECDsaCng(key);
+        Bootstrap.Equal(Bootstrap.Hash(audit.ExportSubjectPublicKeyInfo()),policy.AuditKeyId);
+        var approval=record.Approval;
+        Guid instance=Guid.NewGuid();
+        string prefix=approval.Id.ToString("N");
+        var watch=Stopwatch.StartNew();
+        using var lifetime=new CancellationTokenSource(TimeSpan.FromMinutes(30));
+        var ct=lifetime.Token;
+        using var job=WindowsLauncher.Job(policy.Issuer);
+        try {
+            // Reserve before launch. A partial journal or crash requires a new approval.
+            Audit(ProtectedStore.Ledger,prefix+".attempt",new {approval.Id,approval.Manifest,instance},audit);
+            var git=new GitSnapshot(id=>store.Read("objects/"+id[..2]+"/"+id[2..],32*1024*1024));
+            git.Verify(release);
+            git.VerifyArchivedSources();
+            if(release.Images.Count!=3) throw new InvalidDataException("unexpected executable set");
+            foreach(string role in new[]{"issuer","observer","controller"})
+                Bootstrap.Equal(store.FileHash(role+".exe"),release.Images[role+".exe"]);
+            using var op=WindowsLauncher.Pipe(PipeName(instance,"observer"),policy.Issuer,policy.Observer);
+            using var cp=WindowsLauncher.Pipe(PipeName(instance,"controller"),policy.Issuer,policy.Controller);
+            using var observer=WindowsLauncher.Start("observer",policy.ObserverAccount,policy.Observer,instance,job);
+            using var child=WindowsLauncher.Start("controller",policy.ControllerAccount,policy.Controller,instance,job);
+            NamedPipeServerStream active=op;
+            var boundary=new WindowsLaunchBoundary(observer,child,job,()=>active,()=>policy.ManifestHash);
+            var issuer=new GrantIssuer(ownerKey,policy.Owner,policy.Issuer,policy.Observer,policy.Controller,
+                policy.ManifestHash,ProtectedStore.Ledger,boundary,Now,instance,audit);
+            var channel=new GrantChannel(issuer);
+            await op.WaitForConnectionAsync(ct);
+            await Hello(op,1,ct);
+            channel.ObserverConnected(approval,Convert.FromBase64String(record.Signature));
+            var launch=boundary.HeldLaunch();
+            var binding=new ReportBinding(approval.Id,approval.Manifest,instance,launch.Observer,launch.Child);
+            await SendFrame(op,JsonSerializer.SerializeToUtf8Bytes(binding),ct);
+            active=cp;
+            await cp.WaitForConnectionAsync(ct);
+            await Hello(cp,2,ct);
+            await channel.ChildConnected(cp,ct);
+            active=op;
+            // Verify the sender after the final pipe read, while it waits for our receipt.
+            var frame=Bootstrap.Parse<PublishedReport>(await ReadFrame(op,1500000,ct));
+            var observed=AuthenticateReport(binding,boundary.ConnectedPeer(),frame);
+            string reportName=prefix+"."+instance.ToString("N")+".report";
+            Audit(ProtectedStore.Ledger,reportName,frame,audit);
+            await op.WriteAsync(new byte[]{1},ct);
+            await op.FlushAsync(ct);
+            await Task.WhenAll(observer.WaitForExitAsync(ct),child.WaitForExitAsync(ct));
+            ct.ThrowIfCancellationRequested();
+            issuer.Complete(()=>boundary.MeasureExit(observed with {TimedOut=watch.Elapsed>=TimeSpan.FromMinutes(30)}));
+        } catch(Exception error) {
+            bool empty=false;
+            try {
+                if(!WindowsLauncher.TerminateJobObject(job,1)) throw new System.ComponentModel.Win32Exception();
+                var cleanup=Stopwatch.StartNew();
+                while(!(empty=WindowsLaunchBoundary.Empty(job)) && cleanup.Elapsed<TimeSpan.FromSeconds(5))
+                    await Task.Delay(25);
+            } finally {
+                var failure=new {approval.Id,approval.Manifest,instance,error=error.GetType().Name,elapsedMs=watch.ElapsedMilliseconds,empty};
+                string name=prefix+"."+instance.ToString("N")+".failure";
+                try { Audit(ProtectedStore.Ledger,name,failure,audit); }
+                catch { Audit(ProtectedStore.FaultLedger,name,new {auditFault=true,failure},audit); }
+            }
+            throw;
         }
-        finally { CryptographicOperations.ZeroMemory(ticket); }
-        deadline.ThrowIfCancellationRequested();
-        await reviewedControllerBody(deadline);
+    }
+    private static async Task Hello(Stream pipe,byte expected,CancellationToken ct)
+    {
+        var hello=new byte[1]; await pipe.ReadExactlyAsync(hello,ct);
+        if(hello[0]!=expected) throw new InvalidDataException("unexpected role");
+    }
+    private static async Task<NamedPipeClientStream> Connect(Guid id,string role,RootPolicy policy,CancellationToken ct)
+    {
+        var pipe=new NamedPipeClientStream(".",PipeName(id,role),PipeDirection.InOut,PipeOptions.Asynchronous,TokenImpersonationLevel.Identification);
+        try {
+            await pipe.ConnectAsync(ct);
+            using var server=WindowsLaunchBoundary.Server(pipe,policy);
+            await pipe.WriteAsync(new byte[]{role=="observer"?(byte)1:(byte)2},ct);
+            await pipe.FlushAsync(ct);
+            return pipe;
+        } catch {pipe.Dispose();throw;}
+    }
+    // Called only by the measured role image. Observer retains its live
+    // connection until the issuer acknowledges its exact report bytes.
+    public static async Task RunObserver(Guid instance,Func<Task<byte[]>> reviewedObserver)
+    {
+        using var store=new ProtectedStore();
+        var policy=Bootstrap.Parse<RootPolicy>(store.Read("policy.json"));
+        using var ct=new CancellationTokenSource(TimeSpan.FromMinutes(30));
+        using var pipe=await Connect(instance,"observer",policy,ct.Token);
+        var binding=Bootstrap.Parse<ReportBinding>(await ReadFrame(pipe,4096,ct.Token));
+        using var me=Process.GetCurrentProcess();
+        if(binding.Instance!=instance || binding.Observer!=WindowsLaunchBoundary.Observe(me)) throw new UnauthorizedAccessException("observer binding");
+        byte[] report=await reviewedObserver().WaitAsync(ct.Token);
+        await SendFrame(pipe,JsonSerializer.SerializeToUtf8Bytes(new PublishedReport(binding,report,Bootstrap.Hash(report))),ct.Token);
+        await Hello(pipe,1,ct.Token);
+    }
+    public static async Task RunController(Guid instance,Func<Task> reviewedController)
+    {
+        using var store=new ProtectedStore();
+        var policy=Bootstrap.Parse<RootPolicy>(store.Read("policy.json"));
+        using var ct=new CancellationTokenSource(TimeSpan.FromMinutes(30));
+        using var pipe=await Connect(instance,"controller",policy,ct.Token);
+        byte[] grant=new byte[32];
+        try {
+            await pipe.ReadExactlyAsync(grant,ct.Token);
+            await pipe.WriteAsync(grant,ct.Token);
+            await pipe.FlushAsync(ct.Token);
+            await Hello(pipe,1,ct.Token);
+        } finally {CryptographicOperations.ZeroMemory(grant);}
+        await reviewedController().WaitAsync(ct.Token);
     }
 }

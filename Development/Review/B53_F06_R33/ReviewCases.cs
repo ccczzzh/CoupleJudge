@@ -1,0 +1,118 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
+using System.Security.AccessControl;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+
+namespace B53.R33;
+
+public static class ReviewCases
+{
+    private static void Reject(Action test,Type error)
+    {
+        try { test(); } catch(Exception ex) when(ex.GetType()==error) {return;}
+        throw new Exception("expected rejection: "+error.Name);
+    }
+    private sealed class Objects
+    {
+        internal readonly Dictionary<string,byte[]> Data=new();
+        internal readonly Dictionary<string,string> Hashes=new();
+        internal string Add(string type,byte[] data)
+        {
+            byte[] raw=Encoding.ASCII.GetBytes(type+" "+data.Length+"\0").Concat(data).ToArray();
+            string id=Convert.ToHexString(SHA1.HashData(raw)).ToLowerInvariant();
+            using var output=new MemoryStream();
+            using(var z=new ZLibStream(output,CompressionLevel.Fastest,true)) z.Write(raw);
+            Data[id]=output.ToArray();
+            return id;
+        }
+        internal string Tree(Dictionary<string,byte[]> files,string prefix="")
+        {
+            using var tree=new MemoryStream();
+            foreach(var group in files.GroupBy(pair=>pair.Key.Split('/')[0]).OrderBy(group=>group.Key,StringComparer.Ordinal)) {
+                string name=group.Key,mode,id;
+                if(group.First().Key==name) {
+                    byte[] data=group.Single().Value;
+                    mode="100644"; id=Add("blob",data); Hashes[prefix+name]=Bootstrap.Hash(data);
+                } else {
+                    mode="40000"; id=Tree(group.ToDictionary(p=>p.Key[(name.Length+1)..],p=>p.Value),prefix+name+"/");
+                }
+                tree.Write(Encoding.UTF8.GetBytes(mode+" "+name+"\0"));
+                tree.Write(Convert.FromHexString(id));
+            }
+            return Add("tree",tree.ToArray());
+        }
+        internal Release Build()
+        {
+            var files=GitSnapshot.GovernanceFiles.Concat(GitSnapshot.Implementation.Select(n=>"Development/Review/B53_F06_R33/"+n))
+                .ToDictionary(n=>n,n=>Encoding.UTF8.GetBytes(n));
+            files["docs/BASELINE_REGISTRY.json"]=Encoding.UTF8.GetBytes("{\"version\":\"1.95\",\"records\":[1,2]}");
+            string tree=Tree(files),commit=Add("commit",Encoding.ASCII.GetBytes("tree "+tree+"\n\nfixture\n"));
+            string blob=Add("blob",files["docs/BASELINE_REGISTRY.json"]);
+            return new(commit,tree,commit,tree,blob,"1.95",2,"fixture",Hashes,new());
+        }
+    }
+    public static void Run(int number)
+    {
+        switch(number)
+        {
+        case 19: {
+            using var owner=ECDsa.Create(ECCurve.NamedCurves.nistP256);
+            using var other=ECDsa.Create(ECCurve.NamedCurves.nistP256);
+            byte[] manifest="fixture"u8.ToArray(),pub=owner.ExportSubjectPublicKeyInfo();
+            var p=new RootPolicy("owner",Convert.ToBase64String(pub),Bootstrap.Hash(pub),1,Bootstrap.Hash(manifest),"audit","I","O","C","obs","ctl");
+            byte[] sig=owner.SignData(manifest,HashAlgorithmName.SHA256);
+            Bootstrap.VerifyRoot(p,manifest,sig);
+            Reject(()=>Bootstrap.VerifyRoot(p with {OwnerSpki=Convert.ToBase64String(other.ExportSubjectPublicKeyInfo())},manifest,
+                other.SignData(manifest,HashAlgorithmName.SHA256)),typeof(InvalidDataException));
+            Reject(()=>Bootstrap.VerifyRoot(p,"stale"u8.ToArray(),sig),typeof(InvalidDataException));
+            Reject(()=>Bootstrap.Equal(Bootstrap.PolicyDigest(p),Bootstrap.PolicyDigest(p with {Epoch=2})),typeof(InvalidDataException));
+            break;
+        }
+        case 20: {
+            var objects=new Objects(); var r=objects.Build(); var git=new GitSnapshot(id=>objects.Data[id]); git.Verify(r);
+            foreach(var changed in new[]{r with {CandidateTree=r.RegistryBlob},r with {GovernanceTree=r.RegistryBlob},
+                r with {RegistryBlob=r.Candidate},r with {RegistryCount=3},r with {RegistryVersion="old"}})
+                Reject(()=>git.Verify(changed),typeof(InvalidDataException));
+            foreach(string f in GitSnapshot.Implementation) {
+                var h=new Dictionary<string,string>(r.SourceHashes); h["Development/Review/B53_F06_R33/"+f]="wrong";
+                Reject(()=>git.Verify(r with {SourceHashes=h}),typeof(InvalidDataException));
+            }
+            objects.Data[r.RegistryBlob]=objects.Data[r.Candidate];
+            Reject(()=>git.Verify(r),typeof(InvalidDataException)); break;
+        }
+        case 21:
+            WindowsLaunchBoundary.ValidateContainment(true,true,0x2000);
+            Reject(()=>WindowsLaunchBoundary.ValidateContainment(false,true,0x2000),typeof(UnauthorizedAccessException));
+            Reject(()=>WindowsLaunchBoundary.ValidateContainment(true,false,0x2000),typeof(UnauthorizedAccessException));
+            Reject(()=>WindowsLaunchBoundary.ValidateContainment(true,true,0x2800),typeof(UnauthorizedAccessException));
+            Reject(()=>WindowsLaunchBoundary.ValidateContainment(true,true,0),typeof(UnauthorizedAccessException));break;
+        case 22: {
+            // Pure descriptor bytes; no filesystem ACL read or modification.
+            var allowed=new RawSecurityDescriptor("O:SYG:SYD:P(A;;FA;;;SY)(A;;FR;;;BU)");
+            ProtectedStore.CheckAcl(allowed,null,false);
+            foreach(var s in new[]{"O:BUG:SYD:P(A;;FA;;;SY)","O:SYG:SYD:P(A;;FW;;;BU)",
+                "O:SYG:SYD:P(A;OIIO;FA;;;BU)","O:SYG:SYD:P(A;;DC;;;BU)"})
+                Reject(()=>ProtectedStore.CheckAcl(new RawSecurityDescriptor(s),"S-1-5-21-1-2-3-1234",false),
+                    typeof(UnauthorizedAccessException));
+            break;
+        }
+        case 23: {
+            var b=new ReportBinding(Guid.NewGuid(),"manifest",Guid.NewGuid(),new Peer("observer",1,10),new Peer("child",2,20));
+            byte[] bytes="report"u8.ToArray(); var frame=new PublishedReport(b,bytes,Bootstrap.Hash(bytes));
+            WindowsGrantSession.AuthenticateReport(b,b.Observer,frame);
+            foreach(var wrong in new[]{b with {Approval=Guid.NewGuid()},b with {Instance=Guid.NewGuid()},
+                b with {Manifest="other"},b with {Observer=b.Observer with {Created=11}},b with {Controller=b.Controller with {Pid=3}}})
+                Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Binding=wrong}),typeof(UnauthorizedAccessException));
+            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Controller,frame),typeof(UnauthorizedAccessException));
+            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Bytes="altered"u8.ToArray()}),typeof(InvalidDataException));
+            break;
+        }
+        default: throw new ArgumentOutOfRangeException();
+        }
+    }
+}

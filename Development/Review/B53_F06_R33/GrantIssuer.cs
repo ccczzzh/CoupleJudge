@@ -38,7 +38,7 @@ public sealed record Approval(Guid Id, string Owner, string Scope, string Manife
 
 // One issuer per supervised launch. Its state directory belongs to the issuer,
 // is provisioned externally and survives process restarts. Never reopen grants.
-public sealed class GrantIssuer
+internal sealed class GrantIssuer
 {
     private readonly object gate = new();
     private readonly byte[] ownerKey;
@@ -49,11 +49,13 @@ public sealed class GrantIssuer
     private Approval redeemed;
     private Launch launch;
     private byte[] digest;
+    private readonly Guid instance;
+    private readonly ECDsa auditKey;
     public const string Scope = "B53/F06/R33/synthetic";
 
     public GrantIssuer(byte[] publicKey, string owner, string issuerSid, string observerSid,
         string childSid, string manifest, string protectedLedger, ILaunchBoundary boundary,
-        Func<long> trustedClock)
+        Func<long> trustedClock, Guid instance=default, ECDsa auditKey=null)
     {
         if (String.IsNullOrWhiteSpace(owner) || String.IsNullOrWhiteSpace(issuerSid) ||
             String.IsNullOrWhiteSpace(observerSid) || String.IsNullOrWhiteSpace(childSid) ||
@@ -70,6 +72,8 @@ public sealed class GrantIssuer
         ledger = protectedLedger;
         this.boundary = boundary;
         now = trustedClock;
+        this.instance=instance;
+        this.auditKey=auditKey;
     }
 
     private static void Require(bool ok, string code)
@@ -102,7 +106,11 @@ public sealed class GrantIssuer
                                           4096, FileOptions.WriteThrough);
         byte[] entry = Encoding.UTF8.GetBytes(String.Join("\n", Scope, manifest, phase,
             approval.Id.ToString("N"), owner, issuerSid, observerSid, launch.Observer.Pid,
-            launch.Observer.Created, childSid, launch.Child.Pid, launch.Child.Created, now(), reportHash));
+            launch.Observer.Created, childSid, launch.Child.Pid, launch.Child.Created, now(), reportHash, instance.ToString("N")));
+        if (auditKey!=null) {
+            byte[] signature=auditKey.SignData(entry,HashAlgorithmName.SHA256);
+            entry=System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new {entry,signature});
+        }
         output.Write(entry);
         output.Flush(true);
     }
@@ -159,8 +167,13 @@ public sealed class GrantIssuer
             Require(redeemed != null, "no redemption");
             Approval approval = redeemed;
             redeemed = null;
-            string hash = observe().Verify();
-            Record(approval, "verified", hash);
+            try {
+                string hash = observe().Verify();
+                Record(approval, "verified", hash);
+            } catch {
+                Record(approval,"failed");
+                throw;
+            }
         }
     }
 }
