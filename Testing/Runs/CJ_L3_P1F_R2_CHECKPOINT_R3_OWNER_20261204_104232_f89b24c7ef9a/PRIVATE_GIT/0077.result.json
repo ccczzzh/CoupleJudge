@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "d:\\Program Files\\Git\\cmd\\git.EXE",
+    "-C",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a\\PUBLISH_REPO",
+    "-c",
+    "core.hooksPath=E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a\\NO_HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=never",
+    "cat-file",
+    "blob",
+    "177c92381fad12c310ef9ab393586c41928db3eb"
+  ],
+  "step": "LOCAL_BLOB_READBACK",
+  "started_utc": "2026-12-04T10:42:44.586546+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:42:44.651612+00:00",
+  "result": {
+    "step": "LOCAL_BLOB_READBACK",
+    "args": [
+      "cat-file",
+      "blob",
+      "177c92381fad12c310ef9ab393586c41928db3eb"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "705c32ea7cabbe4be8a77a994837fcea2f0525a7213797ac1852bade3d518584",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

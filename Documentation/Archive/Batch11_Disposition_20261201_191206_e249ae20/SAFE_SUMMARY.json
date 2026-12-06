@@ -1,0 +1,44 @@
+{
+  "Main": "cb212b7d71381bbb5c74f75a3d4b88fc617eadc3",
+  "RegistryVersion": "1.28",
+  "FrozenEntries": 2962,
+  "VerifiedRecoveredPaths": 2071,
+  "RemoteIndexedPaths": 2055,
+  "SensitiveMappingHolds": 16,
+  "RemainingEntries": 891,
+  "HashedPaths": 804,
+  "UniqueHashedContents": 593,
+  "DuplicatePathsAmongRemaining": 211,
+  "MetadataOnlyEntries": 87,
+  "CategoryCounts": {
+    "DOCUMENT_EVIDENCE_REVIEW": 439,
+    "PRIORITY_ENVIRONMENT": 29,
+    "PRIORITY_SENSITIVE_VALUE": 60,
+    "PRIORITY_ARCHIVE_OR_LARGE": 5,
+    "PRIORITY_PREVIOUSLY_HELD": 19,
+    "PRIORITY_DATA": 3,
+    "OTHER_MANUAL_REVIEW": 45,
+    "SOURCE_REVIEW": 148,
+    "NESTED_REPOSITORY_HOLD": 2,
+    "REGISTERED_REVIEW_EVIDENCE": 41,
+    "ARCHIVE_REVIEW": 1,
+    "LOCAL_LOG_REVIEW": 43,
+    "BUILD_SOURCE_REVIEW": 56
+  },
+  "UniqueContentDecisions": {
+    "UNIQUE_EVIDENCE_REVIEW": 403,
+    "LOCAL_HOLD_MANUAL_DISPOSITION": 81,
+    "OTHER_CONTENT_REVIEW": 30,
+    "UNIQUE_SOURCE_REVIEW": 77,
+    "EXISTING_REMOTE_MATCH_RESTRICTED_REVIEW": 2
+  },
+  "DecisionPathCounts": {
+    "UNIQUE_EVIDENCE_REVIEW": 439,
+    "LOCAL_HOLD_MANUAL_DISPOSITION": 125,
+    "OTHER_CONTENT_REVIEW": 45,
+    "UNIQUE_SOURCE_REVIEW": 193,
+    "EXISTING_REMOTE_MATCH_RESTRICTED_REVIEW": 2
+  },
+  "ApprovedUploads": 0,
+  "FinalDispositionApproved": false
+}

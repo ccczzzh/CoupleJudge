@@ -1,0 +1,18 @@
+{
+  "tests": 72,
+  "passed": 72,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "overall": "PASS_SCOPED_SYNTHETIC",
+  "scope": "NORMALIZED_SELECTED_CONFIG_ONLY",
+  "unverified_gates": [
+    "SOURCE_FULL_CONFIG",
+    "DEPENDENCY_HELPER_FULL_CONFIG",
+    "FAILED_HELPER_FULL_CONFIG",
+    "HISTORICAL_ATTRIBUTE_MAPPING",
+    "NORMALIZED_PROJECTION_TRANSPORT",
+    "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+  ],
+  "baseline_approved": false
+}

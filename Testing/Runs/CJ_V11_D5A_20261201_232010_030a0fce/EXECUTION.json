@@ -1,0 +1,99 @@
+{
+  "stage": "D3.4-ADAPTER-D5-A",
+  "standard": "1.6",
+  "lessons_learned": "3.33",
+  "registry": "1.57",
+  "reviewed_main": "1d2c3c77549df329642ba97267a5a5dec5ef50c3",
+  "checkpoint": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
+  "python": "3.13.15",
+  "LL_PRECHECK": "PASS_SCOPED",
+  "LL_ERROR_RECORD": "NO_NEW_ERROR",
+  "LL_RETEST": "NOT_EXECUTED",
+  "BASELINE_PRECHECK": "PASS_SCOPED_OFFLINE",
+  "BASELINE_UPDATE": "NO_CHANGE",
+  "docker_commands": "NO",
+  "database_writes": "NO",
+  "f_drive_access": "NO",
+  "baseline_approved": "NO",
+  "live_capture": "NOT_IMPLEMENTED",
+  "historical_config_match": "NOT_TESTED",
+  "v1_release": "NO_GO",
+  "overall": "REVIEW_REQUIRED",
+  "error": "NONE",
+  "run_id": "20261201_232010_030a0fce",
+  "source_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_V11_D5A_20261201_232010_f611d041.py",
+  "source_sha256": "f251269c94b18796925f4e7859d37cac6810162e4814c39faed108c1b43a70f0",
+  "source_size": 15091,
+  "document_blobs": "5/5 PASS",
+  "git_sync": "PASS",
+  "remote_source_verification": "11/11 PASS",
+  "source_recovery": "11/11 PASS",
+  "recovered_files": [
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/historical_adapter.py",
+      "size": 6391,
+      "sha256": "4638912e0e8fbb28d03384d572ad0841f2d421744d71474ddacb49caad52da1d"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/adapter_tests.py",
+      "size": 5824,
+      "sha256": "5b97cd3e0694756dde9192e88d2f037e461e82b4ac805950a470698187af6db5"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/network_validator.py",
+      "size": 6098,
+      "sha256": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/compare.py",
+      "size": 5279,
+      "sha256": "6123fea9694a3e66c859c0b06e5ae52a545695224338ad20622e713dabff0c2b"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/comparator_tests.py",
+      "size": 6363,
+      "sha256": "5d2158d5d6ed8b6a650654b5f7a367fb2ceda50aa5e816149071ac80ad962b27"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/run_isolated.py",
+      "size": 2654,
+      "sha256": "d2e51debec2e961cc2418f0cecb77cecd37947ba81a434c2b0b885e3f508e243"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/SOURCE_SHA256.txt",
+      "size": 503,
+      "sha256": "4c198e1fa6bfa2622085d40f3814d8b820967538dd09c37dc6eb9a9c8fec24e2"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_review.py",
+      "size": 4803,
+      "sha256": "b1ed61bd3cbf99238f256657ff0b50e2391dc1ca3dc0720db3b61c069e3f217b"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_tests.py",
+      "size": 6211,
+      "sha256": "82242cfc8705102118d625b6e36913b0d90e23cd6372306b0aaf377e4728cc7e"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/run_d4c.py",
+      "size": 3181,
+      "sha256": "f375bc35874ecd530d562b2e0e09de17ba83de1aa82b175b46d68fdbf1e03bd4"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/SOURCE_SHA256.txt",
+      "size": 242,
+      "sha256": "3341f2813c07cee671dec0cecbc8df08622e070885a3d3b7ade2c1bf28ad635a"
+    }
+  ],
+  "synthetic_argv": [
+    "D:\\Python 3\\python.exe",
+    "-I",
+    "-B",
+    "-c",
+    "import sys,runpy; sys.path[:0]=sys.argv[1:3]; sys.argv=sys.argv[3:]; runpy.run_path(sys.argv[0],run_name=\"__main__\")",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_V11_D5A_20261201_232010_030a0fce\\VerifiedSources\\Testing\\Scripts\\CJ_Docker_Collector_v1.1_D4C",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_V11_D5A_20261201_232010_030a0fce\\VerifiedSources\\Testing\\Scripts\\CJ_Docker_Collector_v1.1_D4B",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_V11_D5A_20261201_232010_030a0fce\\VerifiedSources\\Testing\\Scripts\\CJ_Docker_Collector_v1.1_D4C\\config_tests.py",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_V11_D5A_20261201_232010_030a0fce\\Actual"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/INHERITED/PUBLISH2",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/INHERITED/HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "ls-remote",
+    "origin",
+    "refs/heads/main"
+  ],
+  "step": "REMOTE_REF",
+  "started_utc": "2026-12-04T10:35:27.460586+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:35:27.473340+00:00",
+  "result": {
+    "step": "REMOTE_REF",
+    "args": [
+      "ls-remote",
+      "origin",
+      "refs/heads/main"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "9cccf840f309608deca1d382c45510b379b30d38b568f3c8176901c14f6f7805",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,71 @@
+TAP version 13
+# Subtest: initial wrapper provides a current lease
+ok 1 - initial wrapper provides a current lease
+  ---
+  duration_ms: 108.848
+  type: 'test'
+  ...
+# Subtest: hide closes the lease and removes protected child
+ok 2 - hide closes the lease and removes protected child
+  ---
+  duration_ms: 25.0487
+  type: 'test'
+  ...
+# Subtest: show creates a fresh lease and unique child key
+ok 3 - show creates a fresh lease and unique child key
+  ---
+  duration_ms: 25.7447
+  type: 'test'
+  ...
+# Subtest: unmount rejects pending response and unsubscribes
+ok 4 - unmount rejects pending response and unsubscribes
+  ---
+  duration_ms: 25.5304
+  type: 'test'
+  ...
+# Subtest: logout invalidates the old protected child lease
+ok 5 - logout invalidates the old protected child lease
+  ---
+  duration_ms: 42.0603
+  type: 'test'
+  ...
+# Subtest: account switch rejects old account response
+ok 6 - account switch rejects old account response
+  ---
+  duration_ms: 25.3684
+  type: 'test'
+  ...
+# Subtest: relationship invalidation rejects old response
+ok 7 - relationship invalidation rejects old response
+  ---
+  duration_ms: 22.8679
+  type: 'test'
+  ...
+# Subtest: relationship version change remounts protected child
+ok 8 - relationship version change remounts protected child
+  ---
+  duration_ms: 22.6199
+  type: 'test'
+  ...
+# Subtest: relationship changes while hidden do not reopen child
+ok 9 - relationship changes while hidden do not reopen child
+  ---
+  duration_ms: 26.7737
+  type: 'test'
+  ...
+# Subtest: repeated unknown relationship avoids automatic remount
+ok 10 - repeated unknown relationship avoids automatic remount
+  ---
+  duration_ms: 24.5421
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 625.1413
+

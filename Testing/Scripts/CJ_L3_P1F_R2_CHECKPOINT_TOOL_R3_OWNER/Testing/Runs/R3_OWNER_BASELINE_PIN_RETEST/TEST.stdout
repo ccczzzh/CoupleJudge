@@ -1,0 +1,34 @@
+PASS exact candidate/archive/allowlist 38/3/78/32
+PASS tampered source rejected
+PASS seven unsafe path variants
+PASS isolated git normal push/fresh fetch/raw recovery: 32/32 exact
+PASS existing branch blocked; main unchanged
+PASS exclusive file writes
+{"checks": 6, "recovered_files": 32, "git_steps": 269, "actual_github": "NOT_EXECUTED", "actual_windows": "NOT_EXECUTED"}
+PASS CP03 original forced-autocrlf-false reproduces exact three false positives
+PASS CP04 native clean CRLF at both pre/post guard stages
+PASS CP05 genuine unstaged content change blocked by both guards
+PASS CP06 genuine staged content change blocked by both guards
+PASS active scope mismatch rejected
+PASS CP01/CP02/CP07 user config unchanged; isolated raw CRLF blob exact
+{"crlf_check_groups": 6, "original_git_calls": 1, "revised_git_calls": 21, "actual_windows": "NOT_EXECUTED", "actual_github": "NOT_EXECUTED"}
+PASS supplementary retained failure fixture, exact Git argv, streams and nonzero exit
+PASS R3-G01 governance enabled, ten synthetic pins + exact registry gate + isolated push/restore
+PASS R3-G02 wrong governance blob rejected
+PASS R3-G03 registry gate rejected
+PASS R3-G04 registry gate rejected
+PASS R3-G05 registry gate rejected
+PASS R3-P01 synthetic prior failure exact source/report/stream recovery
+PASS R3-P02 mismatched report hash rejected
+PASS R3-P03 wrong stage rejected
+PASS R3-P04 changed source rejected
+PASS R3-P05 changed original tool rejected
+PASS R3-P06 wrong prior failure step rejected
+PASS R3-P07 changed failure stream rejected
+PASS R3-J01 all 468 actual journals exact; eight historical stream pairs independently classified and exact; no unclassified entries
+PASS R3-J02 missing current stream rejected
+PASS R3-J03 orphan current stream rejected
+PASS R3-J04 tampered current stream rejected
+PASS R3-J05 unclassified historical stream rejected
+PASS R3-J06 tampered historical stream rejected
+{"original_groups": 12, "supplementary_failure_retention": 1, "governance_groups": 5, "prior_failure_groups": 7, "journal_validator_groups": 6, "total_groups": 31, "journal_verified": 468, "git_exit_counts": {"0": 467, "128": 1}, "historical_stream_pairs": 8, "actual_owner_report": "NOT_EXECUTED", "actual_GitHub": "NOT_EXECUTED", "actual_Windows": "NOT_EXECUTED"}

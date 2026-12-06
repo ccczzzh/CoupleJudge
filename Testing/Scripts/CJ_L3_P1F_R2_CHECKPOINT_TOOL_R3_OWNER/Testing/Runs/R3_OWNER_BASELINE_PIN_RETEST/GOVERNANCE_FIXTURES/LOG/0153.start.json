@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/SEED",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "hash-object",
+    "-w",
+    "--stdin"
+  ],
+  "step": "GOV_FIXTURE_BLOB",
+  "started_utc": "2026-12-04T10:35:28.585175+00:00",
+  "stdin_sha256": "25ce85995b9d217b1d140d2f683fef4f98a34d7e950a9b2dc58a57ba84adde95",
+  "git_config_scope": "ISOLATED_RAW_BLOB"
+}

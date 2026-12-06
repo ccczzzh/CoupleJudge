@@ -1,0 +1,11 @@
+{
+  "account_projection_pass": true,
+  "contract_run": "B5_2D5C_R2_20261127_185904_23637f12",
+  "fingerprint": "bb1132b5da355b6ab029c62512c159345b43347f126fd091f33b5e052d088165",
+  "import_run": "B5_2E1_20261127_190334_07ceb511",
+  "live_client_bearer_correlation": false,
+  "ownership": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2D5B_20261127_185256_f32ce877\\OWNERSHIP.json",
+  "release_gate": "V1_NO_GO",
+  "source_manifest_sha256": "8c0b8482ee670f745c0bda3000db3089c6429e61f6240170869f7716ec9b751b",
+  "status": "PASS"
+}

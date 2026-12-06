@@ -1,0 +1,23 @@
+# Local secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Local databases
+instance/
+**/instance/
+*.sqlite3
+*.sqlite3-*
+
+# Python environments and caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+*.pyc
+
+# Local development files
+.git/

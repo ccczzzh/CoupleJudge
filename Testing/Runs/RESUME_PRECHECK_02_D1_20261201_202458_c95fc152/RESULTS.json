@@ -1,0 +1,422 @@
+﻿{
+    "Result":  {
+                   "Stage":  "RESUME-PRECHECK-02-D1",
+                   "RunID":  "20261201_202458_c95fc152",
+                   "Standard":  "1.5",
+                   "LessonsLearned":  "3.12",
+                   "BaselineRegistry":  "1.41",
+                   "LL_PRECHECK":  "PASS_SCOPED",
+                   "LL_ERROR_RECORD":  "UPDATED_PRIOR_FAILURE",
+                   "LL_RETEST":  "DIAGNOSTIC_ONLY",
+                   "BASELINE_PRECHECK":  "PASS_DIAGNOSTIC_REFERENCE_ONLY",
+                   "BASELINE_UPDATE":  "NO_CHANGE",
+                   "GitSync":  "PASS",
+                   "MainCommit":  "38476407212ade96789498e620c73cfd61ab0e19",
+                   "PriorReportHash":  "PASS",
+                   "ExpectedNetworks":  10,
+                   "ActualNetworks":  10,
+                   "RemovedCount":  1,
+                   "AddedCount":  1,
+                   "RemovedIDs":  [
+                                      "1ae167366f8caef9ebaa8464db306b749e138df07a79aed1caa91367e13db279"
+                                  ],
+                   "AddedIDs":  [
+                                    "54d45d1f326b08500bc4aa831eb5f874a07f876a756d8461b975ae4c37013c34"
+                                ],
+                   "AddedNetworks":  [
+                                         "bridge [bridge]"
+                                     ],
+                   "DualListingMatch":  true,
+                   "ProtectedNineIDsMatch":  true,
+                   "BridgeOnlyChange":  true,
+                   "DefaultBridgeFlag":  "true",
+                   "AllNetworksEmpty":  true,
+                   "FinalNetworkStable":  true,
+                   "HistoricalConfigHashMatch":  "NOT_TESTED",
+                   "RootCause":  "UNKNOWN",
+                   "NetworkBaselineApproved":  "NO",
+                   "DockerWrites":  "NO",
+                   "DatabaseWrites":  "NO",
+                   "SourceVolumeContentAccess":  "NO",
+                   "FDriveAccess":  "NO",
+                   "Overall":  "DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED",
+                   "Error":  "NONE",
+                   "DurationSeconds":  4.1
+               },
+    "CommandAudit":  [
+                         {
+                             "Command":  "git branch --show-current",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "git status --porcelain -uno",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "git ls-remote origin refs/heads/main",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "git fetch origin main",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  "From https://github.com/ccczzzh/CoupleJudge\n * branch              main       -\u003e FETCH_HEAD\n   77b2b596..38476407  main       -\u003e origin/main\n"
+                         },
+                         {
+                             "Command":  "git merge --ff-only --no-overwrite-ignore 38476407212ade96789498e620c73cfd61ab0e19",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "git rev-parse HEAD",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker context show",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker context inspect --format {{.Endpoints.docker.Host}} desktop-linux",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network ls -q --no-trunc",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network ls --no-trunc --format {{.ID}}|{{.Name}}",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network inspect 54d45d1f326b08500bc4aa831eb5f874a07f876a756d8461b975ae4c37013c34",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network inspect 527e2f34ab9c290d42b8d1570f5c8421f8a09d639bebfa61c96433409773722d",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network inspect 0729b2b3760be82db27048392036f0dea01b9278cc2639612b44e90736cc2756",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network inspect 5a85f857f77f4d340eb7e14dc6d6714128118fd78d018cef2948c757b7102a67",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network inspect 98b03c51f03f0c07e8f9befdaecc1cc14bc54a49ec139e35a3daf152d4daa99f",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network inspect d5c0c4e3244b72a009efe9e9fad1561d9c5e0061ba6e1152c99bb65062f11ee9",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network inspect 26d1d500c154fbb1696ab55ce8a251849d375cc5ff7315cb4cd36fe28403fbdb",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network inspect 023b0d2a9b31b59f8054f2e5c3bb4ef376b7e89ccfcc2bfa4bde7da4e32d2838",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network inspect e64a87ed459e316dc7d3f1e862a607d5b1ce8da79444ce0af9bd0c5d4895f9c6",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network inspect 5f53c580e6651dcb315dd816922f438220145189c6f1ce1f49562a2e525d4b16",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network ls -q --no-trunc",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         }
+                     ],
+    "NetworkMetadata":  [
+                            {
+                                "ID":  "54d45d1f326b08500bc4aa831eb5f874a07f876a756d8461b975ae4c37013c34",
+                                "Name":  "bridge",
+                                "Driver":  "bridge",
+                                "Scope":  "local",
+                                "Internal":  false,
+                                "Created":  "2026-12-01T20:21:24.397893741Z",
+                                "Members":  0,
+                                "DefaultBridge":  "true",
+                                "Options":  {
+                                                "com.docker.network.bridge.default_bridge":  "true",
+                                                "com.docker.network.bridge.enable_icc":  "true",
+                                                "com.docker.network.bridge.enable_ip_masquerade":  "true",
+                                                "com.docker.network.bridge.host_binding_ipv4":  "0.0.0.0",
+                                                "com.docker.network.bridge.name":  "docker0",
+                                                "com.docker.network.driver.mtu":  "1500"
+                                            },
+                                "IPAM":  {
+                                             "Driver":  "default",
+                                             "Options":  null,
+                                             "Config":  [
+                                                            {
+                                                                "Subnet":  "172.17.0.0/16",
+                                                                "Gateway":  "172.17.0.1"
+                                                            }
+                                                        ]
+                                         }
+                            },
+                            {
+                                "ID":  "527e2f34ab9c290d42b8d1570f5c8421f8a09d639bebfa61c96433409773722d",
+                                "Name":  "btwn-b5-93c11eba6002-dbnet",
+                                "Driver":  "bridge",
+                                "Scope":  "local",
+                                "Internal":  true,
+                                "Created":  "2026-11-27T17:39:48.541114183Z",
+                                "Members":  0,
+                                "DefaultBridge":  null,
+                                "Options":  {
+                                                "com.docker.network.enable_ipv4":  "true",
+                                                "com.docker.network.enable_ipv6":  "false"
+                                            },
+                                "IPAM":  {
+                                             "Driver":  "default",
+                                             "Options":  {
+
+                                                         },
+                                             "Config":  [
+                                                            {
+                                                                "Subnet":  "172.22.0.0/16",
+                                                                "Gateway":  "172.22.0.1"
+                                                            }
+                                                        ]
+                                         }
+                            },
+                            {
+                                "ID":  "0729b2b3760be82db27048392036f0dea01b9278cc2639612b44e90736cc2756",
+                                "Name":  "btwn-b5-93c11eba6002-proxynet",
+                                "Driver":  "bridge",
+                                "Scope":  "local",
+                                "Internal":  false,
+                                "Created":  "2026-11-27T17:39:48.751546789Z",
+                                "Members":  0,
+                                "DefaultBridge":  null,
+                                "Options":  {
+                                                "com.docker.network.enable_ipv4":  "true",
+                                                "com.docker.network.enable_ipv6":  "false"
+                                            },
+                                "IPAM":  {
+                                             "Driver":  "default",
+                                             "Options":  {
+
+                                                         },
+                                             "Config":  [
+                                                            {
+                                                                "Subnet":  "172.23.0.0/16",
+                                                                "Gateway":  "172.23.0.1"
+                                                            }
+                                                        ]
+                                         }
+                            },
+                            {
+                                "ID":  "5a85f857f77f4d340eb7e14dc6d6714128118fd78d018cef2948c757b7102a67",
+                                "Name":  "btwn-b6d-edge-a95760f3badd",
+                                "Driver":  "bridge",
+                                "Scope":  "local",
+                                "Internal":  false,
+                                "Created":  "2026-11-26T19:03:29.978442468Z",
+                                "Members":  0,
+                                "DefaultBridge":  null,
+                                "Options":  {
+                                                "com.docker.network.enable_ipv4":  "true",
+                                                "com.docker.network.enable_ipv6":  "false"
+                                            },
+                                "IPAM":  {
+                                             "Driver":  "default",
+                                             "Options":  {
+
+                                                         },
+                                             "Config":  [
+                                                            {
+                                                                "Subnet":  "172.19.0.0/16",
+                                                                "Gateway":  "172.19.0.1"
+                                                            }
+                                                        ]
+                                         }
+                            },
+                            {
+                                "ID":  "98b03c51f03f0c07e8f9befdaecc1cc14bc54a49ec139e35a3daf152d4daa99f",
+                                "Name":  "btwn-b6d-net-a95760f3badd",
+                                "Driver":  "bridge",
+                                "Scope":  "local",
+                                "Internal":  true,
+                                "Created":  "2026-11-26T18:59:01.60263402Z",
+                                "Members":  0,
+                                "DefaultBridge":  null,
+                                "Options":  {
+                                                "com.docker.network.enable_ipv4":  "true",
+                                                "com.docker.network.enable_ipv6":  "false"
+                                            },
+                                "IPAM":  {
+                                             "Driver":  "default",
+                                             "Options":  {
+
+                                                         },
+                                             "Config":  [
+                                                            {
+                                                                "Subnet":  "172.18.0.0/16",
+                                                                "Gateway":  "172.18.0.1"
+                                                            }
+                                                        ]
+                                         }
+                            },
+                            {
+                                "ID":  "d5c0c4e3244b72a009efe9e9fad1561d9c5e0061ba6e1152c99bb65062f11ee9",
+                                "Name":  "btwn-r1-c8be371179f1-net",
+                                "Driver":  "bridge",
+                                "Scope":  "local",
+                                "Internal":  true,
+                                "Created":  "2026-11-28T21:16:08.489156518Z",
+                                "Members":  0,
+                                "DefaultBridge":  null,
+                                "Options":  {
+                                                "com.docker.network.enable_ipv4":  "true",
+                                                "com.docker.network.enable_ipv6":  "false"
+                                            },
+                                "IPAM":  {
+                                             "Driver":  "default",
+                                             "Options":  {
+
+                                                         },
+                                             "Config":  [
+                                                            {
+                                                                "Subnet":  "172.24.0.0/16",
+                                                                "Gateway":  "172.24.0.1"
+                                                            }
+                                                        ]
+                                         }
+                            },
+                            {
+                                "ID":  "26d1d500c154fbb1696ab55ce8a251849d375cc5ff7315cb4cd36fe28403fbdb",
+                                "Name":  "btwn-u9-9e6e4eed996b-dbnet",
+                                "Driver":  "bridge",
+                                "Scope":  "local",
+                                "Internal":  true,
+                                "Created":  "2026-11-27T13:18:11.462156857Z",
+                                "Members":  0,
+                                "DefaultBridge":  null,
+                                "Options":  {
+                                                "com.docker.network.enable_ipv4":  "true",
+                                                "com.docker.network.enable_ipv6":  "false"
+                                            },
+                                "IPAM":  {
+                                             "Driver":  "default",
+                                             "Options":  {
+
+                                                         },
+                                             "Config":  [
+                                                            {
+                                                                "Subnet":  "172.20.0.0/16",
+                                                                "Gateway":  "172.20.0.1"
+                                                            }
+                                                        ]
+                                         }
+                            },
+                            {
+                                "ID":  "023b0d2a9b31b59f8054f2e5c3bb4ef376b7e89ccfcc2bfa4bde7da4e32d2838",
+                                "Name":  "btwn-u9-9e6e4eed996b-proxynet",
+                                "Driver":  "bridge",
+                                "Scope":  "local",
+                                "Internal":  false,
+                                "Created":  "2026-11-27T13:18:11.599687154Z",
+                                "Members":  0,
+                                "DefaultBridge":  null,
+                                "Options":  {
+                                                "com.docker.network.enable_ipv4":  "true",
+                                                "com.docker.network.enable_ipv6":  "false"
+                                            },
+                                "IPAM":  {
+                                             "Driver":  "default",
+                                             "Options":  {
+
+                                                         },
+                                             "Config":  [
+                                                            {
+                                                                "Subnet":  "172.21.0.0/16",
+                                                                "Gateway":  "172.21.0.1"
+                                                            }
+                                                        ]
+                                         }
+                            },
+                            {
+                                "ID":  "e64a87ed459e316dc7d3f1e862a607d5b1ce8da79444ce0af9bd0c5d4895f9c6",
+                                "Name":  "host",
+                                "Driver":  "host",
+                                "Scope":  "local",
+                                "Internal":  false,
+                                "Created":  "2026-10-29T19:45:28.109140893Z",
+                                "Members":  0,
+                                "DefaultBridge":  null,
+                                "Options":  {
+
+                                            },
+                                "IPAM":  {
+                                             "Driver":  "default",
+                                             "Options":  null,
+                                             "Config":  null
+                                         }
+                            },
+                            {
+                                "ID":  "5f53c580e6651dcb315dd816922f438220145189c6f1ce1f49562a2e525d4b16",
+                                "Name":  "none",
+                                "Driver":  "null",
+                                "Scope":  "local",
+                                "Internal":  false,
+                                "Created":  "2026-10-29T19:45:28.105255954Z",
+                                "Members":  0,
+                                "DefaultBridge":  null,
+                                "Options":  {
+
+                                            },
+                                "IPAM":  {
+                                             "Driver":  "default",
+                                             "Options":  null,
+                                             "Config":  null
+                                         }
+                            }
+                        ]
+}

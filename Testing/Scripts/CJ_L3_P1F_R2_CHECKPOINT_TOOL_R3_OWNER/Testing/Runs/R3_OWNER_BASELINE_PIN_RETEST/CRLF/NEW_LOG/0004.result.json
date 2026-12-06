@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/CRLF/ACTIVE",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/CRLF/HOOKS",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "-c",
+    "user.name=Test",
+    "-c",
+    "user.email=test@example.invalid",
+    "commit",
+    "-m",
+    "synthetic LF baseline"
+  ],
+  "step": "COMMIT",
+  "started_utc": "2026-12-04T10:35:27.527203+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "REPOSITORY_NATIVE",
+  "ended_utc": "2026-12-04T10:35:27.535490+00:00",
+  "result": {
+    "step": "COMMIT",
+    "args": [
+      "-c",
+      "user.name=Test",
+      "-c",
+      "user.email=test@example.invalid",
+      "commit",
+      "-m",
+      "synthetic LF baseline"
+    ],
+    "git_config_scope": "REPOSITORY_NATIVE",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "58bc437d4d219ed7301e269be21570665cae2bee33b6577d3787cf7d8b24cdf9",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

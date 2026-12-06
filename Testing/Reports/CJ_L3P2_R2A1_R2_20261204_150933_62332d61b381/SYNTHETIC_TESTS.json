@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Good",
+    "expected": "PASS",
+    "actual": "PASS",
+    "status": "PASS"
+  },
+  {
+    "name": "NoReport",
+    "expected": "REPORT_MISSING",
+    "actual": "REPORT_MISSING",
+    "status": "PASS"
+  },
+  {
+    "name": "Nonzero",
+    "expected": "NONZERO_EXIT",
+    "actual": "NONZERO_EXIT",
+    "status": "PASS"
+  },
+  {
+    "name": "WrongRun",
+    "expected": "REPORT_ID_MISMATCH",
+    "actual": "REPORT_ID_MISMATCH",
+    "status": "PASS"
+  },
+  {
+    "name": "FalsePass",
+    "expected": "REPORT_STATUS_NOT_PASS",
+    "actual": "REPORT_STATUS_NOT_PASS",
+    "status": "PASS"
+  },
+  {
+    "name": "Stderr",
+    "expected": "STDERR_NOT_EMPTY",
+    "actual": "STDERR_NOT_EMPTY",
+    "status": "PASS"
+  },
+  {
+    "name": "DeliberateStartFailure",
+    "expected": "NOT_STARTED",
+    "actual": "NOT_STARTED",
+    "status": "PASS"
+  },
+  {
+    "name": "MissingStderr",
+    "expected": "STDERR_MISSING",
+    "actual": "STDERR_MISSING",
+    "status": "PASS"
+  },
+  {
+    "name": "StaleExitZero",
+    "expected": "NOT_STARTED",
+    "actual": "NOT_STARTED",
+    "status": "PASS"
+  }
+]

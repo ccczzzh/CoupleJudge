@@ -1,0 +1,374 @@
+{
+    "TEST": "RECOVERY_R1_1_PREFLIGHT_DIAG",
+    "STATUS": "DIAGNOSTIC_COMPLETE",
+    "IMPLEMENTATION_AUTHORIZED": false,
+    "EXPECTED_CONTAINER_MATCHES": {
+        "B5_DB": {
+            "expected_prefix": "3da99e6e2f7b",
+            "match_count": 1,
+            "matches": [
+                {
+                    "id": "3da99e6e2f7be5ce927c3d3ee0e89d2e67975aff97051c5c8c019e3c00475d67",
+                    "name": "btwn-b5-93c11eba6002-db",
+                    "state": "running"
+                }
+            ]
+        },
+        "B5_API": {
+            "expected_prefix": "7a7775ac8b8c",
+            "match_count": 1,
+            "matches": [
+                {
+                    "id": "7a7775ac8b8c868a8b768768c573b94d26aeb902eed3575dd6c252a9dcb09acf",
+                    "name": "btwn-b5-93c11eba6002-api-d5b-c7c1f3c9",
+                    "state": "running"
+                }
+            ]
+        },
+        "B5_PROXY": {
+            "expected_prefix": "863b816aeb8e",
+            "match_count": 1,
+            "matches": [
+                {
+                    "id": "863b816aeb8ed9a9f266a396db92a296db94bc159ab387b2133c373f5c6125a7",
+                    "name": "btwn-b5-93c11eba6002-proxy",
+                    "state": "running"
+                }
+            ]
+        },
+        "B4_DB": {
+            "expected_prefix": "89429fa3a57e",
+            "match_count": 1,
+            "matches": [
+                {
+                    "id": "89429fa3a57e6b1d29f324cfd025a4bf2d78aca7bb4a912dd9a8c55ba7dfa146",
+                    "name": "btwn-u9-9e6e4eed996b-db",
+                    "state": "exited"
+                }
+            ]
+        },
+        "B4_API": {
+            "expected_prefix": "34db93c958be",
+            "match_count": 1,
+            "matches": [
+                {
+                    "id": "34db93c958be5a77ee2b0d0d8ecce48803991ca9fead2c1bfb52b59661134228",
+                    "name": "btwn-u9-auth-ab5507718a44",
+                    "state": "exited"
+                }
+            ]
+        },
+        "B4_PROXY": {
+            "expected_prefix": "9daaff1804b9",
+            "match_count": 1,
+            "matches": [
+                {
+                    "id": "9daaff1804b993b4189b854ac07864e0f74b161e0af150190a62d7e375f9c250",
+                    "name": "btwn-u9-fixed-proxy-d1203f870c6f",
+                    "state": "exited"
+                }
+            ]
+        }
+    },
+    "RELATED_CONTAINERS": [
+        {
+            "id": "7a7775ac8b8c868a8b768768c573b94d26aeb902eed3575dd6c252a9dcb09acf",
+            "name": "btwn-b5-93c11eba6002-api-d5b-c7c1f3c9",
+            "state": "running",
+            "inspect": "FAIL",
+            "error_type": "RuntimeError"
+        },
+        {
+            "id": "863b816aeb8ed9a9f266a396db92a296db94bc159ab387b2133c373f5c6125a7",
+            "name": "btwn-b5-93c11eba6002-proxy",
+            "state": "running",
+            "inspect": "FAIL",
+            "error_type": "RuntimeError"
+        },
+        {
+            "id": "93422a0b16749bc2dfec9fe99ee016efa2098edc5a4cc076a51db9e087de3319",
+            "name": "btwn-b5-93c11eba6002-api",
+            "state": "exited",
+            "inspect": "FAIL",
+            "error_type": "RuntimeError"
+        },
+        {
+            "id": "140ffe97e79115840c25f5d4c8c42440ae0ad57eebbcbeb8d39da7d98c6d0a7e",
+            "name": "btwn-b5-93c11eba6002-migration",
+            "state": "exited",
+            "inspect": "FAIL",
+            "error_type": "RuntimeError"
+        },
+        {
+            "id": "3da99e6e2f7be5ce927c3d3ee0e89d2e67975aff97051c5c8c019e3c00475d67",
+            "name": "btwn-b5-93c11eba6002-db",
+            "state": "running",
+            "inspect": "PASS",
+            "image": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+            "mount_types": [
+                ""
+            ],
+            "mysql_tmpfs": true,
+            "published_ports": []
+        },
+        {
+            "id": "34db93c958be5a77ee2b0d0d8ecce48803991ca9fead2c1bfb52b59661134228",
+            "name": "btwn-u9-auth-ab5507718a44",
+            "state": "exited",
+            "inspect": "FAIL",
+            "error_type": "RuntimeError"
+        },
+        {
+            "id": "9daaff1804b993b4189b854ac07864e0f74b161e0af150190a62d7e375f9c250",
+            "name": "btwn-u9-fixed-proxy-d1203f870c6f",
+            "state": "exited",
+            "inspect": "FAIL",
+            "error_type": "RuntimeError"
+        },
+        {
+            "id": "6d436dbdc6573ad743c5f7ff9f743e109d84cffddb199a22a8a8a615c94bce16",
+            "name": "btwn-u9-9e6e4eed996b-proxy",
+            "state": "exited",
+            "inspect": "FAIL",
+            "error_type": "RuntimeError"
+        },
+        {
+            "id": "907fcaf91c9d1237e6deecd94c217a69dc7614103108e5307a9d5047262a1ec6",
+            "name": "btwn-u9-9e6e4eed996b-api",
+            "state": "exited",
+            "inspect": "FAIL",
+            "error_type": "RuntimeError"
+        },
+        {
+            "id": "89429fa3a57e6b1d29f324cfd025a4bf2d78aca7bb4a912dd9a8c55ba7dfa146",
+            "name": "btwn-u9-9e6e4eed996b-db",
+            "state": "exited",
+            "inspect": "PASS",
+            "image": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+            "mount_types": [
+                ""
+            ],
+            "mysql_tmpfs": true,
+            "published_ports": []
+        },
+        {
+            "id": "3fbc5c6a59ce0048176a97594ff0870189f2e3a8bd498d925c6bd109225c5c50",
+            "name": "btwn-b6d-auth-a95760f3badd",
+            "state": "exited",
+            "inspect": "FAIL",
+            "error_type": "RuntimeError"
+        },
+        {
+            "id": "d362f7eb1191fba5519363df692a1069a5ab61916624f709272e4562e6c77f3e",
+            "name": "btwn-b6d-proxy-a95760f3badd",
+            "state": "exited",
+            "inspect": "FAIL",
+            "error_type": "RuntimeError"
+        },
+        {
+            "id": "20cc7c1c8317519c79615c81ebd44f8bd6d51359c71210fb03657f8b6ecc85b9",
+            "name": "btwn-b6d-api-a95760f3badd",
+            "state": "exited",
+            "inspect": "FAIL",
+            "error_type": "RuntimeError"
+        },
+        {
+            "id": "86f6b33ff2ce1fa0d5fd0c32db0fd331aa7647070c017a1309867dae4a5d31d9",
+            "name": "btwn-mysql-test",
+            "state": "exited",
+            "inspect": "PASS",
+            "image": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+            "mount_types": [
+                ""
+            ],
+            "mysql_tmpfs": true,
+            "published_ports": []
+        }
+    ],
+    "IMAGES": [
+        {
+            "id": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+            "available": true,
+            "metadata": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b|linux|amd64"
+        }
+    ],
+    "MIGRATIONS": [
+        {
+            "path": "backend/migrations/versions/0001_initial_initial_six_table_schema.py",
+            "sha256": "00ab0755d536b502a1e17d3d25f7d2e183ffd8b1686a29d64c5a6fb9ccbe258c",
+            "revision": "0001_initial",
+            "down_revision": null,
+            "ast": "PASS",
+            "checkpoint_compare": "EXACT"
+        },
+        {
+            "path": "backend/migrations/versions/0002_outcomes_add_final_choice_and_reporter.py",
+            "sha256": "5d52a7a09a4e5f7d6c94ba7966d44284d4040c7730b5b11c08d2e2ca67268bc8",
+            "revision": "0002_outcomes",
+            "down_revision": "0001_initial",
+            "ast": "PASS",
+            "checkpoint_compare": "EXACT"
+        },
+        {
+            "path": "backend/migrations/versions/0003_outcome_reviews_per_partner.py",
+            "sha256": "fd6dad01608583e6d993e82668c275577d8684091389c940763b35355a9ba094",
+            "revision": "0003_outcome_reviews",
+            "down_revision": "0002_outcomes",
+            "ast": "PASS",
+            "checkpoint_compare": "EXACT"
+        },
+        {
+            "path": "backend/migrations/versions/0004_outcome_revisions_and_review_archives.py",
+            "sha256": "3e334fbc83c05e34eb1c2a9fbb691e73eba8b2fc4efaaf142e82c1d633415723",
+            "revision": "0004_outcome_revisions",
+            "down_revision": "0003_outcome_reviews",
+            "ast": "PASS",
+            "checkpoint_compare": "EXACT"
+        },
+        {
+            "path": "backend/migrations/versions/0005_love_bank_verified_support.py",
+            "sha256": "127192193342cc392f6f277b02638a0ff63069ee59e35ff240781f08642ba4a2",
+            "revision": "0005_love_bank",
+            "down_revision": "0004_outcome_revisions",
+            "ast": "PASS",
+            "checkpoint_compare": "EXACT"
+        },
+        {
+            "path": "backend/migrations/versions/0006_decision_constraints_v2.py",
+            "sha256": "5e6e4123086a2906191f4dc58bda9684c025c413888402242b71256a8cde8504",
+            "revision": "0006_decision_constraints",
+            "down_revision": "0005_love_bank",
+            "ast": "PASS",
+            "checkpoint_compare": "EXACT"
+        },
+        {
+            "path": "backend/migrations/versions/0007_decision_invitations.py",
+            "sha256": "a02f1fe1c3799e0d2306bd5eb3595187db69b1756ebba87f6fc320edcf39b68b",
+            "revision": "0007_decision_invitations",
+            "down_revision": "0006_decision_constraints",
+            "ast": "PASS",
+            "checkpoint_compare": "EXACT"
+        },
+        {
+            "path": "backend/migrations/versions/0008_wechat_auth_sessions.py",
+            "sha256": "7f7ece9ff4244c08976d9a91919d5025057add0a0d4aec2c154ff5e287c207d8",
+            "revision": "0008_wechat_auth_sessions",
+            "down_revision": "0007_decision_invitations",
+            "ast": "PASS",
+            "checkpoint_compare": "EXACT"
+        },
+        {
+            "path": "backend/migrations/versions/0009_g01_unlink_lifecycle.py",
+            "sha256": "ce9494d7a306f37a7b47f1d27d4e6ba053b4aad6ceb32df15628891bf3b26cef",
+            "revision": "0009_g01_unlink_lifecycle",
+            "down_revision": "0008_wechat_auth_sessions",
+            "ast": "PASS",
+            "checkpoint_compare": "EXACT"
+        }
+    ],
+    "MIGRATION_DEPENDENCIES": [
+        {
+            "path": "backend/migrations/env.py",
+            "sha256": "7cdb0e1f74b361c3e7f3a62d131e166cd74de02c2b7f9c44127994182eff4695",
+            "bytes": 3346,
+            "ast": "PASS",
+            "checkpoint_compare": "EXACT",
+            "legacy_b4_marker_present": true,
+            "legacy_b4_database_present": true
+        },
+        {
+            "path": "backend/migrations/g01_mysql_implementation.py",
+            "sha256": "5e7cb4eee0e7f62e3916272ac58413288cc74738e9c398286b15f3b65a6d7ca1",
+            "bytes": 11329,
+            "ast": "PASS",
+            "checkpoint_compare": "EXACT",
+            "legacy_b4_marker_present": true,
+            "legacy_b4_database_present": true
+        },
+        {
+            "path": "backend/migrations/g01_sqlite_implementation.py",
+            "sha256": "aa0cca3ff4e0a6d0c0cf749fca3de19fe8a33448cacc57010e8bb6147b31bff9",
+            "bytes": 11682,
+            "ast": "PASS",
+            "checkpoint_compare": "EXACT",
+            "legacy_b4_marker_present": false,
+            "legacy_b4_database_present": false
+        },
+        {
+            "path": "backend/app/supervised_entry.py",
+            "sha256": "bbbabe88862b7577fc9746f3af0f6ad0df40fba457ba2b985fd2e56f5e302ea3",
+            "bytes": 2133,
+            "ast": "PASS",
+            "checkpoint_compare": "EXACT",
+            "legacy_b4_marker_present": false,
+            "legacy_b4_database_present": true
+        },
+        {
+            "path": "backend/Dockerfile.supervised-candidate",
+            "sha256": "d5600a634110ee10290e32946347a357b98ea86447b85c009945f0d1483ced76",
+            "bytes": 372,
+            "ast": "N/A",
+            "checkpoint_compare": "EXACT",
+            "legacy_b4_marker_present": false,
+            "legacy_b4_database_present": false
+        },
+        {
+            "path": "backend/requirements.txt",
+            "sha256": "1d416bcc7d49f45d43d71baacc1331bc0c1e8bba95161ff26ddfaac582ee3110",
+            "bytes": 157,
+            "ast": "N/A",
+            "checkpoint_compare": "EXACT",
+            "legacy_b4_marker_present": false,
+            "legacy_b4_database_present": false
+        },
+        {
+            "path": "backend/requirements-mysql.txt",
+            "sha256": "2ac5ceaa086bc7c05fd785cd088de20270ccf5a75214964f533c149cac7655be",
+            "bytes": 54,
+            "ast": "N/A",
+            "checkpoint_compare": "LINE_ENDINGS_ONLY",
+            "legacy_b4_marker_present": false,
+            "legacy_b4_database_present": false
+        },
+        {
+            "path": "backend/alembic.ini",
+            "sha256": "ad003a919ccecfe1bfb0987dcc020eb880e06a1b18ec635dc455fe369f396683",
+            "bytes": 690,
+            "ast": "N/A",
+            "checkpoint_compare": "EXACT",
+            "legacy_b4_marker_present": false,
+            "legacy_b4_database_present": false
+        }
+    ],
+    "REVIEW_ITEMS": [
+        "INSPECT_FAILED:btwn-b5-93c11eba6002-api-d5b-c7c1f3c9",
+        "INSPECT_FAILED:btwn-b5-93c11eba6002-proxy",
+        "INSPECT_FAILED:btwn-b5-93c11eba6002-api",
+        "INSPECT_FAILED:btwn-b5-93c11eba6002-migration",
+        "INSPECT_FAILED:btwn-u9-auth-ab5507718a44",
+        "INSPECT_FAILED:btwn-u9-fixed-proxy-d1203f870c6f",
+        "INSPECT_FAILED:btwn-u9-9e6e4eed996b-proxy",
+        "INSPECT_FAILED:btwn-u9-9e6e4eed996b-api",
+        "INSPECT_FAILED:btwn-b6d-auth-a95760f3badd",
+        "INSPECT_FAILED:btwn-b6d-proxy-a95760f3badd",
+        "INSPECT_FAILED:btwn-b6d-api-a95760f3badd"
+    ],
+    "PREVIOUS_REPORT_PIN": "PASS",
+    "PREFILTER_PIN": "PASS",
+    "TOTAL_CONTAINERS": 14,
+    "RELATED_CONTAINER_COUNT": 14,
+    "VOLUME_COUNT": 0,
+    "NETWORK_COUNT": 9,
+    "MIGRATION_CHAIN": "9/9 PASS",
+    "MIGRATION_HEAD": "0009_g01_unlink_lifecycle",
+    "ELAPSED_SECONDS": 1.83,
+    "DOCKER_CHANGES": "NO",
+    "CONTAINER_ENV_READ": "NO",
+    "DATABASE_QUERIES": "NO",
+    "DB_WRITES": "NO",
+    "MIGRATION_EXECUTED": "NO",
+    "SOURCE_FILES_MODIFIED": "NO",
+    "RECOVERED_SCRIPTS_EXECUTED": "NO",
+    "GITHUB_UPLOAD": "NO",
+    "RELEASE_GATE": "V1_NO_GO"
+}

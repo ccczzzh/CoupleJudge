@@ -1,0 +1,121 @@
+[
+  {
+    "id": "S01",
+    "purpose": "empty stderr bytes stay valid empty text",
+    "expected": 0,
+    "actual": 0,
+    "passed": true
+  },
+  {
+    "id": "S02",
+    "purpose": "exit integer with LF",
+    "expected": 0,
+    "actual": 0,
+    "passed": true
+  },
+  {
+    "id": "S03",
+    "purpose": "reject misleading exit suffix",
+    "expected": "UNKNOWN_FORMAT",
+    "actual": "UNKNOWN_FORMAT",
+    "passed": true
+  },
+  {
+    "id": "S04",
+    "purpose": "reject multiple exit records",
+    "expected": "UNKNOWN_FORMAT",
+    "actual": "UNKNOWN_FORMAT",
+    "passed": true
+  },
+  {
+    "id": "S05",
+    "purpose": "single initial BOM decoded in memory",
+    "expected": "UTF8_BOM",
+    "actual": "UTF8_BOM",
+    "passed": true
+  },
+  {
+    "id": "S06",
+    "purpose": "reject repeated BOM",
+    "expected": "REPEATED_BOM",
+    "actual": "REPEATED_BOM",
+    "passed": true
+  },
+  {
+    "id": "S07",
+    "purpose": "reject invalid UTF8",
+    "expected": "INVALID_UTF8",
+    "actual": "INVALID_UTF8",
+    "passed": true
+  },
+  {
+    "id": "S08",
+    "purpose": "reject duplicate exact key",
+    "expected": "DUPLICATE_JSON_KEY",
+    "actual": "DUPLICATE_JSON_KEY",
+    "passed": true
+  },
+  {
+    "id": "S09",
+    "purpose": "reject trailing comma",
+    "expected": "INVALID_JSON",
+    "actual": "INVALID_JSON",
+    "passed": true
+  },
+  {
+    "id": "S10",
+    "purpose": "preserve case-distinct keys and null",
+    "expected": 3,
+    "actual": 3,
+    "passed": true
+  },
+  {
+    "id": "S11",
+    "purpose": "redact arbitrary strings and sensitive keys",
+    "expected": false,
+    "actual": false,
+    "passed": true
+  },
+  {
+    "id": "S12",
+    "purpose": "opaque unrecognized text is not accepted as status",
+    "expected": "UNCLASSIFIED",
+    "actual": "UNCLASSIFIED",
+    "passed": true
+  },
+  {
+    "id": "S13",
+    "purpose": "detect a manifest syntax only, not source file verification",
+    "expected": "HASH_PATH_SYNTAX",
+    "actual": "HASH_PATH_SYNTAX",
+    "passed": true
+  },
+  {
+    "id": "S14",
+    "purpose": "do not accept a possible stdout row as a proven unique test",
+    "expected": "POSSIBLE_PASS_ROW",
+    "actual": "POSSIBLE_PASS_ROW",
+    "passed": true
+  },
+  {
+    "id": "S15",
+    "purpose": "block traversal relative path",
+    "expected": "INVALID_RELATIVE_PATH",
+    "actual": "INVALID_RELATIVE_PATH",
+    "passed": true
+  },
+  {
+    "id": "S16",
+    "purpose": "exact six unique registered keys",
+    "expected": 6,
+    "actual": 6,
+    "passed": true
+  },
+  {
+    "id": "S17",
+    "purpose": "fixed aggregate byte budget",
+    "expected": 5811,
+    "actual": 5811,
+    "passed": true
+  }
+]

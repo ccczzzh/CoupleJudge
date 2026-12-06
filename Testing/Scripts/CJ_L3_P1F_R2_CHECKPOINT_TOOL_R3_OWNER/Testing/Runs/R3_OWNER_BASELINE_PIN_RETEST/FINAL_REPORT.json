@@ -1,0 +1,51 @@
+{
+  "status": "PASS_SCOPED_ISOLATED_OWNER_PIN_PREPARATION",
+  "reviewed_main": "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+  "registry": "1.76",
+  "ll": "3.53",
+  "standard": "1.9",
+  "results": {
+    "original_groups": 12,
+    "supplementary_failure_retention": 1,
+    "governance_groups": 5,
+    "prior_failure_groups": 7,
+    "journal_validator_groups": 6,
+    "total_groups": 31,
+    "journal_verified": 468,
+    "git_exit_counts": {
+      "0": 467,
+      "128": 1
+    },
+    "historical_stream_pairs": 8,
+    "actual_owner_report": "NOT_EXECUTED",
+    "actual_GitHub": "NOT_EXECUTED",
+    "actual_Windows": "NOT_EXECUTED"
+  },
+  "exit": 0,
+  "stderr_bytes": 0,
+  "python": "3.13.5 system interpreter",
+  "git": "2.47.3",
+  "source_sha256": "9b889ca3166dfa0a328068fe88b16a2b8478bedd2e56498248ee605c6f8b6025",
+  "source_size": 58369,
+  "test_sha256": "28641d4f6bf24033952cf21c5dea574e74b9edaf9f3ad2817ab68e1d6bf5c8dc",
+  "gates": {
+    "LL_PRECHECK": "REVIEWED_SCOPED_3.53",
+    "LL_ERROR_RECORD": "NO_NEW_ERROR_IN_SAVED_BUILD_AND_TEST",
+    "LL_RETEST": "PASS_SCOPED_ISOLATED",
+    "BASELINE_PRECHECK": "PASS_SCOPED_REVIEWED_PIN_METADATA_AND_SYNTHETIC_REGRESSION",
+    "BASELINE_UPDATE": "PENDING_OWNER_ACTUAL_CHECKPOINT_EVIDENCE",
+    "ACTUAL_GITHUB_CHECKPOINT": "NOT_EXECUTED",
+    "E_DRIVE": "NOT_EXECUTED",
+    "WINDOWS": "NOT_EXECUTED",
+    "TASK_CLOSEOUT": "INCOMPLETE",
+    "DAILY_CLOSEOUT": "INCOMPLETE",
+    "V1_RELEASE": "V1_NO_GO"
+  },
+  "limitations": [
+    "Current exact governance metadata verified from remote connector; synthetic governance fixture bytes not actual GitHub bytes.",
+    "Prior owner report not accessed; actual E-drive/remote/Windows result is required.",
+    "No Docker/DB/F, operational baseline promotion, business merge, historical launcher execution or release.",
+    "No new main write after PR32; if main moves, this exact pin must block, not auto-accept latest.",
+    "Local-only E-drive copies do not protect against independent physical disk failure."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "d:\\Program Files\\Git\\cmd\\git.EXE",
+    "-C",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a\\PUBLISH_REPO",
+    "-c",
+    "core.hooksPath=E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a\\NO_HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=never",
+    "-c",
+    "user.name=CoupleJudge Checkpoint",
+    "-c",
+    "user.email=checkpoint@users.noreply.github.com",
+    "commit-tree",
+    "0e5eacc646e7037b4321082a1d4aa91064a1973e",
+    "-p",
+    "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+    "-m",
+    "checkpoint: P1-F R2 reviewed source only"
+  ],
+  "step": "COMMIT_TREE",
+  "started_utc": "2026-12-04T10:42:49.511163+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:42:49.579242+00:00",
+  "result": {
+    "step": "COMMIT_TREE",
+    "args": [
+      "-c",
+      "user.name=CoupleJudge Checkpoint",
+      "-c",
+      "user.email=checkpoint@users.noreply.github.com",
+      "commit-tree",
+      "0e5eacc646e7037b4321082a1d4aa91064a1973e",
+      "-p",
+      "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+      "-m",
+      "checkpoint: P1-F R2 reviewed source only"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "b26afec9fd33b9350a16b474deb231108cf5465e98e107be69df25d62bf54c60",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

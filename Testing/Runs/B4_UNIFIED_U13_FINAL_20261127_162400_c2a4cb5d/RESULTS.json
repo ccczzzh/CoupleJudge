@@ -1,0 +1,15 @@
+{
+  "ARCHIVE_CLONE": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B4_UNIFIED_U13_FINAL_20261127_162400_c2a4cb5d\\reusable",
+  "BUSINESS_REPO_MODIFIED": "NO",
+  "ELAPSED_SECONDS": 2.84,
+  "ERROR": "Git clone failed, exit=128 (no raw stderr exported)",
+  "ERROR_TYPE": "RuntimeError",
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U13_FINAL_20261127_162400_c2a4cb5d",
+  "EXIT_CODE": 1,
+  "HISTORICAL_SCRIPTS_EXECUTED": "NO",
+  "PRODUCTION_DEPLOYMENT": "NO",
+  "PUSH_ATTEMPTED": false,
+  "RECOVERY": "Do not reset or rerun blindly; preserve local clone and evidence.",
+  "RELEASE_GATE": "V1_NO_GO",
+  "STATUS": "FAIL"
+}

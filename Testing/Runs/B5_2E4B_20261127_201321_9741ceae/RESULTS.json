@@ -1,0 +1,32 @@
+{
+  "STATUS": "FAIL",
+  "B5_2E4B_GATE": "FAIL",
+  "SELF_TEST": {
+    "CONTROLLED_DELAY_AND_401": true,
+    "MOCK_ACTOR": true,
+    "MOCK_UNAUTHORIZED": true,
+    "MOCK_UNBOUND": true,
+    "MOCK_NEW_UNBOUND": true,
+    "EXTERNAL_ORIGIN_REJECTED": true,
+    "MOCK_EXPECTED_ACTOR_MISMATCH": true,
+    "JS_SYNTAX": true,
+    "GATE_ACCEPT": true,
+    "GATE_REJECT": true,
+    "GATE_WRONG_OWNER_REJECT": true,
+    "GATE_INCOMPLETE_REJECT": true
+  },
+  "FAILED_STAGE": "Checking successful E4A gate",
+  "ERROR_TYPE": "RuntimeError",
+  "ERROR": "E4A evidence mismatch",
+  "DB_ACCESS": "NO",
+  "DB_WRITES": "NO",
+  "REAL_WECHAT_LOGIN": "NO",
+  "CONTAINER_CHANGES": "NO",
+  "TAILSCALE_CHANGES": "NO",
+  "GIT_STAGE_COMMIT_PUSH": "NO",
+  "PRODUCTION_ACCESS": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "ELAPSED_SECONDS": 0.92,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2E4B_20261127_201321_9741ceae",
+  "EXIT_CODE": 1
+}

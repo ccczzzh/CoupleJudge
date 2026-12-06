@@ -1,0 +1,706 @@
+[
+  {
+    "tag": "GIT_VERSION",
+    "argv": [
+      "--version"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 29,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "ee99ac837d332edd02242ee96dc88815573f74ae0c625bb5cde4f0f4adeaee20",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "ROOT",
+    "argv": [
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 35,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "3fb96abde12c35bc8d28701b3ccbd1878ab020c2d6ef7dc58101ac85c4121e63",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "BRANCH",
+    "argv": [
+      "branch",
+      "--show-current"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 5,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "ORIGIN",
+    "argv": [
+      "remote",
+      "get-url",
+      "origin"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 43,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "ORIGIN_CONFIG",
+    "argv": [
+      "config",
+      "--local",
+      "--get",
+      "remote.origin.url"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 43,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "CHANGED_PATH_FILTER_CHECK",
+    "argv": [
+      "check-attr",
+      "filter",
+      "--",
+      "TODOLIST.md",
+      "docs/LESSONS_LEARNED.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 78,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "e3b55aa93c87618ba22ce32e032396904325f465a52dfd00fe7bf9e83a17478c",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "TRACKED_CLEAN",
+    "argv": [
+      "status",
+      "--porcelain",
+      "--untracked-files=no"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "HEAD_BEFORE",
+    "argv": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "2f490b490e87f154c65e173cbbe0d8d795d9a361f3139abc9405a21196e00fed",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "REMOTE_BEFORE",
+    "argv": [
+      "ls-remote",
+      "--exit-code",
+      "origin",
+      "refs/heads/main"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 57,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "024fcb3da6aee940184960ed73e6f02d9da1a7abddfa2b6240970cf4e7e3bccf",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "FETCH_MAIN",
+    "argv": [
+      "fetch",
+      "--quiet",
+      "--no-tags",
+      "--no-recurse-submodules",
+      "--no-auto-maintenance",
+      "origin",
+      "refs/heads/main:refs/remotes/origin/main"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "FETCHED_REF",
+    "argv": [
+      "rev-parse",
+      "refs/remotes/origin/main"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "23e03d601906d687c4b0845fd73b471918b793fb9791082b55a9645a484d7590",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "ANCESTOR",
+    "argv": [
+      "merge-base",
+      "--is-ancestor",
+      "5908c4b518caff90e8d814ce03a380d79a45f67b",
+      "cad354471c676a45a0fce31aabee8b3671e2a921"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "PR52_BASE_ANCESTOR",
+    "argv": [
+      "merge-base",
+      "--is-ancestor",
+      "5908c4b518caff90e8d814ce03a380d79a45f67b",
+      "3c2c18271c7e7546fc358a3278fb105e923cf235"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "PR52_HEAD_ANCESTOR",
+    "argv": [
+      "merge-base",
+      "--is-ancestor",
+      "89f6426bfa58af518d8a6fdd9de65ab2f5ca6b7b",
+      "3c2c18271c7e7546fc358a3278fb105e923cf235"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "PR52_MERGE_ANCESTOR",
+    "argv": [
+      "merge-base",
+      "--is-ancestor",
+      "3c2c18271c7e7546fc358a3278fb105e923cf235",
+      "cad354471c676a45a0fce31aabee8b3671e2a921"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "STEP_DIFF_SCOPE",
+    "argv": [
+      "diff",
+      "--name-only",
+      "--no-renames",
+      "5908c4b518caff90e8d814ce03a380d79a45f67b",
+      "3c2c18271c7e7546fc358a3278fb105e923cf235",
+      "--"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 36,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "03c6f32f829f64362ff57f831828e178ae3f640f02619553d6e1bf8e05d4e669",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "STEP_DIFF_SCOPE",
+    "argv": [
+      "diff",
+      "--name-only",
+      "--no-renames",
+      "3c2c18271c7e7546fc358a3278fb105e923cf235",
+      "cad354471c676a45a0fce31aabee8b3671e2a921",
+      "--"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 36,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "03c6f32f829f64362ff57f831828e178ae3f640f02619553d6e1bf8e05d4e669",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "REVIEWED_HEAD_ANCESTOR",
+    "argv": [
+      "merge-base",
+      "--is-ancestor",
+      "3c8479b6631bb85c7359d26f81a95054674422f1",
+      "cad354471c676a45a0fce31aabee8b3671e2a921"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "DIFF_SCOPE",
+    "argv": [
+      "diff",
+      "--name-only",
+      "--no-renames",
+      "5908c4b518caff90e8d814ce03a380d79a45f67b",
+      "cad354471c676a45a0fce31aabee8b3671e2a921",
+      "--"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 36,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "03c6f32f829f64362ff57f831828e178ae3f640f02619553d6e1bf8e05d4e669",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "TARGET_BLOB_PRE",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:AGENTS.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "70d389bcf883898b541cebf96318fcb026d0a599a83c4dba81b5d71dac368e32",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "TARGET_BLOB_PRE",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:TODOLIST.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "83ae8f976bea52e64657b409b137dd91a784aa522621fd9f912aabe6affb35d0",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "TARGET_BLOB_PRE",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/LESSONS_LEARNED.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "a1574d14b6b776c4185a55fa8c9366225d2fe1558ee726b6337ed205028591cc",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "TARGET_BLOB_PRE",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/BASELINE_REGISTRY.json"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "294fdd9e6839eebf5ca1520ee1d98e1793610f2d12464a1d643a41997a15dab8",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "TARGET_BLOB_PRE",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "158d815d8e2150b4932a178e8069c3a2318954c2d9834e870a6623b02b14d052",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "TARGET_BLOB_PRE",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "4db1a3d315fde4bef5b06339ba69ea03b49d06d65a025432f3328b5ca9af311f",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "TARGET_BLOB_PRE",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "6bb64f0d53851ceeda5472eda33827393eec758d44d66ca71327cb14a8d9c09f",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "TARGET_BLOB_PRE",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/BTWN_V1_0_Daily_Handover_2026-12-01_FINAL.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "01c42904b90c768cadba84f9bfd6d2a2fa0b8ecaf11320d00ec59216a30f28d6",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "TARGET_BLOB_PRE",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/INDEX.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "ed68eb4a44f002626574cc2a465d466e03b8d5f2997035ccc0905f657ae31248",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "TARGET_BLOB_PRE",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "2afc327f0fe3b12ad79e6a5981a27bca256b0661569da83181a7c6a5ba725d2b",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "HEAD_RECHECK",
+    "argv": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "2f490b490e87f154c65e173cbbe0d8d795d9a361f3139abc9405a21196e00fed",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "CLEAN_RECHECK",
+    "argv": [
+      "status",
+      "--porcelain",
+      "--untracked-files=no"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "REMOTE_RECHECK",
+    "argv": [
+      "ls-remote",
+      "--exit-code",
+      "origin",
+      "refs/heads/main"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 57,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "024fcb3da6aee940184960ed73e6f02d9da1a7abddfa2b6240970cf4e7e3bccf",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "FF_ONLY",
+    "argv": [
+      "merge",
+      "--quiet",
+      "--ff-only",
+      "--no-overwrite-ignore",
+      "cad354471c676a45a0fce31aabee8b3671e2a921"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "HEAD_AFTER",
+    "argv": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "23e03d601906d687c4b0845fd73b471918b793fb9791082b55a9645a484d7590",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "POST_CLEAN",
+    "argv": [
+      "status",
+      "--porcelain",
+      "--untracked-files=no"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "TECHNICAL_ANCESTOR",
+    "argv": [
+      "merge-base",
+      "--is-ancestor",
+      "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+      "cad354471c676a45a0fce31aabee8b3671e2a921"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "GOV_BLOB",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:AGENTS.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "70d389bcf883898b541cebf96318fcb026d0a599a83c4dba81b5d71dac368e32",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "GOV_BLOB",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:TODOLIST.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "83ae8f976bea52e64657b409b137dd91a784aa522621fd9f912aabe6affb35d0",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "GOV_BLOB",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/LESSONS_LEARNED.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "a1574d14b6b776c4185a55fa8c9366225d2fe1558ee726b6337ed205028591cc",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "GOV_BLOB",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/BASELINE_REGISTRY.json"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "294fdd9e6839eebf5ca1520ee1d98e1793610f2d12464a1d643a41997a15dab8",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "GOV_BLOB",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "158d815d8e2150b4932a178e8069c3a2318954c2d9834e870a6623b02b14d052",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "GOV_BLOB",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "4db1a3d315fde4bef5b06339ba69ea03b49d06d65a025432f3328b5ca9af311f",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "GOV_BLOB",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "6bb64f0d53851ceeda5472eda33827393eec758d44d66ca71327cb14a8d9c09f",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "GOV_BLOB",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/BTWN_V1_0_Daily_Handover_2026-12-01_FINAL.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "01c42904b90c768cadba84f9bfd6d2a2fa0b8ecaf11320d00ec59216a30f28d6",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "GOV_BLOB",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/INDEX.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "ed68eb4a44f002626574cc2a465d466e03b8d5f2997035ccc0905f657ae31248",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "GOV_BLOB",
+    "argv": [
+      "rev-parse",
+      "cad354471c676a45a0fce31aabee8b3671e2a921:docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "2afc327f0fe3b12ad79e6a5981a27bca256b0661569da83181a7c6a5ba725d2b",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "tag": "REMOTE_FINAL",
+    "argv": [
+      "ls-remote",
+      "--exit-code",
+      "origin",
+      "refs/heads/main"
+    ],
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 57,
+    "stderr_chars": 0,
+    "stdout_text_sha256": "024fcb3da6aee940184960ed73e6f02d9da1a7abddfa2b6240970cf4e7e3bccf",
+    "stderr_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

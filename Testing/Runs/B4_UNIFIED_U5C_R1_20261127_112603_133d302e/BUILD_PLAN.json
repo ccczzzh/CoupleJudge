@@ -1,0 +1,24 @@
+{
+  "workspace": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U5C_R1_20261127_112603_133d302e\\frontend",
+  "mode": "production",
+  "command": [
+    "D:\\Program Files\\nodejs\\node.EXE",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U5C_R1_20261127_112603_133d302e\\frontend\\node_modules\\@tarojs\\cli\\bin\\taro",
+    "build",
+    "--type",
+    "weapp",
+    "--env",
+    "production",
+    "--mode",
+    "production"
+  ],
+  "output_root": "dist/",
+  "environment_policy": "allowlist_explicit_values",
+  "environment_values": "LOCAL_CONFIG_ONLY",
+  "required_gates_before_execution": [
+    "U7_BACKEND_SECURITY_PASS",
+    "U8_TYPESCRIPT_PASS",
+    "SOURCE_AND_DEPENDENCY_INTEGRITY_PASS"
+  ],
+  "executed": false
+}

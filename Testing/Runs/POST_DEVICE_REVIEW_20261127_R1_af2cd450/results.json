@@ -1,0 +1,48 @@
+{
+  "tests": [
+    {
+      "name": "frontend",
+      "command": [
+        "node",
+        "--test",
+        "tests/test_saved_random_display.cjs",
+        "tests/test_step28d_version_contract.cjs",
+        "tests/test_build_environment.cjs"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "structured",
+      "command": [
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "backend/tests",
+        "-p",
+        "test_structured_random_advice.py",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "safety",
+      "command": [
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "backend/tests",
+        "-p",
+        "test_decision_recommendations_safety.py",
+        "-v"
+      ],
+      "exit": 0
+    }
+  ],
+  "frontend_passed": 20,
+  "backend_passed": 31,
+  "real_database_access": false
+}

@@ -1,0 +1,42 @@
+{
+  "nonce": "9e6e4eed996b438e80a2567ee1840bc3",
+  "label": "btwn.u9.nonce",
+  "containers": {
+    "db": {
+      "id": "89429fa3a57e6b1d29f324cfd025a4bf2d78aca7bb4a912dd9a8c55ba7dfa146",
+      "name": "btwn-u9-9e6e4eed996b-db",
+      "image": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b"
+    },
+    "api": {
+      "id": "34db93c958be5a77ee2b0d0d8ecce48803991ca9fead2c1bfb52b59661134228",
+      "name": "btwn-u9-auth-ab5507718a44",
+      "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0"
+    },
+    "proxy": {
+      "id": "9daaff1804b993b4189b854ac07864e0f74b161e0af150190a62d7e375f9c250",
+      "name": "btwn-u9-fixed-proxy-d1203f870c6f",
+      "image": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+    }
+  },
+  "networks": {
+    "dbnet": {
+      "id": "26d1d500c154fbb1696ab55ce8a251849d375cc5ff7315cb4cd36fe28403fbdb",
+      "name": "btwn-u9-9e6e4eed996b-dbnet"
+    },
+    "proxynet": {
+      "id": "023b0d2a9b31b59f8054f2e5c3bb4ef376b7e89ccfcc2bfa4bde7da4e32d2838",
+      "name": "btwn-u9-9e6e4eed996b-proxynet"
+    }
+  },
+  "build_fingerprint": "0868263fdb577cd8151009676ce85cf0cddad10817d9c8b4e98c017fac55a609",
+  "retired_dynamic_proxy": {
+    "id": "6d436dbdc6573ad743c5f7ff9f743e109d84cffddb199a22a8a8a615c94bce16",
+    "name": "btwn-u9-9e6e4eed996b-proxy",
+    "image": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+  },
+  "rollback_backend": {
+    "id": "907fcaf91c9d1237e6deecd94c217a69dc7614103108e5307a9d5047262a1ec6",
+    "name": "btwn-u9-9e6e4eed996b-api",
+    "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0"
+  }
+}

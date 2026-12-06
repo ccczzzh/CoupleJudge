@@ -1,0 +1,8 @@
+{
+    "run_id":  "CJ_L3P2_R2A1_R1_20261204_144534_038c6c6ef112",
+    "source":  "r2a1_preflight.ps1",
+    "sha256":  "cdda8381b29c2105f4af9a8a34e61472feb4fe70e3415716e912e21f063f9e74",
+    "size":  19871,
+    "governance_main":  "9e6cdd4e947f2334a7af193ce9718a0ddccf63bf",
+    "original_technical_main":  "1d3dbb63d88f4ce8c2c559178567f785d558199c"
+}

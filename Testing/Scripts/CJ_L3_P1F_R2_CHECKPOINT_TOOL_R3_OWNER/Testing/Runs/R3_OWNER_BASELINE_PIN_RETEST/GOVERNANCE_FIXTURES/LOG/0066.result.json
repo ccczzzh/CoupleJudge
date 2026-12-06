@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/RECOVERY",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "fetch",
+    "--no-tags",
+    "--no-recurse-submodules",
+    "origin",
+    "refs/heads/checkpoint/test-governance"
+  ],
+  "step": "FETCH_CHECKPOINT",
+  "started_utc": "2026-12-04T10:35:28.099679+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:35:28.117802+00:00",
+  "result": {
+    "step": "FETCH_CHECKPOINT",
+    "args": [
+      "fetch",
+      "--no-tags",
+      "--no-recurse-submodules",
+      "origin",
+      "refs/heads/checkpoint/test-governance"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "d5a65bf073edf897992b4c5e19fd7c9e81d3fdb22cff6d0332687f5e20a90fee"
+  }
+}

@@ -1,0 +1,35 @@
+✔ development: missing or empty API configuration rejects build (3.7221ms)
+✔ development: configured API reference executes without process after DefinePlugin (1171.0857ms)
+✔ production: missing or empty API configuration rejects build (2.3563ms)
+✔ production: configured API reference executes without process after DefinePlugin (328.2889ms)
+✔ positive condition notice is rendered in reminder card (7.4769ms)
+✔ conflict notice retains every sentence (1.5336ms)
+✔ Quick Decision weighted legacy format and pre-random prose remain supported (1.9235ms)
+✔ saved side A determines selection (1.3002ms)
+✔ saved side B determines selection (1.1195ms)
+✔ both_feasible uses saved draw (1.2638ms)
+✔ neither_feasible uses saved draw (1.0328ms)
+✔ feasibility strategy never overrides actual selection in either direction (1.9917ms)
+✔ identical options preserve shared choice and explicit saved side (2.1176ms)
+✔ safety strategy cannot enter ordinary display even with random-looking text (1.4731ms)
+✔ mismatched body and prefix-only match preserve original recommendation (2.1573ms)
+✔ unknown multiline notices retain all information; unknown boundary falls back (1.6341ms)
+✔ saved results on all completed states refresh with GET only and never redraw (4.032ms)
+✔ identity labels require verified couple and partner membership (3.5517ms)
+✔ unknown strategy preserves raw recommendation (1.2158ms)
+CONFIRMATION_JSON: PASS
+DISPUTE_JSON: PASS
+FEEDBACK_JSON: PASS
+INVALID_VERSIONS_REJECTED: PASS
+FOUR_PAGE_CALL_SITES: PASS
+ACTUAL_NETWORK_REQUESTS: 0
+STATUS: PASS - PERMANENT FRONTEND CONTRACT
+✔ tests\test_step28d_version_contract.cjs (321.333ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1832.6549

@@ -1,0 +1,26 @@
+{
+  "STATUS": "FAIL",
+  "SELF_TEST": {
+    "MAP": true,
+    "DUPLICATE": true,
+    "UNKNOWN": true,
+    "WRONG_HASH": true,
+    "PATH": true,
+    "TRAVERSAL": true,
+    "DEVICE": true,
+    "ABSOLUTE": true,
+    "BLOB": true,
+    "SUMMARY": true,
+    "REDACTION_DISTINCT": true,
+    "EXACT_READ": true,
+    "CHANGED_REJECT": true
+  },
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\Main_Archive_Close_20261127_183648_150a802b",
+  "REMOTE_PUSH": "NO",
+  "LOCAL_CHECKOUT": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "ERROR_TYPE": "RuntimeError",
+  "ERROR": "Unexpected local main state",
+  "ELAPSED_SECONDS": 1.42,
+  "EXIT_CODE": 1
+}

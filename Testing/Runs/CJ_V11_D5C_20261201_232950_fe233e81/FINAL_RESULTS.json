@@ -1,0 +1,266 @@
+{
+  "stage": "D3.4-ADAPTER-D5-C",
+  "standard": "1.6",
+  "lessons_learned": "3.35",
+  "registry": "1.59",
+  "reviewed_main": "da6387678209c9eee3e07e8cebad82897e62c899",
+  "python": "3.13.15",
+  "LL_PRECHECK": "PASS_SCOPED",
+  "LL_ERROR_RECORD": "NO_NEW_ERROR",
+  "LL_RETEST": "PASS_SCOPED_DIAGNOSTIC",
+  "BASELINE_PRECHECK": "PASS_HISTORICAL_REFERENCE_ONLY",
+  "BASELINE_UPDATE": "NO_CHANGE",
+  "docker_commands": "NO",
+  "database_writes": "NO",
+  "f_drive_access": "NO",
+  "baseline_approved": "NO",
+  "live_capture": "NOT_IMPLEMENTED",
+  "historical_config_match": "NOT_TESTED",
+  "v1_release": "NO_GO",
+  "overall": "DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED",
+  "error": "NONE",
+  "run_id": "20261201_232950_fe233e81",
+  "source_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_V11_D5C_20261201_232950_62ef408c.py",
+  "source_sha256": "566b7ac50dc21802441c007251f1ef5f7bb4843f0afbd82a3072b90ca1fa1666",
+  "source_size": 16846,
+  "document_blobs": "5/5 PASS",
+  "git_sync": "PASS",
+  "original_historical_reports": "2/2 PASS",
+  "d5b_evidence": "3/3 PASS",
+  "format_fixtures": "7/7 PASS",
+  "mount_representation": {
+    "UNKNOWN_REPRESENTATION": 7,
+    "EMPTY_STRING": 7
+  },
+  "recognized_mount_type_tokens": {},
+  "port_value_formats": {
+    "configured_ports": {
+      "container_port_formats": {
+        "NUMBER_WITH_PROTOCOL_TCP": 4
+      },
+      "host_port_formats": {
+        "DECIMAL_PORT": 3,
+        "UNKNOWN_FORMAT": 1
+      },
+      "loopback_distribution": {
+        "True": 4
+      }
+    },
+    "runtime_ports": {
+      "container_port_formats": {
+        "NUMBER_WITH_PROTOCOL_TCP": 1
+      },
+      "host_port_formats": {
+        "DECIMAL_PORT": 1
+      },
+      "loopback_distribution": {
+        "True": 1
+      }
+    }
+  },
+  "network_count_distribution": {
+    "2": 4,
+    "1": 9,
+    "0": 1
+  },
+  "derived_files": [
+    {
+      "path": "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/HISTORICAL_ATTRIBUTE_CANDIDATE.json",
+      "sha256": "9f2339909c9ddfe105181c2a3263995e099b992ab8df6c543a42785706a1cc82",
+      "size": 5040,
+      "content_reconciliation": "PASS"
+    },
+    {
+      "path": "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/HISTORICAL_ATTRIBUTE_SCHEMA.json",
+      "sha256": "3fb6605ebafc51a9234bb5458e52820e5498dcdf015ac5a99b2ac23cb81da7b5",
+      "size": 559,
+      "content_reconciliation": "PASS"
+    },
+    {
+      "path": "Testing/Runs/CJ_V11_D5B_20261201_232528_bdce916f/EARLIER_PREFLIGHT_OBSERVATIONS.json",
+      "sha256": "a0cccf80b9e0ff796663405b013a1c88f4d94fc566209035f6da0aec07c8be6a",
+      "size": 820,
+      "content_reconciliation": "PASS"
+    }
+  ],
+  "derived_content_reconciliation": "3/3 PASS",
+  "preflight_observations": "2/2 PASS_SCOPED",
+  "cross_timestamp_merge": "NO",
+  "historical_attribute_mapping": "FORMAT_DIAGNOSTIC_ONLY",
+  "semantic_mapping_approved": "NO",
+  "sources_and_inputs_unchanged": true,
+  "previous_regression_tests_rerun": "NO",
+  "unverified_gates": [
+    "SOURCE_FULL_CONFIG",
+    "DEPENDENCY_HELPER_FULL_CONFIG",
+    "FAILED_HELPER_FULL_CONFIG",
+    "HISTORICAL_ATTRIBUTE_MAPPING",
+    "NORMALIZED_PROJECTION_TRANSPORT",
+    "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+  ],
+  "git_audit": [
+    {
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "status",
+        "--porcelain",
+        "-uno"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1ba01e257b96c96d4ccd33f8d1b6957b829c17b7dd441c4194ef635dd372429f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "fetch",
+        "--no-tags",
+        "origin",
+        "main"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d1d01636b55e11dff054b93b46beeccc66fca948c4e1291b5c1a42f33aad49b7"
+    },
+    {
+      "argv": [
+        "merge",
+        "--ff-only",
+        "--no-overwrite-ignore",
+        "da6387678209c9eee3e07e8cebad82897e62c899"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "9c89604788b0004f9abdfda449d38aff6c265499257fd243f2f9ab780c032676",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b6da13bdb04673c707742d4394a1d968c68f1568e40a0df359c2ce479f4db94f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "da6387678209c9eee3e07e8cebad82897e62c899:TODOLIST.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bb5a8b509b03ef24f7ccfd6bffc78b2645b77ed79dd203fe11c6ceb882dcb3a4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "da6387678209c9eee3e07e8cebad82897e62c899:docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "73b72e2ae34c2524c0bc3491e4e719e67e88fb3c61d8b7334cb6ab5cc44ffa83",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "da6387678209c9eee3e07e8cebad82897e62c899:docs/LESSONS_LEARNED.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3bf5764d8542d60f441f1cea5705fae613736e9609477d1aedff52e2dfeb80c8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "da6387678209c9eee3e07e8cebad82897e62c899:docs/BASELINE_REGISTRY.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "42a4519e12b90ef5b17da642850cf1832ac9c749ab68014cd04acf1732d57ca7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "da6387678209c9eee3e07e8cebad82897e62c899:docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "2afc327f0fe3b12ad79e6a5981a27bca256b0661569da83181a7c6a5ba725d2b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "8bcc9c7c4ea7f21f03a682940e682105b7a4b954"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5ebe639c7512b8566a7c755d2f88c3d789548cc614ff61d9387190be678475bf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "verified_inputs": [
+    {
+      "path": "Testing\\Scripts\\CJ_V11_D5C_20261201_232950_62ef408c.py",
+      "sha256": "566b7ac50dc21802441c007251f1ef5f7bb4843f0afbd82a3072b90ca1fa1666"
+    },
+    {
+      "path": "Testing\\Scripts\\CJ_V11_D5B_20261201_232528_41a93071.py",
+      "sha256": "4013ec929a31bffb5aea7eeac05ee83666282008bc4458719920d725bd767458"
+    },
+    {
+      "path": "Testing\\Runs\\CJ_V11_D5B_20261201_232528_bdce916f\\FINAL_RESULTS.json",
+      "sha256": "b597b8cdcb1fec5e61b66b026890921ed3c76a5fb6986bd63eb870187e13ad8e"
+    },
+    {
+      "path": "Testing\\Runs\\CJ_V11_D5B_20261201_232528_bdce916f\\ActualV10\\RESULTS.json",
+      "sha256": "74e428a5c4857fbbd1bbebcd81b541bcddf9f39eb64482b2a7ff495b8e8b5b6d"
+    },
+    {
+      "path": "Testing\\Reports\\RECOVERY_R1_1_INSPECT_FIELDS_20261128_205012_a8b75ff2.json",
+      "sha256": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8"
+    },
+    {
+      "path": "Testing\\Reports\\RECOVERY_R1_1_PREFLIGHT_20261128_203351_c3414c7d.json",
+      "sha256": "2b5a267605412aea384cb02ba6457e33857b570db5a25064888965bf16360ee7"
+    },
+    {
+      "path": "Testing\\Runs\\CJ_V11_D5B_20261201_232528_bdce916f\\HISTORICAL_ATTRIBUTE_CANDIDATE.json",
+      "sha256": "9f2339909c9ddfe105181c2a3263995e099b992ab8df6c543a42785706a1cc82"
+    },
+    {
+      "path": "Testing\\Runs\\CJ_V11_D5B_20261201_232528_bdce916f\\HISTORICAL_ATTRIBUTE_SCHEMA.json",
+      "sha256": "3fb6605ebafc51a9234bb5458e52820e5498dcdf015ac5a99b2ac23cb81da7b5"
+    },
+    {
+      "path": "Testing\\Runs\\CJ_V11_D5B_20261201_232528_bdce916f\\EARLIER_PREFLIGHT_OBSERVATIONS.json",
+      "sha256": "a0cccf80b9e0ff796663405b013a1c88f4d94fc566209035f6da0aec07c8be6a"
+    }
+  ]
+}

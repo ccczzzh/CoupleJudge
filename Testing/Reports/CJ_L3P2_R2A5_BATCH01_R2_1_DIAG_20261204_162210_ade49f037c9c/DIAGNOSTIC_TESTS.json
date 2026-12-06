@@ -1,0 +1,128 @@
+[
+  {
+    "id": "R11_PIN",
+    "purpose": "Original raw SHA256 and length",
+    "expected": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+    "actual": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+    "passed": true
+  },
+  {
+    "id": "R11_JSON",
+    "purpose": "Strict UTF8 and JSON decode of pinned original",
+    "expected": "PARSED",
+    "actual": "PARSED",
+    "passed": true
+  },
+  {
+    "id": "R11_STRUCTURE",
+    "purpose": "Complete typed node inventory, no semantic promotion",
+    "expected": 207,
+    "actual": 207,
+    "passed": true
+  },
+  {
+    "id": "R11_containers",
+    "purpose": "Observed R11 field contract: containers",
+    "expected": 14,
+    "actual": 14,
+    "passed": true
+  },
+  {
+    "id": "R11_images",
+    "purpose": "Observed R11 field contract: images",
+    "expected": 3,
+    "actual": 3,
+    "passed": true
+  },
+  {
+    "id": "R11_mysql_tmpfs_true",
+    "purpose": "Observed R11 field contract: mysql_tmpfs_true",
+    "expected": 3,
+    "actual": 3,
+    "passed": true
+  },
+  {
+    "id": "R11_mysql_tmpfs_false",
+    "purpose": "Observed R11 field contract: mysql_tmpfs_false",
+    "expected": 11,
+    "actual": 11,
+    "passed": true
+  },
+  {
+    "id": "R11_host_port_empty",
+    "purpose": "Observed R11 field contract: host_port_empty",
+    "expected": 1,
+    "actual": 1,
+    "passed": true
+  },
+  {
+    "id": "R11_host_port_nonempty",
+    "purpose": "Observed R11 field contract: host_port_nonempty",
+    "expected": 4,
+    "actual": 4,
+    "passed": true
+  },
+  {
+    "id": "R11_exact_identity_pairs",
+    "purpose": "Observed R11 field contract: exact_identity_pairs",
+    "expected": 0,
+    "actual": 0,
+    "passed": true
+  },
+  {
+    "id": "R11_unbound",
+    "purpose": "Observed R11 field contract: unbound",
+    "expected": 14,
+    "actual": 14,
+    "passed": true
+  },
+  {
+    "id": "R11_POST",
+    "purpose": "Original bytes unchanged after diagnosis",
+    "expected": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+    "actual": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+    "passed": true
+  },
+  {
+    "id": "D4_PIN",
+    "purpose": "Original raw SHA256 and length",
+    "expected": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+    "actual": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+    "passed": true
+  },
+  {
+    "id": "D4_JSON",
+    "purpose": "Strict UTF8 and JSON decode of pinned original",
+    "expected": "PARSED",
+    "actual": "PARSED",
+    "passed": true
+  },
+  {
+    "id": "D4_BOM",
+    "purpose": "Previously reported UTF8 BOM present and decoded without modifying bytes",
+    "expected": "UTF8_BOM",
+    "actual": "UTF8_BOM",
+    "passed": true
+  },
+  {
+    "id": "D4_STRUCTURE",
+    "purpose": "Complete typed node inventory, no semantic promotion",
+    "expected": 128,
+    "actual": 128,
+    "passed": true
+  },
+  {
+    "id": "D4_POST",
+    "purpose": "Original bytes unchanged after diagnosis",
+    "expected": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+    "actual": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+    "passed": true
+  },
+  {
+    "id": "SOURCE_POST",
+    "purpose": "Diagnostic source unchanged",
+    "expected": "MATCH",
+    "actual": "MATCH",
+    "passed": true
+  }
+]

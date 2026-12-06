@@ -1,0 +1,193 @@
+{
+    "TEST": "RECOVERY_R1_1_READ_ONLY_PREFLIGHT",
+    "STATUS": "PREFLIGHT_READY_FOR_DESIGN_REVIEW",
+    "DESIGN_AUTHORIZED": true,
+    "IMPLEMENTATION_AUTHORIZED": false,
+    "SOURCE_PINS": "140/140 PASS",
+    "CONTAINERS": {
+        "B5_DB": {
+            "present": true,
+            "id": "3da99e6e2f7be5ce927c3d3ee0e89d2e67975aff97051c5c8c019e3c00475d67",
+            "image": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+            "running": true,
+            "status": "running",
+            "network_count": 1,
+            "published_port_count": 0,
+            "mysql_data_tmpfs": true,
+            "mysql_data_mounts": []
+        },
+        "B5_API": {
+            "present": "NOT_VERIFIED",
+            "error_type": "RuntimeError"
+        },
+        "B5_PROXY": {
+            "present": "NOT_VERIFIED",
+            "error_type": "RuntimeError"
+        },
+        "B4_DB": {
+            "present": true,
+            "id": "89429fa3a57e6b1d29f324cfd025a4bf2d78aca7bb4a912dd9a8c55ba7dfa146",
+            "image": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+            "running": false,
+            "status": "exited",
+            "network_count": 1,
+            "published_port_count": 0,
+            "mysql_data_tmpfs": true,
+            "mysql_data_mounts": []
+        },
+        "B4_API": {
+            "present": "NOT_VERIFIED",
+            "error_type": "RuntimeError"
+        },
+        "B4_PROXY": {
+            "present": "NOT_VERIFIED",
+            "error_type": "RuntimeError"
+        }
+    },
+    "IMAGES": [
+        {
+            "id": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+            "os": "linux",
+            "architecture": "amd64",
+            "size": 1085682409,
+            "available": true
+        }
+    ],
+    "REVIEW_ITEMS": [
+        "OLD_CONTAINER_NOT_VERIFIED:B5_API",
+        "OLD_CONTAINER_NOT_VERIFIED:B5_PROXY",
+        "OLD_CONTAINER_NOT_VERIFIED:B4_API",
+        "OLD_CONTAINER_NOT_VERIFIED:B4_PROXY"
+    ],
+    "CHECKPOINT_REF": "PASS",
+    "PREFILTER_PIN": "PASS",
+    "IMPORTANT_FILES": [
+        {
+            "path": "backend/Dockerfile",
+            "sha256": "bff3c210e5f3d480cf19428ceb70f3a6162f880df9653befa8a9ffd8674268d4",
+            "bytes": 415,
+            "present": true
+        },
+        {
+            "path": "backend/Dockerfile.supervised-candidate",
+            "sha256": "d5600a634110ee10290e32946347a357b98ea86447b85c009945f0d1483ced76",
+            "bytes": 372,
+            "present": true
+        },
+        {
+            "path": "backend/requirements.txt",
+            "sha256": "1d416bcc7d49f45d43d71baacc1331bc0c1e8bba95161ff26ddfaac582ee3110",
+            "bytes": 157,
+            "present": true
+        },
+        {
+            "path": "backend/requirements-mysql.txt",
+            "sha256": "2ac5ceaa086bc7c05fd785cd088de20270ccf5a75214964f533c149cac7655be",
+            "bytes": 54,
+            "present": true
+        },
+        {
+            "path": "backend/alembic.ini",
+            "sha256": "ad003a919ccecfe1bfb0987dcc020eb880e06a1b18ec635dc455fe369f396683",
+            "bytes": 690,
+            "present": true
+        },
+        {
+            "path": "backend/migrations/env.py",
+            "sha256": "7cdb0e1f74b361c3e7f3a62d131e166cd74de02c2b7f9c44127994182eff4695",
+            "bytes": 3346,
+            "present": true
+        },
+        {
+            "path": "backend/app/supervised_entry.py",
+            "sha256": "bbbabe88862b7577fc9746f3af0f6ad0df40fba457ba2b985fd2e56f5e302ea3",
+            "bytes": 2133,
+            "present": true
+        },
+        {
+            "path": "deployment/nginx.conf",
+            "sha256": "f17dae99ba7b69eca49a98a0a229cb0ffc8708efb6f4ce9700ab2a3578592d40",
+            "bytes": 2040,
+            "present": true
+        }
+    ],
+    "MIGRATION_FILES": [
+        {
+            "path": "backend/migrations/versions/0001_initial_initial_six_table_schema.py",
+            "sha256": "00ab0755d536b502a1e17d3d25f7d2e183ffd8b1686a29d64c5a6fb9ccbe258c",
+            "bytes": 8136
+        },
+        {
+            "path": "backend/migrations/versions/0002_outcomes_add_final_choice_and_reporter.py",
+            "sha256": "5d52a7a09a4e5f7d6c94ba7966d44284d4040c7730b5b11c08d2e2ca67268bc8",
+            "bytes": 1276
+        },
+        {
+            "path": "backend/migrations/versions/0003_outcome_reviews_per_partner.py",
+            "sha256": "fd6dad01608583e6d993e82668c275577d8684091389c940763b35355a9ba094",
+            "bytes": 1780
+        },
+        {
+            "path": "backend/migrations/versions/0004_outcome_revisions_and_review_archives.py",
+            "sha256": "3e334fbc83c05e34eb1c2a9fbb691e73eba8b2fc4efaaf142e82c1d633415723",
+            "bytes": 2917
+        },
+        {
+            "path": "backend/migrations/versions/0005_love_bank_verified_support.py",
+            "sha256": "127192193342cc392f6f277b02638a0ff63069ee59e35ff240781f08642ba4a2",
+            "bytes": 1161
+        },
+        {
+            "path": "backend/migrations/versions/0006_decision_constraints_v2.py",
+            "sha256": "5e6e4123086a2906191f4dc58bda9684c025c413888402242b71256a8cde8504",
+            "bytes": 2304
+        },
+        {
+            "path": "backend/migrations/versions/0007_decision_invitations.py",
+            "sha256": "a02f1fe1c3799e0d2306bd5eb3595187db69b1756ebba87f6fc320edcf39b68b",
+            "bytes": 825
+        },
+        {
+            "path": "backend/migrations/versions/0008_wechat_auth_sessions.py",
+            "sha256": "7f7ece9ff4244c08976d9a91919d5025057add0a0d4aec2c154ff5e287c207d8",
+            "bytes": 1249
+        },
+        {
+            "path": "backend/migrations/versions/0009_g01_unlink_lifecycle.py",
+            "sha256": "ce9494d7a306f37a7b47f1d27d4e6ba053b4aad6ceb32df15628891bf3b26cef",
+            "bytes": 629
+        }
+    ],
+    "MIGRATION_FILE_COUNT": 9,
+    "MIGRATION_EXECUTED": "NO",
+    "DOCKER_LOCAL_CONTEXT": "PASS",
+    "DOCKER_OS_TYPE": "linux",
+    "DOCKER_SERVER_VERSION": "29.9.3",
+    "OLD_CONTAINERS_VERIFIED": 2,
+    "MYSQL_IMAGE_AVAILABLE": true,
+    "EXISTING_VOLUME_COUNT": 0,
+    "EXISTING_NETWORK_COUNT": 9,
+    "LOCAL_VOLUME_DRIVER_COUNT": 0,
+    "BACKUP_STORAGE": {
+        "independent_usb": true,
+        "free_bytes": 274604998656,
+        "total_bytes": 1000200990720,
+        "filesystem": "NTFS"
+    },
+    "BACKUP_FREE_GIB": 255.75,
+    "7ZIP_PIN": "PASS",
+    "ELAPSED_SECONDS": 5.17,
+    "CONTAINERS_CREATED": 0,
+    "CONTAINERS_STARTED_OR_STOPPED": 0,
+    "VOLUMES_CREATED_OR_DELETED": 0,
+    "NETWORKS_CREATED_OR_DELETED": 0,
+    "IMAGES_PULLED": 0,
+    "DOCKER_EXEC": "NO",
+    "DATABASE_QUERIES": "NO",
+    "DB_WRITES": "NO",
+    "CREDENTIALS_PRINTED": "NO",
+    "SOURCE_FILES_MODIFIED": "NO",
+    "RECOVERED_SCRIPTS_EXECUTED": "NO",
+    "GITHUB_UPLOAD": "NO",
+    "RELEASE_GATE": "V1_NO_GO"
+}

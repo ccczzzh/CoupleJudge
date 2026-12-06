@@ -1,0 +1,18 @@
+{
+  "error": "TRACKED_DIRTY",
+  "stage": "WRONG",
+  "git_steps": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {
+      "step": "TRACKED_CLEAN",
+      "exit": 0,
+      "stdout_sha256": "eb55330c890884ff62478baaf2dc4c9aed440b089ef2d48a11efeb326b4a1869",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

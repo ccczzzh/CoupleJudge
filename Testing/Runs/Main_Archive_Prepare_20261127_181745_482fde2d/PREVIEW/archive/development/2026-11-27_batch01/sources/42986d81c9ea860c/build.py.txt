@@ -1,0 +1,44 @@
+"""Prepare a candidate only; no database connection."""
+import hashlib,json,shutil,subprocess,sys
+from pathlib import Path
+from datetime import datetime
+from uuid import uuid4
+
+def require(x,msg):
+    if not x: raise RuntimeError('STOP: '+msg)
+def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def manifest(root):
+    return {p.relative_to(root).as_posix():digest(p) for p in root.rglob('*') if p.is_file()}
+def read_manifest(p):
+    out={}
+    for line in p.read_text(encoding='utf-8-sig').splitlines():
+        if not line.strip():continue
+        k,v=line.split('\t');k=k.replace('\\','/');require(k not in out,'duplicate manifest entry');out[k]=v.lower()
+    return out
+
+def main():
+    root=Path(sys.argv[1]).resolve(strict=True); package=Path(__file__).resolve().parent
+    source=root/'Development/Stage/B4_3B1_SQLITE_R1_20261125_211350_92178d3e'
+    baseline=json.loads((package/'baseline.json').read_text()); changes=json.loads((package/'changes.json').read_text())
+    require(len(baseline)==62 and read_manifest(source/'candidate_manifest_sha256.txt')==baseline and manifest(source/'backend')==baseline,'B4.3B1 exact baseline mismatch')
+    for f,h in {'migration.py':'b85b007cfba2dd76b119402f46ea29a2683966affb1f8a6ece6635b1a905c261','test.py':'2c55c76a3b30fa2daee7db544eb14f4dac998301a7096810243dac501007f95e'}.items(): require(digest(source/f)==h,'SQLite evidence script mismatch')
+    ident='B4_3B2_MYSQL_R1_'+datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid4().hex[:8]
+    target=root/'Development/Stage'/ident
+    gitroot=Path(subprocess.check_output(['git','-C',str(root),'rev-parse','--show-toplevel'],text=True).strip()).resolve();require(gitroot==root,'unexpected git root')
+    exclude=Path(subprocess.check_output(['git','-C',str(root),'rev-parse','--path-format=absolute','--git-path','info/exclude'],text=True).strip())
+    with exclude.open('a',encoding='ascii') as f:f.write('\n/Development/Stage/'+ident+'/\n')
+    require(subprocess.run(['git','-C',str(root),'check-ignore','--no-index','-q','--','Development/Stage/'+ident+'/probe']).returncode==0,'git exclusion failed')
+    target.mkdir();shutil.copytree(source/'backend',target/'backend')
+    require(manifest(target/'backend')==baseline,'copy mismatch')
+    for k,h in changes.items():
+        p=package/Path(k).name;require(digest(p)==h,'patch hash mismatch');shutil.copy2(p,target/'backend'/k)
+    expected={**baseline,**changes};require(manifest(target/'backend')==expected,'unexpected candidate change')
+    for f in ['migration.py','test.py']:shutil.copy2(source/f,target/f)
+    for f in ['migration_mysql.py','run_mysql.py','baseline.json','changes.json']:shutil.copy2(package/f,target/f)
+    for f in ['migration_mysql.py','run_mysql.py']:compile((target/f).read_bytes(),f,'exec')
+    shutil.copytree(source/'Reference',target/'Reference')
+    (target/'candidate_manifest_sha256.txt').write_text(''.join(f'{k}\t{v}\n' for k,v in sorted(expected.items())),encoding='utf-8')
+    require(manifest(source/'backend')==baseline,'original baseline changed')
+    (target/'status.txt').write_text('B4_3B2_MYSQL_CANDIDATE_PREPARED\nMYSQL_RUNTIME_NOT_TESTED\nMIGRATION_OUTSIDE_ALEMBIC_PATH\nPRODUCTION_NOT_MODIFIED\nV1_NO_GO\n',encoding='utf-8')
+    print('PASS: B4_3B1_EXACT_62_HASHES');print('PASS: MYSQL_COMPATIBILITY_PATCH_0001_0002_0008');print('PASS: MYSQL_0009_SYNTHETIC_CANDIDATE_PREPARED');print('CANDIDATE_DIRECTORY: '+str(target));print('V1_NO_GO')
+if __name__=='__main__':main()

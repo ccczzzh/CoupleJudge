@@ -1,0 +1,9 @@
+{
+  "appid": "wxc32c1ab93cd379b0",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "dist/",
+  "projectname": "btwn-b5-isolated-test",
+  "setting": {
+    "urlCheck": true
+  }
+}

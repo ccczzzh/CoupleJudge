@@ -1,0 +1,956 @@
+{
+  "STATUS": "PASS",
+  "DIAGNOSTIC_ONLY": "YES",
+  "INHERITED_REPORT": {
+    "STATUS": "PASS",
+    "FAILED_DB_CHECKS": [],
+    "DB_PROJECTION_STABLE": "PASS",
+    "CONTAINERS_UNCHANGED": "PASS",
+    "SERVE_UNCHANGED": "PASS",
+    "E5C_DB_CORE_GATE": "PASS",
+    "ACCESS_PREFLIGHT_GATE": "PASS",
+    "EXIT_CODE": 0
+  },
+  "INHERITED_EXIT_CODE": 0,
+  "FROZEN_CONTRACT": {
+    "source": {
+      "backend/app/services/g01_couple_me_safe_send_candidate.py": {
+        "sha256": "da09b42ee05c9aefd118db3843d98ff6539856db151addd67f01cf4e3012c75e",
+        "functions": [
+          "__call__",
+          "_deliver_unbound",
+          "_forward",
+          "deny",
+          "expected_actor_matches",
+          "expected_user_header",
+          "probe_header"
+        ],
+        "lines": [
+          {
+            "n": 10,
+            "source": "from anyio import CancelScope, fail_after, from_thread, to_thread"
+          },
+          {
+            "n": 11,
+            "source": "from fastapi.responses import JSONResponse, Response"
+          },
+          {
+            "n": 12,
+            "source": "from fastapi import HTTPException"
+          },
+          {
+            "n": 23,
+            "source": "def expected_user_header(scope):"
+          },
+          {
+            "n": 24,
+            "source": "    \"\"\"Optional B4-compatible client consistency hint; never an identity source.\"\"\""
+          },
+          {
+            "n": 25,
+            "source": "    return tuple(v for k, v in scope.get('headers', [])"
+          },
+          {
+            "n": 26,
+            "source": "                 if k.lower() == b'x-cj-expected-user-id')"
+          },
+          {
+            "n": 28,
+            "source": ""
+          },
+          {
+            "n": 29,
+            "source": "def expected_actor_matches(actor, expected=()):"
+          },
+          {
+            "n": 30,
+            "source": "    # Bearer resolution remains authoritative. Duplicate or malformed hints fail closed."
+          },
+          {
+            "n": 31,
+            "source": "    return isinstance(actor, UUID) and (not expected or ("
+          },
+          {
+            "n": 32,
+            "source": "        len(expected) == 1 and expected[0] == str(actor).encode('ascii')))"
+          },
+          {
+            "n": 35,
+            "source": "def probe_header(scope):"
+          },
+          {
+            "n": 36,
+            "source": "    return tuple(v for k,v in scope.get('headers',[]) if k.lower()==b'x-cj-relationship-probe')"
+          },
+          {
+            "n": 92,
+            "source": "    def _deliver_unbound(self, actor, digest, send, abort):"
+          },
+          {
+            "n": 93,
+            "source": "        # New contract only for the authenticated actor's own /me. Lock the"
+          },
+          {
+            "n": 94,
+            "source": "        # same user row as F02 writers; recheck credentials and actual absence."
+          },
+          {
+            "n": 95,
+            "source": "        # A stale discovery result, paused relation or conflict is not unbound."
+          },
+          {
+            "n": 96,
+            "source": "        with self.factory() as db, db.begin():"
+          },
+          {
+            "n": 97,
+            "source": "            if db.get_bind().dialect.name != 'mysql':"
+          },
+          {
+            "n": 98,
+            "source": "                return 503"
+          },
+          {
+            "n": 99,
+            "source": "            user = db.scalar(select(User.user_id).where(User.user_id == actor).with_for_update(read=True))"
+          },
+          {
+            "n": 100,
+            "source": "            if user is None:"
+          },
+          {
+            "n": 101,
+            "source": "                return 401"
+          },
+          {
+            "n": 102,
+            "source": "            credential = db.scalar(select(AuthSession.session_id).where(AuthSession.user_id == actor, AuthSession.token_hash == digest, AuthSession.revoked_at.is_(None), AuthSession.expires_at > now()).with_for_update(read=True))"
+          },
+          {
+            "n": 103,
+            "source": "            if credential is None:"
+          },
+          {
+            "n": 104,
+            "source": "                return 401"
+          },
+          {
+            "n": 105,
+            "source": "            try:"
+          },
+          {
+            "n": 106,
+            "source": "                eligible = _eligible(db, actor)"
+          },
+          {
+            "n": 107,
+            "source": "            except ValueError:"
+          },
+          {
+            "n": 108,
+            "source": "                return 404"
+          },
+          {
+            "n": 109,
+            "source": "            if eligible.is_couple_linked is not False:"
+          },
+          {
+            "n": 110,
+            "source": "                return 404"
+          },
+          {
+            "n": 111,
+            "source": "            response = Response(status_code=204, headers={'Cache-Control':'no-store','X-CJ-Relationship-Status':'unbound'})"
+          },
+          {
+            "n": 112,
+            "source": "            deadline = time.monotonic() + self.window"
+          },
+          {
+            "n": 113,
+            "source": "            for frame in ({'type':'http.response.start','status':204,'headers':response.raw_headers}, {'type':'http.response.body','body':b'','more_body':False}):"
+          },
+          {
+            "n": 114,
+            "source": "                remaining = deadline - time.monotonic()"
+          },
+          {
+            "n": 115,
+            "source": "                if remaining <= 0:"
+          },
+          {
+            "n": 116,
+            "source": "                    raise TimeoutError('Send window expired')"
+          },
+          {
+            "n": 117,
+            "source": "                from_thread.run(managed_send, send, frame, abort, remaining)"
+          },
+          {
+            "n": 118,
+            "source": "        return None"
+          },
+          {
+            "n": 120,
+            "source": "    def _forward(self, digest, send, abort, route, query, expected=(), probe_v1=False):"
+          },
+          {
+            "n": 121,
+            "source": "        started = False"
+          },
+          {
+            "n": 122,
+            "source": "        try:"
+          },
+          {
+            "n": 123,
+            "source": "            with self.factory() as lookup:"
+          },
+          {
+            "n": 124,
+            "source": "                if not isinstance(lookup, Session) or lookup.get_bind().dialect.name != 'mysql':"
+          },
+          {
+            "n": 125,
+            "source": "                    return 503"
+          },
+          {
+            "n": 126,
+            "source": "                actor = lookup.scalar(select(AuthSession.user_id).where("
+          },
+          {
+            "n": 127,
+            "source": "                    AuthSession.token_hash == digest, AuthSession.revoked_at.is_(None), AuthSession.expires_at > now()))"
+          },
+          {
+            "n": 128,
+            "source": "            if not expected_actor_matches(actor, expected):"
+          },
+          {
+            "n": 129,
+            "source": "                return 401"
+          },
+          {
+            "n": 130,
+            "source": "            with self.factory() as db:"
+          },
+          {
+            "n": 131,
+            "source": "                with mysql_current_read_scope(db, actor, allow_paused=(route[0]=='unlink_pending')) as current:"
+          },
+          {
+            "n": 132,
+            "source": "                    credential = db.scalar(select(AuthSession.session_id).where("
+          },
+          {
+            "n": 133,
+            "source": "                        AuthSession.token_hash == digest, AuthSession.user_id == actor,"
+          },
+          {
+            "n": 134,
+            "source": "                        AuthSession.revoked_at.is_(None), AuthSession.expires_at > now()).with_for_update(read=True))"
+          },
+          {
+            "n": 135,
+            "source": "                    if credential is None:"
+          },
+          {
+            "n": 136,
+            "source": "                        return 401"
+          },
+          {
+            "n": 137,
+            "source": "                    # Construct and encode the approved DTO in the same transaction."
+          },
+          {
+            "n": 138,
+            "source": "                    dto = dto_for(db, actor, current, route, query)"
+          },
+          {
+            "n": 139,
+            "source": "                    if dto is None and route[0]!='unlink_pending':raise RuntimeError('Unexpected null private DTO')"
+          },
+          {
+            "n": 140,
+            "source": "                    response = JSONResponse(None if dto is None else dto.model_dump(mode='json'), headers=relation_headers(current))"
+          },
+          {
+            "n": 141,
+            "source": "                    deadline = time.monotonic() + self.window"
+          },
+          {
+            "n": 142,
+            "source": "                    # Deliberately use two nonempty body frames to exercise the"
+          },
+          {
+            "n": 143,
+            "source": "                    # actual multi-frame contract on this candidate. No streaming input."
+          },
+          {
+            "n": 144,
+            "source": "                    body = response.body; half = len(body)//2"
+          },
+          {
+            "n": 145,
+            "source": "                    frames = [{'type':'http.response.start','status':200,'headers':response.raw_headers},"
+          },
+          {
+            "n": 146,
+            "source": "                              {'type':'http.response.body','body':body[:half],'more_body':True},"
+          },
+          {
+            "n": 147,
+            "source": "                              {'type':'http.response.body','body':body[half:],'more_body':False}]"
+          },
+          {
+            "n": 148,
+            "source": "                    for frame in frames:"
+          },
+          {
+            "n": 149,
+            "source": "                        remaining = deadline - time.monotonic()"
+          },
+          {
+            "n": 150,
+            "source": "                        if remaining <= 0:"
+          },
+          {
+            "n": 151,
+            "source": "                            raise TimeoutError('Send window expired')"
+          },
+          {
+            "n": 152,
+            "source": "                        started = True"
+          },
+          {
+            "n": 153,
+            "source": "                        from_thread.run(managed_send, send, frame, abort, remaining)"
+          },
+          {
+            "n": 154,
+            "source": "            return None"
+          },
+          {
+            "n": 155,
+            "source": "        except G01MembershipConflict:"
+          },
+          {
+            "n": 156,
+            "source": "            if started:"
+          },
+          {
+            "n": 157,
+            "source": "                raise"
+          },
+          {
+            "n": 158,
+            "source": "            return 404"
+          },
+          {
+            "n": 159,
+            "source": "        except G01RelationshipUnavailable:"
+          },
+          {
+            "n": 160,
+            "source": "            if started:"
+          },
+          {
+            "n": 161,
+            "source": "                raise"
+          },
+          {
+            "n": 162,
+            "source": "            if probe_v1 and route[0] == 'me':"
+          },
+          {
+            "n": 163,
+            "source": "                return self._deliver_unbound(actor, digest, send, abort)"
+          },
+          {
+            "n": 164,
+            "source": "            return 404"
+          },
+          {
+            "n": 165,
+            "source": ""
+          },
+          {
+            "n": 166,
+            "source": "        except HTTPException as exc:"
+          },
+          {
+            "n": 167,
+            "source": "            if started:raise"
+          },
+          {
+            "n": 168,
+            "source": "            return exc.status_code if exc.status_code in (404,409,422) else 404"
+          },
+          {
+            "n": 169,
+            "source": ""
+          },
+          {
+            "n": 170,
+            "source": "    async def __call__(self, scope, receive, send):"
+          },
+          {
+            "n": 171,
+            "source": "        if scope.get('type') != 'http':"
+          },
+          {
+            "n": 172,
+            "source": "            raise RuntimeError('HTTP only candidate')"
+          },
+          {
+            "n": 173,
+            "source": "        async def deny(status):"
+          },
+          {
+            "n": 174,
+            "source": "            await JSONResponse({'detail':'Unavailable'}, status_code=status,"
+          },
+          {
+            "n": 175,
+            "source": "                               headers={'Cache-Control':'no-store', **({'WWW-Authenticate':'Bearer'} if status==401 else {})})(scope,receive,send)"
+          },
+          {
+            "n": 176,
+            "source": "        route = route_for(scope)"
+          },
+          {
+            "n": 177,
+            "source": "        if route is None:"
+          },
+          {
+            "n": 178,
+            "source": "            return await deny(404)"
+          },
+          {
+            "n": 179,
+            "source": "        probe = probe_header(scope)"
+          },
+          {
+            "n": 180,
+            "source": "        if probe and (route[0] != 'me' or probe != (b'1',)):"
+          },
+          {
+            "n": 181,
+            "source": "            return await deny(400)"
+          },
+          {
+            "n": 182,
+            "source": "        digest = digest_bearer(scope)"
+          },
+          {
+            "n": 183,
+            "source": "        if digest is None:"
+          },
+          {
+            "n": 184,
+            "source": "            return await deny(401)"
+          },
+          {
+            "n": 185,
+            "source": "        try:query = query_for(scope,route)"
+          },
+          {
+            "n": 186,
+            "source": "        except HTTPException as exc:return await deny(exc.status_code)"
+          },
+          {
+            "n": 187,
+            "source": "        abort = asyncio.Event()"
+          },
+          {
+            "n": 188,
+            "source": "        async def worker():"
+          },
+          {
+            "n": 189,
+            "source": "            return await to_thread.run_sync(self._forward, digest, send, abort, route, query, expected_user_header(scope), probe == (b'1',), abandon_on_cancel=False)"
+          },
+          {
+            "n": 190,
+            "source": "        task = asyncio.create_task(worker())"
+          },
+          {
+            "n": 191,
+            "source": "        try:"
+          },
+          {
+            "n": 192,
+            "source": "            denial = await asyncio.shield(task)"
+          },
+          {
+            "n": 193,
+            "source": "        except asyncio.CancelledError:"
+          },
+          {
+            "n": 194,
+            "source": "            abort.set()"
+          },
+          {
+            "n": 195,
+            "source": "            # Request cancellation is not permission to abandon a DB worker."
+          },
+          {
+            "n": 196,
+            "source": "            while not task.done():"
+          },
+          {
+            "n": 197,
+            "source": "                try:"
+          },
+          {
+            "n": 198,
+            "source": "                    await asyncio.shield(task)"
+          },
+          {
+            "n": 199,
+            "source": "                except asyncio.CancelledError:"
+          },
+          {
+            "n": 200,
+            "source": "                    continue"
+          },
+          {
+            "n": 201,
+            "source": "                except BaseException:"
+          },
+          {
+            "n": 202,
+            "source": "                    break"
+          },
+          {
+            "n": 203,
+            "source": "            if task.done():"
+          },
+          {
+            "n": 204,
+            "source": "                try: task.result()"
+          },
+          {
+            "n": 205,
+            "source": "                except BaseException: pass"
+          },
+          {
+            "n": 206,
+            "source": "            raise"
+          },
+          {
+            "n": 207,
+            "source": "        if denial is not None:"
+          },
+          {
+            "n": 208,
+            "source": "            await deny(denial)"
+          }
+        ]
+      },
+      "backend/app/services/g01_private_get_registry_candidate.py": {
+        "sha256": "82e8cc04fba40f202e1cde53be0d5a6d1ff5c6830c0413ad8d9e831e8d2eb79e",
+        "functions": [],
+        "lines": [
+          {
+            "n": 1,
+            "source": "\"\"\"B4.6A candidate private GET registry; no writes; includes pending unlink GET.\"\"\""
+          },
+          {
+            "n": 2,
+            "source": "import re"
+          },
+          {
+            "n": 3,
+            "source": "from urllib.parse import parse_qsl"
+          },
+          {
+            "n": 4,
+            "source": "from uuid import UUID"
+          },
+          {
+            "n": 5,
+            "source": "from typing import Annotated"
+          },
+          {
+            "n": 6,
+            "source": "from pydantic import TypeAdapter, Field, ValidationError"
+          },
+          {
+            "n": 7,
+            "source": "from fastapi import HTTPException"
+          },
+          {
+            "n": 8,
+            "source": "from datetime import datetime, timezone"
+          },
+          {
+            "n": 9,
+            "source": "from app.models import Decision, CoupleUnlinkRequest"
+          },
+          {
+            "n": 10,
+            "source": "from app.schemas.couple_unlink import UnlinkRequestResult"
+          },
+          {
+            "n": 11,
+            "source": "from app.services.couple_access import G01MembershipConflict"
+          },
+          {
+            "n": 12,
+            "source": "from sqlalchemy import select"
+          },
+          {
+            "n": 13,
+            "source": "from app.schemas.couples import CoupleResult"
+          },
+          {
+            "n": 14,
+            "source": "from app.services.g01_mysql_read_scope_v1 import require_locked_target"
+          },
+          {
+            "n": 15,
+            "source": "from app.api import decisions, decision_invitations, decision_constraints, outcomes, outcome_reviews, recommendations, love_bank"
+          },
+          {
+            "n": 16,
+            "source": ""
+          },
+          {
+            "n": 17,
+            "source": "ID = r\"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\""
+          },
+          {
+            "n": 18,
+            "source": "STATIC = {'/api/v1/couples/me':'me','/api/v1/decisions':'list','/api/v1/decisions/invitations/pending':'invitations','/api/v1/couples/unlink/requests/pending':'unlink_pending'}"
+          },
+          {
+            "n": 19,
+            "source": "CASES = {'':'detail','/constraints':'constraints','/outcome':'outcome','/outcome/reviews':'reviews','/recommendation':'recommendation'}"
+          },
+          {
+            "n": 20,
+            "source": "BANKS = {'':'bank','/insights':'insights','/history':'history'}"
+          },
+          {
+            "n": 21,
+            "source": ""
+          },
+          {
+            "n": 22,
+            "source": "def route_for(scope):"
+          },
+          {
+            "n": 23,
+            "source": "    path=scope.get('path')"
+          },
+          {
+            "n": 24,
+            "source": "    if scope.get('type')!='http' or scope.get('method')!='GET' or scope.get('root_path') or not isinstance(path,str) or not path.isascii():return None"
+          },
+          {
+            "n": 25,
+            "source": "    if scope.get('raw_path') not in (None,path.encode('ascii')):return None"
+          },
+          {
+            "n": 26,
+            "source": "    if path in STATIC:return (STATIC[path],None)"
+          },
+          {
+            "n": 27,
+            "source": "    match=re.fullmatch(r'/api/v1/decisions/('+ID+r')(.*)',path)"
+          },
+          {
+            "n": 28,
+            "source": "    if match and match[2] in CASES:return (CASES[match[2]],UUID(match[1]))"
+          },
+          {
+            "n": 29,
+            "source": "    match=re.fullmatch(r'/api/v1/couples/('+ID+r')/love-bank(.*)',path)"
+          },
+          {
+            "n": 30,
+            "source": "    if match and match[2] in BANKS:return (BANKS[match[2]],UUID(match[1]))"
+          },
+          {
+            "n": 31,
+            "source": "    return None"
+          },
+          {
+            "n": 32,
+            "source": ""
+          },
+          {
+            "n": 33,
+            "source": "QUERY = {'list':{'limit':(20,Annotated[int,Field(ge=1,le=100)]),'offset':(0,Annotated[int,Field(ge=0,le=9223372036854775700)])},'insights':{'days':(30,Annotated[int,Field(ge=7,le=90)]),'include_message':(True,bool)},'history':{'limit':(10,Annotated[int,Field(ge=1,le=20)])}}"
+          },
+          {
+            "n": 34,
+            "source": "def query_for(scope,route):"
+          },
+          {
+            "n": 35,
+            "source": "    raw=scope.get('query_string',b'')"
+          },
+          {
+            "n": 36,
+            "source": "    try:"
+          },
+          {
+            "n": 37,
+            "source": "        if not isinstance(raw,bytes) or len(raw)>2048:raise ValueError()"
+          },
+          {
+            "n": 38,
+            "source": "        text=raw.decode('ascii');pairs=parse_qsl(text,keep_blank_values=True,strict_parsing=True,encoding='utf-8',errors='strict',max_num_fields=4)"
+          },
+          {
+            "n": 39,
+            "source": "        if re.search(r'%(?![0-9a-fA-F]{2})',text):raise ValueError()"
+          },
+          {
+            "n": 40,
+            "source": "        specs=QUERY.get(route[0],{}); supplied=dict(pairs)"
+          },
+          {
+            "n": 41,
+            "source": "        if len(pairs)!=len(supplied) or set(supplied)-set(specs):raise ValueError()"
+          },
+          {
+            "n": 42,
+            "source": "        return {k:TypeAdapter(t).validate_python(supplied[k]) if k in supplied else default for k,(default,t) in specs.items()}"
+          },
+          {
+            "n": 43,
+            "source": "    except (ValueError,UnicodeError,ValidationError):raise HTTPException(422,'Invalid query') from None"
+          },
+          {
+            "n": 44,
+            "source": ""
+          },
+          {
+            "n": 45,
+            "source": "def dto_for(db,actor,current,route,query):"
+          },
+          {
+            "n": 46,
+            "source": "    name,target=route"
+          },
+          {
+            "n": 47,
+            "source": "    require_locked_target(db,current,current.couple_id)"
+          },
+          {
+            "n": 48,
+            "source": "    if name=='me':return CoupleResult(couple_id=current.couple_id,partner_a_id=current.partner_a_id,partner_b_id=current.partner_b_id,status=current.status)"
+          },
+          {
+            "n": 49,
+            "source": "    if name=='unlink_pending':"
+          },
+          {
+            "n": 50,
+            "source": "        row=db.execute(select(CoupleUnlinkRequest).where("
+          },
+          {
+            "n": 51,
+            "source": "            CoupleUnlinkRequest.couple_id==current.couple_id,"
+          },
+          {
+            "n": 52,
+            "source": "            CoupleUnlinkRequest.status=='pending')).scalar_one_or_none()"
+          },
+          {
+            "n": 53,
+            "source": "        if row is None:return None"
+          },
+          {
+            "n": 54,
+            "source": "        if row.pending_slot!=1 or {row.requester_user_id,row.responder_user_id}!={current.partner_a_id,current.partner_b_id} or actor not in (current.partner_a_id,current.partner_b_id):"
+          },
+          {
+            "n": 55,
+            "source": "            raise G01MembershipConflict('Invalid pending request membership')"
+          },
+          {
+            "n": 56,
+            "source": "        if row.expires_at<=datetime.now(timezone.utc).replace(tzinfo=None):return None"
+          },
+          {
+            "n": 57,
+            "source": "        own=row.requester_user_id==actor"
+          },
+          {
+            "n": 58,
+            "source": "        return UnlinkRequestResult(request_id=row.request_id,status='pending',expires_at=row.expires_at,requester_is_me=own,can_respond=not own)"
+          },
+          {
+            "n": 59,
+            "source": "    if name=='list':return decisions.list_my_decisions(actor=actor,db=db,locked_couple_id=current.couple_id,**query)"
+          },
+          {
+            "n": 60,
+            "source": "    if name=='invitations':return decision_invitations.get_pending_invitations(actor=actor,db=db,locked_couple_id=current.couple_id)"
+          },
+          {
+            "n": 61,
+            "source": "    if name in CASES.values():"
+          },
+          {
+            "n": 62,
+            "source": "        d=db.scalar(select(Decision).where(Decision.case_id==target,Decision.couple_id==current.couple_id))"
+          },
+          {
+            "n": 63,
+            "source": "        if d is None:raise HTTPException(404,'Unavailable')"
+          },
+          {
+            "n": 64,
+            "source": "        require_locked_target(db,current,d.couple_id)"
+          },
+          {
+            "n": 65,
+            "source": "        handler={'detail':decisions.read_decision,'constraints':decision_constraints.get_constraints,'outcome':outcomes.read_outcome,'reviews':outcome_reviews.get_review_summary,'recommendation':recommendations.get_recommendation}[name]"
+          },
+          {
+            "n": 66,
+            "source": "        return handler(case_id=target,actor=actor,db=db)"
+          },
+          {
+            "n": 67,
+            "source": "    require_locked_target(db,current,target)"
+          },
+          {
+            "n": 68,
+            "source": "    handler={'bank':love_bank.get_love_bank,'insights':love_bank.get_love_bank_insights,'history':love_bank.get_love_bank_history}[name]"
+          },
+          {
+            "n": 69,
+            "source": "    return handler(couple_id=target,actor=actor,db=db,**query)"
+          }
+        ]
+      },
+      "frontend/src/services/api-client.ts": {
+        "sha256": "701e3af5d04267b40df49e4a2c8b89f0e6791366cf11745219d31a5e8c3180f2",
+        "functions": [],
+        "lines": [
+          {
+            "n": 35,
+            "source": "  if (key !== undefined && !/^[A-Za-z0-9_-]{16,128}$/.test(key)) throw new Error('\u64cd\u4f5c\u7f16\u53f7\u65e0\u6548')"
+          },
+          {
+            "n": 36,
+            "source": "  if (!currentSession(session)) throw stale()"
+          },
+          {
+            "n": 37,
+            "source": "  const header: Record<string,string> = {'content-type':'application/json', Authorization:`Bearer ${session.accessToken}`, 'X-CJ-Expected-User-Id':session.userId}"
+          },
+          {
+            "n": 38,
+            "source": "  if (path === ME && method === 'GET') header['X-CJ-Relationship-Probe'] = '1'"
+          },
+          {
+            "n": 39,
+            "source": "  if (key !== undefined) header['Idempotency-Key'] = key"
+          },
+          {
+            "n": 40,
+            "source": "  try {"
+          },
+          {
+            "n": 57,
+            "source": "  return !Object.keys(headers).some(k => k.toLowerCase().startsWith('x-cj-'))"
+          },
+          {
+            "n": 58,
+            "source": "}"
+          },
+          {
+            "n": 59,
+            "source": "function unboundHeader(headers: Headers): boolean {"
+          },
+          {
+            "n": 60,
+            "source": "  const keys = Object.keys(headers).filter(k => k.toLowerCase().startsWith('x-cj-'))"
+          },
+          {
+            "n": 61,
+            "source": "  return keys.length === 1 && keys[0].toLowerCase() === 'x-cj-relationship-status' && headers[keys[0]] === 'unbound'"
+          },
+          {
+            "n": 79,
+            "source": "      let relation: Relation | null = null"
+          },
+          {
+            "n": 80,
+            "source": "      let me: unknown = null"
+          },
+          {
+            "n": 81,
+            "source": "      if (r.statusCode === 204) {"
+          },
+          {
+            "n": 82,
+            "source": "        if (!unboundHeader(r.header)) throw stale()"
+          },
+          {
+            "n": 83,
+            "source": "      } else if (r.statusCode === 404 && noRelationMetadata(r.header)) {"
+          },
+          {
+            "n": 84,
+            "source": "        const pending = await send<unknown>(UNLINK+'/requests/pending','GET',session)"
+          },
+          {
+            "n": 160,
+            "source": "  try {"
+          },
+          {
+            "n": 161,
+            "source": "    if (terminal) {"
+          },
+          {
+            "n": 162,
+            "source": "      if (!unboundHeader(r.header) || !privacy.terminal(ticket)) throw stale()"
+          },
+          {
+            "n": 163,
+            "source": "      // Confirm current state after the receipt; never return old success after known rebind."
+          },
+          {
+            "n": 164,
+            "source": "      const after = privacy.ticket()"
+          },
+          {
+            "n": 176,
+            "source": "    }"
+          },
+          {
+            "n": 177,
+            "source": "    if (invite) {"
+          },
+          {
+            "n": 178,
+            "source": "      if (path === INVITES ? !unboundHeader(r.header) : (r.statusCode !== 204 || !noRelationMetadata(r.header))) throw stale()"
+          },
+          {
+            "n": 179,
+            "source": "      const observed = await probe(session); verifyProbe(session,observed)"
+          },
+          {
+            "n": 180,
+            "source": "      requireCurrent(session,ticket)"
+          }
+        ]
+      }
+    }
+  },
+  "AUTHENTICATED_EXTENDED_GETS": "NOT_TESTED",
+  "REAL_AUTHENTICATED_REQUESTS": 0,
+  "DB_WRITES": "NO",
+  "FORMAL_E5C_GATE_CREATED": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "EXIT_CODE": 0,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2E5C_ACCESS_EXTENDED_CONTRACT_20261127_214117_7d3a760a"
+}

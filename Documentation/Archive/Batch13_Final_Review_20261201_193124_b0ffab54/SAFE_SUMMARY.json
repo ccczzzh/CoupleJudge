@@ -1,0 +1,19 @@
+{
+  "Main": "b77ac7d7e9a8697f02e065717c8f3947bc131270",
+  "RegistryVersion": "1.32",
+  "RemainingEntries": 778,
+  "ReverifiedHashedPaths": 691,
+  "UniqueContents": 555,
+  "MetadataOnlyEntries": 87,
+  "NestedRepositoryHolds": 2,
+  "ReviewCounts": {
+    "LOCAL_HOLD": 329,
+    "CONTENT_REVIEW_CANDIDATE": 226
+  },
+  "ReviewPathCounts": {
+    "LOCAL_HOLD": 432,
+    "CONTENT_REVIEW_CANDIDATE": 259
+  },
+  "PostInventoryAdditions": 12,
+  "ApprovedUploads": 0
+}

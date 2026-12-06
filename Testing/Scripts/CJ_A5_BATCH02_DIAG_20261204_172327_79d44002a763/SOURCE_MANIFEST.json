@@ -1,0 +1,66 @@
+{
+  "run_id": "CJ_A5_BATCH02_DIAG_20261204_172327_79d44002a763",
+  "source_sha256": "3f25a6f7f2c100d2a2921fb0e06b6ae37b2cc637b47204678bb1e2f46c4757a2",
+  "source_bytes": 34575,
+  "main": "5908c4b518caff90e8d814ce03a380d79a45f67b",
+  "technical": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+  "ll": "3.71",
+  "registry": "1.88/674",
+  "standard": "1.9",
+  "pwsh_sha256": "e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5",
+  "git_sha256": "c470d205517c7a53ceca321df16a6e4549fcd52b576ab4d09536d36f26fda5a9",
+  "algorithm": "B02 bounded diagnostic v1",
+  "scope": "ONLY_SIX_EXACT_FILES",
+  "historical_tests_rerun": "NO",
+  "allowlist": [
+    {
+      "key": "CJ_L3_P2_ABC_R1_REPORT",
+      "rel": "Testing/Runs/P2ABC_R1/FINAL_REPORT.json",
+      "size": 2288,
+      "sha": "9241318f6e043fcaa5502fc21edca40cd77c63aa96e501cb0083a4197f24f031",
+      "type": "REPORT_SHA256",
+      "format": "JSON"
+    },
+    {
+      "key": "CJ_L3_P2_ABC_R1_OUTER_DISCREPANCY",
+      "rel": "Testing/Runs/P2ABC_R1/OUTER_EXECUTION_DISCREPANCY.txt",
+      "size": 674,
+      "sha": "f3395b5a47785fe767455ace5c065532ed8f11b440516e826875d3f9df177553",
+      "type": "FILE_SHA256",
+      "format": "OUTER_NOTE"
+    },
+    {
+      "key": "CJ_L3_P2_ABC_R1_TEST_STDOUT",
+      "rel": "Testing/Runs/P2ABC_R1/TEST.stdout",
+      "size": 2609,
+      "sha": "4169b16f5827486a4d7787d90cb6e7b2c135c37c65dcac1708def0442c7fdf06",
+      "type": "FILE_SHA256",
+      "format": "STDOUT"
+    },
+    {
+      "key": "CJ_L3_P2_ABC_R1_TEST_STDERR",
+      "rel": "Testing/Runs/P2ABC_R1/TEST.stderr",
+      "size": 0,
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "FILE_SHA256",
+      "format": "STDERR"
+    },
+    {
+      "key": "CJ_L3_P2_ABC_R1_TEST_EXIT",
+      "rel": "Testing/Runs/P2ABC_R1/TEST.exit",
+      "size": 2,
+      "sha": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "type": "FILE_SHA256",
+      "format": "EXIT"
+    },
+    {
+      "key": "CJ_L3_P2_ABC_R1_SOURCE_MANIFEST",
+      "rel": "Testing/Scripts/P2ABC/SOURCE_SHA256.txt",
+      "size": 238,
+      "sha": "0968e51545bf81935e90c8af4293b374d398ba3b983fde80799790d01bf69fa8",
+      "type": "MANIFEST_SHA256",
+      "format": "MANIFEST"
+    }
+  ],
+  "limitations": "Point-in-time reparse checks and file-share locks; not OS sandbox; no raw historical value or raw Git stream exported."
+}

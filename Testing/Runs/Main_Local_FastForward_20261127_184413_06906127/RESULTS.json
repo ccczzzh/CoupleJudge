@@ -1,0 +1,30 @@
+{
+  "STATUS": "PASS",
+  "REMOTE_PUSH": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "LOCAL_UPDATE": "FAST_FORWARD",
+  "SELF_TEST": {
+    "URL_ALLOWED": true,
+    "WRONG_URL_REJECTED": true,
+    "CREDENTIAL_URL_REJECTED": true,
+    "CLEAN": true,
+    "EXACT_ADDITION": true,
+    "ABSENT_PATH_ALLOWED": true,
+    "COLLISION_REJECTED": true,
+    "DIRTY_REJECTED": true,
+    "REAL_FAST_FORWARD": true,
+    "UNTRACKED_PRESERVED": true,
+    "ARCHIVE_CHECKOUT": true,
+    "DELETE_REJECTED": true
+  },
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\Main_Local_FastForward_20261127_184413_06906127",
+  "LOCAL_BEFORE": "87af030a99241259e98172ee3911217614e70f91",
+  "APPROVED_ADDITIONS": 172,
+  "LOCAL_AFTER": "906f1381890eabad132d8f4bb9019f1788bc4d9c",
+  "REMOTE_MAIN": "906f1381890eabad132d8f4bb9019f1788bc4d9c",
+  "TREE": "ec468720fff79d25c0bc5b68a321966c89ca9b06",
+  "TRACKED_CLEAN": true,
+  "B5_WORKTREE_TOUCHED": "NO",
+  "EXIT_CODE": 0,
+  "ELAPSED_SECONDS": 5.12
+}

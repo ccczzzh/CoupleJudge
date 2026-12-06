@@ -1,0 +1,18 @@
+{
+  "B4_COMMIT": "2629a28217bb3ff14bc64809ac3908a7afe1f718",
+  "NEW_WORKTREE": "E:\\Code\\Unity Hub\\Code\\CoupleJudge-B5-20261127_163456_159e027f",
+  "NEW_BRANCH": "release/b5-20261127_163456_159e027f",
+  "STATUS": "FAIL",
+  "ERROR_TYPE": "RuntimeError",
+  "ERROR": "Fixture preservation failed",
+  "RECOVERY": "Preserve new worktree and evidence; do not reset or rerun blindly.",
+  "GIT_STAGE_COMMIT_PUSH": "NO",
+  "MAIN_MERGE": "NO",
+  "DATABASE_ACCESSED": "NO",
+  "CONTAINERS_MODIFIED": "NO",
+  "PRODUCTION_DEPLOYMENT": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "ELAPSED_SECONDS": 1.0,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_1A_20261127_163456_159e027f",
+  "EXIT_CODE": 1
+}

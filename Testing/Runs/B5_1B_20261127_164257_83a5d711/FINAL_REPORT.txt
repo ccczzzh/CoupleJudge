@@ -1,0 +1,23 @@
+===== B5.1B FINAL REPORT =====
+RUNNER_SELF_TEST: {"PRIVATE_SERVE_ACCEPTED": true, "FUNNEL_REJECTED": true, "MISSING_ROUTE_REJECTED": true, "WRONG_PROXY_REJECTED": true, "HEALTH_ACCEPTED": true, "BAD_STATUS_REJECTED": true, "RELEASE_READY_REJECTED": true, "CACHE_MISSING_REJECTED": true}
+B5_BASELINE: {"status": "PASS", "documents": 4, "base_commit": "2629a28217bb3ff14bc64809ac3908a7afe1f718", "full_byte_audit": "INHERITED_B5_1A_R3"}
+FRONTEND_TOOLCHAIN: {"status": "PASS", "node": "v24.22.0", "packages": {"@tarojs/cli": "4.3.0", "typescript": "5.9.3", "webpack": "5.91.0"}, "dependencies": "EXISTING_B4_REFERENCE_ONLY", "fresh_b5_dependencies": "NOT_PREPARED"}
+PYTHON_TOOLCHAIN: {"status": "PASS", "versions": {"python": "3.11.9", "fastapi": "0.165.0", "pydantic": "2.14.4", "pydantic_core": "2.50.5", "pymysql": "1.1.2"}, "synthetic_model": "PASS", "business_app_imported": false}
+B4_REFERENCE_BUILD: {"status": "PASS", "payload_files": 56, "fingerprint": "0868263fdb577cd8151009676ce85cf0cddad10817d9c8b4e98c017fac55a609", "purpose": "B4_REFERENCE_ONLY"}
+B4_STACK_CHECKS: {"db_identity_running": true, "db_ports": true, "db_networks": true, "api_identity_running": true, "api_ports": true, "api_networks": true, "proxy_identity_running": true, "proxy_ports": true, "proxy_networks": true, "dbnet_identity": true, "dbnet_members": true, "proxynet_identity": true, "proxynet_members": true}
+B4_REFERENCE_STACK: {"status": "PASS", "ownership_checks": 13, "preserve_b4_db": true}
+PRIVATE_HTTPS_HEALTH: {"status": "PASS", "private_8443": true, "public_funnel_8443": false, "health_match": true, "access_policy": "INHERITED_USER_CONFIRMED_NOT_REAUDITED"}
+B5_1B_GATE: "PASS"
+FAILED_GROUPS: []
+STATUS: "PASS"
+B5_RUNTIME_CREATION: "NOT_EXECUTED"
+DATABASE_QUERIES_BY_SCRIPT: "NO"
+BUSINESS_WRITES: "NO"
+CONTAINER_CHANGES: "NO"
+SERVE_CHANGES: "NO"
+GIT_STAGE_COMMIT_PUSH: "NO"
+RELEASE_GATE: "V1_NO_GO"
+ELAPSED_SECONDS: 2.56
+EVIDENCE_PATH: "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_1B_20261127_164257_83a5d711"
+EXIT_CODE: 0
+===== END FINAL REPORT =====

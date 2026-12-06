@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "E:\Code\Unity Hub\Code\CoupleJudge\Development\Patches\b4_unified_u7b_r2_20261127_115641_709027c7.py", line 741, in <module>
+    cache.local_policy(
+    ~~~~~~~~~~~~~~~~~~^
+        WORK, RUN, site, vendor
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\B4_9B1_CACHE_R1_20261125_222649_0605b471\b4_9b1_cache_r1.py", line 88, in local_policy
+    from app.main import NoStoreFastAPI,app
+  File "E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\B4_UNIFIED_U7B_R2_20261127_115641_ff3271e5\backend\app\main.py", line 2, in <module>
+    from fastapi import FastAPI
+  File "C:\Users\Cui\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Lib\site-packages\fastapi\__init__.py", line 7, in <module>
+    from .applications import FastAPI as FastAPI
+  File "C:\Users\Cui\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Lib\site-packages\fastapi\applications.py", line 8, in <module>
+    from fastapi import routing
+  File "C:\Users\Cui\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Lib\site-packages\fastapi\routing.py", line 46, in <module>
+    from fastapi import params
+  File "C:\Users\Cui\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Lib\site-packages\fastapi\params.py", line 9, in <module>
+    from fastapi.exceptions import FastAPIDeprecationWarning
+  File "C:\Users\Cui\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Lib\site-packages\fastapi\exceptions.py", line 5, in <module>
+    from pydantic import BaseModel, create_model
+  File "C:\Users\Cui\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Lib\site-packages\pydantic\__init__.py", line 5, in <module>
+    from ._migration import getattr_migration
+  File "C:\Users\Cui\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Lib\site-packages\pydantic\_migration.py", line 5, in <module>
+    from pydantic.warnings import PydanticDeprecatedSince20
+  File "C:\Users\Cui\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Lib\site-packages\pydantic\warnings.py", line 5, in <module>
+    from .version import version_short
+  File "C:\Users\Cui\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Lib\site-packages\pydantic\version.py", line 7, in <module>
+    from pydantic_core import __version__ as __pydantic_core_version__
+  File "C:\Users\Cui\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Lib\site-packages\pydantic_core\__init__.py", line 8, in <module>
+    from ._pydantic_core import (
+    ...<21 lines>...
+    )
+ImportError: cannot import name 'ArgsKwargs' from 'pydantic_core._pydantic_core' (unknown location)

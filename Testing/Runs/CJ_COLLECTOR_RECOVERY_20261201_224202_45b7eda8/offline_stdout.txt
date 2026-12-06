@@ -1,0 +1,38 @@
+========== FINAL REPORT ==========
+stage: D3.4-PREP COLLECTOR OFFLINE
+version: 1.0
+overall: PASS_SCOPED_SYNTHETIC
+error: NONE
+live_capture: NOT_IMPLEMENTED
+docker_commands: NO
+database_writes: NO
+f_drive_access: NO
+baseline_approved: NO
+historical_config_hash_match: NOT_TESTED
+v1_release: NO_GO
+run_id: 20261201_224208_80221a3f
+python: 3.13.15
+scope: WINDOWS_SYNTHETIC
+source_sha256: {"collector.py": "0c3384ae123bdc21852d1c4995a300b6482a3cf1b07dd3b53fb0687eb8a41539", "offline_tests.py": "42ecc216fb6bc69a641fd176a4c6471c7c23ec874cf30741ffdf3233715d65aa", "run_offline.py": "404e77b6de94bdf394659420797a38e839df360cafbca063e10a54d2227f24e1", "network_validator.py": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a"}
+LL_PRECHECK: PASS_SCOPED
+BASELINE_PRECHECK: PASS_SYNTHETIC_ONLY
+LL_ERROR_RECORD: NO_NEW_ERROR
+BASELINE_UPDATE: NO_CHANGE
+LL_RETEST: PASS_SCOPED_SYNTHETIC
+reviewed_main: f4ae42c3fa0301bc20d1a926dd95c41743707bb9
+registry_version: 1.50
+lessons_version: 3.24
+standard: 1.6
+historical_report_hash: PASS
+historical_report_shape: {"TEST": "str", "STATUS": "str", "CONTAINERS": "list[14] keys=['configured_ports', 'id', 'image', 'listed_state', 'mount_types', 'mysql_tmpfs', 'name', 'network_count', 'runtime_ports', 'state']", "IMAGES": "list[3] keys=['available', 'id']", "FIELD_ERRORS": "list[0] keys=[]", "IMPLEMENTATION_AUTHORIZED": "bool", "PREVIOUS_REPORT_PIN": "str", "CONTAINER_IDENTITY": "str", "FIELDS_CHECKED": "int", "FIELD_ERROR_COUNT": "int", "LOCAL_IMAGE_COUNT": "int", "MYSQL_IMAGE_AVAILABLE": "bool", "HISTORICAL_API_IMAGE_FOUND": "bool", "HISTORICAL_PROXY_IMAGE_FOUND": "bool", "ORIGINAL_RESOURCE_INVENTORY": "str", "ELAPSED_SECONDS": "float", "DOCKER_CHANGES": "str", "DOCKER_EXEC": "str", "DATABASE_QUERIES": "str", "DB_WRITES": "str", "CREDENTIALS_PRINTED": "str", "IMAGES_PULLED": "int", "RELEASE_GATE": "str"}
+child_exit_code: 0
+tests: 30
+passed: 30
+errors: 0
+failures: 0
+skipped: 0
+inner_report_sha256: 74e428a5c4857fbbd1bbebcd81b541bcddf9f39eb64482b2a7ff495b8e8b5b6d
+sources_unchanged: True
+Report path: E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\CJ_DOCKER_COLLECTOR_PREP_20261201_224208_80221a3f\FINAL_RESULTS.json
+Report SHA256: ed70a6b75a8137f1b3d9bf86230daeb1d3814f80dd081c2d29895dc2f1318652
+==================================

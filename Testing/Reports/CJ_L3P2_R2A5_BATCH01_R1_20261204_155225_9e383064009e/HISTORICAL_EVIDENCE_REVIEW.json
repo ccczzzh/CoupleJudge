@@ -1,0 +1,800 @@
+{
+  "run_id": "CJ_L3P2_R2A5_BATCH01_R1_20261204_155225_9e383064009e",
+  "governance_main": "ec0504a0ee6895cc3e6d6d5d140dbcc14eeb2ee8",
+  "original_technical_main": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+  "historical_report_count": 2,
+  "evidence": [
+    {
+      "key": "R1_1_INSPECT_FIELDS_REPORT",
+      "registered_path": "Testing/Reports/RECOVERY_R1_1_INSPECT_FIELDS_20261128_205012_a8b75ff2.json",
+      "expected_sha256": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+      "registered_size": null,
+      "previously_reviewed_size": 9322,
+      "observed_size": 9322,
+      "observed_sha256": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+      "status": "HASH_MATCH_STRICT_JSON_REDACTED_PROJECTION",
+      "projection": {
+        "visited_json_nodes": 207,
+        "projected_rows": 94,
+        "rows": [
+          {
+            "locator": "$/status",
+            "field": "status",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Array",
+            "observation": "ARRAY_LENGTH_ONLY",
+            "value": 14
+          },
+          {
+            "locator": "$/containers/0",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/1",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/2",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/3",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/4",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/5",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/6",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/7",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/8",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/9",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/10",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/11",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/12",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/13",
+            "field": "containers",
+            "role_context": "UNBOUND",
+            "json_type": "Object",
+            "observation": "OBJECT_PRESENT",
+            "value": null
+          },
+          {
+            "locator": "$/containers/0/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/0/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/0/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/0/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/0/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "False",
+            "observation": "TYPED_BOOLEAN",
+            "value": false
+          },
+          {
+            "locator": "$/containers/1/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/1/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/1/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/1/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/1/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "False",
+            "observation": "TYPED_BOOLEAN",
+            "value": false
+          },
+          {
+            "locator": "$/containers/2/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/2/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/2/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/2/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/2/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "False",
+            "observation": "TYPED_BOOLEAN",
+            "value": false
+          },
+          {
+            "locator": "$/containers/3/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/3/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/3/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/3/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/3/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "False",
+            "observation": "TYPED_BOOLEAN",
+            "value": false
+          },
+          {
+            "locator": "$/containers/4/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/4/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/4/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/4/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/4/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "True",
+            "observation": "TYPED_BOOLEAN",
+            "value": true
+          },
+          {
+            "locator": "$/containers/5/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/5/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/5/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/5/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/5/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "False",
+            "observation": "TYPED_BOOLEAN",
+            "value": false
+          },
+          {
+            "locator": "$/containers/6/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/6/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/6/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/6/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/6/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "False",
+            "observation": "TYPED_BOOLEAN",
+            "value": false
+          },
+          {
+            "locator": "$/containers/7/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/7/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/7/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/7/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/7/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "False",
+            "observation": "TYPED_BOOLEAN",
+            "value": false
+          },
+          {
+            "locator": "$/containers/8/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/8/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/8/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/8/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/8/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "False",
+            "observation": "TYPED_BOOLEAN",
+            "value": false
+          },
+          {
+            "locator": "$/containers/9/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/9/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/9/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/9/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/9/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "True",
+            "observation": "TYPED_BOOLEAN",
+            "value": true
+          },
+          {
+            "locator": "$/containers/10/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/10/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/10/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/10/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/10/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "False",
+            "observation": "TYPED_BOOLEAN",
+            "value": false
+          },
+          {
+            "locator": "$/containers/11/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/11/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/11/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/11/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/11/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "False",
+            "observation": "TYPED_BOOLEAN",
+            "value": false
+          },
+          {
+            "locator": "$/containers/12/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/12/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/12/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/12/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/12/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "False",
+            "observation": "TYPED_BOOLEAN",
+            "value": false
+          },
+          {
+            "locator": "$/containers/13/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/13/name",
+            "field": "name",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/13/image",
+            "field": "image",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/13/state",
+            "field": "state",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/13/mysqltmpfs",
+            "field": "mysqltmpfs",
+            "role_context": "UNBOUND",
+            "json_type": "True",
+            "observation": "TYPED_BOOLEAN",
+            "value": true
+          },
+          {
+            "locator": "$/property_3/0/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/property_3/1/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/property_3/2/id",
+            "field": "id",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/1/property_7/0/hostport",
+            "field": "hostport",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/1/property_8/0/hostport",
+            "field": "hostport",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/6/property_7/0/hostport",
+            "field": "hostport",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          },
+          {
+            "locator": "$/containers/7/property_7/0/hostport",
+            "field": "hostport",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "EMPTY_STRING",
+            "value": null
+          },
+          {
+            "locator": "$/containers/11/property_7/0/hostport",
+            "field": "hostport",
+            "role_context": "UNBOUND",
+            "json_type": "String",
+            "observation": "PRESENT_REDACTED",
+            "value": null
+          }
+        ],
+        "complete_historical_schema_verified": false,
+        "semantic_acceptance": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "error": null,
+      "historical_equivalence": "NOT_ESTABLISHED",
+      "semantic_disposition": "UNKNOWN_HISTORICAL_PENDING_REVIEW"
+    },
+    {
+      "key": "R1_D4_REPORT",
+      "registered_path": "Testing/Reports/RECOVERY_R1_2_D4_20261128_213908_44bf1186.json",
+      "expected_sha256": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+      "registered_size": null,
+      "previously_reviewed_size": null,
+      "observed_size": 8409,
+      "observed_sha256": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+      "status": "BLOCKED",
+      "projection": null,
+      "error": "MethodInvocationException"
+    }
+  ],
+  "other_14_accessed": false,
+  "historical_semantics_newly_accepted": 0,
+  "historical_unknowns_retained": true,
+  "full_configuration_established": false,
+  "historical_equivalence_established": false,
+  "operational_baseline_approved": false,
+  "release_gate": "V1_NO_GO"
+}

@@ -1,0 +1,38 @@
+===== B4 UNIFIED U12A FINAL REPORT =====
+CURRENT_BRANCH: "checkpoint/parser-runtime-20261127"
+CURRENT_HEAD: "e8683e824d352e35c72aa5e4f2deb51b4ace0509"
+EXPECTED_CHECKPOINT_MATCH: true
+LOCAL_MAIN: "48831852e3b9c7e29384fa10092e366910ae5317"
+LOCAL_ORIGIN_MAIN: "48831852e3b9c7e29384fa10092e366910ae5317"
+REMOTE_MAIN_PREVIOUSLY_VERIFIED: "1dc533f86e8a5fd5a0bb6ab7ef500b8ad3227e77"
+REMOTE_TRACKING_REF_MATCH: false
+TRACKED_WORKTREE_CLEAN: true
+TRACKED_STATUS: []
+UNTRACKED_STATUS: ["?? Development/", "?? Testing/"]
+CHECKPOINT_CHANGED_PATHS: ["frontend/config/index.ts", "frontend/scripts/build-weapp-isolated.cjs", "frontend/src/pages/decision-recommendation/index.tsx", "frontend/tests/test_build_environment.cjs", "frontend/tests/test_saved_random_display.cjs"]
+CANDIDATE_SOURCE_FILES: 139
+SOURCE_INTEGRITY_PASS: true
+SOURCE_ERRORS: []
+UNSAFE_CANDIDATE_PATHS: []
+IDENTICAL_FILES: 70
+FILES_TO_UPDATE: 35
+FILES_TO_ADD: 34
+UPDATE_PATHS: ["backend/app/api/auth.py", "backend/app/api/couples.py", "backend/app/api/decision_constraints.py", "backend/app/api/decision_invitations.py", "backend/app/api/decisions.py", "backend/app/api/love_bank.py", "backend/app/api/outcome_reviews.py", "backend/app/api/outcome_revisions.py", "backend/app/api/outcomes.py", "backend/app/api/recommendations.py", "backend/app/database.py", "backend/app/main.py", "backend/app/models/__init__.py", "backend/app/models/couple.py", "backend/app/services/couple_linking.py", "backend/app/services/outcome_reviews.py", "backend/migrations/env.py", "backend/migrations/versions/0001_initial_initial_six_table_schema.py", "backend/migrations/versions/0002_outcomes_add_final_choice_and_reporter.py", "backend/migrations/versions/0008_wechat_auth_sessions.py", "frontend/config/index.ts", "frontend/src/app.ts", "frontend/src/pages/couple-link/index.tsx", "frontend/src/pages/decision-outcome/index.tsx", "frontend/src/pages/decision-recommendation/index.tsx", "frontend/src/pages/decisions/index.tsx", "frontend/src/pages/index/index.tsx", "frontend/src/pages/love-bank/index.tsx", "frontend/src/pages/my-proposal/index.tsx", "frontend/src/pages/profile/index.tsx", "frontend/src/services/api-client.ts", "frontend/src/services/auth-session.ts", "frontend/src/services/decision-api.ts", "frontend/src/services/wechat-login.ts", "frontend/tsconfig.json"]
+ADDITION_PATHS: ["backend/Dockerfile.supervised-candidate", "backend/app/api/g01_unlink_candidate.py", "backend/app/models/couple_lifecycle_event.py", "backend/app/models/couple_operation_idempotency.py", "backend/app/models/couple_unlink_request.py", "backend/app/models/current_couple_membership.py", "backend/app/schemas/couple_unlink.py", "backend/app/services/couple_access.py", "backend/app/services/couple_business_write.py", "backend/app/services/couple_unlink.py", "backend/app/services/g01_account_invite_boundary_candidate.py", "backend/app/services/g01_business_write_safe_send_candidate.py", "backend/app/services/g01_couple_me_safe_send_candidate.py", "backend/app/services/g01_mysql_f02_stage_v1.py", "backend/app/services/g01_mysql_lock_v2.py", "backend/app/services/g01_mysql_read_scope_v1.py", "backend/app/services/g01_mysql_unlink_scope_stage_v1.py", "backend/app/services/g01_private_get_registry_candidate.py", "backend/app/services/g01_recent_auth.py", "backend/app/services/g01_relationship_headers_candidate.py", "backend/app/services/g01_send_supervisor_candidate.py", "backend/app/services/g01_terminal_dispatch_candidate.py", "backend/app/services/g01_terminal_replay_candidate.py", "backend/app/services/g01_unlink_boundary_candidate.py", "backend/app/supervised_entry.py", "backend/migrations/g01_mysql_implementation.py", "backend/migrations/g01_sqlite_implementation.py", "backend/migrations/versions/0009_g01_unlink_lifecycle.py", "frontend/src/components/privacy-page.tsx", "frontend/src/components/unlink-panel.tsx", "frontend/src/services/foreground-privacy.ts", "frontend/src/services/page-privacy.ts", "frontend/src/services/relationship-privacy.ts", "frontend/src/services/unlink-api.ts"]
+UNTRACKED_TARGET_COLLISIONS: []
+IGNORED_CANDIDATE_ADDITIONS: []
+DEPLOYMENT_NGINX_VERIFIED: true
+DEPLOYMENT_TARGET_MAPPING: "PENDING_REVIEW"
+U12A_INVENTORY_GATE: "PASS"
+BUSINESS_SOURCE_MODIFIED: "NO"
+GIT_BRANCH_CREATED: "NO"
+GIT_FETCH_EXECUTED: "NO"
+GIT_COMMIT_OR_PUSH: "NO"
+DATABASE_ACCESSED: "NO"
+CONTAINERS_MODIFIED: "NO"
+RELEASE_GATE: "V1_NO_GO"
+STATUS: "PASS"
+ELAPSED_SECONDS: 0.94
+EVIDENCE_PATH: "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U12A_20261127_160206_e02d5856"
+EXIT_CODE: 0
+===== END FINAL REPORT =====

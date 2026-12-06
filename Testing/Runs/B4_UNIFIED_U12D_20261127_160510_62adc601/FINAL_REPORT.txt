@@ -1,0 +1,21 @@
+===== B4 UNIFIED U12D FINAL REPORT =====
+EXPECTED_CHANGE_COUNT: 73
+WORKTREE_FILES_MATCHED: 143
+SOURCE_MISMATCHES: []
+TEXT_FILES_SCANNED: 134
+SENSITIVE_PATTERN_FINDINGS: []
+RUNTIME_SOURCE_EXTRAS: ["backend/app/__init__.py", "backend/app/services/decision_recommendations.py.bak-20261022-171435", "backend/app/services/decision_recommendations.py.bak-20261022-171819", "frontend/src/assets/CoupleJudge_50KB.png", "frontend/src/assets/Designer (6).png", "frontend/src/assets/Designer_6_40-50KB.png", "frontend/src/index.html", "frontend/src/pages/index/index.tsx.bak", "frontend/src/pages/index/index.tsx1.bak"]
+ERROR_TYPE: "RuntimeError"
+ERROR: "Additional runtime source files require review"
+GIT_STAGE_ATTEMPTED: false
+GIT_COMMIT_OR_PUSH: "NO"
+MAIN_MERGED: "NO"
+DATABASE_ACCESSED: "NO"
+CONTAINERS_MODIFIED: "NO"
+PRODUCTION_DEPLOYMENT: "NO"
+RELEASE_GATE: "V1_NO_GO"
+STATUS: "REVIEW_REQUIRED"
+ELAPSED_SECONDS: 0.64
+EVIDENCE_PATH: "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U12D_20261127_160510_62adc601"
+EXIT_CODE: 1
+===== END FINAL REPORT =====

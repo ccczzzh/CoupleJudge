@@ -1,0 +1,116 @@
+[
+  {
+    "name": "DependencyPowerShell",
+    "expected": "PASS",
+    "actual": "PASS",
+    "status": "PASS"
+  },
+  {
+    "name": "DependencyGit",
+    "expected": "PASS",
+    "actual": "PASS",
+    "status": "PASS"
+  },
+  {
+    "name": "DependencyWrongPath",
+    "expected": "PATH_MISMATCH",
+    "actual": "PATH_MISMATCH",
+    "status": "PASS"
+  },
+  {
+    "name": "DependencyWrongVersion",
+    "expected": "VERSION_MISMATCH",
+    "actual": "VERSION_MISMATCH",
+    "status": "PASS"
+  },
+  {
+    "name": "DependencyHashDrift",
+    "expected": "HASH_MISMATCH",
+    "actual": "HASH_MISMATCH",
+    "status": "PASS"
+  },
+  {
+    "name": "Good",
+    "expected": "PASS",
+    "actual": "PASS",
+    "status": "PASS"
+  },
+  {
+    "name": "NoReport",
+    "expected": "REPORT_MISSING",
+    "actual": "REPORT_MISSING",
+    "status": "PASS"
+  },
+  {
+    "name": "Nonzero",
+    "expected": "NONZERO_EXIT",
+    "actual": "NONZERO_EXIT",
+    "status": "PASS"
+  },
+  {
+    "name": "WrongRun",
+    "expected": "REPORT_ID_MISMATCH",
+    "actual": "REPORT_ID_MISMATCH",
+    "status": "PASS"
+  },
+  {
+    "name": "FalsePass",
+    "expected": "REPORT_STATUS_NOT_PASS",
+    "actual": "REPORT_STATUS_NOT_PASS",
+    "status": "PASS"
+  },
+  {
+    "name": "Stderr",
+    "expected": "STDERR_NOT_EMPTY",
+    "actual": "STDERR_NOT_EMPTY",
+    "status": "PASS"
+  },
+  {
+    "name": "DeliberateStartFailure",
+    "expected": "NOT_STARTED",
+    "actual": "NOT_STARTED",
+    "status": "PASS"
+  },
+  {
+    "name": "MissingStderr",
+    "expected": "STDERR_MISSING",
+    "actual": "STDERR_MISSING",
+    "status": "PASS"
+  },
+  {
+    "name": "StaleExitZero",
+    "expected": "NOT_STARTED",
+    "actual": "NOT_STARTED",
+    "status": "PASS"
+  },
+  {
+    "name": "FailureDiagnosticVerified",
+    "expected": "VERIFIED_FAILURE_DIAGNOSTIC",
+    "actual": "VERIFIED_FAILURE_DIAGNOSTIC",
+    "status": "PASS"
+  },
+  {
+    "name": "FailureRemainsRejected",
+    "expected": "NONZERO_EXIT",
+    "actual": "NONZERO_EXIT",
+    "status": "PASS"
+  },
+  {
+    "name": "FailureWrongRunRejected",
+    "expected": "REPORT_ID_MISMATCH",
+    "actual": "REPORT_ID_MISMATCH",
+    "status": "PASS"
+  },
+  {
+    "name": "FailureMissingReportRejected",
+    "expected": "REPORT_MISSING",
+    "actual": "REPORT_MISSING",
+    "status": "PASS"
+  },
+  {
+    "name": "FailureFalsePassRejected",
+    "expected": "REPORT_STATUS_NOT_BLOCKED",
+    "actual": "REPORT_STATUS_NOT_BLOCKED",
+    "status": "PASS"
+  }
+]

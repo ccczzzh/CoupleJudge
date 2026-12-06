@@ -1,0 +1,13 @@
+{
+  "executable": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\StartFailure\\absent_executable.exe",
+  "argv": [],
+  "started": false,
+  "exit_code": null,
+  "timed_out": false,
+  "error": "Exception calling \"Start\" with \"0\" argument(s): \"An error occurred trying to start process 'E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\StartFailure\\absent_executable.exe' with working directory 'E:\\Code\\Unity Hub\\Code\\CoupleJudge'. The system cannot find the file specified.\"",
+  "stdout_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\StartFailure\\PROCESS.stdout",
+  "stderr_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\StartFailure\\PROCESS.stderr",
+  "stdout_bytes": 0,
+  "stderr_bytes": 0,
+  "duration_ms": 0
+}

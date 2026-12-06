@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/SEED",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "update-index",
+    "--add",
+    "--cacheinfo",
+    "100644,437ebf6a4201958ca403e9bb9ae917124d459fa6,docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md"
+  ],
+  "step": "GOV_FIXTURE_INDEX",
+  "started_utc": "2026-12-04T10:35:27.826103+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB"
+}

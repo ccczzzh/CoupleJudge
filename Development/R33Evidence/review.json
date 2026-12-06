@@ -1,0 +1,91 @@
+{
+  "task": "B5.3 F06 / R3.3 isolated candidate",
+  "base": "52dbf83421ed1de4021e38ce3dceb5d05bcada81",
+  "head": "a03b84ad368ec8e412c9eee0a3798fdfd1daed33",
+  "branch": "ai/windows/b53-f06-r33",
+  "remoteReadback": [
+    {
+      "file": "GrantIssuer.cs",
+      "blob": "8326206a0320c77b4cf1cfdfd3e69a2898d09e71",
+      "sha256": "49D2749B2CA3C4A1F36B49B9836A51B4346F8237116748534A7936CAE1D3CECE"
+    },
+    {
+      "file": "GrantChannel.cs",
+      "blob": "3647adf41574b29b2b058728e2c0c27ce796b8e6",
+      "sha256": "3CD7A46940F1F060ACF1C4E7C026E301530EFF624665367214169959313B7F15"
+    },
+    {
+      "file": "Manifest.cs",
+      "blob": "622776103f76b677efcdb12feef314583c89b8c1",
+      "sha256": "75FCD686D500DB1450A21A0351946D00D3770E8E23A0CC7A1490703D53C43425"
+    },
+    {
+      "file": "ObservedRun.cs",
+      "blob": "a335af80b8c94b5892ade6669ef829dbd42b1aa8",
+      "sha256": "25B7D78381E42CB676F36D887584A081BF13184747D41F99EA766E6AA02FAD54"
+    },
+    {
+      "file": "WindowsGrantSession.cs",
+      "blob": "ee3874777c7fb7ade1a8f77221a216ef9ee1b0d4",
+      "sha256": "DF24B1A5DB900E337BDEA065CCB7B6FFB1A31BDF484A181D6DFBF481AA397AA0"
+    },
+    {
+      "file": "WindowsLaunchBoundary.cs",
+      "blob": "2b085e03990965d6593808b678dd57689cc57c31",
+      "sha256": "7DC992DA2C0F41C23DF9B7BE8D171F2C249127D030A253DDB755FDDB58CA7EAC"
+    },
+    {
+      "file": "SyntheticTests.cs",
+      "blob": "deee1fa2a323288f12d9f97e3e1f6c83ad17802a",
+      "sha256": "811785BC95B555CC6A739045A494A74B5D102C3202D89ADC43E8F23573306284"
+    },
+    {
+      "file": "Run-Synthetic.ps1",
+      "blob": "7887368926b0a5b300d16e1ae97ccc800865a967",
+      "sha256": "1BB3B2EA4345A8D7D44356374E0C7AABA5547CC915D902D188ADB89148E3565B"
+    }
+  ],
+  "patchSha256": "1ebd2919d7baaeba7a92098ff0e9435b5986503d287cb4d17498662a3b4e3bd2",
+  "finalReportSha256": "f6f81165ec6f57d99ce80ecfe0399cb0ac534026572f4b5b5013166391b3d8e7",
+  "command": "pwsh -NoProfile -NonInteractive -File Development/R33Candidate/Development/Review/B53_F06_R33/Run-Synthetic.ps1 -Evidence 'E:/Code/Unity Hub/Code/CoupleJudge/Development/R33Evidence/run03'",
+  "inputs": {
+    "handover": "2026-12-05 EOD, amended at 5fbfcf4431d14eaffc497ed886af7027295c341e",
+    "registry": "1.95 / 713 / acb6b2ad8f5a7e1c9d5b81c7b9559b3005219828",
+    "r32": "736bf0e596d92483593cd79ee99f501eb634c319",
+    "pr9": "2977e92f7347a1d2db8287fe201e29949f54d520",
+    "adgf": "e7efc78301d5c7e650b6dcfc952d86fdbeca2ebf"
+  },
+  "runs": [
+    {
+      "id": "run01",
+      "scope": "intermediate core only",
+      "passed": 18
+    },
+    {
+      "id": "run02",
+      "head": "bd4ba0c",
+      "exit": 1,
+      "executed": 0,
+      "error": "CS8647 disposable declaration directly in switch section",
+      "reportSha256": "47092B83EBAE18803C1894FEE65758FB9B6ABFDC52834F5E8FD10DDA6E5A5C05"
+    },
+    {
+      "id": "run03",
+      "head": "a03b84ad368ec8e412c9eee0a3798fdfd1daed33",
+      "passed": 18,
+      "exit": 0
+    }
+  ],
+  "reviewFocus": [
+    "Trust root is an out-of-process protected issuer bootstrap. Host must provide authentic owner SPKI, principal identities, exact retained process/Job handles, non-inheritable sole Job handle, protected persistent ledger, immutable measured manifest and exclusively bound async pipes. No deployment or ACL evidence.",
+    "Review child entry and trusted host callbacks. R3.2 scripts remain archived. This candidate supplies the gate and host interfaces. A real launcher passing those handles, sources and locked Observer report, and proof of the complete Windows call path remain outside synthetic coverage.",
+    "Check SID impersonation and generation, exact Job flags/lifetime, audited exclusive creation, clock and storage assumptions, whole-report origin and timeout cleanup. Synthetic testing compiled the native adapter without calling it.",
+    "Reconstructed tests from Handover §4 and review findings. Original numbered list unavailable. Historical R2 15 direct SQLite results inherited only. F06 FAIL; F05/F02/FULL_INTEGRATION BLOCKED; R1.2 PAUSED; V1 NO-GO."
+  ],
+  "deviations": [
+    "CJ-LL-051 recurrence: initial root rg --files --hidden discovery reached two historical directory boundaries and received access denied. Switched to named Git objects/paths. No ACL edits. Scoped event patch supplied separately.",
+    "No-checkout sparse index initially appeared as staged deletions. Populated from exact base with git read-tree -mu HEAD before editing. Final diff 8 additions, 0 deletions.",
+    "First push rejected for different Windows ownership; exact-path command-scoped safe.directory used for fixed commit push. No global Git config change.",
+    "Intermediate diff check reported trailing blank lines. Removed before final candidate; final git diff --check clean."
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "STATUS": "PASS",
+  "B5_SOURCE_WRITES": [
+    "backend/app/services/g01_account_invite_boundary_candidate.py",
+    "backend/app/services/g01_business_write_safe_send_candidate.py",
+    "backend/app/services/g01_couple_me_safe_send_candidate.py",
+    "backend/app/services/g01_unlink_boundary_candidate.py",
+    "frontend/src/pages/profile/index.tsx",
+    "frontend/src/services/api-client.ts"
+  ],
+  "SELF_TEST": {
+    "EXACT_ANCHOR": true,
+    "EOL": true,
+    "MISSING_ANCHOR": true,
+    "DUPLICATE_ANCHOR": true,
+    "HINT_MATCH": true,
+    "HINT_MISMATCH": true,
+    "HINT_DUPLICATE": true,
+    "HINT_LEGACY": true
+  },
+  "MOCK_SELF_TEST": {
+    "MOCK_ACTOR": true,
+    "MOCK_UNAUTHORIZED": true,
+    "MOCK_UNBOUND": true,
+    "EXTERNAL_ORIGIN_REJECTED": true,
+    "MOCK_EXPECTED_ACTOR_MISMATCH": true
+  },
+  "BACKEND_ISOLATED_CHECKS": {
+    "MATCH": true,
+    "LEGACY_ABSENT": true,
+    "MISMATCH": true,
+    "DUPLICATE": true,
+    "EMPTY": true,
+    "MALFORMED": true,
+    "INVALID_ACTOR": true,
+    "CASE_INSENSITIVE_HEADER": true,
+    "DUPLICATE_HEADER": true,
+    "g01_couple_me_safe_send_candidate_WRONG": true,
+    "g01_couple_me_safe_send_candidate_DUP": true,
+    "g01_couple_me_safe_send_candidate_EMPTY": true,
+    "g01_couple_me_safe_send_candidate_MATCH": true,
+    "g01_couple_me_safe_send_candidate_LEGACY": true,
+    "g01_couple_me_safe_send_candidate_DISPATCH_PROPAGATES": true,
+    "g01_business_write_safe_send_candidate_WRONG": true,
+    "g01_business_write_safe_send_candidate_DUP": true,
+    "g01_business_write_safe_send_candidate_EMPTY": true,
+    "g01_business_write_safe_send_candidate_MATCH": true,
+    "g01_business_write_safe_send_candidate_LEGACY": true,
+    "g01_business_write_safe_send_candidate_DISPATCH_PROPAGATES": true,
+    "g01_account_invite_boundary_candidate_WRONG": true,
+    "g01_account_invite_boundary_candidate_DUP": true,
+    "g01_account_invite_boundary_candidate_EMPTY": true,
+    "g01_account_invite_boundary_candidate_MATCH": true,
+    "g01_account_invite_boundary_candidate_LEGACY": true,
+    "g01_account_invite_boundary_candidate_DISPATCH_PROPAGATES": true,
+    "g01_unlink_boundary_candidate_WRONG": true,
+    "g01_unlink_boundary_candidate_DUP": true,
+    "g01_unlink_boundary_candidate_EMPTY": true,
+    "g01_unlink_boundary_candidate_MATCH": true,
+    "g01_unlink_boundary_candidate_LEGACY": true,
+    "g01_unlink_boundary_candidate_DISPATCH_PROPAGATES": true
+  },
+  "FRONTEND_MOCK": {
+    "checks": {
+      "A_CREATOR": true,
+      "B_CREATOR": true,
+      "A_FLAGS": true,
+      "B_FLAGS": true,
+      "MISMATCH_PROBE_REJECTED": true,
+      "MISMATCH_SESSION_CLEARED": true,
+      "MISMATCH_CREATE_REJECTED": true,
+      "MISMATCH_NO_WRITE": true,
+      "MISMATCH_HEADER_SENT": true,
+      "SAME_BEARER_SAME_FLAGS": true,
+      "LATE_OLD_ACCOUNT_REJECTED": true,
+      "UNBOUND_PRIVATE_LIST_BLOCKED": true,
+      "UNBOUND_NO_DECISION_GET": true,
+      "PAUSED_RECOGNIZED": true,
+      "PAUSED_PRIVATE_LIST_BLOCKED": true,
+      "UNAUTHORIZED_REJECTED": true,
+      "UNAUTHORIZED_SESSION_CLEARED": true,
+      "ALL_REQUESTS_EXPECTED_ACTOR": true
+    },
+    "observations": {
+      "storage_bearer_mismatch": "REJECTED_BEFORE_BUSINESS_WRITE",
+      "sequential_unbound_requests": [
+        "ME",
+        "PENDING",
+        "ME",
+        "PENDING"
+      ],
+      "parallel_unbound_requests": [
+        "ME",
+        "PENDING"
+      ]
+    },
+    "scope": "ACTUAL_FRONTEND_MODULES_MOCK_TRANSPORT_AND_MOCK_SERVER_NOT_REAL_WECHAT_OR_DB"
+  },
+  "PROFILE_TRANSPILE": "PASS",
+  "PATCH_SHA256": {
+    "backend/app/services/g01_account_invite_boundary_candidate.py": {
+      "before": "32e37c8991e1cb5e73995990fb98198163e8030403d4fde5013b9b3b5518dc95",
+      "after": "d5507fccc3819496ec4edb53418dbeb4cc7f886e6e23be45ceb3640f42907f4a"
+    },
+    "backend/app/services/g01_business_write_safe_send_candidate.py": {
+      "before": "b6a5b7961c20cd60f47b1eea4b890bca6e58d9f87461b6f1e99dcb7a072bdc67",
+      "after": "722d0e3668caed7838e918a1dab47225f77d99bc85430fa738347b47376e2c04"
+    },
+    "backend/app/services/g01_couple_me_safe_send_candidate.py": {
+      "before": "430f06f3d3dc76eed5c158e29e5db7a2b2eac372acf22cbc11bda5b20d27ab29",
+      "after": "4b00a260f161e4213adc9b2d57be6a8f5818d0993564c9922fbff0624d291dca"
+    },
+    "backend/app/services/g01_unlink_boundary_candidate.py": {
+      "before": "bcd0a597d43d7eadaab71d53f382a5d3171521df825ea51ad064922442c1347d",
+      "after": "5a940040470c1bf222173dfb17100e847e6323525ff1f3569f8082db58bfa3a2"
+    },
+    "frontend/src/pages/profile/index.tsx": {
+      "before": "1003c4950997304852a9aed16a5f18190ccc62e5718654c251028077dd5ea020",
+      "after": "59e9e22c7c3b14e46794fcd894c01ef59a36e180f84db39c88d26a614ebfdf87"
+    },
+    "frontend/src/services/api-client.ts": {
+      "before": "c12c01f549a13f4f348cb7ce2ab7dbf91bb6d27be1186b545d8d71ccec8f04a9",
+      "after": "c1f24cb831906a0d75944caa0b062ce6d1a50f7610a5c50ebc39b9cc634cc633"
+    }
+  },
+  "B5_2B_GATE": "PASS",
+  "BUG001": "OPEN_PENDING_REAL_STACK_AND_DEVICE_ACCEPTANCE",
+  "ORIGINAL_INCIDENT_ROOT_CAUSE": "UNPROVEN",
+  "OBS001": "OPEN",
+  "COMPATIBILITY": "LEGACY_MISSING_HINT_ACCEPTED; B5_CLIENT_SENDS_HINT",
+  "NEXT": "B5.2C unbound request review",
+  "REAL_WECHAT_LOGIN": "NO",
+  "DATABASE_ACCESSED": "NO",
+  "CONTAINERS_MODIFIED": "NO",
+  "GIT_STAGE_COMMIT_PUSH": "NO",
+  "PRODUCTION_DEPLOYMENT": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "ELAPSED_SECONDS": 2.61,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2B_20261127_173047_bec304e8",
+  "EXIT_CODE": 0
+}

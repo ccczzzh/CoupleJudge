@@ -1,0 +1,13 @@
+{
+  "fingerprint": "bb1132b5da355b6ab029c62512c159345b43347f126fd091f33b5e052d088165",
+  "frozen_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2D4_20261127_174650_a21ea649\\frozen_weapp",
+  "https_configured": false,
+  "payload_files": 56,
+  "planned_https_origin": "https://zhengismworkpc.tail8cb30a.ts.net:8444",
+  "planned_https_port": 8444,
+  "protocol_run": "B5_2D3_20261127_174353_6887baa4",
+  "release_gate": "V1_NO_GO",
+  "source_manifest_sha256": "8c0b8482ee670f745c0bda3000db3089c6429e61f6240170869f7716ec9b751b",
+  "stack_run": "B5_2D2_20261127_173947_7f6493c9",
+  "status": "PASS"
+}

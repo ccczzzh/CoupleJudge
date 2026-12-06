@@ -1,0 +1,352 @@
+{
+  "recorded_on": "2026-11-27 Europe/London",
+  "recorded_at_utc": "2026-11-27T10:39:56.704707+00:00",
+  "provenance": "POST_ACCEPTANCE_BACKFILL / 验收后补录",
+  "historical_device_build_identity": "UNVERIFIED",
+  "notice": "Current hashes do not prove bytes used during historical phone acceptance.",
+  "build_path": "frontend/dist/runtime-fix-zg69xV",
+  "files": [
+    {
+      "path": "app.js",
+      "bytes": 100636,
+      "sha256": "e70cc58ab18db7c52bb94f2887fb4072fd704e6967da7f5093e9380e3b36ff2f",
+      "mtime_utc": "2026-11-26T21:17:52.554950+00:00"
+    },
+    {
+      "path": "app.js.LICENSE.txt",
+      "bytes": 749,
+      "sha256": "08604636b38ae83699d7a95fc32255f871cbee504511ee89fdef4f98cdfcc356",
+      "mtime_utc": "2026-11-26T21:17:52.566164+00:00"
+    },
+    {
+      "path": "app.json",
+      "bytes": 1101,
+      "sha256": "0daa4099279cc5f055499484b5da5e8e871657476bde7950cfbcfd40c31e9bf2",
+      "mtime_utc": "2026-11-26T21:17:52.560736+00:00"
+    },
+    {
+      "path": "app.wxss",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime_utc": "2026-11-26T21:17:52.554950+00:00"
+    },
+    {
+      "path": "assets/couplejudge-logo.png",
+      "bytes": 29529,
+      "sha256": "84466f19d1b8eb6e06a6483919716bf685450aa3673b63e37c8db95b3976f2f6",
+      "mtime_utc": "2026-11-26T21:17:52.560736+00:00"
+    },
+    {
+      "path": "assets/tabbar/decisions-off.png",
+      "bytes": 1645,
+      "sha256": "d62a4c238cce0e4633547e6992af864f2fb93dc97a9efa5a27dc1ab9db0e1718",
+      "mtime_utc": "2026-11-26T21:17:52.565158+00:00"
+    },
+    {
+      "path": "assets/tabbar/decisions-on.png",
+      "bytes": 1651,
+      "sha256": "0e028bf5da492d798c40d2c0eba53efbc1daa7834d08a0e9a9b33b24c1a35c7d",
+      "mtime_utc": "2026-11-26T21:17:52.566164+00:00"
+    },
+    {
+      "path": "assets/tabbar/home-off.png",
+      "bytes": 1530,
+      "sha256": "4b1ff7a9ad9428f714d165010ef8a4966073892c8070e7cd20d051572c435ad1",
+      "mtime_utc": "2026-11-26T21:17:52.565158+00:00"
+    },
+    {
+      "path": "assets/tabbar/home-on.png",
+      "bytes": 1513,
+      "sha256": "aedadbce1f9b58ba11dc524057f9f4e4b3dc6380be5b11c1e31a526199ab2392",
+      "mtime_utc": "2026-11-26T21:17:52.565158+00:00"
+    },
+    {
+      "path": "assets/tabbar/love-bank-off.png",
+      "bytes": 2552,
+      "sha256": "f33ecceda4f3690aeb4579e0995be55b6599a46dcdebb8bdbea20137f6df7fd5",
+      "mtime_utc": "2026-11-26T21:17:52.566164+00:00"
+    },
+    {
+      "path": "assets/tabbar/love-bank-on.png",
+      "bytes": 2550,
+      "sha256": "1fa456d7a97a061320c1772d202a377584879540157bd309ed690a0bb942c0b3",
+      "mtime_utc": "2026-11-26T21:17:52.566164+00:00"
+    },
+    {
+      "path": "assets/tabbar/profile-off.png",
+      "bytes": 2226,
+      "sha256": "f39acab875c1397c473d7dea1589a07b947f139372e435cd2b9b284d5d2610e0",
+      "mtime_utc": "2026-11-26T21:17:52.566164+00:00"
+    },
+    {
+      "path": "assets/tabbar/profile-on.png",
+      "bytes": 2200,
+      "sha256": "a40613d899d7390a81a9d4db8a86d2fe8276c15203d35f619ab9da4a5c11f712",
+      "mtime_utc": "2026-11-26T21:17:52.566164+00:00"
+    },
+    {
+      "path": "base.wxml",
+      "bytes": 60434,
+      "sha256": "3b8cd0777d5d9a7417b9d7df104faafa8f02bb27554811db5c3b649e1523f1d0",
+      "mtime_utc": "2026-11-26T21:17:52.560736+00:00"
+    },
+    {
+      "path": "common.js",
+      "bytes": 7477,
+      "sha256": "e01beb2f83230ead4c16a5fe6dbd6119c6c099471b6452438defa41dc3c92674",
+      "mtime_utc": "2026-11-26T21:17:52.560736+00:00"
+    },
+    {
+      "path": "comp.js",
+      "bytes": 171,
+      "sha256": "edafc4d52d379c16305c4268ab6411b43aa3735ded63a4dc89044b2b2dc2fa20",
+      "mtime_utc": "2026-11-26T21:17:52.554950+00:00"
+    },
+    {
+      "path": "comp.json",
+      "bytes": 86,
+      "sha256": "0ffa23661c3005b00e0167f3eb2b2cac516bd754223e8b0fa4d51e68e66d7dc0",
+      "mtime_utc": "2026-11-26T21:17:52.560736+00:00"
+    },
+    {
+      "path": "comp.wxml",
+      "bytes": 140,
+      "sha256": "904495b6e07f81d74f23d713c7f42a7450189f56879e329e5353e18d08201165",
+      "mtime_utc": "2026-11-26T21:17:52.560736+00:00"
+    },
+    {
+      "path": "pages/couple-link/index.js",
+      "bytes": 4947,
+      "sha256": "1baf2649227f5e3f3cc464935178a73515ba0d53c95a82e8fd6ffca38619106b",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/couple-link/index.json",
+      "bytes": 41,
+      "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229",
+      "mtime_utc": "2026-11-26T21:17:52.563647+00:00"
+    },
+    {
+      "path": "pages/couple-link/index.wxml",
+      "bytes": 80,
+      "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6",
+      "mtime_utc": "2026-11-26T21:17:52.563647+00:00"
+    },
+    {
+      "path": "pages/couple-link/index.wxss",
+      "bytes": 1740,
+      "sha256": "d33d159225ad77847b6995f5e96a55931a4e2ba523571d244e7d91c68b114583",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/decision-invite/index.js",
+      "bytes": 2637,
+      "sha256": "f6b1008a3ef1147cb03cdb26b717896f55e5b37de48716861343c2ada8d82d19",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/decision-invite/index.json",
+      "bytes": 41,
+      "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229",
+      "mtime_utc": "2026-11-26T21:17:52.563647+00:00"
+    },
+    {
+      "path": "pages/decision-invite/index.wxml",
+      "bytes": 80,
+      "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6",
+      "mtime_utc": "2026-11-26T21:17:52.563647+00:00"
+    },
+    {
+      "path": "pages/decision-invite/index.wxss",
+      "bytes": 1562,
+      "sha256": "b010a44b832dc6a4ca54e012a2889200b7e056c014cc8add96aeb753fb5bf93d",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/decision-outcome/index.js",
+      "bytes": 28428,
+      "sha256": "b459f05878deebc53abaccd2e0b8945bcd903ef06ae686886535bbdc04bdc1a9",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/decision-outcome/index.json",
+      "bytes": 41,
+      "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229",
+      "mtime_utc": "2026-11-26T21:17:52.565158+00:00"
+    },
+    {
+      "path": "pages/decision-outcome/index.wxml",
+      "bytes": 80,
+      "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6",
+      "mtime_utc": "2026-11-26T21:17:52.565158+00:00"
+    },
+    {
+      "path": "pages/decision-recommendation/index.js",
+      "bytes": 11775,
+      "sha256": "5fc9d1bad834f146514c21d6d329056f03cb405747b514a4df73e96c0e57e53a",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/decision-recommendation/index.json",
+      "bytes": 41,
+      "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229",
+      "mtime_utc": "2026-11-26T21:17:52.564653+00:00"
+    },
+    {
+      "path": "pages/decision-recommendation/index.wxml",
+      "bytes": 80,
+      "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6",
+      "mtime_utc": "2026-11-26T21:17:52.564653+00:00"
+    },
+    {
+      "path": "pages/decisions/index.js",
+      "bytes": 17356,
+      "sha256": "f306311d00d43f6d612d622804bcf7ba89d5dbc0bb023540dc44988dc434ab4d",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/decisions/index.json",
+      "bytes": 41,
+      "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229",
+      "mtime_utc": "2026-11-26T21:17:52.560736+00:00"
+    },
+    {
+      "path": "pages/decisions/index.wxml",
+      "bytes": 80,
+      "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6",
+      "mtime_utc": "2026-11-26T21:17:52.562142+00:00"
+    },
+    {
+      "path": "pages/decisions/index.wxss",
+      "bytes": 1552,
+      "sha256": "baf8bfbc5daa5526d64c3317bc6437ebcae30fbd989621b0f802780b9886e96f",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/index/index.js",
+      "bytes": 4429,
+      "sha256": "90fcb3cf3cd4cc581854205fcdb02997ad481aa91c95c1325677fef7dabecc02",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/index/index.json",
+      "bytes": 75,
+      "sha256": "8693ee916316f8bf9d7ac1473328926d1dc722ad87d0c939fe7f72bb3d87a77b",
+      "mtime_utc": "2026-11-26T21:17:52.560736+00:00"
+    },
+    {
+      "path": "pages/index/index.wxml",
+      "bytes": 80,
+      "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6",
+      "mtime_utc": "2026-11-26T21:17:52.560736+00:00"
+    },
+    {
+      "path": "pages/index/index.wxss",
+      "bytes": 2445,
+      "sha256": "0b5acb011a45cac92c4c452884fc905583976f6df813e8eadb7cb85abca63555",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/love-bank/index.js",
+      "bytes": 7632,
+      "sha256": "dcd597cc9cb8f53bbc0cd23905665888244ae367267c8a17d7e197b47199dfaa",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/love-bank/index.json",
+      "bytes": 41,
+      "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229",
+      "mtime_utc": "2026-11-26T21:17:52.562142+00:00"
+    },
+    {
+      "path": "pages/love-bank/index.wxml",
+      "bytes": 80,
+      "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6",
+      "mtime_utc": "2026-11-26T21:17:52.560736+00:00"
+    },
+    {
+      "path": "pages/my-proposal/index.js",
+      "bytes": 19866,
+      "sha256": "c5d1b284962c2684aad15e7e93c0d7cffb80be8b863e76b9dfc88c4eb96df3ac",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/my-proposal/index.json",
+      "bytes": 41,
+      "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229",
+      "mtime_utc": "2026-11-26T21:17:52.564653+00:00"
+    },
+    {
+      "path": "pages/my-proposal/index.wxml",
+      "bytes": 80,
+      "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6",
+      "mtime_utc": "2026-11-26T21:17:52.563647+00:00"
+    },
+    {
+      "path": "pages/my-proposal/index.wxss",
+      "bytes": 2103,
+      "sha256": "86ce81f19790cd06a8202511f0cc2340dece96f7f1f94c319d16ca98038e1e3c",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/profile/index.js",
+      "bytes": 9339,
+      "sha256": "6468f2e48151a0d140a488072deed6af3546d7815970ab081a30ed0efefe0288",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "pages/profile/index.json",
+      "bytes": 41,
+      "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229",
+      "mtime_utc": "2026-11-26T21:17:52.563647+00:00"
+    },
+    {
+      "path": "pages/profile/index.wxml",
+      "bytes": 80,
+      "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6",
+      "mtime_utc": "2026-11-26T21:17:52.563647+00:00"
+    },
+    {
+      "path": "project.config.json",
+      "bytes": 937,
+      "sha256": "99e1ffd1db983bc2c4c16bbff11adec90323010cc27fea5d70446201274f3f33",
+      "mtime_utc": "2026-11-26T21:22:59.058746+00:00"
+    },
+    {
+      "path": "project.private.config.json",
+      "bytes": 598,
+      "sha256": "7be021c8af843d7f18ec3bfaa49c32741ab22da4696bea389f3def3b505d989b",
+      "mtime_utc": "2026-11-26T21:31:30.844876+00:00"
+    },
+    {
+      "path": "runtime.js",
+      "bytes": 2209,
+      "sha256": "aa601044cbc475753d3578d178160bdf0ec7a0c9b4fd41701e706c7eece04bcd",
+      "mtime_utc": "2026-11-26T21:17:52.558612+00:00"
+    },
+    {
+      "path": "taro.js",
+      "bytes": 121231,
+      "sha256": "b76bc16556791b76c3b0884d5804b56a87c0ca8f2d3ced563216ab1e95465d2d",
+      "mtime_utc": "2026-11-26T21:17:52.560736+00:00"
+    },
+    {
+      "path": "utils.wxs",
+      "bytes": 997,
+      "sha256": "e4ebe8c13a8ed5d58ae32d378f1f1947d51d796a620987d43bfc438631372728",
+      "mtime_utc": "2026-11-26T21:17:52.560736+00:00"
+    },
+    {
+      "path": "vendors.js",
+      "bytes": 8072,
+      "sha256": "0f8fdc6d80ecc82b7549ef9ddf55adacc4b5e16dad6b4d724464df031d57fe62",
+      "mtime_utc": "2026-11-26T21:17:52.560736+00:00"
+    },
+    {
+      "path": "vendors.js.LICENSE.txt",
+      "bytes": 487,
+      "sha256": "1dc70341290d5c46488b2bce5407ef6e9ebf84330200e6bea9628d8ce93e7a9a",
+      "mtime_utc": "2026-11-26T21:17:52.566164+00:00"
+    }
+  ]
+}

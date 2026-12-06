@@ -1,0 +1,14 @@
+{
+  "STRUCTURED_RANDOM": {
+    "expected": 8,
+    "passed": 8,
+    "success": true
+  },
+  "RECOMMENDATION_SAFETY": {
+    "expected": 23,
+    "passed": 23,
+    "success": true
+  },
+  "blocked_connection_attempts": 0,
+  "candidate_imports_verified": true
+}

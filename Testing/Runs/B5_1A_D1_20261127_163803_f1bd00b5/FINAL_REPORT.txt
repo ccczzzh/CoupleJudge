@@ -1,0 +1,17 @@
+===== B5.1A D1 FINAL REPORT =====
+STATUS: "PASS"
+FAILED_CHECKS: ["candidate.status"]
+SELF_TEST_FIXTURES: 10
+ORIGINAL: {"head": "e8683e824d352e35c72aa5e4f2deb51b4ace0509", "branch": "checkpoint/parser-runtime-20261127", "local_main": "48831852e3b9c7e29384fa10092e366910ae5317", "checks": {"head": true, "branch": true, "local_main": true, "status": true}, "tracked_staged_count": 0, "tracked_staged_paths": [], "tracked_unstaged_count": 0, "tracked_unstaged_paths": [], "untracked_checked": false, "untracked_count": null, "untracked_paths": [], "status_preview": []}
+CANDIDATE: {"head": "2629a28217bb3ff14bc64809ac3908a7afe1f718", "branch": "candidate/b4-unified-20261127_160345_21bc8688", "tree": "ad2f9fe61d89509f634a4db9a0be6246c216bf34", "checks": {"head": true, "branch": true, "tree": true, "status": false}, "tracked_staged_count": 0, "tracked_staged_paths": [], "tracked_unstaged_count": 0, "tracked_unstaged_paths": [], "untracked_checked": true, "untracked_count": 0, "untracked_paths": [], "status_preview": ["M backend/.dockerignore", " M backend/Dockerfile", " M backend/alembic.ini", " M backend/app/dependencies.py", " M backend/app/models/auth_session.py", " M backend/app/models/compromise_record.py", " M backend/app/models/couple_invite.py", " M backend/app/models/decision.py", " M backend/app/models/decision_constraints.py", " M backend/app/models/notification.py", " M backend/app/models/outcome_review.py", " M backend/app/models/outcome_review_archive.py", " M backend/app/models/outcome_revision.py", " M backend/app/models/user.py", " M backend/app/schemas/auth.py", " M backend/app/schemas/couples.py", " M backend/app/schemas/decision_constraints.py", " M backend/app/schemas/decisions.py", " M backend/app/schemas/love_bank.py", " M backend/app/schemas/outcome_revisions.py", " M backend/app/schemas/outcomes.py", " M backend/app/schemas/recommendations.py", " M backend/app/services/decision_constraints.py", " M backend/app/services/decision_outcomes.py", " M backend/app/services/decision_proposals.py", " M backend/app/services/decision_recommendations.py", " M backend/app/services/decision_recommendations_v2.py", " M backend/app/services/keyword_weighted_random.py", " M backend/app/services/love_bank.py", " M backend/app/services/wechat_auth.py"]}
+BASELINE_GATE: "REVIEW_REQUIRED"
+GIT_STAGE_COMMIT_PUSH: "NO"
+GIT_RESET_CLEAN: "NO"
+WORKTREE_CREATED: "NO"
+DATABASE_ACCESSED: "NO"
+CONTAINERS_MODIFIED: "NO"
+RELEASE_GATE: "V1_NO_GO"
+ELAPSED_SECONDS: 0.62
+EVIDENCE_PATH: "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_1A_D1_20261127_163803_f1bd00b5"
+EXIT_CODE: 0
+===== END FINAL REPORT =====

@@ -1,0 +1,15 @@
+diff --git a/docs/LESSONS_LEARNED.md b/docs/LESSONS_LEARNED.md
+--- a/docs/LESSONS_LEARNED.md
++++ b/docs/LESSONS_LEARNED.md
+@@ -1015,3 +1015,8 @@
++#### 2026-12-06 — CJ-LL-051 isolated candidate discovery recurrence (OPEN)
++
++Root-level rg --files --hidden reached the two historical CJ45 directory boundaries and returned access denied, exit 1. Subsequent inspection used named Git objects and reserved candidate/evidence paths. No permission changes. Original failures retained. LL_RETEST=NOT_EXECUTED.
++
++- Candidate fixture assembly at bd4ba0c failed CS8647 before running tests. run02/results.json preserved. Scoped switch-block correction a03b84a, final 18 reconstructed synthetic checks passed, no native validation.
+ 
+#### 2026-12-05 — CJ-LL-051 Windows R3.3 conflict precheck recurrence (OPEN)
+ 
+
+ 
+- At main `8dbebad14209726e1b14e654347539ed2fdeba5d`, filename discovery used `rg --files --hidden -g '!**/.git/**' | rg -i 'r3[._-]?3|claim_gate' | Select-Object -Last 70` from the project root. The two historical CJ45 test-directory boundaries returned access denied. The combined shell invocation returned 1. Filtering filenames downstream did not restrict traversal. Do not repeat discovery to reconstruct its reach.

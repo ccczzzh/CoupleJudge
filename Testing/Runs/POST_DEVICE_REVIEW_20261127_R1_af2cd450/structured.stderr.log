@@ -1,0 +1,13 @@
+test_a_feasible_does_not_force_select_a (test_structured_random_advice.StructuredRandomAdviceTests.test_a_feasible_does_not_force_select_a) ... ok
+test_b_feasible_can_draw_a (test_structured_random_advice.StructuredRandomAdviceTests.test_b_feasible_can_draw_a) ... ok
+test_both_feasible_still_draws (test_structured_random_advice.StructuredRandomAdviceTests.test_both_feasible_still_draws) ... ok
+test_identical_options_do_not_invent_winner (test_structured_random_advice.StructuredRandomAdviceTests.test_identical_options_do_not_invent_winner) ... ok
+test_mismatched_currency_is_still_validation_error (test_structured_random_advice.StructuredRandomAdviceTests.test_mismatched_currency_is_still_validation_error) ... ok
+test_missing_partner_row_is_still_validation_error (test_structured_random_advice.StructuredRandomAdviceTests.test_missing_partner_row_is_still_validation_error) ... ok
+test_neither_feasible_still_selects_b (test_structured_random_advice.StructuredRandomAdviceTests.test_neither_feasible_still_selects_b) ... ok
+test_safety_priority_never_draws (test_structured_random_advice.StructuredRandomAdviceTests.test_safety_priority_never_draws) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK

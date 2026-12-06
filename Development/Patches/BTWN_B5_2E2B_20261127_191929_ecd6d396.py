@@ -1,0 +1,278 @@
+"""B5.2E2B: read-only real login account projection, no credential exposure or writes."""
+import copy, hashlib, json, os, re, secrets, shutil, ssl, subprocess, sys, threading, time, traceback
+import http.client as http_client
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import urlsplit
+from uuid import uuid4
+D1='B5_2D1_20261127_173711_d3846b21'; D2='B5_2D2_20261127_173947_7f6493c9'; D3='B5_2D3_20261127_174353_6887baa4'; D4='B5_2D4_20261127_174650_a21ea649'; D5A='B5_2D5A_20261127_184925_5e86f93c'; B4='B4_UNIFIED_U9B3B_R2_20261127_134741_f5595212'
+MAN='8c0b8482ee670f745c0bda3000db3089c6429e61f6240170869f7716ec9b751b'; FP='bb1132b5da355b6ab029c62512c159345b43347f126fd091f33b5e052d088165'
+LABEL='btwn.b5.nonce'; PREFIX='btwn-b5-93c11eba6002-'; CUT='btwn.b5.d5b'; DB='btwn_b4_synthetic'; USER='btwn_b4_test'; PORT=7141
+IMG={'db':'sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b','api':'sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0','proxy':'sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3'}
+KEY_ID='COUPLEJUDGE_WECHAT_APP_ID'; KEY_SECRET='COUPLEJUDGE_WECHAT_APP_SECRET'; KEY_DB='COUPLEJUDGE_DATABASE_URL'
+MOUNTS=('/health','/api/v1/auth/wechat/login','/api/v1/auth/logout','/api/v1/couples','/api/v1/decisions')
+POLICY={'cache-control':'private, no-store, max-age=0','pragma':'no-cache','expires':'0','surrogate-control':'no-store','x-accel-buffering':'no'}
+APPROVAL='CONFIGURE B5 PRIVATE WECHAT ONLY'
+
+def need(v,msg):
+    if not v: raise RuntimeError(msg)
+
+def load(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+
+def save(p,x):
+    with p.open('x',encoding='utf-8') as f:json.dump(x,f,indent=2,sort_keys=True)
+
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+
+def fp(x):return hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+def manifest(root):
+    need(root.is_dir() and not reparse(root),'Bad snapshot root'); out={}
+    for p in root.rglob('*'):
+        need(not reparse(p),'Snapshot reparse point')
+        if p.is_file():out[p.relative_to(root).as_posix()]=sha(p)
+    return out
+
+def reparse(p):return p.is_symlink() or bool(getattr(p.lstat(),'st_file_attributes',0)&0x400)
+
+def envmap(d):
+    pairs=[x.split('=',1) for x in d['Config']['Env']];need(all(len(x)==2 for x in pairs) and len({x[0] for x in pairs})==len(pairs),'Ambiguous container environment');return dict(pairs)
+
+def credential_ok(e,appid):return bool(re.fullmatch(r'wx[0-9a-fA-F]{16}',appid or '') and e.get(KEY_ID)==appid and re.fullmatch(r'[0-9a-fA-F]{32}',e.get(KEY_SECRET,'')))
+
+def dsn_ok(s):
+    try:
+        u=urlsplit(s);return u.scheme=='mysql+pymysql' and u.username==USER and bool(re.fullmatch(r'[0-9a-f]{48}',u.password or '')) and u.hostname=='cj-test-db' and u.port==3306 and u.path=='/'+DB and u.query=='charset=utf8mb4' and not u.fragment
+    except ValueError:return False
+
+def safe_host(origin):
+    u=urlsplit(origin);need(u.scheme=='https' and u.hostname and re.fullmatch(r'[a-z0-9.-]+\.ts\.net',u.hostname) and u.netloc==u.hostname+':8444' and not(u.path or u.query or u.fragment),'Unexpected frozen HTTPS origin');return u.hostname
+
+def route_ok(s,host):
+    for port,local in [(8443,7140),(8444,7141)]:
+        if (s.get('TCP') or {}).get(str(port))!={'HTTPS':True}:return False
+        if (s.get('Web') or {}).get(f'{host}:{port}',{}).get('Handlers')!={p:{'Proxy':f'http://127.0.0.1:{local}'+p} for p in MOUNTS}:return False
+    return not any(bool(v) for k,v in (s.get('AllowFunnel') or {}).items() if k.endswith((':8443',':8444')))
+
+def ident(d,i,o):return d['Id']==i['id'] and d['Name']=='/'+i['name'] and d['Image']==i['image'] and d['Config']['Labels'].get(o['label'])==o['nonce']
+
+def state(d):return {'id':d['Id'],'started':d['State']['StartedAt'],'restart':d['RestartCount'],'running':d['State']['Running'],'networks':sorted(d['NetworkSettings']['Networks']),'ports':d['HostConfig'].get('PortBindings') or {}}
+
+def no_ports(d):return not (d['HostConfig'].get('PortBindings') or {}) and not any((d['NetworkSettings'].get('Ports') or {}).values())
+
+def fixed_proxy(d,port):
+    want={'8080/tcp':[{'HostIp':'127.0.0.1','HostPort':str(port)}]};return d['HostConfig'].get('PortBindings')==want and d['NetworkSettings'].get('Ports',{}).get('8080/tcp')==want['8080/tcp']
+
+def cached(h):return all([v for k,v in h if k.lower()==n]==[wanted] for n,wanted in POLICY.items())
+
+def health(a):
+    try:return a[0]==200 and cached(a[2]) and json.loads(a[1]).get('status')=='ok' and json.loads(a[1]).get('phase')=='B4.8B-supervised' and json.loads(a[1]).get('release_ready') is False
+    except (ValueError,AttributeError):return False
+
+def safe_env():
+    allow={'PATH','SYSTEMROOT','WINDIR','COMSPEC','PATHEXT','SYSTEMDRIVE','OS','USERPROFILE','APPDATA','LOCALAPPDATA','TEMP','TMP','HOME','PROGRAMFILES','PROGRAMFILES(X86)','PROGRAMDATA','PROCESSOR_ARCHITECTURE','NUMBER_OF_PROCESSORS'}
+    return {k:v for k,v in os.environ.items() if k.upper() in allow}
+
+def request_transport(host,remote,method,path,who=None,hint='match',probe=False,data=None,extra=(),port=None,tokens=None,ids=None):
+    if remote:
+        ctx=ssl.create_default_context();ctx.minimum_version=ssl.TLSVersion.TLSv1_2
+        c=http_client.HTTPSConnection(host,port or 8444,timeout=10,context=ctx)
+    else:c=http_client.HTTPConnection('127.0.0.1',port or 7141,timeout=10)
+    tokens=tokens or {};ids=ids or {}
+    try:
+        c.putrequest(method,path,skip_accept_encoding=True)
+        if who:c.putheader('Authorization','Bearer '+tokens[who]);
+        if who and hint=='match':c.putheader(HINT,ids.get(who,ids['A']))
+        elif hint not in ('match',None):c.putheader(HINT,ids.get(hint,hint))
+        if probe:c.putheader(PROBE,'1')
+        for k,v in extra:c.putheader(k,v)
+        body=json.dumps(data).encode() if data is not None else None
+        if body is not None:c.putheader('Content-Type','application/json');c.putheader('Content-Length',str(len(body)))
+        elif method=='POST':c.putheader('Content-Length','0')
+        c.endheaders(body);a=c.getresponse();b=a.read(1048577);need(len(b)<=1048576,'Oversize response');return a.status,b,a.getheaders()
+    finally:c.close()
+
+def transport_selftest():
+    from http.server import BaseHTTPRequestHandler,HTTPServer
+    from unittest.mock import patch
+    seen=[]
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self,*a):pass
+        def respond(self):
+            b=self.rfile.read(int(self.headers.get('Content-Length','0')))
+            seen.append((self.command,self.path,self.headers.get_all(HINT),self.headers.get_all(PROBE),self.headers.get('Authorization'),b))
+            self.send_response(200)
+            for k,v in POLICY.items():self.send_header(k,v)
+            payload=b'{"status":"ok","phase":"B4.8B-supervised","release_ready":false}'
+            self.send_header('Content-Length',str(len(payload)));self.end_headers();self.wfile.write(payload)
+        do_GET=respond;do_POST=respond
+    server=HTTPServer(('127.0.0.1',0),Handler);th=threading.Thread(target=server.serve_forever,daemon=True);th.start();port=server.server_address[1]
+    try:
+        x=request_transport('fixture.test.ts.net',False,'GET','/health',port=port)
+        y=request_transport('fixture.test.ts.net',False,'POST','/fixture',who='A',probe=True,extra=((HINT,'fixture-id'),),data={'test':True},port=port,tokens={'A':'fixture-token'},ids={'A':'fixture-id'})
+        z=request_transport('fixture.test.ts.net',False,'GET','/fixture',who='A',hint=None,port=port,tokens={'A':'fixture-token'},ids={'A':'fixture-id'})
+        q=request_transport('fixture.test.ts.net',False,'POST','/fixture',port=port)
+        # Mock only TLS transport constructor; actual request and response still exercise loopback HTTP.
+        captured=[];real=http_client.HTTPConnection
+        def tls_constructor(host,port,timeout,context):
+            captured.append((host,port,timeout,context.check_hostname,context.verify_mode,context.minimum_version));return real('127.0.0.1',server.server_address[1],timeout=timeout)
+        with patch.object(http_client,'HTTPSConnection',side_effect=tls_constructor):
+            t=request_transport('fixture.test.ts.net',True,'GET','/health')
+        return {'REAL_LOOPBACK_HEALTH':health(x),'REAL_LOOPBACK_POST':health(y) and seen[1]==('POST','/fixture',['fixture-id','fixture-id'],['1'],'Bearer fixture-token',b'{"test": true}'),'REAL_LOOPBACK_LEGACY':health(z) and seen[2][2] is None and seen[2][4]=='Bearer fixture-token','REAL_LOOPBACK_EMPTY_POST':health(q) and seen[3][5]==b'','HTTPS_CONSTRUCTOR_WIRING':health(t) and captured==[('fixture.test.ts.net',8444,10,True,ssl.CERT_REQUIRED,ssl.TLSVersion.TLSv1_2)]}
+    finally:server.shutdown();server.server_close();th.join(timeout=2)
+DB_PROBE=r'''
+import os,sys,json,re,socket
+import pymysql
+from urllib.parse import urlsplit
+try:
+    p=json.load(sys.stdin);u=urlsplit(os.environ['COUPLEJUDGE_DATABASE_URL'])
+    assert u.scheme=='mysql+pymysql' and u.hostname=='cj-test-db' and u.port==3306 and u.username=='btwn_b4_test' and u.path=='/btwn_b4_synthetic' and u.query=='charset=utf8mb4' and re.fullmatch('[0-9a-f]{48}',u.password)
+    assert {x[4][0] for x in socket.getaddrinfo(u.hostname,3306,socket.AF_INET,socket.SOCK_STREAM)}=={p['db_ip']}
+    assert len(p['prefixes'])==2 and len(set(p['prefixes']))==2 and all(re.fullmatch('[0-9a-f]{8}',v) for v in p['prefixes'])
+    c=pymysql.connect(host=u.hostname,port=3306,user=u.username,password=u.password,database=u.path[1:],charset='utf8mb4',autocommit=True,connect_timeout=5,read_timeout=10,write_timeout=10)
+    try:
+        with c.cursor() as q:
+            q.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');q.execute('START TRANSACTION READ ONLY');q.execute('SELECT DATABASE(), @@hostname');assert q.fetchone()==(u.path[1:],p['db_hostname'])
+            q.execute('SHOW TABLES');tables=sorted(x[0] for x in q.fetchall());assert len(tables)==15 and set(tables)==set(p['counts']) and all(re.fullmatch('[a-z_0-9]+',t) for t in tables)
+            counts={}
+            for t in tables:
+                q.execute('SELECT COUNT(*) FROM `'+t+'`');counts[t]=q.fetchone()[0]
+            q.execute("SELECT COUNT(*) FROM users WHERE wechat_openid IS NULL AND user_name REGEXP '^B5D3-[0-9a-f]{12}-[ABCD]$'");synthetic=q.fetchone()[0]
+            q.execute('SELECT COUNT(*), COUNT(DISTINCT wechat_openid) FROM users WHERE wechat_openid IS NOT NULL AND wechat_openid <> %s',('',));real,distinct=q.fetchone()
+            matches=[]
+            for prefix in p['prefixes']:
+                q.execute("SELECT COUNT(*), COALESCE(SUM(wechat_openid IS NOT NULL AND wechat_openid <> ''),0), COALESCE(SUM(is_couple_linked=0),0) FROM users WHERE LOWER(LEFT(REPLACE(CAST(user_id AS CHAR),'-',''),8))=%s",(prefix,));n,w,unbound=q.fetchone()
+                q.execute("SELECT COUNT(*) FROM auth_sessions s JOIN users u ON s.user_id=u.user_id WHERE LOWER(LEFT(REPLACE(CAST(u.user_id AS CHAR),'-',''),8))=%s AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP()",(prefix,));active=q.fetchone()[0]
+                q.execute("SELECT COUNT(*) FROM current_couple_memberships m JOIN users u ON m.user_id=u.user_id WHERE LOWER(LEFT(REPLACE(CAST(u.user_id AS CHAR),'-',''),8))=%s",(prefix,));members=q.fetchone()[0]
+                q.execute("SELECT COUNT(*) FROM couples c JOIN users u ON (c.partner_a_id=u.user_id OR c.partner_b_id=u.user_id) WHERE LOWER(LEFT(REPLACE(CAST(u.user_id AS CHAR),'-',''),8))=%s AND c.status IN ('active','paused')",(prefix,));relationships=q.fetchone()[0]
+                matches.append({'unique_prefix':n==1,'wechat_identity_present':w==1,'unbound_flag':unbound==1,'valid_session':active>=1,'no_membership':members==0,'no_active_or_paused':relationships==0})
+        c.rollback()
+    finally:c.close()
+    print(json.dumps({'status':'PASS','counts':counts,'synthetic_users':synthetic,'real_users':real,'distinct_wechat':distinct,'matches':matches}))
+except Exception:
+    print('{"status":"FAIL"}');sys.exit(1)
+'''
+APP_PROBE=r'''import pathlib,hashlib,json
+r=pathlib.Path('/app/app');print(json.dumps({p.relative_to(r).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in r.rglob('*') if p.is_file()}))'''
+D5B='B5_2D5B_20261127_185256_f32ce877'
+ME='/api/v1/couples/me'
+
+D5C="B5_2D5C_R2_20261127_185904_23637f12"
+HINT="X-CJ-Expected-User-Id"; PROBE="X-CJ-Relationship-Probe"
+
+PAGES=['pages/'+p+'/index' for p in ['index','decisions','love-bank','profile','couple-link','decision-invite','my-proposal','decision-recommendation','decision-outcome']]
+def check_payload(src,m,host,appid):
+    need(manifest(src)==m,'Payload bytes mismatch')
+    need(load(src/'app.json').get('pages')==PAGES,'Unexpected pages')
+    cfg=load(src/'project.config.json')
+    need(cfg.get('appid')==appid and cfg.get('setting',{}).get('urlCheck') is True,'Frozen AppID/domain check mismatch')
+    js=[(src/k).read_bytes() for k in m if k.endswith('.js')]
+    need(sum(('https://'+host+':8444').encode() in b for b in js)==1 and all(('https://'+host+':8443').encode() not in b for b in js),'Endpoint mismatch')
+    need(all(any(h.encode() in b for b in js) for h in (HINT,PROBE)),'Missing protocol markers')
+    need(not any(Path(k).name.lower().startswith('.env') or Path(k).name.lower()=='project.private.config.json' or k.lower().endswith(('.pem','.key','.pfx','.db','.sqlite')) for k in m),'Unexpected private payload file')
+
+def make_project(src,dst,m,host,appid):
+    check_payload(src,m,host,appid)
+    need(not dst.exists(),'Import directory already exists')
+    dst.mkdir();shutil.copytree(src,dst/'dist')
+    cfg={'appid':appid,'projectname':'btwn-b5-e1-test','compileType':'miniprogram','miniprogramRoot':'dist/','setting':{'urlCheck':True}}
+    save(dst/'project.config.json',cfg)
+    need(load(dst/'project.config.json')==cfg and manifest(dst/'dist')==m,'Import copy differs')
+    need(set(p.name for p in dst.iterdir())=={'project.config.json','dist'},'Extra import files')
+    return manifest(dst)
+
+def gate_ok(g,r,ownership):
+    return (g.get('status')=='PASS' and g.get('source_manifest_sha256')==MAN and g.get('fingerprint')==FP and g.get('stack_run')==D2 and g.get('https_run')==D5A and g.get('wechat_run')==D5B and Path(g['ownership']).resolve()==ownership.resolve() and g.get('port')==8444 and g.get('synthetic_only') is True and g.get('original_db_unchanged') is True and g.get('real_wechat_login') is False and g.get('release_gate')=='V1_NO_GO' and r.get('STATUS')=='PASS' and r.get('B5_2D5C_GATE')=='PASS' and r.get('CHECKS_PASSED')==r.get('CHECKS_EXECUTED')==109 and len(r.get('CHECKS',{}))==109 and all(v is True for v in r['CHECKS'].values()) and r.get('ORIGINAL_DB_UNCHANGED')=='15/15 PASS' and r.get('FIXTURE_CLEANUP')=='8 sessions and 1 synthetic user removed')
+
+def selftest():
+    import tempfile
+    h='fixture.test.ts.net';a='wx'+'a'*16;checks=transport_selftest()
+    with tempfile.TemporaryDirectory() as tmp:
+        p=Path(tmp);src=p/'src';src.mkdir();save(src/'app.json',{'pages':PAGES});save(src/'project.config.json',{'appid':a,'setting':{'urlCheck':True}});(src/'app.js').write_text('https://'+h+':8444 '+HINT+' '+PROBE);m=manifest(src)
+        d=p/'import';copied=make_project(src,d,m,h,a);checks['COPY_EXACT']=manifest(d/'dist')==m and manifest(src)==m;checks['IMPORT_CONFIG']=load(d/'project.config.json')['miniprogramRoot']=='dist/' and load(d/'project.config.json')['setting']['urlCheck'] is True;checks['IMPORT_COUNT']=len(copied)==len(m)+1
+        for name,fn in [('COLLISION_REJECT',lambda:make_project(src,d,m,h,a)),('WRONG_APPID_REJECT',lambda:check_payload(src,m,h,'wx'+'b'*16)),('WRONG_HOST_REJECT',lambda:check_payload(src,m,'other.test.ts.net',a))]:
+            try:fn();checks[name]=False
+            except RuntimeError:checks[name]=True
+        (src/'app.js').write_text('changed')
+        try:check_payload(src,m,h,a);checks['DRIFT_REJECT']=False
+        except RuntimeError:checks['DRIFT_REJECT']=True
+        g={'status':'PASS','source_manifest_sha256':MAN,'fingerprint':FP,'stack_run':D2,'https_run':D5A,'wechat_run':D5B,'ownership':str(p/'own.json'),'port':8444,'synthetic_only':True,'original_db_unchanged':True,'real_wechat_login':False,'release_gate':'V1_NO_GO'};r={'STATUS':'PASS','B5_2D5C_GATE':'PASS','CHECKS_PASSED':109,'CHECKS_EXECUTED':109,'CHECKS':{str(i):True for i in range(109)},'ORIGINAL_DB_UNCHANGED':'15/15 PASS','FIXTURE_CLEANUP':'8 sessions and 1 synthetic user removed'}
+        checks['GATE_ACCEPT']=gate_ok(g,r,p/'own.json');checks['GATE_COUNT_REJECT']=not gate_ok(g,{**r,'CHECKS_PASSED':108},p/'own.json');checks['GATE_WRONG_OWNER_REJECT']=not gate_ok(g,r,p/'wrong.json');checks['GATE_FALSE_CHECK_REJECT']=not gate_ok(g,{**r,'CHECKS':{**r['CHECKS'],'0':False}},p/'own.json')
+    compile(APP_PROBE,'app_probe','exec');compile(DB_PROBE,'db_probe','exec');checks['READ_PROBE_SYNTAX']=True
+    need(all(checks.values()),'Selftest failed: '+','.join(k for k,v in checks.items() if not v));return checks
+E1='B5_2E1_20261127_190334_07ceb511'
+
+def prefix_pair(a,b):
+    values=[a.strip().lower(),b.strip().lower()]
+    need(all(re.fullmatch('[0-9a-f]{8}',v) for v in values) and len(set(values))==2,'Enter two distinct eight-character account prefixes only')
+    return values
+
+def projection_ok(v,counts):
+    keys={'unique_prefix','wechat_identity_present','unbound_flag','valid_session','no_membership','no_active_or_paused'}
+    c=v.get('counts',{});matches=v.get('matches',[])
+    return (v.get('status')=='PASS' and set(c)==set(counts) and v.get('synthetic_users')==4 and v.get('real_users')==v.get('distinct_wechat')==2 and c.get('users')==counts['users']+2 and c.get('auth_sessions',0)>=counts['auth_sessions']+2 and all(c[k]==counts[k] for k in counts if k not in ('users','auth_sessions')) and len(matches)==2 and all(set(m)==keys and all(x is True for x in m.values()) for m in matches))
+
+def identity_selftest():
+    x=selftest();counts={'users':4,'auth_sessions':6,'couples':3};m={k:True for k in ('unique_prefix','wechat_identity_present','unbound_flag','valid_session','no_membership','no_active_or_paused')};v={'status':'PASS','counts':{'users':6,'auth_sessions':8,'couples':3},'synthetic_users':4,'real_users':2,'distinct_wechat':2,'matches':[m,m]}
+    x['PREFIX_PAIR']=prefix_pair('ABCDEF12','12345678')==['abcdef12','12345678']
+    for n,a,b in [('DUP_PREFIX','abcdef12','ABCDEF12'),('FULL_ID_REJECT','123456789','12345678')]:
+        try:prefix_pair(a,b);x[n]=False
+        except RuntimeError:x[n]=True
+    x['PROJECTION_PASS']=projection_ok(v,counts)
+    x['SHARED_WECHAT_REJECT']=not projection_ok({**v,'distinct_wechat':1},counts)
+    x['SESSION_REJECT']=not projection_ok({**v,'matches':[m,{**m,'valid_session':False}]},counts)
+    x['MEMBERSHIP_REJECT']=not projection_ok({**v,'matches':[m,{**m,'no_membership':False}]},counts)
+    x['BUSINESS_COUNT_REJECT']=not projection_ok({**v,'counts':{**v['counts'],'couples':4}},counts)
+    need(all(x.values()),'Identity selftest failed');return x
+def main():
+    root=Path.cwd().resolve();runs=root/'Testing/Runs';run=runs/('B5_2E2B_'+datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid4().hex[:8]);run.mkdir(parents=True,exist_ok=False);start=time.monotonic();stop=threading.Event();lock=threading.Lock();st=[0,'Start'];r={'STATUS':'FAIL','B5_2E2B_GATE':'FAIL'};before=None;db_before=None;tokens={};ids={}
+    def progress(p,s):
+        with lock:
+            st[:]=[p,s];n=p*30//100;print(f"[{'#'*n}{'-'*(30-n)}] {p}% | {s} | {time.monotonic()-start:.1f}s",flush=True)
+    def pulse():
+        while not stop.wait(5):progress(*st)
+    threading.Thread(target=pulse,daemon=True).start()
+    def cmd(*args,timeout=30,input=None):
+        p=subprocess.run(list(map(str,args)),capture_output=True,encoding='utf-8',errors='replace',timeout=timeout,input=input);need(p.returncode==0,'Command failed: '+Path(str(args[0])).name+' '+str(args[1])+' exit='+str(p.returncode));return p.stdout.strip()
+    def docker(*args,**kw):return cmd('docker',*args,**kw)
+    def ins(i):return json.loads(docker('inspect',i))[0]
+    def own(o,k):
+        i=o['containers'][k];need(re.fullmatch('[0-9a-f]{64}',i['id']) is not None,'Invalid ownership ID');d=ins(i['id']);need(ident(d,i,o) and d['State']['Running'],'Ownership '+k);return d
+    def snapshot():
+        return {x:{k:state(own(y,k)) for k in ('db','api','proxy')} for x,y in [('B4',b4),('B5',o)]}
+    def serve():return json.loads(cmd(ts,'serve','status','--json'))
+    def networks():
+        out={}
+        for k in ('dbnet','proxynet'):
+            i=o['networks'][k];d=json.loads(docker('network','inspect',i['id']))[0]
+            need(d['Id']==i['id'] and d['Name']==i['name'] and d['Labels'].get(LABEL)==o['nonce'] and d['Internal']==(k=='dbnet'),'Network ownership '+k)
+            out[k]=set((d.get('Containers') or {}).keys())
+        need(out['proxynet']=={cs['api']['Id'],cs['proxy']['Id']},'Unexpected proxy network membership')
+        req={cs['api']['Id'],cs['db']['Id']}
+        need(req.issubset(out['dbnet']) and out['dbnet'].issubset(req|{o['previous_api']['id']}),'Unexpected database network membership')
+        return out
+    def preserve():
+        need(snapshot()==before and serve()==routes_before and networks()==net_before,'Container, network or Serve state changed');d=ins(o['previous_api']['id']);need(ident(d,o['previous_api'],o) and not d['State']['Running'],'Previous API changed');need(health(request_http(False,'GET','/health',port=7140)) and health(request_http(True,'GET','/health',port=8443)),'B4 health changed')
+    def request_http(remote,method,path,**kw):
+        return request_transport(host,remote,method,path,tokens=tokens,ids=ids,**kw)
+    def witness():
+        v=json.loads(docker('exec','-i',api,'python','-B','-c',DB_PROBE,input=json.dumps(db_input),timeout=40));need(v.get('status')=='PASS','Read-only DB projection failed');return v
+    try:
+        progress(5,'Testing import copy and gate predicates');r['SELF_TEST']=identity_selftest()
+        progress(15,'Checking D1/D3/D4/D5A/D5B gates and immutable payload');stage=root/'Development/Stage'/D1;mp=runs/D1/'B5_RUNTIME_SOURCE_SHA256.json';need(sha(mp)==MAN,'D1 manifest');m=load(mp);need(len(m)==140 and manifest(stage)==m,'D1 bytes');fm=load(runs/D4/'DIST_SHA256.json');frozen=runs/D4/'frozen_weapp';need(len(fm)==56 and fp(fm)==FP and manifest(frozen)==fm,'D4 bytes');g=load(runs/D4/'B5_BUILD_GATE.json');a=load(runs/D5A/'B5_PRIVATE_HTTPS_GATE.json');b=load(runs/D5B/'B5_WECHAT_CONFIG_GATE.json');need(all(x.get('status')=='PASS' and x.get('fingerprint')==FP and x.get('stack_run')==D2 and x.get('release_gate')=='V1_NO_GO' for x in (g,a,b)) and b.get('source_manifest_sha256')==MAN and b.get('https_run')==D5A and b.get('port')==8444 and b.get('wechat_credentials_injected') is True and b.get('real_wechat_login') is False and Path(b['ownership']).resolve()==(runs/D5B/'OWNERSHIP.json').resolve(),'Gate mismatch');d3gate=load(runs/D3/'B5_2D3_GATE.json');need(d3gate.get('status')=='PASS' and d3gate.get('stack_run')==D2 and d3gate.get('source_manifest_sha256')==MAN and d3gate.get('synthetic_only') is True and d3gate.get('real_wechat_login') is False and d3gate.get('release_gate')=='V1_NO_GO','D3 gate mismatch');host=safe_host(g['planned_https_origin']);appid=load(frozen/'project.config.json')['appid'];r.update(D1_SOURCE='140/140 PASS',FROZEN_PAYLOAD='56/56 PASS')
+        need(gate_ok(load(runs/D5C/'B5_HTTPS_CONTRACT_GATE.json'),load(runs/D5C/'RESULTS.json'),runs/D5B/'OWNERSHIP.json'),'D5C acceptance gate mismatch');r['D5C_CONTRACTS']='109/109 PASS'
+        progress(25,'Checking current D5B ownership and private routes');need(not any(os.getenv(k) for k in ('DOCKER_HOST','DOCKER_CONTEXT')),'Ambient Docker override');ctx=docker('context','show');need(docker('context','inspect',ctx,'--format','{{.Endpoints.docker.Host}}').lower().startswith('npipe:') and docker('info','--format','{{.OSType}}')=='linux','Not local Windows Docker');o=load(runs/D5B/'OWNERSHIP.json');old=load(runs/D2/'OWNERSHIP.json');b4=load(runs/B4/'OWNERSHIP.json');need(o['label']==LABEL and o['nonce'].startswith('93c11eba6002') and o['nonce']==old['nonce'] and o['previous_api']==old['containers']['api'] and o['networks']==old['networks'] and all(o['containers'][k]==old['containers'][k] for k in ('db','proxy')) and o['source_manifest_sha256']==MAN and o['database']==DB and o['local_proxy_port']==7141 and b4['label']=='btwn.u9.nonce','Ownership chain mismatch');cs={k:own(o,k) for k in ('db','api','proxy')};bs={k:own(b4,k) for k in ('db','api','proxy')};need(not ({v['Id'] for v in cs.values()}&{v['Id'] for v in bs.values()}) and all(cs[k]['Image']==IMG[k] for k in cs),'Container overlap/image');api=cs['api']['Id'];need(cs['api']['Config']['Labels'].get(CUT)==D5B and no_ports(cs['api']) and no_ports(cs['db']) and fixed_proxy(cs['proxy'],7141) and fixed_proxy(bs['proxy'],7140),'Container boundary');dn=o['networks']['dbnet']['name'];pn=o['networks']['proxynet']['name'];need(set(cs['api']['NetworkSettings']['Networks'])=={dn,pn} and set(cs['db']['NetworkSettings']['Networks'])=={dn} and set(cs['proxy']['NetworkSettings']['Networks'])=={pn} and '/var/lib/mysql' in cs['db']['HostConfig']['Tmpfs'],'Network/DB isolation');need(len(cs['api']['Mounts'])==1 and cs['api']['Mounts'][0]['Destination']=='/app/app' and not cs['api']['Mounts'][0]['RW'],'Readonly app mount');ae=envmap(cs['api']);need(dsn_ok(ae.get(KEY_DB,'')) and credential_ok(ae,appid) and ae[KEY_DB]!=envmap(bs['api']).get(KEY_DB),'Credential boundary');del ae
+        am={k.removeprefix('backend/app/'):v for k,v in m.items() if k.startswith('backend/app/')};need(len(am)==73 and json.loads(docker('exec',api,'python','-B','-c',APP_PROBE))==am,'Running source bytes');r['RUNNING_APP_SOURCE']='73/73 PASS';ts=shutil.which('tailscale') or str(Path(os.environ.get('ProgramFiles',r'C:\Program Files'))/'Tailscale/tailscale.exe');routes_before=serve();need(routes_before==load(runs/D5A/'SERVE_FINAL.json') and route_ok(routes_before,host),'Serve mismatch');before=snapshot();net_before=networks();preserve();need(health(request_http(False,'GET','/health')) and health(request_http(True,'GET','/health')),'B5 health mismatch')
+        progress(35,'Checking E1 import and frozen payload');e=runs/E1;eg=load(e/'B5_DEVICE_IMPORT_GATE.json');er=load(e/'RESULTS.json');project=e/'weapp_project';need(eg.get('status')=='PASS' and eg.get('fingerprint')==FP and eg.get('source_manifest_sha256')==MAN and eg.get('contract_run')==D5C and eg.get('release_gate')=='V1_NO_GO' and eg.get('real_wechat_login') is False and Path(eg['ownership']).resolve()==(runs/D5B/'OWNERSHIP.json').resolve() and Path(eg['import_path']).resolve()==project.resolve() and sha(e/'IMPORT_SHA256.json')==eg.get('import_manifest_sha256') and er.get('STATUS')=='PASS' and er.get('IMPORT_FILES')==57,'E1 gate mismatch');check_payload(project/'dist',fm,host,appid);cfg=load(project/'project.config.json');need(cfg.get('appid')==appid and cfg.get('miniprogramRoot')=='dist/' and cfg.get('setting',{}).get('urlCheck') is True,'Import config mismatch');priv=project/'project.private.config.json';need(not priv.exists() or load(priv).get('setting',{}).get('urlCheck') is not False,'Private config disables URL check')
+        progress(40,'Awaiting two account prefixes (local only)');print('Enter only the 8 displayed account characters for each device. No token, code, OpenID or full user ID. Keep both clients logged in and unbound; no other actions.',flush=True);prefixes=prefix_pair(input('Computer A prefix: '),input('Phone B prefix: '))
+        d3=load(runs/D3/'RESULTS.json');counts=d3['FINAL_DB_AUDIT']['counts'];need(d3.get('STATUS')=='PASS' and len(counts)==15 and counts.get('users')==4 and counts.get('auth_sessions')==6 and counts.get('decisions')==2 and counts.get('current_couple_memberships')==4,'D3 baseline');db_input={'db_ip':cs['db']['NetworkSettings']['Networks'][dn]['IPAddress'],'db_hostname':cs['db']['Config']['Hostname'],'counts':counts,'prefixes':prefixes}
+        progress(60,'Reading scoped account/session projections');v=witness();r['ACCOUNT_CHECKS']={'A':v['matches'][0],'B':v['matches'][1]};r['REAL_ACCOUNT_COUNT']=v['real_users'];r['DISTINCT_WECHAT_IDENTITIES']=v['distinct_wechat'];need(projection_ok(v,counts),'Account or baseline projection differs');r['BUSINESS_TABLE_COUNTS_UNCHANGED']='PASS';r['ACCOUNT_PREFIX_MATCH']='2/2 PASS';r['VALID_SESSIONS']='2/2 PASS';r['UNBOUND']='2/2 PASS'
+        progress(85,'Verifying read-only projection and environment preservation');preserve();need(witness()==v,'Account projection changed during test');need(manifest(stage)==m and manifest(frozen)==fm and manifest(project/'dist')==fm and json.loads(docker('exec',api,'python','-B','-c',APP_PROBE))==am,'Source/import drift');need(health(request_http(True,'GET','/health')),'B5 HTTPS health changed');r.update(STATUS='PASS',B5_2E2B_GATE='PASS',ACCOUNT_PROJECTION_STABLE='PASS',CONTAINERS_UNCHANGED='PASS',SERVE_UNCHANGED='PASS',LIVE_CLIENT_BEARER_CORRELATION='NOT_YET_VERIFIED',NEXT='B5.2E2C live client 204 and request frequency')
+        save(run/'B5_REAL_ACCOUNT_PROJECTION_GATE.json',{'status':'PASS','fingerprint':FP,'source_manifest_sha256':MAN,'contract_run':D5C,'import_run':E1,'ownership':str(runs/D5B/'OWNERSHIP.json'),'account_projection_pass':True,'live_client_bearer_correlation':False,'release_gate':'V1_NO_GO'})
+    except Exception as e:r.update(STATUS='FAIL',B5_2E2B_GATE='FAIL',FAILED_STAGE=st[1],ERROR_TYPE=type(e).__name__,ERROR=str(e) if isinstance(e,RuntimeError) else 'Scoped exception; raw diagnostics suppressed',TRACE=[{'file':Path(f.filename).name,'line':f.lineno,'function':f.name} for f in traceback.extract_tb(e.__traceback__)])
+    finally:
+        stop.set();r.update(REAL_WECHAT_LOGIN='USER_REPORTED; SCRIPT_NO_LOGIN',DB_WRITES='NO',PRODUCTION_ACCESS='NO',CONTAINER_CHANGES_BY_SCRIPT='NO',TAILSCALE_CHANGES_BY_SCRIPT='NO',GIT_STAGE_COMMIT_PUSH='NO',RELEASE_GATE='V1_NO_GO',ELAPSED_SECONDS=round(time.monotonic()-start,2),EVIDENCE_PATH=str(run),EXIT_CODE=0 if r['STATUS']=='PASS' else 1);save(run/'RESULTS.json',r);report='===== B5.2E2B FINAL REPORT =====\n'+'\n'.join(k+': '+json.dumps(v,ensure_ascii=True) for k,v in r.items())+'\n===== END FINAL REPORT =====';(run/'FINAL_REPORT.txt').write_text(report,encoding='utf-8');progress(100,'Account projection verification finished');print(report,flush=True)
+    return r['EXIT_CODE']
+if __name__=='__main__':
+    if '--self-test' in sys.argv:print(json.dumps(identity_selftest(),indent=2))
+    else:raise SystemExit(main())

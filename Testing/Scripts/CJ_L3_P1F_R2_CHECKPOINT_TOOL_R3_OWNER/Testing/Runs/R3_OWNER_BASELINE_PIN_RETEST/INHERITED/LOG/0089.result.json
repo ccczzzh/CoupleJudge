@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/INHERITED/PUBLISH",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/INHERITED/HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "hash-object",
+    "-w",
+    "--stdin"
+  ],
+  "step": "HASH_BLOB",
+  "started_utc": "2026-12-04T10:35:26.213038+00:00",
+  "stdin_sha256": "05736c39b3e86b3464ed21479eeca66362babd1b8cdecc14575ba783d2aaf2c9",
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:35:26.218106+00:00",
+  "result": {
+    "step": "HASH_BLOB",
+    "args": [
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": "05736c39b3e86b3464ed21479eeca66362babd1b8cdecc14575ba783d2aaf2c9",
+    "exit": 0,
+    "stdout_sha256": "db3a0cf001de95adf0765efbd8f56180bde998502aeb92b2ac284a619b0dfd3f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

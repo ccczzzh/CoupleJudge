@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/INHERITED/PUBLISH",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/INHERITED/HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "push",
+    "--porcelain",
+    "origin",
+    "9e0e6fef65757acc3079062b3f231293036c460d:refs/heads/checkpoint/test-exact"
+  ],
+  "step": "PUSH_CHECKPOINT",
+  "started_utc": "2026-12-04T10:35:26.802573+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:35:26.850872+00:00",
+  "result": {
+    "step": "PUSH_CHECKPOINT",
+    "args": [
+      "push",
+      "--porcelain",
+      "origin",
+      "9e0e6fef65757acc3079062b3f231293036c460d:refs/heads/checkpoint/test-exact"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "57d8879b3137014c29ad88cb80e230fab0b1c75f79ce6e5bcf4c72332c39a1af",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

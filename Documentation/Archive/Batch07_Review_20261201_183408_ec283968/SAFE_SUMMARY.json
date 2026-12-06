@@ -1,0 +1,15 @@
+{
+  "Main": "f7ad1060dc611efa1990d45076b2d236a294dcaf",
+  "RegistryVersion": "1.20",
+  "ReviewedUniqueContent": 43,
+  "EnvironmentCandidates": 39,
+  "DataCandidates": 4,
+  "Categories": {
+    "ENVIRONMENT_HOLD": 25,
+    "SENSITIVE_VALUE_HOLD": 11,
+    "DATA_MANUAL_REVIEW": 3,
+    "SOURCE_MANUAL_REVIEW": 4
+  },
+  "SourceReviewCandidates": 4,
+  "ApprovedUploads": 0
+}

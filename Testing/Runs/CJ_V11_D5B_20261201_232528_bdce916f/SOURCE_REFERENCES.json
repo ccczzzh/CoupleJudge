@@ -1,0 +1,32 @@
+[
+  {
+    "key": "CJ_DOCKER_COLLECTOR_V1_CORE",
+    "path": "Testing\\Scripts\\CJ_Docker_Collector_v1.0\\collector.py",
+    "sha256": "0c3384ae123bdc21852d1c4995a300b6482a3cf1b07dd3b53fb0687eb8a41539",
+    "size": 8503
+  },
+  {
+    "key": "CJ_DOCKER_COLLECTOR_V1_TESTS",
+    "path": "Testing\\Scripts\\CJ_Docker_Collector_v1.0\\offline_tests.py",
+    "sha256": "42ecc216fb6bc69a641fd176a4c6471c7c23ec874cf30741ffdf3233715d65aa",
+    "size": 8844
+  },
+  {
+    "key": "CJ_DOCKER_COLLECTOR_V1_LAUNCHER",
+    "path": "Testing\\Scripts\\CJ_Docker_Collector_v1.0\\run_offline.py",
+    "sha256": "404e77b6de94bdf394659420797a38e839df360cafbca063e10a54d2227f24e1",
+    "size": 6841
+  },
+  {
+    "key": "CJ_DOCKER_COLLECTOR_V1_MANIFEST",
+    "path": "Testing\\Scripts\\CJ_Docker_Collector_v1.0\\SOURCE_SHA256.json",
+    "sha256": "ee2bad8e1019b54dbc1c485deeb7b90e10402645935269a76da5ffd67867cfe1",
+    "size": 361
+  },
+  {
+    "key": "CJ_NET_VALIDATOR_V1_CORE",
+    "path": "Testing\\Scripts\\CJ_Network_Validator_v1.0\\network_validator.py",
+    "sha256": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a",
+    "size": 6098
+  }
+]

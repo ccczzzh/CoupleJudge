@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/FAILURE_EVIDENCE/ACTIVE",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/FAILURE_EVIDENCE/HOOKS",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "rev-parse",
+    "--verify",
+    "refs/heads/nonexistent-r3-fixture"
+  ],
+  "step": "EXPECTED_INVALID_REF",
+  "started_utc": "2026-12-04T10:35:27.672836+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "REPOSITORY_NATIVE",
+  "ended_utc": "2026-12-04T10:35:27.678372+00:00",
+  "result": {
+    "step": "EXPECTED_INVALID_REF",
+    "args": [
+      "rev-parse",
+      "--verify",
+      "refs/heads/nonexistent-r3-fixture"
+    ],
+    "git_config_scope": "REPOSITORY_NATIVE",
+    "stdin_sha256": null,
+    "exit": 128,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "9b3fab22fc89a33cf7f4e9d08072e43f29c2999ed2af63b6e8417b2ce9d534b4"
+  }
+}

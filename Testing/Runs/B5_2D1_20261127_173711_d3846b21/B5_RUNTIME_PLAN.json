@@ -1,0 +1,27 @@
+{
+  "b4_stack": "PRESERVE_NO_RESTART_NO_WRITES",
+  "b5_runtime": "NOT_CREATED",
+  "backend_files": 92,
+  "branch": "release/b5-20261127_164000_aa16acc2",
+  "database": "NEW_SYNTHETIC_ONLY",
+  "frontend_files": 47,
+  "images": {
+    "backend": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+    "mysql": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "nginx": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+  },
+  "nginx_files": 1,
+  "patched_files": {
+    "backend/app/services/g01_account_invite_boundary_candidate.py": "d5507fccc3819496ec4edb53418dbeb4cc7f886e6e23be45ceb3640f42907f4a",
+    "backend/app/services/g01_business_write_safe_send_candidate.py": "722d0e3668caed7838e918a1dab47225f77d99bc85430fa738347b47376e2c04",
+    "backend/app/services/g01_couple_me_safe_send_candidate.py": "da09b42ee05c9aefd118db3843d98ff6539856db151addd67f01cf4e3012c75e",
+    "backend/app/services/g01_unlink_boundary_candidate.py": "5a940040470c1bf222173dfb17100e847e6323525ff1f3569f8082db58bfa3a2",
+    "frontend/src/pages/profile/index.tsx": "59e9e22c7c3b14e46794fcd894c01ef59a36e180f84db39c88d26a614ebfdf87",
+    "frontend/src/services/api-client.ts": "701e3af5d04267b40df49e4a2c8b89f0e6791366cf11745219d31a5e8c3180f2"
+  },
+  "release_gate": "V1_NO_GO",
+  "source_commit": "2629a28217bb3ff14bc64809ac3908a7afe1f718",
+  "source_files": 139,
+  "source_manifest_sha256": "8c0b8482ee670f745c0bda3000db3089c6429e61f6240170869f7716ec9b751b",
+  "stage": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B5_2D1_20261127_173711_d3846b21"
+}

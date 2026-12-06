@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/INHERITED/RECOVERY",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/INHERITED/HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "cat-file",
+    "blob",
+    "9e0e6fef65757acc3079062b3f231293036c460d:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/CHECKPOINT_INDEX.json"
+  ],
+  "step": "RECOVERY_RAW_BLOB",
+  "started_utc": "2026-12-04T10:35:27.000514+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:35:27.005280+00:00",
+  "result": {
+    "step": "RECOVERY_RAW_BLOB",
+    "args": [
+      "cat-file",
+      "blob",
+      "9e0e6fef65757acc3079062b3f231293036c460d:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/CHECKPOINT_INDEX.json"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "79115c89825ce689710a8071ef61a204480f74b08b049031a6aa8e8fcfffb3bd",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "pr": 54,
+  "candidate_head": "62e37431f16c8d3981b4b70dea8977bcb33bb2e4",
+  "reviewed_old_head": "c7eb89e0c7e326edb3a74d291dac6fc2213b848b",
+  "reviewed_main": "cad354471c676a45a0fce31aabee8b3671e2a921",
+  "stage": "EXACT_TREE_COMMIT",
+  "push_attempted": false,
+  "remote_head_verified": false,
+  "source_sha256": "0f1deca205e3c14425775031633123aad0eb30e131b6e0444abaebe1f69c5361",
+  "exit": 1,
+  "error": "CHANGED_COUNT_MISMATCH",
+  "error_line": 33,
+  "candidate_ll": "3.76",
+  "registry": "1.88/674",
+  "ll_error_record": "PENDING_SYNC",
+  "independent_review": "PENDING",
+  "main_merge": "NOT_EXECUTED",
+  "checkpoint_r2": "NOT_EXECUTED",
+  "f2": "NOT_STARTED",
+  "daily_closeout": "INCOMPLETE",
+  "release_gate": "V1_NO_GO",
+  "shutdown_authorization": "NOT_ESTABLISHED",
+  "git_calls": [
+    {
+      "n": 1,
+      "argv": [
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_001.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_001.stderr.txt"
+    },
+    {
+      "n": 2,
+      "argv": [
+        "ls-remote",
+        "--get-url",
+        "https://github.com/ccczzzh/CoupleJudge.git"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_002.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_002.stderr.txt"
+    },
+    {
+      "n": 3,
+      "argv": [
+        "ls-remote",
+        "--refs",
+        "https://github.com/ccczzzh/CoupleJudge.git",
+        "refs/heads/main",
+        "refs/heads/docs/2026-12-04-eod-r12-f1-closeout-r2-v2"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_003.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_003.stderr.txt"
+    },
+    {
+      "n": 4,
+      "argv": [
+        "clone",
+        "--bare",
+        "--depth=1",
+        "--filter=blob:none",
+        "--single-branch",
+        "--no-tags",
+        "--template=E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\EmptyHooks",
+        "--branch",
+        "docs/2026-12-04-eod-r12-f1-closeout-r2-v2",
+        "https://github.com/ccczzzh/CoupleJudge.git",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_004.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_004.stderr.txt"
+    },
+    {
+      "n": 5,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_005.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_005.stderr.txt"
+    },
+    {
+      "n": 6,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_006.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_006.stderr.txt"
+    },
+    {
+      "n": 7,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "rev-parse",
+        "c7eb89e0c7e326edb3a74d291dac6fc2213b848b:TODOLIST.md"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_007.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_007.stderr.txt"
+    },
+    {
+      "n": 8,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "cat-file",
+        "blob",
+        "4b02fc3a6f80476ad8dad35d5596b800f0915221"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Originals\\TODOLIST.md",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_008.stderr.txt"
+    },
+    {
+      "n": 9,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "hash-object",
+        "--no-filters",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Originals\\TODOLIST.md"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_009.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_009.stderr.txt"
+    },
+    {
+      "n": 10,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "rev-parse",
+        "c7eb89e0c7e326edb3a74d291dac6fc2213b848b:docs/LESSONS_LEARNED.md"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_010.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_010.stderr.txt"
+    },
+    {
+      "n": 11,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "cat-file",
+        "blob",
+        "05841fd7e829e71aca4a0370488871eefa239074"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Originals\\docs__LESSONS_LEARNED.md",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_011.stderr.txt"
+    },
+    {
+      "n": 12,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "hash-object",
+        "--no-filters",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Originals\\docs__LESSONS_LEARNED.md"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_012.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_012.stderr.txt"
+    },
+    {
+      "n": 13,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "rev-parse",
+        "c7eb89e0c7e326edb3a74d291dac6fc2213b848b:docs/BTWN_V1_0_Daily_Handover_2026-12-04_EOD.md"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_013.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_013.stderr.txt"
+    },
+    {
+      "n": 14,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "cat-file",
+        "blob",
+        "e56dc7041eb58c01d95a8fb93459b4119b0226a2"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Originals\\docs__BTWN_V1_0_Daily_Handover_2026-12-04_EOD.md",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_014.stderr.txt"
+    },
+    {
+      "n": 15,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "hash-object",
+        "--no-filters",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Originals\\docs__BTWN_V1_0_Daily_Handover_2026-12-04_EOD.md"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_015.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_015.stderr.txt"
+    },
+    {
+      "n": 16,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "hash-object",
+        "-w",
+        "--no-filters",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Revised\\TODOLIST.md"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_016.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_016.stderr.txt"
+    },
+    {
+      "n": 17,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "hash-object",
+        "-w",
+        "--no-filters",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Revised\\docs__LESSONS_LEARNED.md"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_017.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_017.stderr.txt"
+    },
+    {
+      "n": 18,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "hash-object",
+        "-w",
+        "--no-filters",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Revised\\docs__BTWN_V1_0_Daily_Handover_2026-12-04_EOD.md"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_018.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_018.stderr.txt"
+    },
+    {
+      "n": 19,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "rev-parse",
+        "c7eb89e0c7e326edb3a74d291dac6fc2213b848b:docs"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_019.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_019.stderr.txt"
+    },
+    {
+      "n": 20,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "ls-tree",
+        "2e0b468dc439a369ccab01409320a627fff0f4c6"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_020.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_020.stderr.txt"
+    },
+    {
+      "n": 21,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "mktree",
+        "--missing"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_021.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_021.stderr.txt"
+    },
+    {
+      "n": 22,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "ls-tree",
+        "c7eb89e0c7e326edb3a74d291dac6fc2213b848b"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_022.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_022.stderr.txt"
+    },
+    {
+      "n": 23,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "mktree",
+        "--missing"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_023.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_023.stderr.txt"
+    },
+    {
+      "n": 24,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "commit-tree",
+        "1ff1bca3cc380f235a405208525e5b035db659d9",
+        "-p",
+        "c7eb89e0c7e326edb3a74d291dac6fc2213b848b",
+        "-m",
+        "docs: correct PR54 review findings G54-B01-B04 (LL 3.76)"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_024.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_024.stderr.txt"
+    },
+    {
+      "n": 25,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\Governance.git",
+        "diff-tree",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "c7eb89e0c7e326edb3a74d291dac6fc2213b848b",
+        "62e37431f16c8d3981b4b70dea8977bcb33bb2e4"
+      ],
+      "exit": 0,
+      "stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_025.stdout.txt",
+      "stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_PR54_LL376_de25c713fbc34c44931fb63131948454\\git_025.stderr.txt"
+    }
+  ],
+  "limitations": [
+    "Local path guards are point-in-time, not native race-safe.",
+    "Remote ref readback only; separate connector content review pending.",
+    "Git may transfer additional necessary objects; no explicit historical content read or working-tree checkout.",
+    "Prior local R2 and historical tests not rerun."
+  ]
+}

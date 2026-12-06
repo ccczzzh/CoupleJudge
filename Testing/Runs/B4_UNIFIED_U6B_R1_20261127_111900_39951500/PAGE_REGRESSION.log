@@ -1,0 +1,24 @@
+✔ positive condition notice is rendered in reminder card (32.7873ms)
+✔ conflict notice retains every sentence (21.5081ms)
+✔ Quick Decision weighted legacy format and pre-random prose remain supported (24.9667ms)
+✔ saved side A determines selection (13.6161ms)
+✔ saved side B determines selection (11.5808ms)
+✔ both_feasible uses saved draw (20.9468ms)
+✔ neither_feasible uses saved draw (11.1361ms)
+✔ feasibility strategy never overrides actual selection in either direction (22.1385ms)
+✔ identical options preserve shared choice and explicit saved side (24.649ms)
+✔ safety strategy cannot enter ordinary display even with random-looking text (14.3825ms)
+✔ mismatched body and prefix-only match preserve original recommendation (24.1516ms)
+✔ unknown multiline notices retain all information; unknown boundary falls back (20.073ms)
+✔ saved results on all completed states refresh with GET only and never redraw (34.286ms)
+✔ identity labels require verified couple and partner membership (45.2539ms)
+✔ unknown strategy preserves raw recommendation (9.2828ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 681.227
+

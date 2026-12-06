@@ -1,0 +1,49 @@
+[
+  {
+    "sha256": "30d75fc9a9c99cf4793ad7ae2300de559a8dd6b3e1765d37a1828d56a6a26564",
+    "paths": [
+      "Development/Patches/b4_4b1_write_r1.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL",
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "71f278476d7bda8bf5dc8c699beac0dab6d9b2cdc52de7011dbb4de7cd15530e",
+    "paths": [
+      "Development/Patches/b4_9b5_unlink_ui_r1.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL"
+    ]
+  },
+  {
+    "sha256": "88b0f7dfa6e711ab844de621804fc18ef97b4ffa6a0ec341f6e0f8d25f4a784e",
+    "paths": [
+      "Development/Patches/b4_9b4_page_privacy_r1.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL"
+    ]
+  },
+  {
+    "sha256": "8c7d1ece1412f9abdf3e03a3cc8589307bac96d89259902d7006499a0734051a",
+    "paths": [
+      "Development/Patches/b4_9b3b_client_api_r1.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL"
+    ]
+  },
+  {
+    "sha256": "dc941bf8b9b620706c4c1f90a4c61e88334163d6bb6f65a862242bbf850c68a6",
+    "paths": [
+      "Development/Patches/b4_4a_f02_r1.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL",
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  }
+]

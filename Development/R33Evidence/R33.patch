@@ -1,0 +1,785 @@
+diff --git a/Development/Review/B53_F06_R33/GrantChannel.cs b/Development/Review/B53_F06_R33/GrantChannel.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..3647adf41574b29b2b058728e2c0c27ce796b8e6
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/GrantChannel.cs
+@@ -0,0 +1,46 @@
++using System;
++using System.IO;
++using System.Security.Cryptography;
++using System.Threading;
++using System.Threading.Tasks;
++
++namespace B53.R33;
++
++// Serialized by the protected host. The owner approval and its signature come
++// from the external approval store. Only the capability handshake crosses IPC.
++// The connection used by ILaunchBoundary.ConnectedPeer must be this same pipe.
++internal sealed class GrantChannel
++{
++    private readonly GrantIssuer issuer;
++    private byte[] ticket;
++
++    internal GrantChannel(GrantIssuer issuer) { this.issuer = issuer; }
++
++    internal void ObserverConnected(Approval externalApproval, byte[] signature)
++    {
++        ticket = issuer.Issue(externalApproval, signature);
++    }
++
++    internal async Task ChildConnected(Stream pipe, CancellationToken supervisorDeadline)
++    {
++        byte[] grant = Interlocked.Exchange(ref ticket, null);
++        if (grant == null) throw new UnauthorizedAccessException("no ticket");
++        byte[] response = new byte[32];
++        try
++        {
++            issuer.CheckChild();
++            await pipe.WriteAsync(grant.AsMemory(), supervisorDeadline);
++            await pipe.FlushAsync(supervisorDeadline);
++            await pipe.ReadExactlyAsync(response.AsMemory(), supervisorDeadline);
++            supervisorDeadline.ThrowIfCancellationRequested();
++            issuer.Consume(response);
++            await pipe.WriteAsync(new byte[] { 1 }.AsMemory(), supervisorDeadline);
++            await pipe.FlushAsync(supervisorDeadline);
++        }
++        finally
++        {
++            CryptographicOperations.ZeroMemory(response);
++            CryptographicOperations.ZeroMemory(grant);
++        }
++    }
++}
+diff --git a/Development/Review/B53_F06_R33/GrantIssuer.cs b/Development/Review/B53_F06_R33/GrantIssuer.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..8326206a0320c77b4cf1cfdfd3e69a2898d09e71
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/GrantIssuer.cs
+@@ -0,0 +1,166 @@
++using System;
++using System.IO;
++using System.Security.Cryptography;
++using System.Text;
++
++namespace B53.R33;
++
++// Values for this interface come exclusively from the protected issuer host.
++// A request supplies only the signed approval or capability, never an identity.
++public record Peer(string Sid, int Pid, long Created);
++public record Launch(Peer Observer, Peer Child, bool InExactJob, bool ObserverAlive);
++public interface ILaunchBoundary
++{
++    string IssuerSid { get; }
++    Peer ConnectedPeer();
++    Launch HeldLaunch(); // retained observer, child and job handles from the launcher
++    string MeasuredManifest(); // digest of locked sources and governance snapshot
++}
++
++public sealed record Approval(Guid Id, string Owner, string Scope, string Manifest,
++                              long From, long Until)
++{
++    internal byte[] Payload()
++    {
++        using var buffer = new MemoryStream();
++        using var writer = new BinaryWriter(buffer, Encoding.UTF8, true);
++        writer.Write("BTWN/B53/F06/R33/approval/v1");
++        writer.Write(Id.ToByteArray());
++        writer.Write(Owner);
++        writer.Write(Scope);
++        writer.Write(Manifest);
++        writer.Write(From);
++        writer.Write(Until);
++        writer.Flush();
++        return buffer.ToArray();
++    }
++}
++
++// One issuer per supervised launch. Its state directory belongs to the issuer,
++// is provisioned externally and survives process restarts. Never reopen grants.
++public sealed class GrantIssuer
++{
++    private readonly object gate = new();
++    private readonly byte[] ownerKey;
++    private readonly string owner, issuerSid, observerSid, childSid, manifest, ledger;
++    private readonly ILaunchBoundary boundary;
++    private readonly Func<long> now;
++    private Approval pending;
++    private Approval redeemed;
++    private Launch launch;
++    private byte[] digest;
++    public const string Scope = "B53/F06/R33/synthetic";
++
++    public GrantIssuer(byte[] publicKey, string owner, string issuerSid, string observerSid,
++        string childSid, string manifest, string protectedLedger, ILaunchBoundary boundary,
++        Func<long> trustedClock)
++    {
++        if (String.IsNullOrWhiteSpace(owner) || String.IsNullOrWhiteSpace(issuerSid) ||
++            String.IsNullOrWhiteSpace(observerSid) || String.IsNullOrWhiteSpace(childSid) ||
++            issuerSid == childSid || issuerSid == observerSid || observerSid == childSid ||
++            manifest == null || manifest.Length != 64 || Convert.FromHexString(manifest).Length != 32 ||
++            !Path.IsPathFullyQualified(protectedLedger) || !Directory.Exists(protectedLedger))
++            throw new ArgumentException("Invalid issuer configuration");
++        ownerKey = (byte[])publicKey.Clone();
++        this.owner = owner;
++        this.issuerSid = issuerSid;
++        this.observerSid = observerSid;
++        this.childSid = childSid;
++        this.manifest = manifest;
++        ledger = protectedLedger;
++        this.boundary = boundary;
++        now = trustedClock;
++    }
++
++    private static void Require(bool ok, string code)
++    {
++        if (!ok) throw new UnauthorizedAccessException(code);
++    }
++
++    private Launch Verify(Approval approval, bool observer)
++    {
++        long time = now();
++        Require(approval.Id != Guid.Empty && approval.Owner == owner && approval.Scope == Scope, "approval");
++        Require(approval.From <= time && time < approval.Until, "time");
++        Require(approval.Manifest == manifest && boundary.MeasuredManifest() == manifest, "manifest");
++        Require(boundary.IssuerSid == issuerSid, "issuer");
++        Launch actual = boundary.HeldLaunch();
++        Require(actual.ObserverAlive && actual.InExactJob &&
++            actual.Observer.Sid == observerSid && actual.Child.Sid == childSid &&
++            actual.Observer.Pid > 0 && actual.Child.Pid > 0 && actual.Observer.Pid != actual.Child.Pid &&
++            actual.Observer.Created > 0 && actual.Child.Created > 0, "launch");
++        Require(boundary.ConnectedPeer() == (observer ? actual.Observer : actual.Child), "peer");
++        return actual;
++    }
++
++    // An exclusive create reserves this approval across threads, issuers and
++    // restarts. An incomplete marker after a crash conservatively burns the ID.
++    private void Record(Approval approval, string phase, string reportHash = "")
++    {
++        string file = Path.Combine(ledger, approval.Id.ToString("N") + "." + phase);
++        using var output = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None,
++                                          4096, FileOptions.WriteThrough);
++        byte[] entry = Encoding.UTF8.GetBytes(String.Join("\n", Scope, manifest, phase,
++            approval.Id.ToString("N"), owner, issuerSid, observerSid, launch.Observer.Pid,
++            launch.Observer.Created, childSid, launch.Child.Pid, launch.Child.Created, now(), reportHash));
++        output.Write(entry);
++        output.Flush(true);
++    }
++
++    public byte[] Issue(Approval approval, byte[] signature)
++    {
++        lock (gate)
++        {
++            using var key = ECDsa.Create();
++            key.ImportSubjectPublicKeyInfo(ownerKey, out int read);
++            Require(read == ownerKey.Length && key.VerifyData(approval.Payload(), signature,
++                HashAlgorithmName.SHA256), "signature");
++            Require(pending == null && redeemed == null, "pending");
++            launch = Verify(approval, true);
++            byte[] capability = RandomNumberGenerator.GetBytes(32);
++            Record(approval, "issued");
++            digest = SHA256.HashData(capability);
++            pending = approval;
++            return capability;
++        }
++    }
++
++    internal void CheckChild()
++    {
++        lock (gate)
++        {
++            Require(pending != null, "no grant");
++            Require(Verify(pending, false) == launch, "launch changed");
++        }
++    }
++
++    public void Consume(byte[] capability)
++    {
++        lock (gate)
++        {
++            Require(pending != null, "no grant");
++            Require(Verify(pending, false) == launch, "launch changed");
++            Require(capability != null && capability.Length == 32 &&
++                CryptographicOperations.FixedTimeEquals(digest, SHA256.HashData(capability)), "capability");
++            Approval consumed = pending;
++            pending = null;
++            CryptographicOperations.ZeroMemory(digest);
++            Record(consumed, "consumed"); // fault burns the grant before returning
++            redeemed = consumed;
++        }
++    }
++
++    // Invoked by the issuer's trusted outer supervisor after both retained
++    // processes terminate. There is no completion operation on the peer channel.
++    internal void Complete(Func<ObservedRun> observe)
++    {
++        lock (gate)
++        {
++            Require(redeemed != null, "no redemption");
++            Approval approval = redeemed;
++            redeemed = null;
++            string hash = observe().Verify();
++            Record(approval, "verified", hash);
++        }
++    }
++}
+diff --git a/Development/Review/B53_F06_R33/Manifest.cs b/Development/Review/B53_F06_R33/Manifest.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..622776103f76b677efcdb12feef314583c89b8c1
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/Manifest.cs
+@@ -0,0 +1,44 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Security.Cryptography;
++using System.Text;
++
++namespace B53.R33;
++
++// The owner signs the resulting digest in Approval. The issuer independently
++// constructs it from locked file streams and a verified governing Git tree.
++public static class Manifest
++{
++    private static readonly string[] Paths = {
++        "controller", "observer", "issuer", "AGENTS.md", "TODOLIST.md",
++        "docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md", "docs/INDEX.md",
++        "docs/BASELINE_REGISTRY.json", "docs/LESSONS_LEARNED.md",
++        "docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md",
++        "docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md",
++        "docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md",
++        "docs/product/BTWN_PROGRAM_SCOPE_POLICY.md", "docs/product/BTWN_V1_0_RELEASE_SCOPE.md",
++        "docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md",
++        "docs/technical/STEP09_API_SECURITY.md"
++    };
++    public static string Digest(string governingCommit, string registryBlob, string registryVersion,
++                                int registryCount, Func<string,Stream> lockedInput)
++    {
++        using var bytes = new MemoryStream();
++        using var writer = new BinaryWriter(bytes, Encoding.UTF8, true);
++        writer.Write("BTWN/R33/manifest/v1");
++        writer.Write(Convert.FromHexString(governingCommit.Length == 40 ? governingCommit : throw new FormatException()));
++        writer.Write(Convert.FromHexString(registryBlob.Length == 40 ? registryBlob : throw new FormatException()));
++        writer.Write(registryVersion);
++        writer.Write(registryCount);
++        foreach (string path in Paths)
++        {
++            var stream = lockedInput(path);
++            stream.Position = 0;
++            writer.Write(path);
++            writer.Write(SHA256.HashData(stream));
++        }
++        writer.Flush();
++        return Convert.ToHexString(SHA256.HashData(bytes.ToArray()));
++    }
++}
+diff --git a/Development/Review/B53_F06_R33/ObservedRun.cs b/Development/Review/B53_F06_R33/ObservedRun.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a335af80b8c94b5892ade6669ef829dbd42b1aa8
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/ObservedRun.cs
+@@ -0,0 +1,40 @@
++using System;
++using System.IO;
++using System.Security.Cryptography;
++using System.Text.Json;
++
++namespace B53.R33;
++
++// The outer supervisor supplies actual exit evidence and the report stream
++// locked since the reviewed observer published it. No packet field can supply
++// these inputs. Completion is separate from permission to run the scoped work.
++public sealed record ObservedRun(int ObserverExit, int ControllerExit, bool TimedOut,
++    bool TreeEmpty, bool CleanupSucceeded, Stream LockedReport, string PublishedSha256)
++{
++    internal string Verify()
++    {
++        if (ObserverExit != 0 || ControllerExit != 0 || TimedOut || !TreeEmpty || !CleanupSucceeded)
++            throw new UnauthorizedAccessException("supervision");
++        LockedReport.Position = 0;
++        if (LockedReport.Length < 2 || LockedReport.Length > 1048576)
++            throw new InvalidDataException("report size");
++        using var snapshot = new MemoryStream();
++        LockedReport.CopyTo(snapshot);
++        byte[] bytes = snapshot.ToArray();
++        string hash = Convert.ToHexString(SHA256.HashData(bytes));
++        if (!String.Equals(hash, PublishedSha256, StringComparison.OrdinalIgnoreCase))
++            throw new UnauthorizedAccessException("report integrity");
++        using var json = JsonDocument.Parse(bytes);
++        var r = json.RootElement;
++        // These fields are emitted only after the pinned R3.2 observer's
++        // Assert-RunEvidence, stream rehashes and canonical-governance checks.
++        if (r.GetProperty("status").GetString() != "SCOPED_CONTROLLER_AND_CHILD_VERIFIED_PENDING_OBSERVER_EXIT" ||
++            r.GetProperty("controller_actual_exit").GetInt32() != ControllerExit ||
++            r.GetProperty("git_calls_verified").GetInt32() != 40 ||
++            r.GetProperty("python_calls_verified").GetInt32() != 4 ||
++            r.GetProperty("full_integration").GetString() != "BLOCKED" ||
++            r.GetProperty("release_gate").GetString() != "V1_NO_GO")
++            throw new UnauthorizedAccessException("observer evidence");
++        return hash;
++    }
++}
+diff --git a/Development/Review/B53_F06_R33/Run-Synthetic.ps1 b/Development/Review/B53_F06_R33/Run-Synthetic.ps1
+new file mode 100644
+index 0000000000000000000000000000000000000000..7887368926b0a5b300d16e1ae97ccc800865a967
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/Run-Synthetic.ps1
+@@ -0,0 +1,33 @@
++#Requires -Version 7.6.10
++param([Parameter(Mandatory)][string]$Evidence)
++$ErrorActionPreference = 'Stop'
++if (Test-Path -LiteralPath $Evidence) { throw 'New evidence path required' }
++$null = New-Item -ItemType Directory -Path $Evidence
++$names = @('valid grant and audit','foreign signer','signed field modification','owner scope and ID',
++    'validity boundaries','source and governing file drift','registry binding','issuer principal',
++    'observer authentication','child SID and PID','process generation','exact job membership',
++    'observer lifetime','invalid capability','repeat redemption','restart approval replay',
++    'concurrent redemption','audit fault burns grant')
++$paths = @('GrantIssuer.cs','GrantChannel.cs','Manifest.cs','ObservedRun.cs','WindowsGrantSession.cs','WindowsLaunchBoundary.cs','SyntheticTests.cs') |
++    ForEach-Object { Join-Path $PSScriptRoot $_ }
++$hashes = @($paths + $PSCommandPath | Get-FileHash | Select-Object @{n='file';e={Split-Path $_.Path -Leaf}},Hash)
++$results = @()
++$failure = $null
++try {
++    Add-Type -Path $paths
++    for ($i=0; $i -lt $names.Count; $i++) {
++        $status = 'PASS'
++        $detail = $null
++        try { [B53.R33.SyntheticTests]::Run($i+1, $Evidence) }
++        catch { $status = 'FAIL'; $detail = $_.Exception.GetBaseException().Message }
++        $results += [ordered]@{id=$i+1; name=$names[$i]; status=$status; detail=$detail}
++    }
++} catch { $failure = $_.Exception.Message }
++$exitCode = [int]($null -ne $failure -or $results.Count -ne 18 -or @($results | Where-Object status -eq FAIL).Count -gt 0)
++[ordered]@{scope='Reconstructed synthetic coverage; ephemeral keys, modeled peers and Job; no native calls';
++    pwsh=$PSVersionTable.PSVersion.ToString(); dotnet=[Environment]::Version.ToString(); sources=$hashes;
++    results=$results; failure=$failure; exit=$exitCode} | ConvertTo-Json -Depth 6 |
++    Set-Content -LiteralPath (Join-Path $Evidence 'results.json') -Encoding utf8NoBOM
++$results | ForEach-Object { Write-Output "$($_.id) $($_.name) $($_.status) $($_.detail)" }
++if ($failure) { Write-Output $failure }
++exit $exitCode
+diff --git a/Development/Review/B53_F06_R33/SyntheticTests.cs b/Development/Review/B53_F06_R33/SyntheticTests.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..deee1fa2a323288f12d9f97e3e1f6c83ad17802a
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/SyntheticTests.cs
+@@ -0,0 +1,225 @@
++using System;
++using System.IO;
++using System.Linq;
++using System.Security.Cryptography;
++using System.Text;
++using System.Threading;
++using System.Threading.Tasks;
++
++namespace B53.R33;
++
++internal sealed class FixtureBoundary : ILaunchBoundary
++{
++    public Peer Observer = new("observer", 71, 100);
++    public Peer Child = new("child", 72, 101);
++    public Peer Peer;
++    public bool Job = true, Alive = true;
++    public string IssuerSid { get; set; } = "issuer";
++    public string ManifestHash;
++    public Launch HeldLaunch() => new(Observer, Child, Job, Alive);
++    public Peer ConnectedPeer() => Peer;
++    public string MeasuredManifest() => ManifestHash;
++}
++
++public sealed class SyntheticTests : IDisposable
++{
++    private readonly ECDsa key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
++    private readonly FixtureBoundary b = new();
++    private readonly string dir;
++    private readonly Approval a;
++    private long time = 150;
++    private readonly GrantIssuer issuer;
++    private readonly byte[] sig;
++    private static string Measure(string changed = "", string version = "1.95", int count = 713)
++    {
++        return Manifest.Digest("52dbf83421ed1de4021e38ce3dceb5d05bcada81",
++            "acb6b2ad8f5a7e1c9d5b81c7b9559b3005219828", version, count,
++            path => new MemoryStream(Encoding.UTF8.GetBytes(path == changed ? "changed" : path)));
++    }
++    private GrantIssuer NewIssuer() => new(key.ExportSubjectPublicKeyInfo(), "owner", "issuer",
++        "observer", "child", a.Manifest, dir, b, () => time);
++    private SyntheticTests(string parent)
++    {
++        dir = Directory.CreateDirectory(Path.Combine(parent, Guid.NewGuid().ToString("N"))).FullName;
++        b.ManifestHash = Measure();
++        b.Peer = b.Observer;
++        a = new Approval(Guid.NewGuid(), "owner", GrantIssuer.Scope, b.ManifestHash, 100, 200);
++        issuer = NewIssuer();
++        sig = Sign(a);
++    }
++    private byte[] Sign(Approval value) => key.SignData(value.Payload(), HashAlgorithmName.SHA256);
++    private byte[] Issue() => issuer.Issue(a, sig);
++    private byte[] Ready()
++    {
++        byte[] cap = Issue();
++        b.Peer = b.Child;
++        return cap;
++    }
++    private static void Deny(Action action, string code)
++    {
++        try { action(); }
++        catch (UnauthorizedAccessException ex) when (ex.Message == code) { return; }
++        throw new Exception("expected denial " + code);
++    }
++    private static void IoFault(Action action)
++    {
++        try { action(); }
++        catch (IOException) { return; }
++        throw new Exception("expected exclusive-create fault");
++    }
++    private static void Check(bool ok) { if (!ok) throw new Exception("assertion failed"); }
++
++    // Models the reviewed R3.2 observer's provisional output and the independent
++    // outer exit observation. Runs without launching any process.
++    private static ObservedRun Outcome()
++    {
++        byte[] bytes = Encoding.UTF8.GetBytes("""
++            {"status":"SCOPED_CONTROLLER_AND_CHILD_VERIFIED_PENDING_OBSERVER_EXIT",
++             "controller_actual_exit":0,"git_calls_verified":40,"python_calls_verified":4,
++             "full_integration":"BLOCKED","release_gate":"V1_NO_GO"}
++            """);
++        return new ObservedRun(0,0,false,true,true,new MemoryStream(bytes),Convert.ToHexString(SHA256.HashData(bytes)));
++    }
++
++    private sealed class EchoPipe : MemoryStream
++    {
++        public override System.Threading.Tasks.ValueTask WriteAsync(ReadOnlyMemory<byte> data,
++            CancellationToken token = default)
++        {
++            token.ThrowIfCancellationRequested();
++            Write(data.Span);
++            Position = 0;
++            return System.Threading.Tasks.ValueTask.CompletedTask;
++        }
++    }
++
++    private void Cases(int i)
++    {
++        switch (i)
++        {
++            case 1:
++            {
++                var channel = new GrantChannel(issuer);
++                channel.ObserverConnected(a,sig);
++                b.Peer = b.Child;
++                using var pipe = new EchoPipe();
++                channel.ChildConnected(pipe,CancellationToken.None).GetAwaiter().GetResult();
++                Check(pipe.Length==33 && pipe.ToArray()[32]==1);
++                issuer.Complete(Outcome);
++                string audit = File.ReadAllText(Path.Combine(dir, a.Id.ToString("N") + ".consumed"));
++                Check(audit.Contains(a.Manifest) && audit.Contains("consumed") &&
++                    !audit.Contains(Convert.ToHexString(pipe.ToArray()[..32])) && Directory.GetFiles(dir).Length == 3);
++                Deny(() => issuer.Complete(Outcome), "no redemption");
++                break;
++            }
++            case 2:
++                using (var foreign = ECDsa.Create(ECCurve.NamedCurves.nistP256))
++                    Deny(() => issuer.Issue(a, foreign.SignData(a.Payload(), HashAlgorithmName.SHA256)), "signature");
++                break;
++            case 3:
++                Deny(() => issuer.Issue(a with { Until = 900 }, sig), "signature");
++                break;
++            case 4:
++                foreach (var wrong in new[]{a with {Owner="other"}, a with {Scope="native"}, a with {Id=Guid.Empty}})
++                    Deny(() => issuer.Issue(wrong, Sign(wrong)), "approval");
++                break;
++            case 5:
++                time = 99;
++                Deny(() => Issue(), "time");
++                time = 100;
++                byte[] expired = Ready();
++                time = 200;
++                Deny(() => issuer.Consume(expired), "time");
++                break;
++            case 6:
++                foreach (string path in new[]{"controller","observer","issuer","docs/LESSONS_LEARNED.md"})
++                {
++                    b.ManifestHash = Measure(path);
++                    Deny(() => Issue(), "manifest");
++                }
++                break;
++            case 7:
++                foreach (string hash in new[]{Measure(version:"1.94"), Measure(count:707),
++                    Measure("docs/BASELINE_REGISTRY.json")})
++                {
++                    b.ManifestHash = hash;
++                    Deny(() => Issue(), "manifest");
++                }
++                break;
++            case 8:
++                b.IssuerSid = "child";
++                Deny(() => Issue(), "issuer");
++                break;
++            case 9:
++                b.Peer = b.Child;
++                Deny(() => Issue(), "peer");
++                break;
++            case 10:
++                byte[] leaked = Ready();
++                b.Peer = b.Child with { Pid=73 };
++                Deny(() => issuer.Consume(leaked), "peer");
++                b.Peer = b.Child with { Sid="foreign" };
++                Deny(() => issuer.Consume(leaked), "peer");
++                break;
++            case 11:
++                byte[] reused = Ready();
++                b.Peer = b.Child = b.Child with { Created=103 };
++                Deny(() => issuer.Consume(reused), "launch changed");
++                break;
++            case 12:
++                byte[] detached = Ready();
++                b.Job = false;
++                Deny(() => issuer.Consume(detached), "launch");
++                break;
++            case 13:
++                byte[] orphan = Ready();
++                b.Alive = false;
++                Deny(() => issuer.Consume(orphan), "launch");
++                var completed = Outcome();
++                foreach (var failed in new[]{completed with {TimedOut=true},completed with {TreeEmpty=false},
++                    completed with {CleanupSucceeded=false},completed with {ObserverExit=1},completed with {ControllerExit=1}})
++                    Deny(() => failed.Verify(),"supervision");
++                break;
++            case 14:
++                byte[] altered = Ready();
++                altered[0] ^= 1;
++                Deny(() => issuer.Consume(altered), "capability");
++                break;
++            case 15:
++                byte[] replay = Ready();
++                issuer.Consume(replay);
++                Deny(() => issuer.Consume(replay), "no grant");
++                break;
++            case 16:
++                Issue();
++                var restarted = NewIssuer();
++                IoFault(() => restarted.Issue(a, sig));
++                break;
++            case 17:
++                byte[] contested = Ready();
++                int wins=0, rejected=0;
++                Parallel.For(0, 16, _ => {
++                    try { issuer.Consume(contested); Interlocked.Increment(ref wins); }
++                    catch (UnauthorizedAccessException ex) when (ex.Message=="no grant")
++                    { Interlocked.Increment(ref rejected); }
++                });
++                Check(wins==1 && rejected==15);
++                break;
++            case 18:
++                byte[] interrupted = Ready();
++                File.WriteAllText(Path.Combine(dir,a.Id.ToString("N")+".consumed"), "fault fixture");
++                IoFault(() => issuer.Consume(interrupted));
++                Deny(() => issuer.Consume(interrupted), "no grant");
++                Deny(() => issuer.Complete(Outcome), "no redemption");
++                Deny(() => (Outcome() with {PublishedSha256=new string('0',64)}).Verify(),"report integrity");
++                break;
++            default: throw new ArgumentOutOfRangeException();
++        }
++    }
++    public void Dispose() => key.Dispose();
++    public static void Run(int index, string output)
++    {
++        using var test = new SyntheticTests(output);
++        test.Cases(index);
++    }
++}
+diff --git a/Development/Review/B53_F06_R33/WindowsGrantSession.cs b/Development/Review/B53_F06_R33/WindowsGrantSession.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..ee3874777c7fb7ade1a8f77221a216ef9ee1b0d4
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/WindowsGrantSession.cs
+@@ -0,0 +1,82 @@
++using System;
++using System.Diagnostics;
++using System.IO;
++using System.IO.Pipes;
++using System.Security.Cryptography;
++using System.Threading;
++using System.Threading.Tasks;
++using Microsoft.Win32.SafeHandles;
++
++namespace B53.R33;
++
++// Source-only host entry. Handles, trust anchors, approved manifest, fixed
++// protected ledger and deadline belong to the external low-privilege issuer.
++// Each instance is for a single launch; the issuer owns and serializes both
++// authenticated connections. No untrusted request selects files or processes.
++public static class WindowsGrantSession
++{
++    public static async Task AuthorizeChild(Process observer, Process child, SafeFileHandle job,
++        NamedPipeServerStream observerPipe, NamedPipeServerStream childPipe,
++        byte[] ownerPublicKey, string owner, string issuerSid, string observerSid, string childSid,
++        string approvedManifest, string ledger, Func<string> measureLockedManifest,
++        Approval approval, byte[] signature, Func<Launch, CancellationToken, Task<ObservedRun>> supervise,
++        CancellationToken deadline)
++    {
++        using var ownedJob = job; // host transfers its sole non-inheritable job handle
++        using var lifetime = CancellationTokenSource.CreateLinkedTokenSource(deadline);
++        lifetime.CancelAfter(TimeSpan.FromMinutes(30)); // retained R3.2 upper bound
++        var token = lifetime.Token;
++        NamedPipeServerStream active = observerPipe;
++        var boundary = new WindowsLaunchBoundary(observer, child, job, () => active, measureLockedManifest);
++        var issuer = new GrantIssuer(ownerPublicKey, owner, issuerSid, observerSid, childSid,
++            approvedManifest, ledger, boundary, () => DateTimeOffset.UtcNow.ToUnixTimeSeconds());
++        var channel = new GrantChannel(issuer);
++        await observerPipe.WaitForConnectionAsync(token);
++        // RunAsClient impersonates the security context of the last message read.
++        var hello = new byte[1];
++        await observerPipe.ReadExactlyAsync(hello.AsMemory(), token);
++        if (hello[0] != 1) throw new InvalidDataException("observer hello");
++        channel.ObserverConnected(approval, signature);
++        Launch launched = boundary.HeldLaunch();
++        active = childPipe;
++        await childPipe.WaitForConnectionAsync(token);
++        await childPipe.ReadExactlyAsync(hello.AsMemory(), token);
++        if (hello[0] != 2) throw new InvalidDataException("child hello");
++        await channel.ChildConnected(childPipe, token);
++        var observed = await supervise(launched, token).WaitAsync(token);
++        token.ThrowIfCancellationRequested();
++        issuer.Complete(() => boundary.MeasureExit(observed));
++    }
++
++    public static async Task EnterObserver(NamedPipeClientStream pipe, Process heldIssuer,
++        Peer trustedIssuer, CancellationToken deadline)
++    {
++        WindowsLaunchBoundary.CheckServer(pipe, heldIssuer, trustedIssuer);
++        await pipe.WriteAsync(new byte[] { 1 }.AsMemory(), deadline);
++        await pipe.FlushAsync(deadline);
++    }
++
++    // The controller must finish this handshake before entering scoped work.
++    // Its deployment bootstrap retains the independently authenticated issuer.
++    public static async Task RunController(NamedPipeClientStream pipe, Process heldIssuer,
++        Peer trustedIssuer, Func<CancellationToken,Task> reviewedControllerBody, CancellationToken deadline)
++    {
++        WindowsLaunchBoundary.CheckServer(pipe, heldIssuer, trustedIssuer);
++        await pipe.WriteAsync(new byte[] { 2 }.AsMemory(), deadline);
++        await pipe.FlushAsync(deadline);
++        var ticket = new byte[32];
++        try
++        {
++            await pipe.ReadExactlyAsync(ticket.AsMemory(), deadline);
++            await pipe.WriteAsync(ticket.AsMemory(), deadline);
++            await pipe.FlushAsync(deadline);
++            var ack = new byte[1];
++            await pipe.ReadExactlyAsync(ack.AsMemory(), deadline);
++            WindowsLaunchBoundary.CheckServer(pipe, heldIssuer, trustedIssuer);
++            if (ack[0] != 1) throw new UnauthorizedAccessException("issuer denied");
++        }
++        finally { CryptographicOperations.ZeroMemory(ticket); }
++        deadline.ThrowIfCancellationRequested();
++        await reviewedControllerBody(deadline);
++    }
++}
+diff --git a/Development/Review/B53_F06_R33/WindowsLaunchBoundary.cs b/Development/Review/B53_F06_R33/WindowsLaunchBoundary.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..2b085e03990965d6593808b678dd57689cc57c31
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/WindowsLaunchBoundary.cs
+@@ -0,0 +1,101 @@
++using System;
++using System.ComponentModel;
++using System.Diagnostics;
++using System.IO.Pipes;
++using System.Runtime.InteropServices;
++using System.Security.Principal;
++using Microsoft.Win32.SafeHandles;
++
++namespace B53.R33;
++
++// Host retains ownership of all handles. One authenticated pipe connection per
++// call. The issuer serializes dispatch and selects the connection internally.
++public sealed class WindowsLaunchBoundary : ILaunchBoundary
++{
++    // R3.2 native layouts and flags. Query the retained launch Job itself.
++    [StructLayout(LayoutKind.Sequential)] struct BasicLimits { public long perProcess,perJob; public uint flags; public UIntPtr minWorking,maxWorking; public uint activeLimit; public UIntPtr affinity; public uint priority,scheduling; }
++    [StructLayout(LayoutKind.Sequential)] struct IOCounts { public ulong a,b,c,d,e,f; }
++    [StructLayout(LayoutKind.Sequential)] struct ExtendedLimits { public BasicLimits basic; public IOCounts io; public UIntPtr processMem,jobMem,peakProcess,peakJob; }
++    [StructLayout(LayoutKind.Sequential)] struct Accounting { public long a,b,c,d; public uint faults,total,active,terminated; }
++    [DllImport("kernel32", EntryPoint="QueryInformationJobObject", SetLastError=true)]
++    private static extern bool Limits(SafeFileHandle job,int kind,out ExtendedLimits info,uint size,IntPtr returned);
++    [DllImport("kernel32", EntryPoint="QueryInformationJobObject", SetLastError=true)]
++    private static extern bool Counts(SafeFileHandle job,int kind,out Accounting info,uint size,IntPtr returned);
++    [DllImport("kernel32", SetLastError=true)]
++    private static extern bool GetNamedPipeClientProcessId(SafePipeHandle pipe, out uint pid);
++    [DllImport("kernel32", SetLastError=true)]
++    private static extern bool GetNamedPipeServerProcessId(SafePipeHandle pipe, out uint pid);
++    [DllImport("kernel32", SetLastError=true)]
++    private static extern bool IsProcessInJob(SafeProcessHandle process, SafeFileHandle job, out bool member);
++    [DllImport("advapi32", SetLastError=true)]
++    private static extern bool OpenProcessToken(SafeProcessHandle process, uint access, out SafeAccessTokenHandle token);
++    private readonly Process observer, child;
++    private readonly SafeFileHandle job;
++    private readonly Func<NamedPipeServerStream> connection;
++    private readonly Func<string> measure;
++
++    public WindowsLaunchBoundary(Process retainedObserver, Process retainedChild, SafeFileHandle exactJob,
++                                 Func<NamedPipeServerStream> issuerConnection, Func<string> lockedManifest)
++    {
++        observer = retainedObserver;
++        child = retainedChild;
++        job = exactJob;
++        connection = issuerConnection;
++        measure = lockedManifest;
++    }
++
++    public string MeasuredManifest() => measure();
++    public string IssuerSid
++    {
++        get { using var identity = WindowsIdentity.GetCurrent(); return identity.User.Value; }
++    }
++    private static Peer Observe(Process process)
++    {
++        if (!OpenProcessToken(process.SafeHandle, 8, out var token)) throw new Win32Exception();
++        using (token)
++        using (var identity = new WindowsIdentity(token.DangerousGetHandle()))
++            return new Peer(identity.User.Value, process.Id, process.StartTime.ToUniversalTime().ToFileTimeUtc());
++    }
++
++    internal static void CheckServer(NamedPipeClientStream pipe, Process heldIssuer, Peer pinnedIssuer)
++    {
++        if (!GetNamedPipeServerProcessId(pipe.SafePipeHandle, out uint pid)) throw new Win32Exception();
++        if (pid != heldIssuer.Id || Observe(heldIssuer) != pinnedIssuer || heldIssuer.HasExited)
++            throw new UnauthorizedAccessException("issuer endpoint");
++    }
++
++    public Peer ConnectedPeer()
++    {
++        var pipe = connection();
++        if (!GetNamedPipeClientProcessId(pipe.SafePipeHandle, out uint pid)) throw new Win32Exception();
++        // Only accept the two retained process objects. Never reopen a PID.
++        var process = pid == observer.Id ? observer : pid == child.Id ? child : null;
++        if (process == null || process.HasExited) throw new UnauthorizedAccessException("unknown peer");
++        Peer peer = Observe(process);
++        string sid = null;
++        pipe.RunAsClient(() => {
++            using var client = WindowsIdentity.GetCurrent(true);
++            sid = client?.User?.Value;
++        });
++        if (sid != peer.Sid || process.HasExited) throw new UnauthorizedAccessException("peer changed");
++        return peer;
++    }
++
++    public Launch HeldLaunch()
++    {
++        if (job.IsInvalid || job.IsClosed || child.HasExited) throw new UnauthorizedAccessException("inactive job");
++        if (!IsProcessInJob(child.SafeHandle, job, out bool member)) throw new Win32Exception();
++        if (!Limits(job,9,out var limits,(uint)Marshal.SizeOf<ExtendedLimits>(),IntPtr.Zero)) throw new Win32Exception();
++        if ((limits.basic.flags & 0x2000) == 0 || (limits.basic.flags & 0x1800) != 0)
++            throw new UnauthorizedAccessException("job limits");
++        return new Launch(Observe(observer), Observe(child), member, !observer.HasExited);
++    }
++
++    internal ObservedRun MeasureExit(ObservedRun evidence)
++    {
++        if (!observer.HasExited || !child.HasExited) throw new UnauthorizedAccessException("live process");
++        if (!Counts(job,1,out var counts,(uint)Marshal.SizeOf<Accounting>(),IntPtr.Zero)) throw new Win32Exception();
++        return evidence with { ObserverExit=observer.ExitCode, ControllerExit=child.ExitCode,
++            TreeEmpty=evidence.TreeEmpty && counts.active==0 };
++    }
++}

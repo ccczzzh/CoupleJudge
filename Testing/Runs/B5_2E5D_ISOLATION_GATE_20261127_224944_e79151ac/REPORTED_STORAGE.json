@@ -1,0 +1,19 @@
+{
+  "A": {
+    "READ_ONLY": true,
+    "authSessionPresent": true,
+    "status": "PASS",
+    "test": "E5D_5_STORAGE_INVENTORY",
+    "totalKeys": 1,
+    "unexpectedKeyCount": 0
+  },
+  "B": {
+    "READ_ONLY": true,
+    "authSessionPresent": true,
+    "status": "PASS",
+    "test": "E5D_5_STORAGE_INVENTORY",
+    "totalKeys": 1,
+    "unexpectedKeyCount": 0
+  },
+  "provenance": "USER_SUBMITTED_CONSOLE_OUTPUT_TRANSCRIBED_NOT_RAW_CAPTURE"
+}

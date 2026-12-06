@@ -1,0 +1,21 @@
+{
+  "Main": "5170fb31a7debff53f5cef60c51e70bd8f0c72d4",
+  "RegistryVersion": "1.22",
+  "OriginalPaths": 237,
+  "UniqueContent": 191,
+  "ProtectedUniqueContent": 108,
+  "PendingUniqueContent": 83,
+  "PendingCategories": {
+    "PREVIOUSLY_HELD": 17,
+    "ENVIRONMENT": 25,
+    "SENSITIVE_VALUE": 34,
+    "DATA": 3,
+    "ARCHIVE_OR_LARGE": 4
+  },
+  "DuplicatePathsRestored": 13,
+  "NewDuplicatePathsRestored": 7,
+  "RemainingDuplicatePaths": 33,
+  "VerifiedRecoverablePaths": 121,
+  "ApprovedNewUploads": 0,
+  "LocalOnlyPhysicalDiskRisk": true
+}

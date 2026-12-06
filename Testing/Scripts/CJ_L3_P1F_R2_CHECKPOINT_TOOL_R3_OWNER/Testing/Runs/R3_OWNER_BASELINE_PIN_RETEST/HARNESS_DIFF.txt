@@ -1,0 +1,47 @@
+--- R3.6_R2
++++ R3_OWNER
+@@ -8,7 +8,7 @@
+ INPUTS={"CJ_L3_P1F_R2_WINDOWS.zip":pathlib.Path(sys.argv[3]).resolve(strict=True),"CJ_L3_P1F_R2_ISOLATED_EVIDENCE.zip":pathlib.Path(sys.argv[4]).resolve(strict=True)}
+ assert len(sys.argv)==5
+ def h(b): return hashlib.sha256(b).hexdigest()
+-assert h((SCRIPTS/"CJ_P1F_R2_CHECKPOINT_R3_R2.py").read_bytes())=="e5b7d1855b05da6e904aa91fba56ac4f2c9964bdc1b9400bf13e78fc30ae8b69"
++assert h((SCRIPTS/"CJ_P1F_R2_CHECKPOINT_R3_OWNER.py").read_bytes())=="9b889ca3166dfa0a328068fe88b16a2b8478bedd2e56498248ee605c6f8b6025"
+ assert h((SCRIPTS/"CJ_P1F_R2_CHECKPOINT.py").read_bytes())=="0cb753f384e30331807e769f0ab526f741bbc69139515bcda5d499e7fcc01539"
+ @contextlib.contextmanager
+ def retained(name):
+@@ -33,7 +33,7 @@
+                 with (self.log/f"{i:04d}.result.json").open("x") as f: json.dump(event,f)
+     mod.Git=LoggedGit
+ 
+-P=pathlib.Path; p=SCRIPTS/'CJ_P1F_R2_CHECKPOINT_R3_R2.py'; spec=importlib.util.spec_from_file_location('checkpoint',p); m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
++P=pathlib.Path; p=SCRIPTS/'CJ_P1F_R2_CHECKPOINT_R3_OWNER.py'; spec=importlib.util.spec_from_file_location('checkpoint',p); m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ root=SCRIPTS; assert len(m.PLAN['archives'])==2
+ with retained('INHERITED') as td:
+  d=P(td);rep={'git_steps':[]};g=m.Git(shutil.which('git'),m.mkdir(d/'LOG'),m.mkdir(d/'HOOKS'),rep,local_test=True)
+@@ -123,7 +123,7 @@
+  print("PASS supplementary retained failure fixture, exact Git argv, streams and nonzero exit")
+ 
+ # R3.6 additions. Use synthetic Git governance blobs, then restore production pins.
+-pre=json.loads((RUN/'PREFLIGHT.json').read_text());assert m.GOV==pre['governance'] and m.MAIN==pre['reviewed_main'] and m.PLAN['registry']=='1.75' and m.PLAN['registry_records']==531
++pre=json.loads((RUN/'PREFLIGHT.json').read_text());assert m.GOV==pre['governance'] and m.MAIN==pre['reviewed_main'] and m.PLAN['registry']=='1.76' and m.PLAN['registry_records']==541
+ actual_gov=dict(m.GOV)
+ with retained('GOVERNANCE_FIXTURES') as d:
+     report={'git_steps':[]};g=m.Git(shutil.which('git'),m.mkdir(d/'LOG'),m.mkdir(d/'HOOKS'),report,local_test=True)
+@@ -143,7 +143,7 @@
+         try:fn();raise AssertionError('unexpected acceptance '+code)
+         except m.Blocked as e:assert str(e)==code,(str(e),code)
+     try:
+-        good,pins=commit_fixture('1.75',531,False,'synthetic valid')
++        good,pins=commit_fixture('1.76',541,False,'synthetic valid')
+         m.GOV=pins
+         g.call(seed,'SEED_PUSH','push','origin',good+':refs/heads/main')
+         # Actual publish path with check_gov=True; small payload, separate from original 32/32.
+@@ -153,7 +153,7 @@
+         m.GOV=dict(pins);m.GOV['TODOLIST.md']='0'*40
+         blocked_expected(lambda:m.verify_governance(g,seed,good,{}),'GOVERNANCE_PIN_MISMATCH')
+         print('PASS R3-G02 wrong governance blob rejected')
+-        for name,version,count,approved in [('G03','1.74',531,False),('G04','1.75',530,False),('G05','1.75',531,True)]:
++        for name,version,count,approved in [('G03','1.75',541,False),('G04','1.76',540,False),('G05','1.76',541,True)]:
+             bad,bpins=commit_fixture(version,count,approved,name);m.GOV=bpins
+             blocked_expected(lambda:m.verify_governance(g,seed,bad,{}),'REGISTRY_GATE');print('PASS R3-'+name+' registry gate rejected')
+     finally:m.GOV=actual_gov

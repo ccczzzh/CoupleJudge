@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "d:\\Program Files\\Git\\cmd\\git.EXE",
+    "-C",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a\\RECOVERY_REPO",
+    "-c",
+    "core.hooksPath=E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a\\NO_HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=never",
+    "fetch",
+    "--no-tags",
+    "--no-recurse-submodules",
+    "origin",
+    "refs/heads/checkpoint/2026-12-04-l3-p1f-r2-cp-r3-owner-20261204_104232_f89b24c7ef9a"
+  ],
+  "step": "FETCH_CHECKPOINT",
+  "started_utc": "2026-12-04T10:42:57.876403+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:43:00.723499+00:00",
+  "result": {
+    "step": "FETCH_CHECKPOINT",
+    "args": [
+      "fetch",
+      "--no-tags",
+      "--no-recurse-submodules",
+      "origin",
+      "refs/heads/checkpoint/2026-12-04-l3-p1f-r2-cp-r3-owner-20261204_104232_f89b24c7ef9a"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "81b3ba7b23b7067fbba626cc59c4283f1cdf0fe98b6eaf912f0a4c90db769e31"
+  }
+}

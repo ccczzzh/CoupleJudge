@@ -1,0 +1,19 @@
+{
+  "historical_config_recovered": false,
+  "historical_config_hash_match": "UNKNOWN",
+  "frontend_source_chain_verified": true,
+  "backend_source_chain_verified": true,
+  "historical_build_fully_verified": false,
+  "integration_readiness": "NO_GO_PENDING_NEW_TRACEABLE_CANDIDATE_APPROVAL",
+  "business_code_modified": false,
+  "build_executed": false,
+  "database_accessed": false,
+  "checkpoint": "e8683e824d352e35c72aa5e4f2deb51b4ace0509",
+  "remaining": [
+    "historical config not recovered",
+    "D generator not found in scanned loose scripts",
+    "current frontend/backend not attested to historical phones or live containers",
+    "security regression not rerun",
+    "production release blockers remain"
+  ]
+}

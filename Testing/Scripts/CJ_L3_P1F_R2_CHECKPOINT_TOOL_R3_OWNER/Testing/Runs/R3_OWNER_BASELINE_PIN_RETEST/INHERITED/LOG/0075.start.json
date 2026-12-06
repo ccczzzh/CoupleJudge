@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/INHERITED/PUBLISH",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/INHERITED/HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "update-index",
+    "--add",
+    "--cacheinfo",
+    "100644,36382b03e20b6886ff42747499c1fc67b1a7c632,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/SOURCE_SHA256.txt"
+  ],
+  "step": "INDEX_ADD",
+  "started_utc": "2026-12-04T10:35:26.110365+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB"
+}

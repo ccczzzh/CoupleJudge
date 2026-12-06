@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/SEED",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "cat-file",
+    "blob",
+    "d99397fd16959bff57f58b824dd4062803c76553:docs/BASELINE_REGISTRY.json"
+  ],
+  "step": "REGISTRY_RAW",
+  "started_utc": "2026-12-04T10:35:28.358221+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:35:28.364339+00:00",
+  "result": {
+    "step": "REGISTRY_RAW",
+    "args": [
+      "cat-file",
+      "blob",
+      "d99397fd16959bff57f58b824dd4062803c76553:docs/BASELINE_REGISTRY.json"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "58fcdeec0990b99c65493880700e01e8b0b74bbb728a6d2da86d2c843120f831",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "APP_CODE_CHANGES": "NO",
+  "AUTHENTICATED_ACCESS": "NOT_TESTED",
+  "DB_CHECKS": {
+    "BOUND_FLAGS_TRUE": true,
+    "EXACT_COUNTS": true,
+    "EXACT_NEW_MEMBERS": true,
+    "FROZEN_ACTOR_IDENTITIES": true,
+    "INVITE_HISTORY_ONLY_ALLOWED_ROTATIONS": true,
+    "NEW_RELATION_ACTIVE_AND_CORRECT_PAIR": true,
+    "NEW_RELATION_DISTINCT": true,
+    "NEW_RELATION_EMPTY_CASES": true,
+    "OLD_CASE_KEYS_UNCHANGED": true,
+    "OLD_RELATION_UNCHANGED": true,
+    "ONE_NEW_ACCEPTED_INVITE_A_TO_B": false,
+    "ONLY_ONE_RELATION_ADDED": true,
+    "ONLY_TWO_MEMBERS_ADDED": true,
+    "ROW_HASH_COVERAGE": true,
+    "TABLE_SET_AND_SCHEMA": true,
+    "UNCHANGED_auth_sessions": true,
+    "UNCHANGED_compromise_records": true,
+    "UNCHANGED_couple_lifecycle_events": true,
+    "UNCHANGED_couple_operation_idempotency": true,
+    "UNCHANGED_couple_unlink_requests": true,
+    "UNCHANGED_decision_constraints": true,
+    "UNCHANGED_decisions": true,
+    "UNCHANGED_notifications": true,
+    "UNCHANGED_outcome_review_archives": true,
+    "UNCHANGED_outcome_reviews": true,
+    "UNCHANGED_outcome_revisions": true,
+    "USER_ONLY_BOUND_FLAG_CHANGED": true
+  },
+  "DB_CHECKS_PASSED": "26/27",
+  "DB_WRITES": "NO",
+  "DIAGNOSTIC_CAPTURE": "PASS",
+  "DIAGNOSTIC_ONLY": true,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2E5D_POST_REBIND_DB_DIAG_20261127_221054_0c03d427",
+  "EXIT_CODE": 1,
+  "FAILED_DB_CHECKS": [
+    "ONE_NEW_ACCEPTED_INVITE_A_TO_B"
+  ],
+  "FORMAL_E5D_GATE_CREATED": "NO",
+  "INHERITED_HOST_CHECKS": {
+    "CONTAINERS_UNCHANGED": "PASS",
+    "D1_SOURCE": "140/140 PASS",
+    "D5C_CONTRACTS": "109/109 PASS",
+    "DB_PROJECTION_STABLE": "PASS",
+    "E5D_DB_WITNESS_GATE": "FAIL",
+    "ERROR_TYPE": "RuntimeError",
+    "EXIT_CODE": 1,
+    "FAILED_STAGE": "Verifying read-only preservation",
+    "FROZEN_PAYLOAD": "56/56 PASS",
+    "RUNNING_APP_SOURCE": "73/73 PASS",
+    "SERVE_UNCHANGED": "PASS",
+    "STATUS": "FAIL"
+  },
+  "INVITE_DIAGNOSTIC": {
+    "acceptor_is_A": true,
+    "acceptor_is_B": false,
+    "created_at_le_linked_date": true,
+    "created_at_present": true,
+    "expires_at_present": true,
+    "expires_minus_linked_seconds": 1773.0,
+    "expires_minus_used_seconds": 1773.0,
+    "inviter_is_A": false,
+    "inviter_is_B": true,
+    "linked_date_lt_expires_at": true,
+    "linked_date_present": true,
+    "linked_date_type": "datetime",
+    "linked_minus_created_seconds": 27.0,
+    "new_invite_count": 1,
+    "original_predicate": false,
+    "status_accepted": true,
+    "time_column_metadata": [
+      [
+        "couple_invites",
+        "created_at",
+        "datetime",
+        0
+      ],
+      [
+        "couple_invites",
+        "expires_at",
+        "datetime",
+        0
+      ],
+      [
+        "couple_invites",
+        "used_at",
+        "datetime",
+        0
+      ],
+      [
+        "couples",
+        "linked_date",
+        "datetime",
+        0
+      ],
+      [
+        "current_couple_memberships",
+        "created_at",
+        "datetime",
+        0
+      ]
+    ],
+    "time_types": {
+      "created_at": "datetime",
+      "expires_at": "datetime",
+      "used_at": "datetime"
+    },
+    "used_at_equals_linked_date": true,
+    "used_at_present": true,
+    "used_minus_created_seconds": 27.0,
+    "used_minus_linked_seconds": 0.0
+  },
+  "NEW_RELATION_DISTINCT": "PASS",
+  "POST_REBIND_COUNTS": {
+    "auth_sessions": 16,
+    "compromise_records": 0,
+    "couple_invites": 5,
+    "couple_lifecycle_events": 5,
+    "couple_operation_idempotency": 5,
+    "couple_unlink_requests": 2,
+    "couples": 5,
+    "current_couple_memberships": 6,
+    "decision_constraints": 0,
+    "decisions": 4,
+    "notifications": 0,
+    "outcome_review_archives": 0,
+    "outcome_reviews": 0,
+    "outcome_revisions": 0,
+    "users": 6
+  },
+  "POST_REBIND_PROJECTION_SHA256": "fc05a9b2579877cc9e32efd58119b3f25fda44656294f5e1af7276d5737e6cae",
+  "PRE_REBIND_BASELINE_SHA256": "1b6e01407b751eab211fbc3420d343dbaba90bf5fd0e15a76ac3f820c7254041",
+  "READ_ONLY_WITNESSES": 2,
+  "RELEASE_GATE": "V1_NO_GO",
+  "ROW_PROJECTION_STABLE": "PASS",
+  "SELF_TEST": "13/13 PASS",
+  "STATUS": "FAIL",
+  "UI_REBIND": "10/10 USER_REPORTED_PASS"
+}

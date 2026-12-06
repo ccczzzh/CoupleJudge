@@ -1,0 +1,42 @@
+{
+  "scope": "Reconstructed synthetic coverage; ephemeral keys, modeled peers and Job; no native calls",
+  "pwsh": "7.6.10",
+  "dotnet": "10.0.15",
+  "sources": [
+    {
+      "file": "GrantIssuer.cs",
+      "Hash": "49D2749B2CA3C4A1F36B49B9836A51B4346F8237116748534A7936CAE1D3CECE"
+    },
+    {
+      "file": "GrantChannel.cs",
+      "Hash": "3CD7A46940F1F060ACF1C4E7C026E301530EFF624665367214169959313B7F15"
+    },
+    {
+      "file": "Manifest.cs",
+      "Hash": "75FCD686D500DB1450A21A0351946D00D3770E8E23A0CC7A1490703D53C43425"
+    },
+    {
+      "file": "ObservedRun.cs",
+      "Hash": "25B7D78381E42CB676F36D887584A081BF13184747D41F99EA766E6AA02FAD54"
+    },
+    {
+      "file": "WindowsGrantSession.cs",
+      "Hash": "DF24B1A5DB900E337BDEA065CCB7B6FFB1A31BDF484A181D6DFBF481AA397AA0"
+    },
+    {
+      "file": "WindowsLaunchBoundary.cs",
+      "Hash": "7DC992DA2C0F41C23DF9B7BE8D171F2C249127D030A253DDB755FDDB58CA7EAC"
+    },
+    {
+      "file": "SyntheticTests.cs",
+      "Hash": "D0A50DECF2512988A0EA8433FE86FEED0ECDE5C9E0F17E202A78A2769A0FA592"
+    },
+    {
+      "file": "Run-Synthetic.ps1",
+      "Hash": "1BB3B2EA4345A8D7D44356374E0C7AABA5547CC915D902D188ADB89148E3565B"
+    }
+  ],
+  "results": [],
+  "failure": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\R33Candidate\\Development\\Review\\B53_F06_R33\\SyntheticTests.cs(104,17): error CS8647: Using 变量不能直接在 switch 部分中使用（请考虑使用大括号）。\r\n                using var pipe = new EchoPipe();\r\n                ^\r\n",
+  "exit": 1
+}

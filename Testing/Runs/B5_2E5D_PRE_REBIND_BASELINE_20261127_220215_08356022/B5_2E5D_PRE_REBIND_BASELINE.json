@@ -1,0 +1,561 @@
+{
+  "precheck_script_sha256": "54ecb3a4d7e40cf1d56ae1f31e44123e5ffcf3abffdb09edd5d098ab8274bfc9",
+  "predecessor_hashes": {
+    "final_preservation": "713321f528e94ce8b8a19cdac5f059f0ccddcf510683c7521d8a63c8ccbab287",
+    "gate": "4f19dc8a88b5a124d02f02b1ad108705c57af3a18c2d3e5d1d00fd9dc28132c8",
+    "precheck": "8c0d7d757c92a543db3c05a80f08a04149ed860ae66d5e99d46988503ec72101"
+  },
+  "projection": {
+    "accepted_cases_sha256": "bf721498a6ffb3148fecfb202db305e23120ff128a2cb3cb2fe60df92d27ea56",
+    "inherited_fingerprints": {
+      "compromise_records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "couple_invites": "8cbf63d3089ab293fe3b3e05d9d5fb30fae0be30877eb2d3c1686dfcb452d6a0",
+      "couple_lifecycle_events": "a228ec86585fae2c5f1a7a43c84a3d57128157ed7766924c364f209171f3968c",
+      "couple_operation_idempotency": "52d20f9af5f7473fb8319d797818edd9ec9cbcab0d1881f3fa8c7f116816f9cc",
+      "couple_unlink_requests": "f4ad3680691b74d1a3c7480b536226aa64a68bc94fdeffc12c3152c52c4f77f5",
+      "couples": "cc9f1566cb60d5cc04e02e180c5044ddbe1749063a6917ab9987a8a7db42ce19",
+      "current_couple_memberships": "18bd2928a4067f0b59f5bb622e4d01657d30d2148bae4ae996bcd9e9bc949d77",
+      "decision_constraints": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "decisions": "26a02c88c1c1e8da304634fd4321bf455470669ca1c2fe98734a174f818aec23",
+      "notifications": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "outcome_review_archives": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "outcome_reviews": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "outcome_revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "users": "b21fc63f201c72cc7db3c82a0807317f085f7d7f89200a3526c1540422e79b70"
+    },
+    "row_projection": {
+      "old_case_keys": [
+        "74b09e7bb019bfbfdb0e170287786e07497bcaf80d4b56a4a2af461447370e6c",
+        "9c4b5a270c07314dac54c6bf0337524f3ef396d538d4775f8bddec6ccc4f1a47"
+      ],
+      "old_relation_key": "c6cabfc38a0571cb28d4d17eb53d6dd8a73f636154b9f37d493bf162708422ab",
+      "tables": {
+        "auth_sessions": {
+          "columns": [
+            "session_id",
+            "user_id",
+            "token_hash",
+            "created_at",
+            "expires_at",
+            "revoked_at"
+          ],
+          "count": 16,
+          "row_sha256": [
+            "17923c96c397801922dd74df9ebc1a9af1e00daffc5c30a2e3daad2732870d52",
+            "1b76d383581b25bdb86675ccb23f22cee5d66d1bd29f6a2b341b6e745f6d52be",
+            "2ea2f69ea8230f1b1c2b6404c43ada91f5c851a08b97b61aaa48fceb4eea96b6",
+            "3c22ae635574eae3cb3e8acb5201810c17ad0896597b2f595c66c3fe642d4960",
+            "477c48bc54f756157208b33615b924fdaafa1bbcb3b69fc7780d5636163c3cd4",
+            "4c7ac833687021d5af921292da5c51e67b69ce151e7b53f70d7814dc50babf17",
+            "56c77889119551ae33844b182ec28e1cf1afde0e75e0f6e23366efbd529fda17",
+            "5c090b1ffb3a957b99330e24acf08d93d8e7e4b73eb3aff770bc2e03c095fddd",
+            "64603a6ce6c5c1dedee0be6eba07702073daaebd3d0a8cf76fb754e70efe553d",
+            "94bf48381bad25c0b88ef5b214f779f93c5f227f0f9251c970200802ea6aa687",
+            "96d2aa24f720344b4c3409b56ea0d1d22d83833c23c52dfc4fad2795c8138839",
+            "ace7daa3a88c6d7c463411da992395b9232726ec700c655261aaab9b10ff6ecc",
+            "b7a9aa1679b2d64a19e620046c718385da47622bc99b9c98527592f151f75f3d",
+            "c29e54f3f4c76a6357aba41979f9d17b44a74278f89947f5b6a4b18ccbd1e396",
+            "e9ad89c7e7c92bebe1bd135db672da879092434e56bdacbbf4c6299d3701b366",
+            "ea0bd9000277cf4ebd24460a1a1a08870c9ad71c48c6f42072d69c1f27fd637a"
+          ],
+          "scoped_row_sha256": {
+            "test_users": [
+              "17923c96c397801922dd74df9ebc1a9af1e00daffc5c30a2e3daad2732870d52",
+              "3c22ae635574eae3cb3e8acb5201810c17ad0896597b2f595c66c3fe642d4960",
+              "477c48bc54f756157208b33615b924fdaafa1bbcb3b69fc7780d5636163c3cd4",
+              "4c7ac833687021d5af921292da5c51e67b69ce151e7b53f70d7814dc50babf17",
+              "64603a6ce6c5c1dedee0be6eba07702073daaebd3d0a8cf76fb754e70efe553d",
+              "94bf48381bad25c0b88ef5b214f779f93c5f227f0f9251c970200802ea6aa687",
+              "96d2aa24f720344b4c3409b56ea0d1d22d83833c23c52dfc4fad2795c8138839",
+              "ace7daa3a88c6d7c463411da992395b9232726ec700c655261aaab9b10ff6ecc",
+              "e9ad89c7e7c92bebe1bd135db672da879092434e56bdacbbf4c6299d3701b366",
+              "ea0bd9000277cf4ebd24460a1a1a08870c9ad71c48c6f42072d69c1f27fd637a"
+            ]
+          },
+          "table_fingerprint": "4d5ded9ba1dbc576b0659f289a4f57a226a843a6ed82b843c065ecd99345bcf0"
+        },
+        "compromise_records": {
+          "columns": [
+            "compromise_id",
+            "case_id",
+            "compromising_user_id",
+            "supported_user_id",
+            "created_at",
+            "confirmed_revision"
+          ],
+          "count": 0,
+          "row_sha256": [],
+          "scoped_row_sha256": {
+            "old_cases": []
+          },
+          "table_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "couple_invites": {
+          "columns": [
+            "invite_id",
+            "inviter_user_id",
+            "code_hash",
+            "status",
+            "created_at",
+            "expires_at",
+            "accepted_by_user_id",
+            "used_at"
+          ],
+          "count": 4,
+          "row_sha256": [
+            "2976f2f4b492eb42d364c7c0eebfa168874f2f65383edc8c7615ad3348c1d0c2",
+            "8ace3ff374d969ceed199c9ee24bc88ae3340181247561e0c14586d1e35c57f5",
+            "9ffcbb226b13822fb5c46fbf42701cf532fbd21d3b02cb074dc2e726a4a23820",
+            "adb3a351fa20dc7d36927ff25336ec39507a68387679741429a48c411d292119"
+          ],
+          "scoped_row_sha256": {},
+          "table_fingerprint": "8cbf63d3089ab293fe3b3e05d9d5fb30fae0be30877eb2d3c1686dfcb452d6a0"
+        },
+        "couple_lifecycle_events": {
+          "columns": [
+            "event_id",
+            "couple_id",
+            "actor_user_id",
+            "request_id",
+            "event_type",
+            "occurred_at"
+          ],
+          "count": 5,
+          "row_sha256": [
+            "261d678db1eefc4ed7789b0fe6c6820e76bc0d8c340add55ad0e8ff2a5fea5d2",
+            "5b0d651b9613d27da9a6fcc053f98164bdc68550194304192a0967aacd2b9b7f",
+            "81ce40af9553c2807c442321d6fd1c3eaa2c75b121fb198b562d732f738dafbc",
+            "90db076b24851aaef5c491fb9443f6836c52244097fd7edaa863009dc22f0dc0",
+            "cc890f0b120d24a5c6ce189286a8c8165203635bc1f4d3609ccfad05c94fcef1"
+          ],
+          "scoped_row_sha256": {
+            "old_relation": [
+              "261d678db1eefc4ed7789b0fe6c6820e76bc0d8c340add55ad0e8ff2a5fea5d2",
+              "5b0d651b9613d27da9a6fcc053f98164bdc68550194304192a0967aacd2b9b7f",
+              "81ce40af9553c2807c442321d6fd1c3eaa2c75b121fb198b562d732f738dafbc",
+              "cc890f0b120d24a5c6ce189286a8c8165203635bc1f4d3609ccfad05c94fcef1"
+            ]
+          },
+          "table_fingerprint": "a228ec86585fae2c5f1a7a43c84a3d57128157ed7766924c364f209171f3968c"
+        },
+        "couple_operation_idempotency": {
+          "columns": [
+            "record_id",
+            "couple_id",
+            "actor_user_id",
+            "operation",
+            "key_digest",
+            "payload_digest",
+            "result_status",
+            "result_request_id",
+            "created_at"
+          ],
+          "count": 5,
+          "row_sha256": [
+            "29b83a0e6441fc76b3c4685786620dad5ddb7fcb8f62900297b1c2b45a09450b",
+            "42876555f2967fc1a1758ac554a05e3291d5935cf5c84cdd9ab6e16f3d1bb944",
+            "4cbff0206a6e27dfd5159f9a8a1b891a4fcaf4dc6935e6e7d4aaf5db36cbd022",
+            "859152e1b47e187d53d1226b123a2150baf1377bb3468034b91a98f774bd329c",
+            "db643b988431c3b39b2da36ffdc71a8128994d9d2eac45a57aa575d206fe2991"
+          ],
+          "scoped_row_sha256": {
+            "old_relation": [
+              "29b83a0e6441fc76b3c4685786620dad5ddb7fcb8f62900297b1c2b45a09450b",
+              "42876555f2967fc1a1758ac554a05e3291d5935cf5c84cdd9ab6e16f3d1bb944",
+              "859152e1b47e187d53d1226b123a2150baf1377bb3468034b91a98f774bd329c",
+              "db643b988431c3b39b2da36ffdc71a8128994d9d2eac45a57aa575d206fe2991"
+            ]
+          },
+          "table_fingerprint": "52d20f9af5f7473fb8319d797818edd9ec9cbcab0d1881f3fa8c7f116816f9cc"
+        },
+        "couple_unlink_requests": {
+          "columns": [
+            "request_id",
+            "couple_id",
+            "requester_user_id",
+            "responder_user_id",
+            "status",
+            "pending_slot",
+            "created_at",
+            "expires_at",
+            "responded_at",
+            "version"
+          ],
+          "count": 2,
+          "row_sha256": [
+            "24ebb660efb4edf392de31f56def65abadf0302fe9d0a02e466cb85f44bf2676",
+            "faf8490ee932ce75372853e9f569482fa03c8bbe50f52d50cee0205309f00cb7"
+          ],
+          "scoped_row_sha256": {
+            "old_relation": [
+              "24ebb660efb4edf392de31f56def65abadf0302fe9d0a02e466cb85f44bf2676",
+              "faf8490ee932ce75372853e9f569482fa03c8bbe50f52d50cee0205309f00cb7"
+            ]
+          },
+          "table_fingerprint": "f4ad3680691b74d1a3c7480b536226aa64a68bc94fdeffc12c3152c52c4f77f5"
+        },
+        "couples": {
+          "columns": [
+            "couple_id",
+            "partner_a_id",
+            "partner_b_id",
+            "linked_date",
+            "anniversary_date",
+            "relationship_health_score",
+            "status",
+            "unlinked_at",
+            "unlink_method",
+            "version"
+          ],
+          "count": 4,
+          "row_sha256": [
+            "00d4b8c50e3bb975aa891ad71005ceca62807a8710e89b743af00e7d024ec13b",
+            "41276694f1b0fd4bbe35bfbdda4b662021643a5085a5b4f26ae6b904e324a7cf",
+            "498de69c41c58e4742bdced34a484588bcc34a38b83dbf829761dc4f1798a90c",
+            "e9fff21266367a928b046b86b6fb72f4b2e8563d8e8f6772a67ca8fa12d24d5f"
+          ],
+          "scoped_row_sha256": {
+            "old_relation": [
+              "498de69c41c58e4742bdced34a484588bcc34a38b83dbf829761dc4f1798a90c"
+            ]
+          },
+          "table_fingerprint": "cc9f1566cb60d5cc04e02e180c5044ddbe1749063a6917ab9987a8a7db42ce19"
+        },
+        "current_couple_memberships": {
+          "columns": [
+            "user_id",
+            "couple_id",
+            "side",
+            "created_at"
+          ],
+          "count": 4,
+          "row_sha256": [
+            "1a0ed9f6dcc48aa505bb257225df85941052d08bf9ba25a44e3be27794af4ee1",
+            "20a2fd486666f464f53c6b936051040c2f3f784a861f72b9d06c01c277ae072c",
+            "6a087dbfcc8433cd55b075bfb6f30e26f514460093c2b3213175c118142218ef",
+            "f002af6c967123a755f311cd44a0ea1101316dc2ada658113a7162e298d377d3"
+          ],
+          "scoped_row_sha256": {
+            "old_relation": [],
+            "test_users": []
+          },
+          "table_fingerprint": "18bd2928a4067f0b59f5bb622e4d01657d30d2148bae4ae996bcd9e9bc949d77"
+        },
+        "decision_constraints": {
+          "columns": [
+            "constraint_id",
+            "case_id",
+            "submitted_by",
+            "side",
+            "budget_max_minor",
+            "available_minutes",
+            "required_features",
+            "option_cost_minor",
+            "option_minutes",
+            "offered_features",
+            "currency"
+          ],
+          "count": 0,
+          "row_sha256": [],
+          "scoped_row_sha256": {
+            "old_cases": []
+          },
+          "table_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "decisions": {
+          "columns": [
+            "case_id",
+            "decision_type",
+            "created_by",
+            "couple_id",
+            "title",
+            "description",
+            "option_a",
+            "reason_a",
+            "option_b",
+            "reason_b",
+            "recommendation",
+            "recommendation_reason",
+            "final_decision",
+            "outcome_submitted",
+            "status",
+            "satisfaction_score",
+            "would_repeat",
+            "resolved",
+            "created_at",
+            "completed_at",
+            "final_choice",
+            "outcome_reported_by",
+            "outcome_revision",
+            "recommendation_rule_version",
+            "recommendation_strategy",
+            "recommendation_category",
+            "invitation_status",
+            "invitation_responded_at"
+          ],
+          "count": 4,
+          "row_sha256": [
+            "1440e90ebbb52a8b135d4165090c5076c4c3c30e47a5d3efb773c9eea6ca366f",
+            "65874a86d86ca3e9982d64e79626f894b9dd70280cf17a6d79a747f8e1f11114",
+            "900724fb0b84ad71495277c051d3b3f9614f59116d6919434fc0cfc6e14a58c7",
+            "b3eea34693dcc34a67910c8850cadc324d97d6b32b410e9177c20649ba236743"
+          ],
+          "scoped_row_sha256": {
+            "old_cases": [
+              "1440e90ebbb52a8b135d4165090c5076c4c3c30e47a5d3efb773c9eea6ca366f",
+              "65874a86d86ca3e9982d64e79626f894b9dd70280cf17a6d79a747f8e1f11114"
+            ],
+            "old_relation": [
+              "1440e90ebbb52a8b135d4165090c5076c4c3c30e47a5d3efb773c9eea6ca366f",
+              "65874a86d86ca3e9982d64e79626f894b9dd70280cf17a6d79a747f8e1f11114"
+            ]
+          },
+          "table_fingerprint": "26a02c88c1c1e8da304634fd4321bf455470669ca1c2fe98734a174f818aec23"
+        },
+        "notifications": {
+          "columns": [
+            "notification_id",
+            "user_id",
+            "type",
+            "title",
+            "message",
+            "is_read",
+            "created_at"
+          ],
+          "count": 0,
+          "row_sha256": [],
+          "scoped_row_sha256": {
+            "test_users": []
+          },
+          "table_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "outcome_review_archives": {
+          "columns": [
+            "case_id",
+            "revision",
+            "user_id",
+            "confirmation",
+            "confirmation_at",
+            "satisfaction_score",
+            "would_repeat",
+            "resolved",
+            "feedback_at"
+          ],
+          "count": 0,
+          "row_sha256": [],
+          "scoped_row_sha256": {
+            "old_cases": [],
+            "test_users": []
+          },
+          "table_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "outcome_reviews": {
+          "columns": [
+            "case_id",
+            "user_id",
+            "confirmation",
+            "confirmation_at",
+            "satisfaction_score",
+            "would_repeat",
+            "resolved",
+            "feedback_at"
+          ],
+          "count": 0,
+          "row_sha256": [],
+          "scoped_row_sha256": {
+            "old_cases": [],
+            "test_users": []
+          },
+          "table_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "outcome_revisions": {
+          "columns": [
+            "case_id",
+            "revision",
+            "old_choice",
+            "old_decision",
+            "old_reported_by",
+            "old_completed_at",
+            "old_reporter_score",
+            "old_reporter_repeat",
+            "old_reporter_resolved",
+            "new_choice",
+            "new_decision",
+            "revised_by",
+            "reason",
+            "revised_at"
+          ],
+          "count": 0,
+          "row_sha256": [],
+          "scoped_row_sha256": {
+            "old_cases": []
+          },
+          "table_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "users": {
+          "columns": [
+            "user_id",
+            "user_name",
+            "wechat_openid",
+            "avatar_url_weixin",
+            "sex",
+            "age_range",
+            "occupation",
+            "location",
+            "country",
+            "invite_code",
+            "role",
+            "is_couple_linked",
+            "relationship_status",
+            "relationship_length",
+            "long_distance",
+            "created_at",
+            "last_login_at"
+          ],
+          "count": 6,
+          "row_sha256": [
+            "1d2ab895b8f85e99bf629a36a22a3a200c7cc618a825097084d311db6038f19f",
+            "351e8d21592a50b518a9fd744eaa65c18706f5c5fcaa018499f0b0072b7a38bb",
+            "43e8f961ebd324f38bf702f472e2174da98772c7303ffefd9dcec6371cb5ea29",
+            "96733d374fd6eb1d7d8c993ed27faf9845cf6a73d31475885893619533c1c800",
+            "edf6ad2b430dd9a323d47244b131afe00fbc447b982561e47eeaedcf4e0bb692",
+            "fee5f24d648d7c4cec0e9d2f9932a69f63e9640e5eb0d9b30bc7c604d1213d3e"
+          ],
+          "scoped_row_sha256": {
+            "test_users": [
+              "1d2ab895b8f85e99bf629a36a22a3a200c7cc618a825097084d311db6038f19f",
+              "96733d374fd6eb1d7d8c993ed27faf9845cf6a73d31475885893619533c1c800"
+            ]
+          },
+          "table_fingerprint": "b21fc63f201c72cc7db3c82a0807317f085f7d7f89200a3526c1540422e79b70"
+        }
+      },
+      "user_keys": [
+        "10ed1100759739fc466c8269dc76f8af9675e04ff873179a6d6d47214743dce4",
+        "5be6b126644fb8189f3367429071cd06aa33f73444e26e3f691f29d1fd1610e8"
+      ]
+    },
+    "session_counts": [
+      {
+        "active": 1,
+        "expired_unrevoked": 0,
+        "revoked": 4,
+        "total": 5
+      },
+      {
+        "active": 1,
+        "expired_unrevoked": 0,
+        "revoked": 4,
+        "total": 5
+      }
+    ],
+    "session_projection_sha256": "c9d695804a4c29f6a4b40d1246fd4eeede7bed7b9525203d3f817d4e78859ab6",
+    "terminal_diagnostic": {
+      "bound_flags": [
+        0,
+        0
+      ],
+      "couple": {
+        "same_partners": true,
+        "status": "unlinked",
+        "unlink_method": "mutual",
+        "unlinked_at": "2026-11-27 20:53:54"
+      },
+      "couple_member_count": 0,
+      "idempotency_operations": [
+        {
+          "actor": "A",
+          "operation": "cancel",
+          "request_key": "92110dfe272521f4dda04d5dfb7f1f8d62477cd4d70c9c2c6440c945b9fe4b97",
+          "result_status": "cancelled",
+          "timestamp": "2026-11-27 20:20:32"
+        },
+        {
+          "actor": "A",
+          "operation": "create_request",
+          "request_key": "905caea33f0f213a267cc52c0329d440712b24c2ae73fa7558aca46da952d145",
+          "result_status": "pending",
+          "timestamp": "2026-11-27 20:47:27"
+        },
+        {
+          "actor": "A",
+          "operation": "create_request",
+          "request_key": "92110dfe272521f4dda04d5dfb7f1f8d62477cd4d70c9c2c6440c945b9fe4b97",
+          "result_status": "pending",
+          "timestamp": "2026-11-27 20:20:15"
+        },
+        {
+          "actor": "B",
+          "operation": "respond",
+          "request_key": "905caea33f0f213a267cc52c0329d440712b24c2ae73fa7558aca46da952d145",
+          "result_status": "unlinked",
+          "timestamp": "2026-11-27 20:53:54"
+        }
+      ],
+      "lifecycle_events": [
+        {
+          "actor": "A",
+          "event_type": "unlink_cancelled",
+          "request_key": "92110dfe272521f4dda04d5dfb7f1f8d62477cd4d70c9c2c6440c945b9fe4b97",
+          "timestamp": "2026-11-27 20:20:32"
+        },
+        {
+          "actor": "A",
+          "event_type": "unlink_requested",
+          "request_key": "905caea33f0f213a267cc52c0329d440712b24c2ae73fa7558aca46da952d145",
+          "timestamp": "2026-11-27 20:47:27"
+        },
+        {
+          "actor": "A",
+          "event_type": "unlink_requested",
+          "request_key": "92110dfe272521f4dda04d5dfb7f1f8d62477cd4d70c9c2c6440c945b9fe4b97",
+          "timestamp": "2026-11-27 20:20:15"
+        },
+        {
+          "actor": "B",
+          "event_type": "unlink_accepted",
+          "request_key": null,
+          "timestamp": "2026-11-27 20:53:54"
+        }
+      ],
+      "live_relation_counts": [
+        0,
+        0
+      ],
+      "member_counts": [
+        0,
+        0
+      ],
+      "requests": [
+        {
+          "created_at": "2026-11-27 20:20:15",
+          "expires_at": "2026-11-30 20:20:15",
+          "pending_slot": null,
+          "request_key": "92110dfe272521f4dda04d5dfb7f1f8d62477cd4d70c9c2c6440c945b9fe4b97",
+          "requester": "A",
+          "responded_at": "2026-11-27 20:20:32",
+          "responder": "B",
+          "status": "cancelled",
+          "version": 1
+        },
+        {
+          "created_at": "2026-11-27 20:47:27",
+          "expires_at": "2026-11-30 20:47:27",
+          "pending_slot": null,
+          "request_key": "905caea33f0f213a267cc52c0329d440712b24c2ae73fa7558aca46da952d145",
+          "requester": "A",
+          "responded_at": "2026-11-27 20:53:54",
+          "responder": "B",
+          "status": "accepted",
+          "version": 1
+        }
+      ]
+    }
+  },
+  "rebind_executed": false,
+  "release_gate": "V1_NO_GO",
+  "schema": "B5_2E5D_PRE_REBIND_BASELINE_V1",
+  "scope": "15 tracked tables; full row hashes, selected FK scopes; no raw rows or credentials",
+  "status": "PASS",
+  "witness_count": 2
+}

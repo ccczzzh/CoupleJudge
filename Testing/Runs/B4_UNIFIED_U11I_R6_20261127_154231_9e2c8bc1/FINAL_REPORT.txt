@@ -1,0 +1,18 @@
+===== B4 UNIFIED U11I R6 FINAL REPORT =====
+BASELINE: {"relationships": 2, "statuses": {"unlinked": 2}, "decisions": 4, "bank_records": 1, "memberships": 0, "marker_count": 0, "marker_invitation_statuses": []}
+HISTORICAL_CASE_METADATA: [{"status": "recommended", "invitation": "accepted", "recommendation_saved": true, "rule_version": "rules-v2.1-random", "constraint_count": 2, "positive_reminder": false, "conflict_reminder": true, "final_choice": null, "confirmed_count": 0, "bank_count": 0}, {"status": "completed", "invitation": "accepted", "recommendation_saved": true, "rule_version": "keyword-random-v0.1", "constraint_count": 0, "positive_reminder": false, "conflict_reminder": false, "final_choice": "option_b", "confirmed_count": 2, "bank_count": 1}, {"status": "recommended", "invitation": "accepted", "recommendation_saved": true, "rule_version": "rules-v2.1-random", "constraint_count": 2, "positive_reminder": false, "conflict_reminder": true, "final_choice": null, "confirmed_count": 0, "bank_count": 0}, {"status": "completed", "invitation": "accepted", "recommendation_saved": true, "rule_version": "keyword-random-v0.1", "constraint_count": 0, "positive_reminder": false, "conflict_reminder": false, "final_choice": "option_b", "confirmed_count": 1, "bank_count": 0}]
+AFTER_REBIND: {"relationships": 2, "statuses": {"unlinked": 2}, "decisions": 4, "bank_records": 1, "memberships": 0, "marker_count": 0, "marker_invitation_statuses": []}
+ERROR_TYPE: "RuntimeError"
+ERROR: "New relationship isolation mismatch"
+SCRIPT_DATABASE_WRITES: "NO"
+USER_UI_ACTIONS: "MANUAL_TEST_OPERATIONS_ONLY"
+BUSINESS_SOURCE_MODIFIED: "NO"
+CONTAINERS_MODIFIED: "NO"
+GIT_COMMIT_OR_PUSH: "NO"
+RAW_IDS_OR_TOKENS_EXPORTED: "NO"
+STATUS: "FAIL"
+RELEASE_GATE: "V1_NO_GO"
+ELAPSED_SECONDS: 14.56
+EVIDENCE_PATH: "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U11I_R6_20261127_154231_9e2c8bc1"
+EXIT_CODE: 1
+===== END FINAL REPORT =====

@@ -1,0 +1,32 @@
+{
+  "configured_port_schema": [
+    {
+      "fields": {
+        "container_port": "str",
+        "host_port": "str",
+        "loopback_only": "bool"
+      },
+      "count": 4
+    }
+  ],
+  "runtime_port_schema": [
+    {
+      "fields": {
+        "container_port": "str",
+        "host_port": "str",
+        "loopback_only": "bool"
+      },
+      "count": 1
+    }
+  ],
+  "network_count_values": {
+    "2": 4,
+    "1": 9,
+    "0": 1
+  },
+  "mount_type_formats": {
+    "UNREVIEWED_STRING_FORMAT": 7,
+    "EMPTY_STRING": 7
+  },
+  "mysql_tmpfs_boolean_count": 14
+}

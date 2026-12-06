@@ -1,0 +1,26 @@
+{
+  "backend/app/services/g01_account_invite_boundary_candidate.py": {
+    "before": "32e37c8991e1cb5e73995990fb98198163e8030403d4fde5013b9b3b5518dc95",
+    "after": "d5507fccc3819496ec4edb53418dbeb4cc7f886e6e23be45ceb3640f42907f4a"
+  },
+  "backend/app/services/g01_business_write_safe_send_candidate.py": {
+    "before": "b6a5b7961c20cd60f47b1eea4b890bca6e58d9f87461b6f1e99dcb7a072bdc67",
+    "after": "722d0e3668caed7838e918a1dab47225f77d99bc85430fa738347b47376e2c04"
+  },
+  "backend/app/services/g01_couple_me_safe_send_candidate.py": {
+    "before": "430f06f3d3dc76eed5c158e29e5db7a2b2eac372acf22cbc11bda5b20d27ab29",
+    "after": "4b00a260f161e4213adc9b2d57be6a8f5818d0993564c9922fbff0624d291dca"
+  },
+  "backend/app/services/g01_unlink_boundary_candidate.py": {
+    "before": "bcd0a597d43d7eadaab71d53f382a5d3171521df825ea51ad064922442c1347d",
+    "after": "5a940040470c1bf222173dfb17100e847e6323525ff1f3569f8082db58bfa3a2"
+  },
+  "frontend/src/pages/profile/index.tsx": {
+    "before": "1003c4950997304852a9aed16a5f18190ccc62e5718654c251028077dd5ea020",
+    "after": "59e9e22c7c3b14e46794fcd894c01ef59a36e180f84db39c88d26a614ebfdf87"
+  },
+  "frontend/src/services/api-client.ts": {
+    "before": "c12c01f549a13f4f348cb7ce2ab7dbf91bb6d27be1186b545d8d71ccec8f04a9",
+    "after": "c1f24cb831906a0d75944caa0b062ce6d1a50f7610a5c50ebc39b9cc634cc633"
+  }
+}

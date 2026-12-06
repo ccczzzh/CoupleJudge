@@ -1,0 +1,320 @@
+{
+  "phase": "R1.2-C",
+  "execution": "NOT_EXECUTED",
+  "registered_in_memory": [
+    {
+      "id": "C01",
+      "scenario": "确定性序列化",
+      "assertion": "相同输入产生逐字节相同的 payload",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C02",
+      "scenario": "有效封装",
+      "assertion": "payload SHA及外部 envelope SHA验证成功",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C03",
+      "scenario": "篡改摘要",
+      "assertion": "摘要不一致则验证失败",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C04",
+      "scenario": "无效 Base64",
+      "assertion": "拒绝非 Base64 数据",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C05",
+      "scenario": "外部摘要冲突",
+      "assertion": "外部可信摘要不匹配则拒绝",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C06",
+      "scenario": "重复字段",
+      "assertion": "拒绝重复 envelope 字段",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C07",
+      "scenario": "未知字段",
+      "assertion": "拒绝额外 envelope 字段",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C08",
+      "scenario": "无符号32位错误码",
+      "assertion": "保留 FFFFFFFF 数值和十六进制",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C09",
+      "scenario": "非配对代理项",
+      "assertion": "保留原始 UTF-16 code units",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C10",
+      "scenario": "Unicode及转义",
+      "assertion": "换行引号及中文无损",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C11",
+      "scenario": "空值",
+      "assertion": "保留 null 不替换为空字符串",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C12",
+      "scenario": "异常树",
+      "assertion": "保留三个节点及父子关系",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C13",
+      "scenario": "独立清理失败",
+      "assertion": "清理失败独立且捕获不完整标志保留",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C14",
+      "scenario": "超限字符串",
+      "assertion": "拒绝且不调用存储",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C15",
+      "scenario": "空报告身份",
+      "assertion": "拒绝 Guid.Empty",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C16",
+      "scenario": "非UTC时间",
+      "assertion": "拒绝非零 offset",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C17",
+      "scenario": "空尝试身份",
+      "assertion": "序列化阶段阻断无存储",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C18",
+      "scenario": "正常写入回读",
+      "assertion": "验证后仅有 final 且 release blocked",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C19",
+      "scenario": "final 冲突",
+      "assertion": "原文件不变，保留新 partial",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C20",
+      "scenario": "partial 冲突",
+      "assertion": "原 partial 不变，未发布",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C21",
+      "scenario": "创建失败",
+      "assertion": "CreateTemp 阶段阻断",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C22",
+      "scenario": "部分写入失败",
+      "assertion": "WriteTemp 阶段阻断，模拟部分字节保留",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C23",
+      "scenario": "刷新失败",
+      "assertion": "FlushTemp 阶段阻断",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C24",
+      "scenario": "写句柄关闭失败",
+      "assertion": "CloseTemp 阶段阻断",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C25",
+      "scenario": "发布失败",
+      "assertion": "Publish 阶段阻断",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C26",
+      "scenario": "发布结果不确定",
+      "assertion": "发布抛异常但 final 可存在，不宣称成功",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C27",
+      "scenario": "回读打开失败",
+      "assertion": "OpenReadback 阶段阻断",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C28",
+      "scenario": "回读失败",
+      "assertion": "Readback 阶段阻断",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C29",
+      "scenario": "短文件",
+      "assertion": "回读长度不匹配阻断",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C30",
+      "scenario": "长文件",
+      "assertion": "额外字节阻断",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C31",
+      "scenario": "同长度篡改",
+      "assertion": "Verify 阶段阻断",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C32",
+      "scenario": "回读关闭失败",
+      "assertion": "CloseReadback 阶段阻断",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C33",
+      "scenario": "分段读取",
+      "assertion": "允许正常短读循环直到完整",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C34",
+      "scenario": "主错误与关闭错误",
+      "assertion": "同时保留原始写入和关闭错误",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C35",
+      "scenario": "公开成功摘要",
+      "assertion": "仅固定状态，不含敏感值",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C36",
+      "scenario": "公开失败摘要",
+      "assertion": "仅固定状态，不含异常消息",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C37",
+      "scenario": "捕获不完整但保存成功",
+      "assertion": "保存成功与证据完整性分离，保持 blocked",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C38",
+      "scenario": "清理集合快照",
+      "assertion": "外部 list 修改不改变已捕获集合",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C39",
+      "scenario": "未知信号",
+      "assertion": "保留 B 的未知信号标志",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    {
+      "id": "C40",
+      "scenario": "超限 envelope",
+      "assertion": "验证器拒绝超长字节数组",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    }
+  ],
+  "target_environment_plan": [
+    {
+      "id": "CT01",
+      "scenario": "独立环境及ACL",
+      "acceptance": "普通用户/其他身份无法访问私有证据；无真实路径访问",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "CT02",
+      "scenario": "同目录发布与无覆盖",
+      "acceptance": "真实 NTFS 新目录中冲突不覆盖；验证源/目标卷和实际语义",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "CT03",
+      "scenario": "写入期间进程终止",
+      "acceptance": "保留已观察工件及外部终止证据；不把 partial 当成功",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "CT04",
+      "scenario": "刷新后终止",
+      "acceptance": "独立控制时序，记录实际存留及外部状态",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "CT05",
+      "scenario": "发布前后终止",
+      "acceptance": "记录 final/partial 实际状态；不凭文件存在判定成功",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "CT06",
+      "scenario": "回读期间终止",
+      "acceptance": "无完成记录即未验证，保留实际证据",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "CT07",
+      "scenario": "磁盘配额/写满",
+      "acceptance": "准确记录失败，不重试不覆盖；不得使用历史盘",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "CT08",
+      "scenario": "权限/共享冲突",
+      "acceptance": "创建、发布和读回分别故障注入；不提升权限",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "CT09",
+      "scenario": "根及祖先重解析/替换",
+      "acceptance": "验证实际命名空间边界，若无法证明安全保持阻断",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "CT10",
+      "scenario": "临时/末端替换及硬链接",
+      "acceptance": "真实受控竞态，检查无越界读写和不覆盖；未验证前禁止历史路径",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "CT11",
+      "scenario": "模拟断电/重启",
+      "acceptance": "独立可销毁环境记录数据及目录项存留；不在用户真实机器进行强制断电",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "CT12",
+      "scenario": "运行时与大小预算",
+      "acceptance": "编译兼容、Unicode、集合边界、内存及超时；D/E共同限制",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_NOT_RUN"
+    }
+  ]
+}

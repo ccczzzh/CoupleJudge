@@ -1,0 +1,9 @@
+{
+  "appid": "wxc32c1ab93cd379b0",
+  "projectname": "btwn-unified-r1-test",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "setting": {
+    "urlCheck": true
+  }
+}

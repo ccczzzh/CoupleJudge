@@ -1,0 +1,36 @@
+{
+  "Main": "c4094a315a20a9c1dc061a7e9498bbd48a2c1e05",
+  "RegistryVersion": "1.24",
+  "LessonsLearnedVersion": "3.7",
+  "CurrentUntrackedEntries": 2962,
+  "RegularFiles": 2960,
+  "NestedRepositoryHolds": 2,
+  "PriorityPathsPresent": 237,
+  "PriorityPathsNotInUntracked": 0,
+  "OtherCurrentEntries": 2725,
+  "OtherRegularFiles": 2723,
+  "HistoricalOtherCountReference": 2683,
+  "HistoricalExactPathSetReconstructed": false,
+  "ScopeCounts": {
+    "OTHER_CURRENT_UNTRACKED": 2684,
+    "REGISTERED_REVIEW_EVIDENCE": 41
+  },
+  "Categories": {
+    "DOCUMENT_EVIDENCE_REVIEW": 439,
+    "OTHER_MANUAL_REVIEW": 45,
+    "SOURCE_REVIEW": 148,
+    "MAIN_CONTENT_MATCH": 1898,
+    "NESTED_REPOSITORY_HOLD": 2,
+    "CHECKPOINT_CONTENT_MATCH": 52,
+    "REGISTERED_REVIEW_EVIDENCE": 41,
+    "ARCHIVE_REVIEW": 1,
+    "LOCAL_LOG_REVIEW": 43,
+    "BUILD_SOURCE_REVIEW": 56
+  },
+  "HashedPaths": 2638,
+  "MetadataOnlyEntries": 87,
+  "UniqueHashedContent": 862,
+  "DuplicateGroups": 312,
+  "DuplicatePaths": 1776,
+  "ApprovedUploads": 0
+}

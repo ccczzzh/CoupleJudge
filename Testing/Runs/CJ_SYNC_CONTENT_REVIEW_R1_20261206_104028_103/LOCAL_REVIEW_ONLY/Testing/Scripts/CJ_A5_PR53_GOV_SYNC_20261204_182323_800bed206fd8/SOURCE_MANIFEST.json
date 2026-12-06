@@ -1,0 +1,16 @@
+{
+  "run_id": "CJ_A5_PR53_GOV_SYNC_20261204_182323_800bed206fd8",
+  "source_sha256": "9832cf52f2f6899b802bebe5c93d43866a10afc9789494905c534ab4744a858b",
+  "source_bytes": 19246,
+  "old_main": "5908c4b518caff90e8d814ce03a380d79a45f67b",
+  "intermediate_main": "3c2c18271c7e7546fc358a3278fb105e923cf235",
+  "pr52_reviewed_head": "89f6426bfa58af518d8a6fdd9de65ab2f5ca6b7b",
+  "new_main": "cad354471c676a45a0fce31aabee8b3671e2a921",
+  "reviewed_pr_head": "3c8479b6631bb85c7359d26f81a95054674422f1",
+  "original_technical_main": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+  "pwsh_sha256": "e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5",
+  "git_sha256": "c470d205517c7a53ceca321df16a6e4549fcd52b576ab4d09536d36f26fda5a9",
+  "scope": "GOVERNANCE_SYNC_ONLY",
+  "historical_access": "NONE",
+  "test_rerun": "NONE"
+}

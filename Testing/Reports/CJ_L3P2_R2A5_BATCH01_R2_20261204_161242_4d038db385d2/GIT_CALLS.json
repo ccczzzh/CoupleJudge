@@ -1,0 +1,218 @@
+[
+  {
+    "tag": "GIT_VERSION",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 29,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "ROOT",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 35,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "BRANCH",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 5,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "ORIGIN",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 43,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "ORIGIN_CONFIG",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 43,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "TRACKED_CLEAN",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "HEAD_BEFORE",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "REMOTE_BEFORE",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 57,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "FETCH_MAIN",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "FETCHED_REF",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "ANCESTOR",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "DIFF_SCOPE",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 36,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "FF_ONLY",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "HEAD_AFTER",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "POST_CLEAN",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "TECHNICAL_ANCESTOR",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 0,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "GOV_BLOB",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "GOV_BLOB",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "GOV_BLOB",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "GOV_BLOB",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "GOV_BLOB",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "GOV_BLOB",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "GOV_BLOB",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "GOV_BLOB",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "GOV_BLOB",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "GOV_BLOB",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 41,
+    "stderr_chars": 0
+  },
+  {
+    "tag": "REMOTE_FINAL",
+    "started": true,
+    "exit": 0,
+    "timeout": false,
+    "stdout_chars": 57,
+    "stderr_chars": 0
+  }
+]

@@ -1,0 +1,905 @@
+{
+  "run_id": "20261203_214124_dfb37134",
+  "source_sha256": "e524bb9ea5f95c539414e4c8a6537e4c8ad2afe490074cec5be380d9d086faac",
+  "python": "3.11.9",
+  "target": "db5c5ac32e074df200774023a270cb004824d6ed",
+  "checkpoint": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
+  "status": "PR20_LOCAL_SYNC_PASS_SCOPED",
+  "local_sync": "PASS_SCOPED",
+  "steps": [
+    {
+      "step": "ROOT",
+      "argv": [
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3fb96abde12c35bc8d28701b3ccbd1878ab020c2d6ef7dc58101ac85c4121e63",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "BRANCH",
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "ORIGIN",
+      "argv": [
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "exit": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_CLEAN",
+      "argv": [
+        "status",
+        "--porcelain",
+        "-uno"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GIT_STATE",
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "MERGE_HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "177a2e264397a63fd4ca222d5e7def6ad341761b019687c868c1c3c6b0f1b5fb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GIT_STATE",
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "CHERRY_PICK_HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "c175b6954016190b096ec7bc6d85cd5901404fa97310842804ff66fe5f5613f9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GIT_STATE",
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "REVERT_HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ac4e11e5927f67c9e5d94c17d590e4aaab763414dd4d6f0edc648aa1cef0a05c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GIT_STATE",
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "rebase-merge"
+      ],
+      "exit": 0,
+      "stdout_sha256": "5a60707b506b85bbb3a3723159ebee29411757473c030c89092587f6f31ed335",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GIT_STATE",
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "rebase-apply"
+      ],
+      "exit": 0,
+      "stdout_sha256": "d91d06a0d6e7d45ec75b2603eb5a91cf85899708c20f8825ba0107ba20736d19",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GIT_STATE",
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "BISECT_START"
+      ],
+      "exit": 0,
+      "stdout_sha256": "9203a5b45848ac8d3a288320fbfdafca824609ab4a7885813e3a28507c93e60a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GIT_STATE",
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "sequencer"
+      ],
+      "exit": 0,
+      "stdout_sha256": "09c9a7d1d0657a7ac41c6f30fcdb4efc0ec79ae85ef69d5d4c5f8912b698d013",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HEAD",
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "efaacdb641eaf04c8714a51eb99af018c4b158060595eeb43aee36570538c3ae",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE",
+      "argv": [
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/main"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0e78c4fb65c263ff89e84c06243cf90259ceb1dcb4b6701f2e2cdc8a15321de2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "EVIDENCE_UNTRACKED",
+      "argv": [
+        "ls-files",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1AB_R3"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "EVIDENCE_UNTRACKED",
+      "argv": [
+        "ls-files",
+        "--",
+        "Testing/Runs/CJ_V11_L3_P1AB_PR20_SYNC_R3_20261203_214124_dfb37134"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "FETCH",
+      "argv": [
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "origin",
+        "refs/heads/main"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2c811ddad5498a8c8d6506954aa092810e3cdaae540a37ee4f33489853dfe4c8"
+    },
+    {
+      "step": "FETCH_HEAD",
+      "argv": [
+        "rev-parse",
+        "FETCH_HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "c2bfab1aaa8c6c0327435e53259e54729bcf550189c42c1e3374f47af8023cba",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "ANCESTRY",
+      "argv": [
+        "merge-base",
+        "--is-ancestor",
+        "34e599163b6c183d58523d4d5b87781a52557624",
+        "db5c5ac32e074df200774023a270cb004824d6ed"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "DIFF_PATHS",
+      "argv": [
+        "diff",
+        "--name-only",
+        "-z",
+        "34e599163b6c183d58523d4d5b87781a52557624",
+        "db5c5ac32e074df200774023a270cb004824d6ed"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ed5503280f2b8ed6a09449b234b63f03c77206b21f24d50989cd9fb66814bfe3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "ADDED_PATHS",
+      "argv": [
+        "diff",
+        "--name-only",
+        "--diff-filter=A",
+        "-z",
+        "34e599163b6c183d58523d4d5b87781a52557624",
+        "db5c5ac32e074df200774023a270cb004824d6ed"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "SYNC",
+      "argv": [
+        "merge",
+        "--ff-only",
+        "--no-overwrite-ignore",
+        "--no-edit",
+        "db5c5ac32e074df200774023a270cb004824d6ed"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ececd845d0f35fe7680b16f927fe741f5eebe26208ace09870076770e520ecd1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HEAD_AFTER",
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "c2bfab1aaa8c6c0327435e53259e54729bcf550189c42c1e3374f47af8023cba",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_CLEAN_AFTER",
+      "argv": [
+        "status",
+        "--porcelain",
+        "-uno"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_AFTER",
+      "argv": [
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/main"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0e78c4fb65c263ff89e84c06243cf90259ceb1dcb4b6701f2e2cdc8a15321de2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "argv": [
+        "rev-parse",
+        "db5c5ac32e074df200774023a270cb004824d6ed:TODOLIST.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0db32dedda4c60563e95ca65432418252b794e12b26d5ad1d004e8b51032f98d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_WORKTREE",
+      "argv": [
+        "hash-object",
+        "--path=TODOLIST.md",
+        "TODOLIST.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0db32dedda4c60563e95ca65432418252b794e12b26d5ad1d004e8b51032f98d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "argv": [
+        "rev-parse",
+        "db5c5ac32e074df200774023a270cb004824d6ed:docs/LESSONS_LEARNED.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0534599e7474467a3eb614b69a6752a63c2ed35e89cc7026e2a816b772b483ea",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_WORKTREE",
+      "argv": [
+        "hash-object",
+        "--path=docs/LESSONS_LEARNED.md",
+        "docs/LESSONS_LEARNED.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0534599e7474467a3eb614b69a6752a63c2ed35e89cc7026e2a816b772b483ea",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "argv": [
+        "rev-parse",
+        "db5c5ac32e074df200774023a270cb004824d6ed:docs/BASELINE_REGISTRY.json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "d8c4c1ac26d17a5766928db2e738339a920ecc7150e03ec17b8dc5f9291e64eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_WORKTREE",
+      "argv": [
+        "hash-object",
+        "--path=docs/BASELINE_REGISTRY.json",
+        "docs/BASELINE_REGISTRY.json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "d8c4c1ac26d17a5766928db2e738339a920ecc7150e03ec17b8dc5f9291e64eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "argv": [
+        "rev-parse",
+        "db5c5ac32e074df200774023a270cb004824d6ed:AGENTS.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "70d389bcf883898b541cebf96318fcb026d0a599a83c4dba81b5d71dac368e32",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_WORKTREE",
+      "argv": [
+        "hash-object",
+        "--path=AGENTS.md",
+        "AGENTS.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "70d389bcf883898b541cebf96318fcb026d0a599a83c4dba81b5d71dac368e32",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "argv": [
+        "rev-parse",
+        "db5c5ac32e074df200774023a270cb004824d6ed:docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "158d815d8e2150b4932a178e8069c3a2318954c2d9834e870a6623b02b14d052",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_WORKTREE",
+      "argv": [
+        "hash-object",
+        "--path=docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md",
+        "docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "158d815d8e2150b4932a178e8069c3a2318954c2d9834e870a6623b02b14d052",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "argv": [
+        "rev-parse",
+        "db5c5ac32e074df200774023a270cb004824d6ed:docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4db1a3d315fde4bef5b06339ba69ea03b49d06d65a025432f3328b5ca9af311f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_WORKTREE",
+      "argv": [
+        "hash-object",
+        "--path=docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md",
+        "docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4db1a3d315fde4bef5b06339ba69ea03b49d06d65a025432f3328b5ca9af311f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "argv": [
+        "rev-parse",
+        "db5c5ac32e074df200774023a270cb004824d6ed:docs/BTWN_V1_0_Daily_Handover_2026-12-01_FINAL.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "01c42904b90c768cadba84f9bfd6d2a2fa0b8ecaf11320d00ec59216a30f28d6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_WORKTREE",
+      "argv": [
+        "hash-object",
+        "--path=docs/BTWN_V1_0_Daily_Handover_2026-12-01_FINAL.md",
+        "docs/BTWN_V1_0_Daily_Handover_2026-12-01_FINAL.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "01c42904b90c768cadba84f9bfd6d2a2fa0b8ecaf11320d00ec59216a30f28d6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "argv": [
+        "rev-parse",
+        "db5c5ac32e074df200774023a270cb004824d6ed:docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6bb64f0d53851ceeda5472eda33827393eec758d44d66ca71327cb14a8d9c09f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_WORKTREE",
+      "argv": [
+        "hash-object",
+        "--path=docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md",
+        "docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6bb64f0d53851ceeda5472eda33827393eec758d44d66ca71327cb14a8d9c09f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "argv": [
+        "rev-parse",
+        "db5c5ac32e074df200774023a270cb004824d6ed:docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "2afc327f0fe3b12ad79e6a5981a27bca256b0661569da83181a7c6a5ba725d2b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_WORKTREE",
+      "argv": [
+        "hash-object",
+        "--path=docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md",
+        "docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "2afc327f0fe3b12ad79e6a5981a27bca256b0661569da83181a7c6a5ba725d2b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "argv": [
+        "rev-parse",
+        "db5c5ac32e074df200774023a270cb004824d6ed:docs/INDEX.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ed68eb4a44f002626574cc2a465d466e03b8d5f2997035ccc0905f657ae31248",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_WORKTREE",
+      "argv": [
+        "hash-object",
+        "--path=docs/INDEX.md",
+        "docs/INDEX.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ed68eb4a44f002626574cc2a465d466e03b8d5f2997035ccc0905f657ae31248",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "governance": [
+    {
+      "path": "TODOLIST.md",
+      "blob": "63d5ea19a2abe50a946ce297f2e3eb3e99c6ad0f",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/LESSONS_LEARNED.md",
+      "blob": "27e768116179fe18b1cfd1546b9de5f2a7359703",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/BASELINE_REGISTRY.json",
+      "blob": "8d2a0ea9ff67618c69a79f1479dcb08dfad164af",
+      "status": "PASS"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "f416254d4d8add025fd9965a28a6bc423b480381",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md",
+      "blob": "ebbeaccf263826656178f5c85b8854c5325d5138",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md",
+      "blob": "41b7377a435d3cbf95fc3c3251b7a5955c3e7e76",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/BTWN_V1_0_Daily_Handover_2026-12-01_FINAL.md",
+      "blob": "6317e4c3723002a6fcf7e069c34fc250c37a9391",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md",
+      "blob": "ed854d226d7c014ee4145483c6e9f5e32db4686f",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md",
+      "blob": "1e84db578908f5cbaee0cb9179a7b22b01a27e55",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/INDEX.md",
+      "blob": "a30bf6e08cd66d5d6e925960e1bb27b5e0f2a98c",
+      "status": "PASS"
+    }
+  ],
+  "source_pins": [
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_ADAPTER",
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/historical_adapter.py",
+      "expected_sha256": "4638912e0e8fbb28d03384d572ad0841f2d421744d71474ddacb49caad52da1d",
+      "actual_sha256": "4638912e0e8fbb28d03384d572ad0841f2d421744d71474ddacb49caad52da1d",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_ADAPTER_TESTS",
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/adapter_tests.py",
+      "expected_sha256": "5b97cd3e0694756dde9192e88d2f037e461e82b4ac805950a470698187af6db5",
+      "actual_sha256": "5b97cd3e0694756dde9192e88d2f037e461e82b4ac805950a470698187af6db5",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_NETWORK_DEPENDENCY",
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/network_validator.py",
+      "expected_sha256": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a",
+      "actual_sha256": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_COMPARATOR",
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/compare.py",
+      "expected_sha256": "6123fea9694a3e66c859c0b06e5ae52a545695224338ad20622e713dabff0c2b",
+      "actual_sha256": "6123fea9694a3e66c859c0b06e5ae52a545695224338ad20622e713dabff0c2b",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_TESTS",
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/comparator_tests.py",
+      "expected_sha256": "5d2158d5d6ed8b6a650654b5f7a367fb2ceda50aa5e816149071ac80ad962b27",
+      "actual_sha256": "5d2158d5d6ed8b6a650654b5f7a367fb2ceda50aa5e816149071ac80ad962b27",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_LAUNCHER",
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/run_isolated.py",
+      "expected_sha256": "d2e51debec2e961cc2418f0cecb77cecd37947ba81a434c2b0b885e3f508e243",
+      "actual_sha256": "d2e51debec2e961cc2418f0cecb77cecd37947ba81a434c2b0b885e3f508e243",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_MANIFEST",
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/SOURCE_SHA256.txt",
+      "expected_sha256": "4c198e1fa6bfa2622085d40f3814d8b820967538dd09c37dc6eb9a9c8fec24e2",
+      "actual_sha256": "4c198e1fa6bfa2622085d40f3814d8b820967538dd09c37dc6eb9a9c8fec24e2",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4C_CONFIG_REVIEW",
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_review.py",
+      "expected_sha256": "b1ed61bd3cbf99238f256657ff0b50e2391dc1ca3dc0720db3b61c069e3f217b",
+      "actual_sha256": "b1ed61bd3cbf99238f256657ff0b50e2391dc1ca3dc0720db3b61c069e3f217b",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4C_TESTS",
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_tests.py",
+      "expected_sha256": "82242cfc8705102118d625b6e36913b0d90e23cd6372306b0aaf377e4728cc7e",
+      "actual_sha256": "82242cfc8705102118d625b6e36913b0d90e23cd6372306b0aaf377e4728cc7e",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4C_LAUNCHER",
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/run_d4c.py",
+      "expected_sha256": "f375bc35874ecd530d562b2e0e09de17ba83de1aa82b175b46d68fdbf1e03bd4",
+      "actual_sha256": "f375bc35874ecd530d562b2e0e09de17ba83de1aa82b175b46d68fdbf1e03bd4",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4C_MANIFEST",
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/SOURCE_SHA256.txt",
+      "expected_sha256": "3341f2813c07cee671dec0cecbc8df08622e070885a3d3b7ade2c1bf28ad635a",
+      "actual_sha256": "3341f2813c07cee671dec0cecbc8df08622e070885a3d3b7ade2c1bf28ad635a",
+      "status": "PASS"
+    }
+  ],
+  "prior_evidence": [
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D5C_8FIELD_R1_REPORT",
+      "path": "Testing/Runs/CJ_V11_D5C_8FIELD_R1_20261203_201613_c691ffe3/RESULTS.json",
+      "expected_sha256": "12d03ed602584e6fb3885bccc483c5f3d0df112f72a4c492ecaf3e2a909dee14",
+      "actual_sha256": "12d03ed602584e6fb3885bccc483c5f3d0df112f72a4c492ecaf3e2a909dee14",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D5C_8FIELD_R1_RUNNER",
+      "path": "Testing/Scripts/CJ_D5C_8Field_Review_R1.py",
+      "expected_sha256": "7bf675a56dd7031405683aa22ef76eb10eb6c9e1cefac978d061a44af5262613",
+      "actual_sha256": "7bf675a56dd7031405683aa22ef76eb10eb6c9e1cefac978d061a44af5262613",
+      "status": "PASS"
+    },
+    {
+      "key": "R1_1_INSPECT_FIELDS_REPORT",
+      "path": "Testing/Reports/RECOVERY_R1_1_INSPECT_FIELDS_20261128_205012_a8b75ff2.json",
+      "expected_sha256": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+      "actual_sha256": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_L3_P0_SYNC_R1_RUNNER",
+      "path": "Testing/Scripts/CJ_L3_P0_Sync_R1.py",
+      "expected_sha256": "b36868e9a13a1ecd23c8a9c342e7c003ef2c7b112beac485577d0dc3ebc1ccd2",
+      "actual_sha256": "b36868e9a13a1ecd23c8a9c342e7c003ef2c7b112beac485577d0dc3ebc1ccd2",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_L3_P0_SYNC_R1_REPORT",
+      "path": "Testing/Runs/CJ_V11_L3_P0_SYNC_R1_20261203_203247_914eca64/RESULTS.json",
+      "expected_sha256": "7675b77bfaa24f11c1bf5a9ebb525c7836b71f4efc4a3b306114922a62d1db36",
+      "actual_sha256": "7675b77bfaa24f11c1bf5a9ebb525c7836b71f4efc4a3b306114922a62d1db36",
+      "status": "PASS"
+    }
+  ],
+  "failed_evidence": [
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_L3_P1AB_R2_WINDOWS_BLOCKED_REPORT",
+      "path": "Testing/Runs/CJ_V11_L3_P1AB_R2_20261203_210142_2cffdd53/RESULTS.json",
+      "expected_sha256": "0a15cbd48649e940f483cca9bcab28d37e99011707246ee790b6093fd1389c09",
+      "actual_sha256": "0a15cbd48649e940f483cca9bcab28d37e99011707246ee790b6093fd1389c09",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_L3_P1AB_R2_WINDOWS_SYNC_BLOCKED_REPORT",
+      "path": "Testing/Runs/CJ_V11_L3_P1AB_PR19_SYNC_R2_20261203_210142_95028fe5/RESULTS.json",
+      "expected_sha256": "b7c642f82ac6152043cd0481ffc9c48b0548fd827bdefca30861d8f6fce49727",
+      "actual_sha256": "b7c642f82ac6152043cd0481ffc9c48b0548fd827bdefca30861d8f6fce49727",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_L3_P1AB_R2_WINDOWS_SYNC_STDOUT",
+      "path": "Testing/Runs/CJ_V11_L3_P1AB_R2_20261203_210142_2cffdd53/SYNC.stdout",
+      "expected_sha256": "8ec5eb17459d6773cf7bf0e51711656054bf15eabc9226f70f55bac60c85e903",
+      "actual_sha256": "8ec5eb17459d6773cf7bf0e51711656054bf15eabc9226f70f55bac60c85e903",
+      "status": "PASS"
+    }
+  ],
+  "r2_package_pins": [
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1AB_R2/CJ_L3_P1AB_R1_FAILED_EVIDENCE.zip",
+      "expected_sha256": "1f1f7ab3689e9e98508eef251bdf56be14e869c9d9134066c9dc78ac6e7bd3a3",
+      "actual_sha256": "1f1f7ab3689e9e98508eef251bdf56be14e869c9d9134066c9dc78ac6e7bd3a3",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1AB_R2/README.md",
+      "expected_sha256": "985eece3b369134270d8004b1b3cdee9c0dae7f68e515e0064590dd1144f32ab",
+      "actual_sha256": "985eece3b369134270d8004b1b3cdee9c0dae7f68e515e0064590dd1144f32ab",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1AB_R2/SOURCE_SHA256.txt",
+      "expected_sha256": "fdb79aebef3e667b66aa7f612c4602d9938fb463ac92a880863c4705f3caa518",
+      "actual_sha256": "fdb79aebef3e667b66aa7f612c4602d9938fb463ac92a880863c4705f3caa518",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1AB_R2/run_p1ab.py",
+      "expected_sha256": "c8e2e9b859ab7ef407cdc65d87ae508693c5f8ea5de8357f98a3a12d47e5875f",
+      "actual_sha256": "c8e2e9b859ab7ef407cdc65d87ae508693c5f8ea5de8357f98a3a12d47e5875f",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1AB_R2/sync_pr19.py",
+      "expected_sha256": "e019475b7ca47ef25b3a90c5158688bf46070ca8aff064816a266be315c45b44",
+      "actual_sha256": "e019475b7ca47ef25b3a90c5158688bf46070ca8aff064816a266be315c45b44",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1AB_R2/test_transport.py",
+      "expected_sha256": "c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e",
+      "actual_sha256": "c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1AB_R2/transport.py",
+      "expected_sha256": "2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46",
+      "actual_sha256": "2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46",
+      "status": "PASS"
+    }
+  ],
+  "registry_contract": [
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_ADAPTER",
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/historical_adapter.py",
+      "sha256": "4638912e0e8fbb28d03384d572ad0841f2d421744d71474ddacb49caad52da1d",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "source_pins",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_ADAPTER_TESTS",
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/adapter_tests.py",
+      "sha256": "5b97cd3e0694756dde9192e88d2f037e461e82b4ac805950a470698187af6db5",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "source_pins",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_NETWORK_DEPENDENCY",
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/network_validator.py",
+      "sha256": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "source_pins",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_COMPARATOR",
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/compare.py",
+      "sha256": "6123fea9694a3e66c859c0b06e5ae52a545695224338ad20622e713dabff0c2b",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "source_pins",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_TESTS",
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/comparator_tests.py",
+      "sha256": "5d2158d5d6ed8b6a650654b5f7a367fb2ceda50aa5e816149071ac80ad962b27",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "source_pins",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_LAUNCHER",
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/run_isolated.py",
+      "sha256": "d2e51debec2e961cc2418f0cecb77cecd37947ba81a434c2b0b885e3f508e243",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "source_pins",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4B_MANIFEST",
+      "type": "MANIFEST_SHA256",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/SOURCE_SHA256.txt",
+      "sha256": "4c198e1fa6bfa2622085d40f3814d8b820967538dd09c37dc6eb9a9c8fec24e2",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "source_pins",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4C_CONFIG_REVIEW",
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_review.py",
+      "sha256": "b1ed61bd3cbf99238f256657ff0b50e2391dc1ca3dc0720db3b61c069e3f217b",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "source_pins",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4C_TESTS",
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_tests.py",
+      "sha256": "82242cfc8705102118d625b6e36913b0d90e23cd6372306b0aaf377e4728cc7e",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "source_pins",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4C_LAUNCHER",
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/run_d4c.py",
+      "sha256": "f375bc35874ecd530d562b2e0e09de17ba83de1aa82b175b46d68fdbf1e03bd4",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "source_pins",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D4C_MANIFEST",
+      "type": "MANIFEST_SHA256",
+      "object": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/SOURCE_SHA256.txt",
+      "sha256": "3341f2813c07cee671dec0cecbc8df08622e070885a3d3b7ade2c1bf28ad635a",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "source_pins",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D5C_8FIELD_R1_REPORT",
+      "type": "REPORT_SHA256",
+      "object": "Testing/Runs/CJ_V11_D5C_8FIELD_R1_20261203_201613_c691ffe3/RESULTS.json",
+      "sha256": "12d03ed602584e6fb3885bccc483c5f3d0df112f72a4c492ecaf3e2a909dee14",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "prior_evidence",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_D5C_8FIELD_R1_RUNNER",
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/CJ_D5C_8Field_Review_R1.py",
+      "sha256": "7bf675a56dd7031405683aa22ef76eb10eb6c9e1cefac978d061a44af5262613",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "prior_evidence",
+      "status": "PASS"
+    },
+    {
+      "key": "R1_1_INSPECT_FIELDS_REPORT",
+      "type": "REPORT_SHA256",
+      "object": "Testing/Reports/RECOVERY_R1_1_INSPECT_FIELDS_20261128_205012_a8b75ff2.json",
+      "sha256": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "prior_evidence",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_L3_P0_SYNC_R1_RUNNER",
+      "type": "SCRIPT_SHA256",
+      "object": "Testing/Scripts/CJ_L3_P0_Sync_R1.py",
+      "sha256": "b36868e9a13a1ecd23c8a9c342e7c003ef2c7b112beac485577d0dc3ebc1ccd2",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "prior_evidence",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_L3_P0_SYNC_R1_REPORT",
+      "type": "REPORT_SHA256",
+      "object": "Testing/Runs/CJ_V11_L3_P0_SYNC_R1_20261203_203247_914eca64/RESULTS.json",
+      "sha256": "7675b77bfaa24f11c1bf5a9ebb525c7836b71f4efc4a3b306114922a62d1db36",
+      "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+      "group": "prior_evidence",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_L3_P1AB_R2_WINDOWS_BLOCKED_REPORT",
+      "type": "REPORT_SHA256",
+      "object": "Testing/Runs/CJ_V11_L3_P1AB_R2_20261203_210142_2cffdd53/RESULTS.json",
+      "sha256": "0a15cbd48649e940f483cca9bcab28d37e99011707246ee790b6093fd1389c09",
+      "registry_status": "HISTORICAL_REFERENCE",
+      "group": "failed_evidence",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_L3_P1AB_R2_WINDOWS_SYNC_BLOCKED_REPORT",
+      "type": "REPORT_SHA256",
+      "object": "Testing/Runs/CJ_V11_L3_P1AB_PR19_SYNC_R2_20261203_210142_95028fe5/RESULTS.json",
+      "sha256": "b7c642f82ac6152043cd0481ffc9c48b0548fd827bdefca30861d8f6fce49727",
+      "registry_status": "HISTORICAL_REFERENCE",
+      "group": "failed_evidence",
+      "status": "PASS"
+    },
+    {
+      "key": "CJ_DOCKER_COLLECTOR_V11_L3_P1AB_R2_WINDOWS_SYNC_STDOUT",
+      "type": "FILE_SHA256",
+      "object": "Testing/Runs/CJ_V11_L3_P1AB_R2_20261203_210142_2cffdd53/SYNC.stdout",
+      "sha256": "8ec5eb17459d6773cf7bf0e51711656054bf15eabc9226f70f55bac60c85e903",
+      "registry_status": "HISTORICAL_REFERENCE",
+      "group": "failed_evidence",
+      "status": "PASS"
+    }
+  ],
+  "layer3_p1": "SYNC_GATE_ONLY",
+  "runtime": "NOT_EXECUTED",
+  "baseline_approved": false,
+  "release": "V1_NO_GO",
+  "head_before": "34e599163b6c183d58523d4d5b87781a52557624"
+}

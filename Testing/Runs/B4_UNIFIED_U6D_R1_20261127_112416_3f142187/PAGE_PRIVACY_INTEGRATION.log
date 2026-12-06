@@ -1,0 +1,77 @@
+TAP version 13
+# Subtest: normal wrapper and page render saved positive notice
+ok 1 - normal wrapper and page render saved positive notice
+  ---
+  duration_ms: 138.7432
+  type: 'test'
+  ...
+# Subtest: hide rejects delayed decision detail
+ok 2 - hide rejects delayed decision detail
+  ---
+  duration_ms: 52.8024
+  type: 'test'
+  ...
+# Subtest: unload rejects delayed saved recommendation
+ok 3 - unload rejects delayed saved recommendation
+  ---
+  duration_ms: 56.5103
+  type: 'test'
+  ...
+# Subtest: logout rejects old saved recommendation
+ok 4 - logout rejects old saved recommendation
+  ---
+  duration_ms: 36.9714
+  type: 'test'
+  ...
+# Subtest: account switch rejects delayed identity label
+ok 5 - account switch rejects delayed identity label
+  ---
+  duration_ms: 35.2075
+  type: 'test'
+  ...
+# Subtest: relationship invalidation rejects delayed saved result
+ok 6 - relationship invalidation rejects delayed saved result
+  ---
+  duration_ms: 30.4014
+  type: 'test'
+  ...
+# Subtest: relationship version change rejects old result
+ok 7 - relationship version change rejects old result
+  ---
+  duration_ms: 35.6546
+  type: 'test'
+  ...
+# Subtest: hidden page cannot POST after delayed modal confirmation
+ok 8 - hidden page cannot POST after delayed modal confirmation
+  ---
+  duration_ms: 34.3749
+  type: 'test'
+  ...
+# Subtest: invalidated in-flight POST response cannot restore private data
+ok 9 - invalidated in-flight POST response cannot restore private data
+  ---
+  duration_ms: 30.0297
+  type: 'test'
+  ...
+# Subtest: old outcome button cannot navigate after page invalidation
+ok 10 - old outcome button cannot navigate after page invalidation
+  ---
+  duration_ms: 28.0062
+  type: 'test'
+  ...
+# Subtest: duplicate recommendation recovery GET remains protected
+ok 11 - duplicate recommendation recovery GET remains protected
+  ---
+  duration_ms: 25.3258
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 762.9078
+

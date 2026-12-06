@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "d:\\Program Files\\Git\\cmd\\git.EXE",
+    "-C",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge",
+    "-c",
+    "core.hooksPath=E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a\\NO_HOOKS",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=never",
+    "rev-parse",
+    "--show-toplevel"
+  ],
+  "step": "ROOT",
+  "started_utc": "2026-12-04T10:42:32.393719+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "REPOSITORY_NATIVE",
+  "ended_utc": "2026-12-04T10:42:32.436999+00:00",
+  "result": {
+    "step": "ROOT",
+    "args": [
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "git_config_scope": "REPOSITORY_NATIVE",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "3fb96abde12c35bc8d28701b3ccbd1878ab020c2d6ef7dc58101ac85c4121e63",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

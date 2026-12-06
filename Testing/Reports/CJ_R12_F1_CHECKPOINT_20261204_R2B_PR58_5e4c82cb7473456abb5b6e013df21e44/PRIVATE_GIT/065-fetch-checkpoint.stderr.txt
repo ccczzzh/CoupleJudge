@@ -1,0 +1,2 @@
+From https://github.com/ccczzzh/CoupleJudge
+ * [new branch]      checkpoint/2026-12-04-r12-f1-source-only-v1 -> checkpoint/2026-12-04-r12-f1-source-only-v1

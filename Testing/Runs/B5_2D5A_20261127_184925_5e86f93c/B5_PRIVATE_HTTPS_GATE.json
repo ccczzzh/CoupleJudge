@@ -1,0 +1,17 @@
+{
+  "access_policy": "USER_CONFIRMED_NOT_INDEPENDENTLY_AUDITED",
+  "fingerprint": "bb1132b5da355b6ab029c62512c159345b43347f126fd091f33b5e052d088165",
+  "mounts": [
+    "/health",
+    "/api/v1/auth/wechat/login",
+    "/api/v1/auth/logout",
+    "/api/v1/couples",
+    "/api/v1/decisions"
+  ],
+  "port": 8444,
+  "public_funnel": false,
+  "release_gate": "V1_NO_GO",
+  "stack_run": "B5_2D2_20261127_173947_7f6493c9",
+  "status": "PASS",
+  "wechat_credentials_injected": false
+}

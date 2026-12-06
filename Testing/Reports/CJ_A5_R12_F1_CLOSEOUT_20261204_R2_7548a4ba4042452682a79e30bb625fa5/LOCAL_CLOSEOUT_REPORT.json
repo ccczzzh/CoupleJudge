@@ -1,0 +1,125 @@
+{
+  "run_id": "CJ_A5_R12_F1_CLOSEOUT_20261204_R2_7548a4ba4042452682a79e30bb625fa5",
+  "started_utc": "2026-12-04T20:15:00.8446563Z",
+  "finished_utc": "2026-12-04T20:15:02.2915218Z",
+  "files_verified": 8,
+  "files_expected": 8,
+  "files": [
+    {
+      "file": "CJ_A5_R12F1_COMPLETE_A_to_E_REVIEW.zip",
+      "bytes": 112577,
+      "sha256": "fa72b33eb5c130c7ca5d7fddd9df58b2ebdead01f5dc9913c68b162abb725026",
+      "saved": "MATCH",
+      "snapshot": "MATCH",
+      "isolated_restore": "MATCH"
+    },
+    {
+      "file": "BTWN_V1_0_Daily_Handover_2026-12-04_DRAFT.md",
+      "bytes": 6959,
+      "sha256": "6bc2fe0e40856b15dc849d133247211bc07a97adc1f2c4591cd819b66d5685c4",
+      "saved": "MATCH",
+      "snapshot": "MATCH",
+      "isolated_restore": "MATCH"
+    },
+    {
+      "file": "GOVERNANCE_UPDATE_PROPOSAL.md",
+      "bytes": 4855,
+      "sha256": "b41bb4a0f5a84474761385e6942277adea82c0001592ae244b55ac3561843810",
+      "saved": "MATCH",
+      "snapshot": "MATCH",
+      "isolated_restore": "MATCH"
+    },
+    {
+      "file": "R12_ASSET_PINS.json",
+      "bytes": 1308,
+      "sha256": "02c5c08ca4c0e4abe4e7997cb6e6430044e13c86f756be3cdb825d0eec51edb3",
+      "saved": "MATCH",
+      "snapshot": "MATCH",
+      "isolated_restore": "MATCH"
+    },
+    {
+      "file": "CJ_20261204_Closeout_Local_R1.ps1",
+      "bytes": 8905,
+      "sha256": "657b359525aa765ae8dd76f4d0b65db90a9a20c82bb10447e2b1e356459190d2",
+      "saved": "MATCH",
+      "snapshot": "MATCH",
+      "isolated_restore": "MATCH"
+    },
+    {
+      "file": "README_FIRST.md",
+      "bytes": 2350,
+      "sha256": "9c5918486b15368346563fc37225537a7a984ecd3c785c31236e78f3559f8cc3",
+      "saved": "MATCH",
+      "snapshot": "MATCH",
+      "isolated_restore": "MATCH"
+    },
+    {
+      "file": "CLOSEOUT_MANIFEST.json",
+      "bytes": 1080,
+      "sha256": "f129acdcdf5c1abd6cf01c61332495b6a0a887da909da8e0c9f12d7599bb8376",
+      "saved": "MATCH",
+      "snapshot": "MATCH",
+      "isolated_restore": "MATCH"
+    },
+    {
+      "file": "CJ_20261204_Closeout_Local_R2.ps1",
+      "bytes": 17693,
+      "sha256": "2d015252b7b2df8a3bf444e34cd2d59ccffd98235e1f380b9c8704f740e26e7f",
+      "saved": "MATCH",
+      "snapshot": "MATCH",
+      "isolated_restore": "MATCH"
+    }
+  ],
+  "memory_regression": [
+    {
+      "id": "R201_LEGACY_COLLISION",
+      "passed": true
+    },
+    {
+      "id": "R202_VALID_ENTRY",
+      "passed": true
+    },
+    {
+      "id": "R203_MISSING_ENTRY",
+      "passed": true
+    },
+    {
+      "id": "R204_DUPLICATE_ENTRY",
+      "passed": true
+    },
+    {
+      "id": "R205_INVALID_HASH",
+      "passed": true
+    },
+    {
+      "id": "R206_INVALID_SIZE",
+      "passed": true
+    }
+  ],
+  "reviewed_main": "cad354471c676a45a0fce31aabee8b3671e2a921",
+  "local_git_head": "NOT_CHECKED",
+  "remote_main": "CHAT_READBACK_ONLY_NOT_RECHECKED_LOCAL",
+  "source_sha256": "2d015252b7b2df8a3bf444e34cd2d59ccffd98235e1f380b9c8704f740e26e7f",
+  "source_signature": "NotSigned",
+  "execution_policy": "RemoteSigned",
+  "powershell_version": "7.6.10",
+  "local_asset_gate": "PASS_SCOPED_BYTES_ONLY",
+  "snapshot_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Backups\\CJ_A5_R12_F1_CLOSEOUT_20261204_R2_7548a4ba4042452682a79e30bb625fa5\\LocalSnapshot",
+  "restore_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Backups\\CJ_A5_R12_F1_CLOSEOUT_20261204_R2_7548a4ba4042452682a79e30bb625fa5\\RestoredFiles",
+  "saved_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\CJ_A5_R12_F1_CLOSEOUT_20261204_R2_7548a4ba4042452682a79e30bb625fa5",
+  "governance": "PENDING",
+  "handover": "DRAFT_ONLY",
+  "github_checkpoint": "PENDING",
+  "github_restore": "NOT_EXECUTED",
+  "daily_closeout": "INCOMPLETE",
+  "release_gate": "V1_NO_GO",
+  "ll_sync": "PENDING",
+  "r1_exact_failure_line": "UNKNOWN",
+  "shutdown_authorization": "NOT_ESTABLISHED",
+  "limitations": [
+    "Same E drive only; not independent disk recovery.",
+    "Managed path checks are point-in-time; not a native race-safe security boundary.",
+    "No historical assets, filesystem ACL fidelity, database, candidate runtime or GitHub recovery verified.",
+    "Memory regression is not a replay of the original R1 Windows run."
+  ]
+}

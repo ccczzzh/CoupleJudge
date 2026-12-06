@@ -1,0 +1,26 @@
+
+========== FINAL REPORT ==========
+{
+  "stage": "CJ_NET_VALIDATOR_V1_OFFLINE",
+  "method": "CJ-NET-CANON-1",
+  "version": "1.0",
+  "python": "3.13.15",
+  "source_sha256": {
+    "offline_tests.py": "306b907d53c250f0fb51a2fd14295e5ceca588e3888ed28f63f2988e2003f22f",
+    "network_validator.py": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a"
+  },
+  "tests": 30,
+  "passed": 30,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "docker_commands": false,
+  "database_writes": false,
+  "historical_config_hash_match": "NOT_TESTED",
+  "baseline_approved": false,
+  "overall": "PASS_SCOPED_SYNTHETIC"
+}
+Report path: E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\CJ_NET_VALIDATOR_V1_OFFLINE_20261201_221910_fe929d7d\Actual\RESULTS.json
+Report SHA256: beba244f734093d71ed7444019a56fa3a686275daeabdbe69456b0bd060e56b2
+V1 release: NO_GO
+==================================

@@ -1,0 +1,12 @@
+{
+  "run_id": "CJ_L3P2_R2A1_R2_20261204_150933_62332d61b381",
+  "source": "r2a1_r2.ps1",
+  "sha256": "28e6a7ac83925d0f41b6f9a794e99c95e1687815ef0a17432742c5f2095a0404",
+  "size": 56008,
+  "governance_main": "bff149a4374b0ea3e0d1d678a9ef3cb2c0137b63",
+  "original_technical_main": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+  "ll_version": "3.67",
+  "registry_version": "1.87",
+  "registry_records": 663,
+  "standard_version": "1.9"
+}

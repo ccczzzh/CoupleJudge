@@ -1,0 +1,2415 @@
+{
+  "status": "BLOCKED",
+  "stage": "REVIEWED_BACKEND_SQLITE",
+  "failure": "REVIEWED_SQLITE_TESTS_FAILED",
+  "intended_exit": 1,
+  "source_sha256": "EBC94918F13A80529D1731D321B167E36B251320BEF3199EBC292CA49143AB25",
+  "scope": "EXACT_CUMULATIVE_CANDIDATE_AND_REVIEWED_DIRECT_SQLITE",
+  "technical_base": "f6ff398ae7d953fe2917eb1057907285df4fb15a",
+  "governance_main": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+  "ll_version": "3.84",
+  "registry_version": "1.90",
+  "registry_count": 680,
+  "prior_preflight_report_sha256": "37e2839b1df5f94f7b1579ea8eb6e8ba34fc43971e2d4df7298365faa0fda2cc",
+  "candidate": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+  "LL_RETEST": "REUSED_PASS_SCOPED_GIT_WRAPPER_PR65",
+  "checks": {
+    "prior_preflight": "REUSED_PASS_SCOPED",
+    "original_blob_count": 29,
+    "worktree_count_before": 7,
+    "applied_paths": [
+      "backend/app/api/decision_constraints.py",
+      "backend/app/api/decisions.py",
+      "backend/app/models/decision.py",
+      "backend/app/schemas/decision_constraints.py",
+      "backend/app/schemas/decisions.py",
+      "backend/app/schemas/outcome_reviews.py",
+      "backend/app/services/couple_business_write.py",
+      "backend/app/services/decision_constraints.py",
+      "backend/app/services/decision_proposals.py",
+      "backend/app/services/g01_business_write_safe_send_candidate.py",
+      "backend/app/services/g01_couple_me_safe_send_candidate.py",
+      "backend/app/services/outcome_reviews.py",
+      "backend/migrations/versions/0010_b53_edit_revision.py",
+      "backend/tests/test_couple_linking.py",
+      "backend/tests/test_decision_proposals.py",
+      "backend/tests/test_http_concurrency_revision.py",
+      "backend/tests/test_step09_api.py",
+      "backend/tests/test_step13_outcome_reviews.py",
+      "backend/tests/test_step22_8_invitations.py",
+      "backend/tests/test_step28d_expected_revision.py",
+      "frontend/src/pages/decisions/index.tsx",
+      "frontend/src/pages/my-proposal/index.tsx",
+      "frontend/src/services/api-client.ts",
+      "frontend/src/services/decision-api.ts"
+    ],
+    "target_blob_count": 24,
+    "cumulative_patch": "PASS_APPLIED_EXACT",
+    "historical_patch": "PASS_APPLIED_EXACT",
+    "existing_worktrees": "UNCHANGED",
+    "worktree_count_after": 8,
+    "python_path": "C:\\Users\\Cui\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "python_sha256_observed": "5F7B89A612C9B8AF1D6456CDFCD1DBE5CA630849E79AEBCED9BEE9A6694952EC",
+    "python_file_version_observed": "3.11.9",
+    "backend_stdout": {
+      "sha256": "0E47E5C282EEAD14C75F866DFC4A0CFD3A08DFF07B947E77C1E52721D768448B",
+      "bytes": 64
+    },
+    "backend_stderr": {
+      "sha256": "DF6F6877DD1C021A7BD6F19DF5B39B0BB7E988D1B4A7EE239C1422A231707E79",
+      "bytes": 1844
+    }
+  },
+  "git_calls": [
+    {
+      "number": 1,
+      "argv": [
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-001.stdout",
+        "bytes": 35,
+        "sha256": "3FB96ABDE12C35BC8D28701B3CCBD1878AB020C2D6EF7DC58101AC85C4121E63"
+      },
+      "stderr": {
+        "file": "git-001.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 2,
+      "argv": [
+        "config",
+        "--get",
+        "remote.origin.url"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-002.stdout",
+        "bytes": 43,
+        "sha256": "F5BB4981C207F3CE0CF4AE7D7EC060EDCF8B5AAF0FEAFD0D18546872EBA57D23"
+      },
+      "stderr": {
+        "file": "git-002.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 3,
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-003.stdout",
+        "bytes": 41,
+        "sha256": "FBC66063FD97C2A1A575D7F9A7E2EE0F1723FD081407E99FD0EC25C5D4AEB986"
+      },
+      "stderr": {
+        "file": "git-003.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 4,
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-004.stdout",
+        "bytes": 5,
+        "sha256": "6403203DD5A0867EB14D104EE8A73730BD72DD9AD92E78D996A6DBA0A5DCFC01"
+      },
+      "stderr": {
+        "file": "git-004.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 5,
+      "argv": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=no"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-005.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-005.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 6,
+      "argv": [
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/main"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-006.stdout",
+        "bytes": 57,
+        "sha256": "03EF366D72B8C90E9D3E1522671BA6471961AA8FA694F2FE4386AFF3A8CFBB60"
+      },
+      "stderr": {
+        "file": "git-006.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 7,
+      "argv": [
+        "rev-parse",
+        "HEAD:docs/BASELINE_REGISTRY.json"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-007.stdout",
+        "bytes": 41,
+        "sha256": "EBE3ACBA5DE27515C0AEE5AC99E2CA992AB51EEE5517B4824F823E3BC7753AFE"
+      },
+      "stderr": {
+        "file": "git-007.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 8,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a^{commit}"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-008.stdout",
+        "bytes": 41,
+        "sha256": "295B17975ECE4799B503B279700783C7F13565979E433CECD2237DA297F225EE"
+      },
+      "stderr": {
+        "file": "git-008.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 9,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/api/decisions.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-009.stdout",
+        "bytes": 41,
+        "sha256": "4C080426B74FA170AEFFEF92DC2E7D19651CD759023A85A4CE731C9E42760754"
+      },
+      "stderr": {
+        "file": "git-009.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 10,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/schemas/decisions.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-010.stdout",
+        "bytes": 41,
+        "sha256": "124625099225B89AF3CF4CFD8508FD3F450113A888AE648D9F6DC97AB189D16C"
+      },
+      "stderr": {
+        "file": "git-010.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 11,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/services/couple_business_write.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-011.stdout",
+        "bytes": 41,
+        "sha256": "6011BD397D0E546EB0E5837393A997C9818B33556D64E9597E763BB9493E4629"
+      },
+      "stderr": {
+        "file": "git-011.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 12,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/services/g01_business_write_safe_send_candidate.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-012.stdout",
+        "bytes": 41,
+        "sha256": "882925551D34A664A1EA6D3415F842FC8A7E6B826DA744EB8A6F9D6E5BAE0CB4"
+      },
+      "stderr": {
+        "file": "git-012.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 13,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/services/g01_couple_me_safe_send_candidate.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-013.stdout",
+        "bytes": 41,
+        "sha256": "EFAE5E8411B90B558B32B9E7D3F7C176C64E8F3719F4BF82863A88FA690DC066"
+      },
+      "stderr": {
+        "file": "git-013.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 14,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:frontend/src/services/api-client.ts"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-014.stdout",
+        "bytes": 41,
+        "sha256": "9D4DD2113B07882FCC0E05A6EA0B666590CF7AECD528B8EE164106A1A77FCB7B"
+      },
+      "stderr": {
+        "file": "git-014.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 15,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:frontend/src/services/decision-api.ts"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-015.stdout",
+        "bytes": 41,
+        "sha256": "FE3CC4579F5F74B142D4F5F16ED6D4BDD2DA02F4382C0E1773E227FC76817DC1"
+      },
+      "stderr": {
+        "file": "git-015.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 16,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:frontend/src/pages/decisions/index.tsx"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-016.stdout",
+        "bytes": 41,
+        "sha256": "55E660C46CC3577E8E404FFC7C23E74B06F76BEAA60D02C22F8A148765247D33"
+      },
+      "stderr": {
+        "file": "git-016.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 17,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/services/decision_proposals.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-017.stdout",
+        "bytes": 41,
+        "sha256": "DB1713B5CBD37687805FE90D723662498D4BA72DA7015A2715129FCED3A17773"
+      },
+      "stderr": {
+        "file": "git-017.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 18,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/services/decision_constraints.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-018.stdout",
+        "bytes": 41,
+        "sha256": "DC33CADF67F36CE283D18B5201D1CB3CF294D7DAAF1DD584198E385FB7A4E053"
+      },
+      "stderr": {
+        "file": "git-018.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 19,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/schemas/outcome_reviews.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-019.stdout",
+        "bytes": 41,
+        "sha256": "F2BA706E3DDC568CBB6DC68737001343C5CC1D84B5999466290B389ABE5C0D8E"
+      },
+      "stderr": {
+        "file": "git-019.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 20,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/schemas/decision_constraints.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-020.stdout",
+        "bytes": 41,
+        "sha256": "2BEC2B5139660D74DAE3DC3B65A939F251D0718F10632577E1CF493CD4A6F2C5"
+      },
+      "stderr": {
+        "file": "git-020.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 21,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/services/outcome_reviews.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-021.stdout",
+        "bytes": 41,
+        "sha256": "FFF939D8BB64C6211E909A69C5170D2D0F53DDBDBE57266114ACAEEE1A76C7A4"
+      },
+      "stderr": {
+        "file": "git-021.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 22,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/api/decision_invitations.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-022.stdout",
+        "bytes": 41,
+        "sha256": "F50C0C864362A833553319CD7E0EE6FB35F8BBC0F6F27573EDDD14C7A02A15A4"
+      },
+      "stderr": {
+        "file": "git-022.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 23,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/services/decision_outcomes.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-023.stdout",
+        "bytes": 41,
+        "sha256": "3B9C7849F71C12AF44570EAAE138ABB983C70CE8E9C439796346DAF8352EF61D"
+      },
+      "stderr": {
+        "file": "git-023.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 24,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/services/outcome_revisions.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-024.stdout",
+        "bytes": 41,
+        "sha256": "B7B39B96882CCC2388881253BC66E343E9D45E5056C8A83BAFD5B1589FC57488"
+      },
+      "stderr": {
+        "file": "git-024.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 25,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/services/decision_recommendations.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-025.stdout",
+        "bytes": 41,
+        "sha256": "9492EAA9E9284A133C8FFBC493F128A7C84D269A005EA19A411FD678A71DF7D4"
+      },
+      "stderr": {
+        "file": "git-025.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 26,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/schemas/outcomes.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-026.stdout",
+        "bytes": 41,
+        "sha256": "0D12DDA954C4EDADE0DA8691A829287743FBE803DB446773382D601C2B6AA490"
+      },
+      "stderr": {
+        "file": "git-026.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 27,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/schemas/outcome_revisions.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-027.stdout",
+        "bytes": 41,
+        "sha256": "A24CC76ABBC45B622460F1BF717DCA3A944C16BC1EE3E49767AA57F4DA3733C8"
+      },
+      "stderr": {
+        "file": "git-027.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 28,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/models/decision.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-028.stdout",
+        "bytes": 41,
+        "sha256": "56DA2415FCAE0E8536EA66E3471304DC4264D414C469ECDCD4A3A6F2E1E22BEF"
+      },
+      "stderr": {
+        "file": "git-028.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 29,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/app/api/decision_constraints.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-029.stdout",
+        "bytes": 41,
+        "sha256": "36378B72DF938988B1BAC7CA665DC5A69A0DEB6686DEFC9997B2EB712A0DC830"
+      },
+      "stderr": {
+        "file": "git-029.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 30,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:frontend/src/pages/my-proposal/index.tsx"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-030.stdout",
+        "bytes": 41,
+        "sha256": "05F3E5E1416F10190F7645CECC6E5CB09A526C1ED5530C1680266BD41E2D271A"
+      },
+      "stderr": {
+        "file": "git-030.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 31,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/tests/test_decision_proposals.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-031.stdout",
+        "bytes": 41,
+        "sha256": "234DC9FAB54855853F62493383DA2AE353D397E8B511229570DDACD69125F25A"
+      },
+      "stderr": {
+        "file": "git-031.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 32,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/tests/test_couple_linking.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-032.stdout",
+        "bytes": 41,
+        "sha256": "72CACB9B5034ED6E2E0C6948E14E7DD0A2C43780DF5D5D46ED525D9E1CAA241E"
+      },
+      "stderr": {
+        "file": "git-032.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 33,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/tests/test_http_concurrency_revision.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-033.stdout",
+        "bytes": 41,
+        "sha256": "12B9D78B82F60EBAC836640B687DF599529837DD36545FF6A7F9086D68AE5697"
+      },
+      "stderr": {
+        "file": "git-033.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 34,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/tests/test_step28d_expected_revision.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-034.stdout",
+        "bytes": 41,
+        "sha256": "97750C0C529805BEB97BFFB2857499C0626C892C5341CC77D7F6C1296FAE1449"
+      },
+      "stderr": {
+        "file": "git-034.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 35,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/tests/test_step09_api.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-035.stdout",
+        "bytes": 41,
+        "sha256": "0973D0D471935BB5A7347E4C278D003EE77FD188B4A1BBFFACF8B37DF482DF2D"
+      },
+      "stderr": {
+        "file": "git-035.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 36,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/tests/test_step22_8_invitations.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-036.stdout",
+        "bytes": 41,
+        "sha256": "AD441C1B9217768FCAE200E0CBF3E73F965CACE2ED27409B7E81245472A7E498"
+      },
+      "stderr": {
+        "file": "git-036.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 37,
+      "argv": [
+        "rev-parse",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a:backend/tests/test_step13_outcome_reviews.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-037.stdout",
+        "bytes": 41,
+        "sha256": "12C065DE10B48F81D097CBDF89CA878A0C6BA3A76EC40386181D68E473EC2295"
+      },
+      "stderr": {
+        "file": "git-037.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 38,
+      "argv": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-038.stdout",
+        "bytes": 1230,
+        "sha256": "F42D275B3C05E93F23812F606B785CBB9C6175CCAA598CF461F253E733A31681"
+      },
+      "stderr": {
+        "file": "git-038.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 39,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "hooks/post-checkout"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-039.stdout",
+        "bytes": 25,
+        "sha256": "CDDB0F987B9C05A3F583B2ACAB7B464B7EF151E22FA72E02AB6E98FC7481C024"
+      },
+      "stderr": {
+        "file": "git-039.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 40,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "hooks/reference-transaction"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-040.stdout",
+        "bytes": 33,
+        "sha256": "EC331117C9D9C1CD0692AC67F8697900E34FFE3380BC50DE44BEC89655AF36DF"
+      },
+      "stderr": {
+        "file": "git-040.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 41,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "hooks/post-index-change"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-041.stdout",
+        "bytes": 29,
+        "sha256": "4448EF9E36622EA27C2F886BADE555CB116B495E7BFF238C53765BC4E3BAC06F"
+      },
+      "stderr": {
+        "file": "git-041.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 42,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "hooks/fsmonitor-watchman"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-042.stdout",
+        "bytes": 30,
+        "sha256": "390529573BC06DF4D5386E8045E766EACB56C1FEE719890EF9D5BDFA1DFECA06"
+      },
+      "stderr": {
+        "file": "git-042.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 43,
+      "argv": [
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "worktree",
+        "add",
+        "--detach",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "f6ff398ae7d953fe2917eb1057907285df4fb15a"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-043.stdout",
+        "bytes": 82,
+        "sha256": "49631C5B8F093C9BDC21135B0E4BF8B0C44003187677F949DE12E39791FBECBF"
+      },
+      "stderr": {
+        "file": "git-043.stderr",
+        "bytes": 44,
+        "sha256": "516A956EDA26618C1FBCB987BF9FEDE0D87894B513DCCDB30B38409EE2E77EB6"
+      }
+    },
+    {
+      "number": 44,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        "HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-044.stdout",
+        "bytes": 41,
+        "sha256": "295B17975ECE4799B503B279700783C7F13565979E433CECD2237DA297F225EE"
+      },
+      "stderr": {
+        "file": "git-044.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 45,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-045.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-045.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 46,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "apply",
+        "--index",
+        "--check",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e\\B53_INTEGRATION_CUMULATIVE.patch",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e\\HISTORICAL_API_INPUTS.patch"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-046.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-046.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 47,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "apply",
+        "--index",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e\\B53_INTEGRATION_CUMULATIVE.patch",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_B53_INTEGRATION_20261205_184119_54a399a948ab4b2caf0cdca2e372382e\\HISTORICAL_API_INPUTS.patch"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-047.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-047.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 48,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "diff",
+        "--cached",
+        "--name-only",
+        "--no-renames",
+        "--"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-048.stdout",
+        "bytes": 1014,
+        "sha256": "6ABC50F70DE78E719E97823855D9A6F1097C3F0C9FDBEE117B2531CBA42B2AA3"
+      },
+      "stderr": {
+        "file": "git-048.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 49,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/app/api/decision_constraints.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-049.stdout",
+        "bytes": 41,
+        "sha256": "EC98AC35E0AEF79E7905481DF44DDEC1220FC45AB575F393CE94434B8483BAF6"
+      },
+      "stderr": {
+        "file": "git-049.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 50,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\app\\api\\decision_constraints.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-050.stdout",
+        "bytes": 41,
+        "sha256": "EC98AC35E0AEF79E7905481DF44DDEC1220FC45AB575F393CE94434B8483BAF6"
+      },
+      "stderr": {
+        "file": "git-050.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 51,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/app/api/decisions.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-051.stdout",
+        "bytes": 41,
+        "sha256": "BBAA13900454CEDCB358704732CD7F356418917AA762486FAC4FE851E3C1F8EC"
+      },
+      "stderr": {
+        "file": "git-051.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 52,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\app\\api\\decisions.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-052.stdout",
+        "bytes": 41,
+        "sha256": "BBAA13900454CEDCB358704732CD7F356418917AA762486FAC4FE851E3C1F8EC"
+      },
+      "stderr": {
+        "file": "git-052.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 53,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/app/models/decision.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-053.stdout",
+        "bytes": 41,
+        "sha256": "6CA0CE4D4C82F4E685BBEBBEE1026DEF3449CA2AC349B7C0406DD44AAF07084C"
+      },
+      "stderr": {
+        "file": "git-053.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 54,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\app\\models\\decision.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-054.stdout",
+        "bytes": 41,
+        "sha256": "6CA0CE4D4C82F4E685BBEBBEE1026DEF3449CA2AC349B7C0406DD44AAF07084C"
+      },
+      "stderr": {
+        "file": "git-054.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 55,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/app/schemas/decision_constraints.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-055.stdout",
+        "bytes": 41,
+        "sha256": "9312982A4E786E075F4378B59189B76D215971CE3DFB4E36652617AB466DB3F0"
+      },
+      "stderr": {
+        "file": "git-055.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 56,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\app\\schemas\\decision_constraints.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-056.stdout",
+        "bytes": 41,
+        "sha256": "9312982A4E786E075F4378B59189B76D215971CE3DFB4E36652617AB466DB3F0"
+      },
+      "stderr": {
+        "file": "git-056.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 57,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/app/schemas/decisions.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-057.stdout",
+        "bytes": 41,
+        "sha256": "BB07156C3986F4593867365881AB6AA7800CBDC73C64C576BE9B525B65E45B60"
+      },
+      "stderr": {
+        "file": "git-057.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 58,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\app\\schemas\\decisions.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-058.stdout",
+        "bytes": 41,
+        "sha256": "BB07156C3986F4593867365881AB6AA7800CBDC73C64C576BE9B525B65E45B60"
+      },
+      "stderr": {
+        "file": "git-058.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 59,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/app/schemas/outcome_reviews.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-059.stdout",
+        "bytes": 41,
+        "sha256": "AA13C597C198D608AD2D7FDC8BE08B721F2C2446FBAB30B680107E5B487F894B"
+      },
+      "stderr": {
+        "file": "git-059.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 60,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\app\\schemas\\outcome_reviews.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-060.stdout",
+        "bytes": 41,
+        "sha256": "AA13C597C198D608AD2D7FDC8BE08B721F2C2446FBAB30B680107E5B487F894B"
+      },
+      "stderr": {
+        "file": "git-060.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 61,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/app/services/couple_business_write.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-061.stdout",
+        "bytes": 41,
+        "sha256": "1F29737CD47F2A94D72F998AD68FC05861956BFE3A2E9505AC067AF823DB628A"
+      },
+      "stderr": {
+        "file": "git-061.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 62,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\app\\services\\couple_business_write.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-062.stdout",
+        "bytes": 41,
+        "sha256": "1F29737CD47F2A94D72F998AD68FC05861956BFE3A2E9505AC067AF823DB628A"
+      },
+      "stderr": {
+        "file": "git-062.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 63,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/app/services/decision_constraints.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-063.stdout",
+        "bytes": 41,
+        "sha256": "C4CFDDD7A8ED54D4FAF1BA4858803E8AE279A20E825274C4ED5CB1B86A6AEAE5"
+      },
+      "stderr": {
+        "file": "git-063.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 64,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\app\\services\\decision_constraints.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-064.stdout",
+        "bytes": 41,
+        "sha256": "C4CFDDD7A8ED54D4FAF1BA4858803E8AE279A20E825274C4ED5CB1B86A6AEAE5"
+      },
+      "stderr": {
+        "file": "git-064.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 65,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/app/services/decision_proposals.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-065.stdout",
+        "bytes": 41,
+        "sha256": "7AD2D44DDDCF4EA0710FA17B6A3216E63A9CAA3A0C0694163C76556774B3B625"
+      },
+      "stderr": {
+        "file": "git-065.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 66,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\app\\services\\decision_proposals.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-066.stdout",
+        "bytes": 41,
+        "sha256": "7AD2D44DDDCF4EA0710FA17B6A3216E63A9CAA3A0C0694163C76556774B3B625"
+      },
+      "stderr": {
+        "file": "git-066.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 67,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/app/services/g01_business_write_safe_send_candidate.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-067.stdout",
+        "bytes": 41,
+        "sha256": "B41BEA1F5A1AC67C3AF81DDA5A1F45067E1A9BB0892B9DA96D35CC89D4000E06"
+      },
+      "stderr": {
+        "file": "git-067.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 68,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\app\\services\\g01_business_write_safe_send_candidate.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-068.stdout",
+        "bytes": 41,
+        "sha256": "B41BEA1F5A1AC67C3AF81DDA5A1F45067E1A9BB0892B9DA96D35CC89D4000E06"
+      },
+      "stderr": {
+        "file": "git-068.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 69,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/app/services/g01_couple_me_safe_send_candidate.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-069.stdout",
+        "bytes": 41,
+        "sha256": "D040FE191684316D5EA6BF5B3A50409DF61E04A87E4596AD755281283F68092E"
+      },
+      "stderr": {
+        "file": "git-069.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 70,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\app\\services\\g01_couple_me_safe_send_candidate.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-070.stdout",
+        "bytes": 41,
+        "sha256": "D040FE191684316D5EA6BF5B3A50409DF61E04A87E4596AD755281283F68092E"
+      },
+      "stderr": {
+        "file": "git-070.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 71,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/app/services/outcome_reviews.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-071.stdout",
+        "bytes": 41,
+        "sha256": "A3A6AB51DB6B40368AC07B49F228DBFB846EF41728A1DBAEC7E72678E70D6691"
+      },
+      "stderr": {
+        "file": "git-071.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 72,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\app\\services\\outcome_reviews.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-072.stdout",
+        "bytes": 41,
+        "sha256": "A3A6AB51DB6B40368AC07B49F228DBFB846EF41728A1DBAEC7E72678E70D6691"
+      },
+      "stderr": {
+        "file": "git-072.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 73,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/migrations/versions/0010_b53_edit_revision.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-073.stdout",
+        "bytes": 41,
+        "sha256": "0378AA0BDD2D93044DF46E30A1D8381FAFD894F991DF7C36CBE6567E969BE554"
+      },
+      "stderr": {
+        "file": "git-073.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 74,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\migrations\\versions\\0010_b53_edit_revision.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-074.stdout",
+        "bytes": 41,
+        "sha256": "0378AA0BDD2D93044DF46E30A1D8381FAFD894F991DF7C36CBE6567E969BE554"
+      },
+      "stderr": {
+        "file": "git-074.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 75,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":frontend/src/pages/decisions/index.tsx"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-075.stdout",
+        "bytes": 41,
+        "sha256": "6CFE8ABAD525F38256795F87EDC0484A7EF876B8B6A02F26AD836A9FA8BB0725"
+      },
+      "stderr": {
+        "file": "git-075.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 76,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\frontend\\src\\pages\\decisions\\index.tsx"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-076.stdout",
+        "bytes": 41,
+        "sha256": "6CFE8ABAD525F38256795F87EDC0484A7EF876B8B6A02F26AD836A9FA8BB0725"
+      },
+      "stderr": {
+        "file": "git-076.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 77,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":frontend/src/services/api-client.ts"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-077.stdout",
+        "bytes": 41,
+        "sha256": "D70D6E98C4805E950B12C4AFF70824A88E2B4F01DDDBBF4F6E952C0671D13EE0"
+      },
+      "stderr": {
+        "file": "git-077.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 78,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\frontend\\src\\services\\api-client.ts"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-078.stdout",
+        "bytes": 41,
+        "sha256": "D70D6E98C4805E950B12C4AFF70824A88E2B4F01DDDBBF4F6E952C0671D13EE0"
+      },
+      "stderr": {
+        "file": "git-078.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 79,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":frontend/src/services/decision-api.ts"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-079.stdout",
+        "bytes": 41,
+        "sha256": "4C478ED41FEC8760C3FEACE9B7AA9C3E10BA89835D37277E833F76955674325A"
+      },
+      "stderr": {
+        "file": "git-079.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 80,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\frontend\\src\\services\\decision-api.ts"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-080.stdout",
+        "bytes": 41,
+        "sha256": "4C478ED41FEC8760C3FEACE9B7AA9C3E10BA89835D37277E833F76955674325A"
+      },
+      "stderr": {
+        "file": "git-080.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 81,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":frontend/src/pages/my-proposal/index.tsx"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-081.stdout",
+        "bytes": 41,
+        "sha256": "0B72CC827398D629F86FF38151B717C8B725A715043E4406024A4A8C4E8B6041"
+      },
+      "stderr": {
+        "file": "git-081.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 82,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\frontend\\src\\pages\\my-proposal\\index.tsx"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-082.stdout",
+        "bytes": 41,
+        "sha256": "0B72CC827398D629F86FF38151B717C8B725A715043E4406024A4A8C4E8B6041"
+      },
+      "stderr": {
+        "file": "git-082.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 83,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/tests/test_decision_proposals.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-083.stdout",
+        "bytes": 41,
+        "sha256": "3BF5B7779B7BDB669BEFA03B4E56575357DAA89824087688DAE80648BB9E9C48"
+      },
+      "stderr": {
+        "file": "git-083.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 84,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\tests\\test_decision_proposals.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-084.stdout",
+        "bytes": 41,
+        "sha256": "3BF5B7779B7BDB669BEFA03B4E56575357DAA89824087688DAE80648BB9E9C48"
+      },
+      "stderr": {
+        "file": "git-084.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 85,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/tests/test_couple_linking.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-085.stdout",
+        "bytes": 41,
+        "sha256": "19DFF69140C0AD9A89890B8C613BBCFAFF556348494F27F64853DDC0BFB60336"
+      },
+      "stderr": {
+        "file": "git-085.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 86,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\tests\\test_couple_linking.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-086.stdout",
+        "bytes": 41,
+        "sha256": "19DFF69140C0AD9A89890B8C613BBCFAFF556348494F27F64853DDC0BFB60336"
+      },
+      "stderr": {
+        "file": "git-086.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 87,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/tests/test_http_concurrency_revision.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-087.stdout",
+        "bytes": 41,
+        "sha256": "27C88AC2DEAF779F7FA819923AA463F4B4B3CBE8EEA88BA50A6FB2B68D90B559"
+      },
+      "stderr": {
+        "file": "git-087.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 88,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\tests\\test_http_concurrency_revision.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-088.stdout",
+        "bytes": 41,
+        "sha256": "27C88AC2DEAF779F7FA819923AA463F4B4B3CBE8EEA88BA50A6FB2B68D90B559"
+      },
+      "stderr": {
+        "file": "git-088.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 89,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/tests/test_step28d_expected_revision.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-089.stdout",
+        "bytes": 41,
+        "sha256": "3146318A0486DA6B2C1C6BF34990CB3BAB5585FAA075EA174EB88D9804CD0A41"
+      },
+      "stderr": {
+        "file": "git-089.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 90,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\tests\\test_step28d_expected_revision.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-090.stdout",
+        "bytes": 41,
+        "sha256": "3146318A0486DA6B2C1C6BF34990CB3BAB5585FAA075EA174EB88D9804CD0A41"
+      },
+      "stderr": {
+        "file": "git-090.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 91,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/tests/test_step09_api.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-091.stdout",
+        "bytes": 41,
+        "sha256": "C13297659BF194271B1478D00002248F7B33CBA1FBCD4B3570F8B88765216C6C"
+      },
+      "stderr": {
+        "file": "git-091.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 92,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\tests\\test_step09_api.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-092.stdout",
+        "bytes": 41,
+        "sha256": "C13297659BF194271B1478D00002248F7B33CBA1FBCD4B3570F8B88765216C6C"
+      },
+      "stderr": {
+        "file": "git-092.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 93,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/tests/test_step22_8_invitations.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-093.stdout",
+        "bytes": 41,
+        "sha256": "11D01B7A6EDD1AC664A8036A4A9CD3FAF2D5ADFFB098AFE7C6ACA01291BC8BDA"
+      },
+      "stderr": {
+        "file": "git-093.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 94,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\tests\\test_step22_8_invitations.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-094.stdout",
+        "bytes": 41,
+        "sha256": "11D01B7A6EDD1AC664A8036A4A9CD3FAF2D5ADFFB098AFE7C6ACA01291BC8BDA"
+      },
+      "stderr": {
+        "file": "git-094.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 95,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        ":backend/tests/test_step13_outcome_reviews.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-095.stdout",
+        "bytes": 41,
+        "sha256": "F12130EADA58D570B49D79FDDE45441122E18BD2541A26D2F96FE2DBBFA6156F"
+      },
+      "stderr": {
+        "file": "git-095.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 96,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\tests\\test_step13_outcome_reviews.py"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-096.stdout",
+        "bytes": 41,
+        "sha256": "F12130EADA58D570B49D79FDDE45441122E18BD2541A26D2F96FE2DBBFA6156F"
+      },
+      "stderr": {
+        "file": "git-096.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 97,
+      "argv": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-097.stdout",
+        "bytes": 1369,
+        "sha256": "CA946E6E196DE44F6B7924EFAD283949386CA9DE8E89695565AB959DE48BE432"
+      },
+      "stderr": {
+        "file": "git-097.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    }
+  ],
+  "archive_sha256": {
+    "historical": "f9d7b78f0bacc609e59844db092612e9bc3592dea18777ca56a71abbe15ac37c",
+    "integration": "b24c7ba556072ef757bd52bf856750979dec87ba2849c7ea50dbc45912a22540",
+    "edit_guards": "c93dd9a72c462cfc6dc6e4b4cbbf80608af10dd1e60f4601585ea70f0a99fa83"
+  },
+  "backend_reviewed": "FAIL_OR_INTERRUPTED",
+  "backend_process_exit": 1,
+  "full_backend": "NOT_EXECUTED",
+  "taro_build": "NOT_EXECUTED",
+  "limitations": [
+    "Only two reviewed direct SQLite test modules; no unreviewed legacy HTTP or migration execution",
+    "Python executable identity observed, not a new approved operational baseline",
+    "No product commit/push, main merge, DB service, Docker, F-drive or release; candidate staged locally only",
+    "Full fixture adaptation and Taro build remain in the same authorized integration stage"
+  ],
+  "full_integration": "BLOCKED",
+  "r1_2": "PAUSED",
+  "release_gate": "V1_NO_GO"
+}

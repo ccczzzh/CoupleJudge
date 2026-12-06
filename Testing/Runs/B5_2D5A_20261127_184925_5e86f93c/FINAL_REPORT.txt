@@ -1,0 +1,33 @@
+===== B5.2D5A FINAL REPORT =====
+STATUS: "PASS"
+B5_2D5A_GATE: "PASS"
+USER_APPROVAL: "PRIVATE_8444_USER_CONFIRMED"
+ROUTE_COMMANDS_ATTEMPTED: 5
+ROUTES_VERIFIED: 5
+SELF_TEST: {"BASELINE": true, "EXISTING_PORT_REJECTED": true, "FIVE_ROUTES": true, "FUNNEL_REJECTED": true, "B4_MUTATION_REJECTED": true, "WRONG_PROXY_REJECTED": true, "ROOT_MOUNT_REJECTED": true, "HEALTH": true, "CACHE_REJECTED": true, "ORIGIN": true, "PUBLIC_ORIGIN": true, "WRONG_PORT": true, "USERINFO": true}
+FROZEN_PAYLOAD: "56/56 PASS"
+CONTAINER_OWNERSHIP: "PASS"
+B4_ROUTE_BASELINE: "PASS"
+B5_8444_FREE: "PASS"
+HTTP_CHECKS: {"HEALTH": {"local": 200, "https": 200, "body_equal": true, "cache": true}, "ME": {"local": 401, "https": 401, "body_equal": true, "cache": true}, "DECISIONS": {"local": 401, "https": 401, "body_equal": true, "cache": true}, "PENDING": {"local": 401, "https": 401, "body_equal": true, "cache": true}, "LOGOUT": {"local": 401, "https": 401, "body_equal": true, "cache": true}, "LOGIN_INVALID": {"local": 422, "https": 422, "body_equal": true, "cache": true}}
+UNOPENED_ROUTES: {"/": 404, "/docs": 404, "/openapi.json": 404, "/api/v1/unknown": 404}
+TLS_VALIDATION: "PASS"
+PUBLIC_FUNNEL_8444: false
+B4_ROUTE_UNCHANGED: "PASS"
+B4_B5_CONTAINERS_UNCHANGED: "PASS"
+FINAL_8444_MOUNT_COUNT: 5
+FINAL_8444_FUNNEL: false
+FINAL_B4_ROUTE_MATCH: true
+WECHAT_CREDENTIALS_INJECTED: "NO"
+REAL_WECHAT_LOGIN: "NO"
+DATABASE_DIRECT_ACCESS: "NO"
+BUSINESS_WRITES: "NO"
+CONTAINER_CHANGES_BY_SCRIPT: "NO"
+ACL_CHANGES_BY_SCRIPT: "NO"
+GIT_STAGE_COMMIT_PUSH: "NO"
+RECOVERY: "PRESERVE_EVIDENCE; DO_NOT_RERUN_OR_RESET_SERVE_BLINDLY"
+RELEASE_GATE: "V1_NO_GO"
+ELAPSED_SECONDS: 14.58
+EVIDENCE_PATH: "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2D5A_20261127_184925_5e86f93c"
+EXIT_CODE: 0
+===== END FINAL REPORT =====

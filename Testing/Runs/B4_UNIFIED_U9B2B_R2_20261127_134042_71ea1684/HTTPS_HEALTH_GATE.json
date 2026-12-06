@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "listener": "zhengismworkpc.tail8cb30a.ts.net:8443",
+  "path": "/health",
+  "proxy": "http://127.0.0.1:7140/health",
+  "build_fingerprint": "0868263fdb577cd8151009676ce85cf0cddad10817d9c8b4e98c017fac55a609",
+  "tls_verified": true,
+  "funnel_enabled": false,
+  "business_routes_opened": false
+}

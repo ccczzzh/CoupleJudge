@@ -1,0 +1,3978 @@
+{
+  "run_id": "20261204_104232_f89b24c7ef9a",
+  "reviewed_main": "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+  "reviewed_pr28": "a401140b8d148b6caa03d85d2d0b4f9eda34eca1",
+  "reviewed_pr30": "022d740d2f765bf1199406bbafb0d7ef2218e939",
+  "reviewed_pr31": "a9c8399d87b4d7b6b7db918b69fe46d1b6a31bc2",
+  "reviewed_pr32": "280051e122b22104414c89afc0c1ae04c6dda0e0",
+  "registry": "1.76",
+  "ll": "3.53",
+  "checkpoint_tool_revision": "R3_OWNER",
+  "LL_PRECHECK": "REVIEWED_SCOPED_3.53",
+  "standard": "1.9",
+  "source_sha256": "9b889ca3166dfa0a328068fe88b16a2b8478bedd2e56498248ee605c6f8b6025",
+  "python": "3.11.9",
+  "argv": [
+    "C:\\Users\\Cui\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "-I",
+    "-B",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_L3_P1F_R2_CHECKPOINT_TOOL_R3_OWNER\\CJ_P1F_R2_CHECKPOINT_R3_OWNER.py"
+  ],
+  "status": "CHECKPOINT_RECOVERY_PASS_SCOPED_REVIEW_REQUIRED",
+  "stage": "COMPLETE",
+  "git_steps": [
+    {
+      "step": "VERSION",
+      "args": [
+        "--version"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "ee99ac837d332edd02242ee96dc88815573f74ae0c625bb5cde4f0f4adeaee20",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "ROOT",
+      "args": [
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "3fb96abde12c35bc8d28701b3ccbd1878ab020c2d6ef7dc58101ac85c4121e63",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "BRANCH",
+      "args": [
+        "branch",
+        "--show-current"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "ORIGIN",
+      "args": [
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "ORIGIN_PUSH",
+      "args": [
+        "remote",
+        "get-url",
+        "--push",
+        "origin"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HEAD",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "3efff96eff8ec6303a8b3528a1660d106b3e115518762d583370d2525c1f545e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_CLEAN",
+      "args": [
+        "status",
+        "--porcelain",
+        "-uno"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "CANDIDATE_UNTRACKED",
+      "args": [
+        "ls-files",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RUN_UNTRACKED",
+      "args": [
+        "ls-files",
+        "--",
+        "Testing/Runs/CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_REF",
+      "args": [
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "2c66dce3a6d1453200b7d50a7ac6529d37798c8d637d63f281d953b75e4e994b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INIT",
+      "args": [
+        "init",
+        "--initial-branch=checkpoint-local",
+        "--template=E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a\\NO_HOOKS"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "5ef89af5f454b534144b2ea92e7ba4059896c892e36e28902c6c8ac17c7d8d69",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_ADD",
+      "args": [
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/ccczzzh/CoupleJudge.git"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_URL",
+      "args": [
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_PUSH_URL",
+      "args": [
+        "remote",
+        "get-url",
+        "--push",
+        "origin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_REF",
+      "args": [
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "2c66dce3a6d1453200b7d50a7ac6529d37798c8d637d63f281d953b75e4e994b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_REF",
+      "args": [
+        "ls-remote",
+        "origin",
+        "refs/heads/checkpoint/2026-12-04-l3-p1f-r2-cp-r3-owner-20261204_104232_f89b24c7ef9a"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "FETCH_MAIN",
+      "args": [
+        "fetch",
+        "--depth=1",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "origin",
+        "refs/heads/main"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d6d4db7142dd3c3bffb176b4220c9e20f39926a639ffe374e65b4cea01bde87e"
+    },
+    {
+      "step": "FETCH_MAIN_HEAD",
+      "args": [
+        "rev-parse",
+        "FETCH_HEAD"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "4c937651b74b37b6bd206d9861497b49403a1fe0ee6f5c174c5e3cafcb264ab9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "args": [
+        "rev-parse",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe:AGENTS.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "70d389bcf883898b541cebf96318fcb026d0a599a83c4dba81b5d71dac368e32",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "args": [
+        "rev-parse",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe:TODOLIST.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "7c0bde03f0f916857b76a97ce5df5360a1f5c62b529c5992a1f801faf84fb277",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "args": [
+        "rev-parse",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe:docs/LESSONS_LEARNED.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "be22207a0475f504fb47fe3702261f266992911ee4a14d4c3c7f89f584e1c706",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "args": [
+        "rev-parse",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe:docs/BASELINE_REGISTRY.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "208ae8211ec4a2cc66cab4d43991d14ae2beef02b702575c2c9b9ea3de25515a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "args": [
+        "rev-parse",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe:docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "158d815d8e2150b4932a178e8069c3a2318954c2d9834e870a6623b02b14d052",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "args": [
+        "rev-parse",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe:docs/BTWN_V1_0_Daily_Handover_2026-12-01_FINAL.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "01c42904b90c768cadba84f9bfd6d2a2fa0b8ecaf11320d00ec59216a30f28d6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "args": [
+        "rev-parse",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe:docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "2afc327f0fe3b12ad79e6a5981a27bca256b0661569da83181a7c6a5ba725d2b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "args": [
+        "rev-parse",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe:docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "4db1a3d315fde4bef5b06339ba69ea03b49d06d65a025432f3328b5ca9af311f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "args": [
+        "rev-parse",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe:docs/INDEX.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "ed68eb4a44f002626574cc2a465d466e03b8d5f2997035ccc0905f657ae31248",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "args": [
+        "rev-parse",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe:docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "6bb64f0d53851ceeda5472eda33827393eec758d44d66ca71327cb14a8d9c09f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REGISTRY_RAW",
+      "args": [
+        "cat-file",
+        "blob",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe:docs/BASELINE_REGISTRY.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "f8e18c2db395e66d19f5714c7f2dbfcad101333b10998aeb2adc69dd889680e5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "READ_TREE",
+      "args": [
+        "read-tree",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/build_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "1f3fcf12c243b522b87adde9ce254998dc206eb2b98bed4da470bc843470af09",
+      "exit": 0,
+      "stdout_sha256": "403aada4a7919ab5c8d48ab41478d66d151b00050b9446ac5490d0f35352aadb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "808a5b409580105014f0c9fac7c00ff41e689edd"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "1f3fcf12c243b522b87adde9ce254998dc206eb2b98bed4da470bc843470af09",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,808a5b409580105014f0c9fac7c00ff41e689edd,Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/build_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/package_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "a83f2690a3bcbf1d91dba443f527d98fb99a4eee35abe6eac452a88d69718a49",
+      "exit": 0,
+      "stdout_sha256": "7e05fba68949dae5aada72117bbd4866be1eca59686f37c659c570272581a58d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "979950e04db36e9d42e24efd2499b0f9325bf8a5"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "a83f2690a3bcbf1d91dba443f527d98fb99a4eee35abe6eac452a88d69718a49",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,979950e04db36e9d42e24efd2499b0f9325bf8a5,Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/package_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/prepare_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "da78f17bb42732b4855068c91d98b1f8ff6c0c973ab98538acb3f20a8c47cea8",
+      "exit": 0,
+      "stdout_sha256": "263783274fa977230f376f7bc49e9c9309d7b4bef22361125f094695e3aa714d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "63f355350d88e7aa542cb9e5b65de4892ea3ff89"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "da78f17bb42732b4855068c91d98b1f8ff6c0c973ab98538acb3f20a8c47cea8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,63f355350d88e7aa542cb9e5b65de4892ea3ff89,Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/prepare_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Development/Review/CJ_L3_P1F_R2_CHECKPOINT/CHECKPOINT_INDEX.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "79115c89825ce689710a8071ef61a204480f74b08b049031a6aa8e8fcfffb3bd",
+      "exit": 0,
+      "stdout_sha256": "0219cf6dd6c2d7ea3dfee406f4bb2017643d3eb9a03fb89a7cbbe52729f179b1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "bc28f6079161648ea8bdf8298288a1a73d372790"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "79115c89825ce689710a8071ef61a204480f74b08b049031a6aa8e8fcfffb3bd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,bc28f6079161648ea8bdf8298288a1a73d372790,Development/Review/CJ_L3_P1F_R2_CHECKPOINT/CHECKPOINT_INDEX.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "4f8506fbe30d037ef99307180061a3544bf367c370d13077897f5d6f55ced24e",
+      "exit": 0,
+      "stdout_sha256": "a6b5339722dd4bbce9fa33a7f67bd5048455769c0cadf5fde3477f8a2970b73e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "33d021ae6030d97f12dcb5e5a326fb8fa445e7d8"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "4f8506fbe30d037ef99307180061a3544bf367c370d13077897f5d6f55ced24e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,33d021ae6030d97f12dcb5e5a326fb8fa445e7d8,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "35bc33dd624a15691cc5a68c7054e3deb01224b9dac6e3fc2a570f3856790b2a",
+      "exit": 0,
+      "stdout_sha256": "07483c516ccdd9077482fd35aedf02e04ef7e00e1a77208597fd2d8a16e8442a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "761259a83d8ee3fd57041245ad947048fd41a247"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "35bc33dd624a15691cc5a68c7054e3deb01224b9dac6e3fc2a570f3856790b2a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,761259a83d8ee3fd57041245ad947048fd41a247,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "4c17f25436da32c5f521feca045c2f7d272a1e9654ad38d2fb234872b25c5895",
+      "exit": 0,
+      "stdout_sha256": "1cfc316bb5c78590671820293187967b1bc95c5f6feb2514d80d557e86d74838",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "c3d80abeee72ce0939dca8c4a6037b70abd25e27"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "4c17f25436da32c5f521feca045c2f7d272a1e9654ad38d2fb234872b25c5895",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,c3d80abeee72ce0939dca8c4a6037b70abd25e27,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "077e653d8b9a67fc3bab2d3c1db13a282f9f87d3224f2dd1fdcb25e7379a03b4",
+      "exit": 0,
+      "stdout_sha256": "50e4ebea28acc11623c4f0f3a31e4a33f99724ccea7132d9525b07954ff0d915",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "841f794f4f91402021c56764c05bdfe01ba8afa2"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "077e653d8b9a67fc3bab2d3c1db13a282f9f87d3224f2dd1fdcb25e7379a03b4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,841f794f4f91402021c56764c05bdfe01ba8afa2,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1F_R2_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "18dd9e2099ad7712ad0b947fbd15c92623e6f7fd1a655b48920e30b0bd0fd1ff",
+      "exit": 0,
+      "stdout_sha256": "b0620d3807071640b71f01f3034110477df080359f18b0d94d17ca9f770b1553",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "286880eaf5f9a324dae007a10c14f5fb510127ca"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "18dd9e2099ad7712ad0b947fbd15c92623e6f7fd1a655b48920e30b0bd0fd1ff",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,286880eaf5f9a324dae007a10c14f5fb510127ca,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1F_R2_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1F_R2_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "89b8a8e4f4a54c5f989c014a1633e92842d1ee6f2695b302eab2b66fb512087e",
+      "exit": 0,
+      "stdout_sha256": "0f1ad953bb3fa3567af69d57ca708e388064f621baca4cee0b06a950cd109d36",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "7bc7ac108b14f52f8b66c9599dd36e92a3199187"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "89b8a8e4f4a54c5f989c014a1633e92842d1ee6f2695b302eab2b66fb512087e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,7bc7ac108b14f52f8b66c9599dd36e92a3199187,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1F_R2_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "e4b07d0f6c3ce855ea0cd0f34596fa9d017bef87e8c5ceb29bd2a3c9724d40d4",
+      "exit": 0,
+      "stdout_sha256": "a0c3a4bef78cfe894cda2c9df44d9617e9e5f15accdaf319eb54c37b09949718",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "fc30ea2874b748f69866c20f755e95561bb86444"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e4b07d0f6c3ce855ea0cd0f34596fa9d017bef87e8c5ceb29bd2a3c9724d40d4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,fc30ea2874b748f69866c20f755e95561bb86444,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/REGISTRY_CONTRACT_41.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "705c32ea7cabbe4be8a77a994837fcea2f0525a7213797ac1852bade3d518584",
+      "exit": 0,
+      "stdout_sha256": "9ed4d6b665ad5430f3a7183b4736465e4aef096fc9fba5f289df75677a3a43d8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "177c92381fad12c310ef9ab393586c41928db3eb"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "705c32ea7cabbe4be8a77a994837fcea2f0525a7213797ac1852bade3d518584",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,177c92381fad12c310ef9ab393586c41928db3eb,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/REGISTRY_CONTRACT_41.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/REGISTRY_CONTRACT_51.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "9a9752c808dbf6d9acce54ede539e1ae820d929c313f5e0dff70bbd0c282dbbe",
+      "exit": 0,
+      "stdout_sha256": "8d0bb30386a56f97cdb4b07ecc9a06c246aa38aeead41c296ee1dc51abf0694d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "b6467e454d9979d4e486fb725098c29eb55d34ea"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "9a9752c808dbf6d9acce54ede539e1ae820d929c313f5e0dff70bbd0c282dbbe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,b6467e454d9979d4e486fb725098c29eb55d34ea,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/REGISTRY_CONTRACT_51.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "ad0c5477bd962e5912e10b6e339b8aa30212fcca892f5f1d20a9daf7954ce2fb",
+      "exit": 0,
+      "stdout_sha256": "f9d020314e9d8cd7ab8c8a5c53ba1b81b5de37b2570bcc220eddc864c5ff99a2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "36382b03e20b6886ff42747499c1fc67b1a7c632"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "ad0c5477bd962e5912e10b6e339b8aa30212fcca892f5f1d20a9daf7954ce2fb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,36382b03e20b6886ff42747499c1fc67b1a7c632,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/endpoint_compare.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "385e5cd053bb7d6a2977d8a5524261d40aec7db2829cdd31bf41d32816d20fad",
+      "exit": 0,
+      "stdout_sha256": "1116d1b44ffd0f16a4a66f0063b6dc3573eaf172207712aacfcb5f595e99daf1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "3ed661b05debd38f9217c8ce5b10a67c4a6b06d2"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "385e5cd053bb7d6a2977d8a5524261d40aec7db2829cdd31bf41d32816d20fad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,3ed661b05debd38f9217c8ce5b10a67c4a6b06d2,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/endpoint_compare.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/fault_evidence.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "d8084d1859aee153ad382a570e20786d5e03ec2a90564855fe3d016d99bbb16c",
+      "exit": 0,
+      "stdout_sha256": "8a928ae69a88de3b65da22fee5576e83da3b7a2d83bbebc3215c2d7be834c522",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "36387d7e4e530dc305a20b565585671bfd0eceaf"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "d8084d1859aee153ad382a570e20786d5e03ec2a90564855fe3d016d99bbb16c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,36387d7e4e530dc305a20b565585671bfd0eceaf,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/fault_evidence.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/integrated_pipeline.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "2e1a55d84bf0e6f30b1b2710d2179ecec0408fc9d05e33455fcd1556a6aedfa7",
+      "exit": 0,
+      "stdout_sha256": "9c9154b246018b6a11473950a54be9f3f38aa95c3be5d180dcc4d38794ad77eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "16c25f801081369705e60179a4bc108e8d9da110"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "2e1a55d84bf0e6f30b1b2710d2179ecec0408fc9d05e33455fcd1556a6aedfa7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,16c25f801081369705e60179a4bc108e8d9da110,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/integrated_pipeline.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/projection.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "05736c39b3e86b3464ed21479eeca66362babd1b8cdecc14575ba783d2aaf2c9",
+      "exit": 0,
+      "stdout_sha256": "db3a0cf001de95adf0765efbd8f56180bde998502aeb92b2ac284a619b0dfd3f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "b0ccc5475e952c322daf1d5cbb3e37a5e3294a4b"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "05736c39b3e86b3464ed21479eeca66362babd1b8cdecc14575ba783d2aaf2c9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,b0ccc5475e952c322daf1d5cbb3e37a5e3294a4b,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/projection.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1d.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "385f2aba03dcafd7172f42fced17956017556b272be8d47846ee5d6823b88e7b",
+      "exit": 0,
+      "stdout_sha256": "966587724a8f9bafb6b8061bb26892efb9c7be225edad477fd4b10210285ff67",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "7e2c00b10371d14ebcc6d0e6de5a0cbc8e2502f9"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "385f2aba03dcafd7172f42fced17956017556b272be8d47846ee5d6823b88e7b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,7e2c00b10371d14ebcc6d0e6de5a0cbc8e2502f9,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1d.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "9dde9d6fc78997af91224ae0c0cc9e5ec40fb22aa8e57ea651ed0c71487413ad",
+      "exit": 0,
+      "stdout_sha256": "59328eadfdff16b476937d6e79d35df009a98954dba6853bcd60d14512bc12df",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "e6257b17b07192d06fec3e3a07d84dff4464e81f"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "9dde9d6fc78997af91224ae0c0cc9e5ec40fb22aa8e57ea651ed0c71487413ad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,e6257b17b07192d06fec3e3a07d84dff4464e81f,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "bba93c4f559ada97246058cb53965db8bd243aad572fc48abee088f91f21ddea",
+      "exit": 0,
+      "stdout_sha256": "654585fdfea5fe19327c54b6d00c55f46b08f899a14bc0cc9936f7636b71f06c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "defe42c94bfc6b9e9d46f80a66eeab284fcd7c52"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "bba93c4f559ada97246058cb53965db8bd243aad572fc48abee088f91f21ddea",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,defe42c94bfc6b9e9d46f80a66eeab284fcd7c52,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "9529de63379e145f88670dca069198f08985b5ed191df2c6bf4b182a1a23dcac",
+      "exit": 0,
+      "stdout_sha256": "e2db07a9318154025e3de87a2237dcb80c2ab7990be8fc1f1b3f7c7d58e26b3b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "3b4387f1adc23359be4f90441788d1eaeaadc0ee"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "9529de63379e145f88670dca069198f08985b5ed191df2c6bf4b182a1a23dcac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,3b4387f1adc23359be4f90441788d1eaeaadc0ee,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr23.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "995477f62092ece98f6f4d5770b6a8674b461c7a045fc5ebd9bc27f078e8ad8c",
+      "exit": 0,
+      "stdout_sha256": "425ad5777077f021dc58ce36ee0a43fd321812b89aa1c0fd298b2665b70dd020",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "9f037c1311058911ba0c52e4808bde30947aaf04"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "995477f62092ece98f6f4d5770b6a8674b461c7a045fc5ebd9bc27f078e8ad8c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,9f037c1311058911ba0c52e4808bde30947aaf04,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr23.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr24.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "fe3c24d29359cc151e5158056e235c4a5c40b67f4bbad00dc8a8133d086d357e",
+      "exit": 0,
+      "stdout_sha256": "fcc0ab3ac678218f03d024ebabb2e2cb66d9d9e6bb57d6596be402c29eeb9b14",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "101957423767036b7cb7758df908e138fc7fb1b4"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "fe3c24d29359cc151e5158056e235c4a5c40b67f4bbad00dc8a8133d086d357e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,101957423767036b7cb7758df908e138fc7fb1b4,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr24.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr25.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "d4f24b977e9be34eee309fcba1e580591918a2b2c623f79056891ba7290739b7",
+      "exit": 0,
+      "stdout_sha256": "0eacea5485dadabf626ccbbd03848f3a55bfeb90cdc9e8f5fa55af7e7ab17bd5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "8d83e79ed211f6fa37a7917302fa2f43cf6b13bc"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "d4f24b977e9be34eee309fcba1e580591918a2b2c623f79056891ba7290739b7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,8d83e79ed211f6fa37a7917302fa2f43cf6b13bc,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr25.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr27.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "565def50a364f7982d76883aa08f7fcc30d18d7f46adc7f17862b35c371488fd",
+      "exit": 0,
+      "stdout_sha256": "736fc91d69973bd7e319d947a441234796394cf78ad269843e8801d6295efc3a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "5573847518fde151073382966d4c3689534e51af"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "565def50a364f7982d76883aa08f7fcc30d18d7f46adc7f17862b35c371488fd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,5573847518fde151073382966d4c3689534e51af,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr27.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_endpoint_compare.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "d1f17ea07caee2d4f8966f6bff6a9c552e2f330dd08ec75d584fccc3a3dc36c6",
+      "exit": 0,
+      "stdout_sha256": "cc46b40eeabd090aa6096a552337dc0252090a5d72638780f6fd61c35126bf24",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "033b97945c13d649221dcfeb627cbe7441133cba"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "d1f17ea07caee2d4f8966f6bff6a9c552e2f330dd08ec75d584fccc3a3dc36c6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,033b97945c13d649221dcfeb627cbe7441133cba,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_endpoint_compare.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_fault_evidence.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "5c7fa162253ef507aa6a6c7f37836bd1953f0453e71a893f08eea9355b1a7f3e",
+      "exit": 0,
+      "stdout_sha256": "281f433822ae7a50ab8a9ca982423926bf0e231b53c312574ba8e77188e59373",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "cae7fb899b9bc62542a0ffd24577ab80423c8e43"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "5c7fa162253ef507aa6a6c7f37836bd1953f0453e71a893f08eea9355b1a7f3e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,cae7fb899b9bc62542a0ffd24577ab80423c8e43,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_fault_evidence.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_integrated_pipeline.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "11206638051d862412030dc51ec919001c59af1483500ec74a8dcfdfc808de97",
+      "exit": 0,
+      "stdout_sha256": "dcda6c72f969c914bd05fb76de7738c1d70ab8eb1c05a61df905f5ebde1a8fe3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "8ffe4a4c2033b4d6bb82a1a15e6e95aa909caabe"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "11206638051d862412030dc51ec919001c59af1483500ec74a8dcfdfc808de97",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,8ffe4a4c2033b4d6bb82a1a15e6e95aa909caabe,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_integrated_pipeline.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_projection.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "d9d279290c2f305879adee04033a62f394314f7778a3df86f2b7626c0c0ca3e2",
+      "exit": 0,
+      "stdout_sha256": "c74db62b8bf4a563f4d6358b55f5c6513d56434a61423afcbabf0b2894336f4a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "f84c12c2b3bf546de763761c8c728d4cc495ecf5"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "d9d279290c2f305879adee04033a62f394314f7778a3df86f2b7626c0c0ca3e2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,f84c12c2b3bf546de763761c8c728d4cc495ecf5,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_projection.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_transport.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e",
+      "exit": 0,
+      "stdout_sha256": "46da246ff2fb87b0e381060334cf99e60e65c4e29c1bd35cdd26985f3a73a2dc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "a6bce6b00b6f1b9b570e04d1e208a441e830aa48"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,a6bce6b00b6f1b9b570e04d1e208a441e830aa48,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_transport.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_COLLISION",
+      "args": [
+        "ls-tree",
+        "-r",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/transport.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HASH_BLOB",
+      "args": [
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": "2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46",
+      "exit": 0,
+      "stdout_sha256": "99148540c5ef4878d5cbdf0464b03ab547bb9ea436f316682752aaa91d36e833",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "f02fa100e034e6e08ccbeb6c6a09f33743b0be09"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INDEX_ADD",
+      "args": [
+        "update-index",
+        "--add",
+        "--cacheinfo",
+        "100644,f02fa100e034e6e08ccbeb6c6a09f33743b0be09,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/transport.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "WRITE_TREE",
+      "args": [
+        "write-tree"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "febf24f64401739e1ed5ada545fb78bd3f207908589964237562276798dd1d09",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_TREE",
+      "args": [
+        "-c",
+        "user.name=CoupleJudge Checkpoint",
+        "-c",
+        "user.email=checkpoint@users.noreply.github.com",
+        "commit-tree",
+        "0e5eacc646e7037b4321082a1d4aa91064a1973e",
+        "-p",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "-m",
+        "checkpoint: P1-F R2 reviewed source only"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "b26afec9fd33b9350a16b474deb231108cf5465e98e107be69df25d62bf54c60",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_PARENT",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011^"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "4c937651b74b37b6bd206d9861497b49403a1fe0ee6f5c174c5e3cafcb264ab9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "DIFF",
+      "args": [
+        "diff-tree",
+        "--no-commit-id",
+        "-r",
+        "--name-status",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e543f3963766735ee7ed51c0b273d6c33158ff43527c5e7772b8d7ce7380e462",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "4f8506fbe30d037ef99307180061a3544bf367c370d13077897f5d6f55ced24e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "35bc33dd624a15691cc5a68c7054e3deb01224b9dac6e3fc2a570f3856790b2a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "4c17f25436da32c5f521feca045c2f7d272a1e9654ad38d2fb234872b25c5895",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "077e653d8b9a67fc3bab2d3c1db13a282f9f87d3224f2dd1fdcb25e7379a03b4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1F_R2_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "18dd9e2099ad7712ad0b947fbd15c92623e6f7fd1a655b48920e30b0bd0fd1ff",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1F_R2_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "89b8a8e4f4a54c5f989c014a1633e92842d1ee6f2695b302eab2b66fb512087e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e4b07d0f6c3ce855ea0cd0f34596fa9d017bef87e8c5ceb29bd2a3c9724d40d4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/REGISTRY_CONTRACT_41.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "705c32ea7cabbe4be8a77a994837fcea2f0525a7213797ac1852bade3d518584",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/REGISTRY_CONTRACT_51.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "9a9752c808dbf6d9acce54ede539e1ae820d929c313f5e0dff70bbd0c282dbbe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "ad0c5477bd962e5912e10b6e339b8aa30212fcca892f5f1d20a9daf7954ce2fb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/endpoint_compare.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "385e5cd053bb7d6a2977d8a5524261d40aec7db2829cdd31bf41d32816d20fad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/fault_evidence.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "d8084d1859aee153ad382a570e20786d5e03ec2a90564855fe3d016d99bbb16c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/integrated_pipeline.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "2e1a55d84bf0e6f30b1b2710d2179ecec0408fc9d05e33455fcd1556a6aedfa7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/projection.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "05736c39b3e86b3464ed21479eeca66362babd1b8cdecc14575ba783d2aaf2c9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1d.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "385f2aba03dcafd7172f42fced17956017556b272be8d47846ee5d6823b88e7b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "9dde9d6fc78997af91224ae0c0cc9e5ec40fb22aa8e57ea651ed0c71487413ad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "bba93c4f559ada97246058cb53965db8bd243aad572fc48abee088f91f21ddea",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "9529de63379e145f88670dca069198f08985b5ed191df2c6bf4b182a1a23dcac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr23.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "995477f62092ece98f6f4d5770b6a8674b461c7a045fc5ebd9bc27f078e8ad8c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr24.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "fe3c24d29359cc151e5158056e235c4a5c40b67f4bbad00dc8a8133d086d357e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr25.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "d4f24b977e9be34eee309fcba1e580591918a2b2c623f79056891ba7290739b7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr27.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "565def50a364f7982d76883aa08f7fcc30d18d7f46adc7f17862b35c371488fd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_endpoint_compare.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "d1f17ea07caee2d4f8966f6bff6a9c552e2f330dd08ec75d584fccc3a3dc36c6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_fault_evidence.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "5c7fa162253ef507aa6a6c7f37836bd1953f0453e71a893f08eea9355b1a7f3e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_integrated_pipeline.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "11206638051d862412030dc51ec919001c59af1483500ec74a8dcfdfc808de97",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_projection.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "d9d279290c2f305879adee04033a62f394314f7778a3df86f2b7626c0c0ca3e2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_transport.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/transport.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/build_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "1f3fcf12c243b522b87adde9ce254998dc206eb2b98bed4da470bc843470af09",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/prepare_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "da78f17bb42732b4855068c91d98b1f8ff6c0c973ab98538acb3f20a8c47cea8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/package_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "a83f2690a3bcbf1d91dba443f527d98fb99a4eee35abe6eac452a88d69718a49",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "COMMIT_BLOB_READBACK",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/CHECKPOINT_INDEX.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "79115c89825ce689710a8071ef61a204480f74b08b049031a6aa8e8fcfffb3bd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_REF",
+      "args": [
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "2c66dce3a6d1453200b7d50a7ac6529d37798c8d637d63f281d953b75e4e994b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_REF",
+      "args": [
+        "ls-remote",
+        "origin",
+        "refs/heads/checkpoint/2026-12-04-l3-p1f-r2-cp-r3-owner-20261204_104232_f89b24c7ef9a"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "PUSH_CHECKPOINT",
+      "args": [
+        "push",
+        "--porcelain",
+        "origin",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:refs/heads/checkpoint/2026-12-04-l3-p1f-r2-cp-r3-owner-20261204_104232_f89b24c7ef9a"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "7df1a7c4133cbb1976d41b3cfa3d7dffd1a2b843e4c669babba7ca21a229f5c3",
+      "stderr_sha256": "58e138180aa754c17ca0db722f20ca2a09a111951f2c0f62fec52ba77132417e"
+    },
+    {
+      "step": "REMOTE_REF",
+      "args": [
+        "ls-remote",
+        "origin",
+        "refs/heads/checkpoint/2026-12-04-l3-p1f-r2-cp-r3-owner-20261204_104232_f89b24c7ef9a"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "76298f3d02189bdcf90f5ac96860e5c79b3a3a0f04a3a0258a608f3358aa1175",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "INIT",
+      "args": [
+        "init",
+        "--initial-branch=checkpoint-local",
+        "--template=E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a\\NO_HOOKS"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "2d16d5f21d8e17d8f260b7084642171ce322d3d01be01aa653dd9e746be03720",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_ADD",
+      "args": [
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/ccczzzh/CoupleJudge.git"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_URL",
+      "args": [
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_PUSH_URL",
+      "args": [
+        "remote",
+        "get-url",
+        "--push",
+        "origin"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "FETCH_CHECKPOINT",
+      "args": [
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "origin",
+        "refs/heads/checkpoint/2026-12-04-l3-p1f-r2-cp-r3-owner-20261204_104232_f89b24c7ef9a"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "81b3ba7b23b7067fbba626cc59c4283f1cdf0fe98b6eaf912f0a4c90db769e31"
+    },
+    {
+      "step": "FETCH_CHECKPOINT_HEAD",
+      "args": [
+        "rev-parse",
+        "FETCH_HEAD"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "b26afec9fd33b9350a16b474deb231108cf5465e98e107be69df25d62bf54c60",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_TREE",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011^{tree}"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "febf24f64401739e1ed5ada545fb78bd3f207908589964237562276798dd1d09",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_PARENT",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011^"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "4c937651b74b37b6bd206d9861497b49403a1fe0ee6f5c174c5e3cafcb264ab9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "DIFF",
+      "args": [
+        "diff-tree",
+        "--no-commit-id",
+        "-r",
+        "--name-status",
+        "-z",
+        "e82479f2b0298f49ba5b054118d0820c8bd8ddfe",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e543f3963766735ee7ed51c0b273d6c33158ff43527c5e7772b8d7ce7380e462",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/build_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "403aada4a7919ab5c8d48ab41478d66d151b00050b9446ac5490d0f35352aadb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/build_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "1f3fcf12c243b522b87adde9ce254998dc206eb2b98bed4da470bc843470af09",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/package_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "7e05fba68949dae5aada72117bbd4866be1eca59686f37c659c570272581a58d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/package_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "a83f2690a3bcbf1d91dba443f527d98fb99a4eee35abe6eac452a88d69718a49",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/prepare_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "263783274fa977230f376f7bc49e9c9309d7b4bef22361125f094695e3aa714d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/prepare_f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "da78f17bb42732b4855068c91d98b1f8ff6c0c973ab98538acb3f20a8c47cea8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/CHECKPOINT_INDEX.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "0219cf6dd6c2d7ea3dfee406f4bb2017643d3eb9a03fb89a7cbbe52729f179b1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Development/Review/CJ_L3_P1F_R2_CHECKPOINT/CHECKPOINT_INDEX.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "79115c89825ce689710a8071ef61a204480f74b08b049031a6aa8e8fcfffb3bd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "a6b5339722dd4bbce9fa33a7f67bd5048455769c0cadf5fde3477f8a2970b73e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "4f8506fbe30d037ef99307180061a3544bf367c370d13077897f5d6f55ced24e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "07483c516ccdd9077482fd35aedf02e04ef7e00e1a77208597fd2d8a16e8442a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "35bc33dd624a15691cc5a68c7054e3deb01224b9dac6e3fc2a570f3856790b2a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "1cfc316bb5c78590671820293187967b1bc95c5f6feb2514d80d557e86d74838",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "4c17f25436da32c5f521feca045c2f7d272a1e9654ad38d2fb234872b25c5895",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "50e4ebea28acc11623c4f0f3a31e4a33f99724ccea7132d9525b07954ff0d915",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "077e653d8b9a67fc3bab2d3c1db13a282f9f87d3224f2dd1fdcb25e7379a03b4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1F_R2_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "b0620d3807071640b71f01f3034110477df080359f18b0d94d17ca9f770b1553",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1F_R2_README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "18dd9e2099ad7712ad0b947fbd15c92623e6f7fd1a655b48920e30b0bd0fd1ff",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1F_R2_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "0f1ad953bb3fa3567af69d57ca708e388064f621baca4cee0b06a950cd109d36",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1F_R2_SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "89b8a8e4f4a54c5f989c014a1633e92842d1ee6f2695b302eab2b66fb512087e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "a0c3a4bef78cfe894cda2c9df44d9617e9e5f15accdaf319eb54c37b09949718",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/README.md"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e4b07d0f6c3ce855ea0cd0f34596fa9d017bef87e8c5ceb29bd2a3c9724d40d4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/REGISTRY_CONTRACT_41.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "9ed4d6b665ad5430f3a7183b4736465e4aef096fc9fba5f289df75677a3a43d8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/REGISTRY_CONTRACT_41.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "705c32ea7cabbe4be8a77a994837fcea2f0525a7213797ac1852bade3d518584",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/REGISTRY_CONTRACT_51.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "8d0bb30386a56f97cdb4b07ecc9a06c246aa38aeead41c296ee1dc51abf0694d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/REGISTRY_CONTRACT_51.json"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "9a9752c808dbf6d9acce54ede539e1ae820d929c313f5e0dff70bbd0c282dbbe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "f9d020314e9d8cd7ab8c8a5c53ba1b81b5de37b2570bcc220eddc864c5ff99a2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/SOURCE_SHA256.txt"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "ad0c5477bd962e5912e10b6e339b8aa30212fcca892f5f1d20a9daf7954ce2fb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/endpoint_compare.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "1116d1b44ffd0f16a4a66f0063b6dc3573eaf172207712aacfcb5f595e99daf1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/endpoint_compare.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "385e5cd053bb7d6a2977d8a5524261d40aec7db2829cdd31bf41d32816d20fad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/fault_evidence.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "8a928ae69a88de3b65da22fee5576e83da3b7a2d83bbebc3215c2d7be834c522",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/fault_evidence.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "d8084d1859aee153ad382a570e20786d5e03ec2a90564855fe3d016d99bbb16c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/integrated_pipeline.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "9c9154b246018b6a11473950a54be9f3f38aa95c3be5d180dcc4d38794ad77eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/integrated_pipeline.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "2e1a55d84bf0e6f30b1b2710d2179ecec0408fc9d05e33455fcd1556a6aedfa7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/projection.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "db3a0cf001de95adf0765efbd8f56180bde998502aeb92b2ac284a619b0dfd3f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/projection.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "05736c39b3e86b3464ed21479eeca66362babd1b8cdecc14575ba783d2aaf2c9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1d.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "966587724a8f9bafb6b8061bb26892efb9c7be225edad477fd4b10210285ff67",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1d.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "385f2aba03dcafd7172f42fced17956017556b272be8d47846ee5d6823b88e7b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "59328eadfdff16b476937d6e79d35df009a98954dba6853bcd60d14512bc12df",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "9dde9d6fc78997af91224ae0c0cc9e5ec40fb22aa8e57ea651ed0c71487413ad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "654585fdfea5fe19327c54b6d00c55f46b08f899a14bc0cc9936f7636b71f06c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "bba93c4f559ada97246058cb53965db8bd243aad572fc48abee088f91f21ddea",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e2db07a9318154025e3de87a2237dcb80c2ab7990be8fc1f1b3f7c7d58e26b3b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1f_r2.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "9529de63379e145f88670dca069198f08985b5ed191df2c6bf4b182a1a23dcac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr23.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "425ad5777077f021dc58ce36ee0a43fd321812b89aa1c0fd298b2665b70dd020",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr23.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "995477f62092ece98f6f4d5770b6a8674b461c7a045fc5ebd9bc27f078e8ad8c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr24.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "fcc0ab3ac678218f03d024ebabb2e2cb66d9d9e6bb57d6596be402c29eeb9b14",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr24.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "fe3c24d29359cc151e5158056e235c4a5c40b67f4bbad00dc8a8133d086d357e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr25.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "0eacea5485dadabf626ccbbd03848f3a55bfeb90cdc9e8f5fa55af7e7ab17bd5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr25.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "d4f24b977e9be34eee309fcba1e580591918a2b2c623f79056891ba7290739b7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr27.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "736fc91d69973bd7e319d947a441234796394cf78ad269843e8801d6295efc3a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr27.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "565def50a364f7982d76883aa08f7fcc30d18d7f46adc7f17862b35c371488fd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_endpoint_compare.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "cc46b40eeabd090aa6096a552337dc0252090a5d72638780f6fd61c35126bf24",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_endpoint_compare.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "d1f17ea07caee2d4f8966f6bff6a9c552e2f330dd08ec75d584fccc3a3dc36c6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_fault_evidence.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "281f433822ae7a50ab8a9ca982423926bf0e231b53c312574ba8e77188e59373",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_fault_evidence.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "5c7fa162253ef507aa6a6c7f37836bd1953f0453e71a893f08eea9355b1a7f3e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_integrated_pipeline.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "dcda6c72f969c914bd05fb76de7738c1d70ab8eb1c05a61df905f5ebde1a8fe3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_integrated_pipeline.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "11206638051d862412030dc51ec919001c59af1483500ec74a8dcfdfc808de97",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_projection.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "c74db62b8bf4a563f4d6358b55f5c6513d56434a61423afcbabf0b2894336f4a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_projection.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "d9d279290c2f305879adee04033a62f394314f7778a3df86f2b7626c0c0ca3e2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_transport.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "46da246ff2fb87b0e381060334cf99e60e65c4e29c1bd35cdd26985f3a73a2dc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_transport.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_BLOB_ID",
+      "args": [
+        "rev-parse",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/transport.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "99148540c5ef4878d5cbdf0464b03ab547bb9ea436f316682752aaa91d36e833",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "RECOVERY_RAW_BLOB",
+      "args": [
+        "cat-file",
+        "blob",
+        "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/transport.py"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_REF",
+      "args": [
+        "ls-remote",
+        "origin",
+        "refs/heads/checkpoint/2026-12-04-l3-p1f-r2-cp-r3-owner-20261204_104232_f89b24c7ef9a"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "76298f3d02189bdcf90f5ac96860e5c79b3a3a0f04a3a0258a608f3358aa1175",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE_REF",
+      "args": [
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "git_config_scope": "ISOLATED_RAW_BLOB",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "2c66dce3a6d1453200b7d50a7ac6529d37798c8d637d63f281d953b75e4e994b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_HEAD_AFTER",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "3efff96eff8ec6303a8b3528a1660d106b3e115518762d583370d2525c1f545e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_BRANCH_AFTER",
+      "args": [
+        "branch",
+        "--show-current"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "LOCAL_CLEAN_AFTER",
+      "args": [
+        "status",
+        "--porcelain",
+        "-uno"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "FINAL_LOCAL_UNTRACKED",
+      "args": [
+        "ls-files",
+        "--",
+        "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/",
+        "Testing/Runs/CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a",
+        "Testing/Evidence/CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a",
+        "Testing/Scripts/CJ_L3_P1F_R2_CHECKPOINT_TOOL_R3_OWNER"
+      ],
+      "git_config_scope": "REPOSITORY_NATIVE",
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "runtime": "NOT_EXECUTED",
+  "historical_launchers": "NOT_EXECUTED",
+  "windows_joint_acceptance": "NOT_EXECUTED",
+  "database_recovery": "NOT_TESTED",
+  "release": "V1_NO_GO",
+  "local_only_risk": "E-drive copies are not independent physical-disk protection.",
+  "git_version": "git version 2.55.0.windows.4",
+  "local_head_before": "72a3594d7e228f843f643aa96d9134849f562cad",
+  "prior_failure_preservation": "PASS_SCOPED",
+  "prior_failure_report_sha256": "5de8fb45fe61322d522be6f66834a6300ceb1aebcf919ffc93f35b1aab64dd0a",
+  "retained_packages_dir": "Testing/Evidence/CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a",
+  "candidate_save": "NEW_EXACT",
+  "candidate_files_verified": 38,
+  "local_archive_restore": 2,
+  "local_only_nested_restore": 10,
+  "local_evidence_members_restore": 78,
+  "local_storage": "PASS_SCOPED",
+  "governance_pins": 10,
+  "checkpoint_branch": "checkpoint/2026-12-04-l3-p1f-r2-cp-r3-owner-20261204_104232_f89b24c7ef9a",
+  "checkpoint_commit": "1c02ba7657f07eff55b2b85e06c13b9ebaa60011",
+  "checkpoint_tree": "0e5eacc646e7037b4321082a1d4aa91064a1973e",
+  "checkpoint_files": 32,
+  "checkpoint_push": "EXIT0",
+  "remote_readback": "PASS_SCOPED",
+  "restored_files": [
+    {
+      "path": "Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/build_f_r2.py",
+      "blob": "808a5b409580105014f0c9fac7c00ff41e689edd",
+      "size": 15740,
+      "sha256": "1f3fcf12c243b522b87adde9ce254998dc206eb2b98bed4da470bc843470af09",
+      "status": "PASS"
+    },
+    {
+      "path": "Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/package_f_r2.py",
+      "blob": "979950e04db36e9d42e24efd2499b0f9325bf8a5",
+      "size": 2959,
+      "sha256": "a83f2690a3bcbf1d91dba443f527d98fb99a4eee35abe6eac452a88d69718a49",
+      "status": "PASS"
+    },
+    {
+      "path": "Development/Review/CJ_L3_P1F_R2_CHECKPOINT/BUILD_SOURCE/prepare_f_r2.py",
+      "blob": "63f355350d88e7aa542cb9e5b65de4892ea3ff89",
+      "size": 8239,
+      "sha256": "da78f17bb42732b4855068c91d98b1f8ff6c0c973ab98538acb3f20a8c47cea8",
+      "status": "PASS"
+    },
+    {
+      "path": "Development/Review/CJ_L3_P1F_R2_CHECKPOINT/CHECKPOINT_INDEX.json",
+      "blob": "bc28f6079161648ea8bdf8298288a1a73d372790",
+      "size": 9051,
+      "sha256": "79115c89825ce689710a8071ef61a204480f74b08b049031a6aa8e8fcfffb3bd",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_README.md",
+      "blob": "33d021ae6030d97f12dcb5e5a326fb8fa445e7d8",
+      "size": 630,
+      "sha256": "4f8506fbe30d037ef99307180061a3544bf367c370d13077897f5d6f55ced24e",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_SOURCE_SHA256.txt",
+      "blob": "761259a83d8ee3fd57041245ad947048fd41a247",
+      "size": 2324,
+      "sha256": "35bc33dd624a15691cc5a68c7054e3deb01224b9dac6e3fc2a570f3856790b2a",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_README.md",
+      "blob": "c3d80abeee72ce0939dca8c4a6037b70abd25e27",
+      "size": 1994,
+      "sha256": "4c17f25436da32c5f521feca045c2f7d272a1e9654ad38d2fb234872b25c5895",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_SOURCE_SHA256.txt",
+      "blob": "841f794f4f91402021c56764c05bdfe01ba8afa2",
+      "size": 1710,
+      "sha256": "077e653d8b9a67fc3bab2d3c1db13a282f9f87d3224f2dd1fdcb25e7379a03b4",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1F_R2_README.md",
+      "blob": "286880eaf5f9a324dae007a10c14f5fb510127ca",
+      "size": 563,
+      "sha256": "18dd9e2099ad7712ad0b947fbd15c92623e6f7fd1a655b48920e30b0bd0fd1ff",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1F_R2_SOURCE_SHA256.txt",
+      "blob": "7bc7ac108b14f52f8b66c9599dd36e92a3199187",
+      "size": 3229,
+      "sha256": "89b8a8e4f4a54c5f989c014a1633e92842d1ee6f2695b302eab2b66fb512087e",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/README.md",
+      "blob": "fc30ea2874b748f69866c20f755e95561bb86444",
+      "size": 924,
+      "sha256": "e4b07d0f6c3ce855ea0cd0f34596fa9d017bef87e8c5ceb29bd2a3c9724d40d4",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/REGISTRY_CONTRACT_41.json",
+      "blob": "177c92381fad12c310ef9ab393586c41928db3eb",
+      "size": 9856,
+      "sha256": "705c32ea7cabbe4be8a77a994837fcea2f0525a7213797ac1852bade3d518584",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/REGISTRY_CONTRACT_51.json",
+      "blob": "b6467e454d9979d4e486fb725098c29eb55d34ea",
+      "size": 12394,
+      "sha256": "9a9752c808dbf6d9acce54ede539e1ae820d929c313f5e0dff70bbd0c282dbbe",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/SOURCE_SHA256.txt",
+      "blob": "36382b03e20b6886ff42747499c1fc67b1a7c632",
+      "size": 1025,
+      "sha256": "ad0c5477bd962e5912e10b6e339b8aa30212fcca892f5f1d20a9daf7954ce2fb",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/endpoint_compare.py",
+      "blob": "3ed661b05debd38f9217c8ce5b10a67c4a6b06d2",
+      "size": 5506,
+      "sha256": "385e5cd053bb7d6a2977d8a5524261d40aec7db2829cdd31bf41d32816d20fad",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/fault_evidence.py",
+      "blob": "36387d7e4e530dc305a20b565585671bfd0eceaf",
+      "size": 6944,
+      "sha256": "d8084d1859aee153ad382a570e20786d5e03ec2a90564855fe3d016d99bbb16c",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/integrated_pipeline.py",
+      "blob": "16c25f801081369705e60179a4bc108e8d9da110",
+      "size": 6915,
+      "sha256": "2e1a55d84bf0e6f30b1b2710d2179ecec0408fc9d05e33455fcd1556a6aedfa7",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/projection.py",
+      "blob": "b0ccc5475e952c322daf1d5cbb3e37a5e3294a4b",
+      "size": 10971,
+      "sha256": "05736c39b3e86b3464ed21479eeca66362babd1b8cdecc14575ba783d2aaf2c9",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1d.py",
+      "blob": "7e2c00b10371d14ebcc6d0e6de5a0cbc8e2502f9",
+      "size": 14044,
+      "sha256": "385f2aba03dcafd7172f42fced17956017556b272be8d47846ee5d6823b88e7b",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e.py",
+      "blob": "e6257b17b07192d06fec3e3a07d84dff4464e81f",
+      "size": 10996,
+      "sha256": "9dde9d6fc78997af91224ae0c0cc9e5ec40fb22aa8e57ea651ed0c71487413ad",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e_r2.py",
+      "blob": "defe42c94bfc6b9e9d46f80a66eeab284fcd7c52",
+      "size": 12030,
+      "sha256": "bba93c4f559ada97246058cb53965db8bd243aad572fc48abee088f91f21ddea",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1f_r2.py",
+      "blob": "3b4387f1adc23359be4f90441788d1eaeaadc0ee",
+      "size": 13966,
+      "sha256": "9529de63379e145f88670dca069198f08985b5ed191df2c6bf4b182a1a23dcac",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr23.py",
+      "blob": "9f037c1311058911ba0c52e4808bde30947aaf04",
+      "size": 27975,
+      "sha256": "995477f62092ece98f6f4d5770b6a8674b461c7a045fc5ebd9bc27f078e8ad8c",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr24.py",
+      "blob": "101957423767036b7cb7758df908e138fc7fb1b4",
+      "size": 32525,
+      "sha256": "fe3c24d29359cc151e5158056e235c4a5c40b67f4bbad00dc8a8133d086d357e",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr25.py",
+      "blob": "8d83e79ed211f6fa37a7917302fa2f43cf6b13bc",
+      "size": 38511,
+      "sha256": "d4f24b977e9be34eee309fcba1e580591918a2b2c623f79056891ba7290739b7",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/sync_pr27.py",
+      "blob": "5573847518fde151073382966d4c3689534e51af",
+      "size": 46320,
+      "sha256": "565def50a364f7982d76883aa08f7fcc30d18d7f46adc7f17862b35c371488fd",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_endpoint_compare.py",
+      "blob": "033b97945c13d649221dcfeb627cbe7441133cba",
+      "size": 10094,
+      "sha256": "d1f17ea07caee2d4f8966f6bff6a9c552e2f330dd08ec75d584fccc3a3dc36c6",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_fault_evidence.py",
+      "blob": "cae7fb899b9bc62542a0ffd24577ab80423c8e43",
+      "size": 10579,
+      "sha256": "5c7fa162253ef507aa6a6c7f37836bd1953f0453e71a893f08eea9355b1a7f3e",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_integrated_pipeline.py",
+      "blob": "8ffe4a4c2033b4d6bb82a1a15e6e95aa909caabe",
+      "size": 9373,
+      "sha256": "11206638051d862412030dc51ec919001c59af1483500ec74a8dcfdfc808de97",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_projection.py",
+      "blob": "f84c12c2b3bf546de763761c8c728d4cc495ecf5",
+      "size": 11987,
+      "sha256": "d9d279290c2f305879adee04033a62f394314f7778a3df86f2b7626c0c0ca3e2",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/test_transport.py",
+      "blob": "a6bce6b00b6f1b9b570e04d1e208a441e830aa48",
+      "size": 14365,
+      "sha256": "c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e",
+      "status": "PASS"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/transport.py",
+      "blob": "f02fa100e034e6e08ccbeb6c6a09f33743b0be09",
+      "size": 8986,
+      "sha256": "2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46",
+      "status": "PASS"
+    }
+  ],
+  "local_head_after": "72a3594d7e228f843f643aa96d9134849f562cad",
+  "next_gate": "WINDOWS_JOINT_ACCEPTANCE_PENDING_REVIEW"
+}

@@ -1,0 +1,27 @@
+{
+  "B4_7_REGRESSION": {
+    "exists": true,
+    "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_7_REGRESSION_R1_20261125_221536_097243d2\\b4_7_regression_r1.py",
+    "sha256": "6c1d5eb3f5f74a73b3e4501edbfbc6afc5d495c770b939f6ca393b4f58cdbe21"
+  },
+  "B4_9B3A_PROTOCOL": {
+    "exists": true,
+    "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_9B3A_PROTOCOL_R2_20261125_223731_1860ad59\\b4_9b3a_protocol_r2.py",
+    "sha256": "d489870742492f11319e2ce126c80b7c287db3db8cc126790c0c14ffcec2226e"
+  },
+  "B4_9B3B_CLIENT_API": {
+    "exists": true,
+    "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_9B3B_CLIENT_API_R1_20261125_224126_53fb1392\\b4_9b3b_client_api_r1.py",
+    "sha256": "8c7d1ece1412f9abdf3e03a3cc8589307bac96d89259902d7006499a0734051a"
+  },
+  "B4_9B5_UNLINK": {
+    "exists": true,
+    "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_9B5_UNLINK_UI_R1_20261125_225009_f9078e24\\b4_9b5_unlink_ui_r1.py",
+    "sha256": "71f278476d7bda8bf5dc8c699beac0dab6d9b2cdc52de7011dbb4de7cd15530e"
+  },
+  "MYSQL_OWNER_RUNNER": {
+    "exists": true,
+    "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B4_3B2_MYSQL_R2_20261125_212034_29f10f01\\run_mysql.py",
+    "sha256": "9abb933311ecd8f9641b9efe4bb2d548f53a26c90a9f629682b52c30b48c4be0"
+  }
+}

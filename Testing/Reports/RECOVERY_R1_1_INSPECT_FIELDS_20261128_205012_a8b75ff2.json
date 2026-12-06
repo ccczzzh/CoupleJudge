@@ -1,0 +1,237 @@
+{
+    "TEST": "RECOVERY_R1_1_INSPECT_FIELDS",
+    "STATUS": "FIELD_INSPECTION_COMPLETE",
+    "CONTAINERS": [
+        {
+            "id": "7a7775ac8b8c868a8b768768c573b94d26aeb902eed3575dd6c252a9dcb09acf",
+            "name": "btwn-b5-93c11eba6002-api-d5b-c7c1f3c9",
+            "listed_state": "running",
+            "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+            "state": "running",
+            "mount_types": "bind:/app/app;",
+            "mysql_tmpfs": false,
+            "configured_ports": [],
+            "runtime_ports": [],
+            "network_count": "2"
+        },
+        {
+            "id": "863b816aeb8ed9a9f266a396db92a296db94bc159ab387b2133c373f5c6125a7",
+            "name": "btwn-b5-93c11eba6002-proxy",
+            "listed_state": "running",
+            "image": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+            "state": "running",
+            "mount_types": "bind:/etc/nginx/nginx.conf;",
+            "mysql_tmpfs": false,
+            "configured_ports": [
+                {
+                    "container_port": "8080/tcp",
+                    "host_port": "7141",
+                    "loopback_only": true
+                }
+            ],
+            "runtime_ports": [
+                {
+                    "container_port": "8080/tcp",
+                    "host_port": "7141",
+                    "loopback_only": true
+                }
+            ],
+            "network_count": "1"
+        },
+        {
+            "id": "93422a0b16749bc2dfec9fe99ee016efa2098edc5a4cc076a51db9e087de3319",
+            "name": "btwn-b5-93c11eba6002-api",
+            "listed_state": "exited",
+            "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+            "state": "exited",
+            "mount_types": "bind:/app/app;",
+            "mysql_tmpfs": false,
+            "configured_ports": [],
+            "runtime_ports": [],
+            "network_count": "1"
+        },
+        {
+            "id": "140ffe97e79115840c25f5d4c8c42440ae0ad57eebbcbeb8d39da7d98c6d0a7e",
+            "name": "btwn-b5-93c11eba6002-migration",
+            "listed_state": "exited",
+            "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+            "state": "exited",
+            "mount_types": "bind:/candidate;",
+            "mysql_tmpfs": false,
+            "configured_ports": [],
+            "runtime_ports": [],
+            "network_count": "0"
+        },
+        {
+            "id": "3da99e6e2f7be5ce927c3d3ee0e89d2e67975aff97051c5c8c019e3c00475d67",
+            "name": "btwn-b5-93c11eba6002-db",
+            "listed_state": "running",
+            "image": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+            "state": "running",
+            "mount_types": "",
+            "mysql_tmpfs": true,
+            "configured_ports": [],
+            "runtime_ports": [],
+            "network_count": "1"
+        },
+        {
+            "id": "34db93c958be5a77ee2b0d0d8ecce48803991ca9fead2c1bfb52b59661134228",
+            "name": "btwn-u9-auth-ab5507718a44",
+            "listed_state": "exited",
+            "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+            "state": "exited",
+            "mount_types": "",
+            "mysql_tmpfs": false,
+            "configured_ports": [],
+            "runtime_ports": [],
+            "network_count": "2"
+        },
+        {
+            "id": "9daaff1804b993b4189b854ac07864e0f74b161e0af150190a62d7e375f9c250",
+            "name": "btwn-u9-fixed-proxy-d1203f870c6f",
+            "listed_state": "exited",
+            "image": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+            "state": "exited",
+            "mount_types": "bind:/etc/nginx/nginx.conf;",
+            "mysql_tmpfs": false,
+            "configured_ports": [
+                {
+                    "container_port": "8080/tcp",
+                    "host_port": "7140",
+                    "loopback_only": true
+                }
+            ],
+            "runtime_ports": [],
+            "network_count": "1"
+        },
+        {
+            "id": "6d436dbdc6573ad743c5f7ff9f743e109d84cffddb199a22a8a8a615c94bce16",
+            "name": "btwn-u9-9e6e4eed996b-proxy",
+            "listed_state": "exited",
+            "image": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+            "state": "exited",
+            "mount_types": "bind:/etc/nginx/nginx.conf;",
+            "mysql_tmpfs": false,
+            "configured_ports": [
+                {
+                    "container_port": "8080/tcp",
+                    "host_port": "",
+                    "loopback_only": true
+                }
+            ],
+            "runtime_ports": [],
+            "network_count": "1"
+        },
+        {
+            "id": "907fcaf91c9d1237e6deecd94c217a69dc7614103108e5307a9d5047262a1ec6",
+            "name": "btwn-u9-9e6e4eed996b-api",
+            "listed_state": "exited",
+            "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+            "state": "exited",
+            "mount_types": "",
+            "mysql_tmpfs": false,
+            "configured_ports": [],
+            "runtime_ports": [],
+            "network_count": "1"
+        },
+        {
+            "id": "89429fa3a57e6b1d29f324cfd025a4bf2d78aca7bb4a912dd9a8c55ba7dfa146",
+            "name": "btwn-u9-9e6e4eed996b-db",
+            "listed_state": "exited",
+            "image": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+            "state": "exited",
+            "mount_types": "",
+            "mysql_tmpfs": true,
+            "configured_ports": [],
+            "runtime_ports": [],
+            "network_count": "1"
+        },
+        {
+            "id": "3fbc5c6a59ce0048176a97594ff0870189f2e3a8bd498d925c6bd109225c5c50",
+            "name": "btwn-b6d-auth-a95760f3badd",
+            "listed_state": "exited",
+            "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+            "state": "exited",
+            "mount_types": "",
+            "mysql_tmpfs": false,
+            "configured_ports": [],
+            "runtime_ports": [],
+            "network_count": "2"
+        },
+        {
+            "id": "d362f7eb1191fba5519363df692a1069a5ab61916624f709272e4562e6c77f3e",
+            "name": "btwn-b6d-proxy-a95760f3badd",
+            "listed_state": "exited",
+            "image": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+            "state": "exited",
+            "mount_types": "bind:/etc/nginx/nginx.conf;",
+            "mysql_tmpfs": false,
+            "configured_ports": [
+                {
+                    "container_port": "8080/tcp",
+                    "host_port": "18069",
+                    "loopback_only": true
+                }
+            ],
+            "runtime_ports": [],
+            "network_count": "1"
+        },
+        {
+            "id": "20cc7c1c8317519c79615c81ebd44f8bd6d51359c71210fb03657f8b6ecc85b9",
+            "name": "btwn-b6d-api-a95760f3badd",
+            "listed_state": "exited",
+            "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+            "state": "exited",
+            "mount_types": "",
+            "mysql_tmpfs": false,
+            "configured_ports": [],
+            "runtime_ports": [],
+            "network_count": "2"
+        },
+        {
+            "id": "86f6b33ff2ce1fa0d5fd0c32db0fd331aa7647070c017a1309867dae4a5d31d9",
+            "name": "btwn-mysql-test",
+            "listed_state": "exited",
+            "image": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+            "state": "exited",
+            "mount_types": "",
+            "mysql_tmpfs": true,
+            "configured_ports": [],
+            "runtime_ports": [],
+            "network_count": "1"
+        }
+    ],
+    "IMAGES": [
+        {
+            "id": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+            "available": true
+        },
+        {
+            "id": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+            "available": true
+        },
+        {
+            "id": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+            "available": true
+        }
+    ],
+    "FIELD_ERRORS": [],
+    "IMPLEMENTATION_AUTHORIZED": false,
+    "PREVIOUS_REPORT_PIN": "PASS",
+    "CONTAINER_IDENTITY": "14/14 PASS",
+    "FIELDS_CHECKED": 98,
+    "FIELD_ERROR_COUNT": 0,
+    "LOCAL_IMAGE_COUNT": 5,
+    "MYSQL_IMAGE_AVAILABLE": true,
+    "HISTORICAL_API_IMAGE_FOUND": true,
+    "HISTORICAL_PROXY_IMAGE_FOUND": true,
+    "ORIGINAL_RESOURCE_INVENTORY": "UNCHANGED",
+    "ELAPSED_SECONDS": 5.51,
+    "DOCKER_CHANGES": "NO",
+    "DOCKER_EXEC": "NO",
+    "DATABASE_QUERIES": "NO",
+    "DB_WRITES": "NO",
+    "CREDENTIALS_PRINTED": "NO",
+    "IMAGES_PULLED": 0,
+    "RELEASE_GATE": "V1_NO_GO"
+}

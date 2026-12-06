@@ -1,0 +1,354 @@
+{
+  "phase": "R1.2-D",
+  "scope": "synthetic only",
+  "executed": 0,
+  "synthetic_assertion_groups": [
+    {
+      "id": "D01",
+      "scenario": "all predicates true review only",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D02",
+      "scenario": "nonzero exit",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D03",
+      "scenario": "unknown exit code",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D04",
+      "scenario": "timeout",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D05",
+      "scenario": "cancelled",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D06",
+      "scenario": "uncertain start",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D07",
+      "scenario": "unverified identity",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D08",
+      "scenario": "unverified containment",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D09",
+      "scenario": "tree not empty",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D10",
+      "scenario": "termination requested",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D11",
+      "scenario": "stdout missing EOF",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D12",
+      "scenario": "stderr overflow",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D13",
+      "scenario": "private failure",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D14",
+      "scenario": "missing C evidence",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D15",
+      "scenario": "unbound private channel",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D16",
+      "scenario": "wrong attempt ID",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D17",
+      "scenario": "C NotVerified",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D18",
+      "scenario": "C wrong stage",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D19",
+      "scenario": "C incomplete receipt",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D20",
+      "scenario": "publish not returned",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D21",
+      "scenario": "wrong final name",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D22",
+      "scenario": "invalid envelope bytes",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D23",
+      "scenario": "wrong report ID",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D24",
+      "scenario": "incomplete payload",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D25",
+      "scenario": "outer journal not verified",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D26",
+      "scenario": "invalid limits / duplicate IDs",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D27",
+      "scenario": "exact cap EOF",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D28",
+      "scenario": "output overflow",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D29",
+      "scenario": "pipe read failure",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D30",
+      "scenario": "outer journal without C",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D31",
+      "scenario": "duplicate journal no overwrite",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D32",
+      "scenario": "journal flush failure",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D33",
+      "scenario": "corrupt readback",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D34",
+      "scenario": "private journal vs public fixed status",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D35",
+      "scenario": "fake supervisor happy path, streams distinct",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D36",
+      "scenario": "synchronous start failure and recovery",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D37",
+      "scenario": "tree not empty and termination attempt",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D38",
+      "scenario": "fake timeout",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D39",
+      "scenario": "pre-cancelled no start",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D40",
+      "scenario": "dispose failure",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D41",
+      "scenario": "pinned synthetic image hash matches",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D42",
+      "scenario": "pinned synthetic image hash mismatch",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D43",
+      "scenario": "finalizer journals missing C and blocks",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D44",
+      "scenario": "C receipt failure despite verified status",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    },
+    {
+      "id": "D45",
+      "scenario": "finalizer blocks failed journal",
+      "expected": "assertion(s) in RunAllAsync must hold; no release authorization",
+      "status": "WRITTEN_NOT_RUN"
+    }
+  ],
+  "target_plan": [
+    {
+      "id": "DT01",
+      "scenario": "Windows x64 and exact .NET/runtime compatibility",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT02",
+      "scenario": "fresh root, approved volume, ACL, restricted token and filesystem/network containment",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT03",
+      "scenario": "pinned image and runtime dependency identity during substitution race",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT04",
+      "scenario": "job membership before worker code and no breakaway",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT05",
+      "scenario": "real root exit and descendant closure independently proven",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT06",
+      "scenario": "late start / parent crash / uncertain start recovery",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT07",
+      "scenario": "stdout and stderr concurrently saturated, byte limits and EOF",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT08",
+      "scenario": "timeout and cancellation race, delayed close, kernel stalls",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT09",
+      "scenario": "job memory and active-process limits and denial evidence",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT10",
+      "scenario": "native actual exit code incl crash and nonzero",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT11",
+      "scenario": "authenticated private C receipt; reject replay, wrong IDs and spoofed stdout",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT12",
+      "scenario": "bounded independent C readback, real C-generated payload and full nested schema validation",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT13",
+      "scenario": "outer journal separate ACL / overwrite and namespace races",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT14",
+      "scenario": "outer journal interruption, disk full and readback failure",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    },
+    {
+      "id": "DT15",
+      "scenario": "cross-module mutation/snapshot isolation and incomplete capture evidence",
+      "status": "PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN"
+    }
+  ]
+}

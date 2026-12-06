@@ -1,0 +1,9 @@
+{
+  "authorization": "Owner governance reconciliation; only three exact artifacts",
+  "size": 3671,
+  "governance_main": "4cd0bf4866561021882f3c8f5a651b97ad7a50e0",
+  "original_reviewed_main": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+  "sha256": "6b7debfcb4bf4f47d535eae5ac1bfc29005f3e598a35a77ce7df17ab873abbb2",
+  "bootstrap": "This minimal source-creation call in owner chat; no candidate code executed",
+  "source": "verify_governance.ps1"
+}

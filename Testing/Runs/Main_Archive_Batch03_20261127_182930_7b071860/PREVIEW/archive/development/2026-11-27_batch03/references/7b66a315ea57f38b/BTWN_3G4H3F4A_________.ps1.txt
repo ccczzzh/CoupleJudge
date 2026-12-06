@@ -1,0 +1,288 @@
+# 3F4-A STAGE-ONLY LOCAL PROCESS ISOLATION PROOF.
+# No Docker, MySQL, production HTTP endpoint, or application writes.
+# This is NOT an ASGI integration test. Windows PowerShell 5.1.
+$ErrorActionPreference = 'Stop'
+$script:ReturnCode = 2
+& {
+    $success = $false
+    $root = '<USER_HOME>\AppData\Local\Temp\CoupleJudge_P8F6I_Stage_567cb68e7134'
+    $stage = Join-Path $root 'P8F6I_3G4H3E1_dc7e3c1e2652\backend'
+    $review = '<PROJECT_ROOT>_G01_B1_Review'
+    $python = '<USER_HOME>\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Scripts\python.exe'
+    $guard = Join-Path $stage 'app\services\g01_asgi_couple_me_send_guard_stage_v4.py'
+    $expectedHead = '753222b3924304ed81acc4727dad2d91eb131602'
+    $expectedGuardSha = 'EA2D74FBE6FCC470BD260604F3983FE4FBF514FACA807E4EACE7140019291CB9'
+    $expectedCodeSha = '6D4A25E595E9C7BD5FF9B4C480901DBE0B962F5FDAD6A187483DC2D2BE48FEDC'
+    $tag = [guid]::NewGuid().ToString('N').Substring(0,12)
+    $work = Join-Path $root ('P8F6I_3G4H3F4A_ISOLATION_' + $tag)
+    $trial = Join-Path $work 'synthetic_trial'
+    $source = Join-Path $work 'probe_3f4a_isolation.py'
+    $stdout = Join-Path $work 'stdout.txt'
+    $stderr = Join-Path $work 'stderr.txt'
+    $proc = $null
+
+    function ReviewOK {
+        $head = (& git -C $review rev-parse HEAD)
+        if ($LASTEXITCODE -ne 0) { return $false }
+        $branch = (& git -C $review branch --show-current)
+        if ($LASTEXITCODE -ne 0) { return $false }
+        $changes = @(& git -C $review status --porcelain=v1 -uall)
+        if ($LASTEXITCODE -ne 0) { return $false }
+        return (($head -join '').Trim() -eq $expectedHead -and
+            ($branch -join '').Trim() -eq 'review/g01-b1-recovery-20261121' -and
+            $changes.Count -eq 0)
+    }
+
+    Write-Host '===== 3G-4H-3F4A STAGE LOCAL PROCESS ISOLATION PROBE ====='
+    try {
+        if (-not (ReviewOK)) { throw 'REVIEW_BASELINE_MISMATCH' }
+        Write-Host 'PASS: REVIEW_BASELINE'
+        foreach ($name in @('DATABASE_URL','COUPLEJUDGE_DATABASE_URL','SQLALCHEMY_DATABASE_URL')) {
+            if ([Environment]::GetEnvironmentVariable($name,'Process')) {
+                throw "APPLICATION_DATABASE_VARIABLE_PRESENT: $name"
+            }
+        }
+        Write-Host 'PASS: NO_APPLICATION_DB_CONFIGURATION'
+        if (-not (Test-Path -LiteralPath $python -PathType Leaf)) { throw 'STAGE_PYTHON_MISSING' }
+        if (-not (Test-Path -LiteralPath $guard -PathType Leaf)) { throw 'V4_GUARD_MISSING' }
+        if ((Get-FileHash -LiteralPath $guard -Algorithm SHA256).Hash -ne $expectedGuardSha) {
+            throw 'V4_GUARD_SHA256_MISMATCH'
+        }
+        Write-Host 'PASS: V4_GUARD_SHA256'
+        $count = @(Get-ChildItem -LiteralPath $stage -Recurse -Force -File).Count
+        if ($count -ne 182) { throw "V4_STAGE_FILE_COUNT_MISMATCH: $count" }
+        Write-Host 'PASS: V4_STAGE_182_FILES'
+        New-Item -ItemType Directory -Path $work | Out-Null
+        $encoded = @'
+IiIiQlRXTiAzRjQtQSwgc3RhZ2Utb25seSBwcm9jZXNzLWlzb2xhdGlvbiBhbmQgbG9jYWwgSFRUUCBwcm9vZi4KClB1
+cmUgUHl0aG9uIHN0ZGxpYi4gTm8gaW1wb3J0cyBmcm9tIHRoZSBDb3VwbGVKdWRnZSBhcHBsaWNhdGlvbi4KRG9lcyBu
+b3QgdXNlIE15U1FMLCBEb2NrZXIsIEdpdEh1Yiwgb3IgcHJvZHVjdGlvbiBzZWNyZXRzLgpEb2VzIE5PVCB2YWxpZGF0
+ZSBBU0dJLCByZWFsIG5ldHdvcmsgZGlzY29ubmVjdCwgb3IgcHJpdmFjeSBhdXRob3JpemF0aW9uLgoiIiIKZnJvbSBf
+X2Z1dHVyZV9fIGltcG9ydCBhbm5vdGF0aW9ucwoKaW1wb3J0IGFyZ3BhcnNlCmltcG9ydCBqc29uCmltcG9ydCBvcwpm
+cm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKaW1wb3J0IHNpZ25hbAppbXBvcnQgc3VicHJvY2VzcwppbXBvcnQgc3lzCmlt
+cG9ydCB0ZW1wZmlsZQppbXBvcnQgdGhyZWFkaW5nCmltcG9ydCB0aW1lCmZyb20gaHR0cC5zZXJ2ZXIgaW1wb3J0IEJh
+c2VIVFRQUmVxdWVzdEhhbmRsZXIsIFRocmVhZGluZ0hUVFBTZXJ2ZXIKZnJvbSB1cmxsaWIuZXJyb3IgaW1wb3J0IEhU
+VFBFcnJvcgpmcm9tIHVybGxpYi5yZXF1ZXN0IGltcG9ydCB1cmxvcGVuCmZyb20gdXVpZCBpbXBvcnQgdXVpZDQKClBS
+T1RPQ09MID0gIkJUV05fM0Y0QV9JU09MQVRJT05fUFJPT0ZfVjEiCgoKZGVmIGF0b21pY19qc29uKHBhdGg6IFBhdGgs
+IGRhdGE6IGRpY3QpIC0+IE5vbmU6CiAgICB0ZW1wID0gcGF0aC53aXRoX25hbWUocGF0aC5uYW1lICsgIi4iICsgdXVp
+ZDQoKS5oZXhbOjhdICsgIi50bXAiKQogICAgd2l0aCBvcGVuKHRlbXAsICJ4IiwgZW5jb2Rpbmc9InV0Zi04IikgYXMg
+b3V0OgogICAgICAgIGpzb24uZHVtcChkYXRhLCBvdXQsIGVuc3VyZV9hc2NpaT1GYWxzZSwgc29ydF9rZXlzPVRydWUp
+CiAgICAgICAgb3V0LmZsdXNoKCkKICAgICAgICBvcy5mc3luYyhvdXQuZmlsZW5vKCkpCiAgICBvcy5yZXBsYWNlKHRl
+bXAsIHBhdGgpCgoKZGVmIHdvcmtlcihtb2RlOiBzdHIsIGhhbmRvZmY6IFBhdGgsIHRhZzogc3RyKSAtPiBOb25lOgog
+ICAgaWYgbW9kZSBub3QgaW4gKCJoYW5nIiwgIm9rIik6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiaW52YWxpZCBp
+c29sYXRlZCB3b3JrZXIgbW9kZSIpCiAgICBhdG9taWNfanNvbihoYW5kb2ZmLCB7CiAgICAgICAgInByb3RvY29sIjog
+UFJPVE9DT0wsCiAgICAgICAgInRhZyI6IHRhZywKICAgICAgICAibW9kZSI6IG1vZGUsCiAgICAgICAgInBpZCI6IG9z
+LmdldHBpZCgpLAogICAgICAgICJwaGFzZSI6ICJSRUFEWSIgaWYgbW9kZSA9PSAiaGFuZyIgZWxzZSAiT0siLAogICAg
+fSkKICAgIGlmIG1vZGUgPT0gImhhbmciOgogICAgICAgICMgVGhpcyB3b3JrZXIgaW50ZW50aW9uYWxseSByZWZ1c2Vz
+IGdyYWNlZnVsIHNodXRkb3duLiBQYXJlbnQgbXVzdCBraWxsIGl0LgogICAgICAgIHdoaWxlIFRydWU6CiAgICAgICAg
+ICAgIHRpbWUuc2xlZXAoNjApCgoKZGVmIGtpbGxfb3duZWRfdHJlZShwcm9jOiBzdWJwcm9jZXNzLlBvcGVuKSAtPiBO
+b25lOgogICAgaWYgcHJvYy5wb2xsKCkgaXMgbm90IE5vbmU6CiAgICAgICAgcmV0dXJuCiAgICBpZiBvcy5uYW1lID09
+ICJudCI6CiAgICAgICAgcmVzdWx0ID0gc3VicHJvY2Vzcy5ydW4oCiAgICAgICAgICAgIFsidGFza2tpbGwiLCAiL1BJ
+RCIsIHN0cihwcm9jLnBpZCksICIvVCIsICIvRiJdLAogICAgICAgICAgICBjYXB0dXJlX291dHB1dD1UcnVlLCB0ZXh0
+PVRydWUsIHRpbWVvdXQ9OCwKICAgICAgICApCiAgICAgICAgaWYgcmVzdWx0LnJldHVybmNvZGUgIT0gMCBhbmQgcHJv
+Yy5wb2xsKCkgaXMgTm9uZToKICAgICAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKCJvd25lZCB3b3JrZXIgdGFza2tp
+bGwgZmFpbGVkOiAiICsgcmVzdWx0LnN0ZGVycls6MTgwXSkKICAgIGVsc2U6CiAgICAgICAgb3Mua2lsbHBnKHByb2Mu
+cGlkLCBzaWduYWwuU0lHS0lMTCkKICAgIHByb2Mud2FpdCh0aW1lb3V0PTUpCiAgICBpZiBwcm9jLnBvbGwoKSBpcyBO
+b25lOgogICAgICAgIHJhaXNlIFJ1bnRpbWVFcnJvcigib3duZWQgd29ya2VyIHN0aWxsIGFsaXZlIGFmdGVyIGhhcmQg
+c3RvcCIpCgoKZGVmIHJlcXVlc3QodXJsOiBzdHIpIC0+IHR1cGxlW2ludCwgZGljdF06CiAgICB0cnk6CiAgICAgICAg
+d2l0aCB1cmxvcGVuKHVybCwgdGltZW91dD04KSBhcyByOgogICAgICAgICAgICByZXR1cm4gci5zdGF0dXMsIGpzb24u
+bG9hZHMoci5yZWFkKCkuZGVjb2RlKCJ1dGYtOCIpKQogICAgZXhjZXB0IEhUVFBFcnJvciBhcyBlcnI6CiAgICAgICAg
+d2l0aCBlcnI6CiAgICAgICAgICAgIHJldHVybiBlcnIuY29kZSwganNvbi5sb2FkcyhlcnIucmVhZCgpLmRlY29kZSgi
+dXRmLTgiKSkKCgpkZWYgc2VsZnRlc3Qod29ya2RpcjogUGF0aCkgLT4gTm9uZToKICAgIHdvcmtkaXIgPSB3b3JrZGly
+LnJlc29sdmUoKQogICAgd29ya2Rpci5ta2RpcihwYXJlbnRzPVRydWUsIGV4aXN0X29rPUZhbHNlKQogICAgcnVuX3Rh
+ZyA9IHV1aWQ0KCkuaGV4WzoxMl0KICAgIGVudGVyZWQgPSB0aHJlYWRpbmcuRXZlbnQoKQogICAgb2JzZXJ2ZWQgPSBb
+XQogICAgcHJvY2Vzc2VzID0gW10KICAgIGVycm9ycyA9IFtdCiAgICBteCA9IHRocmVhZGluZy5Mb2NrKCkKCiAgICBj
+bGFzcyBIYW5kbGVyKEJhc2VIVFRQUmVxdWVzdEhhbmRsZXIpOgogICAgICAgIHByb3RvY29sX3ZlcnNpb24gPSAiSFRU
+UC8xLjEiCgogICAgICAgIGRlZiBsb2dfbWVzc2FnZShzZWxmLCBmb3JtYXQsICphcmdzKToKICAgICAgICAgICAgcGFz
+cwoKICAgICAgICBkZWYganNvbl9yZXBseShzZWxmLCBzdGF0dXMsIG9iaik6CiAgICAgICAgICAgIHBheWxvYWQgPSBq
+c29uLmR1bXBzKG9iaikuZW5jb2RlKCJ1dGYtOCIpCiAgICAgICAgICAgIHNlbGYuc2VuZF9yZXNwb25zZShzdGF0dXMp
+CiAgICAgICAgICAgIHNlbGYuc2VuZF9oZWFkZXIoIkNvbnRlbnQtVHlwZSIsICJhcHBsaWNhdGlvbi9qc29uIikKICAg
+ICAgICAgICAgc2VsZi5zZW5kX2hlYWRlcigiQ2FjaGUtQ29udHJvbCIsICJuby1zdG9yZSIpCiAgICAgICAgICAgIHNl
+bGYuc2VuZF9oZWFkZXIoIkNvbnRlbnQtTGVuZ3RoIiwgc3RyKGxlbihwYXlsb2FkKSkpCiAgICAgICAgICAgIHNlbGYu
+c2VuZF9oZWFkZXIoIkNvbm5lY3Rpb24iLCAiY2xvc2UiKQogICAgICAgICAgICBzZWxmLmVuZF9oZWFkZXJzKCkKICAg
+ICAgICAgICAgc2VsZi53ZmlsZS53cml0ZShwYXlsb2FkKQogICAgICAgICAgICBzZWxmLmNsb3NlX2Nvbm5lY3Rpb24g
+PSBUcnVlCgogICAgICAgIGRlZiBkb19HRVQoc2VsZik6CiAgICAgICAgICAgIGlmIHNlbGYucGF0aCA9PSAiL19fc3Rh
+Z2VfXy9oZWFsdGgiOgogICAgICAgICAgICAgICAgcmV0dXJuIHNlbGYuanNvbl9yZXBseSgyMDAsIHsic3RhdHVzIjog
+Im5vcm1hbF9sYW5lX2hlYWx0aHkifSkKICAgICAgICAgICAgaWYgc2VsZi5wYXRoIG5vdCBpbiAoIi9fX3N0YWdlX18v
+cHJvdGVjdGVkL2hhbmciLCAiL19fc3RhZ2VfXy9wcm90ZWN0ZWQvb2siKToKICAgICAgICAgICAgICAgIHJldHVybiBz
+ZWxmLmpzb25fcmVwbHkoNDA0LCB7ImRldGFpbCI6ICJ1bmtub3duX3N0YWdlX3JvdXRlIn0pCgogICAgICAgICAgICBt
+b2RlID0gImhhbmciIGlmIHNlbGYucGF0aC5lbmRzd2l0aCgiL2hhbmciKSBlbHNlICJvayIKICAgICAgICAgICAgaGFu
+ZG9mZiA9IHdvcmtkaXIgLyAoIndvcmtlcl8iICsgdXVpZDQoKS5oZXggKyAiLmpzb24iKQogICAgICAgICAgICBmbGFn
+cyA9IHN1YnByb2Nlc3MuQ1JFQVRFX05FV19QUk9DRVNTX0dST1VQIGlmIG9zLm5hbWUgPT0gIm50IiBlbHNlIDAKICAg
+ICAgICAgICAgcHJvYyA9IHN1YnByb2Nlc3MuUG9wZW4oCiAgICAgICAgICAgICAgICBbc3lzLmV4ZWN1dGFibGUsICIt
+dSIsICItQiIsIHN0cihQYXRoKF9fZmlsZV9fKS5yZXNvbHZlKCkpLAogICAgICAgICAgICAgICAgICItLXdvcmtlciIs
+IG1vZGUsICItLWhhbmRvZmYiLCBzdHIoaGFuZG9mZiksICItLXRhZyIsIHJ1bl90YWddLAogICAgICAgICAgICAgICAg
+Y3dkPXN0cih3b3JrZGlyKSwKICAgICAgICAgICAgICAgIHN0ZGluPXN1YnByb2Nlc3MuREVWTlVMTCwKICAgICAgICAg
+ICAgICAgIHN0ZG91dD1zdWJwcm9jZXNzLkRFVk5VTEwsCiAgICAgICAgICAgICAgICBzdGRlcnI9c3VicHJvY2Vzcy5E
+RVZOVUxMLAogICAgICAgICAgICAgICAgY3JlYXRpb25mbGFncz1mbGFncywKICAgICAgICAgICAgICAgIHN0YXJ0X25l
+d19zZXNzaW9uPShvcy5uYW1lICE9ICJudCIpLAogICAgICAgICAgICApCiAgICAgICAgICAgIHdpdGggbXg6CiAgICAg
+ICAgICAgICAgICBwcm9jZXNzZXMuYXBwZW5kKHByb2MpCiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIGRl
+YWRsaW5lID0gdGltZS5tb25vdG9uaWMoKSArIDQuMAogICAgICAgICAgICAgICAgcHJvb2YgPSBOb25lCiAgICAgICAg
+ICAgICAgICB3aGlsZSB0aW1lLm1vbm90b25pYygpIDwgZGVhZGxpbmU6CiAgICAgICAgICAgICAgICAgICAgaWYgaGFu
+ZG9mZi5leGlzdHMoKToKICAgICAgICAgICAgICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgcHJvb2YgPSBqc29uLmxvYWRzKGhhbmRvZmYucmVhZF90ZXh0KGVuY29kaW5nPSJ1dGYtOCIpKQogICAgICAgICAg
+ICAgICAgICAgICAgICBleGNlcHQgKGpzb24uSlNPTkRlY29kZUVycm9yLCBPU0Vycm9yKToKICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgIHBhc3MKICAgICAgICAgICAgICAgICAgICAgICAgaWYgcHJvb2Y6CiAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICBicmVhawogICAgICAgICAgICAgICAgICAgIGlmIHByb2MucG9sbCgpIGlzIG5vdCBOb25lOgogICAg
+ICAgICAgICAgICAgICAgICAgICBicmVhawogICAgICAgICAgICAgICAgICAgIHRpbWUuc2xlZXAoMC4wMjUpCiAgICAg
+ICAgICAgICAgICBpZiAoCiAgICAgICAgICAgICAgICAgICAgbm90IGlzaW5zdGFuY2UocHJvb2YsIGRpY3QpCiAgICAg
+ICAgICAgICAgICAgICAgb3IgcHJvb2YuZ2V0KCJwcm90b2NvbCIpICE9IFBST1RPQ09MCiAgICAgICAgICAgICAgICAg
+ICAgb3IgcHJvb2YuZ2V0KCJ0YWciKSAhPSBydW5fdGFnCiAgICAgICAgICAgICAgICAgICAgb3IgcHJvb2YuZ2V0KCJt
+b2RlIikgIT0gbW9kZQogICAgICAgICAgICAgICAgICAgIG9yIHByb29mLmdldCgicGlkIikgIT0gcHJvYy5waWQKICAg
+ICAgICAgICAgICAgICk6CiAgICAgICAgICAgICAgICAgICAgcmFpc2UgQXNzZXJ0aW9uRXJyb3IoIm93bmVkIGNoaWxk
+IGRpZCBub3QgYXRvbWljYWxseSBjb25maXJtIGlkZW50aXR5IikKCiAgICAgICAgICAgICAgICBpZiBtb2RlID09ICJo
+YW5nIjoKICAgICAgICAgICAgICAgICAgICBpZiBwcm9jLnBvbGwoKSBpcyBub3QgTm9uZToKICAgICAgICAgICAgICAg
+ICAgICAgICAgcmFpc2UgQXNzZXJ0aW9uRXJyb3IoImh1bmcgd29ya2VyIHVuZXhwZWN0ZWRseSBleGl0ZWQiKQogICAg
+ICAgICAgICAgICAgICAgIGVudGVyZWQuc2V0KCkKICAgICAgICAgICAgICAgICAgICB3aXRoIG14OgogICAgICAgICAg
+ICAgICAgICAgICAgICBvYnNlcnZlZC5hcHBlbmQoIlBBU1M6IEVYQ0xVU0lWRV9QUk9URUNURURfV09SS0VSX0hVTkci
+KQogICAgICAgICAgICAgICAgICAgICMgUGFyZW50J3MgaGFyZCBkZWFkbGluZTogaW5kZXBlbmRlbnQgb2YgY2hpbGQg
+Y29vcGVyYXRpb24uCiAgICAgICAgICAgICAgICAgICAgdGltZS5zbGVlcCgwLjY1KQogICAgICAgICAgICAgICAgICAg
+IGlmIHByb2MucG9sbCgpIGlzIG5vdCBOb25lOgogICAgICAgICAgICAgICAgICAgICAgICByYWlzZSBBc3NlcnRpb25F
+cnJvcigiaHVuZyB3b3JrZXIgZXhpdGVkIGJlZm9yZSBoYXJkLXN0b3AiKQogICAgICAgICAgICAgICAgICAgIGtpbGxf
+b3duZWRfdHJlZShwcm9jKQogICAgICAgICAgICAgICAgICAgIHdpdGggbXg6CiAgICAgICAgICAgICAgICAgICAgICAg
+IG9ic2VydmVkLmFwcGVuZCgiUEFTUzogU1VQRVJWSVNPUl9IQVJEX1NUT1BQRURfT05MWV9PV05FRF9XT1JLRVIiKQog
+ICAgICAgICAgICAgICAgICAgIHJldHVybiBzZWxmLmpzb25fcmVwbHkoNTA0LCB7ImRldGFpbCI6ICJwcml2YXRlX3dv
+cmtlcl90ZXJtaW5hdGVkIn0pCgogICAgICAgICAgICAgICAgcmMgPSBwcm9jLndhaXQodGltZW91dD0zKQogICAgICAg
+ICAgICAgICAgaWYgcmMgIT0gMCBvciBwcm9vZi5nZXQoInBoYXNlIikgIT0gIk9LIjoKICAgICAgICAgICAgICAgICAg
+ICByYWlzZSBBc3NlcnRpb25FcnJvcigicmVwbGFjZW1lbnQgd29ya2VyIGRpZCBub3Qgc3VjY2VlZCIpCiAgICAgICAg
+ICAgICAgICB3aXRoIG14OgogICAgICAgICAgICAgICAgICAgIG9ic2VydmVkLmFwcGVuZCgiUEFTUzogRlJFU0hfUFJP
+VEVDVEVEX0NISUxEX1NVQ0NFRURFRF9BRlRFUl9LSUxMIikKICAgICAgICAgICAgICAgIHJldHVybiBzZWxmLmpzb25f
+cmVwbHkoMjAwLCB7InN0YXR1cyI6ICJzeW50aGV0aWNfcHJpdmF0ZV9vayJ9KQogICAgICAgICAgICBleGNlcHQgRXhj
+ZXB0aW9uIGFzIGV4YzoKICAgICAgICAgICAgICAgIHdpdGggbXg6CiAgICAgICAgICAgICAgICAgICAgZXJyb3JzLmFw
+cGVuZCh0eXBlKGV4YykuX19uYW1lX18gKyAiOiAiICsgc3RyKGV4YykpCiAgICAgICAgICAgICAgICByZXR1cm4gc2Vs
+Zi5qc29uX3JlcGx5KDUwMywgeyJkZXRhaWwiOiAic3RhZ2VfY2hpbGRfZmFpbGVkIn0pCiAgICAgICAgICAgIGZpbmFs
+bHk6CiAgICAgICAgICAgICAgICBpZiBwcm9jLnBvbGwoKSBpcyBOb25lOgogICAgICAgICAgICAgICAgICAgIHRyeToK
+ICAgICAgICAgICAgICAgICAgICAgICAga2lsbF9vd25lZF90cmVlKHByb2MpCiAgICAgICAgICAgICAgICAgICAgZXhj
+ZXB0IEV4Y2VwdGlvbiBhcyBleGM6CiAgICAgICAgICAgICAgICAgICAgICAgIHdpdGggbXg6CiAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICBlcnJvcnMuYXBwZW5kKCJDTEVBTlVQXyIgKyByZXByKGV4YykpCiAgICAgICAgICAgICAgICBo
+YW5kb2ZmLnVubGluayhtaXNzaW5nX29rPVRydWUpCgogICAgc2VydmVyID0gVGhyZWFkaW5nSFRUUFNlcnZlcigoIjEy
+Ny4wLjAuMSIsIDApLCBIYW5kbGVyKQogICAgc2VydmVyLmRhZW1vbl90aHJlYWRzID0gRmFsc2UKICAgIHNlcnZlcl90
+aHJlYWQgPSB0aHJlYWRpbmcuVGhyZWFkKHRhcmdldD1zZXJ2ZXIuc2VydmVfZm9yZXZlciwgbmFtZT0iQlRXTl8zRjRB
+X1NUQUdFX0dBVEVXQVkiKQogICAgc2VydmVyX3RocmVhZC5zdGFydCgpCiAgICBiYXNlID0gImh0dHA6Ly8xMjcuMC4w
+LjE6IiArIHN0cihzZXJ2ZXIuc2VydmVyX3BvcnQpCiAgICB0cnk6CiAgICAgICAgc3RhdHVzLCBpbmZvID0gcmVxdWVz
+dChiYXNlICsgIi9fX3N0YWdlX18vaGVhbHRoIikKICAgICAgICBhc3NlcnQgc3RhdHVzID09IDIwMCBhbmQgaW5mby5n
+ZXQoInN0YXR1cyIpID09ICJub3JtYWxfbGFuZV9oZWFsdGh5IgogICAgICAgIHByaW50KCJQQVNTOiBMT0NBTEhPU1Rf
+T05MWV9TVEFHRV9HQVRFV0FZIiwgZmx1c2g9VHJ1ZSkKICAgICAgICBwcmludCgiUEFTUzogTk9STUFMX0xBTkVfSEVB
+TFRIX0JFRk9SRV9TVEFMTCIsIGZsdXNoPVRydWUpCiAgICAgICAgcmVzdWx0ID0ge30KCiAgICAgICAgZGVmIGh1bmdf
+cmVxdWVzdCgpOgogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICByZXN1bHRbInN0YXR1cyJdLCByZXN1bHRb
+ImJvZHkiXSA9IHJlcXVlc3QoYmFzZSArICIvX19zdGFnZV9fL3Byb3RlY3RlZC9oYW5nIikKICAgICAgICAgICAgZXhj
+ZXB0IEV4Y2VwdGlvbiBhcyBleGM6CiAgICAgICAgICAgICAgICByZXN1bHRbImVycm9yIl0gPSByZXByKGV4YykKCiAg
+ICAgICAgdCA9IHRocmVhZGluZy5UaHJlYWQodGFyZ2V0PWh1bmdfcmVxdWVzdCwgbmFtZT0iQlRXTl8zRjRBX0hVTkdf
+SFRUUF9DTElFTlQiKQogICAgICAgIHQuc3RhcnQoKQogICAgICAgIGFzc2VydCBlbnRlcmVkLndhaXQoNSksICJpc29s
+YXRlZCB3b3JrZXIgZGlkIG5vdCBiZWNvbWUgaHVuZyIKICAgICAgICBzdGFydCA9IHRpbWUubW9ub3RvbmljKCkKICAg
+ICAgICBzdGF0dXMsIGluZm8gPSByZXF1ZXN0KGJhc2UgKyAiL19fc3RhZ2VfXy9oZWFsdGgiKQogICAgICAgIGVsYXBz
+ZWQgPSB0aW1lLm1vbm90b25pYygpIC0gc3RhcnQKICAgICAgICBhc3NlcnQgc3RhdHVzID09IDIwMCBhbmQgaW5mby5n
+ZXQoInN0YXR1cyIpID09ICJub3JtYWxfbGFuZV9oZWFsdGh5IgogICAgICAgIGFzc2VydCBlbGFwc2VkIDwgMi4wLCAi
+bm9ybWFsIGxhbmUgYmxvY2tlZCBkdXJpbmcgcHJpdmF0ZSB3b3JrZXIgc3RhbGwiCiAgICAgICAgcHJpbnQoIlBBU1M6
+IE5PUk1BTF9MQU5FX0hFQUxUSF9EVVJJTkdfUFJJVkFURV9XT1JLRVJfU1RBTEwiLCBmbHVzaD1UcnVlKQogICAgICAg
+IHQuam9pbig3KQogICAgICAgIGFzc2VydCBub3QgdC5pc19hbGl2ZSgpLCAicHJpdmF0ZSByZXF1ZXN0IGV4Y2VlZGVk
+IGJvdW5kZWQgZGVhZGxpbmUiCiAgICAgICAgYXNzZXJ0IHJlc3VsdC5nZXQoInN0YXR1cyIpID09IDUwNCBhbmQgcmVz
+dWx0LmdldCgiYm9keSIsIHt9KS5nZXQoImRldGFpbCIpID09ICJwcml2YXRlX3dvcmtlcl90ZXJtaW5hdGVkIiwgcmVz
+dWx0CiAgICAgICAgcHJpbnQoIlBBU1M6IEhVTkdfUFJJVkFURV9SRVFVRVNUX0JPVU5ERURfNTA0IiwgZmx1c2g9VHJ1
+ZSkKICAgICAgICBzdGF0dXMsIGluZm8gPSByZXF1ZXN0KGJhc2UgKyAiL19fc3RhZ2VfXy9oZWFsdGgiKQogICAgICAg
+IGFzc2VydCBzdGF0dXMgPT0gMjAwIGFuZCBpbmZvLmdldCgic3RhdHVzIikgPT0gIm5vcm1hbF9sYW5lX2hlYWx0aHki
+CiAgICAgICAgcHJpbnQoIlBBU1M6IE5PUk1BTF9MQU5FX0hFQUxUSF9BRlRFUl9IQVJEX1NUT1AiLCBmbHVzaD1UcnVl
+KQogICAgICAgIHN0YXR1cywgaW5mbyA9IHJlcXVlc3QoYmFzZSArICIvX19zdGFnZV9fL3Byb3RlY3RlZC9vayIpCiAg
+ICAgICAgYXNzZXJ0IHN0YXR1cyA9PSAyMDAgYW5kIGluZm8uZ2V0KCJzdGF0dXMiKSA9PSAic3ludGhldGljX3ByaXZh
+dGVfb2siCiAgICAgICAgcHJpbnQoIlBBU1M6IE5FV19QUk9URUNURURfV09SS0VSX0hBTkRMRURfU1VCU0VRVUVOVF9S
+RVFVRVNUIiwgZmx1c2g9VHJ1ZSkKICAgICAgICBhc3NlcnQgbm90IGVycm9ycywgcmVwcihlcnJvcnMpCiAgICAgICAg
+d2l0aCBteDoKICAgICAgICAgICAgZm9yIHAgaW4gcHJvY2Vzc2VzOgogICAgICAgICAgICAgICAgYXNzZXJ0IHAucG9s
+bCgpIGlzIG5vdCBOb25lLCAib3JwaGFuIGNoaWxkIHByb2Nlc3MiCiAgICAgICAgICAgIGFzc2VydCAiUEFTUzogU1VQ
+RVJWSVNPUl9IQVJEX1NUT1BQRURfT05MWV9PV05FRF9XT1JLRVIiIGluIG9ic2VydmVkCiAgICAgICAgICAgIGFzc2Vy
+dCAiUEFTUzogRlJFU0hfUFJPVEVDVEVEX0NISUxEX1NVQ0NFRURFRF9BRlRFUl9LSUxMIiBpbiBvYnNlcnZlZAogICAg
+ICAgIHByaW50KCJQQVNTOiBOT19PV05FRF9XT1JLRVJfTEVGVF9SVU5OSU5HIiwgZmx1c2g9VHJ1ZSkKICAgICAgICBh
+dG9taWNfanNvbih3b3JrZGlyIC8gInJlc3VsdC5qc29uIiwgeyJwcm90b2NvbCI6IFBST1RPQ09MLCAidGFnIjogcnVu
+X3RhZywKICAgICAgICAgICAgICAgICAgICAic3RhdHVzIjogIlBBU1MiLCAibm9ybWFsX2FsaXZlX2R1cmluZ19odW5n
+IjogVHJ1ZSwKICAgICAgICAgICAgICAgICAgICAicHJpdmF0ZV9oYXJkX3N0b3AiOiBUcnVlLCAibmV3X3dvcmtlcl9z
+dWNjZXNzIjogVHJ1ZSwKICAgICAgICAgICAgICAgICAgICAibXlfc3FsX3Rlc3RlZCI6IEZhbHNlLCAicmVhbF9hc2dp
+X3Rlc3RlZCI6IEZhbHNlfSkKICAgICAgICBwcmludCgiUDhfRjZJXzNHNEgzRjRBX1NUQUdFX1BST0NFU1NfSVNPTEFU
+SU9OX1BST0JFX1BBU1MiLCBmbHVzaD1UcnVlKQogICAgZmluYWxseToKICAgICAgICBzZXJ2ZXIuc2h1dGRvd24oKQog
+ICAgICAgIHNlcnZlci5zZXJ2ZXJfY2xvc2UoKQogICAgICAgIHNlcnZlcl90aHJlYWQuam9pbig1KQogICAgICAgIGZv
+ciBwcm9jIGluIHByb2Nlc3NlczoKICAgICAgICAgICAgaWYgcHJvYy5wb2xsKCkgaXMgTm9uZToKICAgICAgICAgICAg
+ICAgIGtpbGxfb3duZWRfdHJlZShwcm9jKQogICAgcHJpbnQoIlJFQUxfQVNHSV9BUFBfSU5URUdSQVRJT046IE5PVF9U
+RVNURUQiLCBmbHVzaD1UcnVlKQogICAgcHJpbnQoIlJFQUxfTVlTUUw6IE5PVF9URVNURUQiLCBmbHVzaD1UcnVlKQog
+ICAgcHJpbnQoIkVYVEVSTkFMX05FVFdPUks6IE5PVF9URVNURUQiLCBmbHVzaD1UcnVlKQogICAgcHJpbnQoIlBST0RV
+Q1RJT05fSU5TVEFMTEFUSU9OOiBOT05FIiwgZmx1c2g9VHJ1ZSkKICAgIHByaW50KCJHMDJfUzJfUDBfT1BFTiB8IFYx
+X05PX0dPIiwgZmx1c2g9VHJ1ZSkKCgpkZWYgbWFpbigpOgogICAgcGFyc2VyID0gYXJncGFyc2UuQXJndW1lbnRQYXJz
+ZXIoKQogICAgcGFyc2VyLmFkZF9hcmd1bWVudCgiLS13b3JrZXIiLCBjaG9pY2VzPVsiaGFuZyIsICJvayJdKQogICAg
+cGFyc2VyLmFkZF9hcmd1bWVudCgiLS1oYW5kb2ZmIiwgdHlwZT1QYXRoKQogICAgcGFyc2VyLmFkZF9hcmd1bWVudCgi
+LS10YWciKQogICAgcGFyc2VyLmFkZF9hcmd1bWVudCgiLS1zZWxmdGVzdCIsIGFjdGlvbj0ic3RvcmVfdHJ1ZSIpCiAg
+ICBwYXJzZXIuYWRkX2FyZ3VtZW50KCItLXdvcmtkaXIiLCB0eXBlPVBhdGgpCiAgICBhcmdzID0gcGFyc2VyLnBhcnNl
+X2FyZ3MoKQogICAgaWYgYXJncy53b3JrZXI6CiAgICAgICAgaWYgbm90IGFyZ3MuaGFuZG9mZiBvciBub3QgYXJncy50
+YWc6CiAgICAgICAgICAgIHBhcnNlci5lcnJvcigid29ya2VyIHJlcXVpcmVzIC0taGFuZG9mZiBhbmQgLS10YWciKQog
+ICAgICAgIHdvcmtlcihhcmdzLndvcmtlciwgYXJncy5oYW5kb2ZmLCBhcmdzLnRhZykKICAgIGVsaWYgYXJncy5zZWxm
+dGVzdDoKICAgICAgICBpZiBub3QgYXJncy53b3JrZGlyOgogICAgICAgICAgICBwYXJzZXIuZXJyb3IoIi0tc2VsZnRl
+c3QgcmVxdWlyZXMgLS13b3JrZGlyIikKICAgICAgICBzZWxmdGVzdChhcmdzLndvcmtkaXIpCiAgICBlbHNlOgogICAg
+ICAgIHBhcnNlci5lcnJvcigic3BlY2lmeSAtLXNlbGZ0ZXN0IG9yIC0td29ya2VyIikKCgppZiBfX25hbWVfXyA9PSAi
+X19tYWluX18iOgogICAgbWFpbigpCg==
+'@
+        $encoded = $encoded -replace '\s',''
+        [IO.File]::WriteAllBytes($source, [Convert]::FromBase64String($encoded))
+        if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ne $expectedCodeSha) {
+            throw 'EMBEDDED_PROBE_SHA256_MISMATCH'
+        }
+        Write-Host 'PASS: EMBEDDED_STAGE_PROBE_SHA256'
+        $compiler = @(& $python -B -c 'import ast,sys,pathlib; ast.parse(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))' $source 2>&1)
+        if ($LASTEXITCODE -ne 0) { throw ('STAGE_PROBE_SYNTAX_ERROR: ' + ($compiler -join ' ')) }
+        Write-Host 'PASS: STAGE_PROBE_SYNTAX'
+        $argv = '-u -B "' + $source + '" --selftest --workdir "' + $trial + '"'
+        $proc = Start-Process -FilePath $python -ArgumentList $argv -WorkingDirectory $work `
+            -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
+        if (-not $proc.WaitForExit(45000)) {
+            & taskkill.exe /PID $proc.Id /T /F 2>$null | Out-Null
+            throw 'STAGE_PROBE_OUTER_WATCHDOG_TIMEOUT_45S'
+        }
+        $logs = [IO.File]::ReadAllText($stdout)
+        $err = [IO.File]::ReadAllText($stderr)
+        Write-Host $logs
+        if ($err.Trim()) { Write-Host 'PROBE_STDERR:'; Write-Host $err }
+        $proofFile = Join-Path $trial 'result.json'
+        if (-not (Test-Path -LiteralPath $proofFile -PathType Leaf)) {
+            throw 'ATOMIC_PROBE_RESULT_MISSING'
+        }
+        $proof = [IO.File]::ReadAllText($proofFile) | ConvertFrom-Json
+        if ($proof.protocol -ne 'BTWN_3F4A_ISOLATION_PROOF_V1' -or
+            $proof.status -ne 'PASS' -or
+            $proof.normal_alive_during_hung -ne $true -or
+            $proof.private_hard_stop -ne $true -or
+            $proof.new_worker_success -ne $true -or
+            $proof.my_sql_tested -ne $false -or
+            $proof.real_asgi_tested -ne $false -or
+            -not $logs.Contains('P8_F6I_3G4H3F4A_STAGE_PROCESS_ISOLATION_PROBE_PASS')) {
+            throw 'STAGE_PROBE_EVIDENCE_INVALID'
+        }
+        Write-Host 'PASS: VERIFIED_ATOMIC_STAGE_PROBE_RESULT'
+        if (-not (ReviewOK)) { throw 'REVIEW_CHANGED' }
+        if ((Get-FileHash -LiteralPath $guard -Algorithm SHA256).Hash -ne $expectedGuardSha) {
+            throw 'V4_GUARD_CHANGED'
+        }
+        Write-Host 'PASS: REVIEW_AND_GUARD_UNCHANGED'
+        $success = $true
+    } catch {
+        Write-Host ('STOP: ' + $_.Exception.Message) -ForegroundColor Red
+    } finally {
+        if ($proc -ne $null) {
+            try {
+                $proc.Refresh()
+                if (-not $proc.HasExited) {
+                    & taskkill.exe /PID $proc.Id /T /F 2>$null | Out-Null
+                }
+            } catch { Write-Host 'WARNING: OUTER_PROBE_PROCESS_CLEANUP_CHECK_FAILED' }
+        }
+        if ($success) {
+            Write-Host 'P8_F6I_3G4H3F4A_LOCAL_ISOLATION_MECHANISM_PASS'
+            $script:ReturnCode = 0
+        } else {
+            Write-Host 'P8_F6I_3G4H3F4A_NOT_CONCLUSIVE'
+        }
+        Write-Host ('TEST_DIRECTORY: ' + $work)
+        Write-Host 'REAL_MYSQL: NOT_TESTED'
+        Write-Host 'REAL_ASGI_INTEGRATION: NOT_TESTED'
+        Write-Host 'PRODUCTION_SUPERVISOR: NOT_CONFIGURED'
+        Write-Host 'PRODUCTION_CODE_MODIFIED: FALSE'
+        Write-Host 'G02_S2_P0_OPEN'
+        Write-Host 'V1_NO_GO'
+        Write-Host '===== END ====='
+    }
+}
+exit $script:ReturnCode

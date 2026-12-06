@@ -1,0 +1,1354 @@
+{
+  "APP_CODE_CHANGES": "NO",
+  "AUTHENTICATED_ACCESS": "NOT_TESTED",
+  "BOUND_CONTRACT": {
+    "functions": [
+      "get_love_bank",
+      "get_love_bank_history",
+      "get_love_bank_insights",
+      "get_pending_invitations",
+      "list_my_decisions",
+      "relation_headers",
+      "require_locked_target"
+    ],
+    "pinned_sha256": {
+      "backend/app/services/g01_couple_me_safe_send_candidate.py": "da09b42ee05c9aefd118db3843d98ff6539856db151addd67f01cf4e3012c75e",
+      "backend/app/services/g01_private_get_registry_candidate.py": "82e8cc04fba40f202e1cde53be0d5a6d1ff5c6830c0413ad8d9e831e8d2eb79e",
+      "frontend/src/services/api-client.ts": "701e3af5d04267b40df49e4a2c8b89f0e6791366cf11745219d31a5e8c3180f2"
+    },
+    "source": {
+      "backend/app/api/decision_invitations.py": {
+        "lines": [
+          {
+            "n": 2,
+            "source": "from datetime import datetime, timezone"
+          },
+          {
+            "n": 3,
+            "source": "from uuid import UUID"
+          },
+          {
+            "n": 5,
+            "source": "from fastapi import APIRouter, Depends, HTTPException"
+          },
+          {
+            "n": 6,
+            "source": "from sqlalchemy import select, update"
+          },
+          {
+            "n": 7,
+            "source": "from sqlalchemy.orm import Session"
+          },
+          {
+            "n": 9,
+            "source": "from app.services.couple_business_write import business_write_scope"
+          },
+          {
+            "n": 10,
+            "source": "from app.database import get_db"
+          },
+          {
+            "n": 11,
+            "source": "from app.dependencies import get_current_user_id"
+          },
+          {
+            "n": 12,
+            "source": "from app.models import Couple, Decision"
+          },
+          {
+            "n": 13,
+            "source": "from app.schemas.decisions import InvitationRespond, InvitationResponse, PendingInvitations"
+          },
+          {
+            "n": 14,
+            "source": "from app.api.decisions import _result"
+          },
+          {
+            "n": 19,
+            "source": "def get_pending_invitations(actor: UUID = Depends(get_current_user_id),"
+          },
+          {
+            "n": 20,
+            "source": "                            db: Session = Depends(get_db), *, locked_couple_id: UUID):"
+          },
+          {
+            "n": 21,
+            "source": "    rows = db.scalars("
+          },
+          {
+            "n": 22,
+            "source": "        select(Decision).join(Couple, Decision.couple_id == Couple.couple_id)"
+          },
+          {
+            "n": 23,
+            "source": "        .where(Couple.status == \"active\", Couple.couple_id == locked_couple_id)"
+          },
+          {
+            "n": 24,
+            "source": "        .where((Couple.partner_a_id == actor) | (Couple.partner_b_id == actor))"
+          },
+          {
+            "n": 25,
+            "source": "        .where(Decision.created_by != actor)"
+          },
+          {
+            "n": 26,
+            "source": "        .where(Decision.invitation_status == \"pending\")"
+          },
+          {
+            "n": 27,
+            "source": "        .order_by(Decision.created_at.desc(), Decision.case_id.desc())"
+          },
+          {
+            "n": 28,
+            "source": "    ).all()"
+          },
+          {
+            "n": 29,
+            "source": "    return PendingInvitations(invitations=[_result(item) for item in rows])"
+          }
+        ],
+        "sha256": "623008ef5decfcfcf0b136b974b13491a76502bad9c1e75fa0b8dcd3e817cba9"
+      },
+      "backend/app/api/decisions.py": {
+        "lines": [
+          {
+            "n": 2,
+            "source": "from datetime import datetime, timezone"
+          },
+          {
+            "n": 3,
+            "source": "from uuid import UUID"
+          },
+          {
+            "n": 5,
+            "source": "from fastapi import APIRouter, Depends, HTTPException, Query"
+          },
+          {
+            "n": 6,
+            "source": "from pydantic import BaseModel"
+          },
+          {
+            "n": 7,
+            "source": "from sqlalchemy import literal_column, or_, select"
+          },
+          {
+            "n": 8,
+            "source": "from sqlalchemy.orm import Session"
+          },
+          {
+            "n": 10,
+            "source": "from app.services.couple_business_write import business_write_scope"
+          },
+          {
+            "n": 11,
+            "source": "from app.database import get_db"
+          },
+          {
+            "n": 12,
+            "source": "from app.dependencies import get_current_user_id"
+          },
+          {
+            "n": 13,
+            "source": "from app.models import Couple, Decision"
+          },
+          {
+            "n": 14,
+            "source": "from app.schemas.decisions import ("
+          },
+          {
+            "n": 15,
+            "source": "    DecisionCreate, DecisionResult, ProposalInput, ProposalResult,"
+          },
+          {
+            "n": 16,
+            "source": ")"
+          },
+          {
+            "n": 17,
+            "source": "from app.services.decision_proposals import submit_partner_proposal"
+          },
+          {
+            "n": 94,
+            "source": "def list_my_decisions("
+          },
+          {
+            "n": 95,
+            "source": "    limit: int = Query(default=20, ge=1, le=100),"
+          },
+          {
+            "n": 96,
+            "source": "    offset: int = Query(default=0, ge=0),"
+          },
+          {
+            "n": 97,
+            "source": "    actor: UUID = Depends(get_current_user_id),"
+          },
+          {
+            "n": 98,
+            "source": "    db: Session = Depends(get_db),"
+          },
+          {
+            "n": 99,
+            "source": "    *, locked_couple_id: UUID,"
+          },
+          {
+            "n": 100,
+            "source": "):"
+          },
+          {
+            "n": 101,
+            "source": "    # Always use the authenticated user ID; never trust a client-supplied couple ID."
+          },
+          {
+            "n": 102,
+            "source": "    # New decisions have a real UTC created_at; all historical rows on this"
+          },
+          {
+            "n": 103,
+            "source": "    # development SQLite database have NULL timestamps. Their SQLite rowid is"
+          },
+          {
+            "n": 104,
+            "source": "    # the verified insertion order, whereas UUIDs are random and not sortable"
+          },
+          {
+            "n": 105,
+            "source": "    # by creation date. Apply ordering BEFORE offset/limit for stable pages."
+          },
+          {
+            "n": 106,
+            "source": "    order_columns = [Decision.created_at.desc()]"
+          },
+          {
+            "n": 107,
+            "source": "    if db.get_bind().dialect.name == \"sqlite\":"
+          },
+          {
+            "n": 108,
+            "source": "        order_columns.append(literal_column(\"decisions.rowid\").desc())"
+          },
+          {
+            "n": 109,
+            "source": "    # Other databases have no SQLite rowid; UUID is only a deterministic"
+          },
+          {
+            "n": 110,
+            "source": "    # pagination tie-breaker, NOT a substitute for a real timestamp."
+          },
+          {
+            "n": 111,
+            "source": "    else:"
+          },
+          {
+            "n": 112,
+            "source": "        order_columns.append(Decision.case_id.desc())"
+          },
+          {
+            "n": 113,
+            "source": ""
+          },
+          {
+            "n": 114,
+            "source": "    query = ("
+          },
+          {
+            "n": 115,
+            "source": "        select(Decision, Couple)"
+          },
+          {
+            "n": 116,
+            "source": "        .join(Couple, Decision.couple_id == Couple.couple_id)"
+          },
+          {
+            "n": 117,
+            "source": "        .where("
+          },
+          {
+            "n": 118,
+            "source": "            Couple.status == \"active\","
+          },
+          {
+            "n": 119,
+            "source": "            Couple.couple_id == locked_couple_id,"
+          },
+          {
+            "n": 120,
+            "source": "            or_(Couple.partner_a_id == actor, Couple.partner_b_id == actor),"
+          },
+          {
+            "n": 121,
+            "source": "        )"
+          },
+          {
+            "n": 122,
+            "source": "        .order_by(*order_columns)"
+          },
+          {
+            "n": 123,
+            "source": "        .offset(offset)"
+          },
+          {
+            "n": 124,
+            "source": "        .limit(limit + 1)"
+          },
+          {
+            "n": 125,
+            "source": "    )"
+          },
+          {
+            "n": 126,
+            "source": "    rows = db.execute(query).all()"
+          },
+          {
+            "n": 127,
+            "source": "    has_more = len(rows) > limit"
+          },
+          {
+            "n": 128,
+            "source": "    items = []"
+          },
+          {
+            "n": 129,
+            "source": "    for decision, couple in rows[:limit]:"
+          },
+          {
+            "n": 130,
+            "source": "        mine_is_a = couple.partner_a_id == actor"
+          },
+          {
+            "n": 131,
+            "source": "        items.append("
+          },
+          {
+            "n": 132,
+            "source": "            DecisionListItem("
+          },
+          {
+            "n": 133,
+            "source": "                case_id=decision.case_id,"
+          },
+          {
+            "n": 134,
+            "source": "                title=decision.title,"
+          },
+          {
+            "n": 135,
+            "source": "                created_at=decision.created_at,"
+          },
+          {
+            "n": 136,
+            "source": "                status=decision.status,"
+          },
+          {
+            "n": 137,
+            "source": "                invitation_status=decision.invitation_status,"
+          },
+          {
+            "n": 138,
+            "source": "                created_by_me=decision.created_by == actor,"
+          },
+          {
+            "n": 139,
+            "source": "                my_proposal_submitted=_has_complete_proposal("
+          },
+          {
+            "n": 140,
+            "source": "                    decision.option_a if mine_is_a else decision.option_b,"
+          },
+          {
+            "n": 141,
+            "source": "                    decision.reason_a if mine_is_a else decision.reason_b,"
+          },
+          {
+            "n": 142,
+            "source": "                ),"
+          },
+          {
+            "n": 143,
+            "source": "                partner_proposal_submitted=_has_complete_proposal("
+          },
+          {
+            "n": 144,
+            "source": "                    decision.option_b if mine_is_a else decision.option_a,"
+          },
+          {
+            "n": 145,
+            "source": "                    decision.reason_b if mine_is_a else decision.reason_a,"
+          },
+          {
+            "n": 146,
+            "source": "                ),"
+          },
+          {
+            "n": 147,
+            "source": "            )"
+          },
+          {
+            "n": 148,
+            "source": "        )"
+          },
+          {
+            "n": 149,
+            "source": "    return DecisionListResult("
+          },
+          {
+            "n": 150,
+            "source": "        decisions=items,"
+          },
+          {
+            "n": 151,
+            "source": "        has_more=has_more,"
+          },
+          {
+            "n": 152,
+            "source": "        next_offset=offset + len(items) if has_more else None,"
+          },
+          {
+            "n": 153,
+            "source": "    )"
+          }
+        ],
+        "sha256": "a08d46910f9936a36ee927d443a5276f32dab284db8348b86011a13d93134d77"
+      },
+      "backend/app/api/love_bank.py": {
+        "lines": [
+          {
+            "n": 2,
+            "source": "from uuid import UUID"
+          },
+          {
+            "n": 3,
+            "source": "from fastapi import APIRouter, Depends, HTTPException, Query"
+          },
+          {
+            "n": 4,
+            "source": "from sqlalchemy.orm import Session"
+          },
+          {
+            "n": 5,
+            "source": "from app.database import get_db"
+          },
+          {
+            "n": 6,
+            "source": "from app.dependencies import get_current_user_id"
+          },
+          {
+            "n": 7,
+            "source": "from app.schemas.love_bank import LoveBankSummary, LoveBankInsights, LoveBankHistory"
+          },
+          {
+            "n": 8,
+            "source": "from app.services.love_bank import read_love_bank, read_love_bank_insights, read_love_bank_history"
+          },
+          {
+            "n": 21,
+            "source": "def get_love_bank(couple_id: UUID, actor: UUID = Depends(get_current_user_id), db: Session = Depends(get_db)):"
+          },
+          {
+            "n": 22,
+            "source": "    try:"
+          },
+          {
+            "n": 23,
+            "source": "        return read_love_bank(db, couple_id=couple_id, actor=actor)"
+          },
+          {
+            "n": 24,
+            "source": "    except (LookupError, ValueError) as exc:"
+          },
+          {
+            "n": 25,
+            "source": "        _handle_error(exc)"
+          },
+          {
+            "n": 28,
+            "source": "def get_love_bank_insights("
+          },
+          {
+            "n": 29,
+            "source": "    couple_id: UUID,"
+          },
+          {
+            "n": 30,
+            "source": "    days: int = Query(30, ge=7, le=90),"
+          },
+          {
+            "n": 31,
+            "source": "    include_message: bool = Query(True),"
+          },
+          {
+            "n": 32,
+            "source": "    actor: UUID = Depends(get_current_user_id),"
+          },
+          {
+            "n": 33,
+            "source": "    db: Session = Depends(get_db),"
+          },
+          {
+            "n": 34,
+            "source": "):"
+          },
+          {
+            "n": 35,
+            "source": "    try:"
+          },
+          {
+            "n": 36,
+            "source": "        return read_love_bank_insights(db, couple_id=couple_id, actor=actor, days=days, include_message=include_message)"
+          },
+          {
+            "n": 37,
+            "source": "    except (LookupError, ValueError) as exc:"
+          },
+          {
+            "n": 38,
+            "source": "        _handle_error(exc)"
+          },
+          {
+            "n": 41,
+            "source": "def get_love_bank_history("
+          },
+          {
+            "n": 42,
+            "source": "    couple_id: UUID,"
+          },
+          {
+            "n": 43,
+            "source": "    limit: int = Query(10, ge=1, le=20),"
+          },
+          {
+            "n": 44,
+            "source": "    actor: UUID = Depends(get_current_user_id),"
+          },
+          {
+            "n": 45,
+            "source": "    db: Session = Depends(get_db),"
+          },
+          {
+            "n": 46,
+            "source": "):"
+          },
+          {
+            "n": 47,
+            "source": "    try:"
+          },
+          {
+            "n": 48,
+            "source": "        return read_love_bank_history(db, couple_id=couple_id, actor=actor, limit=limit)"
+          },
+          {
+            "n": 49,
+            "source": "    except (LookupError, ValueError) as exc:"
+          },
+          {
+            "n": 50,
+            "source": "        _handle_error(exc)"
+          }
+        ],
+        "sha256": "a825a5ee377ce50a48078558c2ef28e0738f433450e14627f23c68e8ee6982d8"
+      },
+      "backend/app/schemas/couples.py": {
+        "lines": [
+          {
+            "n": 1,
+            "source": "\"\"\"Public API payloads; NEVER accept an actor user_id from the client.\"\"\""
+          },
+          {
+            "n": 2,
+            "source": "from uuid import UUID"
+          },
+          {
+            "n": 3,
+            "source": "from pydantic import BaseModel, ConfigDict, Field"
+          },
+          {
+            "n": 4,
+            "source": ""
+          },
+          {
+            "n": 5,
+            "source": ""
+          },
+          {
+            "n": 6,
+            "source": "class InviteCreate(BaseModel):"
+          },
+          {
+            "n": 7,
+            "source": "    model_config = ConfigDict(extra=\"forbid\")"
+          },
+          {
+            "n": 8,
+            "source": "    ttl_minutes: int = Field(default=30, ge=5, le=1440, strict=True)"
+          },
+          {
+            "n": 9,
+            "source": ""
+          },
+          {
+            "n": 10,
+            "source": ""
+          },
+          {
+            "n": 11,
+            "source": "class InviteCode(BaseModel):"
+          },
+          {
+            "n": 12,
+            "source": "    model_config = ConfigDict(extra=\"forbid\")"
+          },
+          {
+            "n": 13,
+            "source": "    code: str = Field(min_length=12, max_length=12)"
+          },
+          {
+            "n": 14,
+            "source": ""
+          },
+          {
+            "n": 15,
+            "source": ""
+          },
+          {
+            "n": 16,
+            "source": "class InviteResult(BaseModel):"
+          },
+          {
+            "n": 17,
+            "source": "    code: str"
+          },
+          {
+            "n": 18,
+            "source": "    expires_in_minutes: int"
+          },
+          {
+            "n": 19,
+            "source": ""
+          },
+          {
+            "n": 20,
+            "source": ""
+          },
+          {
+            "n": 21,
+            "source": "class CoupleResult(BaseModel):"
+          },
+          {
+            "n": 22,
+            "source": "    couple_id: UUID"
+          },
+          {
+            "n": 23,
+            "source": "    partner_a_id: UUID"
+          },
+          {
+            "n": 24,
+            "source": "    partner_b_id: UUID"
+          },
+          {
+            "n": 25,
+            "source": "    status: str"
+          }
+        ],
+        "sha256": "d643ec0009c3993338f14dccabc0c1d3c2cb7b1b36e4bd2df09a4c3bcdb016d1"
+      },
+      "backend/app/schemas/decisions.py": {
+        "lines": [
+          {
+            "n": 1,
+            "source": "from uuid import UUID"
+          },
+          {
+            "n": 2,
+            "source": "from pydantic import BaseModel, ConfigDict, Field"
+          },
+          {
+            "n": 3,
+            "source": ""
+          },
+          {
+            "n": 4,
+            "source": ""
+          },
+          {
+            "n": 5,
+            "source": "class DecisionCreate(BaseModel):"
+          },
+          {
+            "n": 6,
+            "source": "    model_config = ConfigDict(extra=\"forbid\")"
+          },
+          {
+            "n": 7,
+            "source": "    couple_id: UUID"
+          },
+          {
+            "n": 8,
+            "source": "    title: str = Field(min_length=1, max_length=255)"
+          },
+          {
+            "n": 9,
+            "source": "    description: str | None = Field(default=None, max_length=4000)"
+          },
+          {
+            "n": 10,
+            "source": "    decision_type: str | None = Field(default=None, max_length=50)"
+          },
+          {
+            "n": 11,
+            "source": ""
+          },
+          {
+            "n": 12,
+            "source": ""
+          },
+          {
+            "n": 13,
+            "source": "class InvitationRespond(BaseModel):"
+          },
+          {
+            "n": 14,
+            "source": "    model_config = ConfigDict(extra=\"forbid\")"
+          },
+          {
+            "n": 15,
+            "source": "    action: str = Field(pattern=\"^(accept|decline)$\")"
+          },
+          {
+            "n": 16,
+            "source": ""
+          },
+          {
+            "n": 17,
+            "source": ""
+          },
+          {
+            "n": 18,
+            "source": "class InvitationResponse(BaseModel):"
+          },
+          {
+            "n": 19,
+            "source": "    case_id: UUID"
+          },
+          {
+            "n": 20,
+            "source": "    invitation_status: str"
+          },
+          {
+            "n": 21,
+            "source": ""
+          },
+          {
+            "n": 22,
+            "source": ""
+          },
+          {
+            "n": 23,
+            "source": "class PendingInvitations(BaseModel):"
+          },
+          {
+            "n": 24,
+            "source": "    invitations: list[\"DecisionResult\"]"
+          },
+          {
+            "n": 25,
+            "source": ""
+          },
+          {
+            "n": 26,
+            "source": ""
+          },
+          {
+            "n": 27,
+            "source": "class ProposalInput(BaseModel):"
+          },
+          {
+            "n": 28,
+            "source": "    model_config = ConfigDict(extra=\"forbid\")"
+          },
+          {
+            "n": 29,
+            "source": "    option: str = Field(min_length=1, max_length=2000)"
+          },
+          {
+            "n": 30,
+            "source": "    reason: str | None = Field(default=None, max_length=4000)"
+          },
+          {
+            "n": 31,
+            "source": ""
+          },
+          {
+            "n": 32,
+            "source": ""
+          },
+          {
+            "n": 33,
+            "source": "class DecisionResult(BaseModel):"
+          },
+          {
+            "n": 34,
+            "source": "    case_id: UUID"
+          },
+          {
+            "n": 35,
+            "source": "    couple_id: UUID"
+          },
+          {
+            "n": 36,
+            "source": "    created_by: UUID"
+          },
+          {
+            "n": 37,
+            "source": "    title: str"
+          },
+          {
+            "n": 38,
+            "source": "    description: str | None"
+          },
+          {
+            "n": 39,
+            "source": "    status: str"
+          },
+          {
+            "n": 40,
+            "source": "    invitation_status: str | None = None"
+          },
+          {
+            "n": 41,
+            "source": "    option_a: str | None"
+          },
+          {
+            "n": 42,
+            "source": "    reason_a: str | None"
+          },
+          {
+            "n": 43,
+            "source": "    option_b: str | None"
+          },
+          {
+            "n": 44,
+            "source": "    reason_b: str | None"
+          },
+          {
+            "n": 45,
+            "source": ""
+          },
+          {
+            "n": 46,
+            "source": ""
+          },
+          {
+            "n": 47,
+            "source": "class ProposalResult(BaseModel):"
+          },
+          {
+            "n": 48,
+            "source": "    side: str"
+          },
+          {
+            "n": 49,
+            "source": "    decision: DecisionResult"
+          }
+        ],
+        "sha256": "12ef300f9cd74034685ad5bf4b06ce0d0ee7c81af1cf8e4d610413c80d5fb2c9"
+      },
+      "backend/app/schemas/love_bank.py": {
+        "lines": [
+          {
+            "n": 1,
+            "source": "\"\"\"Privacy-conscious Love Bank response schemas. No individual satisfaction data.\"\"\""
+          },
+          {
+            "n": 2,
+            "source": "from datetime import datetime"
+          },
+          {
+            "n": 3,
+            "source": "from typing import Literal"
+          },
+          {
+            "n": 4,
+            "source": "from uuid import UUID"
+          },
+          {
+            "n": 5,
+            "source": "from pydantic import BaseModel, ConfigDict, Field"
+          },
+          {
+            "n": 6,
+            "source": ""
+          },
+          {
+            "n": 7,
+            "source": ""
+          },
+          {
+            "n": 8,
+            "source": "class LoveBankSummary(BaseModel):"
+          },
+          {
+            "n": 9,
+            "source": "    model_config = ConfigDict(extra=\"forbid\")"
+          },
+          {
+            "n": 10,
+            "source": "    couple_id: UUID"
+          },
+          {
+            "n": 11,
+            "source": "    verified_decisions: int = Field(ge=0)"
+          },
+          {
+            "n": 12,
+            "source": "    partner_a_supported_b: int = Field(ge=0)"
+          },
+          {
+            "n": 13,
+            "source": "    partner_b_supported_a: int = Field(ge=0)"
+          },
+          {
+            "n": 14,
+            "source": "    latest_supporter: Literal[\"A\", \"B\"] | None"
+          },
+          {
+            "n": 15,
+            "source": "    latest_consecutive_support_count: int = Field(ge=0)"
+          },
+          {
+            "n": 16,
+            "source": ""
+          },
+          {
+            "n": 17,
+            "source": ""
+          },
+          {
+            "n": 18,
+            "source": "class LoveBankInsights(BaseModel):"
+          },
+          {
+            "n": 19,
+            "source": "    model_config = ConfigDict(extra=\"forbid\")"
+          },
+          {
+            "n": 20,
+            "source": "    couple_id: UUID"
+          },
+          {
+            "n": 21,
+            "source": "    window_days: int = Field(ge=7, le=90)"
+          },
+          {
+            "n": 22,
+            "source": "    window_verified_decisions: int = Field(ge=0)"
+          },
+          {
+            "n": 23,
+            "source": "    window_partner_a_supported_b: int = Field(ge=0)"
+          },
+          {
+            "n": 24,
+            "source": "    window_partner_b_supported_a: int = Field(ge=0)"
+          },
+          {
+            "n": 25,
+            "source": "    # The streak is based on verified support decisions within the selected window."
+          },
+          {
+            "n": 26,
+            "source": "    latest_supporter: Literal[\"A\", \"B\"] | None"
+          },
+          {
+            "n": 27,
+            "source": "    latest_consecutive_support_count: int = Field(ge=0)"
+          },
+          {
+            "n": 28,
+            "source": "    insight_level: Literal[\"gentle\", \"continued\"] | None"
+          },
+          {
+            "n": 29,
+            "source": "    insight_text: str | None"
+          },
+          {
+            "n": 30,
+            "source": ""
+          },
+          {
+            "n": 31,
+            "source": ""
+          },
+          {
+            "n": 32,
+            "source": "class LoveBankHistoryItem(BaseModel):"
+          },
+          {
+            "n": 33,
+            "source": "    model_config = ConfigDict(extra=\"forbid\")"
+          },
+          {
+            "n": 34,
+            "source": "    case_id: UUID"
+          },
+          {
+            "n": 35,
+            "source": "    supporter: Literal[\"A\", \"B\"]"
+          },
+          {
+            "n": 36,
+            "source": "    supported_partner: Literal[\"A\", \"B\"]"
+          },
+          {
+            "n": 37,
+            "source": "    recorded_at: datetime | None"
+          },
+          {
+            "n": 38,
+            "source": "    confirmed_revision: int = Field(ge=1)"
+          },
+          {
+            "n": 39,
+            "source": ""
+          },
+          {
+            "n": 40,
+            "source": ""
+          },
+          {
+            "n": 41,
+            "source": "class LoveBankHistory(BaseModel):"
+          },
+          {
+            "n": 42,
+            "source": "    model_config = ConfigDict(extra=\"forbid\")"
+          },
+          {
+            "n": 43,
+            "source": "    couple_id: UUID"
+          },
+          {
+            "n": 44,
+            "source": "    total_verified: int = Field(ge=0)"
+          },
+          {
+            "n": 45,
+            "source": "    items: list[LoveBankHistoryItem]"
+          }
+        ],
+        "sha256": "2ac826da47cd3e3a4eacf8a0f5673562af3376c1f3b1cb622bd00c6a2a9564b8"
+      },
+      "backend/app/services/g01_mysql_read_scope_v1.py": {
+        "lines": [
+          {
+            "n": 15,
+            "source": "from contextlib import contextmanager"
+          },
+          {
+            "n": 16,
+            "source": "from uuid import UUID"
+          },
+          {
+            "n": 18,
+            "source": "from sqlalchemy.orm import Session"
+          },
+          {
+            "n": 20,
+            "source": "from app.services.couple_access import ("
+          },
+          {
+            "n": 21,
+            "source": "    CurrentCoupleContext,"
+          },
+          {
+            "n": 22,
+            "source": "    G01RelationshipUnavailable,"
+          },
+          {
+            "n": 23,
+            "source": ")"
+          },
+          {
+            "n": 25,
+            "source": "from app.services.g01_mysql_lock_v2 import ("
+          },
+          {
+            "n": 26,
+            "source": "    MySQLStageProtocolError,"
+          },
+          {
+            "n": 27,
+            "source": "    lock_current_pair,"
+          },
+          {
+            "n": 28,
+            "source": ")"
+          },
+          {
+            "n": 38,
+            "source": "def require_locked_target("
+          },
+          {
+            "n": 39,
+            "source": "    session: Session,"
+          },
+          {
+            "n": 40,
+            "source": "    context: CurrentCoupleContext,"
+          },
+          {
+            "n": 41,
+            "source": "    requested_couple_id: UUID,"
+          },
+          {
+            "n": 42,
+            "source": ") -> CurrentCoupleContext:"
+          },
+          {
+            "n": 43,
+            "source": "    \"\"\"Check an exact target while the shared lock is still held.\"\"\""
+          },
+          {
+            "n": 44,
+            "source": "    if not isinstance(requested_couple_id, UUID):"
+          },
+          {
+            "n": 45,
+            "source": "        raise TypeError(\"Target couple ID must be UUID\")"
+          },
+          {
+            "n": 46,
+            "source": ""
+          },
+          {
+            "n": 47,
+            "source": "    if not isinstance(context, CurrentCoupleContext):"
+          },
+          {
+            "n": 48,
+            "source": "        raise TypeError(\"CurrentCoupleContext required\")"
+          },
+          {
+            "n": 49,
+            "source": ""
+          },
+          {
+            "n": 50,
+            "source": "    txn = session.get_transaction()"
+          },
+          {
+            "n": 51,
+            "source": "    claim = session.info.get(\"_p8f6i_mysql_claim\")"
+          },
+          {
+            "n": 52,
+            "source": ""
+          },
+          {
+            "n": 53,
+            "source": "    if ("
+          },
+          {
+            "n": 54,
+            "source": "        txn is None"
+          },
+          {
+            "n": 55,
+            "source": "        or not txn.is_active"
+          },
+          {
+            "n": 56,
+            "source": "        or not isinstance(claim, tuple)"
+          },
+          {
+            "n": 57,
+            "source": "        or len(claim) != 3"
+          },
+          {
+            "n": 58,
+            "source": "        or claim[0] is not txn"
+          },
+          {
+            "n": 59,
+            "source": "        or claim[1] != \"shared\""
+          },
+          {
+            "n": 60,
+            "source": "        or claim[2] != context.couple_id"
+          },
+          {
+            "n": 61,
+            "source": "    ):"
+          },
+          {
+            "n": 62,
+            "source": "        raise MySQLStageProtocolError("
+          },
+          {
+            "n": 63,
+            "source": "            \"Active shared MySQL lock claim required\""
+          },
+          {
+            "n": 64,
+            "source": "        )"
+          },
+          {
+            "n": 65,
+            "source": ""
+          },
+          {
+            "n": 66,
+            "source": "    if requested_couple_id != context.couple_id:"
+          },
+          {
+            "n": 67,
+            "source": "        raise G01RelationshipUnavailable("
+          },
+          {
+            "n": 68,
+            "source": "            \"\u5171\u4eab\u8d44\u6e90\u4e0d\u5b58\u5728\""
+          },
+          {
+            "n": 69,
+            "source": "        )"
+          },
+          {
+            "n": 70,
+            "source": ""
+          },
+          {
+            "n": 71,
+            "source": "    return context"
+          }
+        ],
+        "sha256": "64ff47d6b6632f1829abc4621fadb45e1bd53f3fa441a749d63397c1bf7c2be3"
+      },
+      "backend/app/services/g01_relationship_headers_candidate.py": {
+        "lines": [
+          {
+            "n": 2,
+            "source": "from uuid import UUID"
+          },
+          {
+            "n": 5,
+            "source": "def relation_headers(current):"
+          },
+          {
+            "n": 6,
+            "source": "    if (not isinstance(current.couple_id, UUID) or type(current.version) is not int"
+          },
+          {
+            "n": 7,
+            "source": "            or not 0 <= current.version <= 9007199254740991"
+          },
+          {
+            "n": 8,
+            "source": "            or current.status not in ('active', 'paused')):"
+          },
+          {
+            "n": 9,
+            "source": "        raise ValueError('Invalid locked relationship context')"
+          },
+          {
+            "n": 10,
+            "source": "    return {'Cache-Control': 'no-store',"
+          },
+          {
+            "n": 11,
+            "source": "            'X-CJ-Couple-Id': str(current.couple_id),"
+          },
+          {
+            "n": 12,
+            "source": "            'X-CJ-Relationship-Version': str(current.version),"
+          },
+          {
+            "n": 13,
+            "source": "            'X-CJ-Relationship-Status': current.status}"
+          }
+        ],
+        "sha256": "faaba1671fe18e9aafc43d9c2b8d85264f53cd62ada8aaf04a6f3ebf3e7c5c65"
+      }
+    }
+  },
+  "BOUND_CONTRACT_CAPTURE": "PASS",
+  "DB_CHECKS": {
+    "BOUND_FLAGS_TRUE": true,
+    "EXACT_COUNTS": true,
+    "EXACT_NEW_MEMBERS": true,
+    "FROZEN_ACTOR_IDENTITIES": true,
+    "INVITE_HISTORY_ONLY_ALLOWED_ROTATIONS": true,
+    "NEW_RELATION_ACTIVE_AND_CORRECT_PAIR": true,
+    "NEW_RELATION_DISTINCT": true,
+    "NEW_RELATION_EMPTY_CASES": true,
+    "OLD_CASE_KEYS_UNCHANGED": true,
+    "OLD_RELATION_UNCHANGED": true,
+    "ONE_NEW_ACCEPTED_INVITE_B_TO_A": true,
+    "ONLY_ONE_RELATION_ADDED": true,
+    "ONLY_TWO_MEMBERS_ADDED": true,
+    "ROW_HASH_COVERAGE": true,
+    "TABLE_SET_AND_SCHEMA": true,
+    "UNCHANGED_auth_sessions": true,
+    "UNCHANGED_compromise_records": true,
+    "UNCHANGED_couple_lifecycle_events": true,
+    "UNCHANGED_couple_operation_idempotency": true,
+    "UNCHANGED_couple_unlink_requests": true,
+    "UNCHANGED_decision_constraints": true,
+    "UNCHANGED_decisions": true,
+    "UNCHANGED_notifications": true,
+    "UNCHANGED_outcome_review_archives": true,
+    "UNCHANGED_outcome_reviews": true,
+    "UNCHANGED_outcome_revisions": true,
+    "USER_ONLY_BOUND_FLAG_CHANGED": true
+  },
+  "DB_CHECKS_PASSED": "27/27",
+  "DB_WRITES": "NO",
+  "DIAGNOSTIC_ONLY": "YES",
+  "DIRECTION_PROVENANCE": "USER_CONFIRMED_PHONE_GENERATED_PC_ACCEPTED",
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2E5D_ACCESS_CONTRACT_20261127_221553_568b90bc",
+  "EXIT_CODE": 0,
+  "EXPECTED_INVITE_DIRECTION": "B_PHONE_TO_A_PC",
+  "FAILED_DB_CHECKS": [],
+  "FORMAL_E5D_GATE_CREATED": "NO",
+  "INHERITED_HOST_CHECKS": {
+    "CONTAINERS_UNCHANGED": "PASS",
+    "D1_SOURCE": "140/140 PASS",
+    "D5C_CONTRACTS": "109/109 PASS",
+    "DB_PROJECTION_STABLE": "PASS",
+    "E5D_DB_WITNESS_GATE": "PASS",
+    "EXIT_CODE": 0,
+    "FROZEN_PAYLOAD": "56/56 PASS",
+    "RUNNING_APP_SOURCE": "73/73 PASS",
+    "SERVE_UNCHANGED": "PASS",
+    "STATUS": "PASS"
+  },
+  "NEW_RELATION_DISTINCT": "PASS",
+  "POST_REBIND_COUNTS": {
+    "auth_sessions": 16,
+    "compromise_records": 0,
+    "couple_invites": 5,
+    "couple_lifecycle_events": 5,
+    "couple_operation_idempotency": 5,
+    "couple_unlink_requests": 2,
+    "couples": 5,
+    "current_couple_memberships": 6,
+    "decision_constraints": 0,
+    "decisions": 4,
+    "notifications": 0,
+    "outcome_review_archives": 0,
+    "outcome_reviews": 0,
+    "outcome_revisions": 0,
+    "users": 6
+  },
+  "POST_REBIND_PROJECTION_SHA256": "ee5bb6ad647e9bd843d3a59d0bf65bc1605083d9e1002e67f23772f0703135be",
+  "POST_REBIND_R2_PROJECTION_MATCH": "PASS",
+  "PRE_REBIND_BASELINE_SHA256": "1b6e01407b751eab211fbc3420d343dbaba90bf5fd0e15a76ac3f820c7254041",
+  "PRIOR_FAILED_RUN": "B5_2E5D_POST_REBIND_DB_20261127_220907_0e229cf8",
+  "READ_ONLY_WITNESSES": 2,
+  "REAL_AUTHENTICATED_REQUESTS": 0,
+  "RELEASE_GATE": "V1_NO_GO",
+  "ROW_PROJECTION_STABLE": "PASS",
+  "SELF_TEST": "18/18 PASS",
+  "STATUS": "PASS",
+  "UI_REBIND": "10/10 USER_REPORTED_PASS_DIRECTION_CORRECTED"
+}

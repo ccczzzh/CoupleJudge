@@ -1,0 +1,139 @@
+{
+  "scope": "Reconstructed synthetic coverage; ephemeral keys, modeled peers and Job; no native calls",
+  "pwsh": "7.6.10",
+  "dotnet": "10.0.15",
+  "sources": [
+    {
+      "file": "GrantIssuer.cs",
+      "Hash": "D15A125065458F5FB8B37E28CAF0197E4342E66BBC2AE59D58998DDB0113C113"
+    },
+    {
+      "file": "Manifest.cs",
+      "Hash": "F193E544748B8B7675DC9335EFEFA4394439D2B121FB11AD0B694907760B1DA8"
+    },
+    {
+      "file": "WindowsLaunchBoundary.cs",
+      "Hash": "CF2B7135CC961C5F69BD7AE69FC2B4D7CFB78319BE618BE89A56BAA7F5ED64E8"
+    },
+    {
+      "file": "SyntheticTests.cs",
+      "Hash": "553C12FDC44C9EF422B5C4A82D7F84E2656E8794D75662A7320C71F3DEC959A6"
+    },
+    {
+      "file": "Run-Synthetic.ps1",
+      "Hash": "52AD1BE030EED189A100B2ADECB776B21E61233A52AA04BF139AFE2E62A0340C"
+    }
+  ],
+  "results": [
+    {
+      "id": 1,
+      "name": "valid grant and audit",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 2,
+      "name": "foreign signer",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 3,
+      "name": "signed field modification",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 4,
+      "name": "owner scope and ID",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 5,
+      "name": "validity boundaries",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 6,
+      "name": "source and governing file drift",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 7,
+      "name": "registry binding",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 8,
+      "name": "issuer principal",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 9,
+      "name": "observer authentication",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 10,
+      "name": "child SID and PID",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 11,
+      "name": "process generation",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 12,
+      "name": "exact job membership",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 13,
+      "name": "observer lifetime",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 14,
+      "name": "invalid capability",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 15,
+      "name": "repeat redemption",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 16,
+      "name": "restart approval replay",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 17,
+      "name": "concurrent redemption",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 18,
+      "name": "audit fault burns grant",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "failure": null,
+  "exit": 0
+}

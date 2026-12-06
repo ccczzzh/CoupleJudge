@@ -1,0 +1,163 @@
+[
+  {
+    "source": "b4_3c1_revision_test.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\b4_3c1_revision_test.py",
+    "sha256": "b4a6a4eab51fe1f178312a862f99049936736fad56bb9afef843775b416ed9ee",
+    "bytes": 12358,
+    "category": "code"
+  },
+  {
+    "source": "b4_3c2a_backup_restore.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\b4_3c2a_backup_restore.py",
+    "sha256": "41cf0ee2b2f2b6a224cd81116d2125a580354d47dd3bb45b2483e0b97be17488",
+    "bytes": 14538,
+    "category": "code"
+  },
+  {
+    "source": "b4_9b6c_https_r1.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\b4_9b6c_https_r1.py",
+    "sha256": "cdf7e286e4b37c9d31bfbebce8bc826028fa2056ddef8af67341ab392be9ca97",
+    "bytes": 23654,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_B5_1A_D1.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_B5_1A_D1.py",
+    "sha256": "17ca2ffb5fa08c1c0fd5ea73e2d0e29165b3daf6fa987ffd24da996fcd2cfd0b",
+    "bytes": 5879,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_B5_1A_prepare.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_B5_1A_prepare.py",
+    "sha256": "01d354eb0c0105324243a3544225adc39a84fc0f0d0a02987c75a5bb1214f6ec",
+    "bytes": 14508,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_B5_1A_prepare_R2.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_B5_1A_prepare_R2.py",
+    "sha256": "ced71458d5d8fb6a919575a8ca342b4fdaa1330c4ec07f8fc8b85ca851e5c611",
+    "bytes": 16257,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_B5_1A_prepare_R3.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_B5_1A_prepare_R3.py",
+    "sha256": "285a62358b9b2ef037b46e64820854ac20f710e078269e0374b479afd4fb1826",
+    "bytes": 25624,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_B5_1B_preflight.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_B5_1B_preflight.py",
+    "sha256": "fb2ad35b25dc3bd606f69efcda4358b9f5284065692afdd25268f29103fdae17",
+    "bytes": 13624,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_B5_1C_baseline.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_B5_1C_baseline.py",
+    "sha256": "fc5ebf2b088e4c9dbaf9bcf1938ad0ae9eb65c56bc30ef5db16d2c36737acc78",
+    "bytes": 8232,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_B5_2A_diagnose.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_B5_2A_diagnose.py",
+    "sha256": "cb8b62e3c692b0cc7503ad3460c469d8b89f981c170e2e5c7c7b95092f1cd7c1",
+    "bytes": 13653,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_B5_2B_identity.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_B5_2B_identity.py",
+    "sha256": "8dfc286c95605294fb00a48a2f7c0eb8301d04141105e8edf4debf3cb961fba1",
+    "bytes": 27399,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_B5_2C_unbound.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_B5_2C_unbound.py",
+    "sha256": "d85bad36846339f6361bc3d3406968c42f3c1ecc61a0fdb7c162c25d6a906a3c",
+    "bytes": 29246,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_B5_2D1_prepare.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_B5_2D1_prepare.py",
+    "sha256": "93c4e0702de630b7965b6b1bc66f95a443718177fb7ab0fc913b42025f8bd9ea",
+    "bytes": 12064,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_B5_2D2_runtime.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_B5_2D2_runtime.py",
+    "sha256": "b86604daaf8539fb8f7e3cb517fb5bd77d849688015f31e1905a26ed30253c03",
+    "bytes": 22408,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_B5_2D3_protocol.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_B5_2D3_protocol.py",
+    "sha256": "8f3a119bc509788fd8b4bdc289984a57de8141a5438c5ca894087b584c6aa50e",
+    "bytes": 26275,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_B5_2D4_build.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_B5_2D4_build.py",
+    "sha256": "4ca83b57fed9fd1914324dc6b34f6f3f7ce7aa10a91b8507ee1d3550a6c31755",
+    "bytes": 13653,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_Downloads_Organizer.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_Downloads_Organizer.py",
+    "sha256": "4bc7621ae43f88c440a84d56b429aefc03ff74b83ff58ba1cb35502d42d30efe",
+    "bytes": 10532,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_U13_finalize.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_U13_finalize.py",
+    "sha256": "ff022a2072916c180dd76789b50d255b540fa67f96939e43d83b0dbd53fc0061",
+    "bytes": 30155,
+    "category": "code"
+  },
+  {
+    "source": "BTWN_U13_finalize_R2.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\BTWN_U13_finalize_R2.py",
+    "sha256": "42b53353b4280c8811759d2345a4c3053be6071a46048f4a6dbf9de85a574e53",
+    "bytes": 32906,
+    "category": "code"
+  },
+  {
+    "source": "collect_couplejudge_reusable_assets_v1_1.py",
+    "destination": "Development\\Patches\\Downloads_Archive\\20261127_180330_8b09349e\\collect_couplejudge_reusable_assets_v1_1.py",
+    "sha256": "af12f48c76108ce0a5d80a96997558f317cf326d75b8ad616e54f84c8eb1adab",
+    "bytes": 919553,
+    "category": "code"
+  },
+  {
+    "source": "CoupleJudge_B4_3B2_MySQL_R1.zip",
+    "destination": "Development\\Review\\Downloads_Archive\\20261127_180330_8b09349e\\CoupleJudge_B4_3B2_MySQL_R1.zip",
+    "sha256": "102f22c17592df58438ace05ddbf6d5abf8e31a5f9a280c77279a12dc6fc5b65",
+    "bytes": 16760,
+    "category": "package (not executed or extracted)"
+  },
+  {
+    "source": "CoupleJudge_Reusable_Development_Assets_v1.0.md",
+    "destination": "Development\\Downloads_Archive\\Documents\\20261127_180330_8b09349e\\CoupleJudge_Reusable_Development_Assets_v1.0.md",
+    "sha256": "80241d54f018c1266cf30950d19d198baa58d2ed3e348f519b8cf5688562ebf4",
+    "bytes": 25602,
+    "category": "document"
+  },
+  {
+    "source": "RDC-STD-003_v1.0.md",
+    "destination": "Testing\\Runs\\Downloads_Archive\\20261127_180330_8b09349e\\RDC-STD-003_v1.0.md",
+    "sha256": "84b1d65e9081af316ae591d8fa71a6fe1b8a1c1309c0205500c1d09125840cb4",
+    "bytes": 4258,
+    "category": "evidence"
+  }
+]

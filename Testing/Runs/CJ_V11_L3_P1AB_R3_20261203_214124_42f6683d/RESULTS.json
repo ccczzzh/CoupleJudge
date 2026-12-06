@@ -1,0 +1,123 @@
+{
+  "run_id": "20261203_214124_42f6683d",
+  "version": "1.1-L3-P1AB-R3",
+  "python": "3.11.9",
+  "mode": "WINDOWS_GIT_SYNC_THEN_SYNTHETIC",
+  "reviewed_main": "db5c5ac32e074df200774023a270cb004824d6ed",
+  "registry": "1.64",
+  "lessons_learned": "3.41",
+  "standard": "1.9",
+  "reviewed_p0_report_sha256": "7675b77bfaa24f11c1bf5a9ebb525c7836b71f4efc4a3b306114922a62d1db36",
+  "r1_archive_sha256": "1f1f7ab3689e9e98508eef251bdf56be14e869c9d9134066c9dc78ac6e7bd3a3",
+  "r1_original_tests": 70,
+  "r2_added_tests": 18,
+  "status": "PASS_SCOPED_SYNTHETIC_REVIEW_REQUIRED",
+  "local_sync": "PASS_SCOPED",
+  "source_pins": {
+    "CJ_L3_P1AB_R1_FAILED_EVIDENCE.zip": {
+      "sha256": "1f1f7ab3689e9e98508eef251bdf56be14e869c9d9134066c9dc78ac6e7bd3a3",
+      "size": 37568
+    },
+    "CJ_L3_P1AB_R2_WINDOWS.zip": {
+      "sha256": "3b0bd1fe374d355c5ccd53a139552b32051a01f9368f6ddbbf7bcfe6843b0f05",
+      "size": 38153
+    },
+    "README.md": {
+      "sha256": "1802370bf19cc925f33dc78929b2fa504efe19a91e6ca5475cabc18c6ab09342",
+      "size": 1371
+    },
+    "run_p1ab.py": {
+      "sha256": "4bf9bcc18b6bae28de1b60fd031bc0b9621297845ef4eb0413924a5eb741ae8f",
+      "size": 10208
+    },
+    "sync_pr20.py": {
+      "sha256": "e524bb9ea5f95c539414e4c8a6537e4c8ad2afe490074cec5be380d9d086faac",
+      "size": 20089
+    },
+    "test_transport.py": {
+      "sha256": "c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e",
+      "size": 14365
+    },
+    "transport.py": {
+      "sha256": "2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46",
+      "size": 8986
+    },
+    "SOURCE_SHA256.txt": {
+      "sha256": "68a7bc6277fb3d1edb2c533d7fe3adb6bf99e8e5ab0296236c2cf586ddfa0efb",
+      "size": 588
+    }
+  },
+  "test_count": 88,
+  "passed": 88,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "unverified_gates": [
+    "SOURCE_FULL_CONFIG",
+    "DEPENDENCY_HELPER_FULL_CONFIG",
+    "FAILED_HELPER_FULL_CONFIG",
+    "HISTORICAL_ATTRIBUTE_MAPPING",
+    "NORMALIZED_PROJECTION_TRANSPORT",
+    "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+  ],
+  "historical_semantics_resolved": 0,
+  "runtime": "NOT_EXECUTED",
+  "historical_runner": "NOT_EXECUTED",
+  "baseline_approved": false,
+  "release": "V1_NO_GO",
+  "actual_cli_compatibility": "NOT_TESTED",
+  "BASELINE_PRECHECK": "PASS_SCOPED_LOCAL_OFFLINE_PINS",
+  "BASELINE_UPDATE": "PENDING_SYNC",
+  "LL_PRECHECK": "REVIEWED_3.41",
+  "LL_ERROR_RECORD": "NONE_REPORTED_BY_THIS_RUN",
+  "LL_RETEST": "PASS_SCOPED_NEW_SYNTHETIC_ONLY",
+  "sync_argv": [
+    "C:\\Users\\Cui\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "-I",
+    "-B",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_Docker_Collector_v1.1_L3_P1AB_R3\\sync_pr20.py"
+  ],
+  "sync_exit": 0,
+  "sync_stdout_sha256": "24201144383c5727f889d8ab86f66d70111b256afdeba2b4d121b0d14ba3bcd1",
+  "sync_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sync_report_sha256": "c39bd1f6473a141113d6d0db4a0621f84f82e2d26a5444280fbe29e8f588cd16",
+  "sync_run_id": "20261203_214124_dfb37134",
+  "sync_child_status": "PR20_LOCAL_SYNC_PASS_SCOPED",
+  "sync_child_error": null,
+  "sync_counts": {
+    "git": 44,
+    "governance": 10,
+    "old_sources": 11,
+    "prior_evidence": 5,
+    "failed_evidence": 3,
+    "r2_package_pins": 7,
+    "registry_contract": 19
+  },
+  "sync_helper_selftest_exit": 0,
+  "sync_helper_selftest_sha256": "299779d7536ec37081909d0af8f1e23ba93f8d7b775f03cb90a9e1362df913f8",
+  "sync_helper_selftest_passed": 20,
+  "expected_failures": 0,
+  "unexpected_successes": 0,
+  "test_log_sha256": "eedfb3cc1f03bb6851c428039e4b2501d3d9115b98cd46049ee4138ef1b517c6",
+  "transport_scope": {
+    "version": "1.1-L3-P1AB-R2",
+    "scope": "SYNTHETIC_TRANSPORT_AND_PARSER_ONLY",
+    "unverified_gates": [
+      "SOURCE_FULL_CONFIG",
+      "DEPENDENCY_HELPER_FULL_CONFIG",
+      "FAILED_HELPER_FULL_CONFIG",
+      "HISTORICAL_ATTRIBUTE_MAPPING",
+      "NORMALIZED_PROJECTION_TRANSPORT",
+      "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+    ],
+    "historical_semantics_resolved": 0,
+    "live_capture": "NOT_EXECUTED",
+    "execution_authorized": false,
+    "baseline_approved": false,
+    "release": "V1_NO_GO",
+    "full_resource_identity_comparison": "NOT_IMPLEMENTED_IN_AB",
+    "endpoint_and_full_configuration": "NOT_IMPLEMENTED_IN_AB",
+    "actual_cli_compatibility": "NOT_TESTED",
+    "max_json_depth": 16
+  }
+}

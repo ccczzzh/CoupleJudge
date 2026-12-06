@@ -1,0 +1,16 @@
+{
+  "status": "BUILT_STATIC_ONLY",
+  "source_sha256": "9b889ca3166dfa0a328068fe88b16a2b8478bedd2e56498248ee605c6f8b6025",
+  "source_size": 58369,
+  "test_sha256": "28641d4f6bf24033952cf21c5dea574e74b9edaf9f3ad2817ab68e1d6bf5c8dc",
+  "test_size": 20665,
+  "governance_pins": 10,
+  "prior_pass_archive_verified": true,
+  "unchanged_tool_functions": 19,
+  "unchanged_assets": {
+    "archives": 2,
+    "candidate": 38,
+    "builders": 3,
+    "excluded_evidence_members": 78
+  }
+}

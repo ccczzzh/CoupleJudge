@@ -1,0 +1,463 @@
+{
+  "ORIGIN_SCAN": {
+    "stage_frontend": {
+      "available": true,
+      "files_scanned": 32,
+      "files_skipped_limit": 0,
+      "matches": [],
+      "matches_truncated": false
+    },
+    "frozen_payload": {
+      "available": true,
+      "files_scanned": 44,
+      "files_skipped_limit": 0,
+      "matches": [
+        {
+          "file": "common.js",
+          "matches": [
+            {
+              "origin_sha256": "b7260ec4da6cfe8c4bf0142a63da0a4f1f68e5b8687799e06a941ef64d5da319",
+              "host_sha256": "768ec1eb28d910a1b93fc54a2c99ef4441b5e1fc6b4b2212d853080acd77328c",
+              "scheme": "https",
+              "port": 8444,
+              "exact_r2_origin": true,
+              "host_matches_r2": true
+            }
+          ]
+        }
+      ],
+      "matches_truncated": false
+    },
+    "device_import_dist": {
+      "available": true,
+      "files_scanned": 44,
+      "files_skipped_limit": 0,
+      "matches": [
+        {
+          "file": "common.js",
+          "matches": [
+            {
+              "origin_sha256": "b7260ec4da6cfe8c4bf0142a63da0a4f1f68e5b8687799e06a941ef64d5da319",
+              "host_sha256": "768ec1eb28d910a1b93fc54a2c99ef4441b5e1fc6b4b2212d853080acd77328c",
+              "scheme": "https",
+              "port": 8444,
+              "exact_r2_origin": true,
+              "host_matches_r2": true
+            }
+          ]
+        }
+      ],
+      "matches_truncated": false
+    }
+  },
+  "ORIGINAL_RUNNER_ORIGINS": [
+    {
+      "origin_sha256": "17a47fb54f099eaaed52b596cafe1a2dc2a20cd393e0244b49831a0e2b9c05bb",
+      "host_sha256": "17a47fb54f099eaaed52b596cafe1a2dc2a20cd393e0244b49831a0e2b9c05bb",
+      "scheme": null,
+      "port": null,
+      "exact_r2_origin": false,
+      "host_matches_r2": false
+    },
+    {
+      "origin_sha256": "6fb063bec8660171a745aaa37dd4e4168035aeb15832d3863688489ef5f1cb44",
+      "host_sha256": "6fb063bec8660171a745aaa37dd4e4168035aeb15832d3863688489ef5f1cb44",
+      "scheme": null,
+      "port": null,
+      "exact_r2_origin": false,
+      "host_matches_r2": false
+    }
+  ],
+  "AUTH_SOURCE_EXISTS": true,
+  "AUTH_SOURCE_SHA256": "eee34b859f851588a42b681146c80a4518bbb74ac92da6d44060486d90428d36",
+  "CASE_HASH_SOURCE_CONTRACT": {
+    "case_key_expressions": [
+      "hashlib.sha256(str(case_id).encode()).hexdigest()"
+    ],
+    "hash_helpers": [
+      {
+        "name": "digest",
+        "expression": "hashlib.sha256(json.dumps(sorted((json.dumps(row, default=str, ensure_ascii=True) for row in rows))).encode()).hexdigest()"
+      }
+    ],
+    "decision_select_projections": [
+      "case_id,title,created_by,invitation_status,status,invitation_responded_at,option_a,reason_a,option_b,reason_b"
+    ]
+  },
+  "INHERITED_REPORT": {
+    "STATUS": "PASS",
+    "FAILED_DB_CHECKS": [],
+    "DB_PROJECTION_STABLE": "PASS",
+    "E5C_DB_CORE_GATE": "PASS",
+    "ACCESS_PREFLIGHT_GATE": "PASS",
+    "EXIT_CODE": 0
+  },
+  "INHERITED_EXIT_CODE": 0,
+  "CASE_SCHEMA_DIAGNOSTIC": {
+    "status": "PASS",
+    "row_count": 2,
+    "expected_hash_count": 2,
+    "primary_key_columns": [
+      "case_id"
+    ],
+    "primary_key_status": "PASS",
+    "columns": [
+      {
+        "column": "case_id",
+        "types": [
+          "str"
+        ],
+        "lengths": [
+          32
+        ],
+        "uuid_parse_count": 2,
+        "full_set_matches": [
+          "lower_utf8",
+          "str_utf8",
+          "strip_utf8",
+          "uuid_hex"
+        ],
+        "nonzero_matches": {
+          "lower_utf8": 2,
+          "str_utf8": 2,
+          "strip_utf8": 2,
+          "uuid_hex": 2
+        }
+      },
+      {
+        "column": "decision_type",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "created_by",
+        "types": [
+          "str"
+        ],
+        "lengths": [
+          32
+        ],
+        "uuid_parse_count": 2,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "couple_id",
+        "types": [
+          "str"
+        ],
+        "lengths": [
+          32
+        ],
+        "uuid_parse_count": 2,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "title",
+        "types": [
+          "str"
+        ],
+        "lengths": [
+          3,
+          9
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "description",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "option_a",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "reason_a",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "option_b",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "reason_b",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "recommendation",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "recommendation_reason",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "final_decision",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "outcome_submitted",
+        "types": [
+          "int"
+        ],
+        "lengths": [
+          1
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "status",
+        "types": [
+          "str"
+        ],
+        "lengths": [
+          7
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "satisfaction_score",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "would_repeat",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "resolved",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "created_at",
+        "types": [
+          "datetime"
+        ],
+        "lengths": [
+          19
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "completed_at",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "final_choice",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "outcome_reported_by",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "outcome_revision",
+        "types": [
+          "int"
+        ],
+        "lengths": [
+          1
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "recommendation_rule_version",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "recommendation_strategy",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "recommendation_category",
+        "types": [
+          "NoneType"
+        ],
+        "lengths": [
+          4
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "invitation_status",
+        "types": [
+          "str"
+        ],
+        "lengths": [
+          8
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      },
+      {
+        "column": "invitation_responded_at",
+        "types": [
+          "datetime"
+        ],
+        "lengths": [
+          19
+        ],
+        "uuid_parse_count": 0,
+        "full_set_matches": [],
+        "nonzero_matches": {}
+      }
+    ]
+  },
+  "CASE_DIAGNOSTIC_STABLE": true,
+  "STATUS": "PASS",
+  "DIAGNOSTIC_ONLY": "YES",
+  "DEVICE_PREP_GATE": "NOT_FINALIZED",
+  "AUTHENTICATED_A_B_API_ACCESS": "NOT_TESTED",
+  "FORMAL_E5C_GATE_CREATED": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "EXIT_CODE": 0,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2E5C_ACCESS_DEVICE_PREP_R3_DIAG_20261127_212334_a2b2908d"
+}

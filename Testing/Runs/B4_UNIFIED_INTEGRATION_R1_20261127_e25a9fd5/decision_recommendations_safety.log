@@ -1,0 +1,28 @@
+test_basic_threat (test_decision_recommendations_safety.SafetyRegressionTests.test_basic_threat) ... ok
+test_coercion (test_decision_recommendations_safety.SafetyRegressionTests.test_coercion) ... ok
+test_denial_cannot_hide_other_field_threat (test_decision_recommendations_safety.SafetyRegressionTests.test_denial_cannot_hide_other_field_threat) ... ok
+test_denial_cannot_hide_violence (test_decision_recommendations_safety.SafetyRegressionTests.test_denial_cannot_hide_violence) ... ok
+test_double_negative_threat_is_not_ignored (test_decision_recommendations_safety.SafetyRegressionTests.test_double_negative_threat_is_not_ignored) ... ok
+test_fiction_cannot_hide_other_field_coercion (test_decision_recommendations_safety.SafetyRegressionTests.test_fiction_cannot_hide_other_field_coercion) ... ok
+test_fiction_cannot_hide_threat_in_same_clause (test_decision_recommendations_safety.SafetyRegressionTests.test_fiction_cannot_hide_threat_in_same_clause) ... ok
+test_fictional_threat (test_decision_recommendations_safety.SafetyRegressionTests.test_fictional_threat) ... ok
+test_generate_routing_safety_over_structured (test_decision_recommendations_safety.SafetyRegressionTests.test_generate_routing_safety_over_structured) ... ok
+test_identical_safe_options_still_shared (test_decision_recommendations_safety.SafetyRegressionTests.test_identical_safe_options_still_shared) ... ok
+test_identical_unsafe_options_still_safety (test_decision_recommendations_safety.SafetyRegressionTests.test_identical_unsafe_options_still_safety) ... ok
+test_keyword_weighted_path_respects_safety (test_decision_recommendations_safety.SafetyRegressionTests.test_keyword_weighted_path_respects_safety) ... ok
+test_missing_input_is_rejected (test_decision_recommendations_safety.SafetyRegressionTests.test_missing_input_is_rejected) ... ok
+test_negated_threat (test_decision_recommendations_safety.SafetyRegressionTests.test_negated_threat) ... ok
+test_normal_argument (test_decision_recommendations_safety.SafetyRegressionTests.test_normal_argument) ... ok
+test_normal_date (test_decision_recommendations_safety.SafetyRegressionTests.test_normal_date) ... ok
+test_normal_disagreement (test_decision_recommendations_safety.SafetyRegressionTests.test_normal_disagreement) ... ok
+test_physical_violence_risk (test_decision_recommendations_safety.SafetyRegressionTests.test_physical_violence_risk) ... ok
+test_threat_in_description (test_decision_recommendations_safety.SafetyRegressionTests.test_threat_in_description) ... ok
+test_threat_in_option_b (test_decision_recommendations_safety.SafetyRegressionTests.test_threat_in_option_b) ... ok
+test_threat_in_reason_a (test_decision_recommendations_safety.SafetyRegressionTests.test_threat_in_reason_a) ... ok
+test_threat_in_reason_b (test_decision_recommendations_safety.SafetyRegressionTests.test_threat_in_reason_b) ... ok
+test_threat_in_title (test_decision_recommendations_safety.SafetyRegressionTests.test_threat_in_title) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.004s
+
+OK

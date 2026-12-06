@@ -1,0 +1,101 @@
+TAP version 13
+# Subtest: positive condition notice is rendered in reminder card
+ok 1 - positive condition notice is rendered in reminder card
+  ---
+  duration_ms: 40.266
+  type: 'test'
+  ...
+# Subtest: conflict notice retains every sentence
+ok 2 - conflict notice retains every sentence
+  ---
+  duration_ms: 19.0234
+  type: 'test'
+  ...
+# Subtest: Quick Decision weighted legacy format and pre-random prose remain supported
+ok 3 - Quick Decision weighted legacy format and pre-random prose remain supported
+  ---
+  duration_ms: 24.5327
+  type: 'test'
+  ...
+# Subtest: saved side A determines selection
+ok 4 - saved side A determines selection
+  ---
+  duration_ms: 17.1034
+  type: 'test'
+  ...
+# Subtest: saved side B determines selection
+ok 5 - saved side B determines selection
+  ---
+  duration_ms: 13.2232
+  type: 'test'
+  ...
+# Subtest: both_feasible uses saved draw
+ok 6 - both_feasible uses saved draw
+  ---
+  duration_ms: 20.4577
+  type: 'test'
+  ...
+# Subtest: neither_feasible uses saved draw
+ok 7 - neither_feasible uses saved draw
+  ---
+  duration_ms: 10.9204
+  type: 'test'
+  ...
+# Subtest: feasibility strategy never overrides actual selection in either direction
+ok 8 - feasibility strategy never overrides actual selection in either direction
+  ---
+  duration_ms: 22.768
+  type: 'test'
+  ...
+# Subtest: identical options preserve shared choice and explicit saved side
+ok 9 - identical options preserve shared choice and explicit saved side
+  ---
+  duration_ms: 27.9508
+  type: 'test'
+  ...
+# Subtest: safety strategy cannot enter ordinary display even with random-looking text
+ok 10 - safety strategy cannot enter ordinary display even with random-looking text
+  ---
+  duration_ms: 9.7306
+  type: 'test'
+  ...
+# Subtest: mismatched body and prefix-only match preserve original recommendation
+ok 11 - mismatched body and prefix-only match preserve original recommendation
+  ---
+  duration_ms: 25.5652
+  type: 'test'
+  ...
+# Subtest: unknown multiline notices retain all information; unknown boundary falls back
+ok 12 - unknown multiline notices retain all information; unknown boundary falls back
+  ---
+  duration_ms: 19.3419
+  type: 'test'
+  ...
+# Subtest: saved results on all completed states refresh with GET only and never redraw
+ok 13 - saved results on all completed states refresh with GET only and never redraw
+  ---
+  duration_ms: 36.0153
+  type: 'test'
+  ...
+# Subtest: identity labels require verified couple and partner membership
+ok 14 - identity labels require verified couple and partner membership
+  ---
+  duration_ms: 40.434
+  type: 'test'
+  ...
+# Subtest: unknown strategy preserves raw recommendation
+ok 15 - unknown strategy preserves raw recommendation
+  ---
+  duration_ms: 12.1247
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 692.1681
+

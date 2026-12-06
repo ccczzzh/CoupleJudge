@@ -1,0 +1,2 @@
+C:\Users\Cui\AppData\Local\Programs\Python\Launcher\py.exe
+-3 -I -B "E:\Code\Unity Hub\Code\CoupleJudge\Testing\Scripts\CJ45\run_joint_r45.py" --owner-windows-joint

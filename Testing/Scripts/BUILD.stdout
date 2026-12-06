@@ -1,0 +1,22 @@
+PASS CJ_L3_P1F_R2_WINDOWS(1).zip hash
+PASS CJ_L3_P1F_R2_WINDOWS(1).zip CRC/member count
+PASS CJ_L3_P1F_R2_ISOLATED_EVIDENCE(1).zip hash
+PASS CJ_L3_P1F_R2_ISOLATED_EVIDENCE(1).zip CRC/member count
+PASS 38 shared originals
+PASS original build pin
+PASS original sync/runner pins
+PASS actual owner report hash
+PASS actual owner report scope
+PASS original build assertions retained
+PASS sync contract and canonical digest unchanged
+PASS unchanged E_R1_PACKAGE_PINS
+PASS unchanged D_PACKAGE_PINS
+PASS unchanged OLD_PACKAGE_PINS
+PASS unchanged R3_PACKAGE_PINS
+PASS unchanged C_PACKAGE_PINS
+PASS unchanged E_R2_PACKAGE_PINS
+PASS 360 test count and inherited groups unchanged
+PASS new source names distinct
+PASS exact package original+new
+BUILD_ADAPTATION_CHECKS 20 PASS
+NEW_SOURCES {"revalidate_build_r3.py": {"sha256": "b351c2d0f672718f153d3830f167fa2939bdbe199334bd223d807980392e3590", "size": 15859}, "run_joint_r3.py": {"sha256": "f9dde0fa84da50d370be2f8ffc5c5fa83ce45daf1f6bd71f9c113e971a5ce798", "size": 15204}, "sync_joint_r3.py": {"sha256": "5504a2176b7d5cd80a2419ae50844e30e23547b83de5f6528260fa95b11a9109", "size": 48191}}

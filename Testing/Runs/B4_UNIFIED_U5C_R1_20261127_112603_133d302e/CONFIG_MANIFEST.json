@@ -1,0 +1,14 @@
+{
+  "mode": "production",
+  "appid_format_verified": true,
+  "https_endpoint_verified": true,
+  "url_check": true,
+  "actual_values_redacted": true,
+  "project_config_sha256": "a3ee836f1ed5809465f0968d71bad848cee0f93d4d12cba7f26122971fafa7a7",
+  "production_env_sha256": "1adb45f0d4ffa9f4a342c03bae1a0ffb220a6e16e46484610d3c07664ea9e8d0",
+  "source_config_sha256": {
+    "project.config.json": "fc4a339ec0a4b6419718450cf9b3e11fad787366684fd08a314de6a794b6c579",
+    ".env.production": "1adb45f0d4ffa9f4a342c03bae1a0ffb220a6e16e46484610d3c07664ea9e8d0"
+  },
+  "private_config_copied": false
+}

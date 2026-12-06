@@ -1,0 +1,25 @@
+{
+  "STATUS": "PASS",
+  "SELF_TEST": {
+    "BTWN_B5_2D5A_https.py": true,
+    "Pasted text.txt": true,
+    "unrelated.txt": true,
+    "BTWN_credentials.json": true,
+    "B4_U13C_SOURCE_REVIEW.zip": true,
+    "image.png": true,
+    "BTWN_guide.md": true,
+    "BTWN_test.py.txt": true,
+    "verified_move": true,
+    "no_overwrite": true,
+    "changed_source": true
+  },
+  "SCANNED": 34,
+  "IDENTIFIED": 23,
+  "MOVED": 23,
+  "FAILED": 0,
+  "NOT_SELECTED": 11,
+  "GIT_MODIFIED": "NO_GIT_COMMANDS",
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\Downloads_Organizer_20261127_180330_8b09349e",
+  "D5A_MOVED_TO": [],
+  "ELAPSED_SECONDS": 9.99
+}

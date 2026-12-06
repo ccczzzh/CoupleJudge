@@ -1,0 +1,2272 @@
+[
+  {
+    "path": "backend/.env",
+    "bytes": 268,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "backend/instance/couplejudge_dev.sqlite3",
+    "bytes": 167936,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "backend/instance/backups/couplejudge_dev_before_alembic_20261014_184211_403922.sqlite3",
+    "bytes": 77824,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "backend/instance/backups/couplejudge_dev_before_step12_20261014_191632_364182.sqlite3",
+    "bytes": 86016,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "backend/instance/backups/couplejudge_dev_before_step13_20261014_194319_006396.sqlite3",
+    "bytes": 94208,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "backend/instance/backups/couplejudge_dev_before_step14_20261014_195805_422988.sqlite3",
+    "bytes": 94208,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "backend/instance/backups/couplejudge_dev_before_step15_20261014_201021_361101.sqlite3",
+    "bytes": 114688,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "backend/instance/backups/couplejudge_dev_before_step18_20261014_204301_555655.sqlite3",
+    "bytes": 126976,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "backend/instance/backups/couplejudge_dev_before_step22_8_20261014_225808_507624.sqlite3",
+    "bytes": 131072,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "backend/instance/backups/couplejudge_dev_before_step22_9_7_20261015_164013_872170.sqlite3",
+    "bytes": 131072,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "Development/Downloads_Archive/Documents/20261127_180330_8b09349e/CoupleJudge_Reusable_Development_Assets_v1.0.md",
+    "bytes": 25602,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_3c2b_cli_r1.py",
+    "bytes": 16345,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_4a_f02_r1.py",
+    "bytes": 77535,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_4b1_write_r1.py",
+    "bytes": 95598,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_4b2a_http_r1.py",
+    "bytes": 36685,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_4b2b_terminal_r1.py",
+    "bytes": 62509,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_5a_safe_send_r1.py",
+    "bytes": 32511,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_5b_main_r1.py",
+    "bytes": 31560,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_6a_private_get_r1.py",
+    "bytes": 80360,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_6b1_pending_r1.py",
+    "bytes": 50657,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_6b2_write_send_r1.py",
+    "bytes": 78629,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_6c1_account_invite_r1.py",
+    "bytes": 47315,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_6c2_unlink_r1.py",
+    "bytes": 47933,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_7_regression_r1.py",
+    "bytes": 30588,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_8a_supervisor_r1.py",
+    "bytes": 37818,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_8b_entry_r1.py",
+    "bytes": 38443,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_9a_network_r1.py",
+    "bytes": 27761,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_9b1_cache_r1.py",
+    "bytes": 33508,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_9b2_proxy_r1.py",
+    "bytes": 26443,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_9b3a_protocol_r1.py",
+    "bytes": 64314,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_9b3a_protocol_r2.py",
+    "bytes": 64315,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_9b3b_client_api_r1.py",
+    "bytes": 34592,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_9b4_page_privacy_r1.py",
+    "bytes": 270946,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_9b5_unlink_ui_r1.py",
+    "bytes": 75974,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_9b6a_resume_r2.py",
+    "bytes": 9268,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_9b6a_taro_build_r1.py",
+    "bytes": 11179,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_9b6b_wire_r1.py",
+    "bytes": 22706,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_9b6c_https_r1.py",
+    "bytes": 23654,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_regression_r02_20261127_150334_1037ed18.py",
+    "bytes": 11554,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u10a_r1_20261127_135440_6012dd87.py",
+    "bytes": 12118,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_prepare_20261127_153446_e7289efc.py",
+    "bytes": 15510,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r10_20261127_155608_1ec1ef91.py",
+    "bytes": 26263,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r10_prepare_20261127_155608_07ec34d5.py",
+    "bytes": 8098,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r11_20261127_155828_42d5dcff.py",
+    "bytes": 23451,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r11_prepare_20261127_155828_6b8b1700.py",
+    "bytes": 13881,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r2_20261127_153708_6a532a10.py",
+    "bytes": 16930,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r2_fix_20261127_153708_7ce036ff.py",
+    "bytes": 5234,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r2_prepare_20261127_153708_35d77da5.py",
+    "bytes": 16332,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r3_20261127_153902_590c93bb.py",
+    "bytes": 21582,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r3_prepare_20261127_153902_4608a5c6.py",
+    "bytes": 7761,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r4_20261127_154013_21a2337a.py",
+    "bytes": 23892,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r4_prepare_20261127_154013_dd348941.py",
+    "bytes": 5220,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r5_20261127_154150_8e88ea9d.py",
+    "bytes": 15356,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r6_20261127_154231_79e7ccd4.py",
+    "bytes": 15393,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r6_20261127_154403_f0ef7af3.py",
+    "bytes": 15393,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r7_20261127_154602_4308bf90.py",
+    "bytes": 17688,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r7_prepare_20261127_154602_168dd7c0.py",
+    "bytes": 6142,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r8_20261127_155152_d077863d.py",
+    "bytes": 17908,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r8_prepare_20261127_155152_cbdff10b.py",
+    "bytes": 8054,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r9_20261127_155322_49062f40.py",
+    "bytes": 22047,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r9_prepare_20261127_155322_6e1d821e.py",
+    "bytes": 8392,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12a_20261127_160206_fbd6e4e0.py",
+    "bytes": 8813,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12bc_20261127_160345_c231b376.py",
+    "bytes": 13671,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12de_20261127_160844_fbf92803.py",
+    "bytes": 20651,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12d_20261127_160510_2efd3c23.py",
+    "bytes": 13977,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12d_r2_20261127_160630_30ba34a5.py",
+    "bytes": 19310,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12d_r2_prepare_20261127_160630_b91e0f32.py",
+    "bytes": 7863,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12f_20261127_161043_c516372b.py",
+    "bytes": 12100,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12f_r2_20261127_161149_dc4dfef9.py",
+    "bytes": 11730,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u13b_20261127_161330_f2e37168.py",
+    "bytes": 8705,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u13c_20261127_161612_e54f1cf1.py",
+    "bytes": 7726,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u3_u5_r1_20261127_111327_373b1943.py",
+    "bytes": 14185,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u5c_r1_20261127_112602_dc141966.py",
+    "bytes": 16943,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u6b_r1_20261127_111900_86dd5b20.py",
+    "bytes": 10599,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u6b_r2_20261127_112042_80aeeffa.py",
+    "bytes": 10627,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u6c_r1_20261127_112152_8e5b0f6c.py",
+    "bytes": 13685,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u6d_r1_20261127_112416_e28cee7f.py",
+    "bytes": 20738,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7a_r1_20261127_115246_821686f5.py",
+    "bytes": 14278,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7b_r1_20261127_115528_15b83a0d.py",
+    "bytes": 21042,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7b_r2_20261127_115641_709027c7.py",
+    "bytes": 22002,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7b_r3_20261127_120316_3dba7411.py",
+    "bytes": 22812,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7b_r3_probe_20261127_120316_3dba7411.py",
+    "bytes": 2422,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7c_r1_20261127_120540_45eccb3e.py",
+    "bytes": 24963,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7c_r1_20261127_120659_54f577e0.py",
+    "bytes": 24963,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7c_r2_20261127_120926_722ddb7d.py",
+    "bytes": 27898,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7c_r2_20261127_131737_b92eb15c.py",
+    "bytes": 27898,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u8_r1_20261127_121059_b596286b.py",
+    "bytes": 12439,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9a_r1_20261127_121749_98dadc39.py",
+    "bytes": 20277,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b1_r1_20261127_122111_dcaefa13.py",
+    "bytes": 19238,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b2a_r1_20261127_122312_747dceaf.py",
+    "bytes": 24286,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b2a_r2_20261127_131809_322d6f65.py",
+    "bytes": 28976,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b2a_r2_prepare_20261127_131809_dda8a90d.py",
+    "bytes": 10186,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b2b_r1_20261127_131953_5a623f84.py",
+    "bytes": 17552,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b2b_r2_20261127_134031_3014760e.py",
+    "bytes": 23427,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b2b_r2_prepare_20261127_134031_e2ae1d89.py",
+    "bytes": 10874,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b3a_r1_20261127_134205_415d559a.py",
+    "bytes": 9233,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b3b_d1_20261127_134542_e957a00e.py",
+    "bytes": 16088,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b3b_r1_20261127_134335_0a234977.py",
+    "bytes": 24026,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b3b_r2_20261127_134734_92fd3e23.py",
+    "bytes": 26741,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b3b_r2_prepare_20261127_134734_eaceaf81.py",
+    "bytes": 25376,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b4_r1_20261127_135310_89f463d4.py",
+    "bytes": 24410,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_1A_20261127_163456_b8958aed.py",
+    "bytes": 14508,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_1A_D1_20261127_163803_ad4ab4e7.py",
+    "bytes": 5879,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_1A_R2_20261127_163640_2a5c3afa.py",
+    "bytes": 16257,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_1A_R3_20261127_163959_1d236cb7.py",
+    "bytes": 25624,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_1B_20261127_164256_9d70f434.py",
+    "bytes": 13624,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_1C_20261127_164758_69a09cc3.py",
+    "bytes": 8232,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2A_20261127_171750_aea3f093.py",
+    "bytes": 13653,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2B_20261127_173047_f0c27ccd.py",
+    "bytes": 27399,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2C_20261127_173356_02801c2e.py",
+    "bytes": 29246,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2D1_20261127_173711_ebc18a07.py",
+    "bytes": 12064,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2D2_20261127_173946_6da756a7.py",
+    "bytes": 22408,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2D3_20261127_174353_adf378bf.py",
+    "bytes": 26275,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2D4_20261127_174650_9a0edb81.py",
+    "bytes": 13653,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_U13_finalize_20261127_162400_0ab33d94.py",
+    "bytes": 30155,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/BTWN_U13_finalize_R2_20261127_162825_7ea1c72b.py",
+    "bytes": 32906,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/CoupleJudge_B4_3B1_SQLite_R1.zip",
+    "bytes": 6666,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Patches/CoupleJudge_B4_3B2_MySQL_R1.zip",
+    "bytes": 16760,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Patches/u10_bug001_d1_20261127_142535_c3f8c19c.py",
+    "bytes": 9727,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/u10_bug001_d2_20261127_142859_7e3fe6da.py",
+    "bytes": 11152,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/u10_bug001_d2_prepare_20261127_142859_6cc49443.py",
+    "bytes": 5827,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/u10_bug001_d3a_20261127_143259_1dd979cc.py",
+    "bytes": 11325,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/u10_bug001_d3a_prepare_20261127_143259_63c0e833.py",
+    "bytes": 3829,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/B4_3B1_Patch_20261125_211350_abd784cc/CoupleJudge_B4_3B1_SQLite_R1.zip",
+    "bytes": 6666,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Patches/B4_3B1_Patch_20261125_211350_abd784cc/Source/build.py",
+    "bytes": 3390,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/B4_3B1_Patch_20261125_211350_abd784cc/Source/migration.py",
+    "bytes": 11518,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/B4_3B1_Patch_20261125_211350_abd784cc/Source/test.py",
+    "bytes": 4899,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/CoupleJudge_B4_3B2_MySQL_R1.zip",
+    "bytes": 16760,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/0001_initial_initial_six_table_schema.py",
+    "bytes": 8136,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/0002_outcomes_add_final_choice_and_reporter.py",
+    "bytes": 1276,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/0008_wechat_auth_sessions.py",
+    "bytes": 1249,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/baseline.json",
+    "bytes": 6498,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/build.py",
+    "bytes": 3487,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/changes.json",
+    "bytes": 398,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/migration_mysql.py",
+    "bytes": 11329,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/run_mysql.py",
+    "bytes": 13174,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/b4_3c1_revision_test.py",
+    "bytes": 12358,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/b4_3c2a_backup_restore.py",
+    "bytes": 14538,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/b4_9b6c_https_r1.py",
+    "bytes": 23654,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1A_D1.py",
+    "bytes": 5879,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1A_prepare.py",
+    "bytes": 14508,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1A_prepare_R2.py",
+    "bytes": 16257,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1A_prepare_R3.py",
+    "bytes": 25624,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1B_preflight.py",
+    "bytes": 13624,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1C_baseline.py",
+    "bytes": 8232,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2A_diagnose.py",
+    "bytes": 13653,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2B_identity.py",
+    "bytes": 27399,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2C_unbound.py",
+    "bytes": 29246,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2D1_prepare.py",
+    "bytes": 12064,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2D2_runtime.py",
+    "bytes": 22408,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2D3_protocol.py",
+    "bytes": 26275,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2D4_build.py",
+    "bytes": 13653,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_Downloads_Organizer.py",
+    "bytes": 10532,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_U13_finalize.py",
+    "bytes": 30155,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_U13_finalize_R2.py",
+    "bytes": 32906,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/collect_couplejudge_reusable_assets_v1_1.py",
+    "bytes": 919553,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127.zip",
+    "bytes": 66622,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/source_manifest.json",
+    "bytes": 5676,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/babel.config.js",
+    "bytes": 392,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/package.json",
+    "bytes": 2111,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/tsconfig.json",
+    "bytes": 712,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/config/dev.ts",
+    "bytes": 184,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/config/index.ts",
+    "bytes": 2668,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/config/prod.ts",
+    "bytes": 1252,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/app.config.ts",
+    "bytes": 1571,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/app.scss",
+    "bytes": 0,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/app.ts",
+    "bytes": 7924,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/couple-link/index.scss",
+    "bytes": 2289,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/couple-link/index.tsx",
+    "bytes": 7130,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/decision-invite/index.scss",
+    "bytes": 2041,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/decision-invite/index.tsx",
+    "bytes": 2356,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/decision-outcome/index.tsx",
+    "bytes": 43378,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/decision-recommendation/index.tsx",
+    "bytes": 17952,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/decisions/index.scss",
+    "bytes": 2023,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/decisions/index.tsx",
+    "bytes": 25857,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/index/index.config.ts",
+    "bytes": 72,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/index/index.scss",
+    "bytes": 3251,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/index/index.tsx",
+    "bytes": 7674,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/love-bank/index.tsx",
+    "bytes": 10952,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/my-proposal/index.scss",
+    "bytes": 2712,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/my-proposal/index.tsx",
+    "bytes": 28540,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/profile/index.tsx",
+    "bytes": 11517,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/services/api-client.ts",
+    "bytes": 3154,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/services/api-config.ts",
+    "bytes": 227,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/services/auth-session.ts",
+    "bytes": 1401,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/services/couple-api.ts",
+    "bytes": 1046,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/services/decision-api.ts",
+    "bytes": 11701,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/services/wechat-login.ts",
+    "bytes": 1560,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/types/global.d.ts",
+    "bytes": 970,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/BUILD_SHA256.json",
+    "bytes": 11641,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/CANDIDATE_BASELINE_REVIEW.md",
+    "bytes": 2603,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/CONFIG_DIFF.json",
+    "bytes": 5401,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/CONFIG_DRIFT_REVIEW.md",
+    "bytes": 2505,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/INTEGRATION_GATE.json",
+    "bytes": 741,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/SOURCE_SHA256.json",
+    "bytes": 29935,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/candidate_current_source_sha256.json",
+    "bytes": 4994,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/index_tsx_1.diff",
+    "bytes": 7176,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/index_ts_3.diff",
+    "bytes": 854,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/INTEGRATION_REVIEW.md",
+    "bytes": 6834,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/review.json",
+    "bytes": 2131,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/B4_UNIFIED_U13C_20261127_161612_3e1ecd35/B4_U13C_SOURCE_REVIEW.zip",
+    "bytes": 87824,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_G01_B6B_Endpoint_Permission_Review_20261121.md",
+    "bytes": 8647,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_V5_3F2_Sources_3ea4f0058f9e.zip",
+    "bytes": 17965,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_V5_Source_Review.zip",
+    "bytes": 6825,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_V5_Source_Review/g01_asgi_couple_me_send_guard_stage_v2.py",
+    "bytes": 9061,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_V5_Source_Review/g01_asgi_couple_me_send_guard_stage_v3.py",
+    "bytes": 3190,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_V5_Source_Review/g01_asgi_couple_me_send_guard_stage_v4.py",
+    "bytes": 3196,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_V5_Source_Review/g01_mysql_read_scope_v1.py",
+    "bytes": 4112,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Downloads_Archive/20261127_180330_8b09349e/CoupleJudge_B4_3B2_MySQL_R1.zip",
+    "bytes": 16760,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/b4_page_comparison.diff",
+    "bytes": 7209,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/CJ-STD-001.md",
+    "bytes": 6829,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/RDC-STD-001.md",
+    "bytes": 4314,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/RDC-STD-002.md",
+    "bytes": 4944,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/RDC_ARCHIVE_REGISTRY.md",
+    "bytes": 1821,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/remote_docs_diff.txt",
+    "bytes": 976,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338.zip",
+    "bytes": 208236,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338_d5e15744.zip",
+    "bytes": 208236,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055.zip",
+    "bytes": 22256,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/deployment_inventory.txt",
+    "bytes": 434,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/manifest_sha256.txt",
+    "bytes": 5645,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/requirements.txt",
+    "bytes": 157,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/database.py",
+    "bytes": 1330,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/dependencies.py",
+    "bytes": 2083,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/main.py",
+    "bytes": 1484,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/auth.py",
+    "bytes": 2695,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/couples.py",
+    "bytes": 2773,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/decisions.py",
+    "bytes": 7111,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/decision_constraints.py",
+    "bytes": 2725,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/decision_invitations.py",
+    "bytes": 3127,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/love_bank.py",
+    "bytes": 2040,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/outcomes.py",
+    "bytes": 3021,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/outcome_reviews.py",
+    "bytes": 2525,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/outcome_revisions.py",
+    "bytes": 1215,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/recommendations.py",
+    "bytes": 3459,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/__init__.py",
+    "bytes": 0,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/auth_session.py",
+    "bytes": 1081,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/base.py",
+    "bytes": 899,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/compromise_record.py",
+    "bytes": 1199,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/couple.py",
+    "bytes": 1398,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/couple_invite.py",
+    "bytes": 1390,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/decision.py",
+    "bytes": 4004,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/decision_constraints.py",
+    "bytes": 1821,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/notification.py",
+    "bytes": 902,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/outcome_review.py",
+    "bytes": 1632,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/outcome_review_archive.py",
+    "bytes": 1107,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/outcome_revision.py",
+    "bytes": 1518,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/user.py",
+    "bytes": 2067,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/__init__.py",
+    "bytes": 804,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/auth.py",
+    "bytes": 401,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/couples.py",
+    "bytes": 613,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/decisions.py",
+    "bytes": 1230,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/decision_constraints.py",
+    "bytes": 2083,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/love_bank.py",
+    "bytes": 1552,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/outcomes.py",
+    "bytes": 1576,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/outcome_reviews.py",
+    "bytes": 1364,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/outcome_revisions.py",
+    "bytes": 1110,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/recommendations.py",
+    "bytes": 602,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/__init__.py",
+    "bytes": 0,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/couple_linking.py",
+    "bytes": 7534,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/decision_constraints.py",
+    "bytes": 2366,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/decision_outcomes.py",
+    "bytes": 3743,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/decision_proposals.py",
+    "bytes": 2613,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/decision_recommendations.py",
+    "bytes": 16563,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/decision_recommendations_v2.py",
+    "bytes": 7075,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/keyword_weighted_random.py",
+    "bytes": 9378,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/love_bank.py",
+    "bytes": 7659,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/outcome_reviews.py",
+    "bytes": 7871,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/outcome_revisions.py",
+    "bytes": 4813,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/wechat_auth.py",
+    "bytes": 1693,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/__init__.py",
+    "bytes": 0,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0001_initial_initial_six_table_schema.py",
+    "bytes": 7617,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0002_outcomes_add_final_choice_and_reporter.py",
+    "bytes": 1219,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0003_outcome_reviews_per_partner.py",
+    "bytes": 1780,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0004_outcome_revisions_and_review_archives.py",
+    "bytes": 2917,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0005_love_bank_verified_support.py",
+    "bytes": 1161,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0006_decision_constraints_v2.py",
+    "bytes": 2304,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0007_decision_invitations.py",
+    "bytes": 825,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0008_wechat_auth_sessions.py",
+    "bytes": 1187,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/manifest_sha256.txt",
+    "bytes": 8205,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/requirements.txt",
+    "bytes": 163,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/database.py",
+    "bytes": 1582,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/dependencies.py",
+    "bytes": 2156,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/main.py",
+    "bytes": 1996,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/auth.py",
+    "bytes": 2761,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/couples.py",
+    "bytes": 4148,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/decisions.py",
+    "bytes": 9499,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/decision_constraints.py",
+    "bytes": 3375,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/decision_invitations.py",
+    "bytes": 3991,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/g01_unlink_actions_draft.py",
+    "bytes": 7710,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/g01_unlink_draft.py",
+    "bytes": 6121,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/love_bank.py",
+    "bytes": 2093,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/outcomes.py",
+    "bytes": 3631,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/outcome_reviews.py",
+    "bytes": 2959,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/outcome_revisions.py",
+    "bytes": 1471,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/recommendations.py",
+    "bytes": 4161,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/__init__.py",
+    "bytes": 0,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/auth_session.py",
+    "bytes": 1106,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/base.py",
+    "bytes": 899,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/compromise_record.py",
+    "bytes": 1252,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/couple.py",
+    "bytes": 2391,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/couple_invite.py",
+    "bytes": 1420,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/couple_lifecycle_event.py",
+    "bytes": 1587,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/couple_operation_idempotency.py",
+    "bytes": 1899,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/couple_unlink_request.py",
+    "bytes": 2666,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/current_couple_membership.py",
+    "bytes": 1259,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/decision.py",
+    "bytes": 4163,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/decision_constraints.py",
+    "bytes": 1851,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/notification.py",
+    "bytes": 954,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/outcome_review.py",
+    "bytes": 1667,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/outcome_review_archive.py",
+    "bytes": 1131,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/outcome_revision.py",
+    "bytes": 1548,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/user.py",
+    "bytes": 2139,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/__init__.py",
+    "bytes": 1285,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/auth.py",
+    "bytes": 416,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/couples.py",
+    "bytes": 638,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/couple_unlink.py",
+    "bytes": 1838,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/decisions.py",
+    "bytes": 1390,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/decision_constraints.py",
+    "bytes": 2283,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/love_bank.py",
+    "bytes": 1597,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/outcomes.py",
+    "bytes": 1621,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/outcome_reviews.py",
+    "bytes": 1364,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/outcome_revisions.py",
+    "bytes": 1137,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/recommendations.py",
+    "bytes": 627,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/__init__.py",
+    "bytes": 0,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/couple_access.py",
+    "bytes": 10541,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/couple_business_write.py",
+    "bytes": 2789,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/couple_linking.py",
+    "bytes": 11113,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/couple_unlink.py",
+    "bytes": 19336,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/decision_constraints.py",
+    "bytes": 2624,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/decision_outcomes.py",
+    "bytes": 3911,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/decision_proposals.py",
+    "bytes": 2680,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/decision_recommendations.py",
+    "bytes": 17091,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/decision_recommendations_v2.py",
+    "bytes": 7222,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/decision_visibility.py",
+    "bytes": 1088,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_asgi_couple_me_send_guard_stage_v1.py",
+    "bytes": 8837,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_asgi_couple_me_send_guard_stage_v2.py",
+    "bytes": 9061,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_asgi_couple_me_send_guard_stage_v3.py",
+    "bytes": 3190,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_asgi_couple_me_send_guard_stage_v4.py",
+    "bytes": 3196,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_mysql_f02_stage_v1.py",
+    "bytes": 6111,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_mysql_lock.py",
+    "bytes": 11894,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_mysql_lock_v2.py",
+    "bytes": 12874,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_mysql_read_scope_v1.py",
+    "bytes": 4112,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_mysql_terminal_replay_stage_v1.py",
+    "bytes": 8928,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_mysql_unlink_scope_stage_v1.py",
+    "bytes": 4128,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_recent_auth.py",
+    "bytes": 8679,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_unified_first_retry_stage_v1.py",
+    "bytes": 6225,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/keyword_weighted_random.py",
+    "bytes": 9592,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/love_bank.py",
+    "bytes": 8039,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/outcome_reviews.py",
+    "bytes": 8554,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/outcome_revisions.py",
+    "bytes": 4896,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/wechat_auth.py",
+    "bytes": 1731,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/__init__.py",
+    "bytes": 0,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0001_initial_initial_six_table_schema.py",
+    "bytes": 7747,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0002_outcomes_add_final_choice_and_reporter.py",
+    "bytes": 1251,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0003_outcome_reviews_per_partner.py",
+    "bytes": 1817,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0004_outcome_revisions_and_review_archives.py",
+    "bytes": 2976,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0005_love_bank_verified_support.py",
+    "bytes": 1191,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0006_decision_constraints_v2.py",
+    "bytes": 2347,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0007_decision_invitations.py",
+    "bytes": 850,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0008_wechat_auth_sessions.py",
+    "bytes": 1219,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0009_g01_unlink_lifecycle.py",
+    "bytes": 11709,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Production/app/database.py",
+    "bytes": 1330,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Production/app/dependencies.py",
+    "bytes": 2083,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Production/app/main.py",
+    "bytes": 1484,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Production/app/api/couples.py",
+    "bytes": 2773,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Production/app/models/auth_session.py",
+    "bytes": 1081,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/database.py",
+    "bytes": 1582,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/dependencies.py",
+    "bytes": 2156,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/main.py",
+    "bytes": 1996,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/api/couples.py",
+    "bytes": 4148,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/models/auth_session.py",
+    "bytes": 1106,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/services/couple_access.py",
+    "bytes": 10541,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/services/couple_unlink.py",
+    "bytes": 19336,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/services/g01_asgi_couple_me_send_guard_stage_v4.py",
+    "bytes": 3196,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/services/g01_mysql_read_scope_v1.py",
+    "bytes": 4112,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/services/g01_mysql_unlink_scope_stage_v1.py",
+    "bytes": 4128,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Tools/BTWN_Downloads_Organizer_20261127_180330_368e08cd.py",
+    "bytes": 10532,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Development/Tools/BTWN_Main_Sync_Review_20261127_180722_e6fa83f0.py",
+    "bytes": 13118,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "docs/btwn-session-build-QJQtfW/.env.production.local",
+    "bytes": 46,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "docs/local-private/.gitignore",
+    "bytes": 2,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "docs/local-private/originals/docs/handovers/CoupleJudge_BTWN_DEV_HANDOVER_2026-10-31_CODEX_LATEST.md",
+    "bytes": 15359,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "docs/local-private/originals/docs/handovers/CoupleJudge_BTWN_DEV_HANDOVER_2026-11-01_16-33_STEP_6_80_62_RUNTIME_PROGRESS.md",
+    "bytes": 13690,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "docs/local-private/originals/docs/handovers/CoupleJudge_BTWN_DEV_HANDOVER_2026-11-02_SESSION_END.md",
+    "bytes": 12096,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "docs/local-private/originals/docs/handovers/CoupleJudge_BTWN_DEV_HANDOVER_2026-11-02_STEP_6_80_62_RUNTIME_PAUSED.md",
+    "bytes": 17233,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "docs/local-private/originals/docs/handovers/CoupleJudge_DEV_HANDOFF_20261030.md",
+    "bytes": 8853,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "docs/local-private/originals/docs/testing/reports/BTWN_Step_6_80_62_Build_Result_2026-10-31.md",
+    "bytes": 1916,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Documentation/Archive/Downloads_20261125_205834_613249/archive_summary.txt",
+    "bytes": 365,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Documentation/Archive/Downloads_20261125_205834_613249/cleanup_plan_20261125_210105.csv",
+    "bytes": 2661041,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Documentation/Archive/Downloads_20261125_205834_613249/cleanup_plan_20261125_210257.csv",
+    "bytes": 2661041,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Documentation/Archive/Downloads_20261125_205834_613249/cleanup_result_20261125_210257.csv",
+    "bytes": 2654697,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Documentation/Archive/Downloads_20261125_205834_613249/downloads_archive_manifest.csv",
+    "bytes": 7451,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Documentation/Archive/Recovered_20261125_205649_da33ba/archive_manifest.csv",
+    "bytes": 2714233,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Documentation/Archive/Recovered_20261125_205649_da33ba/archive_summary.txt",
+    "bytes": 389,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Documentation/Downloads_20261125_205834_613249/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md",
+    "bytes": 9629,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Documentation/Downloads_20261125_205834_613249/BTWN_G01_B6B2d_UI_Acceptance_Checklist_20261121.md",
+    "bytes": 5542,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Documentation/Downloads_20261125_205834_613249/BTWN_G01_B6B2_Paused_History_UI_Integration_Plan_20261121.md",
+    "bytes": 7069,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "frontend/.env.development",
+    "bytes": 231,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "frontend/.env.production",
+    "bytes": 50,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "frontend/.env.test",
+    "bytes": 50,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "frontend/.husky/_/.gitignore",
+    "bytes": 1,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/applypatch-msg",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/commit-msg",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/h",
+    "bytes": 551,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/husky.sh",
+    "bytes": 160,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/post-applypatch",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/post-checkout",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/post-commit",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/post-merge",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/post-rewrite",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/pre-applypatch",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/pre-auto-gc",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/pre-commit",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/pre-merge-commit",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/pre-push",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/pre-rebase",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.husky/_/prepare-commit-msg",
+    "bytes": 39,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "frontend/.swc/plugins/v7_windows_x86_64_0.104.8/c61fdc7c709d37b5354aa790e545183ff08a7570382ad605e52a79adc3a18d4f",
+    "bytes": 2674512,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/audit_summary.json",
+    "bytes": 2300,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/build_sha256.json",
+    "bytes": 12861,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/device_build_provenance.json",
+    "bytes": 1250,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/reuse_comparison.json",
+    "bytes": 2963,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/sensitive_scan.json",
+    "bytes": 571,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/source_sha256.json",
+    "bytes": 12428,
+    "category": "OTHER_REVIEW"
+  },
+  {
+    "path": "Testing/Evidence/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B3_R2_Diagnostics/full_report.txt",
+    "bytes": 1780,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Testing/Evidence/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B3_R2_Diagnostics/probe_3f4b3_r3_diagnostic.py",
+    "bytes": 42011,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Evidence/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B3_R2_Diagnostics/probe_3f4b3_real_send_unlink.py",
+    "bytes": 41184,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Reports/POST_DEVICE_REVIEW_20261127_R1_af2cd450/DEVICE_ACCEPTANCE.md",
+    "bytes": 1682,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Testing/Reports/POST_DEVICE_REVIEW_20261127_R1_af2cd450/PRECOMMIT_REVIEW.md",
+    "bytes": 9630,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Testing/Reports/POST_DEVICE_REVIEW_20261127_R1_af2cd450/TYPECHECK_FOLLOWUP.md",
+    "bytes": 617,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Testing/Runs/b4_3c1_revision_test.py",
+    "bytes": 12358,
+    "category": "RUNTIME_EVIDENCE_LOCAL_ONLY"
+  },
+  {
+    "path": "Testing/Runs/b4_3c2a_backup_restore.py",
+    "bytes": 14538,
+    "category": "RUNTIME_EVIDENCE_LOCAL_ONLY"
+  },
+  {
+    "path": "Testing/Runs/Downloads_Archive/20261127_180330_8b09349e/RDC-STD-003_v1.0.md",
+    "bytes": 4258,
+    "category": "DOCUMENT_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/b4_3c2a_backup_restore_r2.py",
+    "bytes": 16968,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/b4_3c2a_backup_restore_r3.py",
+    "bytes": 21614,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3F2_V5_隔离原型一键脚本.ps1",
+    "bytes": 12584,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3E5B_V4_Noncooperative_MySQL.ps1",
+    "bytes": 22548,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_R2_414f02e8.ps1",
+    "bytes": 31863,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_R2_原子握手修正版.ps1",
+    "bytes": 32501,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_R3_已有证据只读复核.ps1",
+    "bytes": 6619,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_R3_独立验证退出码修正版.ps1",
+    "bytes": 34910,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_真实MySQL故障恢复一键测试.ps1",
+    "bytes": 30206,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4A_R2_一行修正版.ps1",
+    "bytes": 21272,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4A_R2_语法预检修正版.ps1",
+    "bytes": 21727,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4A_R3_Windows进程握手修正版.ps1",
+    "bytes": 24168,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4A_隔离进程一键验证.ps1",
+    "bytes": 21301,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4B1_真实ASGI独立Worker一键测试.ps1",
+    "bytes": 17696,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4B2_真实MySQL与Bearer一键测试.ps1",
+    "bytes": 27331,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4B3_R2_多帧ASGI发送校验修正版.ps1",
+    "bytes": 30934,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4B3_真实ASGI发送与安全解绑竞争一键测试.ps1",
+    "bytes": 29908,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/probe_3f4b3_r3_diagnostic.py",
+    "bytes": 42011,
+    "category": "CODE_REVIEW"
+  },
+  {
+    "path": "tests/build-artifacts/btwn-session-build-fault-18766-20261106/.env.production.local",
+    "bytes": 46,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "tests/build-artifacts/btwn-session-build-fault-trace-18766-20261106/.env.production.local",
+    "bytes": 46,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "tests/build-artifacts/btwn-session-build-fault-trace-18767-20261106/.env.production.local",
+    "bytes": 46,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  },
+  {
+    "path": "tests/build-artifacts/btwn-session-build-QJQtfW/.env.production.local",
+    "bytes": 46,
+    "category": "SENSITIVE_LOCAL_ONLY"
+  }
+]

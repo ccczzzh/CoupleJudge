@@ -1,0 +1,12 @@
+{
+  "tests": 30,
+  "passed": 30,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "overall": "PASS_SCOPED_SYNTHETIC",
+  "docker_commands_executed": "NO",
+  "live_capture": "NOT_IMPLEMENTED",
+  "historical_config_hash_match": "NOT_TESTED",
+  "baseline_approved": "NO"
+}

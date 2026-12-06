@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "E:\Code\Unity Hub\Code\CoupleJudge\Development\Patches\b4_unified_u7b_r1_20261127_115528_15b83a0d.py", line 668, in <module>
+    import pymysql
+ModuleNotFoundError: No module named 'pymysql'

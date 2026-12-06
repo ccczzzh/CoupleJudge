@@ -1,0 +1,40 @@
+✔ real lease rejects delayed recommendation continuation after hide (127.1883ms)
+✔ real lease rejects delayed recommendation continuation after unmount (37.4399ms)
+✔ real lease rejects delayed recommendation continuation after logout (19.1665ms)
+✔ real lease rejects delayed recommendation continuation after account-switch (20.7391ms)
+✔ real lease rejects delayed recommendation continuation after unlink (23.1814ms)
+✔ development: missing or empty API configuration rejects build (5.6143ms)
+✔ development: configured API reference executes without process after DefinePlugin (1602.5847ms)
+✔ production: missing or empty API configuration rejects build (2.3079ms)
+✔ production: configured API reference executes without process after DefinePlugin (407.7253ms)
+✔ positive condition notice is rendered in reminder card (73.7181ms)
+✔ conflict notice retains every sentence (40.0265ms)
+✔ Quick Decision weighted legacy format and pre-random prose remain supported (65.3421ms)
+✔ saved side A determines selection (38.0268ms)
+✔ saved side B determines selection (28.1504ms)
+✔ both_feasible uses saved draw (24.1577ms)
+✔ neither_feasible uses saved draw (25.2533ms)
+✔ feasibility strategy never overrides actual selection in either direction (58.0351ms)
+✔ identical options preserve shared choice and explicit saved side (62.7105ms)
+✔ safety strategy cannot enter ordinary display even with random-looking text (25.8212ms)
+✔ mismatched body and prefix-only match preserve original recommendation (51.0942ms)
+✔ unknown multiline notices retain all information; unknown boundary falls back (52.5862ms)
+✔ saved results on all completed states refresh with GET only and never redraw (276.8697ms)
+✔ identity labels require verified couple and partner membership (85.9315ms)
+✔ unknown strategy preserves raw recommendation (23.58ms)
+CONFIRMATION_JSON: PASS
+DISPUTE_JSON: PASS
+FEEDBACK_JSON: PASS
+INVALID_VERSIONS_REJECTED: PASS
+FOUR_PAGE_CALL_SITES: PASS
+ACTUAL_NETWORK_REQUESTS: 0
+STATUS: PASS - PERMANENT FRONTEND CONTRACT
+✔ Development\Stage\B4_UNIFIED_INTEGRATION_R1_20261127_e25a9fd5\frontend\tests\test_step28d_version_contract.cjs (457.3604ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2453.1538

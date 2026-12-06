@@ -1,0 +1,1174 @@
+{
+  "registry": {
+    "version": "1.46",
+    "records": {
+      "net0": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "0000000000000000000000000000000000000000000000000000000000000000",
+        "object": "net0"
+      },
+      "net1": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "1111111111111111111111111111111111111111111111111111111111111111",
+        "object": "net1"
+      },
+      "net2": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "2222222222222222222222222222222222222222222222222222222222222222",
+        "object": "net2"
+      },
+      "net3": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "3333333333333333333333333333333333333333333333333333333333333333",
+        "object": "net3"
+      },
+      "net4": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "4444444444444444444444444444444444444444444444444444444444444444",
+        "object": "net4"
+      },
+      "net5": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "5555555555555555555555555555555555555555555555555555555555555555",
+        "object": "net5"
+      },
+      "net6": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "6666666666666666666666666666666666666666666666666666666666666666",
+        "object": "net6"
+      },
+      "net7": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "7777777777777777777777777777777777777777777777777777777777777777",
+        "object": "net7"
+      },
+      "net8": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "8888888888888888888888888888888888888888888888888888888888888888",
+        "object": "net8"
+      },
+      "old": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "object": "bridge"
+      },
+      "new": {
+        "type": "NETWORK_ID",
+        "status": "OBSERVED_UNAPPROVED",
+        "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "object": "bridge"
+      },
+      "MYSQL_IMAGE": {
+        "type": "IMAGE_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "sha256:0000000000000000000000000000000000000000000000000000000000000064"
+      },
+      "image0": {
+        "type": "IMAGE_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "sha256:0000000000000000000000000000000000000000000000000000000000000065"
+      },
+      "image1": {
+        "type": "IMAGE_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "sha256:0000000000000000000000000000000000000000000000000000000000000066"
+      },
+      "image2": {
+        "type": "IMAGE_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "sha256:0000000000000000000000000000000000000000000000000000000000000067"
+      },
+      "image3": {
+        "type": "IMAGE_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "sha256:0000000000000000000000000000000000000000000000000000000000000068"
+      },
+      "R1_SOURCE_VOLUME": {
+        "type": "VOLUME_NAME",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "synthetic-volume"
+      },
+      "R1_DATA_DIRECTORY": {
+        "type": "CONTAINER_PATH",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "/var/lib/mysql"
+      },
+      "R1_SOURCE_CONTAINER": {
+        "type": "CONTAINER_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "00000000000000000000000000000000000000000000000000000000000003e8",
+        "latest_observation": {
+          "state": "exited",
+          "exit_code": 0,
+          "oom_killed": false,
+          "started_at": "2026-01-01T00:00:00Z",
+          "finished_at": "2026-01-01T00:01:00Z"
+        }
+      },
+      "R1_FAILED_FIXTURE_CONTAINER": {
+        "type": "CONTAINER_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "00000000000000000000000000000000000000000000000000000000000003e9",
+        "latest_observation": {
+          "state": "exited",
+          "exit_code": 20,
+          "oom_killed": false,
+          "started_at": "2026-01-01T00:00:00Z",
+          "finished_at": "2026-01-01T00:01:00Z"
+        }
+      },
+      "R1_D4_DEPENDENCY_HELPER": {
+        "type": "CONTAINER_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "00000000000000000000000000000000000000000000000000000000000003ea",
+        "latest_observation": {
+          "state": "exited",
+          "exit_code": 0,
+          "oom_killed": false,
+          "started_at": "2026-01-01T00:00:00Z",
+          "finished_at": "2026-01-01T00:01:00Z"
+        }
+      }
+    },
+    "network_baseline": {
+      "status": "BLOCKED_PENDING_HISTORICAL_CONFIG_REVIEW",
+      "active_keys": [
+        "old",
+        "net0",
+        "net1",
+        "net2",
+        "net3",
+        "net4",
+        "net5",
+        "net6",
+        "net7",
+        "net8"
+      ],
+      "precheck_20261201": {
+        "d1": {
+          "removed_key": "old",
+          "observed_added_key": "new",
+          "approved": false
+        }
+      }
+    },
+    "diagnostic_image_inventory": {
+      "keys": [
+        "MYSQL_IMAGE",
+        "image0",
+        "image1",
+        "image2",
+        "image3"
+      ]
+    }
+  },
+  "reference": {
+    "00000000000000000000000000000000000000000000000000000000000003e8": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000064",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003e9": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000064",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 20,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003ea": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000064",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003eb": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000067",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003ec": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000068",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003ed": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000064",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003ee": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000065",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003ef": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000066",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003f0": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000067",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003f1": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000068",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003f2": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000064",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003f3": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000065",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003f4": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000066",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003f5": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000067",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003f6": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000068",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003f7": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000064",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    },
+    "00000000000000000000000000000000000000000000000000000000000003f8": {
+      "Image": "sha256:0000000000000000000000000000000000000000000000000000000000000065",
+      "State": {
+        "Status": "exited",
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-01-01T00:00:00Z",
+        "FinishedAt": "2026-01-01T00:01:00Z"
+      }
+    }
+  },
+  "responses": [
+    {
+      "argv": [
+        "container",
+        "ls",
+        "-aq",
+        "--no-trunc"
+      ],
+      "stdout": "00000000000000000000000000000000000000000000000000000000000003e8\n00000000000000000000000000000000000000000000000000000000000003e9\n00000000000000000000000000000000000000000000000000000000000003ea\n00000000000000000000000000000000000000000000000000000000000003eb\n00000000000000000000000000000000000000000000000000000000000003ec\n00000000000000000000000000000000000000000000000000000000000003ed\n00000000000000000000000000000000000000000000000000000000000003ee\n00000000000000000000000000000000000000000000000000000000000003ef\n00000000000000000000000000000000000000000000000000000000000003f0\n00000000000000000000000000000000000000000000000000000000000003f1\n00000000000000000000000000000000000000000000000000000000000003f2\n00000000000000000000000000000000000000000000000000000000000003f3\n00000000000000000000000000000000000000000000000000000000000003f4\n00000000000000000000000000000000000000000000000000000000000003f5\n00000000000000000000000000000000000000000000000000000000000003f6\n00000000000000000000000000000000000000000000000000000000000003f7\n00000000000000000000000000000000000000000000000000000000000003f8",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "image",
+        "ls",
+        "-aq",
+        "--no-trunc"
+      ],
+      "stdout": "sha256:0000000000000000000000000000000000000000000000000000000000000064\nsha256:0000000000000000000000000000000000000000000000000000000000000065\nsha256:0000000000000000000000000000000000000000000000000000000000000066\nsha256:0000000000000000000000000000000000000000000000000000000000000067\nsha256:0000000000000000000000000000000000000000000000000000000000000068\nsha256:0000000000000000000000000000000000000000000000000000000000000064",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "volume",
+        "ls",
+        "-q"
+      ],
+      "stdout": "synthetic-volume",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "ls",
+        "-q",
+        "--no-trunc"
+      ],
+      "stdout": "0000000000000000000000000000000000000000000000000000000000000000\n1111111111111111111111111111111111111111111111111111111111111111\n2222222222222222222222222222222222222222222222222222222222222222\n3333333333333333333333333333333333333333333333333333333333333333\n4444444444444444444444444444444444444444444444444444444444444444\n5555555555555555555555555555555555555555555555555555555555555555\n6666666666666666666666666666666666666666666666666666666666666666\n7777777777777777777777777777777777777777777777777777777777777777\n8888888888888888888888888888888888888888888888888888888888888888\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "{{.ID}}|{{.Name}}"
+      ],
+      "stdout": "0000000000000000000000000000000000000000000000000000000000000000|net0\n1111111111111111111111111111111111111111111111111111111111111111|net1\n2222222222222222222222222222222222222222222222222222222222222222|net2\n3333333333333333333333333333333333333333333333333333333333333333|net3\n4444444444444444444444444444444444444444444444444444444444444444|net4\n5555555555555555555555555555555555555555555555555555555555555555|net5\n6666666666666666666666666666666666666666666666666666666666666666|net6\n7777777777777777777777777777777777777777777777777777777777777777|net7\n8888888888888888888888888888888888888888888888888888888888888888|net8\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb|bridge",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "stdout": "[{\"Id\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"Name\": \"net0\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "1111111111111111111111111111111111111111111111111111111111111111"
+      ],
+      "stdout": "[{\"Id\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"Name\": \"net1\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "2222222222222222222222222222222222222222222222222222222222222222"
+      ],
+      "stdout": "[{\"Id\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"Name\": \"net2\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "3333333333333333333333333333333333333333333333333333333333333333"
+      ],
+      "stdout": "[{\"Id\": \"3333333333333333333333333333333333333333333333333333333333333333\", \"Name\": \"net3\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "4444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "stdout": "[{\"Id\": \"4444444444444444444444444444444444444444444444444444444444444444\", \"Name\": \"net4\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "5555555555555555555555555555555555555555555555555555555555555555"
+      ],
+      "stdout": "[{\"Id\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"Name\": \"net5\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "6666666666666666666666666666666666666666666666666666666666666666"
+      ],
+      "stdout": "[{\"Id\": \"6666666666666666666666666666666666666666666666666666666666666666\", \"Name\": \"net6\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "7777777777777777777777777777777777777777777777777777777777777777"
+      ],
+      "stdout": "[{\"Id\": \"7777777777777777777777777777777777777777777777777777777777777777\", \"Name\": \"net7\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "8888888888888888888888888888888888888888888888888888888888888888"
+      ],
+      "stdout": "[{\"Id\": \"8888888888888888888888888888888888888888888888888888888888888888\", \"Name\": \"net8\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "stdout": "[{\"Id\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"Name\": \"bridge\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {\"com.docker.network.bridge.default_bridge\": \"true\"}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003e8"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003e8\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000064\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"synthetic-volume\", \"Destination\": \"/var/lib/mysql\", \"RW\": true}]}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003e9"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003e9\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000064\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 20, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003ea"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003ea\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000064\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003eb"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003eb\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000067\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003ec"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003ec\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000068\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003ed"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003ed\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000064\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003ee"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003ee\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000065\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003ef"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003ef\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000066\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f0"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f0\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000067\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f1"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f1\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000068\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f2"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f2\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000064\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f3"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f3\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000065\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f4"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f4\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000066\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f5"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f5\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000067\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f6"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f6\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000068\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f7"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f7\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000064\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f8"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f8\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000065\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "volume",
+        "inspect",
+        "--format",
+        "{\"Name\":{{json .Name}},\"Driver\":{{json .Driver}},\"Scope\":{{json .Scope}},\"CreatedAt\":{{json .CreatedAt}}}",
+        "synthetic-volume"
+      ],
+      "stdout": "{\"Name\": \"synthetic-volume\", \"Driver\": \"local\", \"Scope\": \"local\", \"CreatedAt\": \"synthetic\"}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "ls",
+        "-aq",
+        "--no-trunc"
+      ],
+      "stdout": "00000000000000000000000000000000000000000000000000000000000003e8\n00000000000000000000000000000000000000000000000000000000000003e9\n00000000000000000000000000000000000000000000000000000000000003ea\n00000000000000000000000000000000000000000000000000000000000003eb\n00000000000000000000000000000000000000000000000000000000000003ec\n00000000000000000000000000000000000000000000000000000000000003ed\n00000000000000000000000000000000000000000000000000000000000003ee\n00000000000000000000000000000000000000000000000000000000000003ef\n00000000000000000000000000000000000000000000000000000000000003f0\n00000000000000000000000000000000000000000000000000000000000003f1\n00000000000000000000000000000000000000000000000000000000000003f2\n00000000000000000000000000000000000000000000000000000000000003f3\n00000000000000000000000000000000000000000000000000000000000003f4\n00000000000000000000000000000000000000000000000000000000000003f5\n00000000000000000000000000000000000000000000000000000000000003f6\n00000000000000000000000000000000000000000000000000000000000003f7\n00000000000000000000000000000000000000000000000000000000000003f8",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "image",
+        "ls",
+        "-aq",
+        "--no-trunc"
+      ],
+      "stdout": "sha256:0000000000000000000000000000000000000000000000000000000000000064\nsha256:0000000000000000000000000000000000000000000000000000000000000065\nsha256:0000000000000000000000000000000000000000000000000000000000000066\nsha256:0000000000000000000000000000000000000000000000000000000000000067\nsha256:0000000000000000000000000000000000000000000000000000000000000068\nsha256:0000000000000000000000000000000000000000000000000000000000000064",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "volume",
+        "ls",
+        "-q"
+      ],
+      "stdout": "synthetic-volume",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "ls",
+        "-q",
+        "--no-trunc"
+      ],
+      "stdout": "0000000000000000000000000000000000000000000000000000000000000000\n1111111111111111111111111111111111111111111111111111111111111111\n2222222222222222222222222222222222222222222222222222222222222222\n3333333333333333333333333333333333333333333333333333333333333333\n4444444444444444444444444444444444444444444444444444444444444444\n5555555555555555555555555555555555555555555555555555555555555555\n6666666666666666666666666666666666666666666666666666666666666666\n7777777777777777777777777777777777777777777777777777777777777777\n8888888888888888888888888888888888888888888888888888888888888888\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "{{.ID}}|{{.Name}}"
+      ],
+      "stdout": "0000000000000000000000000000000000000000000000000000000000000000|net0\n1111111111111111111111111111111111111111111111111111111111111111|net1\n2222222222222222222222222222222222222222222222222222222222222222|net2\n3333333333333333333333333333333333333333333333333333333333333333|net3\n4444444444444444444444444444444444444444444444444444444444444444|net4\n5555555555555555555555555555555555555555555555555555555555555555|net5\n6666666666666666666666666666666666666666666666666666666666666666|net6\n7777777777777777777777777777777777777777777777777777777777777777|net7\n8888888888888888888888888888888888888888888888888888888888888888|net8\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb|bridge",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "stdout": "[{\"Id\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"Name\": \"net0\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "1111111111111111111111111111111111111111111111111111111111111111"
+      ],
+      "stdout": "[{\"Id\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"Name\": \"net1\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "2222222222222222222222222222222222222222222222222222222222222222"
+      ],
+      "stdout": "[{\"Id\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"Name\": \"net2\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "3333333333333333333333333333333333333333333333333333333333333333"
+      ],
+      "stdout": "[{\"Id\": \"3333333333333333333333333333333333333333333333333333333333333333\", \"Name\": \"net3\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "4444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "stdout": "[{\"Id\": \"4444444444444444444444444444444444444444444444444444444444444444\", \"Name\": \"net4\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "5555555555555555555555555555555555555555555555555555555555555555"
+      ],
+      "stdout": "[{\"Id\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"Name\": \"net5\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "6666666666666666666666666666666666666666666666666666666666666666"
+      ],
+      "stdout": "[{\"Id\": \"6666666666666666666666666666666666666666666666666666666666666666\", \"Name\": \"net6\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "7777777777777777777777777777777777777777777777777777777777777777"
+      ],
+      "stdout": "[{\"Id\": \"7777777777777777777777777777777777777777777777777777777777777777\", \"Name\": \"net7\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "8888888888888888888888888888888888888888888888888888888888888888"
+      ],
+      "stdout": "[{\"Id\": \"8888888888888888888888888888888888888888888888888888888888888888\", \"Name\": \"net8\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "stdout": "[{\"Id\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"Name\": \"bridge\", \"Created\": \"synthetic\", \"Driver\": \"bridge\", \"Scope\": \"local\", \"Internal\": false, \"Containers\": {}, \"Options\": {\"com.docker.network.bridge.default_bridge\": \"true\"}, \"IPAM\": {\"Config\": []}, \"Labels\": {}}]",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003e8"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003e8\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000064\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"synthetic-volume\", \"Destination\": \"/var/lib/mysql\", \"RW\": true}]}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003e9"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003e9\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000064\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 20, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003ea"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003ea\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000064\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003eb"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003eb\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000067\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003ec"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003ec\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000068\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003ed"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003ed\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000064\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003ee"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003ee\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000065\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003ef"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003ef\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000066\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f0"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f0\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000067\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f1"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f1\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000068\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f2"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f2\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000064\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f3"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f3\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000065\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f4"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f4\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000066\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f5"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f5\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000067\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f6"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f6\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000068\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f7"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f7\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000064\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}},\"StartedAt\":{{json .State.StartedAt}},\"FinishedAt\":{{json .State.FinishedAt}}},\"Mounts\":{{json .Mounts}}}",
+        "00000000000000000000000000000000000000000000000000000000000003f8"
+      ],
+      "stdout": "{\"Id\": \"00000000000000000000000000000000000000000000000000000000000003f8\", \"Image\": \"sha256:0000000000000000000000000000000000000000000000000000000000000065\", \"State\": {\"Status\": \"exited\", \"Running\": false, \"ExitCode\": 0, \"OOMKilled\": false, \"StartedAt\": \"2026-01-01T00:00:00Z\", \"FinishedAt\": \"2026-01-01T00:01:00Z\"}, \"Mounts\": []}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "volume",
+        "inspect",
+        "--format",
+        "{\"Name\":{{json .Name}},\"Driver\":{{json .Driver}},\"Scope\":{{json .Scope}},\"CreatedAt\":{{json .CreatedAt}}}",
+        "synthetic-volume"
+      ],
+      "stdout": "{\"Name\": \"synthetic-volume\", \"Driver\": \"local\", \"Scope\": \"local\", \"CreatedAt\": \"synthetic\"}",
+      "stderr": "",
+      "exit_code": 0,
+      "timed_out": false
+    }
+  ]
+}

@@ -1,0 +1,797 @@
+{
+  "status": "PASS_SCOPED_15_DIRECT_SQLITE",
+  "stage": "COMPLETE_SCOPED_BACKEND",
+  "failure": null,
+  "intended_exit": 0,
+  "source_sha256": "547F7400E1FBD9D5E0FEAA26C13E42892F4594985CB5431D6D3AFD3048782B0C",
+  "scope": "REUSE_EXISTING_B53_CANDIDATE_VENV_AND_15_DIRECT_SQLITE",
+  "technical_base": "f6ff398ae7d953fe2917eb1057907285df4fb15a",
+  "governance_main": "a4bf3a4c2782653f5ce253fa439202e1369ab9e1",
+  "ll_version": "3.86",
+  "registry_version": "1.92",
+  "registry_count": 697,
+  "registry_blob": "b40293353a72f75ea2c7a0b8a02847b91a51c291",
+  "independent_review": 6205397326,
+  "prior_independent_review": 6205310460,
+  "owner_adoption": "PR66_PR67_MERGE_SCOPED_VENV_AND_BASE",
+  "prior_report_sha256": "c143ba5838c013e17168e011d9776ed8742666627448f420db012110ab1c4e96",
+  "blocked_resume_report_sha256": "f4f53daf4996316e038aa12eb1723b216509f940f209035510ccbf41247e43b4",
+  "blocked_resume_source_sha256": "1fe96c3bd5bb73e322333c0bdb246f157c1d4b4abc41b803723c4bf5de2e6b20",
+  "candidate": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+  "checks": {
+    "prior_resume_failure": "PRESERVED_CJ_LL_069_MATCH",
+    "prior_preflight": "REUSED_PASS_SCOPED",
+    "prior_patch_application": "REUSED_PASS_APPLIED_EXACT",
+    "prior_97_git_calls": "REUSED",
+    "local_main_before": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+    "canonical_main": "a4bf3a4c2782653f5ce253fa439202e1369ab9e1",
+    "canonical_registry_blob": "b40293353a72f75ea2c7a0b8a02847b91a51c291",
+    "local_sync": "NOT_NEEDED_FOR_ISOLATED_TEST_NO_MUTATION",
+    "candidate_binding": "MATCH_EXISTING_STAGED_24_PATHS_NO_REAPPLICATION",
+    "python_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\.venv\\Scripts\\python.exe",
+    "python_sha256": "72B29481593C5DA37C99248C82777FBFB56217EA7809B771BC760D0A9ECB179B",
+    "pyvenv_cfg_sha256": "97C01973F045303C8E0A51F494262E840F2ACD6D9171FC575BA8407E83B480E8",
+    "base_runtime": {
+      "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\.venv\\Scripts\\python.exe": {
+        "sha256": "72B29481593C5DA37C99248C82777FBFB56217EA7809B771BC760D0A9ECB179B",
+        "file_version": ""
+      },
+      "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\.venv\\pyvenv.cfg": {
+        "sha256": "97C01973F045303C8E0A51F494262E840F2ACD6D9171FC575BA8407E83B480E8",
+        "file_version": ""
+      },
+      "D:\\Python 3\\python.exe": {
+        "sha256": "85B71D8C6EC1905935F74BE0C9869AAE198D00E98F39DF699EC66F9C5A84CECD",
+        "file_version": "3.13.15"
+      },
+      "D:\\Python 3\\python3.dll": {
+        "sha256": "76E7FD69A01081726308317D6E502721C2BA6792B48880DC1EF649C755788DB7",
+        "file_version": "3.13.15"
+      },
+      "D:\\Python 3\\python313.dll": {
+        "sha256": "E820BF024EFD2B56BB2B82791E6B6DDC7303F070F8E72CBA7637482A8A906238",
+        "file_version": "3.13.15"
+      }
+    },
+    "base_runtime_scope": "OWNER_ADOPTED_PR66_PR67_FRESH_FILE_IDENTITIES_MATCH",
+    "include_system_site_packages": false,
+    "runtime_final": {
+      "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\.venv\\Scripts\\python.exe": {
+        "sha256": "72B29481593C5DA37C99248C82777FBFB56217EA7809B771BC760D0A9ECB179B",
+        "file_version": ""
+      },
+      "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\.venv\\pyvenv.cfg": {
+        "sha256": "97C01973F045303C8E0A51F494262E840F2ACD6D9171FC575BA8407E83B480E8",
+        "file_version": ""
+      },
+      "D:\\Python 3\\python.exe": {
+        "sha256": "85B71D8C6EC1905935F74BE0C9869AAE198D00E98F39DF699EC66F9C5A84CECD",
+        "file_version": "3.13.15"
+      },
+      "D:\\Python 3\\python3.dll": {
+        "sha256": "76E7FD69A01081726308317D6E502721C2BA6792B48880DC1EF649C755788DB7",
+        "file_version": "3.13.15"
+      },
+      "D:\\Python 3\\python313.dll": {
+        "sha256": "E820BF024EFD2B56BB2B82791E6B6DDC7303F070F8E72CBA7637482A8A906238",
+        "file_version": "3.13.15"
+      }
+    },
+    "final_integrity": "MATCH"
+  },
+  "git_calls": [
+    {
+      "number": 1,
+      "argv": [
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-001.stdout",
+        "bytes": 35,
+        "sha256": "3FB96ABDE12C35BC8D28701B3CCBD1878AB020C2D6EF7DC58101AC85C4121E63"
+      },
+      "stderr": {
+        "file": "git-001.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 2,
+      "argv": [
+        "config",
+        "--get",
+        "remote.origin.url"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-002.stdout",
+        "bytes": 43,
+        "sha256": "F5BB4981C207F3CE0CF4AE7D7EC060EDCF8B5AAF0FEAFD0D18546872EBA57D23"
+      },
+      "stderr": {
+        "file": "git-002.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 3,
+      "argv": [
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/main"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-003.stdout",
+        "bytes": 57,
+        "sha256": "D7C45364F1329DEA556B753A2353E573F2D3D5C1D44804301D88C9E94C50618E"
+      },
+      "stderr": {
+        "file": "git-003.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 4,
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-004.stdout",
+        "bytes": 41,
+        "sha256": "FBC66063FD97C2A1A575D7F9A7E2EE0F1723FD081407E99FD0EC25C5D4AEB986"
+      },
+      "stderr": {
+        "file": "git-004.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 5,
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-005.stdout",
+        "bytes": 5,
+        "sha256": "6403203DD5A0867EB14D104EE8A73730BD72DD9AD92E78D996A6DBA0A5DCFC01"
+      },
+      "stderr": {
+        "file": "git-005.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 6,
+      "argv": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=no"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-006.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-006.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 7,
+      "argv": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-007.stdout",
+        "bytes": 1369,
+        "sha256": "CA946E6E196DE44F6B7924EFAD283949386CA9DE8E89695565AB959DE48BE432"
+      },
+      "stderr": {
+        "file": "git-007.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 8,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        "HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-008.stdout",
+        "bytes": 41,
+        "sha256": "295B17975ECE4799B503B279700783C7F13565979E433CECD2237DA297F225EE"
+      },
+      "stderr": {
+        "file": "git-008.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 9,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-009.stdout",
+        "bytes": 74,
+        "sha256": "0F15041625A9E60A4E68E9A0A2DFF75C4967871C66C15EC9D8DD3D41F9654F67"
+      },
+      "stderr": {
+        "file": "git-009.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 10,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "diff",
+        "--cached",
+        "--raw",
+        "--abbrev=40",
+        "--no-renames",
+        "--"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-010.stdout",
+        "bytes": 3390,
+        "sha256": "8377C1AEFD70A7CF14D375421551C308BFDBBF7B6E52B578C80C6A2CE4B62F5E"
+      },
+      "stderr": {
+        "file": "git-010.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 11,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--name-only",
+        "--"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-011.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-011.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 12,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "ls-files",
+        "-v",
+        "--",
+        "backend",
+        "frontend"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-012.stdout",
+        "bytes": 9431,
+        "sha256": "9435C0666CCA02895D3F91F048E63562736449CE3D9BA21630ECE814A1CE8C6B"
+      },
+      "stderr": {
+        "file": "git-012.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 13,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "--",
+        "backend"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-013.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-013.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 14,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "ls-files",
+        "--others",
+        "--ignored",
+        "--exclude-standard",
+        "--",
+        "backend"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-014.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-014.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 15,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\requirements.txt"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-015.stdout",
+        "bytes": 41,
+        "sha256": "DD3E017AE17F78138F3BAA21C99E0A13ABD8995651C5DB6E7F43A123136319B4"
+      },
+      "stderr": {
+        "file": "git-015.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 16,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        "HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-016.stdout",
+        "bytes": 41,
+        "sha256": "295B17975ECE4799B503B279700783C7F13565979E433CECD2237DA297F225EE"
+      },
+      "stderr": {
+        "file": "git-016.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 17,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-017.stdout",
+        "bytes": 74,
+        "sha256": "0F15041625A9E60A4E68E9A0A2DFF75C4967871C66C15EC9D8DD3D41F9654F67"
+      },
+      "stderr": {
+        "file": "git-017.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 18,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "diff",
+        "--cached",
+        "--raw",
+        "--abbrev=40",
+        "--no-renames",
+        "--"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-018.stdout",
+        "bytes": 3390,
+        "sha256": "8377C1AEFD70A7CF14D375421551C308BFDBBF7B6E52B578C80C6A2CE4B62F5E"
+      },
+      "stderr": {
+        "file": "git-018.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 19,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--name-only",
+        "--"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-019.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-019.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 20,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "ls-files",
+        "-v",
+        "--",
+        "backend",
+        "frontend"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-020.stdout",
+        "bytes": 9431,
+        "sha256": "9435C0666CCA02895D3F91F048E63562736449CE3D9BA21630ECE814A1CE8C6B"
+      },
+      "stderr": {
+        "file": "git-020.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 21,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "--",
+        "backend"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-021.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-021.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 22,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "ls-files",
+        "--others",
+        "--ignored",
+        "--exclude-standard",
+        "--",
+        "backend"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-022.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-022.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 23,
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-023.stdout",
+        "bytes": 41,
+        "sha256": "FBC66063FD97C2A1A575D7F9A7E2EE0F1723FD081407E99FD0EC25C5D4AEB986"
+      },
+      "stderr": {
+        "file": "git-023.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 24,
+      "argv": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=no"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-024.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-024.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 25,
+      "argv": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-025.stdout",
+        "bytes": 1369,
+        "sha256": "CA946E6E196DE44F6B7924EFAD283949386CA9DE8E89695565AB959DE48BE432"
+      },
+      "stderr": {
+        "file": "git-025.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    }
+  ],
+  "python_calls": [
+    {
+      "name": "venv-probe",
+      "argv": [
+        "-c",
+        "import importlib, importlib.metadata as md, json, os, pathlib, site, sys\np = pathlib.Path\nvenv, expected_base, candidate = map(lambda s: p(s).resolve(), sys.argv[1:4])\nassert p(sys.executable).resolve() == (venv/'Scripts'/'python.exe').resolve(), 'venv launcher identity'\nassert p(sys.prefix).resolve() == venv and p(sys.base_prefix).resolve() == expected_base.parent, 'prefix identity'\nassert p(sys._base_executable).resolve() == expected_base, 'base executable identity'\nassert tuple(sys.version_info[:3]) == (3,13,15), 'base version mismatch'\nassert sys.flags.isolated and not site.ENABLE_USER_SITE and sys.flags.dont_write_bytecode, 'isolation flags'\nassert not any(k.upper().startswith(('COUPLEJUDGE','MYSQL','POSTGRES','DATABASE','DB_','PYTHONPATH','PYTHONHOME')) for k in os.environ), 'unexpected ambient DB/Python environment'\nsite_root = (venv/'Lib'/'site-packages').resolve()\nfor entry in sys.path:\n    if not entry: raise RuntimeError('empty import path')\n    q=p(entry).resolve()\n    assert q.is_relative_to(venv) or q.is_relative_to(expected_base.parent), 'external import path'\n    if q.is_relative_to(expected_base.parent) and not q.is_relative_to(venv):\n        assert 'site-packages' not in [v.lower() for v in q.parts], 'system site-packages'\nexpected={'sqlalchemy':'2.1.4','fastapi':'0.143.1','uvicorn':'0.54.0','httpx':'0.28.1','alembic':'1.20.0'}\nfor name, version in expected.items():\n    assert md.version(name)==version, 'dependency metadata changed: '+name\n    module=importlib.import_module(name)\n    assert p(module.__file__).resolve().is_relative_to(site_root), 'dependency origin: '+name\n    print('IMPORT_PASS='+name+'=='+version)\nassert not any(k.startswith('app.') or k=='app' for k in sys.modules), 'unexpected product import'\nprint(json.dumps({'python_version':sys.version,'prefix':str(venv),'base_executable':str(expected_base),'isolated':True,'database_environment':'ABSENT','imports':expected}))",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\.venv",
+        "D:\\Python 3\\python.exe",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "venv-probe.stdout",
+        "bytes": 529,
+        "sha256": "65448CED5D07566FAA5AF822117BCE8D9EE183AB9F418D634B3E5832C74CD107"
+      },
+      "stderr": {
+        "file": "venv-probe.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "name": "pip-check",
+      "argv": [
+        "-m",
+        "pip",
+        "check"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "pip-check.stdout",
+        "bytes": 31,
+        "sha256": "672AEC65A45BED50E70229C70934A7EEBF0462595C459B83023027645D57CCCF"
+      },
+      "stderr": {
+        "file": "pip-check.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "name": "backend-reviewed",
+      "argv": [
+        "-c",
+        "import sys, pathlib, unittest; p=pathlib.Path.cwd(); sys.path[:0]=[str(p),str(p/'tests')]; s=unittest.defaultTestLoader.loadTestsFromNames(['test_decision_proposals','test_couple_linking']); r=unittest.TextTestRunner(verbosity=2).run(s); print('TESTS_RUN='+str(r.testsRun)); print('TESTS_FAILURES='+str(len(r.failures))); print('TESTS_ERRORS='+str(len(r.errors))); print('TESTS_SKIPPED='+str(len(r.skipped))); sys.exit(0 if r.wasSuccessful() and r.testsRun==15 and not r.skipped else 1)"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "backend-reviewed.stdout",
+        "bytes": 65,
+        "sha256": "0D375876FC44DAFE30A71877E4A8A91760CAE44949A04C62577A56A90BACB9C9"
+      },
+      "stderr": {
+        "file": "backend-reviewed.stderr",
+        "bytes": 2153,
+        "sha256": "E2AC2FD4708463D7373B486B65D3BC0479452D05059BA6F4DC8EBE404EE15BF2"
+      }
+    }
+  ],
+  "dependency": "PASS_SCOPED_IMPORTS_AND_PIP_CHECK",
+  "backend_reviewed": "PASS_SCOPED_15_DIRECT_SQLITE",
+  "backend_process_exit": 0,
+  "LL_RETEST": "PASS_SCOPED_CJ_LL_068_AND_069",
+  "full_backend": "NOT_EXECUTED",
+  "taro_build": "NOT_EXECUTED",
+  "full_integration": "BLOCKED",
+  "r1_2": "PAUSED",
+  "release_gate": "V1_NO_GO",
+  "limitations": [
+    "Only two previously reviewed direct SQLite modules; remaining HTTP/migration and Taro acceptance still pending",
+    "Base EXE, both DLLs and cfg compared with PR67 owner-adopted identities; launcher compared with PR66; installed dependency provenance not certified by file hashes or pip check",
+    "No local main sync or product modification; no install, real DB, Docker, F drive, product push or release"
+  ]
+}

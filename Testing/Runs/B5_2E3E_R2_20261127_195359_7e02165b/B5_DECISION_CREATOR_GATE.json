@@ -1,0 +1,27 @@
+{
+  "bound_relation_run": "B5_2E3B_R4_20261127_194525_583896ec",
+  "case_mapping_source": "USER_CONFIRMED_ACTUAL_TITLE_NOT_PRESET",
+  "contract_run": "B5_2D5C_R2_20261127_185904_23637f12",
+  "decision_checks": {
+    "A_CREATOR": true,
+    "BOTH_CREATED": true,
+    "BOTH_PENDING": true,
+    "B_CREATOR": true,
+    "EXACT_TWO_CASES": true,
+    "GLOBAL_DECISION_DELTA": true,
+    "INDEPENDENT_CASE_MAPPING": true,
+    "NO_RESPONSE_YET": true,
+    "RELATION_AND_SESSIONS": true,
+    "RELATION_NOT_EMPTY": true
+  },
+  "decision_creators_pass": true,
+  "exact_preset_titles": false,
+  "fingerprint": "bb1132b5da355b6ab029c62512c159345b43347f126fd091f33b5e052d088165",
+  "import_run": "B5_2E1_20261127_190334_07ceb511",
+  "ownership": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2D5B_20261127_185256_f32ce877\\OWNERSHIP.json",
+  "pending_cases": 2,
+  "release_gate": "V1_NO_GO",
+  "source_manifest_sha256": "8c0b8482ee670f745c0bda3000db3089c6429e61f6240170869f7716ec9b751b",
+  "status": "PASS",
+  "valid_sessions": 2
+}

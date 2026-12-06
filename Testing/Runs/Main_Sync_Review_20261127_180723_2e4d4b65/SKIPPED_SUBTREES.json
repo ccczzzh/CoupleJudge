@@ -1,0 +1,586 @@
+[
+  {
+    "path": ".git",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": ".venv",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "backend/app/__pycache__",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "backend/app/api/__pycache__",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "backend/app/models/__pycache__",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "backend/app/schemas/__pycache__",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "backend/app/services/__pycache__",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "backend/migrations/__pycache__",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "backend/migrations/versions/__pycache__",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "backend/migrations_mysql/__pycache__",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "backend/scripts/__pycache__",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "backend/tests/__pycache__",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "Development/Stage",
+    "reason": "isolated runtime/build snapshots"
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Temp",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "docs/btwn-hoc-fresh-2a6cc7e6/dist",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "docs/btwn-session-build-QJQtfW/dist",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "docs/btwn-session-build-QJQtfW/node_modules",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "frontend/dist",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "frontend/node_modules",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "Testing/Evidence/Recovered_20261125_205649_da33ba/Temp",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "Testing/Reports/Recovered_20261125_205649_da33ba/Temp",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_3B1_SQLITE_TEST_20261125_211517_7aa469d4",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_3B2_MYSQL_R2_TEST_20261125_212034_29f10f01",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_3B2_MYSQL_TEST_20261125_211837_66ed73f3",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_3C1_ALEMBIC_R1_20261125_212443_11fbc9e8",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_3C2A_BACKUP_RESTORE_R1_20261125_212743_700e9ef5",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_3C2A_BACKUP_RESTORE_R2_20261125_212929_2ff3ffa1",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_3C2A_BACKUP_RESTORE_R3_20261125_213154_71cb28de",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_3C2B_CLI_R1_20261125_213717_bb32f156",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_4A_F02_R1_20261125_214059_ea106452",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_4B1_WRITE_R1_20261125_214448_9e73ab2a",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_4B2A_HTTP_R1_20261125_214711_ddafd2b4",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_4B2B_TERMINAL_R1_20261125_214942_4064e3d0",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_5A_SAFE_SEND_R1_20261125_215329_2de4f0b5",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_5B_MAIN_R1_20261125_215643_12766559",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_6A_PRIVATE_GET_R1_20261125_220017_26b44551",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_6B1_PENDING_R1_20261125_220255_f2712e98",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_6B2_WRITE_SEND_R1_20261125_220628_7d7b7330",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_6C1_ACCOUNT_INVITE_R1_20261125_220918_f6cf59fd",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_6C2_UNLINK_R1_20261125_221211_61dea108",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_7_REGRESSION_R1_20261125_221536_097243d2",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_8A_SUPERVISOR_R1_20261125_221841_f9960a9d",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_8B_ENTRY_R1_20261125_222134_547a22c3",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9A_NETWORK_R1_20261125_222351_b05adeed",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B1_CACHE_R1_20261125_222649_0605b471",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B2_PROXY_R1_20261125_222951_768c337f",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B3A_PROTOCOL_R2_20261125_223731_1860ad59",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B3B_CLIENT_API_R1_20261125_224126_53fb1392",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B4_PAGE_PRIVACY_R1_20261125_224619_342d7c4c",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B5_UNLINK_UI_R1_20261125_225009_f9078e24",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B6A_TARO_BUILD_R1_20261125_225159_e49c392f",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B6B_WIRE_R1_20261125_231645_83916462",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B6C_HTTPS_R1_20261126_170928_13e6f254",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B6D_BUSINESS_R1_20261126_185901_a95760f3",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B6D_TLS_R1_20261126_180308_d9f96b88",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B6D_WEAPP_REAL_R1_20261126_191944_db0b1619",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B6D_WX_HTTPS_20261126_182049_07c01f23",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B6D_WX_PROBE_20261126_175230_9191bd96",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B6D_WX_PROBE_20261126_175554_ee9b6097",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_9B6D_WX_TAILSCALE_20261126_183448_67999349",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_REGRESSION_R02_20261127_150334_804e8f3c",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_INTEGRATION_R1_20261127_e25a9fd5",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U10A_R1_20261127_135440_498e39b3",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U11I_R10_20261127_155608_d17d3746",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U11I_R11_20261127_155828_4cec7aaa",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U11I_R2_20261127_153708_86b802b9",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U11I_R2_FIX_20261127_153708_61db691e",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U11I_R3_20261127_153902_d9c98fb0",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U11I_R4_20261127_154013_11828ab7",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U11I_R5_20261127_154150_9052e121",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U11I_R6_20261127_154231_9e2c8bc1",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U11I_R6_20261127_154403_3a5b95bd",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U11I_R7_20261127_154602_0e7a7964",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U11I_R8_20261127_155152_cf7e1c12",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U11I_R9_20261127_155322_90187936",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U12A_20261127_160206_e02d5856",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U12BC_20261127_160345_21bc8688",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U12DE_20261127_160844_c7e13523",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U12D_20261127_160510_62adc601",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U12D_R2_20261127_160630_1f751308",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U12F_20261127_161043_921c53ea",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U12F_R2_20261127_161149_a1c8d568",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U13B_20261127_161330_7a38d33a",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U13C_20261127_161612_3e1ecd35",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U13_FINAL_20261127_162400_c2a4cb5d",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U13_FINAL_R2_20261127_162825_03dd096f",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U3_U5_R1_20261127_111328_266f26d1",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U5B_U6A_R1_20261127_111611_c6d73a75",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U5C_R1_20261127_112603_133d302e",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U6B_R1_20261127_111900_39951500",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U6B_R2_20261127_112042_50e766d7",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U6C_R1_20261127_112152_ecb01a51",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U6D_R1_20261127_112416_3f142187",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U7A_R1_20261127_115246_fd962fcb",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U7B_R1_20261127_115528_c78c2177",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U7B_R2_20261127_115641_ff3271e5",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U7B_R3_20261127_120318_060dcbce",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U7B_R3_PREFLIGHT_20261127_120316_3dba7411",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120540_2d4c8577",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U7C_R1_20261127_120659_bf9cb29e",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_120927_68a19982",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U7C_R2_20261127_131737_703753e6",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U8_R1_20261127_121059_8a5d8d05",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9A_R1_20261127_121749_886e3984",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9B1_R1_20261127_122111_c8f087d0",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9B2A_R1_20261127_122312_78097156",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9B2A_R2_20261127_131810_8c96d51c",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9B2B_R1_20261127_131953_c0023fdf",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9B2B_R1_20261127_132206_e4be715a",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9B2B_R1_20261127_133804_a1acb967",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9B2B_R2_20261127_134042_71ea1684",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9B3A_R1_20261127_134205_125eb181",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9B3B_D1_20261127_134542_7e4232e5",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9B3B_PROXY_FIX_R1_20261127_134734_92fd3e23",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9B3B_R1_20261127_134335_07d6b553",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9B3B_R2_20261127_134741_f5595212",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B4_UNIFIED_U9B4_R1_20261127_135310_9059e450",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B5_1A_20261127_163456_159e027f",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B5_1A_D1_20261127_163803_f1bd00b5",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B5_1A_R2_20261127_163640_c80e43b6",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B5_1A_R3_20261127_164000_aa16acc2",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B5_1B_20261127_164257_83a5d711",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B5_1C_20261127_164758_807f2704",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B5_2A_20261127_171751_fec02fad",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B5_2B_20261127_173047_bec304e8",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B5_2C_20261127_173357_c74c152e",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B5_2D1_20261127_173711_d3846b21",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B5_2D2_20261127_173947_7f6493c9",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B5_2D3_20261127_174353_6887baa4",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/B5_2D4_20261127_174650_a21ea649",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/Downloads_Organizer_20261127_180330_8b09349e",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/Main_Sync_Review_20261127_180723_2e4d4b65",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/POST_DEVICE_REVIEW_20261127_R1_af2cd450",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/Recovered_20261125_205649_da33ba",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/U10_BUG001_D1_20261127_142535_38b4ddb8",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/U10_BUG001_D2_20261127_142859_f670cce7",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Runs/U10_BUG001_D3A_20261127_143259_85104dd1",
+    "reason": "historical execution evidence subtree"
+  },
+  {
+    "path": "Testing/Scripts/Recovered_20261125_205649_da33ba/Temp",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "tests/build-artifacts/btwn-hoc-fresh-2a6cc7e6/dist",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "tests/build-artifacts/btwn-session-build-double-post-18769-20261107/dist",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "tests/build-artifacts/btwn-session-build-fault-18766-20261106/dist",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "tests/build-artifacts/btwn-session-build-fault-trace-18766-20261106/dist",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "tests/build-artifacts/btwn-session-build-fault-trace-18767-20261106/dist",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "tests/build-artifacts/btwn-session-build-QJQtfW/dist",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "tests/build-artifacts/btwn-session-build-version-isolation-18768-20261107/dist",
+    "reason": "generated or sensitive subtree"
+  },
+  {
+    "path": "Tools/Recovered_20261125_205649_da33ba/Temp",
+    "reason": "generated or sensitive subtree"
+  }
+]

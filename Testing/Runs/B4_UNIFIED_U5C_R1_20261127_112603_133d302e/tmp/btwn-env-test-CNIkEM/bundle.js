@@ -1,0 +1,1 @@
+(()=>{"use strict";var e,t={};e=t,Object.defineProperty(e,"__esModule",{value:!0}),e.API_BASE_URL=void 0,e.API_BASE_URL="http://127.0.0.1:18765",module.exports=t})();

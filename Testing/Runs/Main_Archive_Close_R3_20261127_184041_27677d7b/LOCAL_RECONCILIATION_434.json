@@ -1,0 +1,4032 @@
+[
+  {
+    "path": "Development/Downloads_Archive/Documents/20261127_180330_8b09349e/CoupleJudge_Reusable_Development_Assets_v1.0.md",
+    "sha256": "80241d54f018c1266cf30950d19d198baa58d2ed3e348f519b8cf5688562ebf4",
+    "bytes": 25602,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_3c2b_cli_r1.py",
+    "sha256": "56322a8a9d73a73a3d81542ea91e2c814193f8e520fb5133cf3ddefb488bb4a7",
+    "bytes": 16345,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/56322a8a9d73a73a/b4_3c2b_cli_r1.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_4a_f02_r1.py",
+    "sha256": "dc941bf8b9b620706c4c1f90a4c61e88334163d6bb6f65a862242bbf850c68a6",
+    "bytes": 77535,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_4b1_write_r1.py",
+    "sha256": "30d75fc9a9c99cf4793ad7ae2300de559a8dd6b3e1765d37a1828d56a6a26564",
+    "bytes": 95598,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_4b2a_http_r1.py",
+    "sha256": "43a3af934b7087ca5267a7af7ea50a2f67ec94a0d529f0938c01ea29984bffff",
+    "bytes": 36685,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_4b2b_terminal_r1.py",
+    "sha256": "eb534444133a319b30beb6ab2d03ebf8fd756bde29ce1250a945ccbd02100e73",
+    "bytes": 62509,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_5a_safe_send_r1.py",
+    "sha256": "cd53b669573bb200f2217d4ce36c0bfc829e3d489d7a44327d4cdec95ed4aa04",
+    "bytes": 32511,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_5b_main_r1.py",
+    "sha256": "ac458929054a60df1a01419631c77575ec02b5517b6d7aab288e86e9d1dc6d19",
+    "bytes": 31560,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_6a_private_get_r1.py",
+    "sha256": "6dbc50e89deccee11e5f6992802d4d1e1083845edd9e6177a56570d9e2a5b050",
+    "bytes": 80360,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_6b1_pending_r1.py",
+    "sha256": "786ced395d1e01ec06e55da3a36feaa3e12d8b1d53fcaf1f1f513eabe0d4904a",
+    "bytes": 50657,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_6b2_write_send_r1.py",
+    "sha256": "4e0f8b7a2ecf7e6159bd43becd129290cb269128dc104453277b2de4cfa432f6",
+    "bytes": 78629,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_6c1_account_invite_r1.py",
+    "sha256": "8c5e53b4ff8baecf06858a77fd10f0416a040ee75934c6f2fe1e1f9910d3f5c9",
+    "bytes": 47315,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_6c2_unlink_r1.py",
+    "sha256": "f069aba13edbfcd2cf88008e8b8425e103cd7f4e50601848d9c9f87a0a75f793",
+    "bytes": 47933,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_7_regression_r1.py",
+    "sha256": "6c1d5eb3f5f74a73b3e4501edbfbc6afc5d495c770b939f6ca393b4f58cdbe21",
+    "bytes": 30588,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_8a_supervisor_r1.py",
+    "sha256": "1dd96c2474bb58d93f69eaffdfad214fd96d0fd9e2ad24780fa1d5c05019088d",
+    "bytes": 37818,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_8b_entry_r1.py",
+    "sha256": "6a0f5747f5e3625d7ba87ef0c1f741aa90cf847de30f7aff9299789433c303a1",
+    "bytes": 38443,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_9a_network_r1.py",
+    "sha256": "2f650ed73076274dd8d7490fe3d2f67d342cf71b0f0b8b12f8c91cede695edaa",
+    "bytes": 27761,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_9b1_cache_r1.py",
+    "sha256": "091a8a05695a90069f20013f5e68444f3a029baa79290b23e0a6e009cdeb81c3",
+    "bytes": 33508,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_9b2_proxy_r1.py",
+    "sha256": "a323d929f907776f5d653fc70662c9d57fc13400960eddc0fba6a0a1ee8a5d3a",
+    "bytes": 26443,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_9b3a_protocol_r1.py",
+    "sha256": "1b04228e411b3416767862b1bfc14fee1311e15480127fa745bc5997e32ac1c8",
+    "bytes": 64314,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_9b3a_protocol_r2.py",
+    "sha256": "d489870742492f11319e2ce126c80b7c287db3db8cc126790c0c14ffcec2226e",
+    "bytes": 64315,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_9b3b_client_api_r1.py",
+    "sha256": "8c7d1ece1412f9abdf3e03a3cc8589307bac96d89259902d7006499a0734051a",
+    "bytes": 34592,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_9b4_page_privacy_r1.py",
+    "sha256": "88b0f7dfa6e711ab844de621804fc18ef97b4ffa6a0ec341f6e0f8d25f4a784e",
+    "bytes": 270946,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_9b5_unlink_ui_r1.py",
+    "sha256": "71f278476d7bda8bf5dc8c699beac0dab6d9b2cdc52de7011dbb4de7cd15530e",
+    "bytes": 75974,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_9b6a_resume_r2.py",
+    "sha256": "cc2643bff70f9b9476b73a54bd019467dd944344cc96872c15b5d9106d93c5d2",
+    "bytes": 9268,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/cc2643bff70f9b94/b4_9b6a_resume_r2.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_9b6a_taro_build_r1.py",
+    "sha256": "95171d7e8f2343f294ae4be8eab9a0a56799846effc37a825b428faebfaedc88",
+    "bytes": 11179,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_9b6b_wire_r1.py",
+    "sha256": "7b1384d27a6317059ec5605565363568b4593b6d0eaba719720376fc20adef72",
+    "bytes": 22706,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_9b6c_https_r1.py",
+    "sha256": "cdf7e286e4b37c9d31bfbebce8bc826028fa2056ddef8af67341ab392be9ca97",
+    "bytes": 23654,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_regression_r02_20261127_150334_1037ed18.py",
+    "sha256": "b376cc95e826790407d5f3c4ef782cff8ad585f2fe429c53895af1ae9c603924",
+    "bytes": 11554,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/b376cc95e8267904/b4_regression_r02_20261127_150334_1037ed18.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u10a_r1_20261127_135440_6012dd87.py",
+    "sha256": "d5ad5a9e20c4bf37a428fe0ee9eda1ebcd1dd55b7d92f02b985c7cccda4d319b",
+    "bytes": 12118,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_prepare_20261127_153446_e7289efc.py",
+    "sha256": "980a42044bc8cb3df157e580bda04e2f26104b949554b14c17ee5b005d097821",
+    "bytes": 15510,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r10_20261127_155608_1ec1ef91.py",
+    "sha256": "1becb64f70fb37e4af5515ae585f986423283e939c9e6e9435ee9bb65d8eef1c",
+    "bytes": 26263,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r10_prepare_20261127_155608_07ec34d5.py",
+    "sha256": "2b5f50b3b69302d37aae83c101f07b0ab8550b23bb95d8c96eb1c162000ac372",
+    "bytes": 8098,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/2b5f50b3b69302d3/b4_unified_u11i_r10_prepare_20261127_155608_07ec34d5.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r11_20261127_155828_42d5dcff.py",
+    "sha256": "d1d8e100b080e8a33514b07aa9634f1b0909ad07449151702da0aaec690a7578",
+    "bytes": 23451,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r11_prepare_20261127_155828_6b8b1700.py",
+    "sha256": "b0f5778667a124d684e4f5a646c615255f97cdd8b05d1c3892b31df975e4c68c",
+    "bytes": 13881,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r2_20261127_153708_6a532a10.py",
+    "sha256": "57cb6bbaedadef7e25d5e2d78e13d7abd581e9db132d063e00676a48488e33fc",
+    "bytes": 16930,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r2_fix_20261127_153708_7ce036ff.py",
+    "sha256": "db2d695d7f24c8b4fd3186b1842218cc8d9c2a295a9315f52b59d12a2f99ddf2",
+    "bytes": 5234,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/db2d695d7f24c8b4/b4_unified_u11i_r2_fix_20261127_153708_7ce036ff.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r2_prepare_20261127_153708_35d77da5.py",
+    "sha256": "968648cbe9d7f54b6d2cb0092d140a7e51ae37607e85e11112d18ce97df37ff4",
+    "bytes": 16332,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r3_20261127_153902_590c93bb.py",
+    "sha256": "7eab16defc46aabda438399e02f189909efd190d0714c08eca53a840e6f5f5a2",
+    "bytes": 21582,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r3_prepare_20261127_153902_4608a5c6.py",
+    "sha256": "d1be0591b6e53008cdce9da7d3d4f65de55ccf5bcae5700c995fb1a96c78b288",
+    "bytes": 7761,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/d1be0591b6e53008/b4_unified_u11i_r3_prepare_20261127_153902_4608a5c6.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r4_20261127_154013_21a2337a.py",
+    "sha256": "4b3034ea77043b28e6471dfdd7c164787ab4b747bb582ae098b4fb5dbd2231e6",
+    "bytes": 23892,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r4_prepare_20261127_154013_dd348941.py",
+    "sha256": "cdd8e8031135b2a61ad65c0df7434fb09569c94cd3541c74099f8fc4eb833858",
+    "bytes": 5220,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/cdd8e8031135b2a6/b4_unified_u11i_r4_prepare_20261127_154013_dd348941.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r5_20261127_154150_8e88ea9d.py",
+    "sha256": "d2acaf67a26fde7229827069e509e21309a76c14ce3bd9898d3a175f8ecc2e34",
+    "bytes": 15356,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r6_20261127_154231_79e7ccd4.py",
+    "sha256": "7802bdb1fb88628759a6a7904cd970d6d7cf8104d8344f482f6e11b27e14dc8a",
+    "bytes": 15393,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r6_20261127_154403_f0ef7af3.py",
+    "sha256": "7802bdb1fb88628759a6a7904cd970d6d7cf8104d8344f482f6e11b27e14dc8a",
+    "bytes": 15393,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r7_20261127_154602_4308bf90.py",
+    "sha256": "0efa86d0ea74d71e2297b12e6851725d831850e4bc5b66f0b348b71dccc5d3c9",
+    "bytes": 17688,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r7_prepare_20261127_154602_168dd7c0.py",
+    "sha256": "469a3f41ae2df0c652b602e8b040fc264e66939b96dfd12fbe687cdd534a606e",
+    "bytes": 6142,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/469a3f41ae2df0c6/b4_unified_u11i_r7_prepare_20261127_154602_168dd7c0.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r8_20261127_155152_d077863d.py",
+    "sha256": "fb61ac29a47fa974829e11178427747cc941b2e6ce633975ebad82e2c8cb2936",
+    "bytes": 17908,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r8_prepare_20261127_155152_cbdff10b.py",
+    "sha256": "cc2541fb7fe2a5ce5b6cac26b5a632ccdd1ba4e9a10548fd189ed972df824597",
+    "bytes": 8054,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r9_20261127_155322_49062f40.py",
+    "sha256": "056f397be251d01179385bf081465ac37993acd43fba7e7aa02b7ed6dee058bb",
+    "bytes": 22047,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u11i_r9_prepare_20261127_155322_6e1d821e.py",
+    "sha256": "ffb3d9e4881da6bb1d9f5e6d319f141129a155a2c2698b3b906a0c504da67521",
+    "bytes": 8392,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/ffb3d9e4881da6bb/b4_unified_u11i_r9_prepare_20261127_155322_6e1d821e.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12a_20261127_160206_fbd6e4e0.py",
+    "sha256": "6750899eb63621fe568c47ab7ab2b957cb6e101fdea4192ae722a8d299014044",
+    "bytes": 8813,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/6750899eb63621fe/b4_unified_u12a_20261127_160206_fbd6e4e0.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12bc_20261127_160345_c231b376.py",
+    "sha256": "db3bb23b830f4f540833d171248f702f1c9a5c5e3d411bf9ddf36b9e79cd2821",
+    "bytes": 13671,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12de_20261127_160844_fbf92803.py",
+    "sha256": "d07a2cd4cd9984fc0d02cc193be0c13f16ae10ac6a87046e6bfe6f7b38dae3b3",
+    "bytes": 20651,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/d07a2cd4cd9984fc/b4_unified_u12de_20261127_160844_fbf92803.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12d_20261127_160510_2efd3c23.py",
+    "sha256": "bed751a12e403a83bae684b93c31638cf35ce773b2a1677ef6a7fd8d35fdcb3e",
+    "bytes": 13977,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/bed751a12e403a83/b4_unified_u12d_20261127_160510_2efd3c23.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12d_r2_20261127_160630_30ba34a5.py",
+    "sha256": "87cdb79a8cbe91069ec2950ad19f063a836d713ebc8efc9a3f89a9379a934992",
+    "bytes": 19310,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/87cdb79a8cbe9106/b4_unified_u12d_r2_20261127_160630_30ba34a5.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12d_r2_prepare_20261127_160630_b91e0f32.py",
+    "sha256": "5fc88ab98b428ebae5334f7c0c65ffc4e6102bb2dc867f37a6c13f409614dda7",
+    "bytes": 7863,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/5fc88ab98b428eba/b4_unified_u12d_r2_prepare_20261127_160630_b91e0f32.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12f_20261127_161043_c516372b.py",
+    "sha256": "5d2c8a504b395e5dd0a9f79115dcc74732c36f04fef35283fbf205efc9c21a33",
+    "bytes": 12100,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u12f_r2_20261127_161149_dc4dfef9.py",
+    "sha256": "2635424daa5d995b13fe87149d6067ed77996744ce144018ca2971356f00caf8",
+    "bytes": 11730,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u13b_20261127_161330_f2e37168.py",
+    "sha256": "71cda7c7020de7d729aaef9a554d398aa2c6531fbe494d707e5cf603e0664483",
+    "bytes": 8705,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/71cda7c7020de7d7/b4_unified_u13b_20261127_161330_f2e37168.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u13c_20261127_161612_e54f1cf1.py",
+    "sha256": "6821625183b08265533529b524a686537fef885876ebc86f9b8bf477c0c3a9f1",
+    "bytes": 7726,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/6821625183b08265/b4_unified_u13c_20261127_161612_e54f1cf1.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u3_u5_r1_20261127_111327_373b1943.py",
+    "sha256": "0f19b10b6d31c19691862913d089a7bdc610f39f005f62ccf1d577382d117a19",
+    "bytes": 14185,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/0f19b10b6d31c196/b4_unified_u3_u5_r1_20261127_111327_373b1943.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u5c_r1_20261127_112602_dc141966.py",
+    "sha256": "3a6c682cddd5a1c142b018f6d5088cd8e54e56b0ec52a1c7ae7048d30ee15a3e",
+    "bytes": 16943,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u6b_r1_20261127_111900_86dd5b20.py",
+    "sha256": "ec6feb157f243485c59320e1511e946fb84eebdfa4351ac775f3860bb13da46f",
+    "bytes": 10599,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/ec6feb157f243485/b4_unified_u6b_r1_20261127_111900_86dd5b20.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u6b_r2_20261127_112042_80aeeffa.py",
+    "sha256": "4bab4c5eda653a4a9f2cab6ce3f8c4250fee6290165945c1632a598f5de3c958",
+    "bytes": 10627,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/4bab4c5eda653a4a/b4_unified_u6b_r2_20261127_112042_80aeeffa.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u6c_r1_20261127_112152_8e5b0f6c.py",
+    "sha256": "1d04a172c0c6aa962e9e6c14850202d440201b064c9e8364745bdbedc80fa2bc",
+    "bytes": 13685,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/1d04a172c0c6aa96/b4_unified_u6c_r1_20261127_112152_8e5b0f6c.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u6d_r1_20261127_112416_e28cee7f.py",
+    "sha256": "18203c11953238772443452227c55a43cc789faf242906bd240e5121e5849fa7",
+    "bytes": 20738,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7a_r1_20261127_115246_821686f5.py",
+    "sha256": "914683770b7137630bd1578d1a2df9d5f2d958672e3a4be03912f3b140601771",
+    "bytes": 14278,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/914683770b713763/b4_unified_u7a_r1_20261127_115246_821686f5.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7b_r1_20261127_115528_15b83a0d.py",
+    "sha256": "3d7d6b16850454693bacbd8ff55b6bbdf917e5b76bffc6ee3243fe6b1cee0494",
+    "bytes": 21042,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7b_r2_20261127_115641_709027c7.py",
+    "sha256": "047bcac148eaea313037bc15b181b67690a53ad46e7c43692674bbeaa5f0fb39",
+    "bytes": 22002,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7b_r3_20261127_120316_3dba7411.py",
+    "sha256": "2885a67b04292f68383bb87e0c0cae7a68d4fbf7de86db60436756668959f517",
+    "bytes": 22812,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7b_r3_probe_20261127_120316_3dba7411.py",
+    "sha256": "a4e6c4854ed48de716cdfd356701487f6e84b0cca1c82350c31af08b0749c994",
+    "bytes": 2422,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/a4e6c4854ed48de7/b4_unified_u7b_r3_probe_20261127_120316_3dba7411.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7c_r1_20261127_120540_45eccb3e.py",
+    "sha256": "15dd6ba507c1fa25c84bccd930611677e57fed9381f7c6c1dc4aeb672b087fda",
+    "bytes": 24963,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/15dd6ba507c1fa25/b4_unified_u7c_r1_20261127_120540_45eccb3e.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7c_r1_20261127_120659_54f577e0.py",
+    "sha256": "15dd6ba507c1fa25c84bccd930611677e57fed9381f7c6c1dc4aeb672b087fda",
+    "bytes": 24963,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/15dd6ba507c1fa25/b4_unified_u7c_r1_20261127_120540_45eccb3e.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7c_r2_20261127_120926_722ddb7d.py",
+    "sha256": "2f19f5f3bbac33a94273f3627540abd3021183f3789e78f0dda7d39d74e72b11",
+    "bytes": 27898,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/2f19f5f3bbac33a9/b4_unified_u7c_r2_20261127_120926_722ddb7d.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u7c_r2_20261127_131737_b92eb15c.py",
+    "sha256": "2f19f5f3bbac33a94273f3627540abd3021183f3789e78f0dda7d39d74e72b11",
+    "bytes": 27898,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/2f19f5f3bbac33a9/b4_unified_u7c_r2_20261127_120926_722ddb7d.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u8_r1_20261127_121059_b596286b.py",
+    "sha256": "86465d7d7ff609f2ed3cc0eb634f6115b7dd3f4c3c2ebe7a3252d722f270001e",
+    "bytes": 12439,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/86465d7d7ff609f2/b4_unified_u8_r1_20261127_121059_b596286b.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9a_r1_20261127_121749_98dadc39.py",
+    "sha256": "d22b441e3777286fddf2d40db02fa0c8fa16c7f1ed5c7685b9a571b4bb8c0abc",
+    "bytes": 20277,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b1_r1_20261127_122111_dcaefa13.py",
+    "sha256": "137aa67ee6312a28ed1ca3f8a8596f8582fc033303e6cf98e625594bc37d029a",
+    "bytes": 19238,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b2a_r1_20261127_122312_747dceaf.py",
+    "sha256": "f4453cdb42e9cf0cace32e55c2167929df7f589fb2c461045716d5ab82a7f766",
+    "bytes": 24286,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b2a_r2_20261127_131809_322d6f65.py",
+    "sha256": "9c4f17378c42e4ad56350a7223647f40f3fe591bc43503815018d92101e1039e",
+    "bytes": 28976,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b2a_r2_prepare_20261127_131809_dda8a90d.py",
+    "sha256": "8628f666170aa867730c1e3097914d5abd534ab91b725ec8bbf359dd5fb8b425",
+    "bytes": 10186,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/8628f666170aa867/b4_unified_u9b2a_r2_prepare_20261127_131809_dda8a90d.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b2b_r1_20261127_131953_5a623f84.py",
+    "sha256": "753ae079f0bca3d01e4d050b9a033e30941d018468eafe2914cb5a7f12cc20e0",
+    "bytes": 17552,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b2b_r2_20261127_134031_3014760e.py",
+    "sha256": "86bd81e4dc391da2a4525b31c660879b21f06841d781db5a05d17ca7936c45cd",
+    "bytes": 23427,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b2b_r2_prepare_20261127_134031_e2ae1d89.py",
+    "sha256": "f18c1ef8d1d6baddc7bd7e81aca21f87970f90aa2aa03e289db61472fb2d28b5",
+    "bytes": 10874,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b3a_r1_20261127_134205_415d559a.py",
+    "sha256": "ecc0cc075ef29f2760a20b93de7c655026d44b43fe063d2487846dfa646647f2",
+    "bytes": 9233,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b3b_d1_20261127_134542_e957a00e.py",
+    "sha256": "9d934b8a9da4e45899324dd8967e0e43f8588f46752cf5d4617001ea55b46a6c",
+    "bytes": 16088,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b3b_r1_20261127_134335_0a234977.py",
+    "sha256": "0db6a6c3fe4da9bf588e844f272335d1e7c26de2b676dc3b4ce8cbb98045efcd",
+    "bytes": 24026,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b3b_r2_20261127_134734_92fd3e23.py",
+    "sha256": "129d48a79209ab50494f6f48d7387d62866b8ea89569e378f38762ed62e00e55",
+    "bytes": 26741,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b3b_r2_prepare_20261127_134734_eaceaf81.py",
+    "sha256": "cf1de557c75093222e3b72705d775eb8c3250e8a50b00bafe3038d6129d17fc8",
+    "bytes": 25376,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/b4_unified_u9b4_r1_20261127_135310_89f463d4.py",
+    "sha256": "f5ff0c87965a86d8e5f4047107045eeca01f93bda9a6c92796c5c35e3088a992",
+    "bytes": 24410,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_1A_20261127_163456_b8958aed.py",
+    "sha256": "01d354eb0c0105324243a3544225adc39a84fc0f0d0a02987c75a5bb1214f6ec",
+    "bytes": 14508,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_1A_D1_20261127_163803_ad4ab4e7.py",
+    "sha256": "17ca2ffb5fa08c1c0fd5ea73e2d0e29165b3daf6fa987ffd24da996fcd2cfd0b",
+    "bytes": 5879,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/17ca2ffb5fa08c1c/BTWN_B5_1A_D1_20261127_163803_ad4ab4e7.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_1A_R2_20261127_163640_2a5c3afa.py",
+    "sha256": "ced71458d5d8fb6a919575a8ca342b4fdaa1330c4ec07f8fc8b85ca851e5c611",
+    "bytes": 16257,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_1A_R3_20261127_163959_1d236cb7.py",
+    "sha256": "285a62358b9b2ef037b46e64820854ac20f710e078269e0374b479afd4fb1826",
+    "bytes": 25624,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_1B_20261127_164256_9d70f434.py",
+    "sha256": "fb2ad35b25dc3bd606f69efcda4358b9f5284065692afdd25268f29103fdae17",
+    "bytes": 13624,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_1C_20261127_164758_69a09cc3.py",
+    "sha256": "fc5ebf2b088e4c9dbaf9bcf1938ad0ae9eb65c56bc30ef5db16d2c36737acc78",
+    "bytes": 8232,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/fc5ebf2b088e4c9d/BTWN_B5_1C_20261127_164758_69a09cc3.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2A_20261127_171750_aea3f093.py",
+    "sha256": "cb8b62e3c692b0cc7503ad3460c469d8b89f981c170e2e5c7c7b95092f1cd7c1",
+    "bytes": 13653,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2B_20261127_173047_f0c27ccd.py",
+    "sha256": "8dfc286c95605294fb00a48a2f7c0eb8301d04141105e8edf4debf3cb961fba1",
+    "bytes": 27399,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2C_20261127_173356_02801c2e.py",
+    "sha256": "d85bad36846339f6361bc3d3406968c42f3c1ecc61a0fdb7c162c25d6a906a3c",
+    "bytes": 29246,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2D1_20261127_173711_ebc18a07.py",
+    "sha256": "93c4e0702de630b7965b6b1bc66f95a443718177fb7ab0fc913b42025f8bd9ea",
+    "bytes": 12064,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2D2_20261127_173946_6da756a7.py",
+    "sha256": "b86604daaf8539fb8f7e3cb517fb5bd77d849688015f31e1905a26ed30253c03",
+    "bytes": 22408,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2D3_20261127_174353_adf378bf.py",
+    "sha256": "8f3a119bc509788fd8b4bdc289984a57de8141a5438c5ca894087b584c6aa50e",
+    "bytes": 26275,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/BTWN_B5_2D4_20261127_174650_9a0edb81.py",
+    "sha256": "4ca83b57fed9fd1914324dc6b34f6f3f7ce7aa10a91b8507ee1d3550a6c31755",
+    "bytes": 13653,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/BTWN_U13_finalize_20261127_162400_0ab33d94.py",
+    "sha256": "ff022a2072916c180dd76789b50d255b540fa67f96939e43d83b0dbd53fc0061",
+    "bytes": 30155,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/BTWN_U13_finalize_R2_20261127_162825_7ea1c72b.py",
+    "sha256": "42b53353b4280c8811759d2345a4c3053be6071a46048f4a6dbf9de85a574e53",
+    "bytes": 32906,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/CoupleJudge_B4_3B1_SQLite_R1.zip",
+    "sha256": "9061b5ebb0b0ee90870e610fefaabf9530c08b0601532d10f6b173580cb9e410",
+    "bytes": 6666,
+    "status": "PARTIAL_ZIP_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/b85b007cfba2dd76/migration.py.txt",
+      "archive/development/2026-11-27_batch04/references/c9fba689058f79bc/build.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/CoupleJudge_B4_3B2_MySQL_R1.zip",
+    "sha256": "102f22c17592df58438ace05ddbf6d5abf8e31a5f9a280c77279a12dc6fc5b65",
+    "bytes": 16760,
+    "status": "PARTIAL_ZIP_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/00ab0755d536b502/0001_initial_initial_six_table_schema.py.txt",
+      "archive/development/2026-11-27_batch04/references/42986d81c9ea860c/build.py.txt",
+      "archive/development/2026-11-27_batch04/references/50552933acaee90d/baseline.json.txt",
+      "archive/development/2026-11-27_batch04/references/5633e2ee0e8aaa64/changes.json.txt",
+      "archive/development/2026-11-27_batch04/references/5d52a7a09a4e5f7d/0002_outcomes_add_final_choice_and_reporter.py.txt",
+      "archive/development/2026-11-27_batch04/references/5e7cb4eee0e7f62e/migration_mysql.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/u10_bug001_d1_20261127_142535_c3f8c19c.py",
+    "sha256": "6a92497902e3bcbcfe75cdf20ae2262fb34c3f17fc9999d6e47fb0e18fc242b2",
+    "bytes": 9727,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/6a92497902e3bcbc/u10_bug001_d1_20261127_142535_c3f8c19c.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/u10_bug001_d2_20261127_142859_7e3fe6da.py",
+    "sha256": "4b5a53b25b585686c9f1da75b92386cbba9446a5162c9740d69182eed31fd547",
+    "bytes": 11152,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/4b5a53b25b585686/u10_bug001_d2_20261127_142859_7e3fe6da.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/u10_bug001_d2_prepare_20261127_142859_6cc49443.py",
+    "sha256": "38e2cdf513f7209a12c38951bbe4a8783294fab3c0661f89267834d115276a65",
+    "bytes": 5827,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/38e2cdf513f7209a/u10_bug001_d2_prepare_20261127_142859_6cc49443.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/u10_bug001_d3a_20261127_143259_1dd979cc.py",
+    "sha256": "7acedc7683aec6392a7703ca042e24fe97e3cd9999901f0cfe032921ede939c2",
+    "bytes": 11325,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/7acedc7683aec639/u10_bug001_d3a_20261127_143259_1dd979cc.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/u10_bug001_d3a_prepare_20261127_143259_63c0e833.py",
+    "sha256": "2703d038003937917299848b77908561527c91fca1f97126336278bc87f0438e",
+    "bytes": 3829,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/2703d03800393791/u10_bug001_d3a_prepare_20261127_143259_63c0e833.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/B4_3B1_Patch_20261125_211350_abd784cc/CoupleJudge_B4_3B1_SQLite_R1.zip",
+    "sha256": "9061b5ebb0b0ee90870e610fefaabf9530c08b0601532d10f6b173580cb9e410",
+    "bytes": 6666,
+    "status": "PARTIAL_ZIP_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/b85b007cfba2dd76/migration.py.txt",
+      "archive/development/2026-11-27_batch04/references/c9fba689058f79bc/build.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/B4_3B1_Patch_20261125_211350_abd784cc/Source/build.py",
+    "sha256": "c9fba689058f79bc3c0f5d3080f12ea1396f59343f28445d264a5b36be0a7503",
+    "bytes": 3390,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/c9fba689058f79bc/build.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/B4_3B1_Patch_20261125_211350_abd784cc/Source/migration.py",
+    "sha256": "b85b007cfba2dd76b119402f46ea29a2683966affb1f8a6ece6635b1a905c261",
+    "bytes": 11518,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/b85b007cfba2dd76/migration.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/B4_3B1_Patch_20261125_211350_abd784cc/Source/test.py",
+    "sha256": "2c55c76a3b30fa2daee7db544eb14f4dac998301a7096810243dac501007f95e",
+    "bytes": 4899,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/CoupleJudge_B4_3B2_MySQL_R1.zip",
+    "sha256": "102f22c17592df58438ace05ddbf6d5abf8e31a5f9a280c77279a12dc6fc5b65",
+    "bytes": 16760,
+    "status": "PARTIAL_ZIP_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/00ab0755d536b502/0001_initial_initial_six_table_schema.py.txt",
+      "archive/development/2026-11-27_batch04/references/42986d81c9ea860c/build.py.txt",
+      "archive/development/2026-11-27_batch04/references/50552933acaee90d/baseline.json.txt",
+      "archive/development/2026-11-27_batch04/references/5633e2ee0e8aaa64/changes.json.txt",
+      "archive/development/2026-11-27_batch04/references/5d52a7a09a4e5f7d/0002_outcomes_add_final_choice_and_reporter.py.txt",
+      "archive/development/2026-11-27_batch04/references/5e7cb4eee0e7f62e/migration_mysql.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/0001_initial_initial_six_table_schema.py",
+    "sha256": "00ab0755d536b502a1e17d3d25f7d2e183ffd8b1686a29d64c5a6fb9ccbe258c",
+    "bytes": 8136,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/migrations/versions/0001_initial_initial_six_table_schema.py"
+    ]
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/0002_outcomes_add_final_choice_and_reporter.py",
+    "sha256": "5d52a7a09a4e5f7d6c94ba7966d44284d4040c7730b5b11c08d2e2ca67268bc8",
+    "bytes": 1276,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/migrations/versions/0002_outcomes_add_final_choice_and_reporter.py"
+    ]
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/0008_wechat_auth_sessions.py",
+    "sha256": "7f7ece9ff4244c08976d9a91919d5025057add0a0d4aec2c154ff5e287c207d8",
+    "bytes": 1249,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/migrations/versions/0008_wechat_auth_sessions.py"
+    ]
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/baseline.json",
+    "sha256": "50552933acaee90d4d683fdec636efec044c5129ce13554ecde71fda0fdfda95",
+    "bytes": 6498,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/50552933acaee90d/baseline.json.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/build.py",
+    "sha256": "42986d81c9ea860c1a104db65de355224293c90bcef89a950542c1041c497485",
+    "bytes": 3487,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/42986d81c9ea860c/build.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/changes.json",
+    "sha256": "5633e2ee0e8aaa64f1ef90cf1a465937a82d4eb20d944a784c03d3d3686ea5ba",
+    "bytes": 398,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/5633e2ee0e8aaa64/changes.json.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/migration_mysql.py",
+    "sha256": "5e7cb4eee0e7f62e3916272ac58413288cc74738e9c398286b15f3b65a6d7ca1",
+    "bytes": 11329,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/migrations/g01_mysql_implementation.py"
+    ]
+  },
+  {
+    "path": "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/run_mysql.py",
+    "sha256": "e9ce54ada7dc3e2677c3a907113d6301df5dc9fc8ebbb96cc5c3eaf7d201db9a",
+    "bytes": 13174,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/b4_3c1_revision_test.py",
+    "sha256": "b4a6a4eab51fe1f178312a862f99049936736fad56bb9afef843775b416ed9ee",
+    "bytes": 12358,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/b4_3c2a_backup_restore.py",
+    "sha256": "41cf0ee2b2f2b6a224cd81116d2125a580354d47dd3bb45b2483e0b97be17488",
+    "bytes": 14538,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/b4_9b6c_https_r1.py",
+    "sha256": "cdf7e286e4b37c9d31bfbebce8bc826028fa2056ddef8af67341ab392be9ca97",
+    "bytes": 23654,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1A_D1.py",
+    "sha256": "17ca2ffb5fa08c1c0fd5ea73e2d0e29165b3daf6fa987ffd24da996fcd2cfd0b",
+    "bytes": 5879,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/17ca2ffb5fa08c1c/BTWN_B5_1A_D1_20261127_163803_ad4ab4e7.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1A_prepare.py",
+    "sha256": "01d354eb0c0105324243a3544225adc39a84fc0f0d0a02987c75a5bb1214f6ec",
+    "bytes": 14508,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1A_prepare_R2.py",
+    "sha256": "ced71458d5d8fb6a919575a8ca342b4fdaa1330c4ec07f8fc8b85ca851e5c611",
+    "bytes": 16257,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1A_prepare_R3.py",
+    "sha256": "285a62358b9b2ef037b46e64820854ac20f710e078269e0374b479afd4fb1826",
+    "bytes": 25624,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1B_preflight.py",
+    "sha256": "fb2ad35b25dc3bd606f69efcda4358b9f5284065692afdd25268f29103fdae17",
+    "bytes": 13624,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1C_baseline.py",
+    "sha256": "fc5ebf2b088e4c9dbaf9bcf1938ad0ae9eb65c56bc30ef5db16d2c36737acc78",
+    "bytes": 8232,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/fc5ebf2b088e4c9d/BTWN_B5_1C_20261127_164758_69a09cc3.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2A_diagnose.py",
+    "sha256": "cb8b62e3c692b0cc7503ad3460c469d8b89f981c170e2e5c7c7b95092f1cd7c1",
+    "bytes": 13653,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2B_identity.py",
+    "sha256": "8dfc286c95605294fb00a48a2f7c0eb8301d04141105e8edf4debf3cb961fba1",
+    "bytes": 27399,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2C_unbound.py",
+    "sha256": "d85bad36846339f6361bc3d3406968c42f3c1ecc61a0fdb7c162c25d6a906a3c",
+    "bytes": 29246,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2D1_prepare.py",
+    "sha256": "93c4e0702de630b7965b6b1bc66f95a443718177fb7ab0fc913b42025f8bd9ea",
+    "bytes": 12064,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2D2_runtime.py",
+    "sha256": "b86604daaf8539fb8f7e3cb517fb5bd77d849688015f31e1905a26ed30253c03",
+    "bytes": 22408,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2D3_protocol.py",
+    "sha256": "8f3a119bc509788fd8b4bdc289984a57de8141a5438c5ca894087b584c6aa50e",
+    "bytes": 26275,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2D4_build.py",
+    "sha256": "4ca83b57fed9fd1914324dc6b34f6f3f7ce7aa10a91b8507ee1d3550a6c31755",
+    "bytes": 13653,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_Downloads_Organizer.py",
+    "sha256": "4bc7621ae43f88c440a84d56b429aefc03ff74b83ff58ba1cb35502d42d30efe",
+    "bytes": 10532,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/4bc7621ae43f88c4/BTWN_Downloads_Organizer.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_U13_finalize.py",
+    "sha256": "ff022a2072916c180dd76789b50d255b540fa67f96939e43d83b0dbd53fc0061",
+    "bytes": 30155,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_U13_finalize_R2.py",
+    "sha256": "42b53353b4280c8811759d2345a4c3053be6071a46048f4a6dbf9de85a574e53",
+    "bytes": 32906,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/collect_couplejudge_reusable_assets_v1_1.py",
+    "sha256": "af12f48c76108ce0a5d80a96997558f317cf326d75b8ad616e54f84c8eb1adab",
+    "bytes": 919553,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127.zip",
+    "sha256": "ba740fb28da0c75feed62d0b968b397e36bc181a1aa91da4bb7591280966507e",
+    "bytes": 66622,
+    "status": "PARTIAL_ZIP_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/2558eff374e25b34/index.scss.txt",
+      "archive/development/2026-11-27_batch04/references/282d35c5a0349f25/app.config.ts.txt",
+      "archive/development/2026-11-27_batch04/references/2db476501a38ad02/api-client.ts.txt",
+      "archive/development/2026-11-27_batch04/references/3243dba1a37177a2/source_manifest.json.txt",
+      "archive/development/2026-11-27_batch04/references/339fa580ccb435de/index.tsx.txt",
+      "archive/development/2026-11-27_batch04/references/38e32dbae5b2ce8c/index.tsx.txt",
+      "archive/development/2026-11-27_batch04/references/3e82e8b4c48922a0/decision-api.ts.txt",
+      "archive/development/2026-11-27_batch04/references/46c2c7bf0b0985cd/api-config.ts.txt",
+      "archive/development/2026-11-27_batch04/references/48f898a3e9cb6949/app.ts.txt",
+      "archive/development/2026-11-27_batch04/references/4d65170a8ec2502b/tsconfig.json.txt",
+      "archive/development/2026-11-27_batch04/references/5dd56daefc2e75ae/wechat-login.ts.txt",
+      "archive/development/2026-11-27_batch04/references/66dd9b63401e32f6/index.scss.txt",
+      "archive/development/2026-11-27_batch04/references/679b024aa1ce2142/index.tsx.txt",
+      "archive/development/2026-11-27_batch04/references/6b8aa5f115c07186/couple-api.ts.txt",
+      "archive/development/2026-11-27_batch04/references/87352784228d311a/babel.config.js.txt",
+      "archive/development/2026-11-27_batch04/references/99c36fd1941721fa/index.tsx.txt",
+      "archive/development/2026-11-27_batch04/references/9bebd5e9b69e4d5a/package.json.txt",
+      "archive/development/2026-11-27_batch04/references/a1d67c8082404cb2/index.scss.txt",
+      "archive/development/2026-11-27_batch04/references/af0d8dade62e4eb8/index.tsx.txt",
+      "archive/development/2026-11-27_batch04/references/b2b3b0e97ee88161/index.tsx.txt",
+      "archive/development/2026-11-27_batch04/references/bb4f9f1c2ffcf3bb/dev.ts.txt",
+      "archive/development/2026-11-27_batch04/references/be61857bb5756927/index.scss.txt",
+      "archive/development/2026-11-27_batch04/references/bfae5abd74cd5a46/index.config.ts.txt",
+      "archive/development/2026-11-27_batch04/references/c62cae25b01fdbfb/index.tsx.txt",
+      "archive/development/2026-11-27_batch04/references/e3b0c44298fc1c14/__init__.py.txt",
+      "archive/development/2026-11-27_batch04/references/ec0d4ea390c0668b/index.tsx.txt",
+      "archive/development/2026-11-27_batch04/references/ef5a198a7a15eb0c/index.scss.txt",
+      "archive/development/2026-11-27_batch04/references/fa3f2383746fc000/index.tsx.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/source_manifest.json",
+    "sha256": "3243dba1a37177a2aafe8e002b2d520f944a7610661a7d1306346aa5f0907c96",
+    "bytes": 5676,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/3243dba1a37177a2/source_manifest.json.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/babel.config.js",
+    "sha256": "87352784228d311aac43d99781095733a0110b6336a90957a7e1fdf83ba7ee98",
+    "bytes": 392,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/btwn-session-build-QJQtfW/babel.config.js",
+      "frontend/babel.config.js"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/package.json",
+    "sha256": "9bebd5e9b69e4d5ab50e25724de4b4955c209f356015128a80e0bd913e54cb65",
+    "bytes": 2111,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/btwn-session-build-QJQtfW/package.json",
+      "frontend/package.json"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/tsconfig.json",
+    "sha256": "4d65170a8ec2502ba65dd814a3a0de3308462d01245ab19903e197e68009a4c0",
+    "bytes": 712,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/btwn-session-build-QJQtfW/tsconfig.json"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/config/dev.ts",
+    "sha256": "bb4f9f1c2ffcf3bb714848afec6287605c971ae2d41d6268984bbdd36b3cf456",
+    "bytes": 184,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/btwn-session-build-QJQtfW/config/dev.ts",
+      "frontend/config/dev.ts"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/config/index.ts",
+    "sha256": "f75af83e6f0f96a7d9f68a61f3c110af262422258a7afde242064a976f086ac8",
+    "bytes": 2668,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/btwn-session-build-QJQtfW/config/index.ts"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/config/prod.ts",
+    "sha256": "6cd2a5668a26769f987fa6e983148d51c4f64f06555dbc0cb26c61ffe38ed58d",
+    "bytes": 1252,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/btwn-session-build-QJQtfW/config/prod.ts",
+      "frontend/config/prod.ts"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/app.config.ts",
+    "sha256": "282d35c5a0349f25ff14121a842330679d8f233a4927188d32bb9b0d7705d651",
+    "bytes": 1571,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/282d35c5a0349f25/app.config.ts.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/app.scss",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/__init__.py",
+      "backend/app/api/__init__.py",
+      "backend/app/schemas/__init__.py",
+      "backend/app/services/__init__.py",
+      "backend/migrations_mysql/versions/.gitkeep",
+      "backend/scripts/__init__.py",
+      "docs/btwn-hoc-fresh-2a6cc7e6/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/src/app.scss",
+      "docs/ss/btwn-runtime-mock.stdout.log",
+      "frontend/src/app.scss"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/app.ts",
+    "sha256": "48f898a3e9cb694930b669b768bbcab3d6df30ea7ef16b6dc4c8cabc4f590b8b",
+    "bytes": 7924,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/48f898a3e9cb6949/app.ts.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/couple-link/index.scss",
+    "sha256": "66dd9b63401e32f642764779c18c84abee16c8903e14014dc28ea8f0e65ab6d6",
+    "bytes": 2289,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/66dd9b63401e32f6/index.scss.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/couple-link/index.tsx",
+    "sha256": "679b024aa1ce2142a05e836783855b6991e848da11a898e95cd7c9dd83a15951",
+    "bytes": 7130,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/679b024aa1ce2142/index.tsx.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/decision-invite/index.scss",
+    "sha256": "be61857bb57569273753251d0af667ce983b00b8dd79addd2a7b11d4bc16df6c",
+    "bytes": 2041,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/be61857bb5756927/index.scss.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/decision-invite/index.tsx",
+    "sha256": "af0d8dade62e4eb8415d6710b6c7c605ce7c3b174de14779f10ed7bf2c439874",
+    "bytes": 2356,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/af0d8dade62e4eb8/index.tsx.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/decision-outcome/index.tsx",
+    "sha256": "99c36fd1941721fa4e3676e5319fbbbe635a738c37caa4ff9c1952c31c090df0",
+    "bytes": 43378,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/99c36fd1941721fa/index.tsx.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/decision-recommendation/index.tsx",
+    "sha256": "ec0d4ea390c0668bb4d5ae1d02c4d4661b86b9f86369b1fa6dcc0ec5c3947865",
+    "bytes": 17952,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/ec0d4ea390c0668b/index.tsx.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/decisions/index.scss",
+    "sha256": "ef5a198a7a15eb0cd465f3e657c0bb5395bc6f99b44d66ec11f764e6d5bef4f8",
+    "bytes": 2023,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/ef5a198a7a15eb0c/index.scss.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/decisions/index.tsx",
+    "sha256": "fa3f2383746fc000959aa80f8eb558c67f2d586f20727f3de8404e350d63aa07",
+    "bytes": 25857,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/fa3f2383746fc000/index.tsx.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/index/index.config.ts",
+    "sha256": "bfae5abd74cd5a4604230c5ad48ba6a7625d365628ba8ad921bdb7e8db6089e0",
+    "bytes": 72,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/btwn-session-build-QJQtfW/src/pages/index/index.config.ts",
+      "frontend/src/pages/index/index.config.ts"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/index/index.scss",
+    "sha256": "2558eff374e25b34e66391b60d730f03bf631bce1f859daefb74b69dd365dfe8",
+    "bytes": 3251,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/2558eff374e25b34/index.scss.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/index/index.tsx",
+    "sha256": "38e32dbae5b2ce8c79b3cf6b535abb3af1f632e31b43b3c1d27070cc56ba5430",
+    "bytes": 7674,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/38e32dbae5b2ce8c/index.tsx.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/love-bank/index.tsx",
+    "sha256": "c62cae25b01fdbfb7398c4ac971ca70b09181dfad1789806c0470802f3fc78ab",
+    "bytes": 10952,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/c62cae25b01fdbfb/index.tsx.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/my-proposal/index.scss",
+    "sha256": "a1d67c8082404cb2d4e7349da0809adad60e7041cfe67228ab1f6ed7677d2fab",
+    "bytes": 2712,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/a1d67c8082404cb2/index.scss.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/my-proposal/index.tsx",
+    "sha256": "339fa580ccb435de5eeb9c9c68315148e35cf63db5128a1381c5ba09d61fa039",
+    "bytes": 28540,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/339fa580ccb435de/index.tsx.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/pages/profile/index.tsx",
+    "sha256": "b2b3b0e97ee88161214ecbfa234bb2ba3aa855e42f805d7463ab7d54f2f03363",
+    "bytes": 11517,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/b2b3b0e97ee88161/index.tsx.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/services/api-client.ts",
+    "sha256": "2db476501a38ad02c7b2597af5e47e81f880f981da1c4ff2d852d4c96eb5fa84",
+    "bytes": 3154,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/2db476501a38ad02/api-client.ts.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/services/api-config.ts",
+    "sha256": "46c2c7bf0b0985cdc11507f84500714d9c8df39b0fc7569b9f2379b6ef3614a3",
+    "bytes": 227,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/46c2c7bf0b0985cd/api-config.ts.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/services/auth-session.ts",
+    "sha256": "58e165fade4726cbd70cfc0bbbc815b36bc79a2722f601548eff66307c65c272",
+    "bytes": 1401,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/58e165fade4726cb/auth-session.ts.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/services/couple-api.ts",
+    "sha256": "6b8aa5f115c07186c11bd84c46a02062942b9fec36181d70244067dab8c351b7",
+    "bytes": 1046,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/6b8aa5f115c07186/couple-api.ts.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/services/decision-api.ts",
+    "sha256": "3e82e8b4c48922a0258ebc960e4dbf9325f34755638a8917ff2f5854fcae1697",
+    "bytes": 11701,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/3e82e8b4c48922a0/decision-api.ts.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/src/services/wechat-login.ts",
+    "sha256": "5dd56daefc2e75ae0e196d5cfa9f2655f4dfa03f3251b7649dc808aae3d503b1",
+    "bytes": 1560,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/5dd56daefc2e75ae/wechat-login.ts.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127/frontend/types/global.d.ts",
+    "sha256": "5da18b989170cd4f096b59e798df1bdd6f84cac40fc18adaaf61de23488c45b1",
+    "bytes": 970,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/btwn-session-build-QJQtfW/types/global.d.ts",
+      "frontend/types/global.d.ts"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/BUILD_SHA256.json",
+    "sha256": "c1b75061f1ed63545d0bac5b59462b8835aadba52141a367c022d46740d72940",
+    "bytes": 11641,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/c1b75061f1ed6354/BUILD_SHA256.json.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/CANDIDATE_BASELINE_REVIEW.md",
+    "sha256": "102b61c7e7b8583a9713cb9029f5752cd29b11ca6f564704ef8c231a93c0a10d",
+    "bytes": 2603,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/102b61c7e7b8583a/CANDIDATE_BASELINE_REVIEW.md.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/CONFIG_DIFF.json",
+    "sha256": "a13f1a6ce736a09c1776473ed985f415681963c76ff0d6889b2ee4f23c4e84e3",
+    "bytes": 5401,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/a13f1a6ce736a09c/CONFIG_DIFF.json.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/CONFIG_DRIFT_REVIEW.md",
+    "sha256": "65f815d16f7c228a2639b01231b9c1d0da0d72b74ea757b366182d816656cf6b",
+    "bytes": 2505,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/INTEGRATION_GATE.json",
+    "sha256": "2ff1d44148d3ff3f02d98b683ba150192988e0b6e956c18ef5829a53cb2b4a8d",
+    "bytes": 741,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/2ff1d44148d3ff3f/INTEGRATION_GATE.json.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/SOURCE_SHA256.json",
+    "sha256": "6c64305a992d07441dd1c8e10a10870040fa058484a76145c3a467340873a35f",
+    "bytes": 29935,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/6c64305a992d0744/SOURCE_SHA256.json.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/candidate_current_source_sha256.json",
+    "sha256": "ce6dc0da329c493134bd711bc963ac6db67ced68938d51118696e97a4bad1d3b",
+    "bytes": 4994,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/ce6dc0da329c4931/candidate_current_source_sha256.json.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/index_tsx_1.diff",
+    "sha256": "7b49ba1f70723d206654ed896926149781584ff064733ba56e885717c716322f",
+    "bytes": 7176,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/7b49ba1f70723d20/index_tsx_1.diff.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/index_ts_3.diff",
+    "sha256": "64fafacd78d481f936511700dc9751e9930c1ed167a58a3f25022d101296dea2",
+    "bytes": 854,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/INTEGRATION_REVIEW.md",
+    "sha256": "027dedf19c543574685ccc88a98f2cbfc17418e3d8152d0d72cdb69e07dfddd4",
+    "bytes": 6834,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/027dedf19c543574/INTEGRATION_REVIEW.md.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/review.json",
+    "sha256": "144c3dc64e3652f3f3a54257841560291e3ecd7f995160715c2c410e8e0f81de",
+    "bytes": 2131,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Review/B4_UNIFIED_U13C_20261127_161612_3e1ecd35/B4_U13C_SOURCE_REVIEW.zip",
+    "sha256": "3e7ddf5978796d0d4867cbdae1e0e20662f9d840f8eabacfeff2dcc4b1a78f02",
+    "bytes": 87824,
+    "status": "PARTIAL_ZIP_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/8b3a54ed59109591/REVIEW_MANIFEST.json.txt",
+      "archive/development/2026-11-27_batch04/references/a4e6c4854ed48de7/b4_unified_u7b_r3_probe_20261127_120316_3dba7411.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_G01_B6B_Endpoint_Permission_Review_20261121.md",
+    "sha256": "7b7c892641edb1edf380a0ae00cc5af4bf2db9c65b290cdec6777996ad182ca0",
+    "bytes": 8647,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/BTWN_G01_B6B_Endpoint_Permission_Review_20261121.md"
+    ]
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_V5_3F2_Sources_3ea4f0058f9e.zip",
+    "sha256": "7c398cf2b66edbe3955d35d8c9fa32aa90a2a6373d52c41630553c39cb37b9b2",
+    "bytes": 17965,
+    "status": "PARTIAL_ZIP_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/04bdbaa67f558715/dependencies.py.txt",
+      "archive/development/2026-11-27_batch04/references/09a58b5b08f18d54/g01_mysql_lock_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/443ee1bdf29bd6bf/SOURCE_MANIFEST.txt.txt",
+      "archive/development/2026-11-27_batch04/references/453d8e757ce3c64d/g01_mysql_unlink_scope_stage_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/487ab4c8cc3674ca/couple_unlink.py.txt",
+      "archive/development/2026-11-27_batch04/references/4cf1b4da4c6865dd/database.py.txt",
+      "archive/development/2026-11-27_batch04/references/50c7d3989afd2f96/requirements.txt.txt",
+      "archive/development/2026-11-27_batch04/references/576c28e81e7e307f/__init__.py.txt",
+      "archive/development/2026-11-27_batch04/references/68b4f47fd247d597/main.py.txt",
+      "archive/development/2026-11-27_batch04/references/9eea3e3f7f5eba17/g01_asgi_couple_me_send_guard_stage_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/affdbef6a51e9828/couples.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_V5_Source_Review.zip",
+    "sha256": "49abffb6d2a90a7fe399f36bdfe861336392b21b17b8fb60c59a01f112670693",
+    "bytes": 6825,
+    "status": "PARTIAL_ZIP_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/0fdddba4c57e004e/g01_asgi_couple_me_send_guard_stage_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/3b44ba12fcec2865/g01_asgi_couple_me_send_guard_stage_v3.py.txt",
+      "archive/development/2026-11-27_batch04/references/64ff47d6b6632f18/g01_mysql_read_scope_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/ea2d74fbe6fcc470/g01_asgi_couple_me_send_guard_stage_v4.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_V5_Source_Review/g01_asgi_couple_me_send_guard_stage_v2.py",
+    "sha256": "0fdddba4c57e004e1deebb1a273bad655cd258dafbf00ccf864d14c8512403ad",
+    "bytes": 9061,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/0fdddba4c57e004e/g01_asgi_couple_me_send_guard_stage_v2.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_V5_Source_Review/g01_asgi_couple_me_send_guard_stage_v3.py",
+    "sha256": "3b44ba12fcec286555d020c3b129ffa079e4ff480b6580b7f4f7fa5af6b5fcd1",
+    "bytes": 3190,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/3b44ba12fcec2865/g01_asgi_couple_me_send_guard_stage_v3.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_V5_Source_Review/g01_asgi_couple_me_send_guard_stage_v4.py",
+    "sha256": "ea2d74fbe6fcc470bd260604f3983fe4fbf514faca807e4eace7140019291cb9",
+    "bytes": 3196,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/ea2d74fbe6fcc470/g01_asgi_couple_me_send_guard_stage_v4.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Downloads_20261125_205834_613249/BTWN_V5_Source_Review/g01_mysql_read_scope_v1.py",
+    "sha256": "64ff47d6b6632f1829abc4621fadb45e1bd53f3fa441a749d63397c1bf7c2be3",
+    "bytes": 4112,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/64ff47d6b6632f18/g01_mysql_read_scope_v1.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Downloads_Archive/20261127_180330_8b09349e/CoupleJudge_B4_3B2_MySQL_R1.zip",
+    "sha256": "102f22c17592df58438ace05ddbf6d5abf8e31a5f9a280c77279a12dc6fc5b65",
+    "bytes": 16760,
+    "status": "PARTIAL_ZIP_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/00ab0755d536b502/0001_initial_initial_six_table_schema.py.txt",
+      "archive/development/2026-11-27_batch04/references/42986d81c9ea860c/build.py.txt",
+      "archive/development/2026-11-27_batch04/references/50552933acaee90d/baseline.json.txt",
+      "archive/development/2026-11-27_batch04/references/5633e2ee0e8aaa64/changes.json.txt",
+      "archive/development/2026-11-27_batch04/references/5d52a7a09a4e5f7d/0002_outcomes_add_final_choice_and_reporter.py.txt",
+      "archive/development/2026-11-27_batch04/references/5e7cb4eee0e7f62e/migration_mysql.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/b4_page_comparison.diff",
+    "sha256": "6ec93acc8361af94076c64232b05f9b10aa1734228d62afa2941cf0898e4a17d",
+    "bytes": 7209,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/6ec93acc8361af94/b4_page_comparison.diff.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/CJ-STD-001.md",
+    "sha256": "29eeb5c7cf9fc4416c8427f57ca8108f79b19b156990665b79cdc30c6daca9e7",
+    "bytes": 6829,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md"
+    ]
+  },
+  {
+    "path": "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/RDC-STD-001.md",
+    "sha256": "48820905e2308e0ba8f7f9d1dc8c588a9f4e6324f80deed888d762d99121bd4d",
+    "bytes": 4314,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/48820905e2308e0b/RDC-STD-001.md.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/RDC-STD-002.md",
+    "sha256": "85d07615d2f42d9fe5a30ae98dcdfdab03a38848004cc6bc0af0b0bb0c8799f5",
+    "bytes": 4944,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/85d07615d2f42d9f/RDC-STD-002.md.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/RDC_ARCHIVE_REGISTRY.md",
+    "sha256": "9369c71ec53073b85fc67cdf032895570890ce14112878d6c1650d10efa20b1f",
+    "bytes": 1821,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/9369c71ec53073b8/RDC_ARCHIVE_REGISTRY.md.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/POST_DEVICE_REVIEW_20261127_R1_af2cd450/remote_docs_diff.txt",
+    "sha256": "562d61e03ea0be373d092d2e9a8cfb327f9d48e39e9cb9167b7125ce8f0695c5",
+    "bytes": 976,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/562d61e03ea0be37/remote_docs_diff.txt.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338.zip",
+    "sha256": "17af7536466ed3150f98b166d5cfe9343760ef43c6c7706ea9379602f6832d47",
+    "bytes": 208236,
+    "status": "PARTIAL_ZIP_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/0423b55e30ddfbde/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/044b8f81a064e56a/compromise_record.py.txt",
+      "archive/development/2026-11-27_batch04/references/044fd8a4a3517cf5/user.py.txt",
+      "archive/development/2026-11-27_batch04/references/048962948f90defb/decision_recommendations.py.txt",
+      "archive/development/2026-11-27_batch04/references/04bdbaa67f558715/dependencies.py.txt",
+      "archive/development/2026-11-27_batch04/references/066941cee53a67d2/auth.py.txt",
+      "archive/development/2026-11-27_batch04/references/09a58b5b08f18d54/g01_mysql_lock_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/0a1e4a2c5a7fdb19/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/0bbd35cf77497f55/user.py.txt",
+      "archive/development/2026-11-27_batch04/references/0d2484a37926eada/recommendations.py.txt",
+      "archive/development/2026-11-27_batch04/references/0e448a9d06043937/g01_unified_first_retry_stage_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/0ee43de59b84f708/decision_outcomes.py.txt",
+      "archive/development/2026-11-27_batch04/references/0fc952472fce07f1/love_bank.py.txt",
+      "archive/development/2026-11-27_batch04/references/0fdddba4c57e004e/g01_asgi_couple_me_send_guard_stage_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/127192193342cc39/0005_love_bank_verified_support.py.txt",
+      "archive/development/2026-11-27_batch04/references/12ef300f9cd74034/decisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/15ec6687f502ea01/love_bank.py.txt",
+      "archive/development/2026-11-27_batch04/references/1a77fb16cd221e56/couple_linking.py.txt",
+      "archive/development/2026-11-27_batch04/references/1d416bcc7d49f45d/requirements.txt.txt",
+      "archive/development/2026-11-27_batch04/references/23c93b396de02ab5/current_couple_membership.py.txt",
+      "archive/development/2026-11-27_batch04/references/24d6b6239dd7a986/decision_recommendations.py.txt",
+      "archive/development/2026-11-27_batch04/references/2557120401dcf086/love_bank.py.txt",
+      "archive/development/2026-11-27_batch04/references/25b0aa25ee575a95/database.py.txt",
+      "archive/development/2026-11-27_batch04/references/2ac826da47cd3e3a/love_bank.py.txt",
+      "archive/development/2026-11-27_batch04/references/2e14636b430dffaf/decision_invitations.py.txt",
+      "archive/development/2026-11-27_batch04/references/2f88563414e83aa2/couple_lifecycle_event.py.txt",
+      "archive/development/2026-11-27_batch04/references/3112ff412e0d8285/0009_g01_unlink_lifecycle.py.txt",
+      "archive/development/2026-11-27_batch04/references/371c1addd6bb22e4/outcome_review.py.txt",
+      "archive/development/2026-11-27_batch04/references/37f93c5da25f114e/couple_invite.py.txt",
+      "archive/development/2026-11-27_batch04/references/3b44ba12fcec2865/g01_asgi_couple_me_send_guard_stage_v3.py.txt",
+      "archive/development/2026-11-27_batch04/references/3cbda06c112f64d0/recommendations.py.txt",
+      "archive/development/2026-11-27_batch04/references/3e334fbc83c05e34/0004_outcome_revisions_and_review_archives.py.txt",
+      "archive/development/2026-11-27_batch04/references/405e809f7e45c6e8/couple_unlink_request.py.txt",
+      "archive/development/2026-11-27_batch04/references/453d8e757ce3c64d/g01_mysql_unlink_scope_stage_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/48354c33dad3be7f/0002_outcomes_add_final_choice_and_reporter.py.txt",
+      "archive/development/2026-11-27_batch04/references/48669c6722cd1fe1/decision.py.txt",
+      "archive/development/2026-11-27_batch04/references/487ab4c8cc3674ca/couple_unlink.py.txt",
+      "archive/development/2026-11-27_batch04/references/4cf1b4da4c6865dd/database.py.txt",
+      "archive/development/2026-11-27_batch04/references/4d7c8ec2b5dc5c1e/decision_outcomes.py.txt",
+      "archive/development/2026-11-27_batch04/references/4f22b8770d0a5486/auth.py.txt",
+      "archive/development/2026-11-27_batch04/references/50c7d3989afd2f96/requirements.txt.txt",
+      "archive/development/2026-11-27_batch04/references/51778391923aa371/dependencies.py.txt",
+      "archive/development/2026-11-27_batch04/references/5197f2171fcf567f/main.py.txt",
+      "archive/development/2026-11-27_batch04/references/53716240817e3366/keyword_weighted_random.py.txt",
+      "archive/development/2026-11-27_batch04/references/54bd285fee1e7cef/outcome_reviews.py.txt",
+      "archive/development/2026-11-27_batch04/references/576c28e81e7e307f/__init__.py.txt",
+      "archive/development/2026-11-27_batch04/references/5ce82c1f3a2a31da/auth.py.txt",
+      "archive/development/2026-11-27_batch04/references/5e6e4123086a2906/0006_decision_constraints_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/5f6db77ee75f5cfa/couple_business_write.py.txt",
+      "archive/development/2026-11-27_batch04/references/5fff7b3d6d24e14f/0003_outcome_reviews_per_partner.py.txt",
+      "archive/development/2026-11-27_batch04/references/64ff47d6b6632f18/g01_mysql_read_scope_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/65cf852abcad6373/outcome_review_archive.py.txt",
+      "archive/development/2026-11-27_batch04/references/685c511754f5aadc/g01_unlink_draft.py.txt",
+      "archive/development/2026-11-27_batch04/references/68b4f47fd247d597/main.py.txt",
+      "archive/development/2026-11-27_batch04/references/6d3d54e9a287c3c2/decision.py.txt",
+      "archive/development/2026-11-27_batch04/references/6d4f28ada8d2b4c9/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/6dfac8191d0c70d2/0002_outcomes_add_final_choice_and_reporter.py.txt",
+      "archive/development/2026-11-27_batch04/references/6ebaf31ce58e3a51/g01_unlink_actions_draft.py.txt",
+      "archive/development/2026-11-27_batch04/references/6f053459de88a908/0006_decision_constraints_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/6ffd39a0b0ec4e88/base.py.txt",
+      "archive/development/2026-11-27_batch04/references/70a245b648756198/notification.py.txt",
+      "archive/development/2026-11-27_batch04/references/73d1e415242a1409/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/743e0498e015959a/outcome_revisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/765409966c4a4d87/g01_recent_auth.py.txt",
+      "archive/development/2026-11-27_batch04/references/7891e83b90af681d/outcome_review_archive.py.txt",
+      "archive/development/2026-11-27_batch04/references/78b705d06dafd49e/g01_mysql_terminal_replay_stage_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/7950a061ad8085e9/outcome_revisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/795620f7cf6e65d5/0001_initial_initial_six_table_schema.py.txt",
+      "archive/development/2026-11-27_batch04/references/7a8025a7cd50ff7b/couple.py.txt",
+      "archive/development/2026-11-27_batch04/references/7da82ff42ce70180/outcome_reviews.py.txt",
+      "archive/development/2026-11-27_batch04/references/8603efafe72284b3/0007_decision_invitations.py.txt",
+      "archive/development/2026-11-27_batch04/references/86671d55473ccae3/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/885ed7aa8f1313bd/outcomes.py.txt",
+      "archive/development/2026-11-27_batch04/references/89608cdedfa7dd3b/outcome_revisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/8cc4722e81f77f13/outcomes.py.txt",
+      "archive/development/2026-11-27_batch04/references/8d0b9008fd0084f2/couple_invite.py.txt",
+      "archive/development/2026-11-27_batch04/references/95562a20c969e61c/couples.py.txt",
+      "archive/development/2026-11-27_batch04/references/957d1e801337b3df/outcomes.py.txt",
+      "archive/development/2026-11-27_batch04/references/9733913fead33605/love_bank.py.txt",
+      "archive/development/2026-11-27_batch04/references/9c5e7c8385969d03/0004_outcome_revisions_and_review_archives.py.txt",
+      "archive/development/2026-11-27_batch04/references/9c964c4d32002a26/decision_proposals.py.txt",
+      "archive/development/2026-11-27_batch04/references/9ed780eedf6de4d5/notification.py.txt",
+      "archive/development/2026-11-27_batch04/references/9eea3e3f7f5eba17/g01_asgi_couple_me_send_guard_stage_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/9fe78895b24a4a35/__init__.py.txt",
+      "archive/development/2026-11-27_batch04/references/a02f1fe1c3799e0d/0007_decision_invitations.py.txt",
+      "archive/development/2026-11-27_batch04/references/a1259406450c78e7/recommendations.py.txt",
+      "archive/development/2026-11-27_batch04/references/a127fda6fadce4ee/decisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/a19bda6deb423284/couple_linking.py.txt",
+      "archive/development/2026-11-27_batch04/references/affdbef6a51e9828/couples.py.txt",
+      "archive/development/2026-11-27_batch04/references/b09fcd186c5f78f5/outcome_review.py.txt",
+      "archive/development/2026-11-27_batch04/references/b0e9e4aeb720d59d/couple_unlink.py.txt",
+      "archive/development/2026-11-27_batch04/references/b293afff2c67fc36/couple_operation_idempotency.py.txt",
+      "archive/development/2026-11-27_batch04/references/b80d105f27642a44/auth.py.txt",
+      "archive/development/2026-11-27_batch04/references/bc68bd0edf386fdc/outcome_revisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/bd8928062bdedc2c/couple_access.py.txt",
+      "archive/development/2026-11-27_batch04/references/bdf86432952caf2e/decision_invitations.py.txt",
+      "archive/development/2026-11-27_batch04/references/c07eee8132876ad6/outcomes.py.txt",
+      "archive/development/2026-11-27_batch04/references/c2a9bde032f75994/compromise_record.py.txt",
+      "archive/development/2026-11-27_batch04/references/c507c5895e09b980/outcome_reviews.py.txt",
+      "archive/development/2026-11-27_batch04/references/c513e62fbcf77cf3/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/c675eb9576921329/couple.py.txt",
+      "archive/development/2026-11-27_batch04/references/ca416ed43455a707/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/cb4e3efe449ef3c6/manifest_sha256.txt.txt",
+      "archive/development/2026-11-27_batch04/references/cba2d53a9982aa28/couples.py.txt",
+      "archive/development/2026-11-27_batch04/references/d026270bc8414988/0001_initial_initial_six_table_schema.py.txt",
+      "archive/development/2026-11-27_batch04/references/d3d1dbbf21329045/love_bank.py.txt",
+      "archive/development/2026-11-27_batch04/references/d482e57216558a0f/outcome_revision.py.txt",
+      "archive/development/2026-11-27_batch04/references/d5fc427ea861242b/decisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/d643ec0009c39933/couples.py.txt",
+      "archive/development/2026-11-27_batch04/references/d6f08c78a7a83b1f/decision_visibility.py.txt",
+      "archive/development/2026-11-27_batch04/references/dc3c1878e40475e5/outcome_reviews.py.txt",
+      "archive/development/2026-11-27_batch04/references/dcd2090a7cbc51d5/decision_recommendations_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/dd6a621b7c66f2cb/outcome_revision.py.txt",
+      "archive/development/2026-11-27_batch04/references/dda1f701d9bced1a/manifest_sha256.txt.txt",
+      "archive/development/2026-11-27_batch04/references/df7f7a8612b908dd/outcome_revisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/e1e2e90bf6634664/outcome_revisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/e3b0c44298fc1c14/__init__.py.txt",
+      "archive/development/2026-11-27_batch04/references/e712ae4832fbf350/recommendations.py.txt",
+      "archive/development/2026-11-27_batch04/references/e7522b6bc75dd3e4/decision_proposals.py.txt",
+      "archive/development/2026-11-27_batch04/references/ea2d74fbe6fcc470/g01_asgi_couple_me_send_guard_stage_v4.py.txt",
+      "archive/development/2026-11-27_batch04/references/eebbe3e2077be248/0005_love_bank_verified_support.py.txt",
+      "archive/development/2026-11-27_batch04/references/ef30cbf58e9180ec/keyword_weighted_random.py.txt",
+      "archive/development/2026-11-27_batch04/references/f296d43a406e361b/g01_mysql_lock.py.txt",
+      "archive/development/2026-11-27_batch04/references/f3a292a9cb61a4f5/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/fa75ac97d771c699/decision_recommendations_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/fba29dea5c2a24d6/decisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/fd121743a50f2e7a/g01_mysql_f02_stage_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/fd6dad01608583e6/0003_outcome_reviews_per_partner.py.txt",
+      "archive/development/2026-11-27_batch04/references/ff33d7ad79e03d23/outcome_reviews.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338_d5e15744.zip",
+    "sha256": "4f7eece37ecc28b7b189a59882f982d2c91ee570f42cf310b0277af043fe79af",
+    "bytes": 208236,
+    "status": "PARTIAL_ZIP_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/0423b55e30ddfbde/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/044b8f81a064e56a/compromise_record.py.txt",
+      "archive/development/2026-11-27_batch04/references/044fd8a4a3517cf5/user.py.txt",
+      "archive/development/2026-11-27_batch04/references/048962948f90defb/decision_recommendations.py.txt",
+      "archive/development/2026-11-27_batch04/references/04bdbaa67f558715/dependencies.py.txt",
+      "archive/development/2026-11-27_batch04/references/066941cee53a67d2/auth.py.txt",
+      "archive/development/2026-11-27_batch04/references/09a58b5b08f18d54/g01_mysql_lock_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/0a1e4a2c5a7fdb19/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/0bbd35cf77497f55/user.py.txt",
+      "archive/development/2026-11-27_batch04/references/0d2484a37926eada/recommendations.py.txt",
+      "archive/development/2026-11-27_batch04/references/0e448a9d06043937/g01_unified_first_retry_stage_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/0ee43de59b84f708/decision_outcomes.py.txt",
+      "archive/development/2026-11-27_batch04/references/0fc952472fce07f1/love_bank.py.txt",
+      "archive/development/2026-11-27_batch04/references/0fdddba4c57e004e/g01_asgi_couple_me_send_guard_stage_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/127192193342cc39/0005_love_bank_verified_support.py.txt",
+      "archive/development/2026-11-27_batch04/references/12ef300f9cd74034/decisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/15ec6687f502ea01/love_bank.py.txt",
+      "archive/development/2026-11-27_batch04/references/1a77fb16cd221e56/couple_linking.py.txt",
+      "archive/development/2026-11-27_batch04/references/1d416bcc7d49f45d/requirements.txt.txt",
+      "archive/development/2026-11-27_batch04/references/23c93b396de02ab5/current_couple_membership.py.txt",
+      "archive/development/2026-11-27_batch04/references/24d6b6239dd7a986/decision_recommendations.py.txt",
+      "archive/development/2026-11-27_batch04/references/2557120401dcf086/love_bank.py.txt",
+      "archive/development/2026-11-27_batch04/references/25b0aa25ee575a95/database.py.txt",
+      "archive/development/2026-11-27_batch04/references/2ac826da47cd3e3a/love_bank.py.txt",
+      "archive/development/2026-11-27_batch04/references/2e14636b430dffaf/decision_invitations.py.txt",
+      "archive/development/2026-11-27_batch04/references/2f88563414e83aa2/couple_lifecycle_event.py.txt",
+      "archive/development/2026-11-27_batch04/references/3112ff412e0d8285/0009_g01_unlink_lifecycle.py.txt",
+      "archive/development/2026-11-27_batch04/references/371c1addd6bb22e4/outcome_review.py.txt",
+      "archive/development/2026-11-27_batch04/references/37f93c5da25f114e/couple_invite.py.txt",
+      "archive/development/2026-11-27_batch04/references/3b44ba12fcec2865/g01_asgi_couple_me_send_guard_stage_v3.py.txt",
+      "archive/development/2026-11-27_batch04/references/3cbda06c112f64d0/recommendations.py.txt",
+      "archive/development/2026-11-27_batch04/references/3e334fbc83c05e34/0004_outcome_revisions_and_review_archives.py.txt",
+      "archive/development/2026-11-27_batch04/references/405e809f7e45c6e8/couple_unlink_request.py.txt",
+      "archive/development/2026-11-27_batch04/references/453d8e757ce3c64d/g01_mysql_unlink_scope_stage_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/48354c33dad3be7f/0002_outcomes_add_final_choice_and_reporter.py.txt",
+      "archive/development/2026-11-27_batch04/references/48669c6722cd1fe1/decision.py.txt",
+      "archive/development/2026-11-27_batch04/references/487ab4c8cc3674ca/couple_unlink.py.txt",
+      "archive/development/2026-11-27_batch04/references/4cf1b4da4c6865dd/database.py.txt",
+      "archive/development/2026-11-27_batch04/references/4d7c8ec2b5dc5c1e/decision_outcomes.py.txt",
+      "archive/development/2026-11-27_batch04/references/4f22b8770d0a5486/auth.py.txt",
+      "archive/development/2026-11-27_batch04/references/50c7d3989afd2f96/requirements.txt.txt",
+      "archive/development/2026-11-27_batch04/references/51778391923aa371/dependencies.py.txt",
+      "archive/development/2026-11-27_batch04/references/5197f2171fcf567f/main.py.txt",
+      "archive/development/2026-11-27_batch04/references/53716240817e3366/keyword_weighted_random.py.txt",
+      "archive/development/2026-11-27_batch04/references/54bd285fee1e7cef/outcome_reviews.py.txt",
+      "archive/development/2026-11-27_batch04/references/576c28e81e7e307f/__init__.py.txt",
+      "archive/development/2026-11-27_batch04/references/5ce82c1f3a2a31da/auth.py.txt",
+      "archive/development/2026-11-27_batch04/references/5e6e4123086a2906/0006_decision_constraints_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/5f6db77ee75f5cfa/couple_business_write.py.txt",
+      "archive/development/2026-11-27_batch04/references/5fff7b3d6d24e14f/0003_outcome_reviews_per_partner.py.txt",
+      "archive/development/2026-11-27_batch04/references/64ff47d6b6632f18/g01_mysql_read_scope_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/65cf852abcad6373/outcome_review_archive.py.txt",
+      "archive/development/2026-11-27_batch04/references/685c511754f5aadc/g01_unlink_draft.py.txt",
+      "archive/development/2026-11-27_batch04/references/68b4f47fd247d597/main.py.txt",
+      "archive/development/2026-11-27_batch04/references/6d3d54e9a287c3c2/decision.py.txt",
+      "archive/development/2026-11-27_batch04/references/6d4f28ada8d2b4c9/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/6dfac8191d0c70d2/0002_outcomes_add_final_choice_and_reporter.py.txt",
+      "archive/development/2026-11-27_batch04/references/6ebaf31ce58e3a51/g01_unlink_actions_draft.py.txt",
+      "archive/development/2026-11-27_batch04/references/6f053459de88a908/0006_decision_constraints_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/6ffd39a0b0ec4e88/base.py.txt",
+      "archive/development/2026-11-27_batch04/references/70a245b648756198/notification.py.txt",
+      "archive/development/2026-11-27_batch04/references/73d1e415242a1409/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/743e0498e015959a/outcome_revisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/765409966c4a4d87/g01_recent_auth.py.txt",
+      "archive/development/2026-11-27_batch04/references/7891e83b90af681d/outcome_review_archive.py.txt",
+      "archive/development/2026-11-27_batch04/references/78b705d06dafd49e/g01_mysql_terminal_replay_stage_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/7950a061ad8085e9/outcome_revisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/795620f7cf6e65d5/0001_initial_initial_six_table_schema.py.txt",
+      "archive/development/2026-11-27_batch04/references/7a8025a7cd50ff7b/couple.py.txt",
+      "archive/development/2026-11-27_batch04/references/7da82ff42ce70180/outcome_reviews.py.txt",
+      "archive/development/2026-11-27_batch04/references/8603efafe72284b3/0007_decision_invitations.py.txt",
+      "archive/development/2026-11-27_batch04/references/86671d55473ccae3/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/885ed7aa8f1313bd/outcomes.py.txt",
+      "archive/development/2026-11-27_batch04/references/89608cdedfa7dd3b/outcome_revisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/8cc4722e81f77f13/outcomes.py.txt",
+      "archive/development/2026-11-27_batch04/references/8d0b9008fd0084f2/couple_invite.py.txt",
+      "archive/development/2026-11-27_batch04/references/95562a20c969e61c/couples.py.txt",
+      "archive/development/2026-11-27_batch04/references/957d1e801337b3df/outcomes.py.txt",
+      "archive/development/2026-11-27_batch04/references/9733913fead33605/love_bank.py.txt",
+      "archive/development/2026-11-27_batch04/references/9c5e7c8385969d03/0004_outcome_revisions_and_review_archives.py.txt",
+      "archive/development/2026-11-27_batch04/references/9c964c4d32002a26/decision_proposals.py.txt",
+      "archive/development/2026-11-27_batch04/references/9ed780eedf6de4d5/notification.py.txt",
+      "archive/development/2026-11-27_batch04/references/9eea3e3f7f5eba17/g01_asgi_couple_me_send_guard_stage_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/9fe78895b24a4a35/__init__.py.txt",
+      "archive/development/2026-11-27_batch04/references/a02f1fe1c3799e0d/0007_decision_invitations.py.txt",
+      "archive/development/2026-11-27_batch04/references/a1259406450c78e7/recommendations.py.txt",
+      "archive/development/2026-11-27_batch04/references/a127fda6fadce4ee/decisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/a19bda6deb423284/couple_linking.py.txt",
+      "archive/development/2026-11-27_batch04/references/affdbef6a51e9828/couples.py.txt",
+      "archive/development/2026-11-27_batch04/references/b09fcd186c5f78f5/outcome_review.py.txt",
+      "archive/development/2026-11-27_batch04/references/b0e9e4aeb720d59d/couple_unlink.py.txt",
+      "archive/development/2026-11-27_batch04/references/b293afff2c67fc36/couple_operation_idempotency.py.txt",
+      "archive/development/2026-11-27_batch04/references/b80d105f27642a44/auth.py.txt",
+      "archive/development/2026-11-27_batch04/references/bc68bd0edf386fdc/outcome_revisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/bd8928062bdedc2c/couple_access.py.txt",
+      "archive/development/2026-11-27_batch04/references/bdf86432952caf2e/decision_invitations.py.txt",
+      "archive/development/2026-11-27_batch04/references/c07eee8132876ad6/outcomes.py.txt",
+      "archive/development/2026-11-27_batch04/references/c2a9bde032f75994/compromise_record.py.txt",
+      "archive/development/2026-11-27_batch04/references/c507c5895e09b980/outcome_reviews.py.txt",
+      "archive/development/2026-11-27_batch04/references/c513e62fbcf77cf3/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/c675eb9576921329/couple.py.txt",
+      "archive/development/2026-11-27_batch04/references/ca416ed43455a707/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/cb4e3efe449ef3c6/manifest_sha256.txt.txt",
+      "archive/development/2026-11-27_batch04/references/cba2d53a9982aa28/couples.py.txt",
+      "archive/development/2026-11-27_batch04/references/d026270bc8414988/0001_initial_initial_six_table_schema.py.txt",
+      "archive/development/2026-11-27_batch04/references/d3d1dbbf21329045/love_bank.py.txt",
+      "archive/development/2026-11-27_batch04/references/d482e57216558a0f/outcome_revision.py.txt",
+      "archive/development/2026-11-27_batch04/references/d5fc427ea861242b/decisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/d643ec0009c39933/couples.py.txt",
+      "archive/development/2026-11-27_batch04/references/d6f08c78a7a83b1f/decision_visibility.py.txt",
+      "archive/development/2026-11-27_batch04/references/dc3c1878e40475e5/outcome_reviews.py.txt",
+      "archive/development/2026-11-27_batch04/references/dcd2090a7cbc51d5/decision_recommendations_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/dd6a621b7c66f2cb/outcome_revision.py.txt",
+      "archive/development/2026-11-27_batch04/references/dda1f701d9bced1a/manifest_sha256.txt.txt",
+      "archive/development/2026-11-27_batch04/references/df7f7a8612b908dd/outcome_revisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/e1e2e90bf6634664/outcome_revisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/e3b0c44298fc1c14/__init__.py.txt",
+      "archive/development/2026-11-27_batch04/references/e712ae4832fbf350/recommendations.py.txt",
+      "archive/development/2026-11-27_batch04/references/e7522b6bc75dd3e4/decision_proposals.py.txt",
+      "archive/development/2026-11-27_batch04/references/ea2d74fbe6fcc470/g01_asgi_couple_me_send_guard_stage_v4.py.txt",
+      "archive/development/2026-11-27_batch04/references/eebbe3e2077be248/0005_love_bank_verified_support.py.txt",
+      "archive/development/2026-11-27_batch04/references/ef30cbf58e9180ec/keyword_weighted_random.py.txt",
+      "archive/development/2026-11-27_batch04/references/f296d43a406e361b/g01_mysql_lock.py.txt",
+      "archive/development/2026-11-27_batch04/references/f3a292a9cb61a4f5/decision_constraints.py.txt",
+      "archive/development/2026-11-27_batch04/references/fa75ac97d771c699/decision_recommendations_v2.py.txt",
+      "archive/development/2026-11-27_batch04/references/fba29dea5c2a24d6/decisions.py.txt",
+      "archive/development/2026-11-27_batch04/references/fd121743a50f2e7a/g01_mysql_f02_stage_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/fd6dad01608583e6/0003_outcome_reviews_per_partner.py.txt",
+      "archive/development/2026-11-27_batch04/references/ff33d7ad79e03d23/outcome_reviews.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055.zip",
+    "sha256": "fabe596c9c3e1ce67cd43b49a77438c437100d33ae84566f4cb4fc2ba7bc2533",
+    "bytes": 22256,
+    "status": "PARTIAL_ZIP_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch04/references/04bdbaa67f558715/dependencies.py.txt",
+      "archive/development/2026-11-27_batch04/references/25b0aa25ee575a95/database.py.txt",
+      "archive/development/2026-11-27_batch04/references/453d8e757ce3c64d/g01_mysql_unlink_scope_stage_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/487ab4c8cc3674ca/couple_unlink.py.txt",
+      "archive/development/2026-11-27_batch04/references/4cf1b4da4c6865dd/database.py.txt",
+      "archive/development/2026-11-27_batch04/references/51778391923aa371/dependencies.py.txt",
+      "archive/development/2026-11-27_batch04/references/5197f2171fcf567f/main.py.txt",
+      "archive/development/2026-11-27_batch04/references/64ff47d6b6632f18/g01_mysql_read_scope_v1.py.txt",
+      "archive/development/2026-11-27_batch04/references/68b4f47fd247d597/main.py.txt",
+      "archive/development/2026-11-27_batch04/references/affdbef6a51e9828/couples.py.txt",
+      "archive/development/2026-11-27_batch04/references/bd8928062bdedc2c/couple_access.py.txt",
+      "archive/development/2026-11-27_batch04/references/cba2d53a9982aa28/couples.py.txt",
+      "archive/development/2026-11-27_batch04/references/ea2d74fbe6fcc470/g01_asgi_couple_me_send_guard_stage_v4.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/deployment_inventory.txt",
+    "sha256": "0213c105d8ec11c40a062deab7c352f69df7d95a7a4b1c5fb93b5c2a1aa9409c",
+    "bytes": 434,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/manifest_sha256.txt",
+    "sha256": "cb4e3efe449ef3c65fd8b72efa575f46b3cfed55c00837de70ca30be5672f648",
+    "bytes": 5645,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/cb4e3efe449ef3c6/manifest_sha256.txt.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/requirements.txt",
+    "sha256": "1d416bcc7d49f45d43d71baacc1331bc0c1e8bba95161ff26ddfaac582ee3110",
+    "bytes": 157,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/requirements.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/database.py",
+    "sha256": "25b0aa25ee575a9501916f70db40f6685d237d9d7f5a696c4df32751eeda0569",
+    "bytes": 1330,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/25b0aa25ee575a95/database.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/dependencies.py",
+    "sha256": "51778391923aa3715efc1580d790cf97b6c0a0e4b60aa0eb38d9218be006b2b7",
+    "bytes": 2083,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/dependencies.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/main.py",
+    "sha256": "5197f2171fcf567f27c823358f1e2b663e9ed5097cda85de1fb3d453ac5ab7e5",
+    "bytes": 1484,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/5197f2171fcf567f/main.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/auth.py",
+    "sha256": "4f22b8770d0a54861bcee1d14d959b24ae4077644366070e20c671b6c0612ff6",
+    "bytes": 2695,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/4f22b8770d0a5486/auth.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/couples.py",
+    "sha256": "cba2d53a9982aa2817f069603692906e10c178453299764b9f3325bb46b05f09",
+    "bytes": 2773,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/cba2d53a9982aa28/couples.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/decisions.py",
+    "sha256": "a127fda6fadce4ee667fde017b8c926ff230edb2d6bd96e52535fc7b32b75ff3",
+    "bytes": 7111,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/a127fda6fadce4ee/decisions.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/decision_constraints.py",
+    "sha256": "6d4f28ada8d2b4c9ebcbdc1c1458d4f0233bbc9773c8af1108473685c79bde04",
+    "bytes": 2725,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/6d4f28ada8d2b4c9/decision_constraints.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/decision_invitations.py",
+    "sha256": "2e14636b430dffaff0b5220554975dd1bb628a76e810ecb6508dd1541b9180eb",
+    "bytes": 3127,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/2e14636b430dffaf/decision_invitations.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/love_bank.py",
+    "sha256": "d3d1dbbf21329045e4911d6a4c72ce9a234876d2d46a20bedae1cb474b926c37",
+    "bytes": 2040,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/d3d1dbbf21329045/love_bank.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/outcomes.py",
+    "sha256": "8cc4722e81f77f13cba14259879821cfe18d0cc23525b6688d751ece4366b588",
+    "bytes": 3021,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/8cc4722e81f77f13/outcomes.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/outcome_reviews.py",
+    "sha256": "dc3c1878e40475e5030c79b276c8304ef16bbb269b3a615f28ce6b75e24654e7",
+    "bytes": 2525,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/dc3c1878e40475e5/outcome_reviews.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/outcome_revisions.py",
+    "sha256": "7950a061ad8085e935161f36402fa978baa147643e4970a9c15d43569cf89f37",
+    "bytes": 1215,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/7950a061ad8085e9/outcome_revisions.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/recommendations.py",
+    "sha256": "0d2484a37926eada26761fb7f4c2956a6d724d18b2032f1b65ab1aa3c8661fa1",
+    "bytes": 3459,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/0d2484a37926eada/recommendations.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/api/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/__init__.py",
+      "backend/app/api/__init__.py",
+      "backend/app/schemas/__init__.py",
+      "backend/app/services/__init__.py",
+      "backend/migrations_mysql/versions/.gitkeep",
+      "backend/scripts/__init__.py",
+      "docs/btwn-hoc-fresh-2a6cc7e6/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/src/app.scss",
+      "docs/ss/btwn-runtime-mock.stdout.log",
+      "frontend/src/app.scss"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/auth_session.py",
+    "sha256": "a1cbc761d63a1206ae44ec3edc84198cb52c321475481fb16337298a59ff348f",
+    "bytes": 1081,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/models/auth_session.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/base.py",
+    "sha256": "6ffd39a0b0ec4e8893c3013532a467176ddf409fff702a8600f3dbcdd83fa547",
+    "bytes": 899,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/6ffd39a0b0ec4e88/base.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/compromise_record.py",
+    "sha256": "c2a9bde032f7599462eb4ec7cae8cdff3d3deeeea6e9684dfc9a41544fe1b047",
+    "bytes": 1199,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/models/compromise_record.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/couple.py",
+    "sha256": "c675eb95769213292fc95ea6f4a2e6a82774b98f487bb57005528403b4f44dea",
+    "bytes": 1398,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/c675eb9576921329/couple.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/couple_invite.py",
+    "sha256": "37f93c5da25f114e01a5480b1a538fa0c3f275e8c9431037d9b6a44829dedfc5",
+    "bytes": 1390,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/models/couple_invite.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/decision.py",
+    "sha256": "48669c6722cd1fe1d40512d00b440932ebaaec3a6758d921472dae6d8566fc2a",
+    "bytes": 4004,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/models/decision.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/decision_constraints.py",
+    "sha256": "0423b55e30ddfbde5a94297c4415340228e4caf9366751767a1e76ae34bc6596",
+    "bytes": 1821,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/models/decision_constraints.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/notification.py",
+    "sha256": "70a245b64875619861294dca44466052abccb64f841a4c31d1bb3aef4c970c3b",
+    "bytes": 902,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/models/notification.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/outcome_review.py",
+    "sha256": "b09fcd186c5f78f5406627c0913803328d6b205c8a55be4ea2cbd905e5a3b65e",
+    "bytes": 1632,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/models/outcome_review.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/outcome_review_archive.py",
+    "sha256": "7891e83b90af681ddbb11d1a56faec838a85165a2108699ac2decb99a0d6a167",
+    "bytes": 1107,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/models/outcome_review_archive.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/outcome_revision.py",
+    "sha256": "dd6a621b7c66f2cb10cc9cab16a4797a97f1259085badf99af7371eea237b117",
+    "bytes": 1518,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/models/outcome_revision.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/user.py",
+    "sha256": "0bbd35cf77497f5514136333a517ecb7a34c9bfd334f78ef63d6fdc831744798",
+    "bytes": 2067,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/models/user.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/__init__.py",
+    "sha256": "9fe78895b24a4a3525a92ac85811389c9fd7fcbb12ac398f6b8f4730c4f0e602",
+    "bytes": 804,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/9fe78895b24a4a35/__init__.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/auth.py",
+    "sha256": "066941cee53a67d24ed562a9ec061d95bfb1601c5f54b3700bb99e7cb4f21026",
+    "bytes": 401,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/schemas/auth.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/couples.py",
+    "sha256": "d643ec0009c3993338f14dccabc0c1d3c2cb7b1b36e4bd2df09a4c3bcdb016d1",
+    "bytes": 613,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/schemas/couples.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/decisions.py",
+    "sha256": "12ef300f9cd74034685ad5bf4b06ce0d0ee7c81af1cf8e4d610413c80d5fb2c9",
+    "bytes": 1230,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/schemas/decisions.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/decision_constraints.py",
+    "sha256": "0a1e4a2c5a7fdb19f5cb51803ffb7bc1d16fc9f8a2adc247e804be8b38e33f9a",
+    "bytes": 2083,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/schemas/decision_constraints.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/love_bank.py",
+    "sha256": "2ac826da47cd3e3a4eacf8a0f5673562af3376c1f3b1cb622bd00c6a2a9564b8",
+    "bytes": 1552,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/schemas/love_bank.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/outcomes.py",
+    "sha256": "957d1e801337b3dfd04ee201a5aea3028fa4ee2b50be047ab12adfe3b96a3ad0",
+    "bytes": 1576,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/schemas/outcomes.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/outcome_reviews.py",
+    "sha256": "c507c5895e09b980cf6cb60c44be04224b4214bd35f970efef49c38cc7b709e9",
+    "bytes": 1364,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/c507c5895e09b980/outcome_reviews.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/outcome_revisions.py",
+    "sha256": "e1e2e90bf6634664773a9d45f86d25c58f7e3d3b477582fd3a279b345718a7ec",
+    "bytes": 1110,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/schemas/outcome_revisions.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/recommendations.py",
+    "sha256": "e712ae4832fbf350b1e406809b152e18c1994a7e41bceaf7b78f3c2dae4ee7e5",
+    "bytes": 602,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/schemas/recommendations.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/schemas/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/__init__.py",
+      "backend/app/api/__init__.py",
+      "backend/app/schemas/__init__.py",
+      "backend/app/services/__init__.py",
+      "backend/migrations_mysql/versions/.gitkeep",
+      "backend/scripts/__init__.py",
+      "docs/btwn-hoc-fresh-2a6cc7e6/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/src/app.scss",
+      "docs/ss/btwn-runtime-mock.stdout.log",
+      "frontend/src/app.scss"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/couple_linking.py",
+    "sha256": "1a77fb16cd221e568d10d5831654e75d0b5cc9b634c8b88be4b22a4266e5aa4f",
+    "bytes": 7534,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/1a77fb16cd221e56/couple_linking.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/decision_constraints.py",
+    "sha256": "86671d55473ccae39ad05472fe1c22a8dcd1a397133d21b03e61c9a58abe8cbb",
+    "bytes": 2366,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/services/decision_constraints.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/decision_outcomes.py",
+    "sha256": "4d7c8ec2b5dc5c1e1993c0649752b5d25075e80f03da272d13dd5be6471d89a0",
+    "bytes": 3743,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/services/decision_outcomes.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/decision_proposals.py",
+    "sha256": "e7522b6bc75dd3e4ff1067bbadbdb06a851bf6906a6caa9c13cfd640370560a4",
+    "bytes": 2613,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/services/decision_proposals.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/decision_recommendations.py",
+    "sha256": "24d6b6239dd7a98686f5df9b9f1e9fed1c01d2068487ab496137d31786b03d1d",
+    "bytes": 16563,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/services/decision_recommendations.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/decision_recommendations_v2.py",
+    "sha256": "dcd2090a7cbc51d57c91a0c3b6d17aa8b43266cc3ebc539de4b22b45d41ce5fd",
+    "bytes": 7075,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/services/decision_recommendations_v2.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/keyword_weighted_random.py",
+    "sha256": "ef30cbf58e9180ec2bfc3c1093be34c11355b6530b0286dad2a2fd4b1a3ca878",
+    "bytes": 9378,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/services/keyword_weighted_random.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/love_bank.py",
+    "sha256": "0fc952472fce07f120c5dec21ec28fe56dd64f74fe4c85ac562c2c8dc444198f",
+    "bytes": 7659,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/services/love_bank.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/outcome_reviews.py",
+    "sha256": "54bd285fee1e7cef50e3d9d9e4d31e58d21c1277f75634d02f06cbbc83807eb7",
+    "bytes": 7871,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/54bd285fee1e7cef/outcome_reviews.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/outcome_revisions.py",
+    "sha256": "743e0498e015959ae43b00cabfdd032695399391b25a3c6a22ef95c6f8b3d3c1",
+    "bytes": 4813,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/743e0498e015959a/outcome_revisions.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/wechat_auth.py",
+    "sha256": "8dc6f3da4607e24bdc3bcc2befb8e176f6f14425398a79a6118c07401f411cbe",
+    "bytes": 1693,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/services/wechat_auth.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/__init__.py",
+      "backend/app/api/__init__.py",
+      "backend/app/schemas/__init__.py",
+      "backend/app/services/__init__.py",
+      "backend/migrations_mysql/versions/.gitkeep",
+      "backend/scripts/__init__.py",
+      "docs/btwn-hoc-fresh-2a6cc7e6/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/src/app.scss",
+      "docs/ss/btwn-runtime-mock.stdout.log",
+      "frontend/src/app.scss"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0001_initial_initial_six_table_schema.py",
+    "sha256": "d026270bc84149887271fd2894cf27896d6ac198945720ff506b3af3377fbd01",
+    "bytes": 7617,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/d026270bc8414988/0001_initial_initial_six_table_schema.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0002_outcomes_add_final_choice_and_reporter.py",
+    "sha256": "6dfac8191d0c70d22b70cc89785e8209d06c8bbfa7166002e0bd7a6647d07375",
+    "bytes": 1219,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/6dfac8191d0c70d2/0002_outcomes_add_final_choice_and_reporter.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0003_outcome_reviews_per_partner.py",
+    "sha256": "fd6dad01608583e6d993e82668c275577d8684091389c940763b35355a9ba094",
+    "bytes": 1780,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/migrations/versions/0003_outcome_reviews_per_partner.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0004_outcome_revisions_and_review_archives.py",
+    "sha256": "3e334fbc83c05e34eb1c2a9fbb691e73eba8b2fc4efaaf142e82c1d633415723",
+    "bytes": 2917,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/migrations/versions/0004_outcome_revisions_and_review_archives.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0005_love_bank_verified_support.py",
+    "sha256": "127192193342cc392f6f277b02638a0ff63069ee59e35ff240781f08642ba4a2",
+    "bytes": 1161,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/migrations/versions/0005_love_bank_verified_support.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0006_decision_constraints_v2.py",
+    "sha256": "5e6e4123086a2906191f4dc58bda9684c025c413888402242b71256a8cde8504",
+    "bytes": 2304,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/migrations/versions/0006_decision_constraints_v2.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0007_decision_invitations.py",
+    "sha256": "a02f1fe1c3799e0d2306bd5eb3595187db69b1756ebba87f6fc320edcf39b68b",
+    "bytes": 825,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/migrations/versions/0007_decision_invitations.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0008_wechat_auth_sessions.py",
+    "sha256": "8ba79b9f754504eafab5d6cea905dcfa7f47bee7c77701b252a43ecdd12c0718",
+    "bytes": 1187,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/8ba79b9f754504ea/0008_wechat_auth_sessions.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/manifest_sha256.txt",
+    "sha256": "dda1f701d9bced1a13e125e68b2cc14ebfc28a74f1ac21164229618b3df26e2f",
+    "bytes": 8205,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/dda1f701d9bced1a/manifest_sha256.txt.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/requirements.txt",
+    "sha256": "50c7d3989afd2f96a9a459bb7cef2da50e3da294b9f3b23cca3d72feb5526b19",
+    "bytes": 163,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/50c7d3989afd2f96/requirements.txt.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/database.py",
+    "sha256": "4cf1b4da4c6865ddb75038601f0706695a555dd59c10422264dc2ba87a81434d",
+    "bytes": 1582,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/4cf1b4da4c6865dd/database.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/dependencies.py",
+    "sha256": "04bdbaa67f558715d3608f624c1f119bae99e0c2e3d4951a927e9489a7b334a2",
+    "bytes": 2156,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/04bdbaa67f558715/dependencies.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/main.py",
+    "sha256": "68b4f47fd247d59720f10a85c4969f084ed767fdb187005a8a219b914feb2ca5",
+    "bytes": 1996,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/68b4f47fd247d597/main.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/auth.py",
+    "sha256": "b80d105f27642a44c0dc2f2afd8648faa8ae4a65d857d2f7e37c507640f5d94b",
+    "bytes": 2761,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/b80d105f27642a44/auth.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/couples.py",
+    "sha256": "affdbef6a51e982868313fceb7ae0660ccbad88d86c9933bb309411c036bff00",
+    "bytes": 4148,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/affdbef6a51e9828/couples.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/decisions.py",
+    "sha256": "d5fc427ea861242b4b09bf182c977b54515b3cb8cb88ec22deabaa28f331ebb7",
+    "bytes": 9499,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/d5fc427ea861242b/decisions.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/decision_constraints.py",
+    "sha256": "f3a292a9cb61a4f5b1fbb197982a992b79a949878dd963e93446160a14b5f6ac",
+    "bytes": 3375,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/f3a292a9cb61a4f5/decision_constraints.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/decision_invitations.py",
+    "sha256": "bdf86432952caf2ef43aacc123eaa9cfeff745390286273133a1c149fb9d8d57",
+    "bytes": 3991,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/bdf86432952caf2e/decision_invitations.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/g01_unlink_actions_draft.py",
+    "sha256": "6ebaf31ce58e3a51727bca71c43743cc7236b1e6d3756f94e18c0d57de1e6049",
+    "bytes": 7710,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/6ebaf31ce58e3a51/g01_unlink_actions_draft.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/g01_unlink_draft.py",
+    "sha256": "685c511754f5aadcf7cbe8bedee2a827ab2a1f8a8df9571d4419c938d5801108",
+    "bytes": 6121,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/685c511754f5aadc/g01_unlink_draft.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/love_bank.py",
+    "sha256": "15ec6687f502ea0181fddb47c3e9910f6f8fb93ec4779a4804179893f265e50d",
+    "bytes": 2093,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/15ec6687f502ea01/love_bank.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/outcomes.py",
+    "sha256": "c07eee8132876ad64fedc1c11b4308144c3c2ffcf2b490f3a3a4d2406ef41921",
+    "bytes": 3631,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/c07eee8132876ad6/outcomes.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/outcome_reviews.py",
+    "sha256": "7da82ff42ce70180d04f10ef7e9b0291b706c15478c3b235fca375e9f8026aa1",
+    "bytes": 2959,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/7da82ff42ce70180/outcome_reviews.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/outcome_revisions.py",
+    "sha256": "89608cdedfa7dd3b0dc516a41e0ae6869d7fb4a9c6d826b2e30cdc2c4c90ac96",
+    "bytes": 1471,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/89608cdedfa7dd3b/outcome_revisions.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/recommendations.py",
+    "sha256": "3cbda06c112f64d0cfc4a5a7e7351148091e4a53ecce67c3e0bbb826f42be7b3",
+    "bytes": 4161,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/3cbda06c112f64d0/recommendations.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/api/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/__init__.py",
+      "backend/app/api/__init__.py",
+      "backend/app/schemas/__init__.py",
+      "backend/app/services/__init__.py",
+      "backend/migrations_mysql/versions/.gitkeep",
+      "backend/scripts/__init__.py",
+      "docs/btwn-hoc-fresh-2a6cc7e6/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/src/app.scss",
+      "docs/ss/btwn-runtime-mock.stdout.log",
+      "frontend/src/app.scss"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/auth_session.py",
+    "sha256": "6e51e9fc2154226f707ed5f25105cfd11c00141b0dd10deeab1446184759b39b",
+    "bytes": 1106,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/6e51e9fc2154226f/auth_session.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/base.py",
+    "sha256": "6ffd39a0b0ec4e8893c3013532a467176ddf409fff702a8600f3dbcdd83fa547",
+    "bytes": 899,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/6ffd39a0b0ec4e88/base.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/compromise_record.py",
+    "sha256": "044b8f81a064e56a3bb0b6a869fcf06e1aedfcc5c06fab70366bdc373023c9ce",
+    "bytes": 1252,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/044b8f81a064e56a/compromise_record.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/couple.py",
+    "sha256": "7a8025a7cd50ff7b3e2d2f44ab435d8b41d7098f64c9b656b2b49be4df90672b",
+    "bytes": 2391,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/7a8025a7cd50ff7b/couple.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/couple_invite.py",
+    "sha256": "8d0b9008fd0084f288cb7e3c4aec80a0068ac757297ca32478663a1f0ef797f9",
+    "bytes": 1420,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/8d0b9008fd0084f2/couple_invite.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/couple_lifecycle_event.py",
+    "sha256": "2f88563414e83aa254f63aee18314d4485d087ee230e0719d2507243b47970c3",
+    "bytes": 1587,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/2f88563414e83aa2/couple_lifecycle_event.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/couple_operation_idempotency.py",
+    "sha256": "b293afff2c67fc363e06100e1b50d201d305835de07f3f66d2a57dd85b052c35",
+    "bytes": 1899,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/b293afff2c67fc36/couple_operation_idempotency.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/couple_unlink_request.py",
+    "sha256": "405e809f7e45c6e83f66026cd2ce7b4e818ab4e663169ff5b40d1abccac8b37d",
+    "bytes": 2666,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/405e809f7e45c6e8/couple_unlink_request.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/current_couple_membership.py",
+    "sha256": "23c93b396de02ab58677d2272526d9214992b72cdb082bae52e2eda739d12a61",
+    "bytes": 1259,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/23c93b396de02ab5/current_couple_membership.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/decision.py",
+    "sha256": "6d3d54e9a287c3c2a616a5db96549606fe851c49e013f7d939172661059bae96",
+    "bytes": 4163,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/6d3d54e9a287c3c2/decision.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/decision_constraints.py",
+    "sha256": "73d1e415242a14094101cac922147ad43d9fa9e756900c74e3e4747d9318be76",
+    "bytes": 1851,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/73d1e415242a1409/decision_constraints.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/notification.py",
+    "sha256": "9ed780eedf6de4d5d750cd397ccfa5f50e1f7a1e3c9c3e380b9854d0001b8df4",
+    "bytes": 954,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/9ed780eedf6de4d5/notification.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/outcome_review.py",
+    "sha256": "371c1addd6bb22e4d70a27fd6ff12598444a0eb2b00b9ec32520942e24f6bdc8",
+    "bytes": 1667,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/371c1addd6bb22e4/outcome_review.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/outcome_review_archive.py",
+    "sha256": "65cf852abcad637313e19a005b0a07d3516395508aa3a6341db94192f8c348d6",
+    "bytes": 1131,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/65cf852abcad6373/outcome_review_archive.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/outcome_revision.py",
+    "sha256": "d482e57216558a0f6e8e5d41568a2836d0f8cb6b19ab28112cb197376d27e570",
+    "bytes": 1548,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/d482e57216558a0f/outcome_revision.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/user.py",
+    "sha256": "044fd8a4a3517cf56c244e282ac472e471e92d8a6e26ced1199e0c80a3e63514",
+    "bytes": 2139,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/044fd8a4a3517cf5/user.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/__init__.py",
+    "sha256": "576c28e81e7e307f74687e9bc3416608886c84dda4c2b4dade6a200765d903c5",
+    "bytes": 1285,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/576c28e81e7e307f/__init__.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/auth.py",
+    "sha256": "5ce82c1f3a2a31da5eb000a3c2d4053dd66597d0be5aa1879f951643fd4ed3d4",
+    "bytes": 416,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/5ce82c1f3a2a31da/auth.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/couples.py",
+    "sha256": "95562a20c969e61c6cd10c2148334f24e612b633482044015fe37ad89051a297",
+    "bytes": 638,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/95562a20c969e61c/couples.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/couple_unlink.py",
+    "sha256": "b0e9e4aeb720d59da8cefdb650745ed41300a0641a2b58645b3fafddf8eaf530",
+    "bytes": 1838,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/b0e9e4aeb720d59d/couple_unlink.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/decisions.py",
+    "sha256": "fba29dea5c2a24d6692c166b2010c43cb7e543465cc83e95ff7f5dacab8517a2",
+    "bytes": 1390,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/fba29dea5c2a24d6/decisions.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/decision_constraints.py",
+    "sha256": "c513e62fbcf77cf33df4bb83419299244b9963d463977af84d049f6d25a4525e",
+    "bytes": 2283,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/c513e62fbcf77cf3/decision_constraints.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/love_bank.py",
+    "sha256": "2557120401dcf08692872ab851cda5f6368d28baee6ecb1a58a37ed656122de4",
+    "bytes": 1597,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/2557120401dcf086/love_bank.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/outcomes.py",
+    "sha256": "885ed7aa8f1313bdaff15b5ad623b095adf489a90cf7e906f0f5010511bc6903",
+    "bytes": 1621,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/885ed7aa8f1313bd/outcomes.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/outcome_reviews.py",
+    "sha256": "c507c5895e09b980cf6cb60c44be04224b4214bd35f970efef49c38cc7b709e9",
+    "bytes": 1364,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/c507c5895e09b980/outcome_reviews.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/outcome_revisions.py",
+    "sha256": "bc68bd0edf386fdc66e76478df0b712c368636173263a73f14fd69575ab403e7",
+    "bytes": 1137,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/bc68bd0edf386fdc/outcome_revisions.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/recommendations.py",
+    "sha256": "a1259406450c78e7111fde1830a5cb250234d06e263f8e2000cb59274ea72bf7",
+    "bytes": 627,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/a1259406450c78e7/recommendations.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/schemas/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/__init__.py",
+      "backend/app/api/__init__.py",
+      "backend/app/schemas/__init__.py",
+      "backend/app/services/__init__.py",
+      "backend/migrations_mysql/versions/.gitkeep",
+      "backend/scripts/__init__.py",
+      "docs/btwn-hoc-fresh-2a6cc7e6/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/src/app.scss",
+      "docs/ss/btwn-runtime-mock.stdout.log",
+      "frontend/src/app.scss"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/couple_access.py",
+    "sha256": "bd8928062bdedc2cb0090a92efe00b61ac46ecf71782834dc301c0ea1d5e3e1b",
+    "bytes": 10541,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/bd8928062bdedc2c/couple_access.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/couple_business_write.py",
+    "sha256": "5f6db77ee75f5cfac411db18b9a4e0f13973c4af6458317e401086bd9ff30ac0",
+    "bytes": 2789,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/5f6db77ee75f5cfa/couple_business_write.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/couple_linking.py",
+    "sha256": "a19bda6deb423284781e99e640118e675033b05b52c2760758c4a51ca85c2b0f",
+    "bytes": 11113,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/a19bda6deb423284/couple_linking.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/couple_unlink.py",
+    "sha256": "487ab4c8cc3674cac1b864269d590251625740804a9969234e7c612d911280f8",
+    "bytes": 19336,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/487ab4c8cc3674ca/couple_unlink.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/decision_constraints.py",
+    "sha256": "ca416ed43455a707b57f3a837e68dec34f84bc3750d616358480906d215aff61",
+    "bytes": 2624,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/ca416ed43455a707/decision_constraints.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/decision_outcomes.py",
+    "sha256": "0ee43de59b84f7086a34e6015edaed2bc3cbb6a21c1dddfc48890bc545becc23",
+    "bytes": 3911,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/0ee43de59b84f708/decision_outcomes.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/decision_proposals.py",
+    "sha256": "9c964c4d32002a262b7de2caef17b2e8ff0a62c9c92d02cacd949456d7d8fdff",
+    "bytes": 2680,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/9c964c4d32002a26/decision_proposals.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/decision_recommendations.py",
+    "sha256": "048962948f90defb6e6915c2bdbd9550b5e86d0670053632585bf8ed198000a7",
+    "bytes": 17091,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/048962948f90defb/decision_recommendations.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/decision_recommendations_v2.py",
+    "sha256": "fa75ac97d771c699c20ccfc17e780bc2ea16cf9ab9ad7b1e4dac45003036ac08",
+    "bytes": 7222,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/fa75ac97d771c699/decision_recommendations_v2.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/decision_visibility.py",
+    "sha256": "d6f08c78a7a83b1f79013121f9b979e8b0d61c043278c31def1855fe2a9761ac",
+    "bytes": 1088,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/d6f08c78a7a83b1f/decision_visibility.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_asgi_couple_me_send_guard_stage_v1.py",
+    "sha256": "9eea3e3f7f5eba17b190699c226d96039cf6b31198e5a842575b5ce2c70d1340",
+    "bytes": 8837,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/9eea3e3f7f5eba17/g01_asgi_couple_me_send_guard_stage_v1.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_asgi_couple_me_send_guard_stage_v2.py",
+    "sha256": "0fdddba4c57e004e1deebb1a273bad655cd258dafbf00ccf864d14c8512403ad",
+    "bytes": 9061,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/0fdddba4c57e004e/g01_asgi_couple_me_send_guard_stage_v2.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_asgi_couple_me_send_guard_stage_v3.py",
+    "sha256": "3b44ba12fcec286555d020c3b129ffa079e4ff480b6580b7f4f7fa5af6b5fcd1",
+    "bytes": 3190,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/3b44ba12fcec2865/g01_asgi_couple_me_send_guard_stage_v3.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_asgi_couple_me_send_guard_stage_v4.py",
+    "sha256": "ea2d74fbe6fcc470bd260604f3983fe4fbf514faca807e4eace7140019291cb9",
+    "bytes": 3196,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/ea2d74fbe6fcc470/g01_asgi_couple_me_send_guard_stage_v4.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_mysql_f02_stage_v1.py",
+    "sha256": "fd121743a50f2e7a98ace76fbabc6e9280a20204d6ed2d3981bc9ddbd179f825",
+    "bytes": 6111,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/fd121743a50f2e7a/g01_mysql_f02_stage_v1.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_mysql_lock.py",
+    "sha256": "f296d43a406e361b8b1c94e9832f8d0b5c243d43a90ed923ef79221097df2ea2",
+    "bytes": 11894,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/f296d43a406e361b/g01_mysql_lock.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_mysql_lock_v2.py",
+    "sha256": "09a58b5b08f18d54da4beab6c3f7f6b51b41ec5a68c865c897d078cec5597245",
+    "bytes": 12874,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/services/g01_mysql_lock_v2.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_mysql_read_scope_v1.py",
+    "sha256": "64ff47d6b6632f1829abc4621fadb45e1bd53f3fa441a749d63397c1bf7c2be3",
+    "bytes": 4112,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/64ff47d6b6632f18/g01_mysql_read_scope_v1.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_mysql_terminal_replay_stage_v1.py",
+    "sha256": "78b705d06dafd49e00bad87e68286a1af73a2b5a32d0a48ff6b4ec6e73b00845",
+    "bytes": 8928,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/78b705d06dafd49e/g01_mysql_terminal_replay_stage_v1.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_mysql_unlink_scope_stage_v1.py",
+    "sha256": "453d8e757ce3c64d8f65f3e587dbbf3f790f98117c6d540916ace2184b30238c",
+    "bytes": 4128,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/453d8e757ce3c64d/g01_mysql_unlink_scope_stage_v1.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_recent_auth.py",
+    "sha256": "765409966c4a4d873ef615a74c387cecc60d5353f1c2e9d376e5bcffc9b76aaa",
+    "bytes": 8679,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/765409966c4a4d87/g01_recent_auth.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/g01_unified_first_retry_stage_v1.py",
+    "sha256": "0e448a9d0604393741171666d94b05549aace17e67c11a082a9080f257d5819c",
+    "bytes": 6225,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/0e448a9d06043937/g01_unified_first_retry_stage_v1.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/keyword_weighted_random.py",
+    "sha256": "53716240817e336672dd67f0cac3564f76c6ad391949a44061e841bbd2ff8619",
+    "bytes": 9592,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/53716240817e3366/keyword_weighted_random.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/love_bank.py",
+    "sha256": "9733913fead336050f296e7a7e0d8597f934719444b567dcd3a6b6e9c1227e69",
+    "bytes": 8039,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/9733913fead33605/love_bank.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/outcome_reviews.py",
+    "sha256": "ff33d7ad79e03d238861183135457beb3c172fada0c323a97fde4c041eb329f1",
+    "bytes": 8554,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/ff33d7ad79e03d23/outcome_reviews.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/outcome_revisions.py",
+    "sha256": "df7f7a8612b908dde155d8c51536c0540487a546ac9985d763df066cd9011f2f",
+    "bytes": 4896,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/df7f7a8612b908dd/outcome_revisions.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/wechat_auth.py",
+    "sha256": "6310a16e0d62620152b9d67dd04178ebd4c9748627084ce9bb6dc4019a1692b2",
+    "bytes": 1731,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/__init__.py",
+      "backend/app/api/__init__.py",
+      "backend/app/schemas/__init__.py",
+      "backend/app/services/__init__.py",
+      "backend/migrations_mysql/versions/.gitkeep",
+      "backend/scripts/__init__.py",
+      "docs/btwn-hoc-fresh-2a6cc7e6/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/dist/app.wxss",
+      "docs/btwn-session-build-QJQtfW/src/app.scss",
+      "docs/ss/btwn-runtime-mock.stdout.log",
+      "frontend/src/app.scss"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0001_initial_initial_six_table_schema.py",
+    "sha256": "795620f7cf6e65d50e26a73f98f0d05a87c8ea29ebf33d8f3a3fa7599885b93e",
+    "bytes": 7747,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/795620f7cf6e65d5/0001_initial_initial_six_table_schema.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0002_outcomes_add_final_choice_and_reporter.py",
+    "sha256": "48354c33dad3be7f7cb0db33008f23009f06ccd419c7a5ac9ebc98b8a962a9c7",
+    "bytes": 1251,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/48354c33dad3be7f/0002_outcomes_add_final_choice_and_reporter.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0003_outcome_reviews_per_partner.py",
+    "sha256": "5fff7b3d6d24e14f4b8ab3d30806a9ccd2190665e997fcc77ba4d4538ca7330d",
+    "bytes": 1817,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/5fff7b3d6d24e14f/0003_outcome_reviews_per_partner.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0004_outcome_revisions_and_review_archives.py",
+    "sha256": "9c5e7c8385969d03b28a6e9eb8963153ca630f80f30f289581c01c4282dcd6aa",
+    "bytes": 2976,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/9c5e7c8385969d03/0004_outcome_revisions_and_review_archives.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0005_love_bank_verified_support.py",
+    "sha256": "eebbe3e2077be2480c2182c6099b4b607764df9f922a3143c0e0efbc37074d40",
+    "bytes": 1191,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/eebbe3e2077be248/0005_love_bank_verified_support.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0006_decision_constraints_v2.py",
+    "sha256": "6f053459de88a9085ab65b588c75e74be53dae216e099b1384ede522519a2f54",
+    "bytes": 2347,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/6f053459de88a908/0006_decision_constraints_v2.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0007_decision_invitations.py",
+    "sha256": "8603efafe72284b31e5412213df529234107ca75d19c9993ce7117208f8df0dd",
+    "bytes": 850,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/8603efafe72284b3/0007_decision_invitations.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0008_wechat_auth_sessions.py",
+    "sha256": "8ac12233eb1dc284a8af069893a8bbdfeafafd8433f584c146fbe1c0d6f72b68",
+    "bytes": 1219,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/8ac12233eb1dc284/0008_wechat_auth_sessions.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0009_g01_unlink_lifecycle.py",
+    "sha256": "3112ff412e0d8285942434cf6bf865a350721414773a0423c3a0761d959b26fe",
+    "bytes": 11709,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/3112ff412e0d8285/0009_g01_unlink_lifecycle.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Production/app/database.py",
+    "sha256": "25b0aa25ee575a9501916f70db40f6685d237d9d7f5a696c4df32751eeda0569",
+    "bytes": 1330,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/25b0aa25ee575a95/database.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Production/app/dependencies.py",
+    "sha256": "51778391923aa3715efc1580d790cf97b6c0a0e4b60aa0eb38d9218be006b2b7",
+    "bytes": 2083,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/dependencies.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Production/app/main.py",
+    "sha256": "5197f2171fcf567f27c823358f1e2b663e9ed5097cda85de1fb3d453ac5ab7e5",
+    "bytes": 1484,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/5197f2171fcf567f/main.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Production/app/api/couples.py",
+    "sha256": "cba2d53a9982aa2817f069603692906e10c178453299764b9f3325bb46b05f09",
+    "bytes": 2773,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/cba2d53a9982aa28/couples.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Production/app/models/auth_session.py",
+    "sha256": "a1cbc761d63a1206ae44ec3edc84198cb52c321475481fb16337298a59ff348f",
+    "bytes": 1081,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "backend/app/models/auth_session.py"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/database.py",
+    "sha256": "4cf1b4da4c6865ddb75038601f0706695a555dd59c10422264dc2ba87a81434d",
+    "bytes": 1582,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/4cf1b4da4c6865dd/database.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/dependencies.py",
+    "sha256": "04bdbaa67f558715d3608f624c1f119bae99e0c2e3d4951a927e9489a7b334a2",
+    "bytes": 2156,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/04bdbaa67f558715/dependencies.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/main.py",
+    "sha256": "68b4f47fd247d59720f10a85c4969f084ed767fdb187005a8a219b914feb2ca5",
+    "bytes": 1996,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/68b4f47fd247d597/main.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/api/couples.py",
+    "sha256": "affdbef6a51e982868313fceb7ae0660ccbad88d86c9933bb309411c036bff00",
+    "bytes": 4148,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/affdbef6a51e9828/couples.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/models/auth_session.py",
+    "sha256": "6e51e9fc2154226f707ed5f25105cfd11c00141b0dd10deeab1446184759b39b",
+    "bytes": 1106,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/6e51e9fc2154226f/auth_session.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/services/couple_access.py",
+    "sha256": "bd8928062bdedc2cb0090a92efe00b61ac46ecf71782834dc301c0ea1d5e3e1b",
+    "bytes": 10541,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/bd8928062bdedc2c/couple_access.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/services/couple_unlink.py",
+    "sha256": "487ab4c8cc3674cac1b864269d590251625740804a9969234e7c612d911280f8",
+    "bytes": 19336,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/487ab4c8cc3674ca/couple_unlink.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/services/g01_asgi_couple_me_send_guard_stage_v4.py",
+    "sha256": "ea2d74fbe6fcc470bd260604f3983fe4fbf514faca807e4eace7140019291cb9",
+    "bytes": 3196,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/ea2d74fbe6fcc470/g01_asgi_couple_me_send_guard_stage_v4.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/services/g01_mysql_read_scope_v1.py",
+    "sha256": "64ff47d6b6632f1829abc4621fadb45e1bd53f3fa441a749d63397c1bf7c2be3",
+    "bytes": 4112,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/64ff47d6b6632f18/g01_mysql_read_scope_v1.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055/Stage/app/services/g01_mysql_unlink_scope_stage_v1.py",
+    "sha256": "453d8e757ce3c64d8f65f3e587dbbf3f790f98117c6d540916ace2184b30238c",
+    "bytes": 4128,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch01/sources/453d8e757ce3c64d/g01_mysql_unlink_scope_stage_v1.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Tools/BTWN_Downloads_Organizer_20261127_180330_368e08cd.py",
+    "sha256": "4bc7621ae43f88c440a84d56b429aefc03ff74b83ff58ba1cb35502d42d30efe",
+    "bytes": 10532,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/4bc7621ae43f88c4/BTWN_Downloads_Organizer.py.txt"
+    ]
+  },
+  {
+    "path": "Development/Tools/BTWN_Main_Sync_Review_20261127_180722_e6fa83f0.py",
+    "sha256": "c3a60fd872a66ef7eaded40771c50ffc553ae4ea42da25c6f890df4d889fd503",
+    "bytes": 13118,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "docs/local-private/.gitignore",
+    "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+    "bytes": 2,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "docs/local-private/originals/docs/handovers/CoupleJudge_BTWN_DEV_HANDOVER_2026-10-31_CODEX_LATEST.md",
+    "sha256": "57659c08cb7d42227e19d32acabfcf4abc5f2756ff25ae54ecb29a110ebf2bf7",
+    "bytes": 15359,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/ss/CoupleJudge_BTWN_DEV_HANDOVER_2026-10-31_CODEX_LATEST.md"
+    ]
+  },
+  {
+    "path": "docs/local-private/originals/docs/handovers/CoupleJudge_BTWN_DEV_HANDOVER_2026-11-01_16-33_STEP_6_80_62_RUNTIME_PROGRESS.md",
+    "sha256": "fb23f1121c6e7ec0e5d970fa0d855108d905884d5fbf2d1553fef3dbdaa22ad9",
+    "bytes": 13690,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/ss/CoupleJudge_BTWN_DEV_HANDOVER_2026-11-01_16-33_STEP_6_80_62_RUNTIME_PROGRESS.md"
+    ]
+  },
+  {
+    "path": "docs/local-private/originals/docs/handovers/CoupleJudge_BTWN_DEV_HANDOVER_2026-11-02_SESSION_END.md",
+    "sha256": "1998a651c1d193030def1942b570a35235a2d2722bf6bc4a4d7579a41bc7783f",
+    "bytes": 12096,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "docs/local-private/originals/docs/handovers/CoupleJudge_BTWN_DEV_HANDOVER_2026-11-02_STEP_6_80_62_RUNTIME_PAUSED.md",
+    "sha256": "ec1e025e012325791feda0d1e1493efd6249c5c6ef03f3a14421a39989efd20e",
+    "bytes": 17233,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "docs/local-private/originals/docs/handovers/CoupleJudge_DEV_HANDOFF_20261030.md",
+    "sha256": "8b086d0eb8a270a95e8815edbbff6e128da725ef5bf9bd8429a1d7d9cb8dcdec",
+    "bytes": 8853,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/ss/CoupleJudge_DEV_HANDOFF_20261030.md"
+    ]
+  },
+  {
+    "path": "docs/local-private/originals/docs/testing/reports/BTWN_Step_6_80_62_Build_Result_2026-10-31.md",
+    "sha256": "93dfb3771ebc82f080001e9662544733a66f15558b3ada02fefda93abdf00a42",
+    "bytes": 1916,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/ss/BTWN_Step_6_80_62_Build_Result_2026-10-31.md"
+    ]
+  },
+  {
+    "path": "Documentation/Archive/Downloads_20261125_205834_613249/archive_summary.txt",
+    "sha256": "120cf084849076e365e67e575adfb022066d6c3a3fa6cf87c377147fa5c53aca",
+    "bytes": 365,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Documentation/Archive/Downloads_20261125_205834_613249/cleanup_plan_20261125_210105.csv",
+    "sha256": "551d5e3ac54f7bf88d2c955f0cd1e6c1e95969f315ce28f51305e6023194940c",
+    "bytes": 2661041,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Documentation/Archive/Downloads_20261125_205834_613249/cleanup_plan_20261125_210257.csv",
+    "sha256": "551d5e3ac54f7bf88d2c955f0cd1e6c1e95969f315ce28f51305e6023194940c",
+    "bytes": 2661041,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Documentation/Archive/Downloads_20261125_205834_613249/cleanup_result_20261125_210257.csv",
+    "sha256": "73bc3e50cf050289622332ccf4a42bed86061602e565c730601119fff5b7b79f",
+    "bytes": 2654697,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Documentation/Archive/Downloads_20261125_205834_613249/downloads_archive_manifest.csv",
+    "sha256": "c756c1867012b0074dd055fabc4aa6bf066832823f335214ef1713eb5375ea2d",
+    "bytes": 7451,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Documentation/Archive/Recovered_20261125_205649_da33ba/archive_manifest.csv",
+    "sha256": "923076c4186798d52b0f036ddb4d4f7d7f0c2ffdd9d882eb55aa87c4c48f8504",
+    "bytes": 2714233,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Documentation/Archive/Recovered_20261125_205649_da33ba/archive_summary.txt",
+    "sha256": "500eabc0eb48e7319aef4d8fcfac128f735ff8638d79762c3a368303ee4cbe74",
+    "bytes": 389,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Documentation/Downloads_20261125_205834_613249/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md",
+    "sha256": "b4050ea898776309493ca6dbdb579209cb76d319517fe5e016f442baf62e6b75",
+    "bytes": 9629,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md"
+    ]
+  },
+  {
+    "path": "Documentation/Downloads_20261125_205834_613249/BTWN_G01_B6B2d_UI_Acceptance_Checklist_20261121.md",
+    "sha256": "65b98f63658a62215b75bbf1398c9ed333bea087e8eb402d9abf8e99c32859a9",
+    "bytes": 5542,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/BTWN_G01_B6B2d_UI_Acceptance_Checklist_20261121.md"
+    ]
+  },
+  {
+    "path": "Documentation/Downloads_20261125_205834_613249/BTWN_G01_B6B2_Paused_History_UI_Integration_Plan_20261121.md",
+    "sha256": "558e400d9dfade3e85ff531afdd5ca68382b9e1878b3b767f6d3dbfb81d1707f",
+    "bytes": 7069,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/BTWN_G01_B6B2_Paused_History_UI_Integration_Plan_20261121.md"
+    ]
+  },
+  {
+    "path": "frontend/.husky/_/.gitignore",
+    "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+    "bytes": 1,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/applypatch-msg",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/commit-msg",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/h",
+    "sha256": "70200b200ca709b0622784f93839a5b2872333a917a09afddefd7dc2d8cdc680",
+    "bytes": 551,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/husky.sh",
+    "sha256": "21122903fca7209a13c991e5be68780636e28f1b8f0ae7ea07ed0065dfe37268",
+    "bytes": 160,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/post-applypatch",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/post-checkout",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/post-commit",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/post-merge",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/post-rewrite",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/pre-applypatch",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/pre-auto-gc",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/pre-commit",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/pre-merge-commit",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/pre-push",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/pre-rebase",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.husky/_/prepare-commit-msg",
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "bytes": 39,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "frontend/.swc/plugins/v7_windows_x86_64_0.104.8/c61fdc7c709d37b5354aa790e545183ff08a7570382ad605e52a79adc3a18d4f",
+    "sha256": "45de595aaca76eedc0a4078ad11de7a720b4111fa478d85677ae42486ce1f21b",
+    "bytes": 2674512,
+    "status": "EXACT_EXISTING_GIT",
+    "references": [
+      "docs/btwn-session-build-QJQtfW/.swc/plugins/v7_windows_x86_64_0.104.8/c61fdc7c709d37b5354aa790e545183ff08a7570382ad605e52a79adc3a18d4f"
+    ]
+  },
+  {
+    "path": "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/audit_summary.json",
+    "sha256": "16da6f0fa43d85b7f54e686bdccdb268206c02cb9e6899642d8c7ea859098442",
+    "bytes": 2300,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/16da6f0fa43d85b7/audit_summary.json.txt"
+    ]
+  },
+  {
+    "path": "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/build_sha256.json",
+    "sha256": "01837c57b3b4050b94f2926b3557aa954b27dbafa0b73575d0462466e80ad006",
+    "bytes": 12861,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/01837c57b3b4050b/build_sha256.json.txt"
+    ]
+  },
+  {
+    "path": "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/device_build_provenance.json",
+    "sha256": "a0eb8c12ac3995e47320acea29ab682ab2f91fc56a4a14cf59c6b6f96bd7b4a6",
+    "bytes": 1250,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/a0eb8c12ac3995e4/device_build_provenance.json.txt"
+    ]
+  },
+  {
+    "path": "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/reuse_comparison.json",
+    "sha256": "2e5f014fe8375a665641d107b304ce3292b2e7c77d088592b0d65db8518deddd",
+    "bytes": 2963,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/2e5f014fe8375a66/reuse_comparison.json.txt"
+    ]
+  },
+  {
+    "path": "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/sensitive_scan.json",
+    "sha256": "157196836518695d5250a0a096079f421214d2a6d82d242e38d9a40c85079cca",
+    "bytes": 571,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/157196836518695d/sensitive_scan.json.txt"
+    ]
+  },
+  {
+    "path": "Testing/Evidence/POST_DEVICE_REVIEW_20261127_R1_af2cd450/source_sha256.json",
+    "sha256": "ed3324af9dc7f5572ec888918fe8f5389ad9b2c88385768c3b8e2dc5dcf4e89b",
+    "bytes": 12428,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/ed3324af9dc7f557/source_sha256.json.txt"
+    ]
+  },
+  {
+    "path": "Testing/Evidence/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B3_R2_Diagnostics/full_report.txt",
+    "sha256": "3f254339973a5d619cfb9d5526e5b135cbb57dbacea31064de707ed92dc194d5",
+    "bytes": 1780,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Testing/Evidence/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B3_R2_Diagnostics/probe_3f4b3_r3_diagnostic.py",
+    "sha256": "7dbcd6a49eade903fe811a88ec5fb039cf4bb92885de52f1ef8ce829f15f41d3",
+    "bytes": 42011,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Testing/Evidence/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B3_R2_Diagnostics/probe_3f4b3_real_send_unlink.py",
+    "sha256": "59b981428ca71fdc8b4957383f3e74d66566cd82703cf07b51d5a15d1f0e034c",
+    "bytes": 41184,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Testing/Reports/POST_DEVICE_REVIEW_20261127_R1_af2cd450/DEVICE_ACCEPTANCE.md",
+    "sha256": "9e60146453e228d7864d2ead5a60d0a438f4fe7c8bfbd15ce5b9d55079c5ef93",
+    "bytes": 1682,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/9e60146453e228d7/DEVICE_ACCEPTANCE.md.txt"
+    ]
+  },
+  {
+    "path": "Testing/Reports/POST_DEVICE_REVIEW_20261127_R1_af2cd450/PRECOMMIT_REVIEW.md",
+    "sha256": "6f12100fe997134420178d133c87763d277bd4fc775e7f1279b324b0cb81b3b3",
+    "bytes": 9630,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/6f12100fe9971344/PRECOMMIT_REVIEW.md.txt"
+    ]
+  },
+  {
+    "path": "Testing/Reports/POST_DEVICE_REVIEW_20261127_R1_af2cd450/TYPECHECK_FOLLOWUP.md",
+    "sha256": "e7e3b62dfe526826418895da0319701972e0ca13e43b142563091fb1f52ad0ef",
+    "bytes": 617,
+    "status": "EXACT_ARCHIVE",
+    "references": [
+      "archive/development/2026-11-27_batch02/documents/e7e3b62dfe526826/TYPECHECK_FOLLOWUP.md.txt"
+    ]
+  },
+  {
+    "path": "Testing/Runs/Downloads_Archive/20261127_180330_8b09349e/RDC-STD-003_v1.0.md",
+    "sha256": "84b1d65e9081af316ae591d8fa71a6fe1b8a1c1309c0205500c1d09125840cb4",
+    "bytes": 4258,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Testing/Scripts/b4_3c2a_backup_restore_r2.py",
+    "sha256": "4c012f3c9c04e452b29803520a8d87072b84bc85dfd8fd422b4cb78b4cd7e3ed",
+    "bytes": 16968,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Testing/Scripts/b4_3c2a_backup_restore_r3.py",
+    "sha256": "53f394b30fc51f425c7d8f52d6047f67f6c3289975eb83e6128632a22fc21455",
+    "bytes": 21614,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3F2_V5_隔离原型一键脚本.ps1",
+    "sha256": "2f185a919c9d1c34055765bd5700dbb6a2b6c09bed9234a3ef6be6651706199f",
+    "bytes": 12584,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/2f185a919c9d1c34/BTWN_3F2_V5_________.ps1.txt"
+    ]
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3E5B_V4_Noncooperative_MySQL.ps1",
+    "sha256": "dee3ff147e81469f9e3177cbaf505adc216f7c3228042ca8a494e577acafab77",
+    "bytes": 22548,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/dee3ff147e81469f/BTWN_3G4H3E5B_V4_Noncooperative_MySQL.ps1.txt"
+    ]
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_R2_414f02e8.ps1",
+    "sha256": "63f335be424fe1ca6c59e285d61b8e99c9a3ae8d3e31564c795cd25d46abad0d",
+    "bytes": 31863,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_R2_原子握手修正版.ps1",
+    "sha256": "0f5dd311a81bf30c58fa8a698c84ff0b7ea669affbf70e32f7a76149e47db6ac",
+    "bytes": 32501,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_R3_已有证据只读复核.ps1",
+    "sha256": "6e14ba543c083bce4a3f339697bdc6b2366e73181af3787dc9f64d0a427e39b9",
+    "bytes": 6619,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/6e14ba543c083bce/BTWN_3G4H3F3_R3_________.ps1.txt"
+    ]
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_R3_独立验证退出码修正版.ps1",
+    "sha256": "0a0537a3dc7b9b542a757fc7432ef2b6818abb4b87338bbb5931d75f6bf3a4da",
+    "bytes": 34910,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_真实MySQL故障恢复一键测试.ps1",
+    "sha256": "f258800256ff509d19f7b2a4e2edef4c57d46f1d43faacd9a6276157eaf94bcb",
+    "bytes": 30206,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4A_R2_一行修正版.ps1",
+    "sha256": "7cadf3a77bf561d78f101cb47558e4147196875e8e93919c5156b33b3a96c78b",
+    "bytes": 21272,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/7cadf3a77bf561d7/BTWN_3G4H3F4A_R2______.ps1.txt"
+    ]
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4A_R2_语法预检修正版.ps1",
+    "sha256": "2a13b6b092282829efb7b1faf1d6f96a021d35affca3583da601890040641626",
+    "bytes": 21727,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/2a13b6b092282829/BTWN_3G4H3F4A_R2________.ps1.txt"
+    ]
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4A_R3_Windows进程握手修正版.ps1",
+    "sha256": "f140136719fa75537c796fd317bccf5723f4a456cd0ec44e208239ef558b311d",
+    "bytes": 24168,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/f140136719fa7553/BTWN_3G4H3F4A_R3_Windows_______.ps1.txt"
+    ]
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4A_隔离进程一键验证.ps1",
+    "sha256": "7b66a315ea57f38b7bb985edde1687b25dc18393a332e75f1aea6d12ce8acd2c",
+    "bytes": 21301,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/7b66a315ea57f38b/BTWN_3G4H3F4A_________.ps1.txt"
+    ]
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4B1_真实ASGI独立Worker一键测试.ps1",
+    "sha256": "79443d3d3d12a7945e1a0dba5dd3bd9a62aaea9f5fefd947d5a749e9ef24fa27",
+    "bytes": 17696,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/79443d3d3d12a794/BTWN_3G4H3F4B1___ASGI__Worker____.ps1.txt"
+    ]
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4B2_真实MySQL与Bearer一键测试.ps1",
+    "sha256": "a0070d7e089b4ec53a3ae60f518d625455cbd38d3e9477d007111367a02d9a61",
+    "bytes": 27331,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/a0070d7e089b4ec5/BTWN_3G4H3F4B2___MySQL_Bearer____.ps1.txt"
+    ]
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4B3_R2_多帧ASGI发送校验修正版.ps1",
+    "sha256": "e2d789d8e6df827b4b67d784beded7f6a0f8c797103cd29ebca55a010cc8fed4",
+    "bytes": 30934,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/e2d789d8e6df827b/BTWN_3G4H3F4B3_R2___ASGI_______.ps1.txt"
+    ]
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4B3_真实ASGI发送与安全解绑竞争一键测试.ps1",
+    "sha256": "26b81948b41c6921ceb54fd86dd2966bdd21bb5bb8853d4917b379460691eace",
+    "bytes": 29908,
+    "status": "REDACTED_REFERENCE",
+    "references": [
+      "archive/development/2026-11-27_batch03/references/26b81948b41c6921/BTWN_3G4H3F4B3___ASGI_____________.ps1.txt"
+    ]
+  },
+  {
+    "path": "Testing/Scripts/Downloads_20261125_205834_613249/probe_3f4b3_r3_diagnostic.py",
+    "sha256": "7dbcd6a49eade903fe811a88ec5fb039cf4bb92885de52f1ef8ce829f15f41d3",
+    "bytes": 42011,
+    "status": "LOCAL_ONLY_NOT_PUBLISHED",
+    "references": []
+  }
+]

@@ -1,0 +1,51 @@
+✔ development: missing or empty API configuration rejects build (7.1446ms)
+✔ development: configured API reference executes without process after DefinePlugin (3579.2431ms)
+✔ production: missing or empty API configuration rejects build (2.5987ms)
+✔ production: configured API reference executes without process after DefinePlugin (928.0329ms)
+✔ positive condition notice is rendered in reminder card (99.7515ms)
+✔ conflict notice retains every sentence (41.757ms)
+✔ Quick Decision weighted legacy format and pre-random prose remain supported (85.4358ms)
+✔ saved side A determines selection (29.8114ms)
+✔ saved side B determines selection (44.3072ms)
+✔ both_feasible uses saved draw (37.8438ms)
+✔ neither_feasible uses saved draw (31.8103ms)
+✔ feasibility strategy never overrides actual selection in either direction (78.3675ms)
+✔ identical options preserve shared choice and explicit saved side (69.7941ms)
+✔ safety strategy cannot enter ordinary display even with random-looking text (21.3692ms)
+✔ mismatched body and prefix-only match preserve original recommendation (44.1856ms)
+✔ unknown multiline notices retain all information; unknown boundary falls back (46.3024ms)
+✔ saved results on all completed states refresh with GET only and never redraw (245.5671ms)
+✔ identity labels require verified couple and partner membership (100.8172ms)
+✔ unknown strategy preserves raw recommendation (19.1493ms)
+E:\Code\Unity Hub\Code\CoupleJudge\Development\Stage\B4_UNIFIED_INTEGRATION_R1_20261127_e25a9fd5\frontend\tests\test_step28d_version_contract.cjs:54
+    throw new Error("Unexpected import: " + name);
+    ^
+
+Error: Unexpected import: ./relationship-privacy
+    at fakeRequire (E:\Code\Unity Hub\Code\CoupleJudge\Development\Stage\B4_UNIFIED_INTEGRATION_R1_20261127_e25a9fd5\frontend\tests\test_step28d_version_contract.cjs:54:11)
+    at decision-api.contract.js:19:32
+    at Script.runInContext (node:vm:149:12)
+    at Script.runInNewContext (node:vm:154:17)
+    at Object.runInNewContext (node:vm:310:38)
+    at Object.<anonymous> (E:\Code\Unity Hub\Code\CoupleJudge\Development\Stage\B4_UNIFIED_INTEGRATION_R1_20261127_e25a9fd5\frontend\tests\test_step28d_version_contract.cjs:57:4)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+
+Node.js v24.22.0
+✖ tests\test_step28d_version_contract.cjs (455.4393ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 19
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5046.2585
+
+✖ failing tests:
+
+test at tests\test_step28d_version_contract.cjs:1:1
+✖ tests\test_step28d_version_contract.cjs (455.4393ms)
+  'test failed'

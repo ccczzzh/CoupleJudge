@@ -1,0 +1,213 @@
+{
+  "run_id": "20261203_223212_5faa3356",
+  "version": "1.1-L3-P1D-R1",
+  "python": "3.13.5",
+  "mode": "ISOLATED_NON_WINDOWS_SYNTHETIC",
+  "reviewed_main": "9f3c7e8d6a0a997034004614a2cedd207894dca6",
+  "registry": "1.67",
+  "lessons_learned": "3.44",
+  "standard": "1.9",
+  "reviewed_p0_report_sha256": "7675b77bfaa24f11c1bf5a9ebb525c7836b71f4efc4a3b306114922a62d1db36",
+  "r1_archive_sha256": "1f1f7ab3689e9e98508eef251bdf56be14e869c9d9134066c9dc78ac6e7bd3a3",
+  "c_r1_failed_archive_sha256": "c6ed1c4e109f715e97794f59aad998ed387ad797eb7eb1df128bf1a6fed86bce",
+  "r1_original_tests": 70,
+  "r2_added_tests": 18,
+  "status": "PASS_SCOPED_SYNTHETIC_REVIEW_REQUIRED",
+  "local_sync": "NOT_EXECUTED",
+  "source_pins": {
+    "CJ_L3_P1AB_R3_WINDOWS.zip": {
+      "sha256": "2c275eb32b91e6cc86b9d9e825618cbc57541edb96b2c8244384a4b062f7b1d3",
+      "size": 77717
+    },
+    "CJ_L3_P1C_R1_BUILD_FAILED_EVIDENCE.zip": {
+      "sha256": "c6ed1c4e109f715e97794f59aad998ed387ad797eb7eb1df128bf1a6fed86bce",
+      "size": 94738
+    },
+    "CJ_L3_P1C_R2_WINDOWS.zip": {
+      "sha256": "dec27afd284d635b8668401afe1b68229ab0077c4d0807f0ae743fd50f1a4841",
+      "size": 184108
+    },
+    "README.md": {
+      "sha256": "e4b07d0f6c3ce855ea0cd0f34596fa9d017bef87e8c5ceb29bd2a3c9724d40d4",
+      "size": 924
+    },
+    "endpoint_compare.py": {
+      "sha256": "385e5cd053bb7d6a2977d8a5524261d40aec7db2829cdd31bf41d32816d20fad",
+      "size": 5506
+    },
+    "projection.py": {
+      "sha256": "05736c39b3e86b3464ed21479eeca66362babd1b8cdecc14575ba783d2aaf2c9",
+      "size": 10971
+    },
+    "run_p1d.py": {
+      "sha256": "385f2aba03dcafd7172f42fced17956017556b272be8d47846ee5d6823b88e7b",
+      "size": 14044
+    },
+    "sync_pr23.py": {
+      "sha256": "995477f62092ece98f6f4d5770b6a8674b461c7a045fc5ebd9bc27f078e8ad8c",
+      "size": 27975
+    },
+    "test_endpoint_compare.py": {
+      "sha256": "d1f17ea07caee2d4f8966f6bff6a9c552e2f330dd08ec75d584fccc3a3dc36c6",
+      "size": 10094
+    },
+    "test_projection.py": {
+      "sha256": "d9d279290c2f305879adee04033a62f394314f7778a3df86f2b7626c0c0ca3e2",
+      "size": 11987
+    },
+    "test_transport.py": {
+      "sha256": "c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e",
+      "size": 14365
+    },
+    "transport.py": {
+      "sha256": "2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46",
+      "size": 8986
+    },
+    "SOURCE_SHA256.txt": {
+      "sha256": "ad0c5477bd962e5912e10b6e339b8aa30212fcca892f5f1d20a9daf7954ce2fb",
+      "size": 1025
+    }
+  },
+  "test_count": 88,
+  "passed": 88,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "unverified_gates": [
+    "SOURCE_FULL_CONFIG",
+    "DEPENDENCY_HELPER_FULL_CONFIG",
+    "FAILED_HELPER_FULL_CONFIG",
+    "HISTORICAL_ATTRIBUTE_MAPPING",
+    "NORMALIZED_PROJECTION_TRANSPORT",
+    "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+  ],
+  "historical_semantics_resolved": 0,
+  "runtime": "NOT_EXECUTED",
+  "historical_runner": "NOT_EXECUTED",
+  "baseline_approved": false,
+  "release": "V1_NO_GO",
+  "actual_cli_compatibility": "NOT_TESTED",
+  "BASELINE_PRECHECK": "PASS_SCOPED_ISOLATED_PACKAGE_ONLY_WINDOWS_PENDING",
+  "BASELINE_UPDATE": "PENDING_SYNC",
+  "LL_PRECHECK": "REVIEWED_3.44",
+  "LL_ERROR_RECORD": "NONE_REPORTED_BY_THIS_RUN",
+  "LL_RETEST": "PASS_SCOPED_NEW_SYNTHETIC_ONLY",
+  "sync_helper_selftest_exit": 0,
+  "sync_helper_selftest_sha256": "cc7a83c8c527ffaf46ee1a38b3c8c7e159840282fbafe8b6cc70b5cc7ce654a5",
+  "sync_helper_selftest_passed": 27,
+  "expected_failures": 0,
+  "unexpected_successes": 0,
+  "test_log_sha256": "88c4b9291b5a0101d87589f187fcb7d30bbff35be4f12b5815ca0e26874879f4",
+  "transport_scope": {
+    "version": "1.1-L3-P1AB-R2",
+    "scope": "SYNTHETIC_TRANSPORT_AND_PARSER_ONLY",
+    "unverified_gates": [
+      "SOURCE_FULL_CONFIG",
+      "DEPENDENCY_HELPER_FULL_CONFIG",
+      "FAILED_HELPER_FULL_CONFIG",
+      "HISTORICAL_ATTRIBUTE_MAPPING",
+      "NORMALIZED_PROJECTION_TRANSPORT",
+      "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+    ],
+    "historical_semantics_resolved": 0,
+    "live_capture": "NOT_EXECUTED",
+    "execution_authorized": false,
+    "baseline_approved": false,
+    "release": "V1_NO_GO",
+    "full_resource_identity_comparison": "NOT_IMPLEMENTED_IN_AB",
+    "endpoint_and_full_configuration": "NOT_IMPLEMENTED_IN_AB",
+    "actual_cli_compatibility": "NOT_TESTED",
+    "max_json_depth": 16
+  },
+  "projection_tests": {
+    "count": 89,
+    "passed": 89,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "log_sha256": "647d99d047836b954b35261a89c9c345fd4e5ddd7ea20e40f60f8abfd15a4c39"
+  },
+  "projection_scope": {
+    "version": "1.1-L3-P1C-R1",
+    "scope": "SYNTHETIC_NORMALIZED_FIXTURE_ONLY",
+    "status": "SYNTHETIC_REVIEW_REQUIRED",
+    "containers": 17,
+    "images": 5,
+    "volumes": 1,
+    "networks": 10,
+    "old_state_review_count": 0,
+    "historical_semantics_resolved": 0,
+    "unverified_gates": [
+      "SOURCE_FULL_CONFIG",
+      "DEPENDENCY_HELPER_FULL_CONFIG",
+      "FAILED_HELPER_FULL_CONFIG",
+      "HISTORICAL_ATTRIBUTE_MAPPING",
+      "NORMALIZED_PROJECTION_TRANSPORT",
+      "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+    ],
+    "baseline_approved": false,
+    "execution_authorized": false,
+    "live_capture": "NOT_EXECUTED",
+    "release": "V1_NO_GO"
+  },
+  "endpoint_tests": {
+    "count": 65,
+    "passed": 65,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "log_sha256": "bbf1fc0958cb0ff502915cdb651b4c74fdf68628d214e153442a36c4567bee2f"
+  },
+  "endpoint_scope": {
+    "version": "1.1-L3-P1D-R1",
+    "scope": "SYNTHETIC_ENDPOINT_COMPARISON_ONLY",
+    "status": "SYNTHETIC_ENDPOINT_MATCH_REVIEW_REQUIRED",
+    "historical_semantics_resolved": 0,
+    "unverified_gates": [
+      "SOURCE_FULL_CONFIG",
+      "DEPENDENCY_HELPER_FULL_CONFIG",
+      "FAILED_HELPER_FULL_CONFIG",
+      "HISTORICAL_ATTRIBUTE_MAPPING",
+      "NORMALIZED_PROJECTION_TRANSPORT",
+      "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+    ],
+    "baseline_approved": false,
+    "execution_authorized": false,
+    "live_capture": "NOT_EXECUTED",
+    "actual_cli_compatibility": "NOT_TESTED",
+    "release": "V1_NO_GO",
+    "capture_independence": "NOT_VERIFIED",
+    "intervening_activity": "NOT_VERIFIED",
+    "endpoint_comparison": "MATCH",
+    "containers": 17,
+    "images": 5,
+    "volumes": 1,
+    "networks": 10,
+    "old_state_review_count": 0,
+    "history": {
+      "observations_supplied": 0,
+      "unknown_fields": 0,
+      "representation_counts": {
+        "MISSING": 0,
+        "NULL": 0,
+        "UNKNOWN": 0,
+        "EMPTY_STRING": 0,
+        "EMPTY_LIST": 0,
+        "EMPTY_OBJECT": 0,
+        "OBSERVED_UNMAPPED": 0
+      },
+      "historical_comparison": "NOT_SUPPLIED"
+    },
+    "synthetic_known_state_review": {
+      "scope": "INVENTED_KNOWN_STATE_EXAMPLES_ONLY",
+      "counts": {
+        "MATCH": 1,
+        "DIFFERENCE_REVIEW": 1
+      }
+    }
+  }
+}

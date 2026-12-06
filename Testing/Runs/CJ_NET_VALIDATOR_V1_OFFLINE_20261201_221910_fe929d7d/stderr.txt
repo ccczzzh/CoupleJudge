@@ -1,0 +1,35 @@
+test_01_known_sha256 (__main__.Tests.test_01_known_sha256) ... ok
+test_02_order (__main__.Tests.test_02_order) ... ok
+test_03_array_order (__main__.Tests.test_03_array_order) ... ok
+test_04_types (__main__.Tests.test_04_types) ... ok
+test_05_unicode (__main__.Tests.test_05_unicode) ... ok
+test_06_duplicate_json_key (__main__.Tests.test_06_duplicate_json_key) ... ok
+test_07_float (__main__.Tests.test_07_float) ... ok
+test_08_nan (__main__.Tests.test_08_nan) ... ok
+test_09_valid_candidate (__main__.Tests.test_09_valid_candidate) ... ok
+test_10_reordered_lists (__main__.Tests.test_10_reordered_lists) ... ok
+test_11_missing_protected (__main__.Tests.test_11_missing_protected) ... ok
+test_12_duplicate_id (__main__.Tests.test_12_duplicate_id) ... ok
+test_13_old_bridge (__main__.Tests.test_13_old_bridge) ... ok
+test_14_unexpected_bridge (__main__.Tests.test_14_unexpected_bridge) ... ok
+test_15_named_mismatch (__main__.Tests.test_15_named_mismatch) ... ok
+test_16_dual_list_mismatch (__main__.Tests.test_16_dual_list_mismatch) ... ok
+test_17_inspect_mismatch (__main__.Tests.test_17_inspect_mismatch) ... ok
+test_18_nonempty (__main__.Tests.test_18_nonempty) ... ok
+test_19_null_members (__main__.Tests.test_19_null_members) ... ok
+test_20_bridge_flag (__main__.Tests.test_20_bridge_flag) ... ok
+test_21_bridge_scope (__main__.Tests.test_21_bridge_scope) ... ok
+test_22_bridge_internal (__main__.Tests.test_22_bridge_internal) ... ok
+test_23_config_delta (__main__.Tests.test_23_config_delta) ... ok
+test_24_protected_delta (__main__.Tests.test_24_protected_delta) ... ok
+test_25_unapproved_status (__main__.Tests.test_25_unapproved_status) ... ok
+test_26_bad_gate (__main__.Tests.test_26_bad_gate) ... ok
+test_27_bad_id (__main__.Tests.test_27_bad_id) ... ok
+test_28_missing_config (__main__.Tests.test_28_missing_config) ... ok
+test_29_duplicate_protected_pin (__main__.Tests.test_29_duplicate_protected_pin) ... ok
+test_30_provenance_projection (__main__.Tests.test_30_provenance_projection) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.008s
+
+OK

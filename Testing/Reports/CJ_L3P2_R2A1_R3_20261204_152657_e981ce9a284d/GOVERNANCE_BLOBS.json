@@ -1,0 +1,92 @@
+[
+  {
+    "path": "AGENTS.md",
+    "expected_blob": "f416254d4d8add025fd9965a28a6bc423b480381",
+    "head_blob": "f416254d4d8add025fd9965a28a6bc423b480381",
+    "normalized_worktree_blob": "f416254d4d8add025fd9965a28a6bc423b480381",
+    "raw_sha256": "dd1ac03886835b8c21a1edd47319556abd957e970dcb881581121a7ff35f1844",
+    "size": 10963,
+    "status": "MATCH"
+  },
+  {
+    "path": "TODOLIST.md",
+    "expected_blob": "ece26864fb30031e5ffe3da218a4b6372f20316b",
+    "head_blob": "ece26864fb30031e5ffe3da218a4b6372f20316b",
+    "normalized_worktree_blob": "ece26864fb30031e5ffe3da218a4b6372f20316b",
+    "raw_sha256": "72f0b94d0d289c0bfe7ec059d50c2d033613a68091e034d9358f88ab9a66d835",
+    "size": 304684,
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/LESSONS_LEARNED.md",
+    "expected_blob": "9921b907dcfe7f6c67d1533d5d9d72c7c65980d6",
+    "head_blob": "9921b907dcfe7f6c67d1533d5d9d72c7c65980d6",
+    "normalized_worktree_blob": "9921b907dcfe7f6c67d1533d5d9d72c7c65980d6",
+    "raw_sha256": "fdfe801131c82d6a57e9fae58a9b205447f6f05c2e2ca095e87deb592b3e3f0c",
+    "size": 281596,
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/BASELINE_REGISTRY.json",
+    "expected_blob": "8f9459952eb0d97e4f395eaa2a39c6df0e86cb99",
+    "head_blob": "8f9459952eb0d97e4f395eaa2a39c6df0e86cb99",
+    "normalized_worktree_blob": "8f9459952eb0d97e4f395eaa2a39c6df0e86cb99",
+    "raw_sha256": "47b2dcb9ea6d206ed63bfb999cca81e7bfd01c95b69fe26691f1ad6da49b055b",
+    "size": 572800,
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md",
+    "expected_blob": "ebbeaccf263826656178f5c85b8854c5325d5138",
+    "head_blob": "ebbeaccf263826656178f5c85b8854c5325d5138",
+    "normalized_worktree_blob": "ebbeaccf263826656178f5c85b8854c5325d5138",
+    "raw_sha256": "9f0849b6e5003e87287715178869f64931eea6fffad99cb0fa9601dece7ffb34",
+    "size": 43845,
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md",
+    "expected_blob": "41b7377a435d3cbf95fc3c3251b7a5955c3e7e76",
+    "head_blob": "41b7377a435d3cbf95fc3c3251b7a5955c3e7e76",
+    "normalized_worktree_blob": "41b7377a435d3cbf95fc3c3251b7a5955c3e7e76",
+    "raw_sha256": "5d69eeedc4d92c019b997b770315af69ca6da6bea4e464dff7cf89869e013bd6",
+    "size": 10927,
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md",
+    "expected_blob": "ed854d226d7c014ee4145483c6e9f5e32db4686f",
+    "head_blob": "ed854d226d7c014ee4145483c6e9f5e32db4686f",
+    "normalized_worktree_blob": "ed854d226d7c014ee4145483c6e9f5e32db4686f",
+    "raw_sha256": "ea64abd733c1d4bf511d1681b413e4bf3fde75cde6ed8cdb109c7bf0014f31bb",
+    "size": 14017,
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/BTWN_V1_0_Daily_Handover_2026-12-01_FINAL.md",
+    "expected_blob": "6317e4c3723002a6fcf7e069c34fc250c37a9391",
+    "head_blob": "6317e4c3723002a6fcf7e069c34fc250c37a9391",
+    "normalized_worktree_blob": "6317e4c3723002a6fcf7e069c34fc250c37a9391",
+    "raw_sha256": "d3939c5e79a9a5d5922023589f2a3476aca545b7ae1aae2223c1d1a2b290e2c2",
+    "size": 9053,
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/INDEX.md",
+    "expected_blob": "a30bf6e08cd66d5d6e925960e1bb27b5e0f2a98c",
+    "head_blob": "a30bf6e08cd66d5d6e925960e1bb27b5e0f2a98c",
+    "normalized_worktree_blob": "a30bf6e08cd66d5d6e925960e1bb27b5e0f2a98c",
+    "raw_sha256": "beb52d391c6394b891b071ae966fda978bbbf11960befb1a888adcf8e52caf29",
+    "size": 4644,
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md",
+    "expected_blob": "1e84db578908f5cbaee0cb9179a7b22b01a27e55",
+    "head_blob": "1e84db578908f5cbaee0cb9179a7b22b01a27e55",
+    "normalized_worktree_blob": "1e84db578908f5cbaee0cb9179a7b22b01a27e55",
+    "raw_sha256": "ab3aea522be60ca1fff2dfaee506d6573aa9243f91ddc0d19488da89fdbf87f1",
+    "size": 9550,
+    "status": "MATCH"
+  }
+]

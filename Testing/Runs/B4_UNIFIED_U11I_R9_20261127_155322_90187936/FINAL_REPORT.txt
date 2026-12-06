@@ -1,0 +1,32 @@
+===== B4 UNIFIED U11I R9 FINAL REPORT =====
+RESUMED_FROM_R7: true
+WARNING_FIELD_CORRECTED: true
+HISTORICAL_WARNING_CHECK: [{"marker": false, "rule_version": "rules-v2.1-random", "strategy": "both_feasible", "positive_reminder": true, "conflict_reminder": false}, {"marker": true, "rule_version": "rules-v2.1-random", "strategy": "both_feasible", "positive_reminder": true, "conflict_reminder": false}, {"marker": false, "rule_version": "keyword-random-v0.1", "strategy": "keyword_weighted_random", "positive_reminder": false, "conflict_reminder": false}, {"marker": false, "rule_version": "rules-v2.1-random", "strategy": "neither_feasible", "positive_reminder": false, "conflict_reminder": true}, {"marker": false, "rule_version": "keyword-random-v0.1", "strategy": "keyword_weighted_random", "positive_reminder": false, "conflict_reminder": false}]
+HISTORICAL_LEGACY_FLAGS_RETAINED_ONLY_FOR_COMPARISON: true
+REUSED_EXISTING_CASE: true
+BASELINE: {"relationships": 3, "statuses": {"active": 1, "unlinked": 2}, "decisions": 5, "bank_records": 1, "memberships": 2, "marker_count": 1, "marker_invitation_statuses": ["accepted"]}
+R7_HISTORICAL_METADATA_MATCH: true
+NEW_RELATION_ISOLATED: true
+INVITATION_PERSISTED: true
+NEW_RECOMMENDATION_METADATA: {"status": "recommended", "invitation": "accepted", "recommendation_saved": true, "rule_version": "rules-v2.1-random", "constraint_count": 2, "positive_reminder": true, "conflict_reminder": false, "final_choice": null, "confirmed_count": 0, "bank_count": 0, "warning_source": "recommendation", "strategy": "both_feasible", "recommendation_digest": "973016ec074b8db8db505408491568cbaa7d2385e2f8b91a7e94b1edfe1b64b2", "reason_digest": "7c61271156ffa8f6217b7b1bb791a82e681a1db54ba6717be31829e3f626dc5f", "constraint_rows": [{"side": "A", "currency": "GBP", "budget_max_minor": 5000, "option_cost_minor": 2000, "available_minutes": 180, "option_minutes": 120, "required_features": [], "offered_features": []}, {"side": "B", "currency": "GBP", "budget_max_minor": 5000, "option_cost_minor": 1000, "available_minutes": 180, "option_minutes": 60, "required_features": [], "offered_features": []}]}
+NUMERIC_INPUTS_MATCH: true
+NO_EXTRA_REQUIRED_FEATURES: true
+BOTH_OPTIONS_FEASIBLE: true
+ACCEPTANCE_PERSISTED: true
+POSITIVE_REMINDER_PERSISTED: true
+LOCAL_HEALTH_HTTP: 200
+RELEASE_READY_FALSE: true
+ERROR_TYPE: "RuntimeError"
+ERROR: "Saved recommendation changed on reopen"
+SCRIPT_DATABASE_WRITES: "NO"
+USER_UI_ACTIONS: "MANUAL_TEST_OPERATIONS_ONLY"
+BUSINESS_SOURCE_MODIFIED: "NO"
+CONTAINERS_MODIFIED: "NO"
+GIT_COMMIT_OR_PUSH: "NO"
+RAW_IDS_OR_TOKENS_EXPORTED: "NO"
+STATUS: "FAIL"
+RELEASE_GATE: "V1_NO_GO"
+ELAPSED_SECONDS: 44.2
+EVIDENCE_PATH: "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U11I_R9_20261127_155322_90187936"
+EXIT_CODE: 1
+===== END FINAL REPORT =====

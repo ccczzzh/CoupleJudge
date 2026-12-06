@@ -1,0 +1,37 @@
+===== B5.2E3B R2 FINAL REPORT =====
+STATUS: "FAIL"
+B5_2E3B_GATE: "FAIL"
+SELF_TEST: {"REAL_LOOPBACK_HEALTH": true, "REAL_LOOPBACK_POST": true, "REAL_LOOPBACK_LEGACY": true, "REAL_LOOPBACK_EMPTY_POST": true, "HTTPS_CONSTRUCTOR_WIRING": true, "COPY_EXACT": true, "IMPORT_CONFIG": true, "IMPORT_COUNT": true, "COLLISION_REJECT": true, "WRONG_APPID_REJECT": true, "WRONG_HOST_REJECT": true, "DRIFT_REJECT": true, "GATE_ACCEPT": true, "GATE_COUNT_REJECT": true, "GATE_WRONG_OWNER_REJECT": true, "GATE_FALSE_CHECK_REJECT": true, "READ_PROBE_SYNTAX": true, "PREFIX_PAIR": true, "DUP_PREFIX": true, "FULL_ID_REJECT": true, "PROJECTION_PASS": true, "SHARED_WECHAT_REJECT": true, "REJECT_ACCOUNT_ONE_CURRENT_MEMBERSHIP": true, "REJECT_ACCOUNT_WECHAT_IDENTITY_PRESENT": true, "REJECT_ACCOUNT_ONE_LIVE_RELATIONSHIP": true, "REJECT_ACCOUNT_BOUND_FLAG": true, "REJECT_ACCOUNT_ONE_VALID_SESSION": true, "REJECT_ACCOUNT_PRIOR_SESSION_REVOKED": true, "REJECT_ACCOUNT_UNIQUE_PREFIX": true, "REJECT_ACCOUNT_NO_OTHER_VALID_SESSIONS": true, "REJECT_REL_CORRECT_PARTNERS": true, "REJECT_REL_ONE_ACCEPTED_INVITE": true, "REJECT_REL_ACTIVE": true, "REJECT_REL_MEMBER_SIDES_MATCH": true, "REJECT_REL_UNIQUE_PREFIX": true, "REJECT_REL_NO_PRIOR_RELATIONSHIP": true, "REJECT_REL_NO_DECISIONS": true, "REJECT_COUNT_USERS": true, "REJECT_COUNT_AUTH_SESSIONS": true, "REJECT_COUNT_COUPLES": true, "REJECT_COUNT_CURRENT_COUPLE_MEMBERSHIPS": true, "REJECT_COUNT_COUPLE_INVITES": true, "REJECT_COUNT_DECISIONS": true, "PRIOR_GATE": true, "PRIOR_GATE_REJECT": true, "SESSION_COUNTS": true, "SESSION_GATE": true, "ACTIVE_OLD_REJECT": true, "MULTIPLE_ACTIVE_REJECT": true, "NO_ACTIVE_REJECT": true, "COUNT_INCONSISTENCY_REJECT": true, "OLD_401": true, "OLD_200_REJECT": true, "LOGOUT_204": true, "LOGOUT_BODY_REJECT": true}
+D1_SOURCE: "140/140 PASS"
+FROZEN_PAYLOAD: "56/56 PASS"
+D5C_CONTRACTS: "109/109 PASS"
+RUNNING_APP_SOURCE: "73/73 PASS"
+ACCOUNT_CHECKS: {"A": {"unique_prefix": true, "wechat_identity_present": true, "bound_flag": true, "one_valid_session": true, "prior_session_revoked": false, "no_other_valid_sessions": false, "one_current_membership": true, "one_live_relationship": true}, "B": {"unique_prefix": true, "wechat_identity_present": true, "bound_flag": true, "one_valid_session": false, "prior_session_revoked": false, "no_other_valid_sessions": false, "one_current_membership": true, "one_live_relationship": true}}
+RELATION_CHECKS: {"unique_prefix": true, "active": true, "correct_partners": true, "member_sides_match": true, "one_accepted_invite": true, "no_decisions": true, "no_prior_relationship": true}
+TABLE_COUNT_DELTAS: {"auth_sessions": 4, "compromise_records": 0, "couple_invites": 1, "couple_lifecycle_events": 0, "couple_operation_idempotency": 0, "couple_unlink_requests": 0, "couples": 1, "current_couple_memberships": 2, "decision_constraints": 0, "decisions": 0, "notifications": 0, "outcome_review_archives": 0, "outcome_reviews": 0, "outcome_revisions": 0, "users": 2}
+REAL_ACCOUNT_COUNT: 2
+DISTINCT_WECHAT_IDENTITIES: 2
+BOUND_RELATION: "PASS"
+SESSION_COUNTS_BEFORE: {"A": {"total": 1, "active": 1, "revoked": 0, "expired_unrevoked": 0}, "B": {"total": 3, "active": 3, "revoked": 0, "expired_unrevoked": 0}}
+OLD_SESSION_STATES_BEFORE: {"A": "ACTIVE", "B": "ACTIVE"}
+OLD_LOGOUT_ATTEMPTS: 2
+OLD_LOGOUT_CONFIRMED: 2
+SESSION_COUNTS_AFTER: {"A": {"total": 1, "active": 0, "revoked": 1, "expired_unrevoked": 0}, "B": {"total": 3, "active": 2, "revoked": 1, "expired_unrevoked": 0}}
+OLD_SESSION_STATES_AFTER: {"A": "REVOKED", "B": "REVOKED"}
+SUPPLIED_OLD_TOKENS_DENIED: "2/2 PASS (HTTP and HTTPS)"
+FAILED_STAGE: "Verifying exact old sessions denied and session counts"
+ERROR_TYPE: "RuntimeError"
+ERROR: "Old tokens denied but current session count is not exactly one per account; keep relationship, no decisions"
+TRACE: [{"file": "BTWN_B5_2E3B_R2_20261127_193805_acdb1f8d.py", "line": 342, "function": "main"}, {"file": "BTWN_B5_2E3B_R2_20261127_193805_acdb1f8d.py", "line": 18, "function": "need"}]
+REAL_WECHAT_LOGIN: "USER_REPORTED; SCRIPT_NO_LOGIN"
+DB_WRITES: "NO_DIRECT_SQL_WRITES"
+AUTH_LOGOUT_REQUESTS: 2
+PRODUCTION_ACCESS: "NO"
+CONTAINER_CHANGES_BY_SCRIPT: "NO"
+TAILSCALE_CHANGES_BY_SCRIPT: "NO"
+GIT_STAGE_COMMIT_PUSH: "NO"
+RELEASE_GATE: "V1_NO_GO"
+ELAPSED_SECONDS: 56.02
+EVIDENCE_PATH: "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2E3B_R2_20261127_193806_66aad0ee"
+EXIT_CODE: 1
+===== END FINAL REPORT =====

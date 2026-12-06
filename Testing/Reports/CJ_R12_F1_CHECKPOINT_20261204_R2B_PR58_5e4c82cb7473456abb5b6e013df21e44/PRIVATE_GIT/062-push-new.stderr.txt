@@ -1,0 +1,4 @@
+remote: 
+remote: Create a pull request for 'checkpoint/2026-12-04-r12-f1-source-only-v1' on GitHub by visiting:        
+remote:      https://github.com/ccczzzh/CoupleJudge/pull/new/checkpoint/2026-12-04-r12-f1-source-only-v1        
+remote: 

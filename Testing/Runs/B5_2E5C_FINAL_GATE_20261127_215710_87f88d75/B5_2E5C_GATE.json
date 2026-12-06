@@ -1,0 +1,36 @@
+{
+  "app_code_changes": "NO",
+  "authenticated_extended_gets": "36/36 PASS",
+  "db_core": "29/29 PASS",
+  "db_writes": "NO",
+  "freeze_manifest_sha256": "176a2ac869e566dedcb12142fd424fe25a32d6aee97c81aa7b204b69752a0e75",
+  "freeze_run": "B5_2E5C_EVIDENCE_FREEZE_20261127_215401_19dcc4aa",
+  "frozen_file_sha256": {
+    "FINAL_PRESERVATION_PROJECTION.json": "1bad54f738029deac7a1d8fbedf185b5259510b6ee2657b824a4abedac9eb888",
+    "REPORTED_DEVICE_A.json": "7cb1cb7058772f317d80562eb57e0d96ef7dff177d0a554cfab246c5671d3a12",
+    "REPORTED_DEVICE_B.json": "5604e29ac3e8c30593d5a70058b743d17aa30f991aa4c0d5968435e7191c2b48"
+  },
+  "limits": [
+    "Scope is mutual unlink E5C in the isolated test environment only; no release approval.",
+    "Device reports and UI are user-submitted transcriptions, not independent raw network or screen capture.",
+    "Final recorded DB/session/environment check preceded the last UI checklist; this gate does not query live state.",
+    "Some legitimately changed tables lack complete pre-unlink row snapshots; unobserved fields are not certified.",
+    "GET tests cover 12 registered route classes, two old cases and one old relation, with identity hint controls; decoded response privacy only, not raw wire or timing side-channel audit.",
+    "Earlier UI detail entries absent: N/A; supplemental UI 8/8 reported; no free-text remarks supplied.",
+    "BUG-001 and OBS-001 remain independently open for E5E regression; E5D rebind, other E4C limitations, production and release remain outside this gate."
+  ],
+  "live_revalidation": "NO",
+  "network_requests": 0,
+  "rebind_authorization": "NOT_GRANTED_BY_THIS_SCRIPT",
+  "recorded_final_preservation": "PASS",
+  "release_gate": "V1_NO_GO",
+  "reported_ui": "8/8 PASS",
+  "reported_ui_sha256": "7c9b17d70f4c4ea20d1e289b37d6458a753bab09ff249120ecb00f981d0e022a",
+  "scope": "B5.2E5C_MUTUAL_UNLINK_ACCEPTANCE_WITH_EXPLICIT_LIMITS",
+  "source_report_sha256": {
+    "B5_2E5C_ACCESS_API_PRECHECK_R2_20261127_214952_5d57585a": "713321f528e94ce8b8a19cdac5f059f0ccddcf510683c7521d8a63c8ccbab287",
+    "B5_2E5C_ACCESS_EXTENDED_CONTRACT_20261127_214117_7d3a760a": "a8b9822a9c7f5c4391629ff45c84576a14d4743694b6ba0d9e601b469e5863d5",
+    "B5_2E5C_ACCESS_EXTENDED_PREP_20261127_214308_7d31c9c8": "22e0c10036208724d171746a3238cb162a664d4f6ac0d9d457ef1f6d0a091dea"
+  },
+  "status": "PASS"
+}

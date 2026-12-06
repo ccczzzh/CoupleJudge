@@ -1,0 +1,24 @@
+test_duplicate (__main__.BuildChecks.test_duplicate) ... ok
+test_exact (__main__.BuildChecks.test_exact) ... ok
+test_extra (__main__.BuildChecks.test_extra) ... ok
+test_manifest_duplicate (__main__.BuildChecks.test_manifest_duplicate) ... ok
+test_manifest_extra (__main__.BuildChecks.test_manifest_extra) ... ok
+test_manifest_hash (__main__.BuildChecks.test_manifest_hash) ... ok
+test_manifest_invalid (__main__.BuildChecks.test_manifest_invalid) ... ok
+test_manifest_missing (__main__.BuildChecks.test_manifest_missing) ... ok
+test_manifest_valid (__main__.BuildChecks.test_manifest_valid) ... ok
+test_missing (__main__.BuildChecks.test_missing) ... ok
+test_order_independent (__main__.BuildChecks.test_order_independent) ... ok
+test_runner_contract (__main__.BuildChecks.test_runner_contract) ... ok
+test_runner_duplicate_assignment (__main__.BuildChecks.test_runner_duplicate_assignment) ... ok
+test_same_count_wrong_name (__main__.BuildChecks.test_same_count_wrong_name) ... ok
+test_traversal (__main__.BuildChecks.test_traversal) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK
+EXACT_FILE_SET_PASS ['CJ_L3_P1AB_R3_WINDOWS.zip', 'CJ_L3_P1C_R1_BUILD_FAILED_EVIDENCE.zip', 'README.md', 'projection.py', 'run_p1c.py', 'sync_pr22.py', 'test_projection.py', 'test_transport.py', 'transport.py']
+MANIFEST_PASS f2b1baa21da55ed09b62d3f3b619dd3794963d18ac54b2af503e0ac9349f04f1
+UNCHANGED_SOURCE [('projection.py', '05736c39b3e86b3464ed21479eeca66362babd1b8cdecc14575ba783d2aaf2c9'), ('test_projection.py', 'd9d279290c2f305879adee04033a62f394314f7778a3df86f2b7626c0c0ca3e2'), ('transport.py', '2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46'), ('test_transport.py', 'c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e')]
+SOURCE_PINS {"CJ_L3_P1AB_R3_WINDOWS.zip": "2c275eb32b91e6cc86b9d9e825618cbc57541edb96b2c8244384a4b062f7b1d3", "CJ_L3_P1C_R1_BUILD_FAILED_EVIDENCE.zip": "c6ed1c4e109f715e97794f59aad998ed387ad797eb7eb1df128bf1a6fed86bce", "README.md": "f29f1f652ab0f4a85b05d9196f8603c257dc48a8d36a8cd45ef9ecaa4b1a9b85", "SOURCE_SHA256.txt": "f2b1baa21da55ed09b62d3f3b619dd3794963d18ac54b2af503e0ac9349f04f1", "projection.py": "05736c39b3e86b3464ed21479eeca66362babd1b8cdecc14575ba783d2aaf2c9", "run_p1c.py": "d52477d6a6818eaf8a8ff55712dadc11dbe2ebd94cd485327419096aea9e601a", "sync_pr22.py": "2dda506305730f4355ae10899290ab6dc419ece13d4b3b5478a8a6e25da17a0f", "test_projection.py": "d9d279290c2f305879adee04033a62f394314f7778a3df86f2b7626c0c0ca3e2", "test_transport.py": "c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e", "transport.py": "2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46"}

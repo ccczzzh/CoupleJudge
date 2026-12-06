@@ -1,0 +1,24 @@
+PASS CJ_L3_P1E_R2_WINDOWS.zip_hash
+PASS CJ_L3_P1E_R2_WINDOWS.zip_crc_count
+PASS CJ_L3_P1E_R2_ISOLATED_EVIDENCE.zip_hash
+PASS CJ_L3_P1E_R2_ISOLATED_EVIDENCE.zip_crc_count
+PASS original_exact_flat_28
+PASS original_shared_28_bytes
+PASS original_report_28_pins
+PASS canonical_prior_41
+PASS independent_51_registry_digest
+PASS old_contract_agrees_canonical
+PASS history_rows_unchanged
+PASS LL039_failure_archive_exact
+PASS LL039_failure_archive_crc
+PASS LL039_original_ambiguous_replacement_reproduced
+PASS LL039_history_fixture_pin_unchanged
+PASS new_sync_ast_and_all_rows
+PASS runner_ast_and_inherited_pins
+PASS runner_expected_counts
+PASS exact_new_set
+PASS new_test_method_count
+PASS expected_input_set
+PASS final_set_38
+PASS final_readback
+BUILD_CHECKS 23 PASS

@@ -1,0 +1,42 @@
+{
+  "B5_2D1_GATE": "PASS",
+  "B5_WORKTREE_WRITES": "NO",
+  "BACKEND_PYTHON_SYNTAX": "PASS",
+  "CONTAINERS_MODIFIED": "NO",
+  "DATABASE_ACCESSED": "NO",
+  "DEPENDENCIES_COPIED": "NO",
+  "ELAPSED_SECONDS": 1.72,
+  "EVIDENCE_B_SHA256": "13590eabc2f257660a8b23884c9ca989ec066f1f84ed101a03c1f2eb3db32cd0",
+  "EVIDENCE_C_SHA256": "3cf24e189d094983cf0953b6af032ba2895cd687817e6296cd783cfa9957f138",
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2D1_20261127_173711_d3846b21",
+  "EXIT_CODE": 0,
+  "GIT_STAGE_COMMIT_PUSH": "NO",
+  "NEXT": "B5.2D2 isolated MySQL and backend runtime",
+  "PLAN_SHA256": "084070bd82761dd62536eb3d2181e8cf9088b6c9ce5bab5fc83f17f33a5b50b3",
+  "PRODUCTION_DEPLOYMENT": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "SECRETS_COPIED": "NO_EXPLICIT_SECRET_INPUTS",
+  "SELF_TEST": {
+    "BINARY": true,
+    "EDIT_REJECT": true,
+    "EOL": true,
+    "EXACT": true,
+    "MANIFEST": true,
+    "PATCH": true,
+    "PATCH_REJECT": true,
+    "PATH_ACCEPT": true,
+    "PATH_REJECT": true,
+    "REFERENCE_REJECT": true,
+    "SAFE_FILE": true
+  },
+  "SNAPSHOT_FILES": 140,
+  "SNAPSHOT_MANIFEST_SHA256": "8c0b8482ee670f745c0bda3000db3089c6429e61f6240170869f7716ec9b751b",
+  "SOURCE_COUNTS": {
+    "EOL_ONLY": 95,
+    "EXACT": 38,
+    "PATCH": 6
+  },
+  "STAGE_CREATED": true,
+  "STAGE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B5_2D1_20261127_173711_d3846b21",
+  "STATUS": "PASS"
+}

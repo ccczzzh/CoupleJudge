@@ -1,0 +1,35 @@
+{
+  "scope": "local closeout draft assets only; no runtime acceptance",
+  "files": [
+    {
+      "file": "BTWN_V1_0_Daily_Handover_2026-12-04_DRAFT.md",
+      "bytes": 6959,
+      "sha256": "6bc2fe0e40856b15dc849d133247211bc07a97adc1f2c4591cd819b66d5685c4"
+    },
+    {
+      "file": "CJ_20261204_Closeout_Local_R1.ps1",
+      "bytes": 8905,
+      "sha256": "657b359525aa765ae8dd76f4d0b65db90a9a20c82bb10447e2b1e356459190d2"
+    },
+    {
+      "file": "CJ_A5_R12F1_COMPLETE_A_to_E_REVIEW.zip",
+      "bytes": 112577,
+      "sha256": "fa72b33eb5c130c7ca5d7fddd9df58b2ebdead01f5dc9913c68b162abb725026"
+    },
+    {
+      "file": "GOVERNANCE_UPDATE_PROPOSAL.md",
+      "bytes": 4855,
+      "sha256": "b41bb4a0f5a84474761385e6942277adea82c0001592ae244b55ac3561843810"
+    },
+    {
+      "file": "R12_ASSET_PINS.json",
+      "bytes": 1308,
+      "sha256": "02c5c08ca4c0e4abe4e7997cb6e6430044e13c86f756be3cdb825d0eec51edb3"
+    },
+    {
+      "file": "README_FIRST.md",
+      "bytes": 2350,
+      "sha256": "9c5918486b15368346563fc37225537a7a984ecd3c785c31236e78f3559f8cc3"
+    }
+  ]
+}

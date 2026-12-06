@@ -1,0 +1,9 @@
+{
+  "primary": {
+    "stage": "EXACT_PATH_METADATA",
+    "code": "REDACTED_EXCEPTION",
+    "type": "MethodInvocationException"
+  },
+  "post_failure": null,
+  "actual_stderr": "NOT_CAPTURED_BY_INNER_SCRIPT"
+}

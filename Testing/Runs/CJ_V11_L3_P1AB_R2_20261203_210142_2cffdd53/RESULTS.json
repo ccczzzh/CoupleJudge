@@ -1,0 +1,80 @@
+{
+  "run_id": "20261203_210142_2cffdd53",
+  "version": "1.1-L3-P1AB-R2",
+  "python": "3.11.9",
+  "mode": "WINDOWS_GIT_SYNC_THEN_SYNTHETIC",
+  "reviewed_main": "34e599163b6c183d58523d4d5b87781a52557624",
+  "registry": "1.63",
+  "lessons_learned": "3.40",
+  "standard": "1.9",
+  "reviewed_p0_report_sha256": "7675b77bfaa24f11c1bf5a9ebb525c7836b71f4efc4a3b306114922a62d1db36",
+  "r1_archive_sha256": "1f1f7ab3689e9e98508eef251bdf56be14e869c9d9134066c9dc78ac6e7bd3a3",
+  "r1_original_tests": 70,
+  "r2_added_tests": 18,
+  "status": "BLOCKED",
+  "local_sync": "NOT_EXECUTED",
+  "source_pins": {
+    "CJ_L3_P1AB_R1_FAILED_EVIDENCE.zip": {
+      "sha256": "1f1f7ab3689e9e98508eef251bdf56be14e869c9d9134066c9dc78ac6e7bd3a3",
+      "size": 37568
+    },
+    "README.md": {
+      "sha256": "985eece3b369134270d8004b1b3cdee9c0dae7f68e515e0064590dd1144f32ab",
+      "size": 1836
+    },
+    "run_p1ab.py": {
+      "sha256": "c8e2e9b859ab7ef407cdc65d87ae508693c5f8ea5de8357f98a3a12d47e5875f",
+      "size": 9241
+    },
+    "sync_pr19.py": {
+      "sha256": "e019475b7ca47ef25b3a90c5158688bf46070ca8aff064816a266be315c45b44",
+      "size": 12505
+    },
+    "test_transport.py": {
+      "sha256": "c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e",
+      "size": 14365
+    },
+    "transport.py": {
+      "sha256": "2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46",
+      "size": 8986
+    },
+    "SOURCE_SHA256.txt": {
+      "sha256": "fdb79aebef3e667b66aa7f612c4602d9938fb463ac92a880863c4705f3caa518",
+      "size": 496
+    }
+  },
+  "test_count": 0,
+  "passed": 0,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "unverified_gates": [
+    "SOURCE_FULL_CONFIG",
+    "DEPENDENCY_HELPER_FULL_CONFIG",
+    "FAILED_HELPER_FULL_CONFIG",
+    "HISTORICAL_ATTRIBUTE_MAPPING",
+    "NORMALIZED_PROJECTION_TRANSPORT",
+    "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+  ],
+  "historical_semantics_resolved": 0,
+  "runtime": "NOT_EXECUTED",
+  "historical_runner": "NOT_EXECUTED",
+  "baseline_approved": false,
+  "release": "V1_NO_GO",
+  "actual_cli_compatibility": "NOT_TESTED",
+  "BASELINE_PRECHECK": "PENDING",
+  "BASELINE_UPDATE": "PENDING_SYNC",
+  "LL_PRECHECK": "REVIEWED_3.40",
+  "LL_ERROR_RECORD": "PENDING_REVIEW",
+  "LL_RETEST": "NOT_EXECUTED",
+  "sync_argv": [
+    "C:\\Users\\Cui\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "-I",
+    "-B",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_Docker_Collector_v1.1_L3_P1AB_R2\\sync_pr19.py"
+  ],
+  "sync_exit": 1,
+  "sync_stdout_sha256": "8ec5eb17459d6773cf7bf0e51711656054bf15eabc9226f70f55bac60c85e903",
+  "sync_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "error": "PR19_SYNC_FAILED"
+}

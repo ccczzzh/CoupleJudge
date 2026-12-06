@@ -1,0 +1,22 @@
+===== B5.1A R2 FINAL REPORT =====
+B4_COMMIT: "2629a28217bb3ff14bc64809ac3908a7afe1f718"
+NEW_WORKTREE: "E:\\Code\\Unity Hub\\Code\\CoupleJudge-B5-20261127_163640_c80e43b6"
+NEW_BRANCH: "release/b5-20261127_163640_c80e43b6"
+REAL_WORKTREE_PREPARATION_STARTED: false
+STATUS: "FAIL"
+RUNNER_SELF_TEST_DETAILS: [{"requested_autocrlf": "false", "effective_autocrlf": "false", "checkout_eol": "EXACT", "checks": {"FOUR_DOCUMENTS": true, "ORIGINAL_HEAD": true, "ORIGINAL_CLEAN": true, "ORIGINAL_BYTES": true, "CHECKOUT_EXACT_OR_EOL_ONLY": true, "BUSINESS_BLOB_EXACT": true, "BUSINESS_NOT_MODIFIED": true, "ARCHIVE_BLOB_EXACT": true, "BLOCKER_PRESERVED": true, "BAD_ANCHOR_REJECTED": true, "EXISTING_TARGET_REJECTED": true}}, {"requested_autocrlf": "true", "effective_autocrlf": "true", "checkout_eol": "CRLF_ONLY", "checks": {"FOUR_DOCUMENTS": true, "ORIGINAL_HEAD": true, "ORIGINAL_CLEAN": true, "ORIGINAL_BYTES": true, "CHECKOUT_EXACT_OR_EOL_ONLY": true, "BUSINESS_BLOB_EXACT": true, "BUSINESS_NOT_MODIFIED": true, "ARCHIVE_BLOB_EXACT": true, "BLOCKER_PRESERVED": true, "BAD_ANCHOR_REJECTED": true, "EXISTING_TARGET_REJECTED": true}}, {"requested_autocrlf": "input", "effective_autocrlf": "input", "checkout_eol": "EXACT", "checks": {"FOUR_DOCUMENTS": true, "ORIGINAL_HEAD": true, "ORIGINAL_CLEAN": true, "ORIGINAL_BYTES": true, "CHECKOUT_EXACT_OR_EOL_ONLY": true, "BUSINESS_BLOB_EXACT": true, "BUSINESS_NOT_MODIFIED": true, "ARCHIVE_BLOB_EXACT": true, "BLOCKER_PRESERVED": true, "BAD_ANCHOR_REJECTED": true, "EXISTING_TARGET_REJECTED": true}}]
+RUNNER_SELF_TEST: "PASS"
+ERROR_TYPE: "RuntimeError"
+ERROR: "Preserved Git baseline changed; stop for review"
+RECOVERY: "Preserve new worktree and evidence; do not reset or rerun blindly."
+NEW_WORKTREE_PATH_EXISTS: false
+GIT_STAGE_COMMIT_PUSH: "NO"
+MAIN_MERGE: "NO"
+DATABASE_ACCESSED: "NO"
+CONTAINERS_MODIFIED: "NO"
+PRODUCTION_DEPLOYMENT: "NO"
+RELEASE_GATE: "V1_NO_GO"
+ELAPSED_SECONDS: 4.61
+EVIDENCE_PATH: "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_1A_R2_20261127_163640_c80e43b6"
+EXIT_CODE: 1
+===== END FINAL REPORT =====

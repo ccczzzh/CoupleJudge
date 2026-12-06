@@ -1,0 +1,32 @@
+worktree E:/Code/Unity Hub/Code/CoupleJudge
+HEAD fa5334f3b8c70ded5f8afbbc963fde4638067831
+branch refs/heads/main
+
+worktree C:/Users/Cui/AppData/Local/Temp/BTWN_STEP04_7938ba43dbf44b58bd196b2549d5ba4e/STEP05D3B_R2_d2cf589b0b14417fba32bb5adcbde5cf/STEP05D4_4A_G01_f7f48bd881fe4856bada5f7c9c3fd18f/wt
+HEAD 990e74c417698ce2e8f616a88c51a94f881d805f
+detached
+
+worktree C:/Users/Cui/AppData/Local/Temp/BTWN_STEP04_7938ba43dbf44b58bd196b2549d5ba4e/STEP05D3B_R2_d2cf589b0b14417fba32bb5adcbde5cf/wt
+HEAD 990e74c417698ce2e8f616a88c51a94f881d805f
+detached
+
+worktree E:/Code/Unity Hub/Code/CoupleJudge/Development/Stage/B53_INT_d43591484b76
+HEAD f6ff398ae7d953fe2917eb1057907285df4fb15a
+detached
+
+worktree E:/Code/Unity Hub/Code/CoupleJudge-B4-candidate-20261127_160345_21bc8688
+HEAD 2629a28217bb3ff14bc64809ac3908a7afe1f718
+branch refs/heads/candidate/b4-unified-20261127_160345_21bc8688
+
+worktree E:/Code/Unity Hub/Code/CoupleJudge-B5-20261127_164000_aa16acc2
+HEAD 2629a28217bb3ff14bc64809ac3908a7afe1f718
+branch refs/heads/release/b5-20261127_164000_aa16acc2
+
+worktree E:/Code/Unity Hub/Code/CoupleJudge_BTWN_68061
+HEAD 72ee8ac5ae7439e1a2aacdf4f50525fcb29f1d8c
+branch refs/heads/test/mysql-constraints-integration-20261030
+
+worktree E:/Code/Unity Hub/Code/CoupleJudge_G01_B1_Review
+HEAD 753222b3924304ed81acc4727dad2d91eb131602
+branch refs/heads/review/g01-b1-recovery-20261121
+

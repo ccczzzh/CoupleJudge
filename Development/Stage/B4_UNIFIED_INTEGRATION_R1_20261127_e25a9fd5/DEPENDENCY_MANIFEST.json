@@ -1,0 +1,15 @@
+{
+  "source": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_9B6D_WEAPP_REAL_R1_20261126_191944_db0b1619\\frontend\\node_modules",
+  "package_lock_sha256": "6a521e9816f170843241ff40881288fa257d867cbbbe222dc90d602c40f398a9",
+  "installed_lock_sha256": "52124bd465e2a8016eccbd353990d5697b3679fee8c43b8488b7282dd0b12b1d",
+  "installed_packages": 1502,
+  "mismatched_version_integrity": 0,
+  "missing_required": 0,
+  "strategy": "Reuse verified dependencies via NODE_PATH/compiler absolute paths for tests; no install or copy performed",
+  "versions": {
+    "typescript": "5.9.3",
+    "@tarojs/cli": "4.3.0",
+    "webpack": "5.91.0",
+    "react": "18.3.1"
+  }
+}

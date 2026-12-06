@@ -1,0 +1,521 @@
+# BTWN / CoupleJudge: 3G-4H-3E5B — isolated non-cooperative ASGI send / real MySQL row-lock probe
+# Windows PowerShell 5.1. Requires Docker Desktop Linux engine and the previously validated Temp Stage.
+# Creates files only in its own unique Temp directory; no changes to Review, main, production DB.
+& {
+$ErrorActionPreference = 'Stop'
+$root = '<USER_HOME>\AppData\Local\Temp\CoupleJudge_P8F6I_Stage_567cb68e7134'
+$review = '<PROJECT_ROOT>_G01_B1_Review'
+$stage = Join-Path $root 'P8F6I_3G4H3E1_dc7e3c1e2652\backend'
+$guard = Join-Path $stage 'app\services\g01_asgi_couple_me_send_guard_stage_v4.py'
+$source = Join-Path $root 'P8F6I_3G4H3E1_R2_6429ffe241bf\v4_timeout_r2_mysql.py'
+$runner = Join-Path $root 'P8F6I_3C4D3B_Runner_1b30ce4528f1.py'
+$python = '<USER_HOME>\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Scripts\python.exe'
+$expectedHead = '753222b3924304ed81acc4727dad2d91eb131602'
+$expectedV4 = 'EA2D74FBE6FCC470BD260604F3983FE4FBF514FACA807E4EACE7140019291CB9'
+$expectedSource = '5C0663353DB184F6E90BD94EA0B54645FAC9E9772FD001A17C83B14884B770E1'
+$tag = [guid]::NewGuid().ToString('N').Substring(0,12)
+$label = "p8f6i-3e5b-$tag"
+$work = Join-Path $root "P8F6I_3G4H3E5B_$tag"
+$addon = Join-Path $work 'v4_mysql_lock_addon.py'
+$builder = Join-Path $work 'build_test.py'
+$test = Join-Path $work 'v4_noncooperative_mysql.py'
+$stdout = Join-Path $work 'test_stdout.txt'
+$stderr = Join-Path $work 'test_stderr.txt'
+$report = Join-Path $work 'full_report.txt'
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+$summary = New-Object 'System.Collections.Generic.List[string]'
+$hashes = @{}
+$success = $false
+$watchdog = $false
+$cleanupOK = $false
+$proc = $null
+$exitCode = -1
+
+function Emit([string]$msg) {
+    [void]$summary.Add($msg)
+    Write-Host $msg
+}
+function ReviewOK {
+    if (-not (Test-Path -LiteralPath $review -PathType Container)) { return $false }
+    $h = ((& git -C $review rev-parse HEAD) -join '').Trim(); $hc = $LASTEXITCODE
+    $b = ((& git -C $review branch --show-current) -join '').Trim(); $bc = $LASTEXITCODE
+    $s = @(& git -C $review status --porcelain=v1 -uall); $sc = $LASTEXITCODE
+    return ($hc -eq 0 -and $bc -eq 0 -and $sc -eq 0 -and
+        $h -eq $expectedHead -and
+        $b -eq 'review/g01-b1-recovery-20261121' -and $s.Count -eq 0)
+}
+try {
+    Emit '===== 3G-4H-3E5B V4 NONCOOPERATIVE SEND MYSQL LOCK ====='
+    if (-not (ReviewOK)) { throw 'REVIEW_BASELINE_MISMATCH' }
+    Emit 'PASS: REVIEW_BASELINE'
+
+    foreach ($name in @('DATABASE_URL','COUPLEJUDGE_DATABASE_URL','SQLALCHEMY_DATABASE_URL')) {
+        if ([Environment]::GetEnvironmentVariable($name,'Process')) {
+            throw "DATABASE_VARIABLE_PRESENT: $name"
+        }
+    }
+    Emit 'PASS: NO_APPLICATION_DATABASE_CONFIGURATION'
+
+    $oldPref = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $dockerType = @(& docker info --format '{{.OSType}}' 2>&1)
+        $dockerCode = [int]$LASTEXITCODE
+    } finally { $ErrorActionPreference = $oldPref }
+    if ($dockerCode -ne 0 -or ($dockerType -join '').Trim() -ne 'linux') {
+        throw 'DOCKER_LINUX_ENGINE_UNAVAILABLE'
+    }
+    Emit 'PASS: DOCKER_LINUX_ENGINE_AVAILABLE'
+
+    foreach ($p in @($source,$runner,$python,$guard)) {
+        if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { throw "INPUT_NOT_FOUND: $p" }
+        $hashes[$p] = (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash
+    }
+    if ($hashes[$source] -ne $expectedSource) { throw 'SOURCE_SHA256_MISMATCH' }
+    if ($hashes[$guard] -ne $expectedV4) { throw 'V4_GUARD_SHA256_MISMATCH' }
+    Emit 'PASS: ORIGINAL_TEST_AND_V4_GUARD_SHA256'
+
+    $entries = @(Get-ChildItem -LiteralPath $stage -Recurse -Force)
+    foreach ($item in $entries) {
+        if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+            throw "STAGE_REPARSE_POINT_REFUSED: $($item.FullName)"
+        }
+    }
+    $files = @($entries | Where-Object { -not $_.PSIsContainer })
+    if ($files.Count -ne 182) { throw "V4_STAGE_FILE_COUNT_$($files.Count)" }
+    foreach ($file in $files) {
+        $hashes[$file.FullName] = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+    }
+    Emit 'PASS: V4_STAGE_182_FILES_HASHED'
+
+    if (Test-Path -LiteralPath $work) { throw 'OUTPUT_DIRECTORY_ALREADY_EXISTS' }
+    New-Item -ItemType Directory -Path $work | Out-Null
+
+    # Python addon and generator are embedded below.
+
+    $addonText = @'
+def test_v4_noncooperative_send_mysql_lock():
+    """Isolated V4 sender that catches cancellation; no production endpoints."""
+    import asyncio
+    import secrets
+    import time
+    from datetime import datetime, timedelta, timezone
+    from hashlib import sha256
+    from uuid import uuid4
+    from unittest.mock import patch
+    from sqlalchemy import select, text
+    from sqlalchemy.exc import DBAPIError
+    from sqlalchemy.orm import Session, sessionmaker
+    from app.main import app as stage_app
+    from app.database import get_db
+    from app.dependencies import get_current_user_id
+    import app.dependencies as dependencies
+    from app.models import AuthSession, Couple, CurrentCoupleMembership, User
+    from app.services.couple_unlink import safety_exit
+    from app.services.g01_mysql_unlink_scope_stage_v1 import mysql_unlink_write_scope
+    from app.services.g01_asgi_couple_me_send_guard_stage_v4 import StageCoupleMeSendGuardV4
+
+    log("TEST: V4 REAL MYSQL LOCK DURING NONCOOPERATIVE ASGI SEND")
+    AuthSession.__table__.create(engine, checkfirst=True)
+    actor, partner, outsider, cid = fixture()
+    bearer = secrets.token_urlsafe(32)
+    check(len(bearer) == 43, "Invalid bearer")
+    digest = sha256(bearer.encode("ascii")).hexdigest()
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
+    factory = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
+    with Session(engine) as db:
+        with db.begin():
+            db.add(AuthSession(
+                user_id=actor, token_hash=digest, created_at=now,
+                expires_at=now + timedelta(hours=1),
+            ))
+
+    def lock_probe(table_name):
+        begun = time.monotonic()
+        try:
+            with Session(engine) as db:
+                with db.begin():
+                    db.execute(text("SET SESSION innodb_lock_wait_timeout = 1"))
+                    if table_name == "users":
+                        row = db.scalar(select(User.user_id).where(
+                            User.user_id == actor
+                        ).with_for_update())
+                    elif table_name == "auth_sessions":
+                        row = db.scalar(select(AuthSession.session_id).where(
+                            AuthSession.user_id == actor,
+                            AuthSession.token_hash == digest,
+                        ).with_for_update())
+                    else:
+                        raise RuntimeError("Invalid table")
+                    check(row is not None, "Probe row absent")
+            return ("ACQUIRED", time.monotonic() - begun)
+        except DBAPIError as exc:
+            code = getattr(getattr(exc, "orig", None), "args", (None,))[0]
+            if code == 1205:
+                return ("MYSQL_1205", time.monotonic() - begun)
+            raise
+
+    def unlink_after_cleanup():
+        with Session(engine) as db:
+            with mysql_unlink_write_scope(db, actor):
+                result = safety_exit(
+                    db, actor=actor,
+                    idempotency_key="P8F6I_3E5B_" + uuid4().hex,
+                    confirm=True,
+                )
+                check(result.status == "unlinked" and result.couple_id == cid,
+                      "Unlink did not commit")
+        with Session(engine) as db:
+            couple = db.get(Couple, cid)
+            members = db.scalars(select(CurrentCoupleMembership).where(
+                CurrentCoupleMembership.couple_id == cid
+            )).all()
+            check(couple is not None and couple.status == "unlinked"
+                  and not members, "Unlink DB state incorrect")
+
+    async def scenario():
+        entered = asyncio.Event()
+        cancel_seen = asyncio.Event()
+        release = asyncio.Event()
+        receive_closed = asyncio.Event()
+        sent = []
+        send_task = None
+        request_seen = False
+        task = None
+
+        def synthetic_db():
+            with Session(engine) as db:
+                yield db
+
+        previous = dict(stage_app.dependency_overrides)
+        check(get_current_user_id not in previous, "Unexpected actor override")
+        stage_app.dependency_overrides[get_db] = synthetic_db
+
+        async def receive():
+            nonlocal request_seen
+            if not request_seen:
+                request_seen = True
+                return {"type": "http.request", "body": b"", "more_body": False}
+            await receive_closed.wait()
+            return {"type": "http.disconnect"}
+
+        async def noncooperative_send(message):
+            nonlocal send_task
+            if (message.get("type") == "http.response.body"
+                    and message.get("body")):
+                send_task = asyncio.current_task()
+                entered.set()
+                try:
+                    await asyncio.Event().wait()
+                except asyncio.CancelledError:
+                    cancel_seen.set()
+                    log("PASS: NONCOOPERATIVE_SEND_IGNORED_CANCEL")
+                    await release.wait()
+                    # Test sender deliberately discards the body.
+                    return
+            sent.append(dict(message))
+
+        scope = {
+            "type": "http",
+            "asgi": {"version": "3.0", "spec_version": "2.3"},
+            "http_version": "1.1", "scheme": "http",
+            "method": "GET",
+            "path": "/api/v1/couples/me",
+            "raw_path": b"/api/v1/couples/me",
+            "root_path": "", "query_string": b"",
+            "headers": [
+                (b"host", b"testserver"),
+                (b"authorization", b"Bearer " + bearer.encode("ascii")),
+            ],
+            "client": ("127.0.0.1", 12345),
+            "server": ("testserver", 80), "state": {},
+        }
+
+        auth_patch = patch.object(
+            dependencies, "_session_factory", return_value=factory
+        )
+        auth_patch.start()
+
+        try:
+            guard = StageCoupleMeSendGuardV4(
+                stage_app, session_factory=factory, send_window_seconds=0.60
+            )
+            task = asyncio.create_task(guard(scope, receive, noncooperative_send))
+            await asyncio.wait_for(entered.wait(), timeout=12)
+            check(send_task is not None and not send_task.done(),
+                  "Private body send did not block")
+            log("PASS: PRIVATE_RESPONSE_BODY_HELD")
+
+            await asyncio.wait_for(cancel_seen.wait(), timeout=8)
+            check(not task.done(), "Guard unexpectedly exited during hang")
+            check(not send_task.done(), "Noncooperative task exited")
+            log("PASS: V4_GUARD_STILL_PENDING_AFTER_SEND_TIMEOUT")
+
+            user_result, user_seconds = await asyncio.wait_for(
+                asyncio.to_thread(lock_probe, "users"), timeout=7
+            )
+            log("MYSQL_USER_LOCK_PROBE_SECONDS: %.3f" % user_seconds)
+            check(user_result == "MYSQL_1205",
+                  "User lock was not held: " + user_result)
+            log("PASS: MYSQL_USER_ROW_LOCK_RETAINED_DURING_HUNG_SEND")
+
+            auth_result, auth_seconds = await asyncio.wait_for(
+                asyncio.to_thread(lock_probe, "auth_sessions"), timeout=7
+            )
+            log("MYSQL_AUTH_ROW_PROBE_RESULT: " + auth_result)
+            log("MYSQL_AUTH_ROW_PROBE_SECONDS: %.3f" % auth_seconds)
+
+            check(not task.done(), "Guard exited before release signal")
+            log("RISK_CONFIRMED: NONCOOPERATIVE_SEND_DELAYS_MYSQL_LOCK_RELEASE")
+
+            release.set()
+            error = None
+            try:
+                await asyncio.wait_for(asyncio.shield(task), timeout=8)
+            except BaseException as exc:
+                error = exc
+            check(task.done() and isinstance(error, TimeoutError),
+                  "Guard did not finish with expected timeout: " + repr(error))
+            log("PASS: GUARD_EXITED_AFTER_SYNTHETIC_SEND_RELEASE")
+
+            after_user, after_seconds = await asyncio.wait_for(
+                asyncio.to_thread(lock_probe, "users"), timeout=5
+            )
+            check(after_user == "ACQUIRED" and after_seconds < 1.5,
+                  "User row lock not reacquired")
+            log("PASS: MYSQL_USER_LOCK_REACQUIRED_AFTER_RELEASE")
+
+            after_auth, auth_after_seconds = await asyncio.wait_for(
+                asyncio.to_thread(lock_probe, "auth_sessions"), timeout=5
+            )
+            check(after_auth == "ACQUIRED" and auth_after_seconds < 1.5,
+                  "Session row lock not reacquired")
+            log("PASS: MYSQL_AUTH_LOCK_REACQUIRED_AFTER_RELEASE")
+
+            check(not any(
+                str(cid).encode("ascii") in m.get("body", b"")
+                for m in sent
+            ), "Private response body forwarded")
+            log("PASS: SYNTHETIC_SEND_DISCARDED_PRIVATE_BODY")
+
+            await asyncio.wait_for(
+                asyncio.to_thread(unlink_after_cleanup), timeout=8
+            )
+            log("PASS: UNLINK_AFTER_SEND_RELEASE_COMMITTED")
+
+        finally:
+            release.set()
+            receive_closed.set()
+            if task is not None:
+                if not task.done():
+                    task.cancel()
+                try:
+                    await asyncio.wait_for(
+                        asyncio.gather(task, return_exceptions=True), timeout=5
+                    )
+                except BaseException:
+                    log("NOTICE: GUARD_TASK_CLEANUP_NOT_COMPLETE")
+            auth_patch.stop()
+            stage_app.dependency_overrides.clear()
+            stage_app.dependency_overrides.update(previous)
+
+    asyncio.run(scenario())
+    log("NETWORK_SEND: SYNTHETIC_ONLY")
+    log("PRODUCTION_GUARD: NOT_INSTALLED")
+    log("P8_F6I_3G4H3E5B_REAL_MYSQL_LOCK_RISK_REPRODUCED")
+'@
+
+    $builderText = @'
+import ast
+import hashlib
+from pathlib import Path
+import sys
+
+src = Path(sys.argv[1])
+addon = Path(sys.argv[2])
+out = Path(sys.argv[3])
+tag = sys.argv[4]
+
+expected_sha = "5C0663353DB184F6E90BD94EA0B54645FAC9E9772FD001A17C83B14884B770E1"
+assert hashlib.sha256(src.read_bytes()).hexdigest().upper() == expected_sha, "Baseline test SHA256 mismatch"
+assert len(tag) == 12 and all(c in "0123456789abcdef" for c in tag), "Invalid test tag"
+
+original = src.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+extra = addon.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+ast.parse(extra)
+assert extra.count("def test_v4_noncooperative_send_mysql_lock():") == 1
+assert extra.count("P8_F6I_3G4H3E5B_REAL_MYSQL_LOCK_RISK_REPRODUCED") == 1
+needles = {
+    'CONTAINER = "btwn-p8f6i-unifiedg4g3c1-"': 'CONTAINER = "btwn-p8f6i-3e5b-"',
+    'LABEL = "p8f6i-unifiedg4g3c1-synthetic"': f'LABEL = "p8f6i-3e5b-{tag}"',
+    'def cleanup():': extra.rstrip() + "\n\n\ndef cleanup():",
+    '    test_v3_send_timeout_late_body()': '    test_v4_noncooperative_send_mysql_lock()',
+}
+for old, new in needles.items():
+    assert original.count(old) == 1, "Unmatched or nonunique source anchor: " + old
+    original = original.replace(old, new, 1)
+
+tree = ast.parse(original)
+compile(tree, str(out), "exec")
+assert sum(
+    isinstance(x, ast.FunctionDef) and x.name == "test_v4_noncooperative_send_mysql_lock"
+    for x in tree.body
+) == 1
+assert original.count("    test_v4_noncooperative_send_mysql_lock()") == 1
+out.write_text(original, encoding="utf-8")
+assert out.read_text(encoding="utf-8") == original
+print("PASS: SOURCE_SHA256_MATCHED")
+print("PASS: ORIGINAL_TEST_AND_MYSQL_HARNESS_RETAINED")
+print("PASS: UNIQUE_DISPOSABLE_MYSQL_CONTAINER_LABEL")
+print("PASS: V4_LOCK_HOLD_TEST_COMPILES")
+print("P8_F6I_3G4H3E5B_TEST_PREPARED")
+'@
+
+    [IO.File]::WriteAllText($addon,$addonText,$utf8)
+    [IO.File]::WriteAllText($builder,$builderText,$utf8)
+    Emit 'PASS: BUILD_SCRIPTS_WRITTEN_IN_NEW_TEMP_DIRECTORY'
+    $oldPref = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $buildLines = @(& $python -X utf8 -I -B $builder $source $addon $test $tag 2>&1)
+        $buildExit = [int]$LASTEXITCODE
+    } finally { $ErrorActionPreference = $oldPref }
+    foreach ($ln in $buildLines) { Emit ([string]$ln) }
+    if ($buildExit -ne 0 -or -not (Test-Path -LiteralPath $test -PathType Leaf)) {
+        throw 'TEST_GENERATION_FAILED'
+    }
+
+    # The runner is launched in an independent process.
+    # Parent watchdog can terminate this process tree, even if send ignores cancellation.
+    Emit 'START: V4_REAL_MYSQL_NONCOOPERATIVE_SEND_LOCK_PROBE'
+    $argsList = @('-X','utf8','-I','-B','-u',$runner,$stage,$test)
+    $proc = Start-Process -FilePath $python -ArgumentList $argsList `
+        -RedirectStandardOutput $stdout -RedirectStandardError $stderr `
+        -NoNewWindow -PassThru
+    $finished = $proc.WaitForExit(150000) # 150 seconds: hard external watchdog
+    if (-not $finished) {
+        $watchdog = $true
+        Emit 'STOP: EXTERNAL_WATCHDOG_150_SECONDS'
+        # Kill ONLY the test process and its descendants; never kill unrelated Python/Docker.
+        & taskkill.exe /PID $proc.Id /T /F | Out-Null
+        [void]$proc.WaitForExit(5000)
+    } else {
+        $exitCode = [int]$proc.ExitCode
+    }
+    Emit "PYTHON_TEST_EXIT_CODE: $exitCode"
+
+    $logText = if (Test-Path -LiteralPath $stdout) {
+        [IO.File]::ReadAllText($stdout)
+    } else { '' }
+    $errText = if (Test-Path -LiteralPath $stderr) {
+        [IO.File]::ReadAllText($stderr)
+    } else { '' }
+
+    foreach ($line in ($logText -split '\r?\n')) {
+        if ($line -match '^(PASS:|RISK_CONFIRMED:|P8_F6I_3G4H3E5B_|MYSQL_.*_SECONDS:|MYSQL_AUTH_ROW_PROBE_RESULT:|STOP:|BLOCKER:|NETWORK_SEND:|PRODUCTION_GUARD:|Container:)') {
+            Write-Host $line
+        }
+    }
+    if ($errText.Trim()) {
+        Emit 'TEST_STDERR_LAST_30_LINES:'
+        $errText -split '\r?\n' | Select-Object -Last 30 | ForEach-Object { Write-Host $_ }
+    }
+    if ($watchdog) { throw 'WATCHDOG_TERMINATED_TEST_PROCESS' }
+    if ($exitCode -ne 0) { throw "MYSQL_TEST_EXIT_CODE_$exitCode" }
+
+    foreach ($marker in @(
+        'PASS: REAL_MYSQL_CONNECTION',
+        'PASS: PRIVATE_RESPONSE_BODY_HELD',
+        'PASS: NONCOOPERATIVE_SEND_IGNORED_CANCEL',
+        'PASS: V4_GUARD_STILL_PENDING_AFTER_SEND_TIMEOUT',
+        'PASS: MYSQL_USER_ROW_LOCK_RETAINED_DURING_HUNG_SEND',
+        'RISK_CONFIRMED: NONCOOPERATIVE_SEND_DELAYS_MYSQL_LOCK_RELEASE',
+        'PASS: GUARD_EXITED_AFTER_SYNTHETIC_SEND_RELEASE',
+        'PASS: MYSQL_USER_LOCK_REACQUIRED_AFTER_RELEASE',
+        'PASS: MYSQL_AUTH_LOCK_REACQUIRED_AFTER_RELEASE',
+        'PASS: SYNTHETIC_SEND_DISCARDED_PRIVATE_BODY',
+        'PASS: UNLINK_AFTER_SEND_RELEASE_COMMITTED',
+        'P8_F6I_3G4H3E5B_REAL_MYSQL_LOCK_RISK_REPRODUCED',
+        'PASS: DISPOSABLE_MYSQL_CONTAINER_REMOVED'
+    )) {
+        if (-not $logText.Contains($marker)) {
+            throw "RUNTIME_EVIDENCE_MISSING: $marker"
+        }
+    }
+    Emit 'PASS: 3E5B_REAL_MYSQL_RISK_EVIDENCE_COMPLETE'
+    $success = $true
+}
+catch {
+    Emit "STOP: $($_.Exception.Message)"
+}
+finally {
+    # This cleanup targets ONLY the unique label created for this run.
+    # It also runs after a test crash or watchdog kill.
+    try {
+        $ids = @(& docker ps -a -q --filter "label=btwn.purpose=$label")
+        if ($LASTEXITCODE -ne 0) { throw 'DOCKER_LIST_FAILED' }
+        foreach ($id in $ids) {
+            $id = ([string]$id).Trim()
+            if (-not $id) { continue }
+            if ($id -notmatch '^[0-9a-f]{12,64}$') { throw 'INVALID_CONTAINER_ID' }
+            $labelsJson = ((& docker inspect --format '{{json .Config.Labels}}' $id) -join '').Trim()
+            if ($LASTEXITCODE -ne 0) { throw 'CONTAINER_INSPECT_FAILED' }
+            $labels = $labelsJson | ConvertFrom-Json
+            $name = ((& docker inspect --format '{{.Name}}' $id) -join '').Trim()
+            if ($LASTEXITCODE -ne 0) { throw 'CONTAINER_NAME_INSPECT_FAILED' }
+            if ($labels.'btwn.purpose' -ne $label -or
+                $name -notmatch '^/btwn-p8f6i-3e5b-[a-f0-9]{12}$') {
+                throw "CONTAINER_LABEL_OR_NAME_MISMATCH: $id"
+            }
+            & docker rm -f $id | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "CONTAINER_CLEANUP_FAILED: $id" }
+        }
+        $remaining = @(& docker ps -a -q --filter "label=btwn.purpose=$label")
+        if ($LASTEXITCODE -ne 0 -or $remaining.Count -ne 0) {
+            throw 'DISPOSABLE_CONTAINER_STILL_PRESENT'
+        }
+        $cleanupOK = $true
+        Emit 'PASS: UNIQUE_LABEL_DISPOSABLE_MYSQL_CLEANUP'
+    }
+    catch {
+        Emit "STOP: DISPOSABLE_CLEANUP_FAILED: $($_.Exception.Message)"
+    }
+
+    $inputsOK = $true
+    foreach ($p in $hashes.Keys) {
+        if (-not (Test-Path -LiteralPath $p -PathType Leaf) -or
+            (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne $hashes[$p]) {
+            Emit "STOP: ORIGINAL_INPUT_CHANGED: $p"
+            $inputsOK = $false
+        }
+    }
+    $reviewOK = ReviewOK
+    Emit "Original Stage/source/runner unchanged: $inputsOK"
+    Emit "Review HEAD/branch/clean unchanged: $reviewOK"
+    if ($success -and $cleanupOK -and $inputsOK -and $reviewOK) {
+        Emit 'P8_F6I_3G4H3E5B_REAL_MYSQL_LOCK_RISK_CONFIRMED'
+    } else {
+        Emit 'P8_F6I_3G4H3E5B_NOT_CONCLUSIVE'
+    }
+    Emit "TEST_DIRECTORY: $work"
+    Emit 'REAL_NETWORK_DISCONNECT: NOT_TESTED'
+    Emit 'PRODUCTION_INSTALLATION: NONE'
+    Emit 'G02_S2_P0_OPEN'
+    Emit 'V1_NO_GO'
+    Emit '===== END ====='
+
+    try {
+        if (Test-Path -LiteralPath $work -PathType Container) {
+            $body = ($summary -join [Environment]::NewLine) +
+                [Environment]::NewLine +
+                '===== FULL MYSQL STDOUT =====' + [Environment]::NewLine
+            if (Test-Path -LiteralPath $stdout) { $body += [IO.File]::ReadAllText($stdout) }
+            $body += [Environment]::NewLine +
+                '===== FULL MYSQL STDERR =====' + [Environment]::NewLine
+            if (Test-Path -LiteralPath $stderr) { $body += [IO.File]::ReadAllText($stderr) }
+            [IO.File]::WriteAllText($report,$body,$utf8)
+            Write-Host "FULL_REPORT: $report"
+        }
+    } catch { Write-Host "REPORT_SAVE_FAILED: $($_.Exception.Message)" }
+}
+}

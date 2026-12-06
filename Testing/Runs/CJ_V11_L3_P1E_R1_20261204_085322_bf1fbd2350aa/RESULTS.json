@@ -1,0 +1,133 @@
+{
+  "run_id": "20261204_085322_bf1fbd2350aa",
+  "version": "1.1-L3-P1E-R1",
+  "python": "3.11.9",
+  "mode": "WINDOWS_GIT_SYNC_THEN_SYNTHETIC",
+  "reviewed_main": "4ebdda461cd15930499596226ef5b7c3d44726b2",
+  "registry": "1.68",
+  "lessons_learned": "3.45",
+  "standard": "1.9",
+  "status": "BLOCKED",
+  "local_sync": "NOT_EXECUTED",
+  "source_pins": {
+    "CJ_L3_P1AB_R3_WINDOWS.zip": {
+      "sha256": "2c275eb32b91e6cc86b9d9e825618cbc57541edb96b2c8244384a4b062f7b1d3",
+      "size": 77717
+    },
+    "CJ_L3_P1C_R1_BUILD_FAILED_EVIDENCE.zip": {
+      "sha256": "c6ed1c4e109f715e97794f59aad998ed387ad797eb7eb1df128bf1a6fed86bce",
+      "size": 94738
+    },
+    "CJ_L3_P1C_R2_WINDOWS.zip": {
+      "sha256": "dec27afd284d635b8668401afe1b68229ab0077c4d0807f0ae743fd50f1a4841",
+      "size": 184108
+    },
+    "CJ_L3_P1D_R1_ISOLATED_EVIDENCE.zip": {
+      "sha256": "c25295251e41dfebbf942d761dd098767cbbef509fc6890d77276f68064ff2e2",
+      "size": 395954
+    },
+    "CJ_L3_P1D_R1_WINDOWS.zip": {
+      "sha256": "c2c37b48c95cef8be3ae2ff87f399c40355606e8e5ce0d353c4a7d899b1e7f97",
+      "size": 373868
+    },
+    "P1E_README.md": {
+      "sha256": "4c17f25436da32c5f521feca045c2f7d272a1e9654ad38d2fb234872b25c5895",
+      "size": 1994
+    },
+    "README.md": {
+      "sha256": "e4b07d0f6c3ce855ea0cd0f34596fa9d017bef87e8c5ceb29bd2a3c9724d40d4",
+      "size": 924
+    },
+    "SOURCE_SHA256.txt": {
+      "sha256": "ad0c5477bd962e5912e10b6e339b8aa30212fcca892f5f1d20a9daf7954ce2fb",
+      "size": 1025
+    },
+    "endpoint_compare.py": {
+      "sha256": "385e5cd053bb7d6a2977d8a5524261d40aec7db2829cdd31bf41d32816d20fad",
+      "size": 5506
+    },
+    "fault_evidence.py": {
+      "sha256": "d8084d1859aee153ad382a570e20786d5e03ec2a90564855fe3d016d99bbb16c",
+      "size": 6944
+    },
+    "projection.py": {
+      "sha256": "05736c39b3e86b3464ed21479eeca66362babd1b8cdecc14575ba783d2aaf2c9",
+      "size": 10971
+    },
+    "run_p1d.py": {
+      "sha256": "385f2aba03dcafd7172f42fced17956017556b272be8d47846ee5d6823b88e7b",
+      "size": 14044
+    },
+    "run_p1e.py": {
+      "sha256": "9dde9d6fc78997af91224ae0c0cc9e5ec40fb22aa8e57ea651ed0c71487413ad",
+      "size": 10996
+    },
+    "sync_pr23.py": {
+      "sha256": "995477f62092ece98f6f4d5770b6a8674b461c7a045fc5ebd9bc27f078e8ad8c",
+      "size": 27975
+    },
+    "sync_pr24.py": {
+      "sha256": "fe3c24d29359cc151e5158056e235c4a5c40b67f4bbad00dc8a8133d086d357e",
+      "size": 32525
+    },
+    "test_endpoint_compare.py": {
+      "sha256": "d1f17ea07caee2d4f8966f6bff6a9c552e2f330dd08ec75d584fccc3a3dc36c6",
+      "size": 10094
+    },
+    "test_fault_evidence.py": {
+      "sha256": "5c7fa162253ef507aa6a6c7f37836bd1953f0453e71a893f08eea9355b1a7f3e",
+      "size": 10579
+    },
+    "test_projection.py": {
+      "sha256": "d9d279290c2f305879adee04033a62f394314f7778a3df86f2b7626c0c0ca3e2",
+      "size": 11987
+    },
+    "test_transport.py": {
+      "sha256": "c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e",
+      "size": 14365
+    },
+    "transport.py": {
+      "sha256": "2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46",
+      "size": 8986
+    },
+    "P1E_SOURCE_SHA256.txt": {
+      "sha256": "077e653d8b9a67fc3bab2d3c1db13a282f9f87d3224f2dd1fdcb25e7379a03b4",
+      "size": 1710
+    }
+  },
+  "tests": {},
+  "total_passed": 0,
+  "total_expected": 319,
+  "unverified_gates": [
+    "SOURCE_FULL_CONFIG",
+    "DEPENDENCY_HELPER_FULL_CONFIG",
+    "FAILED_HELPER_FULL_CONFIG",
+    "HISTORICAL_ATTRIBUTE_MAPPING",
+    "NORMALIZED_PROJECTION_TRANSPORT",
+    "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+  ],
+  "historical_semantics_resolved": 0,
+  "runtime": "NOT_EXECUTED",
+  "historical_runner": "NOT_EXECUTED",
+  "baseline_approved": false,
+  "release": "V1_NO_GO",
+  "actual_cli_compatibility": "NOT_TESTED",
+  "capture_independence": "NOT_VERIFIED",
+  "intervening_activity": "NOT_VERIFIED",
+  "windows_filesystem_behavior": "SYNTHETIC_TESTS_ONLY",
+  "durability": "FILE_FSYNC_AND_READBACK_ONLY_NOT_CRASH_OR_ACL_PROOF",
+  "LL_PRECHECK": "REVIEWED_3.45",
+  "LL_ERROR_RECORD": "PENDING_REVIEW",
+  "LL_RETEST": "NOT_EXECUTED",
+  "BASELINE_UPDATE": "PENDING_SYNC",
+  "SYNC_argv": [
+    "C:\\Users\\Cui\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "-I",
+    "-B",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_Docker_Collector_v1.1_L3_P1E_R1\\sync_pr24.py"
+  ],
+  "SYNC_exit": 1,
+  "SYNC_stdout_sha256": "66640a6166959e79cf4a02f621b2467983ae8dcacdab5715b30f3dbe25bd0a16",
+  "SYNC_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "error": "SYNC_FAILED"
+}

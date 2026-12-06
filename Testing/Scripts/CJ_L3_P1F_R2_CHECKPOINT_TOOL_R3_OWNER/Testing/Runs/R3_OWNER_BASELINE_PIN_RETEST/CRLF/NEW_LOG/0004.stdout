@@ -1,0 +1,5 @@
+[main (root-commit) 194d73b] synthetic LF baseline
+ 3 files changed, 6 insertions(+)
+ create mode 100644 TODOLIST.md
+ create mode 100644 docs/BASELINE_REGISTRY.json
+ create mode 100644 docs/LESSONS_LEARNED.md

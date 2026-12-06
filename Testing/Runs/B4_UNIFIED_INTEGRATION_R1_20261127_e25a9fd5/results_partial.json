@@ -1,0 +1,18 @@
+[
+  {
+    "name": "frontend",
+    "exit": 1
+  },
+  {
+    "name": "typescript",
+    "exit": 0
+  },
+  {
+    "name": "structured_random_advice",
+    "exit": 0
+  },
+  {
+    "name": "decision_recommendations_safety",
+    "exit": 0
+  }
+]

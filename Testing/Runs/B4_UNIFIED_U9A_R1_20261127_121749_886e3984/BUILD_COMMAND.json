@@ -1,0 +1,13 @@
+[
+  "D:\\Program Files\\nodejs\\node.EXE",
+  "--require",
+  "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U9A_R1_20261127_121749_886e3984\\dotenv-read-witness.cjs",
+  "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U5C_R1_20261127_112603_133d302e\\frontend\\node_modules\\@tarojs\\cli\\bin\\taro",
+  "build",
+  "--type",
+  "weapp",
+  "--env",
+  "production",
+  "--mode",
+  "production"
+]

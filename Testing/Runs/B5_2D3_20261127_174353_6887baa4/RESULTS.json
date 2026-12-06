@@ -1,0 +1,661 @@
+{
+  "B4_AND_B5_CONTAINERS_UNCHANGED": "PASS",
+  "B5_2D3_GATE": "PASS",
+  "CHECKS": {
+    "AB_ACCEPT": true,
+    "AB_INVITE": true,
+    "AB_INVITE_CODE": true,
+    "AB_MEMBERS": true,
+    "ACCEPTED_A": true,
+    "ACCEPTED_B": true,
+    "ACTIVE_METADATA_A": true,
+    "ACTIVE_METADATA_B": true,
+    "ACTIVE_ME_A": true,
+    "ACTIVE_ME_B": true,
+    "BAD_HINT": true,
+    "BAD_HINT_GENERIC": true,
+    "BAD_PROBE": true,
+    "BAD_PROBE_GENERIC": true,
+    "CD_ACCEPT": true,
+    "CD_INVITE": true,
+    "CD_INVITE_CODE": true,
+    "CD_MEMBERS": true,
+    "CONTAINERS_UNCHANGED": true,
+    "CREATE_A": true,
+    "CREATE_B": true,
+    "CREATOR_A": true,
+    "CREATOR_B": true,
+    "CROSS_READ": true,
+    "CROSS_READ_GENERIC": true,
+    "CROSS_WRITE": true,
+    "CROSS_WRITE_GENERIC": true,
+    "DB_ACCEPTED": true,
+    "DB_ACTUAL_CREATORS": true,
+    "DENIALS_NO_WRITES": true,
+    "DISTINCT_PAIRS": true,
+    "DUP_HINT": true,
+    "DUP_HINT_GENERIC": true,
+    "DUP_PROBE": true,
+    "DUP_PROBE_GENERIC": true,
+    "EXPIRED": true,
+    "EXPIRED_GENERIC": true,
+    "FINAL_DATA_INTEGRITY": true,
+    "HEALTH": true,
+    "HEALTH_IDENTITY": true,
+    "HISTORY_RETAINED": true,
+    "LEGACY_ME": true,
+    "LEGACY_ME_GENERIC": true,
+    "LEGACY_PENDING": true,
+    "LEGACY_PENDING_GENERIC": true,
+    "LIST_A": true,
+    "LIST_B": true,
+    "LOGOUT_D": true,
+    "LOGOUT_D_REJECTED": true,
+    "LOGOUT_D_REJECTED_GENERIC": true,
+    "MISMATCH_CREATE": true,
+    "MISMATCH_CREATE_GENERIC": true,
+    "MISMATCH_INVITE": true,
+    "MISMATCH_INVITE_GENERIC": true,
+    "MISMATCH_LOGOUT": true,
+    "MISMATCH_LOGOUT_GENERIC": true,
+    "MISMATCH_PRIVATE": true,
+    "MISMATCH_PRIVATE_GENERIC": true,
+    "MISMATCH_UNLINK": true,
+    "MISMATCH_UNLINK_GENERIC": true,
+    "NEW_LIST_EMPTY": true,
+    "NEW_RELATION_ID": true,
+    "OLD_CASE_AFTER_REBIND": true,
+    "OLD_CASE_AFTER_REBIND_GENERIC": true,
+    "PAUSED_ME": true,
+    "PAUSED_METADATA": true,
+    "PAUSED_ME_GENERIC": true,
+    "PAUSED_PENDING": true,
+    "PAUSED_PRIVATE": true,
+    "PAUSED_PRIVATE_GENERIC": true,
+    "PENDING_A": true,
+    "PENDING_B": true,
+    "PENDING_ROLE_A": true,
+    "PENDING_ROLE_B": true,
+    "POST_EXIT_PRIVATE_A": true,
+    "POST_EXIT_PRIVATE_A_GENERIC": true,
+    "POST_EXIT_PRIVATE_B": true,
+    "POST_EXIT_PRIVATE_B_GENERIC": true,
+    "POST_EXIT_UNBOUND_A": true,
+    "POST_EXIT_UNBOUND_B": true,
+    "REBIND_ACCEPT": true,
+    "REBIND_EMPTY": true,
+    "REBIND_INVITE": true,
+    "REBIND_INVITE_CODE": true,
+    "REBIND_MEMBERS": true,
+    "RESPOND_A": true,
+    "RESPOND_B": true,
+    "REVOKED": true,
+    "REVOKED_GENERIC": true,
+    "ROLE_FLAGS_A": true,
+    "ROLE_FLAGS_B": true,
+    "SEED_COUNTS": true,
+    "SELF_ACCEPT": true,
+    "SELF_ACCEPT_GENERIC": true,
+    "UNBOUND_A": true,
+    "UNBOUND_B": true,
+    "UNBOUND_C": true,
+    "UNBOUND_D": true,
+    "UNBOUND_DENIALS_NO_WRITES": true,
+    "UNBOUND_MISMATCH": true,
+    "UNBOUND_MISMATCH_GENERIC": true,
+    "UNBOUND_PRIVATE": true,
+    "UNBOUND_PRIVATE_GENERIC": true,
+    "WRONG_ROUTE_PROBE": true,
+    "WRONG_ROUTE_PROBE_GENERIC": true
+  },
+  "CHECKS_EXECUTED": 105,
+  "CHECKS_PASSED": 105,
+  "CHECK_DETAILS": {
+    "AB_ACCEPT": {
+      "actual_status": 200,
+      "body_bytes": 178,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "AB_INVITE": {
+      "actual_status": 201,
+      "body_bytes": 47,
+      "cache": true,
+      "expected_status": 201,
+      "metadata_names": [
+        "x-cj-relationship-status"
+      ]
+    },
+    "ACTIVE_ME_A": {
+      "actual_status": 200,
+      "body_bytes": 178,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "ACTIVE_ME_B": {
+      "actual_status": 200,
+      "body_bytes": 178,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "BAD_HINT": {
+      "actual_status": 401,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 401,
+      "metadata_names": []
+    },
+    "BAD_PROBE": {
+      "actual_status": 400,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 400,
+      "metadata_names": []
+    },
+    "CD_ACCEPT": {
+      "actual_status": 200,
+      "body_bytes": 178,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "CD_INVITE": {
+      "actual_status": 201,
+      "body_bytes": 47,
+      "cache": true,
+      "expected_status": 201,
+      "metadata_names": [
+        "x-cj-relationship-status"
+      ]
+    },
+    "CREATE_A": {
+      "actual_status": 201,
+      "body_bytes": 315,
+      "cache": true,
+      "expected_status": 201,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "CREATE_B": {
+      "actual_status": 201,
+      "body_bytes": 315,
+      "cache": true,
+      "expected_status": 201,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "CROSS_READ": {
+      "actual_status": 404,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 404,
+      "metadata_names": []
+    },
+    "CROSS_WRITE": {
+      "actual_status": 404,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 404,
+      "metadata_names": []
+    },
+    "DUP_HINT": {
+      "actual_status": 401,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 401,
+      "metadata_names": []
+    },
+    "DUP_PROBE": {
+      "actual_status": 400,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 400,
+      "metadata_names": []
+    },
+    "EXPIRED": {
+      "actual_status": 401,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 401,
+      "metadata_names": []
+    },
+    "HEALTH": {
+      "actual_status": 200,
+      "body_bytes": 64,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": []
+    },
+    "LEGACY_ME": {
+      "actual_status": 404,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 404,
+      "metadata_names": []
+    },
+    "LEGACY_PENDING": {
+      "actual_status": 404,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 404,
+      "metadata_names": []
+    },
+    "LIST_A": {
+      "actual_status": 200,
+      "body_bytes": 554,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "LIST_B": {
+      "actual_status": 200,
+      "body_bytes": 554,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "LOGOUT_D": {
+      "actual_status": 204,
+      "body_bytes": 0,
+      "cache": true,
+      "expected_status": 204,
+      "metadata_names": []
+    },
+    "LOGOUT_D_REJECTED": {
+      "actual_status": 401,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 401,
+      "metadata_names": []
+    },
+    "MISMATCH_CREATE": {
+      "actual_status": 401,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 401,
+      "metadata_names": []
+    },
+    "MISMATCH_INVITE": {
+      "actual_status": 401,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 401,
+      "metadata_names": []
+    },
+    "MISMATCH_LOGOUT": {
+      "actual_status": 401,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 401,
+      "metadata_names": []
+    },
+    "MISMATCH_PRIVATE": {
+      "actual_status": 401,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 401,
+      "metadata_names": []
+    },
+    "MISMATCH_UNLINK": {
+      "actual_status": 401,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 401,
+      "metadata_names": []
+    },
+    "NEW_LIST_EMPTY": {
+      "actual_status": 200,
+      "body_bytes": 52,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "OLD_CASE_AFTER_REBIND": {
+      "actual_status": 404,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 404,
+      "metadata_names": []
+    },
+    "PAUSED_ME": {
+      "actual_status": 404,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 404,
+      "metadata_names": []
+    },
+    "PAUSED_PENDING": {
+      "actual_status": 200,
+      "body_bytes": 4,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "PAUSED_PRIVATE": {
+      "actual_status": 404,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 404,
+      "metadata_names": []
+    },
+    "PENDING_A": {
+      "actual_status": 200,
+      "body_bytes": 333,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "PENDING_B": {
+      "actual_status": 200,
+      "body_bytes": 333,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "POST_EXIT_PRIVATE_A": {
+      "actual_status": 404,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 404,
+      "metadata_names": []
+    },
+    "POST_EXIT_PRIVATE_B": {
+      "actual_status": 404,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 404,
+      "metadata_names": []
+    },
+    "POST_EXIT_UNBOUND_A": {
+      "actual_status": 204,
+      "body_bytes": 0,
+      "cache": true,
+      "expected_status": 204,
+      "metadata_names": [
+        "x-cj-relationship-status"
+      ]
+    },
+    "POST_EXIT_UNBOUND_B": {
+      "actual_status": 204,
+      "body_bytes": 0,
+      "cache": true,
+      "expected_status": 204,
+      "metadata_names": [
+        "x-cj-relationship-status"
+      ]
+    },
+    "REBIND_ACCEPT": {
+      "actual_status": 200,
+      "body_bytes": 178,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "REBIND_INVITE": {
+      "actual_status": 201,
+      "body_bytes": 47,
+      "cache": true,
+      "expected_status": 201,
+      "metadata_names": [
+        "x-cj-relationship-status"
+      ]
+    },
+    "RESPOND_A": {
+      "actual_status": 200,
+      "body_bytes": 81,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "RESPOND_B": {
+      "actual_status": 200,
+      "body_bytes": 81,
+      "cache": true,
+      "expected_status": 200,
+      "metadata_names": [
+        "x-cj-couple-id",
+        "x-cj-relationship-version",
+        "x-cj-relationship-status"
+      ]
+    },
+    "REVOKED": {
+      "actual_status": 401,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 401,
+      "metadata_names": []
+    },
+    "SELF_ACCEPT": {
+      "actual_status": 403,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 403,
+      "metadata_names": []
+    },
+    "UNBOUND_A": {
+      "actual_status": 204,
+      "body_bytes": 0,
+      "cache": true,
+      "expected_status": 204,
+      "metadata_names": [
+        "x-cj-relationship-status"
+      ]
+    },
+    "UNBOUND_B": {
+      "actual_status": 204,
+      "body_bytes": 0,
+      "cache": true,
+      "expected_status": 204,
+      "metadata_names": [
+        "x-cj-relationship-status"
+      ]
+    },
+    "UNBOUND_C": {
+      "actual_status": 204,
+      "body_bytes": 0,
+      "cache": true,
+      "expected_status": 204,
+      "metadata_names": [
+        "x-cj-relationship-status"
+      ]
+    },
+    "UNBOUND_D": {
+      "actual_status": 204,
+      "body_bytes": 0,
+      "cache": true,
+      "expected_status": 204,
+      "metadata_names": [
+        "x-cj-relationship-status"
+      ]
+    },
+    "UNBOUND_MISMATCH": {
+      "actual_status": 401,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 401,
+      "metadata_names": []
+    },
+    "UNBOUND_PRIVATE": {
+      "actual_status": 404,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 404,
+      "metadata_names": []
+    },
+    "WRONG_ROUTE_PROBE": {
+      "actual_status": 400,
+      "body_bytes": 24,
+      "cache": true,
+      "expected_status": 400,
+      "metadata_names": []
+    }
+  },
+  "CREATOR_AUDIT": "PASS",
+  "ELAPSED_SECONDS": 17.28,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2D3_20261127_174353_6887baa4",
+  "EXIT_CODE": 0,
+  "EXIT_FIXTURE": {
+    "fixture": "unlinked",
+    "method": "safety",
+    "replayed": false
+  },
+  "FINAL_DB_AUDIT": {
+    "counts": {
+      "auth_sessions": 6,
+      "compromise_records": 0,
+      "couple_invites": 3,
+      "couple_lifecycle_events": 1,
+      "couple_operation_idempotency": 1,
+      "couple_unlink_requests": 0,
+      "couples": 3,
+      "current_couple_memberships": 4,
+      "decision_constraints": 0,
+      "decisions": 2,
+      "notifications": 0,
+      "outcome_review_archives": 0,
+      "outcome_reviews": 0,
+      "outcome_revisions": 0,
+      "users": 4
+    },
+    "decisions": [
+      {
+        "creator": "A",
+        "invitation": "accepted",
+        "title": "B5D3-21b9c65231fa-A"
+      },
+      {
+        "creator": "B",
+        "invitation": "accepted",
+        "title": "B5D3-21b9c65231fa-B"
+      }
+    ],
+    "invite_states": [
+      "accepted",
+      "accepted",
+      "accepted"
+    ],
+    "pending_unlinks": 0,
+    "relations": [
+      {
+        "members": [
+          "A",
+          "B"
+        ],
+        "status": "active",
+        "version": 0
+      },
+      {
+        "members": [
+          "A",
+          "B"
+        ],
+        "status": "unlinked",
+        "version": 2
+      },
+      {
+        "members": [
+          "C",
+          "D"
+        ],
+        "status": "active",
+        "version": 0
+      }
+    ],
+    "revoked": 2
+  },
+  "GIT_STAGE_COMMIT_PUSH": "NO",
+  "OWNED_STACK": "PASS",
+  "PAUSE_FIXTURE": {
+    "fixture": "paused",
+    "version_increment": 1
+  },
+  "PRODUCTION_DB": "NO",
+  "REAL_WECHAT_LOGIN": "NO",
+  "RECOVERY": "PRESERVE_SYNTHETIC_ROWS_AND_REPORT; DO NOT RERUN SEED OR RESTART TMPFS DB",
+  "RELEASE_GATE": "V1_NO_GO",
+  "RUNNING_PATCH_FILES": "4/4 PASS",
+  "SCOPE": "REAL_LOOPBACK_HTTP_NGINX_SUPERVISED_FASTAPI_MYSQL; SYNTHETIC_SESSIONS; PAUSE_AND_EXIT_SERVICE_FIXTURES",
+  "SEED": {
+    "empty_tables_before": 15,
+    "sessions": 6,
+    "users": 4
+  },
+  "SELF_TEST": {
+    "BODY_REJECTED": true,
+    "CACHE_REQUIRED": true,
+    "DENIAL": true,
+    "DENIAL_METADATA_REJECTED": true,
+    "HEADER_DUPLICATE": true,
+    "HEADER_MISSING": true,
+    "OWNERSHIP": true,
+    "PRIVATE_HEADER_REJECTED": true,
+    "STOPPED_REJECTED": true,
+    "TARGET_ACCEPTED": true,
+    "TARGET_WECHAT_REJECTED": true,
+    "TARGET_WRONG_DB": true,
+    "TARGET_WRONG_PORT": true,
+    "UNBOUND": true,
+    "WRONG_OWNER": true,
+    "WRONG_STATUS": true
+  },
+  "STATUS": "PASS",
+  "SYNTHETIC_SEED_STARTED": true,
+  "TAILSCALE_MODIFIED": "NO"
+}

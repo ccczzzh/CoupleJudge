@@ -1,0 +1,29 @@
+{
+  "synthetic_checks": [
+    "exact_hash",
+    "changed_hash",
+    "duplicate_json",
+    "nonfinite_json",
+    "exact_diff",
+    "extra_diff",
+    "traversal",
+    "pin_counts",
+    "exact_registry_contract",
+    "original_wrong_p0_path",
+    "same_hash_wrong_object",
+    "wrong_type",
+    "wrong_hash",
+    "missing_hash",
+    "wrong_status",
+    "missing_key",
+    "duplicate_contract_key",
+    "extra_contract",
+    "blocked_failure_evidence_status",
+    "old_static_typo_vs_correct_registry",
+    "r3_report_wrong_path",
+    "r3_report_wrong_hash",
+    "r3_package_count"
+  ],
+  "passed": 23,
+  "scope": "SYNC_LAUNCHER_ONLY_NO_GIT_OR_RUNTIME"
+}

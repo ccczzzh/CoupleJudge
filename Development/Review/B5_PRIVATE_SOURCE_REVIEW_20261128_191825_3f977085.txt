@@ -1,0 +1,1613 @@
+COUPLEJUDGE B5 PRIVATE SOURCE REVIEW
+LOCAL ONLY - REVIEW BEFORE SHARING
+Baseline: 46b73dfd9698d4daf81e7f8f5faa3431c4729993
+
+================================================================================
+FILE: backend/app/services/g01_account_invite_boundary_candidate.py
+SHA256: d5507fccc3819496ec4edb53418dbeb4cc7f886e6e23be45ceb3640f42907f4a
+TYPE: MODIFIED
+
+DIFF:
+--- main/backend/app/services/g01_account_invite_boundary_candidate.py
++++ B5/backend/app/services/g01_account_invite_boundary_candidate.py
+@@ -12,7 +12,7 @@
+ from app.models import AuthSession, User, CoupleInvite
+ from app.services.couple_linking import _eligible
+ from app.services.g01_business_write_safe_send_candidate import BusinessWriteSafeSend, parse_payload
+-from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send
++from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send, expected_user_header, expected_actor_matches
+ 
+ ROUTES={
+  '/api/v1/auth/wechat/login':('login',auth.WechatLoginInput,200),
+@@ -54,7 +54,7 @@
+             inv=db.scalar(select(CoupleInvite.invite_id).where(CoupleInvite.inviter_user_id==actor,CoupleInvite.code_hash==sha256(result.code.encode('ascii')).hexdigest(),CoupleInvite.status=='pending',CoupleInvite.expires_at>now()).with_for_update(read=True))
+             if inv is None:return 404
+             self._send(result,201,send,abort,headers={'Cache-Control':'no-store','X-CJ-Relationship-Status':'unbound'})
+-    def _forward(self,route,digest,payload,send,abort):
++    def _forward(self,route,digest,payload,send,abort,expected=()):
+         mode,model,status=route
+         with self.factory() as db:
+             if db.get_bind().dialect.name!='mysql':return 503
+@@ -68,7 +68,7 @@
+                     self._send(result,status,send,abort)
+                 return None
+             actor=db.scalar(select(AuthSession.user_id).where(AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()))
+-        if not isinstance(actor,UUID):return 401
++        if not expected_actor_matches(actor,expected):return 401
+         if mode=='logout':
+             with self.factory() as db,db.begin():
+                 updated=db.execute(update(AuthSession).where(AuthSession.user_id==actor,AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()).values(revoked_at=now()))
+@@ -99,7 +99,7 @@
+         digest=digest_bearer(scope)
+         if route[0]!='login' and digest is None:return await deny(401)
+         if scope.get('query_string',b''):return await deny(422)
+-        if route[0]=='login' and any(k.lower()==b'authorization' for k,v in scope.get('headers',[])):return await deny(400)
++        if route[0]=='login' and (expected_user_header(scope) or any(k.lower()==b'authorization' for k,v in scope.get('headers',[]))):return await deny(400)
+         raw=bytearray();types=[v for k,v in scope.get('headers',[]) if k.lower()==b'content-type']
+         if len(types)>1:return await deny(415)
+         while True:
+@@ -113,7 +113,7 @@
+         try:payload=parse_payload(bytes(raw),route[1])
+         except (ValueError,UnicodeError,RecursionError,ValidationError):return await deny(422)
+         abort=asyncio.Event()
+-        async def worker():return await to_thread.run_sync(self._forward,route,digest,payload,send,abort,abandon_on_cancel=False)
++        async def worker():return await to_thread.run_sync(self._forward,route,digest,payload,send,abort,expected_user_header(scope),abandon_on_cancel=False)
+         task=asyncio.create_task(worker())
+         try:denial=await asyncio.shield(task)
+         except asyncio.CancelledError:
+
+FULL CANDIDATE SOURCE:
+"""B4.6C1: isolated account and invitation boundary, not a release entrypoint."""
+import asyncio
+import time
+from hashlib import sha256
+from uuid import UUID
+from anyio import from_thread, to_thread
+from fastapi import HTTPException
+from fastapi.responses import JSONResponse, Response
+from pydantic import ValidationError
+from sqlalchemy import select, update
+from app.api import auth, couples
+from app.models import AuthSession, User, CoupleInvite
+from app.services.couple_linking import _eligible
+from app.services.g01_business_write_safe_send_candidate import BusinessWriteSafeSend, parse_payload
+from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send, expected_user_header, expected_actor_matches
+
+ROUTES={
+ '/api/v1/auth/wechat/login':('login',auth.WechatLoginInput,200),
+ '/api/v1/auth/logout':('logout',None,204),
+ '/api/v1/couples/invites':('create',couples.InviteCreate,201),
+ '/api/v1/couples/invites/accept':('accept',couples.InviteCode,200),
+ '/api/v1/couples/invites/revoke':('revoke',couples.InviteCode,204),
+}
+def account_route(scope):
+    p=scope.get('path')
+    if scope.get('type')!='http' or scope.get('method')!='POST' or scope.get('root_path') or not isinstance(p,str) or not p.isascii() or scope.get('raw_path') not in (None,p.encode()):return None
+    return ROUTES.get(p)
+
+def credential(db,actor,digest):
+    return db.scalar(select(AuthSession.session_id).where(AuthSession.user_id==actor,AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()).with_for_update(read=True)) is not None
+
+class AccountInviteBoundary:
+    def __init__(self,factory,window=8):
+        self.factory=factory;self.window=window;self.business=BusinessWriteSafeSend(factory,window)
+    def _send(self,result,status,send,abort,*,headers=None):
+        response_headers = {'Cache-Control':'no-store'} if headers is None else headers
+        response=Response(status_code=204,headers=response_headers) if status==204 else JSONResponse(result.model_dump(mode='json'),status_code=status,headers=response_headers)
+        body=response.body;half=len(body)//2;deadline=time.monotonic()+self.window
+        frames=[{'type':'http.response.start','status':status,'headers':response.raw_headers}]
+        if body:frames.append({'type':'http.response.body','body':body[:half],'more_body':True})
+        frames.append({'type':'http.response.body','body':body[half:] if body else b'','more_body':False})
+        for frame in frames:
+            remain=deadline-time.monotonic()
+            if remain<=0:raise TimeoutError('send window expired')
+            from_thread.run(managed_send,send,frame,abort,remain)
+    def _deliver_invite(self,actor,digest,result,send,abort):
+        with self.factory() as db,db.begin():
+            # F02 mutations acquire the same user row exclusively before invite mutations.
+            user=db.scalar(select(User.user_id).where(User.user_id==actor).with_for_update(read=True))
+            if user is None:return 401
+            if not credential(db,actor,digest):return 401
+            try:_eligible(db,actor)
+            except ValueError:return 404
+            inv=db.scalar(select(CoupleInvite.invite_id).where(CoupleInvite.inviter_user_id==actor,CoupleInvite.code_hash==sha256(result.code.encode('ascii')).hexdigest(),CoupleInvite.status=='pending',CoupleInvite.expires_at>now()).with_for_update(read=True))
+            if inv is None:return 404
+            self._send(result,201,send,abort,headers={'Cache-Control':'no-store','X-CJ-Relationship-Status':'unbound'})
+    def _forward(self,route,digest,payload,send,abort,expected=()):
+        mode,model,status=route
+        with self.factory() as db:
+            if db.get_bind().dialect.name!='mysql':return 503
+            if abort.is_set():return 503
+            if mode=='login':
+                try:result=auth.wechat_login(payload=payload,db=db)
+                except HTTPException as exc:return exc.status_code if exc.status_code in (401,502,503) else 503
+                actor=result.user_id;issued=sha256(result.access_token.encode('ascii')).hexdigest()
+                with db.begin():
+                    if not credential(db,actor,issued):return 401
+                    self._send(result,status,send,abort)
+                return None
+            actor=db.scalar(select(AuthSession.user_id).where(AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()))
+        if not expected_actor_matches(actor,expected):return 401
+        if mode=='logout':
+            with self.factory() as db,db.begin():
+                updated=db.execute(update(AuthSession).where(AuthSession.user_id==actor,AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()).values(revoked_at=now()))
+                if updated.rowcount!=1:return 401
+            self._send(None,204,send,abort);return None
+        called=[]
+        def check(db,actual_actor):
+            if actual_actor!=actor or called:raise RuntimeError('unexpected F02 actor')
+            if abort.is_set():raise HTTPException(503,'Unavailable')
+            if not credential(db,actor,digest):raise HTTPException(401,'Unavailable')
+            called.append(True)
+        marker=couples.invite_auth_check.set(check)
+        try:
+            with self.factory() as db:
+                fn={'create':couples.create_invite,'accept':couples.accept_invite,'revoke':couples.revoke_invite}[mode]
+                result=fn(payload=payload,actor=actor,db=db)
+            if len(called)!=1:raise RuntimeError('missing F02 authorization')
+        except HTTPException as exc:return exc.status_code if exc.status_code in (400,401,403,404,409,422) else 503
+        finally:couples.invite_auth_check.reset(marker)
+        if mode=='accept':return self.business._deliver(actor,digest,result.couple_id,result,status,send,abort)
+        if mode=='create':return self._deliver_invite(actor,digest,result,send,abort)
+        self._send(None,204,send,abort)
+    async def __call__(self,scope,receive,send):
+        async def deny(status):
+            await JSONResponse({'detail':'Unavailable'},status_code=status,headers={'Cache-Control':'no-store',**({'WWW-Authenticate':'Bearer'} if status==401 else {})})(scope,receive,send)
+        route=account_route(scope)
+        if route is None:return await deny(404)
+        digest=digest_bearer(scope)
+        if route[0]!='login' and digest is None:return await deny(401)
+        if scope.get('query_string',b''):return await deny(422)
+        if route[0]=='login' and (expected_user_header(scope) or any(k.lower()==b'authorization' for k,v in scope.get('headers',[]))):return await deny(400)
+        raw=bytearray();types=[v for k,v in scope.get('headers',[]) if k.lower()==b'content-type']
+        if len(types)>1:return await deny(415)
+        while True:
+            msg=await receive()
+            if msg.get('type')=='http.disconnect':return
+            if msg.get('type')!='http.request':return await deny(400)
+            raw.extend(msg.get('body',b''))
+            if len(raw)>65536:return await deny(413)
+            if not msg.get('more_body'):break
+        if raw and (not types or types[0].split(b';',1)[0].strip().lower()!=b'application/json'):return await deny(415)
+        try:payload=parse_payload(bytes(raw),route[1])
+        except (ValueError,UnicodeError,RecursionError,ValidationError):return await deny(422)
+        abort=asyncio.Event()
+        async def worker():return await to_thread.run_sync(self._forward,route,digest,payload,send,abort,expected_user_header(scope),abandon_on_cancel=False)
+        task=asyncio.create_task(worker())
+        try:denial=await asyncio.shield(task)
+        except asyncio.CancelledError:
+            abort.set()
+            while not task.done():
+                try:await asyncio.shield(task)
+                except asyncio.CancelledError:continue
+                except BaseException:break
+            if task.done():
+                try:task.result()
+                except BaseException:pass
+            raise
+        if denial is not None:await deny(denial)
+
+
+================================================================================
+FILE: backend/app/services/g01_business_write_safe_send_candidate.py
+SHA256: 722d0e3668caed7838e918a1dab47225f77d99bc85430fa738347b47376e2c04
+TYPE: MODIFIED
+
+DIFF:
+--- main/backend/app/services/g01_business_write_safe_send_candidate.py
++++ B5/backend/app/services/g01_business_write_safe_send_candidate.py
+@@ -15,7 +15,7 @@
+ from app.services.couple_business_write import response_capture
+ from app.services.couple_access import G01MembershipConflict, G01RelationshipUnavailable
+ from app.services.g01_mysql_read_scope_v1 import mysql_current_read_scope
+-from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send
++from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send, expected_user_header, expected_actor_matches
+ 
+ # Exact allowlist; keep all other writes closed until separately protected.
+ CREATE = (decisions.create_decision, decisions.DecisionCreate, 201)
+@@ -78,11 +78,11 @@
+         except HTTPException as exc:
+             if started:raise
+             return 404
+-    def _forward(self,digest,route,payload,send,abort):
++    def _forward(self,digest,route,payload,send,abort,expected=()):
+         with self.factory() as lookup:
+             if not isinstance(lookup,Session) or lookup.get_bind().dialect.name!='mysql':return 503
+             actor=lookup.scalar(select(AuthSession.user_id).where(AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()))
+-        if not isinstance(actor,UUID):return 401
++        if not expected_actor_matches(actor,expected):return 401
+         if abort.is_set():raise asyncio.CancelledError()
+         captured=[]
+         def capture(db,actual_actor,current):
+@@ -125,7 +125,7 @@
+         try:payload=parse_payload(bytes(raw),route[0][1])
+         except (ValueError,UnicodeError,RecursionError,ValidationError):return await deny(422)
+         abort=asyncio.Event()
+-        async def worker():return await to_thread.run_sync(self._forward,digest,route,payload,send,abort,abandon_on_cancel=False)
++        async def worker():return await to_thread.run_sync(self._forward,digest,route,payload,send,abort,expected_user_header(scope),abandon_on_cancel=False)
+         task=asyncio.create_task(worker())
+         try:denial=await asyncio.shield(task)
+         except asyncio.CancelledError:
+
+FULL CANDIDATE SOURCE:
+"""Restricted MySQL business write response boundary. Not a release entrypoint."""
+import asyncio
+import json
+import re
+import time
+from uuid import UUID
+from anyio import to_thread, from_thread
+from fastapi import HTTPException
+from fastapi.responses import JSONResponse
+from pydantic import ValidationError
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from app.models import AuthSession
+from app.api import decisions, decision_constraints, decision_invitations, outcomes, outcome_reviews, outcome_revisions, recommendations
+from app.services.couple_business_write import response_capture
+from app.services.couple_access import G01MembershipConflict, G01RelationshipUnavailable
+from app.services.g01_mysql_read_scope_v1 import mysql_current_read_scope
+from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send, expected_user_header, expected_actor_matches
+
+# Exact allowlist; keep all other writes closed until separately protected.
+CREATE = (decisions.create_decision, decisions.DecisionCreate, 201)
+ROUTES = {
+ ('PATCH','proposal'):(decisions.submit_proposal,decisions.ProposalInput,200),
+ ('PATCH','constraints'):(decision_constraints.update_own_constraints,decision_constraints.ConstraintInput,200),
+ ('POST','invitation/respond'):(decision_invitations.respond_to_invitation,decision_invitations.InvitationRespond,200),
+ ('POST','outcome'):(outcomes.submit_outcome,outcomes.OutcomeInput,201),
+ ('POST','outcome/confirmation'):(outcome_reviews.confirm_reported_outcome,outcome_reviews.ConfirmationInput,201),
+ ('POST','outcome/feedback'):(outcome_reviews.submit_personal_feedback,outcome_reviews.FeedbackInput,201),
+ ('POST','outcome/revision'):(outcome_revisions.revise_outcome,outcome_revisions.RevisionInput,200),
+ ('POST','recommendation'):(recommendations.create_recommendation,None,201),
+}
+ID=r'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
+def write_route(scope):
+    p=scope.get('path'); m=scope.get('method')
+    if scope.get('type')!='http' or scope.get('root_path') or not isinstance(p,str) or not p.isascii() or scope.get('raw_path') not in (None,p.encode()):return None
+    if (m,p)==('POST','/api/v1/decisions'):return CREATE,None
+    match=re.fullmatch('/api/v1/decisions/('+ID+')/(.+)',p)
+    if match and (m,match[2]) in ROUTES:return ROUTES[m,match[2]],UUID(match[1])
+    return None
+
+def reject_duplicates(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result:raise ValueError('duplicate JSON key')
+        result[key]=value
+    return result
+
+def parse_payload(raw,model):
+    value=json.loads(raw,object_pairs_hook=reject_duplicates,parse_constant=lambda _:(_ for _ in ()).throw(ValueError('invalid JSON constant'))) if raw else None
+    if model is None:
+        if value is not None:raise ValueError('unexpected body')
+        return None
+    if not isinstance(value,dict):raise ValueError('object required')
+    if set(value)-set(model.model_fields):raise ValueError('unexpected fields')
+    return model.model_validate(value)
+
+from app.services.g01_relationship_headers_candidate import relation_headers
+
+class BusinessWriteSafeSend:
+    def __init__(self,factory,window=8):self.factory=factory;self.window=window
+    def _deliver(self,actor,digest,cid,result,status,send,abort):
+        started=False
+        try:
+            with self.factory() as db:
+                with mysql_current_read_scope(db,actor,requested_couple_id=cid) as current:
+                    credential=db.scalar(select(AuthSession.session_id).where(AuthSession.user_id==actor,AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()).with_for_update(read=True))
+                    if credential is None:return 401
+                    response=JSONResponse(result.model_dump(mode='json'),status_code=status,headers=relation_headers(current))
+                    body=response.body;half=len(body)//2;deadline=time.monotonic()+self.window
+                    for frame in ({'type':'http.response.start','status':status,'headers':response.raw_headers},{'type':'http.response.body','body':body[:half],'more_body':True},{'type':'http.response.body','body':body[half:],'more_body':False}):
+                        remaining=deadline-time.monotonic()
+                        if remaining<=0:raise TimeoutError('send window expired')
+                        started=True;from_thread.run(managed_send,send,frame,abort,remaining)
+            return None
+        except (G01MembershipConflict,G01RelationshipUnavailable):
+            if started:raise
+            return 404
+        except HTTPException as exc:
+            if started:raise
+            return 404
+    def _forward(self,digest,route,payload,send,abort,expected=()):
+        with self.factory() as lookup:
+            if not isinstance(lookup,Session) or lookup.get_bind().dialect.name!='mysql':return 503
+            actor=lookup.scalar(select(AuthSession.user_id).where(AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()))
+        if not expected_actor_matches(actor,expected):return 401
+        if abort.is_set():raise asyncio.CancelledError()
+        captured=[]
+        def capture(db,actual_actor,current):
+            if actual_actor!=actor or captured:raise RuntimeError('unexpected write scope')
+            credential=db.scalar(select(AuthSession.session_id).where(AuthSession.user_id==actor,AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()).with_for_update(read=True))
+            if credential is None:raise HTTPException(401,'Unavailable')
+            if abort.is_set():raise RuntimeError('request cancelled before write')
+            captured.append(current.couple_id)
+        token=response_capture.set(capture)
+        try:
+            (fn,model,status),case=route
+            with self.factory() as db:
+                args=dict(actor=actor,db=db,payload=payload)
+                if case is not None:args['case_id']=case
+                result=fn(**args)
+            if len(captured)!=1:raise RuntimeError('write scope missing')
+        except HTTPException as exc:return exc.status_code if exc.status_code in (400,401,403,404,409,422) else 503
+        finally:response_capture.reset(token)
+        # Commit already completed. Never send the old DTO unless the exact
+        # relationship and credential are authorized again in a fresh read scope.
+        return self._deliver(actor,digest,captured[0],result,status,send,abort)
+    async def __call__(self,scope,receive,send):
+        async def deny(status):
+            await JSONResponse({'detail':'Unavailable'},status_code=status,headers={'Cache-Control':'no-store',**({'WWW-Authenticate':'Bearer'} if status==401 else {})})(scope,receive,send)
+        route=write_route(scope)
+        if route is None:return await deny(404)
+        digest=digest_bearer(scope)
+        if digest is None:return await deny(401)
+        if scope.get('query_string',b''):return await deny(422)
+        raw=bytearray();types=[v for k,v in scope.get('headers',[]) if k.lower()==b'content-type']
+        if len(types)>1:return await deny(415)
+        while True:
+            msg=await receive()
+            if msg.get('type')=='http.disconnect':return
+            if msg.get('type')!='http.request':return await deny(400)
+            raw.extend(msg.get('body',b''))
+            if len(raw)>65536:return await deny(413)
+            if not msg.get('more_body'):break
+        if raw and (not types or types[0].split(b';',1)[0].strip().lower()!=b'application/json'):return await deny(415)
+        try:payload=parse_payload(bytes(raw),route[0][1])
+        except (ValueError,UnicodeError,RecursionError,ValidationError):return await deny(422)
+        abort=asyncio.Event()
+        async def worker():return await to_thread.run_sync(self._forward,digest,route,payload,send,abort,expected_user_header(scope),abandon_on_cancel=False)
+        task=asyncio.create_task(worker())
+        try:denial=await asyncio.shield(task)
+        except asyncio.CancelledError:
+            abort.set()
+            while not task.done():
+                try:await asyncio.shield(task)
+                except asyncio.CancelledError:continue
+                except BaseException:break
+            if task.done():
+                try:task.result()
+                except BaseException:pass
+            raise
+        if denial is not None:await deny(denial)
+
+
+================================================================================
+FILE: backend/app/services/g01_couple_me_safe_send_candidate.py
+SHA256: da09b42ee05c9aefd118db3843d98ff6539856db151addd67f01cf4e3012c75e
+TYPE: MODIFIED
+
+DIFF:
+--- main/backend/app/services/g01_couple_me_safe_send_candidate.py
++++ B5/backend/app/services/g01_couple_me_safe_send_candidate.py
+@@ -8,15 +8,32 @@
+ from datetime import datetime, timezone
+ from uuid import UUID
+ from anyio import CancelScope, fail_after, from_thread, to_thread
+-from fastapi.responses import JSONResponse
++from fastapi.responses import JSONResponse, Response
+ from fastapi import HTTPException
+ from app.services.g01_private_get_registry_candidate import route_for, query_for, dto_for
+ from sqlalchemy import select
+ from sqlalchemy.orm import Session
+-from app.models import AuthSession
++from app.models import AuthSession, User
++from app.services.couple_linking import _eligible
+ from app.schemas.couples import CoupleResult
+ from app.services.couple_access import G01MembershipConflict, G01RelationshipUnavailable
+ from app.services.g01_mysql_read_scope_v1 import mysql_current_read_scope
++
++
++def expected_user_header(scope):
++    """Optional B4-compatible client consistency hint; never an identity source."""
++    return tuple(v for k, v in scope.get('headers', [])
++                 if k.lower() == b'x-cj-expected-user-id')
++
++
++def expected_actor_matches(actor, expected=()):
++    # Bearer resolution remains authoritative. Duplicate or malformed hints fail closed.
++    return isinstance(actor, UUID) and (not expected or (
++        len(expected) == 1 and expected[0] == str(actor).encode('ascii')))
++
++
++def probe_header(scope):
++    return tuple(v for k,v in scope.get('headers',[]) if k.lower()==b'x-cj-relationship-probe')
+ 
+ 
+ def digest_bearer(scope):
+@@ -72,7 +89,35 @@
+         self.factory = session_factory
+         self.window = float(send_window_seconds)
+ 
+-    def _forward(self, digest, send, abort, route, query):
++    def _deliver_unbound(self, actor, digest, send, abort):
++        # New contract only for the authenticated actor's own /me. Lock the
++        # same user row as F02 writers; recheck credentials and actual absence.
++        # A stale discovery result, paused relation or conflict is not unbound.
++        with self.factory() as db, db.begin():
++            if db.get_bind().dialect.name != 'mysql':
++                return 503
++            user = db.scalar(select(User.user_id).where(User.user_id == actor).with_for_update(read=True))
++            if user is None:
++                return 401
++            credential = db.scalar(select(AuthSession.session_id).where(AuthSession.user_id == actor, AuthSession.token_hash == digest, AuthSession.revoked_at.is_(None), AuthSession.expires_at > now()).with_for_update(read=True))
++            if credential is None:
++                return 401
++            try:
++                eligible = _eligible(db, actor)
++            except ValueError:
++                return 404
++            if eligible.is_couple_linked is not False:
++                return 404
++            response = Response(status_code=204, headers={'Cache-Control':'no-store','X-CJ-Relationship-Status':'unbound'})
++            deadline = time.monotonic() + self.window
++            for frame in ({'type':'http.response.start','status':204,'headers':response.raw_headers}, {'type':'http.response.body','body':b'','more_body':False}):
++                remaining = deadline - time.monotonic()
++                if remaining <= 0:
++                    raise TimeoutError('Send window expired')
++                from_thread.run(managed_send, send, frame, abort, remaining)
++        return None
++
++    def _forward(self, digest, send, abort, route, query, expected=(), probe_v1=False):
+         started = False
+         try:
+             with self.factory() as lookup:
+@@ -80,7 +125,7 @@
+                     return 503
+                 actor = lookup.scalar(select(AuthSession.user_id).where(
+                     AuthSession.token_hash == digest, AuthSession.revoked_at.is_(None), AuthSession.expires_at > now()))
+-            if not isinstance(actor, UUID):
++            if not expected_actor_matches(actor, expected):
+                 return 401
+             with self.factory() as db:
+                 with mysql_current_read_scope(db, actor, allow_paused=(route[0]=='unlink_pending')) as current:
+@@ -107,9 +152,15 @@
+                         started = True
+                         from_thread.run(managed_send, send, frame, abort, remaining)
+             return None
+-        except (G01MembershipConflict, G01RelationshipUnavailable):
++        except G01MembershipConflict:
+             if started:
+                 raise
++            return 404
++        except G01RelationshipUnavailable:
++            if started:
++                raise
++            if probe_v1 and route[0] == 'me':
++                return self._deliver_unbound(actor, digest, send, abort)
+             return 404
+ 
+         except HTTPException as exc:
+@@ -125,6 +176,9 @@
+         route = route_for(scope)
+         if route is None:
+             return await deny(404)
++        probe = probe_header(scope)
++        if probe and (route[0] != 'me' or probe != (b'1',)):
++            return await deny(400)
+         digest = digest_bearer(scope)
+         if digest is None:
+             return await deny(401)
+@@ -132,7 +186,7 @@
+         except HTTPException as exc:return await deny(exc.status_code)
+         abort = asyncio.Event()
+         async def worker():
+-            return await to_thread.run_sync(self._forward, digest, send, abort, route, query, abandon_on_cancel=False)
++            return await to_thread.run_sync(self._forward, digest, send, abort, route, query, expected_user_header(scope), probe == (b'1',), abandon_on_cancel=False)
+         task = asyncio.create_task(worker())
+         try:
+             denial = await asyncio.shield(task)
+
+FULL CANDIDATE SOURCE:
+"""B4.5A isolated MySQL /couples/me ASGI candidate; not production wiring.
+A stuck downstream send requires external fail-stop supervision (not here).
+No private response is constructed outside the relationship transaction.
+"""
+import asyncio
+import hashlib
+import time
+from datetime import datetime, timezone
+from uuid import UUID
+from anyio import CancelScope, fail_after, from_thread, to_thread
+from fastapi.responses import JSONResponse, Response
+from fastapi import HTTPException
+from app.services.g01_private_get_registry_candidate import route_for, query_for, dto_for
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from app.models import AuthSession, User
+from app.services.couple_linking import _eligible
+from app.schemas.couples import CoupleResult
+from app.services.couple_access import G01MembershipConflict, G01RelationshipUnavailable
+from app.services.g01_mysql_read_scope_v1 import mysql_current_read_scope
+
+
+def expected_user_header(scope):
+    """Optional B4-compatible client consistency hint; never an identity source."""
+    return tuple(v for k, v in scope.get('headers', [])
+                 if k.lower() == b'x-cj-expected-user-id')
+
+
+def expected_actor_matches(actor, expected=()):
+    # Bearer resolution remains authoritative. Duplicate or malformed hints fail closed.
+    return isinstance(actor, UUID) and (not expected or (
+        len(expected) == 1 and expected[0] == str(actor).encode('ascii')))
+
+
+def probe_header(scope):
+    return tuple(v for k,v in scope.get('headers',[]) if k.lower()==b'x-cj-relationship-probe')
+
+
+def digest_bearer(scope):
+    vals = [v for k, v in scope.get('headers', []) if k.lower() == b'authorization']
+    if len(vals) != 1 or not vals[0].startswith(b'Bearer '):
+        return None
+    token = vals[0][7:]
+    if len(token) != 43 or any(c not in b'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_' for c in token):
+        return None
+    return hashlib.sha256(token).hexdigest()
+
+
+def now():
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+async def managed_send(send, message, abort, seconds):
+    from app.services.g01_send_supervisor_candidate import arm, disarm
+    lease = arm(seconds)
+    try:
+        return await _managed_send_inner(send, message, abort, seconds)
+    finally:
+        disarm(lease)
+
+
+async def _managed_send_inner(send, message, abort, seconds):
+    if abort.is_set():
+        raise asyncio.CancelledError()
+    task = asyncio.create_task(send(message))
+    watcher = asyncio.create_task(abort.wait())
+    try:
+        with fail_after(seconds):
+            done, _ = await asyncio.wait((task, watcher), return_when=asyncio.FIRST_COMPLETED)
+            if watcher in done or abort.is_set():
+                raise asyncio.CancelledError()
+            await task
+    finally:
+        # Never let an owned downstream send outlive the lock. This may
+        # intentionally wait forever for a noncooperative sender; supervisor pending.
+        for t in (task, watcher):
+            if not t.done():
+                t.cancel()
+        with CancelScope(shield=True):
+            await asyncio.gather(task, watcher, return_exceptions=True)
+
+
+from app.services.g01_relationship_headers_candidate import relation_headers
+
+class CoupleMeSafeSendCandidate:
+    def __init__(self, session_factory, *, send_window_seconds=5.0):
+        if not callable(session_factory) or not 0.1 <= send_window_seconds <= 10:
+            raise ValueError('Invalid candidate configuration')
+        self.factory = session_factory
+        self.window = float(send_window_seconds)
+
+    def _deliver_unbound(self, actor, digest, send, abort):
+        # New contract only for the authenticated actor's own /me. Lock the
+        # same user row as F02 writers; recheck credentials and actual absence.
+        # A stale discovery result, paused relation or conflict is not unbound.
+        with self.factory() as db, db.begin():
+            if db.get_bind().dialect.name != 'mysql':
+                return 503
+            user = db.scalar(select(User.user_id).where(User.user_id == actor).with_for_update(read=True))
+            if user is None:
+                return 401
+            credential = db.scalar(select(AuthSession.session_id).where(AuthSession.user_id == actor, AuthSession.token_hash == digest, AuthSession.revoked_at.is_(None), AuthSession.expires_at > now()).with_for_update(read=True))
+            if credential is None:
+                return 401
+            try:
+                eligible = _eligible(db, actor)
+            except ValueError:
+                return 404
+            if eligible.is_couple_linked is not False:
+                return 404
+            response = Response(status_code=204, headers={'Cache-Control':'no-store','X-CJ-Relationship-Status':'unbound'})
+            deadline = time.monotonic() + self.window
+            for frame in ({'type':'http.response.start','status':204,'headers':response.raw_headers}, {'type':'http.response.body','body':b'','more_body':False}):
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError('Send window expired')
+                from_thread.run(managed_send, send, frame, abort, remaining)
+        return None
+
+    def _forward(self, digest, send, abort, route, query, expected=(), probe_v1=False):
+        started = False
+        try:
+            with self.factory() as lookup:
+                if not isinstance(lookup, Session) or lookup.get_bind().dialect.name != 'mysql':
+                    return 503
+                actor = lookup.scalar(select(AuthSession.user_id).where(
+                    AuthSession.token_hash == digest, AuthSession.revoked_at.is_(None), AuthSession.expires_at > now()))
+            if not expected_actor_matches(actor, expected):
+                return 401
+            with self.factory() as db:
+                with mysql_current_read_scope(db, actor, allow_paused=(route[0]=='unlink_pending')) as current:
+                    credential = db.scalar(select(AuthSession.session_id).where(
+                        AuthSession.token_hash == digest, AuthSession.user_id == actor,
+                        AuthSession.revoked_at.is_(None), AuthSession.expires_at > now()).with_for_update(read=True))
+                    if credential is None:
+                        return 401
+                    # Construct and encode the approved DTO in the same transaction.
+                    dto = dto_for(db, actor, current, route, query)
+                    if dto is None and route[0]!='unlink_pending':raise RuntimeError('Unexpected null private DTO')
+                    response = JSONResponse(None if dto is None else dto.model_dump(mode='json'), headers=relation_headers(current))
+                    deadline = time.monotonic() + self.window
+                    # Deliberately use two nonempty body frames to exercise the
+                    # actual multi-frame contract on this candidate. No streaming input.
+                    body = response.body; half = len(body)//2
+                    frames = [{'type':'http.response.start','status':200,'headers':response.raw_headers},
+                              {'type':'http.response.body','body':body[:half],'more_body':True},
+                              {'type':'http.response.body','body':body[half:],'more_body':False}]
+                    for frame in frames:
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 0:
+                            raise TimeoutError('Send window expired')
+                        started = True
+                        from_thread.run(managed_send, send, frame, abort, remaining)
+            return None
+        except G01MembershipConflict:
+            if started:
+                raise
+            return 404
+        except G01RelationshipUnavailable:
+            if started:
+                raise
+            if probe_v1 and route[0] == 'me':
+                return self._deliver_unbound(actor, digest, send, abort)
+            return 404
+
+        except HTTPException as exc:
+            if started:raise
+            return exc.status_code if exc.status_code in (404,409,422) else 404
+
+    async def __call__(self, scope, receive, send):
+        if scope.get('type') != 'http':
+            raise RuntimeError('HTTP only candidate')
+        async def deny(status):
+            await JSONResponse({'detail':'Unavailable'}, status_code=status,
+                               headers={'Cache-Control':'no-store', **({'WWW-Authenticate':'Bearer'} if status==401 else {})})(scope,receive,send)
+        route = route_for(scope)
+        if route is None:
+            return await deny(404)
+        probe = probe_header(scope)
+        if probe and (route[0] != 'me' or probe != (b'1',)):
+            return await deny(400)
+        digest = digest_bearer(scope)
+        if digest is None:
+            return await deny(401)
+        try:query = query_for(scope,route)
+        except HTTPException as exc:return await deny(exc.status_code)
+        abort = asyncio.Event()
+        async def worker():
+            return await to_thread.run_sync(self._forward, digest, send, abort, route, query, expected_user_header(scope), probe == (b'1',), abandon_on_cancel=False)
+        task = asyncio.create_task(worker())
+        try:
+            denial = await asyncio.shield(task)
+        except asyncio.CancelledError:
+            abort.set()
+            # Request cancellation is not permission to abandon a DB worker.
+            while not task.done():
+                try:
+                    await asyncio.shield(task)
+                except asyncio.CancelledError:
+                    continue
+                except BaseException:
+                    break
+            if task.done():
+                try: task.result()
+                except BaseException: pass
+            raise
+        if denial is not None:
+            await deny(denial)
+
+
+================================================================================
+FILE: backend/app/services/g01_unlink_boundary_candidate.py
+SHA256: 5a940040470c1bf222173dfb17100e847e6323525ff1f3569f8082db58bfa3a2
+TYPE: MODIFIED
+
+DIFF:
+--- main/backend/app/services/g01_unlink_boundary_candidate.py
++++ B5/backend/app/services/g01_unlink_boundary_candidate.py
+@@ -14,7 +14,7 @@
+ from app.services.g01_mysql_read_scope_v1 import mysql_current_read_scope
+ from app.services.g01_account_invite_boundary_candidate import AccountInviteBoundary, credential
+ from app.services.g01_business_write_safe_send_candidate import parse_payload, ID
+-from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now
++from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, expected_user_header, expected_actor_matches
+ 
+ from app.services.g01_relationship_headers_candidate import relation_headers
+ 
+@@ -54,11 +54,11 @@
+             except ValueError:return 404
+             if user.is_couple_linked is not False:return 404
+             self._send(result,200,send,abort,headers={'Cache-Control':'no-store','X-CJ-Relationship-Status':'unbound'})
+-    def _unlink(self,route,digest,token,key,payload,send,abort):
++    def _unlink(self,route,digest,token,key,payload,send,abort,expected=()):
+         with self.factory() as db:
+             if db.get_bind().dialect.name!='mysql':return 503
+             actor=db.scalar(select(AuthSession.user_id).where(AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()))
+-        if not isinstance(actor,UUID):return 401
++        if not expected_actor_matches(actor,expected):return 401
+         if abort.is_set():return 503
+         mode,model,status,rid=route
+         terminal=mode=='exit' or (mode=='respond' and payload.action=='accept')
+@@ -104,7 +104,7 @@
+         try:payload=parse_payload(bytes(raw),route[1])
+         except (ValueError,UnicodeError,RecursionError,ValidationError):return await deny(422)
+         abort=asyncio.Event()
+-        async def worker():return await to_thread.run_sync(self._unlink,route,digest,token,key,payload,send,abort,abandon_on_cancel=False)
++        async def worker():return await to_thread.run_sync(self._unlink,route,digest,token,key,payload,send,abort,expected_user_header(scope),abandon_on_cancel=False)
+         task=asyncio.create_task(worker())
+         try:denial=await asyncio.shield(task)
+         except asyncio.CancelledError:
+
+FULL CANDIDATE SOURCE:
+"""B4.6C2 isolated unlink response boundary; production not approved."""
+import asyncio
+import re
+from uuid import UUID
+from anyio import to_thread
+from fastapi import HTTPException
+from fastapi.responses import JSONResponse
+from pydantic import ValidationError
+from sqlalchemy import select
+from app.api import g01_unlink_candidate as api
+from app.models import AuthSession, User, CoupleUnlinkRequest
+from app.services.couple_access import G01RelationshipUnavailable, G01MembershipConflict
+from app.services.couple_linking import _eligible
+from app.services.g01_mysql_read_scope_v1 import mysql_current_read_scope
+from app.services.g01_account_invite_boundary_candidate import AccountInviteBoundary, credential
+from app.services.g01_business_write_safe_send_candidate import parse_payload, ID
+from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, expected_user_header, expected_actor_matches
+
+from app.services.g01_relationship_headers_candidate import relation_headers
+
+BASE='/api/v1/couples/unlink'
+def unlink_route(scope):
+    p=scope.get('path')
+    if scope.get('type')!='http' or scope.get('method')!='POST' or scope.get('root_path') or not isinstance(p,str) or not p.isascii() or scope.get('raw_path') not in (None,p.encode()):return None
+    if p==BASE+'/requests':return 'create',api.Create,201,None
+    if p==BASE+'/safety-exit':return 'exit',api.Safety,200,None
+    match=re.fullmatch(BASE+'/requests/('+ID+')/(respond|cancel)',p)
+    if match:return match[2],api.Respond if match[2]=='respond' else api.Cancel,200,UUID(match[1])
+    return None
+
+class UnlinkBoundary(AccountInviteBoundary):
+    def deliver_current(self,actor,digest,cid,result,status,send,abort):
+        started=False
+        try:
+            with self.factory() as db:
+                with mysql_current_read_scope(db,actor,requested_couple_id=cid,allow_paused=True) as current:
+                    if not credential(db,actor,digest):return 401
+                    row=db.get(CoupleUnlinkRequest,result.request_id)
+                    if row is None or row.couple_id!=cid or actor not in (row.requester_user_id,row.responder_user_id) or row.status!=result.status:return 404
+                    if result.status=='pending' and (row.requester_user_id!=actor or row.expires_at<=now()):return 404
+                    if result.status=='pending':result=result.model_copy(update={'expires_at':row.expires_at})
+                    started=True;self._send(result,status,send,abort,headers=relation_headers(current))
+        except (G01RelationshipUnavailable,G01MembershipConflict):
+            if started:raise
+            return 404
+    def deliver_terminal(self,actor,digest,result,send,abort):
+        # The terminal dispatcher already verified the receipt's historical
+        # ledger, operation and ownership (or created it atomically).
+        # Hold the authoritative user row against F02 rebind through send.
+        with self.factory() as db,db.begin():
+            user=db.scalar(select(User).where(User.user_id==actor).with_for_update(read=True))
+            if user is None or not credential(db,actor,digest):return 401
+            try:_eligible(db,actor)
+            except ValueError:return 404
+            if user.is_couple_linked is not False:return 404
+            self._send(result,200,send,abort,headers={'Cache-Control':'no-store','X-CJ-Relationship-Status':'unbound'})
+    def _unlink(self,route,digest,token,key,payload,send,abort,expected=()):
+        with self.factory() as db:
+            if db.get_bind().dialect.name!='mysql':return 503
+            actor=db.scalar(select(AuthSession.user_id).where(AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()))
+        if not expected_actor_matches(actor,expected):return 401
+        if abort.is_set():return 503
+        mode,model,status,rid=route
+        terminal=mode=='exit' or (mode=='respond' and payload.action=='accept')
+        captured=[]
+        def capture(db,who):
+            if who!=actor or captured:raise RuntimeError('unexpected unlink scope')
+            if abort.is_set():raise HTTPException(503,'Unavailable')
+            captured.append(api.current_couple_for_unlink_write(db,actor).couple_id)
+        marker=api.unlink_response_capture.set(capture)
+        try:
+            with self.factory() as db:
+                args=dict(payload=payload,key=key,actor=actor,token=token,db=db)
+                if rid is not None:args['request_id']=rid
+                result={'create':api.create,'respond':api.respond,'cancel':api.cancel,'exit':api.exit_safety}[mode](**args)
+        except HTTPException as exc:return exc.status_code if exc.status_code in (400,401,403,404,409,422,502,503) else 503
+        finally:api.unlink_response_capture.reset(marker)
+        if terminal:
+            if not isinstance(result,api.G01ActionResult) or captured:raise RuntimeError('unexpected terminal receipt')
+            return self.deliver_terminal(actor,digest,result,send,abort)
+        if len(captured)!=1:raise RuntimeError('missing unlink response authorization')
+        return self.deliver_current(actor,digest,captured[0],result,status,send,abort)
+    async def __call__(self,scope,receive,send):
+        async def deny(status):
+            await JSONResponse({'detail':'Unavailable'},status_code=status,headers={'Cache-Control':'no-store',**({'WWW-Authenticate':'Bearer'} if status==401 else {})})(scope,receive,send)
+        route=unlink_route(scope)
+        if route is None:return await deny(404)
+        digest=digest_bearer(scope)
+        if digest is None:return await deny(401)
+        token=next(v[7:].decode('ascii') for k,v in scope.get('headers',[]) if k.lower()==b'authorization')
+        keys=[v for k,v in scope.get('headers',[]) if k.lower()==b'idempotency-key']
+        if len(keys)!=1 or re.fullmatch(rb'[A-Za-z0-9_-]{16,128}',keys[0]) is None:return await deny(400)
+        key=keys[0].decode('ascii')
+        if scope.get('query_string',b''):return await deny(422)
+        raw=bytearray();types=[v for k,v in scope.get('headers',[]) if k.lower()==b'content-type']
+        if len(types)!=1 or types[0].split(b';',1)[0].strip().lower()!=b'application/json':return await deny(415)
+        while True:
+            msg=await receive()
+            if msg.get('type')=='http.disconnect':return
+            if msg.get('type')!='http.request':return await deny(400)
+            raw.extend(msg.get('body',b''))
+            if len(raw)>65536:return await deny(413)
+            if not msg.get('more_body'):break
+        try:payload=parse_payload(bytes(raw),route[1])
+        except (ValueError,UnicodeError,RecursionError,ValidationError):return await deny(422)
+        abort=asyncio.Event()
+        async def worker():return await to_thread.run_sync(self._unlink,route,digest,token,key,payload,send,abort,expected_user_header(scope),abandon_on_cancel=False)
+        task=asyncio.create_task(worker())
+        try:denial=await asyncio.shield(task)
+        except asyncio.CancelledError:
+            abort.set()
+            while not task.done():
+                try:await asyncio.shield(task)
+                except asyncio.CancelledError:continue
+                except BaseException:break
+            if task.done():
+                try:task.result()
+                except BaseException:pass
+            raise
+        if denial is not None:await deny(denial)
+
+
+================================================================================
+FILE: deployment/nginx.conf
+SHA256: f17dae99ba7b69eca49a98a0a229cb0ffc8708efb6f4ce9700ab2a3578592d40
+TYPE: NEW_FILE
+
+DIFF:
+--- main/deployment/nginx.conf
++++ B5/deployment/nginx.conf
+@@ -0,0 +1,54 @@
++# CoupleJudge candidate: internal HTTP hop only, behind trusted TLS termination.
++# Do not publish backend port or this HTTP listener to the public Internet.
++worker_processes 1;
++error_log stderr crit;
++pid /tmp/cj-nginx.pid;
++events { worker_connections 256; }
++http {
++    access_log off;
++    server_tokens off;
++    gzip off;
++    client_body_temp_path /tmp/cj-client;
++    proxy_temp_path /tmp/cj-proxy;
++    fastcgi_temp_path /tmp/cj-fastcgi;
++    uwsgi_temp_path /tmp/cj-uwsgi;
++    scgi_temp_path /tmp/cj-scgi;
++    server {
++        listen 8080;
++        server_name _;
++        client_max_body_size 64k;
++        # Strip conflicting upstream cache policy; enforce even on local errors.
++        add_header Cache-Control "private, no-store, max-age=0" always;
++        add_header Pragma "no-cache" always;
++        add_header Expires "0" always;
++        add_header Surrogate-Control "no-store" always;
++        add_header X-Accel-Buffering "no" always;
++        location / {
++            proxy_pass http://couplejudge-backend:8000;
++            proxy_http_version 1.1;
++            proxy_set_header Connection "";
++            proxy_set_header Host $host;
++            proxy_set_header X-Forwarded-For "";
++            proxy_set_header X-Forwarded-Host "";
++            proxy_set_header X-Forwarded-Proto "";
++            proxy_set_header Forwarded "";
++            proxy_set_header X-Real-IP "";
++            proxy_cache off;
++            proxy_store off;
++            proxy_buffering off;
++            proxy_request_buffering off;
++            proxy_max_temp_file_size 0;
++            proxy_ignore_headers X-Accel-Buffering X-Accel-Redirect;
++            proxy_hide_header Cache-Control;
++            proxy_hide_header Pragma;
++            proxy_hide_header Expires;
++            proxy_hide_header Surrogate-Control;
++            proxy_hide_header X-Accel-Buffering;
++            proxy_intercept_errors off;
++            proxy_next_upstream off;
++            proxy_connect_timeout 3s;
++            proxy_read_timeout 20s;
++            proxy_send_timeout 20s;
++        }
++    }
++}
+
+FULL CANDIDATE SOURCE:
+# CoupleJudge candidate: internal HTTP hop only, behind trusted TLS termination.
+# Do not publish backend port or this HTTP listener to the public Internet.
+worker_processes 1;
+error_log stderr crit;
+pid /tmp/cj-nginx.pid;
+events { worker_connections 256; }
+http {
+    access_log off;
+    server_tokens off;
+    gzip off;
+    client_body_temp_path /tmp/cj-client;
+    proxy_temp_path /tmp/cj-proxy;
+    fastcgi_temp_path /tmp/cj-fastcgi;
+    uwsgi_temp_path /tmp/cj-uwsgi;
+    scgi_temp_path /tmp/cj-scgi;
+    server {
+        listen 8080;
+        server_name _;
+        client_max_body_size 64k;
+        # Strip conflicting upstream cache policy; enforce even on local errors.
+        add_header Cache-Control "private, no-store, max-age=0" always;
+        add_header Pragma "no-cache" always;
+        add_header Expires "0" always;
+        add_header Surrogate-Control "no-store" always;
+        add_header X-Accel-Buffering "no" always;
+        location / {
+            proxy_pass http://couplejudge-backend:8000;
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For "";
+            proxy_set_header X-Forwarded-Host "";
+            proxy_set_header X-Forwarded-Proto "";
+            proxy_set_header Forwarded "";
+            proxy_set_header X-Real-IP "";
+            proxy_cache off;
+            proxy_store off;
+            proxy_buffering off;
+            proxy_request_buffering off;
+            proxy_max_temp_file_size 0;
+            proxy_ignore_headers X-Accel-Buffering X-Accel-Redirect;
+            proxy_hide_header Cache-Control;
+            proxy_hide_header Pragma;
+            proxy_hide_header Expires;
+            proxy_hide_header Surrogate-Control;
+            proxy_hide_header X-Accel-Buffering;
+            proxy_intercept_errors off;
+            proxy_next_upstream off;
+            proxy_connect_timeout 3s;
+            proxy_read_timeout 20s;
+            proxy_send_timeout 20s;
+        }
+    }
+}
+
+
+================================================================================
+FILE: frontend/src/pages/profile/index.tsx
+SHA256: 59e9e22c7c3b14e46794fcd894c01ef59a36e180f84db39c88d26a614ebfdf87
+TYPE: MODIFIED
+
+DIFF:
+--- main/frontend/src/pages/profile/index.tsx
++++ B5/frontend/src/pages/profile/index.tsx
+@@ -153,6 +153,8 @@
+       cancelText: '取消'
+     }))
+     if (!confirmation.confirm || logoutLock.current) return
++    const confirmedSession = getAuthSession()
++    if (!confirmedSession || confirmedSession.userId !== session.userId || confirmedSession.accessToken !== session.accessToken) throw new Error('登录状态已变化，请重新操作')
+ 
+     logoutLock.current = true
+     setLoggingOut(true)
+@@ -163,7 +165,7 @@
+       const response = await guard.run(() => Taro.request({
+         url: `${API_BASE_URL}/api/v1/auth/logout`,
+         method: 'POST',
+-        header: { Authorization: `Bearer ${session.accessToken}` }
++        header: { Authorization: `Bearer ${session.accessToken}`, 'X-CJ-Expected-User-Id': session.userId }
+       }))
+ 
+       // 204：服务端已撤销该会话；401：原令牌已不可用。
+@@ -173,7 +175,7 @@
+ 
+       // 防止清掉并发操作中新生成的其他会话。
+       const current = getAuthSession()
+-      if (current && current.accessToken === session.accessToken) {
++      if (current && current.userId === session.userId && current.accessToken === session.accessToken) {
+         clearAuthSession()
+       }
+ 
+
+FULL CANDIDATE SOURCE:
+import { UnlinkPanel } from '../../components/unlink-panel'
+import { ApiError } from '../../services/api-client'
+import { privacyPage, PrivacyPageProps } from '../../components/privacy-page'
+import { useRef, useState, useEffect } from 'react'
+import Taro from '@tarojs/taro'
+import { View, Text, Button, Image } from '@tarojs/components'
+
+import { getMyCouple } from '../../services/couple-api'
+import { getAuthSession, clearAuthSession } from '../../services/auth-session'
+import { loginWithWechat } from '../../services/wechat-login'
+import { API_BASE_URL } from '../../services/api-config'
+import logo from '../../assets/couplejudge-logo.png'
+
+type CoupleStatus = 'loading' | 'linked' | 'paused' | 'unlinked' | 'error' | 'signed_out'
+
+const pageStyle = {
+  minHeight: '100vh',
+  backgroundColor: '#f7f8fc',
+  padding: '28px 20px 96px',
+  boxSizing: 'border-box' as const
+}
+
+const cardStyle = {
+  backgroundColor: '#ffffff',
+  borderRadius: '18px',
+  padding: '20px 18px',
+  marginBottom: '16px'
+}
+
+const mutedStyle = {
+  display: 'block' as const,
+  color: '#77849d',
+  fontSize: '13px',
+  lineHeight: '22px'
+}
+
+const sectionTitleStyle = {
+  display: 'block' as const,
+  color: '#34415e',
+  fontSize: '17px',
+  fontWeight: 'bold' as const,
+  marginBottom: '12px'
+}
+
+const secondaryButtonStyle = {
+  backgroundColor: '#edf0fa',
+  color: '#536ca6',
+  borderRadius: '12px',
+  marginTop: '12px',
+  fontSize: '14px'
+}
+
+function Profile({ guard }: PrivacyPageProps) {
+  const [status, setStatus] = useState<CoupleStatus>('loading')
+  const [userId, setUserId] = useState('')
+  const [coupleId, setCoupleId] = useState('')
+  const [errorText, setErrorText] = useState('')
+  const [loggingOut, setLoggingOut] = useState(false)
+
+  const requestVersion = useRef(0)
+  const logoutLock = useRef(false)
+
+  // 读取现有微信会话及服务端情侣关系，不在前端猜测绑定状态。
+  const refresh = async () => {
+    try {
+    if (!guard.current()) return
+
+    if (logoutLock.current) return
+    const version = ++requestVersion.current
+    setStatus('loading')
+    setErrorText('')
+    setCoupleId('')
+
+    try {
+      // 统一 API 客户端会在需要时通过微信登录恢复本应用的会话。
+      if (!getAuthSession()) { setStatus('signed_out'); return }
+      const couple = await guard.run(() => getMyCouple())
+      if (version !== requestVersion.current) return
+
+      setUserId(getAuthSession()?.userId || '')
+      if (couple.status === 'active') {
+        setCoupleId(couple.couple_id)
+        setStatus('linked')
+      } else {
+        setStatus('error')
+        setErrorText('情侣关系状态异常，请稍后刷新')
+      }
+    } catch (error) {
+      if (!guard.current()) return
+
+      if (version !== requestVersion.current) return
+      const message = error instanceof Error ? error.message : '读取账户状态失败'
+      setUserId(getAuthSession()?.userId || '')
+
+      // 尚未绑定是正常业务状态，不是网络故障。
+      if (error instanceof ApiError && error.statusCode === 409) {
+        setStatus('paused')
+      } else if (error instanceof ApiError && error.statusCode === 404) {
+        setStatus('unlinked')
+      } else {
+        setErrorText(message)
+        setStatus('error')
+      }
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
+    }
+  }
+
+  useEffect(() => {
+    void refresh()
+  }, [])
+
+  const openCoupleLink = () => {
+    void guard.fire(() => Taro.navigateTo({ url: '/pages/couple-link/index' }))
+  }
+
+  const openLoveBank = () => {
+    void guard.fire(() => Taro.switchTab({ url: '/pages/love-bank/index' }))
+  }
+
+  const openDecisions = () => {
+    void guard.fire(() => Taro.switchTab({ url: '/pages/decisions/index' }))
+  }
+
+  // 退出的是 CoupleJudge 服务器会话，不会退出手机微信账号。
+  // 不调用 authenticatedRequest：它会在无会话 / 401 时自动重新登录。
+  const logout = async () => {
+    try {
+    if (!guard.current()) return
+
+    if (logoutLock.current) return
+
+    const session = getAuthSession()
+    if (!session) {
+      setUserId('')
+      setCoupleId('')
+      setStatus('signed_out')
+      await guard.run(() => Taro.showModal({
+        title: '当前没有有效会话',
+        content: '本地登录状态已经失效。请在我的页面主动重新登录。',
+        showCancel: false
+      }))
+      return
+    }
+
+    const confirmation = await guard.run(() => Taro.showModal({
+      title: '退出当前登录？',
+      content: '这会使当前 CoupleJudge 登录会话失效，不会解绑伴侣或删除记录，也不会退出微信。再次使用时请主动重新登录。',
+      confirmText: '退出登录',
+      cancelText: '取消'
+    }))
+    if (!confirmation.confirm || logoutLock.current) return
+    const confirmedSession = getAuthSession()
+    if (!confirmedSession || confirmedSession.userId !== session.userId || confirmedSession.accessToken !== session.accessToken) throw new Error('登录状态已变化，请重新操作')
+
+    logoutLock.current = true
+    setLoggingOut(true)
+    ++requestVersion.current // 避免旧的读取请求覆盖退出后的页面状态。
+    let shouldRefresh = false
+
+    try {
+      const response = await guard.run(() => Taro.request({
+        url: `${API_BASE_URL}/api/v1/auth/logout`,
+        method: 'POST',
+        header: { Authorization: `Bearer ${session.accessToken}`, 'X-CJ-Expected-User-Id': session.userId }
+      }))
+
+      // 204：服务端已撤销该会话；401：原令牌已不可用。
+      if (response.statusCode !== 204 && response.statusCode !== 401) {
+        throw new Error(`退出未成功（HTTP ${response.statusCode}）`)
+      }
+
+      // 防止清掉并发操作中新生成的其他会话。
+      const current = getAuthSession()
+      if (current && current.userId === session.userId && current.accessToken === session.accessToken) {
+        clearAuthSession()
+      }
+
+      setUserId('')
+      setCoupleId('')
+      setStatus('signed_out')
+      setErrorText('')
+
+      await guard.run(() => Taro.showModal({
+        title: response.statusCode === 204 ? '已退出当前会话' : '原登录已失效',
+        content: '不会删除情侣关系或历史决策。请在我的页面主动重新登录。',
+        showCancel: false
+      }))
+    } catch (error) {
+      if (!guard.current()) return
+
+      const message = error instanceof Error ? error.message : '网络异常'
+      // 服务器撤销结果不明时不假装“退出成功”，保留本地状态以便核对。
+      await guard.run(() => Taro.showModal({
+        title: '退出状态尚未确认',
+        content: `${message}。请检查网络后再试。`,
+        showCancel: false
+      }))
+      shouldRefresh = true
+    } finally {
+      logoutLock.current = false
+      setLoggingOut(false)
+      if (shouldRefresh) {
+        void refresh()
+      }
+    }
+  
+    } catch {
+      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+      return
+    }
+  }
+
+  return (
+    <View style={pageStyle}>
+      <Text style={{ ...mutedStyle, letterSpacing: '2px', color: '#8da0c0', fontSize: '11px', marginBottom: '8px' }}>
+        OUR SPACE
+      </Text>
+      <Text style={{ display: 'block', fontSize: '25px', fontWeight: 'bold', color: '#34415e', marginBottom: '8px' }}>
+        我的 ♡
+      </Text>
+      <Text style={{ ...mutedStyle, marginBottom: '22px' }}>
+        一起做决定，也保留各自的表达与选择。
+      </Text>
+
+      <View style={{ ...cardStyle, backgroundColor: '#f0e9fb' }}>
+        <View style={{ display: 'flex', alignItems: 'center', flexDirection: 'row' }}>
+          <Image
+            src={logo}
+            mode='aspectFill'
+            style={{ width: '56px', height: '56px', borderRadius: '16px', marginRight: '14px' }}
+          />
+          <View style={{ flex: 1 }}>
+            <Text style={{ ...sectionTitleStyle, marginBottom: '4px' }}>更连接用户</Text>
+            <Text style={mutedStyle}>
+              {status === 'loading' ? '正在检查账户状态…' :
+                status === 'signed_out' ? '当前会话已退出' :
+                  userId ? '当前微信账号已建立应用会话' : '登录状态暂时不可用'}
+            </Text>
+            {userId ? (
+              <Text style={{ ...mutedStyle, fontSize: '11px', marginTop: '4px' }}>
+                账户编号：{userId.slice(0, 8)}…
+              </Text>
+            ) : null}
+          </View>
+        </View>
+      </View>
+
+      <View style={cardStyle}>
+        <Text style={sectionTitleStyle}>♡ 情侣关系</Text>
+
+        {status === 'loading' ? (
+          <Text style={mutedStyle}>正在读取服务器上的绑定状态…</Text>
+        ) : status === 'linked' ? (
+          <>
+            <Text style={{ display: 'block', color: '#398b72', fontSize: '15px', fontWeight: 'bold', marginBottom: '6px' }}>
+              已连接另一半
+            </Text>
+            <Text style={mutedStyle}>你们的关系已在服务端确认，可以查看共同决策与爱情银行。</Text>
+            {coupleId ? (
+              <Text style={{ ...mutedStyle, fontSize: '11px', marginTop: '6px' }}>
+                关系编号：{coupleId.slice(0, 8)}…
+              </Text>
+            ) : null}
+            <Button style={secondaryButtonStyle} onClick={openLoveBank}>查看爱情银行</Button>
+          </>
+        ) : status === 'paused' ? (
+          <Text style={mutedStyle}>当前关系已暂停，普通共同数据不可访问，但仍可处理解绑或安全退出。</Text>
+        ) : status === 'unlinked' ? (
+          <>
+            <Text style={mutedStyle}>目前尚未绑定伴侣，可以通过邀请码建立连接。</Text>
+            <Button style={secondaryButtonStyle} onClick={openCoupleLink}>去连接另一半</Button>
+          </>
+        ) : status === 'signed_out' ? (
+          <>
+            <Text style={mutedStyle}>本应用会话已退出；需要时可重新登录。</Text>
+            <Button style={secondaryButtonStyle} onClick={() => guard.fire(async () => { try { await loginWithWechat() } catch { guard.fire(() => Taro.showToast({title:'登录失败，请重试',icon:'none'})) } })}>重新登录并查看</Button>
+          </>
+        ) : (
+          <>
+            <Text style={{ ...mutedStyle, color: '#a45373' }}>
+              查询失败：{errorText || '请稍后重试'}
+            </Text>
+            <Button style={secondaryButtonStyle} onClick={() => void refresh()}>重新检查</Button>
+          </>
+        )}
+        {(status === 'linked' || status === 'paused') && <UnlinkPanel guard={guard} />}
+      </View>
+
+      <View style={cardStyle}>
+        <Text style={sectionTitleStyle}>常用功能</Text>
+        <Button style={secondaryButtonStyle} onClick={openDecisions}>我的共同决策</Button>
+        <Button style={secondaryButtonStyle} onClick={openLoveBank}>爱情银行与记录</Button>
+      </View>
+
+      <View style={cardStyle}>
+        <Text style={sectionTitleStyle}>隐私与数据说明</Text>
+        <Text style={mutedStyle}>
+          双方方案与理由属于私人决策记录；只有双方共同认可后，符合条件的选择才会计入爱情银行。
+        </Text>
+        <Text style={{ ...mutedStyle, marginTop: '10px' }}>
+          个人反馈应仅对本人可见。自助解绑可在情侣关系中操作。账户删除与数据导出仍待开发和验收。
+        </Text>
+      </View>
+
+      <View style={cardStyle}>
+        <Text style={sectionTitleStyle}>关于更连接</Text>
+        <Text style={mutedStyle}>
+          更连接 · CoupleJudge（开发测试版）
+        </Text>
+        <Text style={{ ...mutedStyle, marginTop: '8px' }}>
+          每一次选择，都让我们更靠近。应用提供讨论辅助建议，而不是替任何一方判断输赢。
+        </Text>
+      </View>
+
+      <View style={cardStyle}>
+        <Text style={sectionTitleStyle}>账户操作</Text>
+        <Text style={mutedStyle}>
+          退出只撤销当前应用会话，不会解除情侣关系，也不会删除已有记录。
+        </Text>
+        <Button
+          loading={loggingOut}
+          disabled={loggingOut || status === 'loading' || status === 'signed_out'}
+          onClick={() => void logout()}
+          style={{ backgroundColor: '#fff0f4', color: '#a45373', borderRadius: '12px', marginTop: '14px', fontSize: '14px' }}
+        >
+          {loggingOut ? '正在退出…' : '退出当前登录'}
+        </Button>
+      </View>
+
+      <Text style={{ ...mutedStyle, textAlign: 'center', color: '#a3aaba', marginTop: '14px' }}>
+        更连接 · 让理解比输赢更重要
+      </Text>
+    </View>
+  )
+}
+
+export default privacyPage(Profile)
+
+
+================================================================================
+FILE: frontend/src/services/api-client.ts
+SHA256: 701e3af5d04267b40df49e4a2c8b89f0e6791366cf11745219d31a5e8c3180f2
+TYPE: MODIFIED
+
+DIFF:
+--- main/frontend/src/services/api-client.ts
++++ B5/frontend/src/services/api-client.ts
+@@ -33,7 +33,9 @@
+ async function send<T>(path: string, method: ApiMethod, session: AuthSession, data?: ApiData, options?: Options): Promise<Wire<T>> {
+   const key = options?.idempotencyKey
+   if (key !== undefined && !/^[A-Za-z0-9_-]{16,128}$/.test(key)) throw new Error('操作编号无效')
+-  const header: Record<string,string> = {'content-type':'application/json', Authorization:`Bearer ${session.accessToken}`}
++  if (!currentSession(session)) throw stale()
++  const header: Record<string,string> = {'content-type':'application/json', Authorization:`Bearer ${session.accessToken}`, 'X-CJ-Expected-User-Id':session.userId}
++  if (path === ME && method === 'GET') header['X-CJ-Relationship-Probe'] = '1'
+   if (key !== undefined) header['Idempotency-Key'] = key
+   try {
+     const response = await Taro.request<T>({url:`${API_BASE_URL}${path}`, method, header, ...(data !== undefined ? {data} : {})})
+@@ -76,14 +78,17 @@
+       requireCurrent(session, initial)
+       let relation: Relation | null = null
+       let me: unknown = null
+-      if (r.statusCode === 404 && noRelationMetadata(r.header)) {
++      if (r.statusCode === 204) {
++        if (!unboundHeader(r.header)) throw stale()
++      } else if (r.statusCode === 404 && noRelationMetadata(r.header)) {
+         const pending = await send<unknown>(UNLINK+'/requests/pending','GET',session)
+         requireCurrent(session,initial)
+-        if (!(pending.statusCode === 404 && noRelationMetadata(pending.header))) {
+-          check(pending,session)
+-          relation = readRelation(pending.header)
+-          if (relation.status !== 'paused') throw stale()
+-        }
++        // Two generic denials do not prove absence. B5 requires the explicit
++        // authenticated unbound receipt; legacy server failure stays closed.
++        if (pending.statusCode === 404) throw stale()
++        check(pending,session)
++        relation = readRelation(pending.header)
++        if (relation.status !== 'paused') throw stale()
+       } else {
+         me = check(r,session)
+         relation = readRelation(r.header)
+
+FULL CANDIDATE SOURCE:
+import Taro from '@tarojs/taro'
+import { getAuthSession, clearAuthSession, automaticLoginAllowed, authGeneration, AuthSession } from './auth-session'
+import { loginWithWechat } from './wechat-login'
+import { API_BASE_URL } from './api-config'
+import { relationshipPrivacy as privacy, readRelation, Headers, PrivacyTicket, Relation } from './relationship-privacy'
+
+type ApiMethod = 'GET' | 'POST' | 'PATCH'
+type ApiData = Record<string, unknown>
+type Wire<T> = { statusCode: number; data: T; header: Headers }
+type Options = { idempotencyKey?: string; assertBeforeSend?: () => void }
+const ME = '/api/v1/couples/me'
+const INVITES = '/api/v1/couples/invites'
+const UNLINK = '/api/v1/couples/unlink'
+export class ApiError extends Error {
+  constructor(public readonly statusCode: number, message: string) { super(message); this.name = 'ApiError' }
+}
+const stale = () => new Error('关系或登录状态已变化，请刷新后重试')
+function currentSession(session: AuthSession): boolean {
+  const now = getAuthSession()
+  return !!now && now.userId === session.userId && now.accessToken === session.accessToken
+}
+function requireCurrent(session: AuthSession, ticket: PrivacyTicket): void {
+  if (!currentSession(session) || !privacy.current(ticket)) throw stale()
+}
+async function sessionForRequest(method: ApiMethod): Promise<AuthSession> {
+  let session = getAuthSession()
+  if (!session && method === 'GET' && automaticLoginAllowed()) {
+    await loginWithWechat(); session = getAuthSession()
+  }
+  if (!session) throw new Error('请先登录')
+  return session
+}
+async function send<T>(path: string, method: ApiMethod, session: AuthSession, data?: ApiData, options?: Options): Promise<Wire<T>> {
+  const key = options?.idempotencyKey
+  if (key !== undefined && !/^[A-Za-z0-9_-]{16,128}$/.test(key)) throw new Error('操作编号无效')
+  if (!currentSession(session)) throw stale()
+  const header: Record<string,string> = {'content-type':'application/json', Authorization:`Bearer ${session.accessToken}`, 'X-CJ-Expected-User-Id':session.userId}
+  if (path === ME && method === 'GET') header['X-CJ-Relationship-Probe'] = '1'
+  if (key !== undefined) header['Idempotency-Key'] = key
+  try {
+    const response = await Taro.request<T>({url:`${API_BASE_URL}${path}`, method, header, ...(data !== undefined ? {data} : {})})
+    return {statusCode:response.statusCode, data:response.data, header:response.header || {}}
+  } catch { throw new Error('无法连接服务器，请检查网络；写入结果可能尚未确认') }
+}
+function check<T>(response: Wire<T>, session: AuthSession): T {
+  if (response.statusCode === 401) {
+    if (currentSession(session)) clearAuthSession(false)
+    throw new ApiError(401,'登录已失效，请重新进入页面')
+  }
+  if (response.statusCode < 200 || response.statusCode >= 300) {
+    // Never surface raw private/error payloads from an obsolete relationship.
+    throw new ApiError(response.statusCode, `请求失败（${response.statusCode}）`)
+  }
+  return response.data
+}
+function noRelationMetadata(headers: Headers): boolean {
+  return !Object.keys(headers).some(k => k.toLowerCase().startsWith('x-cj-'))
+}
+function unboundHeader(headers: Headers): boolean {
+  const keys = Object.keys(headers).filter(k => k.toLowerCase().startsWith('x-cj-'))
+  return keys.length === 1 && keys[0].toLowerCase() === 'x-cj-relationship-status' && headers[keys[0]] === 'unbound'
+}
+function verifyMe(data: unknown, relation: Relation): void {
+  const row = data as {couple_id?: unknown; status?: unknown} | null
+  if (!row || row.couple_id !== relation.coupleId || row.status !== relation.status) throw new Error('情侣关系响应不一致')
+}
+// /me intentionally denies paused relationships. Only pending-unlink is allowed there.
+type ProbeResult = { me: unknown; relation: Relation | null; ticket: PrivacyTicket }
+let inFlight: {ticket: PrivacyTicket; promise: Promise<ProbeResult>} | null = null
+async function probe(session: AuthSession): Promise<ProbeResult> {
+  if (!currentSession(session)) throw stale()
+  const initial = privacy.ticket()
+  if (inFlight && privacy.current(inFlight.ticket)) return inFlight.promise
+  const marker = privacy.beginProbe()
+  const promise = (async (): Promise<ProbeResult> => {
+    try {
+      const r = await send<unknown>(ME,'GET',session)
+      requireCurrent(session, initial)
+      let relation: Relation | null = null
+      let me: unknown = null
+      if (r.statusCode === 204) {
+        if (!unboundHeader(r.header)) throw stale()
+      } else if (r.statusCode === 404 && noRelationMetadata(r.header)) {
+        const pending = await send<unknown>(UNLINK+'/requests/pending','GET',session)
+        requireCurrent(session,initial)
+        // Two generic denials do not prove absence. B5 requires the explicit
+        // authenticated unbound receipt; legacy server failure stays closed.
+        if (pending.statusCode === 404) throw stale()
+        check(pending,session)
+        relation = readRelation(pending.header)
+        if (relation.status !== 'paused') throw stale()
+      } else {
+        me = check(r,session)
+        relation = readRelation(r.header)
+        verifyMe(me,relation)
+      }
+      if (!privacy.observe(marker,relation)) throw stale()
+      return {me,relation,ticket:privacy.ticket()}
+    } catch (e) {
+      // A failed probe is not proof of unbinding; stop access until a fresh probe succeeds.
+      if (currentSession(session) && privacy.current(initial)) privacy.invalidate()
+      throw e
+    }
+  })()
+  const entry = {ticket: initial, promise}
+  inFlight = entry
+  try { return await promise } finally { if (inFlight === entry) inFlight = null }
+}
+function verifyProbe(session: AuthSession, result: ProbeResult): PrivacyTicket {
+  const ticket = result.ticket
+  if (!currentSession(session) || !privacy.current(ticket) || (result.relation ? !privacy.accept(ticket,result.relation) : ticket.relation !== null)) throw stale()
+  return ticket
+}
+export async function refreshRelationship(): Promise<void> {
+  const session = getAuthSession()
+  if (!session) { privacy.setSession(''); return }
+  verifyProbe(session,await probe(session))
+}
+export async function authenticatedRequest<T>(path: string, method: ApiMethod, data?: ApiData, options?: Options): Promise<T> {
+  // Capture an existing identity before the first asynchronous boundary.
+  const existing = getAuthSession()
+  const entry = privacy.ticket()
+  const session = await sessionForRequest(method)
+  if (!currentSession(session) || (existing && !privacy.current(entry))) throw stale()
+  if (path === ME && method === 'GET') {
+    const observed = await probe(session); verifyProbe(session,observed)
+    if (!observed.relation) throw new ApiError(404,'没有已绑定的情侣关系')
+    if (observed.relation.status === 'paused') throw new ApiError(409,'情侣关系已暂停，请处理解绑申请')
+    return observed.me as T
+  }
+  const invite = method === 'POST' && [INVITES,INVITES+'/accept',INVITES+'/revoke'].includes(path)
+  const unlink = path.startsWith(UNLINK+'/') && method === 'POST'
+  const terminal = unlink && (path === UNLINK+'/safety-exit' || (path.endsWith('/respond') && data?.action === 'accept'))
+  const privateRoute = path === '/api/v1/decisions' || path.startsWith('/api/v1/decisions/') || path.startsWith('/api/v1/decisions?') || /^\/api\/v1\/couples\/[0-9a-f-]{36}\/love-bank(?:[/?]|$)/.test(path) || path.startsWith(UNLINK+'/')
+  if (!invite && !privateRoute) throw new Error('未支持的业务接口')
+  if (unlink && !options?.idempotencyKey) throw new Error('解绑操作需要幂等编号')
+  const prior = privacy.ticket()
+  const gen = authGeneration()
+  const observed = await probe(session)
+  const ticket = verifyProbe(session,observed)
+  if (gen !== authGeneration()) throw stale()
+  const available = !!ticket.relation
+  // Do not execute a write from a page that belonged to a different relationship.
+  // Bootstrap reads may establish an initially unknown relationship.
+  if (prior.relation && !privacy.current(prior)) throw stale()
+  if (!invite && !terminal && !available) throw new ApiError(404,'没有已绑定的情侣关系')
+  if (invite && available) throw new Error('已有情侣关系，请先刷新状态')
+  if (!invite && method !== 'GET' && !terminal && !prior.relation) throw stale()
+  if (ticket.relation?.status === 'paused' && !path.startsWith(UNLINK+'/')) throw new ApiError(409,'情侣关系已暂停')
+  if (data?.couple_id !== undefined && data.couple_id !== ticket.relation?.coupleId) throw stale()
+  options?.assertBeforeSend?.()
+  const r = await send<T>(path,method,session,data,options)
+  requireCurrent(session,ticket)
+  if (r.statusCode === 404 && privateRoute) {
+    // A missing resource and an unavailable relationship use the same status.
+    try { await probe(session) } catch { /* probe invalidates on uncertainty */ }
+    requireCurrent(session,ticket)
+  }
+  const result = check(r,session)
+  try {
+    if (terminal) {
+      if (!unboundHeader(r.header) || !privacy.terminal(ticket)) throw stale()
+      // Confirm current state after the receipt; never return old success after known rebind.
+      const after = privacy.ticket()
+      const observed = await probe(session)
+      verifyProbe(session,observed)
+      if (observed.relation !== null || !privacy.current(after)) throw stale()
+      return result
+    }
+    if (invite && path === INVITES+'/accept') {
+      const relation = readRelation(r.header); verifyMe(result,relation)
+      privacy.invalidate()
+      const observed = await probe(session); verifyProbe(session,observed)
+      if (!privacy.accept(privacy.ticket(),relation) || !currentSession(session)) throw stale()
+      return result
+    }
+    if (invite) {
+      if (path === INVITES ? !unboundHeader(r.header) : (r.statusCode !== 204 || !noRelationMetadata(r.header))) throw stale()
+      const observed = await probe(session); verifyProbe(session,observed)
+      requireCurrent(session,ticket)
+      if (observed.relation !== null) throw stale()
+      return result
+    }
+    if (!privacy.accept(ticket,readRelation(r.header))) throw stale()
+    return result
+  } catch (e) {
+    if (currentSession(session) && privacy.current(ticket)) privacy.invalidate()
+    throw e
+  }
+}
+

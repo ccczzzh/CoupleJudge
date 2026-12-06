@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "build_fingerprint": "0868263fdb577cd8151009676ce85cf0cddad10817d9c8b4e98c017fac55a609",
+  "server_credentials_configured": true,
+  "real_wechat_login_verified": false,
+  "tailnet_access_review_completed": false,
+  "business_routes_opened": false
+}

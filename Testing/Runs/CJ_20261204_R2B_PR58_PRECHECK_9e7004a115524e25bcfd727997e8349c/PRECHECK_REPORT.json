@@ -1,0 +1,120 @@
+{
+  "run_id": "CJ_20261204_R2B_PR58_PRECHECK_9e7004a115524e25bcfd727997e8349c",
+  "stage": "READY_FOR_OWNER_INVENTORY_REVIEW",
+  "exit": 0,
+  "failure": "",
+  "failure_line": 0,
+  "main": "9ed749cd5271e22b6891558b33aff3cbbd5b5773",
+  "ll": "3.78",
+  "registry": "1.88/674",
+  "helper_sha256": "989780645406cf4b736eb679c320c60e0dad44690ce587dd0e2b6dff82a55387",
+  "candidate_sha256": "ff8cad1673b9492ea019cbd82c24825178605c66516e17d567be8d716d2f5b04",
+  "saved_candidate": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_20261204_R2B_PR58_PRECHECK_9e7004a115524e25bcfd727997e8349c\\CJ_20261204_Source_Checkpoint_R2B_PR58.ps1",
+  "input_zip_sha256": "fa72b33eb5c130c7ca5d7fddd9df58b2ebdead01f5dc9913c68b162abb725026",
+  "git_sha256": "c470d205517c7a53ceca321df16a6e4549fcd52b576ab4d09536d36f26fda5a9",
+  "git_metadata": {
+    "file_version": "2.55.0.windows.4",
+    "product_version": "2.55.0.windows.4",
+    "numeric": "2.55.0.4"
+  },
+  "local_git": "SCOPED_INDEX_INVENTORY_READ",
+  "local_head": "cad354471c676a45a0fce31aabee8b3671e2a921",
+  "checks": {
+    "source_preserved": "MATCH",
+    "native_parser": "PASS",
+    "post_unblock": "MATCH",
+    "input_zip": "MATCH",
+    "git_identity": "MATCH",
+    "remote_main": "MATCH",
+    "checkpoint_branch": "ABSENT",
+    "inventory": "SAVED_LOCAL_REVIEW_REQUIRED"
+  },
+  "inventory_count": 11837,
+  "inventory_counts": {
+    "": 11837
+  },
+  "missing_scopes": [],
+  "tracked_missing_count": 0,
+  "inventory_sha256": "d0fa9cb8604960355c627678ac07dec838649ea2284ac512623e603a5ac2d3a5",
+  "git_calls": [
+    {
+      "tag": "version",
+      "exit": 0,
+      "stdout_sha256": "4ef6ceb41a4343f828f0be48542ea57e61159394cf90fd91eb97bf0eedd37afa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "tag": "url",
+      "exit": 0,
+      "stdout_sha256": "5c3ea652885eb37075431e7e342ba8eb5a4a5a4085e11d10d8ae14e33838e6b5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "tag": "main",
+      "exit": 0,
+      "stdout_sha256": "93f64ec26f2e4db099df76f8a1d52f0cb098ba2d27bd46061948cb0ff0492ef7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "tag": "checkpoint",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "tag": "local-top",
+      "exit": 0,
+      "stdout_sha256": "19f0cc914b403504c6a5a53aed413dddf872befb160ed3f4415d0b12ef8cf8ff",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "tag": "local-head",
+      "exit": 0,
+      "stdout_sha256": "e02aed7d96111b301b0aaf7297e4f55940fd5ec1d0650a19010c825de765d94f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "tag": "tracked",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "tag": "modified",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "tag": "staged",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "tag": "untracked",
+      "exit": 0,
+      "stdout_sha256": "b22e7d093e932029fd9601ddf13ef08b131d332347cb74199cfed62d44d1af8f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "tag": "deleted",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "invocation": "E-saved helper -ExpectedHelperSha256 <pinned SHA256>",
+  "push_attempted": false,
+  "r2b_executed": false,
+  "remote_restored": 0,
+  "release_gate": "V1_NO_GO",
+  "daily_closeout": "INCOMPLETE",
+  "limitations": [
+    "Point-in-time metadata and scoped local Git index only.",
+    "No historical file body inspection, no traversal through reparse points.",
+    "No upload, no R2B invocation, no exhaustive backup claim.",
+    "Private inventory and Git logs remain on E.",
+    "Inventory review required before checkpoint execution."
+  ]
+}

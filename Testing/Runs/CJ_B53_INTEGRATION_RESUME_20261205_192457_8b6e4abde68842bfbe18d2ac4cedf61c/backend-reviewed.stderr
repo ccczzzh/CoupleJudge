@@ -1,0 +1,20 @@
+test_empty_proposal_and_non_existing_case_rejected (test_decision_proposals.TestPartnerProposals.test_empty_proposal_and_non_existing_case_rejected) ... ok
+test_no_proposal_changes_after_recommendation_or_unlinked (test_decision_proposals.TestPartnerProposals.test_no_proposal_changes_after_recommendation_or_unlinked) ... ok
+test_outsider_rejected (test_decision_proposals.TestPartnerProposals.test_outsider_rejected) ... ok
+test_partner_a_updates_a_without_overwriting_b (test_decision_proposals.TestPartnerProposals.test_partner_a_updates_a_without_overwriting_b) ... ok
+test_partner_b_proposes_first_and_a_owns_only_a (test_decision_proposals.TestPartnerProposals.test_partner_b_proposes_first_and_a_owns_only_a) ... ok
+test_bad_ttl_and_unknown_user (test_couple_linking.TestCoupleLinking.test_bad_ttl_and_unknown_user) ... ok
+test_expired_code_cannot_link (test_couple_linking.TestCoupleLinking.test_expired_code_cannot_link) ... ok
+test_gender_rule_male_partner_a_even_when_invited (test_couple_linking.TestCoupleLinking.test_gender_rule_male_partner_a_even_when_invited) ... ok
+test_old_active_couple_blocks_even_if_user_flag_is_false (test_couple_linking.TestCoupleLinking.test_old_active_couple_blocks_even_if_user_flag_is_false) ... ok
+test_refuse_already_linked_inviter_or_invitee (test_couple_linking.TestCoupleLinking.test_refuse_already_linked_inviter_or_invitee) ... ok
+test_rotating_code_revokes_old_one (test_couple_linking.TestCoupleLinking.test_rotating_code_revokes_old_one) ... ok
+test_same_sex_or_unknown_inviter_is_partner_a (test_couple_linking.TestCoupleLinking.test_same_sex_or_unknown_inviter_is_partner_a) ... ok
+test_self_and_random_code_blocked (test_couple_linking.TestCoupleLinking.test_self_and_random_code_blocked) ... ok
+test_success_one_time_linking_and_hash_only (test_couple_linking.TestCoupleLinking.test_success_one_time_linking_and_hash_only) ... ok
+test_wrong_user_cannot_revoke_and_revoke_blocks (test_couple_linking.TestCoupleLinking.test_wrong_user_cannot_revoke_and_revoke_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.453s
+
+OK

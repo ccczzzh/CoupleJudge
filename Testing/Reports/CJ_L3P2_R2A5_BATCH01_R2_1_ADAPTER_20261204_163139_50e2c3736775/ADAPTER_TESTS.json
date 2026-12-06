@@ -1,0 +1,261 @@
+[
+  {
+    "id": "N01",
+    "purpose": "Exact full ID and exact registered name bind one role",
+    "expected": "R1_SOURCE_CONTAINER",
+    "actual": "R1_SOURCE_CONTAINER",
+    "passed": true
+  },
+  {
+    "id": "N02",
+    "purpose": "Cross-role identity pair must not bind",
+    "expected": "UNBOUND",
+    "actual": "UNBOUND",
+    "passed": true
+  },
+  {
+    "id": "N03",
+    "purpose": "Truncated ID must not bind",
+    "expected": "UNBOUND",
+    "actual": "UNBOUND",
+    "passed": true
+  },
+  {
+    "id": "N04",
+    "purpose": "Name-only match must not bind",
+    "expected": "UNBOUND",
+    "actual": "UNBOUND",
+    "passed": true
+  },
+  {
+    "id": "N05",
+    "purpose": "ID-only match must not bind",
+    "expected": "UNBOUND",
+    "actual": "UNBOUND",
+    "passed": true
+  },
+  {
+    "id": "N06",
+    "purpose": "Case-altered name must not bind",
+    "expected": "UNBOUND",
+    "actual": "UNBOUND",
+    "passed": true
+  },
+  {
+    "id": "N07",
+    "purpose": "Duplicate exact JSON key rejected",
+    "expected": "REJECTED",
+    "actual": "REJECTED",
+    "passed": true
+  },
+  {
+    "id": "N08",
+    "purpose": "Repeated BOM rejected",
+    "expected": "REJECTED",
+    "actual": "REJECTED",
+    "passed": true
+  },
+  {
+    "id": "N09",
+    "purpose": "Malformed UTF8 rejected",
+    "expected": "REJECTED",
+    "actual": "REJECTED",
+    "passed": true
+  },
+  {
+    "id": "N10",
+    "purpose": "Trailing comma rejected",
+    "expected": "REJECTED",
+    "actual": "REJECTED",
+    "passed": true
+  },
+  {
+    "id": "N11",
+    "purpose": "Lower-case alias is not the observed uppercase key",
+    "expected": false,
+    "actual": false,
+    "passed": true
+  },
+  {
+    "id": "N12",
+    "purpose": "Null identity field remains unbound",
+    "expected": "UNBOUND",
+    "actual": "UNBOUND",
+    "passed": true
+  },
+  {
+    "id": "N14",
+    "purpose": "Only a single literal leading slash is accepted as the recorded Docker name representation",
+    "expected": "R1_SOURCE_CONTAINER",
+    "actual": "R1_SOURCE_CONTAINER",
+    "passed": true
+  },
+  {
+    "id": "N15",
+    "purpose": "Double slash name is not a registered representation",
+    "expected": "UNBOUND",
+    "actual": "UNBOUND",
+    "passed": true
+  },
+  {
+    "id": "N13",
+    "purpose": "ID and name in different objects cannot bind",
+    "expected": "UNBOUND",
+    "actual": "UNBOUND",
+    "passed": true
+  },
+  {
+    "id": "R11_RAW_PIN",
+    "purpose": "Exact original raw length and SHA256",
+    "expected": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+    "actual": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+    "passed": true
+  },
+  {
+    "id": "R11_ENCODING",
+    "purpose": "Actual original encoding; in-memory decode only",
+    "expected": "UTF8_NO_BOM",
+    "actual": "UTF8_NO_BOM",
+    "passed": true
+  },
+  {
+    "id": "R11_FULL_PROJECTION",
+    "purpose": "Every reviewed exact path, type, child count and empty-string class matches; no omitted nodes",
+    "expected": 207,
+    "actual": 207,
+    "passed": true
+  },
+  {
+    "id": "R11_UNKNOWN_PRESERVED",
+    "purpose": "All projected observations retain UNKNOWN_HISTORICAL",
+    "expected": 207,
+    "actual": 207,
+    "passed": true
+  },
+  {
+    "id": "R11_ADAPTER_containers",
+    "purpose": "Dedicated R11 observation: containers",
+    "expected": 14,
+    "actual": 14,
+    "passed": true
+  },
+  {
+    "id": "R11_ADAPTER_images",
+    "purpose": "Dedicated R11 observation: images",
+    "expected": 3,
+    "actual": 3,
+    "passed": true
+  },
+  {
+    "id": "R11_ADAPTER_bound",
+    "purpose": "Dedicated R11 observation: bound",
+    "expected": 0,
+    "actual": 0,
+    "passed": true
+  },
+  {
+    "id": "R11_ADAPTER_unbound",
+    "purpose": "Dedicated R11 observation: unbound",
+    "expected": 14,
+    "actual": 14,
+    "passed": true
+  },
+  {
+    "id": "R11_ADAPTER_mysql_tmpfs_true",
+    "purpose": "Dedicated R11 observation: mysql_tmpfs_true",
+    "expected": 3,
+    "actual": 3,
+    "passed": true
+  },
+  {
+    "id": "R11_ADAPTER_mysql_tmpfs_false",
+    "purpose": "Dedicated R11 observation: mysql_tmpfs_false",
+    "expected": 11,
+    "actual": 11,
+    "passed": true
+  },
+  {
+    "id": "R11_ADAPTER_host_port_empty",
+    "purpose": "Dedicated R11 observation: host_port_empty",
+    "expected": 1,
+    "actual": 1,
+    "passed": true
+  },
+  {
+    "id": "R11_ADAPTER_host_port_nonempty",
+    "purpose": "Dedicated R11 observation: host_port_nonempty",
+    "expected": 4,
+    "actual": 4,
+    "passed": true
+  },
+  {
+    "id": "R11_POST_PIN",
+    "purpose": "Original bytes unchanged after projection",
+    "expected": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+    "actual": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+    "passed": true
+  },
+  {
+    "id": "D4_RAW_PIN",
+    "purpose": "Exact original raw length and SHA256",
+    "expected": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+    "actual": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+    "passed": true
+  },
+  {
+    "id": "D4_ENCODING",
+    "purpose": "Actual original encoding; in-memory decode only",
+    "expected": "UTF8_BOM",
+    "actual": "UTF8_BOM",
+    "passed": true
+  },
+  {
+    "id": "D4_FULL_PROJECTION",
+    "purpose": "Every reviewed exact path, type, child count and empty-string class matches; no omitted nodes",
+    "expected": 128,
+    "actual": 128,
+    "passed": true
+  },
+  {
+    "id": "D4_UNKNOWN_PRESERVED",
+    "purpose": "All projected observations retain UNKNOWN_HISTORICAL",
+    "expected": 128,
+    "actual": 128,
+    "passed": true
+  },
+  {
+    "id": "D4_ROOT_PAIR",
+    "purpose": "Exact same-object full ID and name; report identity only",
+    "expected": "R1_SOURCE_CONTAINER",
+    "actual": "R1_SOURCE_CONTAINER",
+    "passed": true
+  },
+  {
+    "id": "D4_WARNING_ROWS",
+    "purpose": "Observed warning array count, not warning clearance",
+    "expected": 8,
+    "actual": 8,
+    "passed": true
+  },
+  {
+    "id": "D4_IDENTITY_SCOPE",
+    "purpose": "Role context limited to two explicit root identity fields",
+    "expected": 2,
+    "actual": 2,
+    "passed": true
+  },
+  {
+    "id": "D4_POST_PIN",
+    "purpose": "Original bytes unchanged after projection",
+    "expected": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+    "actual": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+    "passed": true
+  },
+  {
+    "id": "SOURCE_POST",
+    "purpose": "Candidate source unchanged",
+    "expected": "MATCH",
+    "actual": "MATCH",
+    "passed": true
+  }
+]

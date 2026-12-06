@@ -1,0 +1,33 @@
+===== B4 UNIFIED U11I R11 FINAL REPORT =====
+BASELINE: {"relationships": 3, "statuses": {"active": 1, "unlinked": 2}, "decisions": 5, "bank_records": 2, "memberships": 2, "marker_count": 1, "marker_invitation_statuses": ["accepted"]}
+COMPLETED_CASE_METADATA: {"status": "completed", "invitation": "accepted", "recommendation_saved": true, "rule_version": "rules-v2.1-random", "constraint_count": 2, "positive_reminder": true, "conflict_reminder": false, "final_choice": "option_b", "confirmed_count": 2, "bank_count": 1, "warning_source": "recommendation", "strategy": "both_feasible", "recommendation_digest": "57c97dd3b9e75ee715ada287aca07913c8505869d46716e835f6db7468e7c58e", "reason_digest": "89e79f3b0e808682562c0544cdff3fbbc08062cc5997db16e0c34508f10de27b", "constraint_rows": [{"side": "A", "currency": "GBP", "budget_max_minor": 5000, "option_cost_minor": 2000, "available_minutes": 180, "option_minutes": 120, "required_features": [], "offered_features": []}, {"side": "B", "currency": "GBP", "budget_max_minor": 5000, "option_cost_minor": 1000, "available_minutes": 180, "option_minutes": 60, "required_features": [], "offered_features": []}]}
+ACTIVE_RELATION_SUMMARY: {"decisions": 1, "bank_records": 1, "member_count": 2}
+COMPLETED_CASE_CHECKS: {"CASE_BELONGS_TO_NEW_RELATION": true, "ONE_NEW_DECISION": true, "SAME_TWO_TEST_MEMBERS": true, "OUTCOME_COMPLETED": true, "VALID_FINAL_CHOICE": true, "BOTH_PARTNERS_CONFIRMED": true, "ONE_BANK_RECORD_FOR_CASE": true, "ONE_BANK_RECORD_FOR_NEW_RELATION": true, "TOTAL_BANK_RECORDS_TWO": true, "INVITATION_ACCEPTED": true, "RECOMMENDATION_SAVED": true, "POSITIVE_WARNING_CORRECT": true, "BOTH_OPTIONS_FEASIBLE": true, "RULE_VERSION_CORRECT": true}
+R9_STABLE_FIELD_DIFFERENCES: []
+HISTORICAL_METADATA_MATCH: true
+NEW_BANK_RECORD_VERIFIED: true
+COMPLETED_OUTCOME_VERIFIED: true
+POSITIVE_RECOMMENDATION_VERIFIED: true
+AFTER_SAFETY_EXIT: {"relationships": 3, "statuses": {"unlinked": 3}, "decisions": 5, "bank_records": 2, "memberships": 0, "marker_count": 1, "marker_invitation_statuses": ["accepted"]}
+POST_EXIT_CASE_DIFFERENCES: []
+ALL_DECISION_METADATA_UNCHANGED: true
+RECOMMENDATION_CONTENT_UNCHANGED: true
+RECOMMENDATION_REASON_UNCHANGED: true
+FINAL_PERSISTENCE_CHECKS: {"ALL_THREE_RELATIONSHIPS_UNLINKED": true, "CURRENT_MEMBERSHIPS_CLEARED": true, "RELATIONSHIP_TRANSITION_CORRECT": true, "ALL_FIVE_DECISIONS_RETAINED": true, "DECISION_METADATA_UNCHANGED": true, "RECOMMENDATION_CONTENT_RETAINED": true, "RECOMMENDATION_REASON_RETAINED": true, "LOVE_BANK_RECORDS_RETAINED": true, "NEW_DECISION_REMAINS_IN_OLD_RELATION": true}
+LOCAL_HEALTH_HTTP: 200
+TWO_DEVICE_EXIT_UI_REPORTED_PASS: true
+CONTROLLED_PERSISTENCE_GATE: "PASS"
+SCRIPT_DATABASE_WRITES: "NO"
+BUSINESS_SOURCE_MODIFIED: "NO"
+CONTAINERS_MODIFIED: "NO"
+GIT_COMMIT_OR_PUSH: "NO"
+RAW_IDS_OR_TOKENS_EXPORTED: "NO"
+SIMULATOR_BUG001: "OPEN"
+G02_S2_P0: "OPEN"
+F5C2_READ_TIMING_RISK: "OPEN"
+RELEASE_GATE: "V1_NO_GO"
+STATUS: "PASS"
+ELAPSED_SECONDS: 88.59
+EVIDENCE_PATH: "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U11I_R11_20261127_155828_4cec7aaa"
+EXIT_CODE: 0
+===== END FINAL REPORT =====

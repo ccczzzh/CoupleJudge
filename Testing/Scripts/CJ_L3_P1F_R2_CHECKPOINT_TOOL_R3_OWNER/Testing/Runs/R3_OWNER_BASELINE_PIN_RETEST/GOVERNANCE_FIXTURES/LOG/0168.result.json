@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/SEED",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "rev-parse",
+    "ad02e787670ca501bd2840f340433c726afa0c51:docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md"
+  ],
+  "step": "GOVERNANCE_BLOB",
+  "started_utc": "2026-12-04T10:35:28.662132+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:35:28.666267+00:00",
+  "result": {
+    "step": "GOVERNANCE_BLOB",
+    "args": [
+      "rev-parse",
+      "ad02e787670ca501bd2840f340433c726afa0c51:docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "968585e7c419c65eefb5bb558cea3da5d498670b26e29ebcb11403e30fe7a085",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

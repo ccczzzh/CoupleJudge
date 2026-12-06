@@ -1,0 +1,73 @@
+{
+    "compilerOptions": {
+        "target": "es2017",
+        "module": "commonjs",
+        "removeComments": false,
+        "preserveConstEnums": true,
+        "moduleResolution": "node10",
+        "experimentalDecorators": true,
+        "noImplicitAny": false,
+        "allowSyntheticDefaultImports": true,
+        "outDir": "./lib",
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "strictNullChecks": true,
+        "sourceMap": true,
+        "rootDir": "./",
+        "jsx": "react-jsx",
+        "allowJs": true,
+        "resolveJsonModule": true,
+        "types": [
+            "node",
+            "react",
+            "webpack-env"
+        ],
+        "skipLibCheck": true,
+        "typeRoots": [
+            "./node_modules/@types"
+        ],
+        "paths": {
+            "@/*": [
+                "./src/*"
+            ]
+        }
+    },
+    "files": [
+        "./src/app.config.ts",
+        "./src/app.ts",
+        "./src/components/privacy-page.tsx",
+        "./src/components/unlink-panel.tsx",
+        "./src/pages/couple-link/index.tsx",
+        "./src/pages/decision-invite/index.tsx",
+        "./src/pages/decision-outcome/index.tsx",
+        "./src/pages/decision-recommendation/index.tsx",
+        "./src/pages/decisions/index.tsx",
+        "./src/pages/index/index.config.ts",
+        "./src/pages/index/index.tsx",
+        "./src/pages/love-bank/index.tsx",
+        "./src/pages/my-proposal/index.tsx",
+        "./src/pages/profile/index.tsx",
+        "./src/services/api-client.ts",
+        "./src/services/api-config.ts",
+        "./src/services/auth-session.ts",
+        "./src/services/couple-api.ts",
+        "./src/services/decision-api.ts",
+        "./src/services/foreground-privacy.ts",
+        "./src/services/page-privacy.ts",
+        "./src/services/relationship-privacy.ts",
+        "./src/services/unlink-api.ts",
+        "./src/services/wechat-login.ts",
+        "./types/global.d.ts",
+        "./config/dev.ts",
+        "./config/index.ts",
+        "./config/prod.ts"
+    ],
+    "include": [
+        "./src",
+        "./types",
+        "./config"
+    ],
+    "exclude": [
+        "E:/Code/Unity Hub/Code/CoupleJudge/Testing/Runs/B4_UNIFIED_U5C_R1_20261127_112603_133d302e/frontend/lib"
+    ]
+}

@@ -1,0 +1,3057 @@
+[
+  {
+    "key": "R11",
+    "path": "Testing\\Reports\\RECOVERY_R1_1_INSPECT_FIELDS_20261128_205012_a8b75ff2.json",
+    "before": "MATCH",
+    "after": "MATCH",
+    "encoding": "UTF8_NO_BOM",
+    "summary": {
+      "containers": 14,
+      "images": 3,
+      "bound": 0,
+      "unbound": 14,
+      "mysql_tmpfs_true": 3,
+      "mysql_tmpfs_false": 11,
+      "host_port_empty": 1,
+      "host_port_nonempty": 4
+    },
+    "projection": [
+      {
+        "path": "$",
+        "json_type": "Object",
+        "children": 23,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 23,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/TEST",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STATUS",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS",
+        "json_type": "Array",
+        "children": 14,
+        "observation": "ARRAY_LENGTH",
+        "value": 14,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "running",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "running",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/mysql_tmpfs",
+        "json_type": "False",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": false,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/configured_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/runtime_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "2",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "running",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "running",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/mysql_tmpfs",
+        "json_type": "False",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": false,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/configured_ports",
+        "json_type": "Array",
+        "children": 1,
+        "observation": "ARRAY_LENGTH",
+        "value": 1,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/configured_ports/0",
+        "json_type": "Object",
+        "children": 3,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 3,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/configured_ports/0/container_port",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/configured_ports/0/host_port",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/configured_ports/0/loopback_only",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/runtime_ports",
+        "json_type": "Array",
+        "children": 1,
+        "observation": "ARRAY_LENGTH",
+        "value": 1,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/runtime_ports/0",
+        "json_type": "Object",
+        "children": 3,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 3,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/runtime_ports/0/container_port",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/runtime_ports/0/host_port",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/runtime_ports/0/loopback_only",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "1",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/mysql_tmpfs",
+        "json_type": "False",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": false,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/configured_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/runtime_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "1",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/mysql_tmpfs",
+        "json_type": "False",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": false,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/configured_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/runtime_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "0",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "running",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "running",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "EMPTY_STRING",
+        "value": "",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/mysql_tmpfs",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/configured_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/runtime_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "1",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "EMPTY_STRING",
+        "value": "",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/mysql_tmpfs",
+        "json_type": "False",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": false,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/configured_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/runtime_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "2",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/mysql_tmpfs",
+        "json_type": "False",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": false,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/configured_ports",
+        "json_type": "Array",
+        "children": 1,
+        "observation": "ARRAY_LENGTH",
+        "value": 1,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/configured_ports/0",
+        "json_type": "Object",
+        "children": 3,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 3,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/configured_ports/0/container_port",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/configured_ports/0/host_port",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/configured_ports/0/loopback_only",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/runtime_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "1",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/mysql_tmpfs",
+        "json_type": "False",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": false,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/configured_ports",
+        "json_type": "Array",
+        "children": 1,
+        "observation": "ARRAY_LENGTH",
+        "value": 1,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/configured_ports/0",
+        "json_type": "Object",
+        "children": 3,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 3,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/configured_ports/0/container_port",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/configured_ports/0/host_port",
+        "json_type": "String",
+        "children": null,
+        "observation": "EMPTY_STRING",
+        "value": "",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/configured_ports/0/loopback_only",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/runtime_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "1",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "EMPTY_STRING",
+        "value": "",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/mysql_tmpfs",
+        "json_type": "False",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": false,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/configured_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/runtime_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "1",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "EMPTY_STRING",
+        "value": "",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/mysql_tmpfs",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/configured_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/runtime_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "1",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "EMPTY_STRING",
+        "value": "",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/mysql_tmpfs",
+        "json_type": "False",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": false,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/configured_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/runtime_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "2",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/mysql_tmpfs",
+        "json_type": "False",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": false,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/configured_ports",
+        "json_type": "Array",
+        "children": 1,
+        "observation": "ARRAY_LENGTH",
+        "value": 1,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/configured_ports/0",
+        "json_type": "Object",
+        "children": 3,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 3,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/configured_ports/0/container_port",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/configured_ports/0/host_port",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/configured_ports/0/loopback_only",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/runtime_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "1",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "EMPTY_STRING",
+        "value": "",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/mysql_tmpfs",
+        "json_type": "False",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": false,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/configured_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/runtime_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "2",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13",
+        "json_type": "Object",
+        "children": 10,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 10,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/name",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/listed_state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/image",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/state",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_STATE",
+        "value": "exited",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/mount_types",
+        "json_type": "String",
+        "children": null,
+        "observation": "EMPTY_STRING",
+        "value": "",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/mysql_tmpfs",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/configured_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/runtime_ports",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/network_count",
+        "json_type": "String",
+        "children": null,
+        "observation": "OBSERVED_COUNT_STRING",
+        "value": "1",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES",
+        "json_type": "Array",
+        "children": 3,
+        "observation": "ARRAY_LENGTH",
+        "value": 3,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/0",
+        "json_type": "Object",
+        "children": 2,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 2,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/0/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/0/available",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/1",
+        "json_type": "Object",
+        "children": 2,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 2,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/1/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/1/available",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/2",
+        "json_type": "Object",
+        "children": 2,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 2,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/2/id",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/2/available",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/FIELD_ERRORS",
+        "json_type": "Array",
+        "children": 0,
+        "observation": "ARRAY_LENGTH",
+        "value": 0,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMPLEMENTATION_AUTHORIZED",
+        "json_type": "False",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": false,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/PREVIOUS_REPORT_PIN",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINER_IDENTITY",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/FIELDS_CHECKED",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "98",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/FIELD_ERROR_COUNT",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "0",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/LOCAL_IMAGE_COUNT",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "5",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_IMAGE_AVAILABLE",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/HISTORICAL_API_IMAGE_FOUND",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/HISTORICAL_PROXY_IMAGE_FOUND",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ORIGINAL_RESOURCE_INVENTORY",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ELAPSED_SECONDS",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "5.51",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_CHANGES",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_EXEC",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DATABASE_QUERIES",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DB_WRITES",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIALS_PRINTED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES_PULLED",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "0",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RELEASE_GATE",
+        "json_type": "String",
+        "children": null,
+        "observation": "REPORTED_STATUS_NOT_ACCEPTANCE",
+        "value": "V1_NO_GO",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      }
+    ],
+    "status": "PROJECTED_NOT_SEMANTICALLY_ACCEPTED",
+    "error": null
+  },
+  {
+    "key": "D4",
+    "path": "Testing\\Reports\\RECOVERY_R1_2_D4_20261128_213908_44bf1186.json",
+    "before": "MATCH",
+    "after": "MATCH",
+    "encoding": "UTF8_BOM",
+    "summary": {
+      "identity_pair": "R1_SOURCE_CONTAINER",
+      "identity_disposition": "EXACT_REPORT_ROOT_PAIR_ONLY",
+      "acceptance_fields": 14,
+      "configuration_fields": 6,
+      "warnings": 8,
+      "semantic": "UNKNOWN_HISTORICAL"
+    },
+    "projection": [
+      {
+        "path": "$",
+        "json_type": "Object",
+        "children": 48,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 48,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/TEST",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RUN_ID",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STATUS",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/FINAL_STAGE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/FAILURE",
+        "json_type": "Null",
+        "children": null,
+        "observation": "EXPLICIT_NULL",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_CONTEXT",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RECOVERY_CONTAINER",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "R1_SOURCE_CONTAINER",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RECOVERY_CONTAINER_ID",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "R1_SOURCE_CONTAINER",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RECOVERY_VOLUME",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RECOVERY_NETWORK",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RECOVERY_NETWORK_ID",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RECOVERY_DATABASE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS",
+        "json_type": "Object",
+        "children": 14,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 14,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/BASELINE_PIN",
+        "json_type": "String",
+        "children": null,
+        "observation": "REPORTED_STATUS_NOT_ACCEPTANCE",
+        "value": "PASS",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/RESOURCE_IDENTITY",
+        "json_type": "String",
+        "children": null,
+        "observation": "REPORTED_STATUS_NOT_ACCEPTANCE",
+        "value": "PASS",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/CONTAINER_LABEL",
+        "json_type": "String",
+        "children": null,
+        "observation": "REPORTED_STATUS_NOT_ACCEPTANCE",
+        "value": "PASS",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/VOLUME_LABEL",
+        "json_type": "String",
+        "children": null,
+        "observation": "REPORTED_STATUS_NOT_ACCEPTANCE",
+        "value": "PASS",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/NETWORK_LABEL",
+        "json_type": "String",
+        "children": null,
+        "observation": "REPORTED_STATUS_NOT_ACCEPTANCE",
+        "value": "PASS",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/MYSQL_VERSION",
+        "json_type": "String",
+        "children": null,
+        "observation": "REPORTED_STATUS_NOT_ACCEPTANCE",
+        "value": "PASS",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/GLOBAL_FOREIGN_KEY_CHECKS",
+        "json_type": "String",
+        "children": null,
+        "observation": "REPORTED_STATUS_NOT_ACCEPTANCE",
+        "value": "PASS",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/SESSION_FOREIGN_KEY_CHECKS",
+        "json_type": "String",
+        "children": null,
+        "observation": "REPORTED_STATUS_NOT_ACCEPTANCE",
+        "value": "PASS",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/BUSINESS_SCHEMA_EMPTY",
+        "json_type": "String",
+        "children": null,
+        "observation": "REPORTED_STATUS_NOT_ACCEPTANCE",
+        "value": "PASS",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/DOCKER_DATA_FILESYSTEM",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/WINDOWS_HOST_DISK",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/STARTUP_WARNINGS",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/CREDENTIAL_PROTECTION",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/FINAL_INVENTORY",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION",
+        "json_type": "Object",
+        "children": 6,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 6,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION/version",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION/database",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION/current_user",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION/business_table_count",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "0",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION/global_foreign_key_checks",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "1",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION/session_foreign_key_checks",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "1",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY",
+        "json_type": "Object",
+        "children": 7,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 7,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/FILESYSTEM",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/TOTAL_GIB",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "1006.85",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/USED_GIB",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "3.6",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/AVAILABLE_GIB",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "952.04",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/USED_PERCENT",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/PRE_CREATION_CAPACITY_CHECK",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/CAPACITY_THRESHOLD",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY",
+        "json_type": "Object",
+        "children": 6,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 6,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY/DRIVE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY/LOCATION_SOURCE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY/TOTAL_GIB",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "246.39",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY/AVAILABLE_GIB",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "67.89",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY/BACKING_FILE_MAPPING",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY/CAPACITY_THRESHOLD",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW",
+        "json_type": "Object",
+        "children": 11,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 11,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/LOG_SCOPE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/ERROR_COUNT",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "0",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNING_COUNT",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "8",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/PREVIOUS_WARNING_COUNT",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "8",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNING_COUNT_MATCH",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/READY_MARKER",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/INITIALIZATION_MARKER",
+        "json_type": "True",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": true,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/UNCLASSIFIED_WARNING_COUNT",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "0",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS",
+        "json_type": "Array",
+        "children": 8,
+        "observation": "ARRAY_LENGTH",
+        "value": 8,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/0",
+        "json_type": "Object",
+        "children": 2,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 2,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/0/CODE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/0/CATEGORY",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/1",
+        "json_type": "Object",
+        "children": 2,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 2,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/1/CODE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/1/CATEGORY",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/2",
+        "json_type": "Object",
+        "children": 2,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 2,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/2/CODE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/2/CATEGORY",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/3",
+        "json_type": "Object",
+        "children": 2,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 2,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/3/CODE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/3/CATEGORY",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/4",
+        "json_type": "Object",
+        "children": 2,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 2,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/4/CODE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/4/CATEGORY",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/5",
+        "json_type": "Object",
+        "children": 2,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 2,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/5/CODE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/5/CATEGORY",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/6",
+        "json_type": "Object",
+        "children": 2,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 2,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/6/CODE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/6/CATEGORY",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/7",
+        "json_type": "Object",
+        "children": 2,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 2,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/7/CODE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/7/CATEGORY",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/RAW_LOGS_EXPORTED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/FINAL_WARNING_DISPOSITION",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW",
+        "json_type": "Object",
+        "children": 11,
+        "observation": "OBJECT_CHILD_COUNT",
+        "value": 11,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/SECURE_STORAGE_USER_REPORT",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/BOOTSTRAP_METHOD",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/DOCKER_ENV_VALUES_INSPECTED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/DOCKER_ADMIN_CAN_ACCESS_BOOTSTRAP_ENV",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/PROTECTED_SECRET_FILE_IMPLEMENTED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/WINDOWS_ACL_VERIFIED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/ORIGINAL_DESIGN_COMPLIANCE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/ROOT_SCOPE_PREVIOUSLY_VERIFIED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/PASSWORD_RESET",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/OWNER_EXCEPTION_APPROVED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/REMEDIATION_EXECUTED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CURRENT_CONTAINER_COUNT",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "15",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CURRENT_VOLUME_COUNT",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "1",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CURRENT_NETWORK_COUNT",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "10",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS_CREATED",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "0",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/VOLUMES_CREATED",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "0",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/NETWORKS_CREATED",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "0",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS_RESTARTED",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "0",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RESOURCES_REMOVED",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "0",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/OLD_DATABASE_QUERIES",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/OLD_DATABASE_WRITES",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/BUSINESS_DATA_WRITES",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MIGRATION_EXECUTED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ALEMBIC_EXECUTED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DATABASE_CONFIGURATION_CHANGED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ROOT_PERMISSIONS_CHANGED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIALS_PRINTED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RAW_LOGS_EXPORTED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/AUTOMATIC_CLEANUP",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/PROJECT_SOURCE_MODIFIED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/GIT_COMMIT_EXECUTED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/GIT_PUSH_EXECUTED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MASTER_TODOLIST_UPDATED",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/R1_2_FORMAL_GATE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/PERSISTENCE_RESTART_TEST",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/BACKUP_RESTORE_TEST",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/NEXT_STAGE_AUTHORIZED",
+        "json_type": "False",
+        "children": null,
+        "observation": "TYPED_BOOLEAN",
+        "value": false,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RELEASE_GATE",
+        "json_type": "String",
+        "children": null,
+        "observation": "REPORTED_STATUS_NOT_ACCEPTANCE",
+        "value": "V1_NO_GO",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ELAPSED_SECONDS",
+        "json_type": "Number",
+        "children": null,
+        "observation": "OBSERVED_NUMBER_LITERAL",
+        "value": "117.73",
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/REPORT_PATH",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/REPORT_SAVE",
+        "json_type": "String",
+        "children": null,
+        "observation": "PRESENT_REDACTED",
+        "value": null,
+        "identity_context": "UNBOUND",
+        "semantic": "UNKNOWN_HISTORICAL"
+      }
+    ],
+    "status": "PROJECTED_NOT_SEMANTICALLY_ACCEPTED",
+    "error": null
+  }
+]

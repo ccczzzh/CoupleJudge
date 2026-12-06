@@ -1,0 +1,65 @@
+{
+  "B5_2E2B_GATE": "FAIL",
+  "CONTAINER_CHANGES_BY_SCRIPT": "NO",
+  "D1_SOURCE": "140/140 PASS",
+  "D5C_CONTRACTS": "109/109 PASS",
+  "DB_WRITES": "NO",
+  "ELAPSED_SECONDS": 77.69,
+  "ERROR": "Enter two distinct eight-character account prefixes only",
+  "ERROR_TYPE": "RuntimeError",
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2E2B_20261127_191743_770add74",
+  "EXIT_CODE": 1,
+  "FAILED_STAGE": "Awaiting two account prefixes (local only)",
+  "FROZEN_PAYLOAD": "56/56 PASS",
+  "GIT_STAGE_COMMIT_PUSH": "NO",
+  "PRODUCTION_ACCESS": "NO",
+  "REAL_WECHAT_LOGIN": "USER_REPORTED; SCRIPT_NO_LOGIN",
+  "RELEASE_GATE": "V1_NO_GO",
+  "RUNNING_APP_SOURCE": "73/73 PASS",
+  "SELF_TEST": {
+    "BUSINESS_COUNT_REJECT": true,
+    "COLLISION_REJECT": true,
+    "COPY_EXACT": true,
+    "DRIFT_REJECT": true,
+    "DUP_PREFIX": true,
+    "FULL_ID_REJECT": true,
+    "GATE_ACCEPT": true,
+    "GATE_COUNT_REJECT": true,
+    "GATE_FALSE_CHECK_REJECT": true,
+    "GATE_WRONG_OWNER_REJECT": true,
+    "HTTPS_CONSTRUCTOR_WIRING": true,
+    "IMPORT_CONFIG": true,
+    "IMPORT_COUNT": true,
+    "MEMBERSHIP_REJECT": true,
+    "PREFIX_PAIR": true,
+    "PROJECTION_PASS": true,
+    "READ_PROBE_SYNTAX": true,
+    "REAL_LOOPBACK_EMPTY_POST": true,
+    "REAL_LOOPBACK_HEALTH": true,
+    "REAL_LOOPBACK_LEGACY": true,
+    "REAL_LOOPBACK_POST": true,
+    "SESSION_REJECT": true,
+    "SHARED_WECHAT_REJECT": true,
+    "WRONG_APPID_REJECT": true,
+    "WRONG_HOST_REJECT": true
+  },
+  "STATUS": "FAIL",
+  "TAILSCALE_CHANGES_BY_SCRIPT": "NO",
+  "TRACE": [
+    {
+      "file": "BTWN_B5_2E2B_20261127_191743_d1909d1a.py",
+      "function": "main",
+      "line": 267
+    },
+    {
+      "file": "BTWN_B5_2E2B_20261127_191743_d1909d1a.py",
+      "function": "prefix_pair",
+      "line": 207
+    },
+    {
+      "file": "BTWN_B5_2E2B_20261127_191743_d1909d1a.py",
+      "function": "need",
+      "line": 18
+    }
+  ]
+}

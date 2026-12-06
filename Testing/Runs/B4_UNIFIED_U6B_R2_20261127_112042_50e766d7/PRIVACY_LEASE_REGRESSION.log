@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: valid lease returns current response
+ok 1 - valid lease returns current response
+  ---
+  duration_ms: 85.8766
+  type: 'test'
+  ...
+# Subtest: closed lease rejects before starting work
+ok 2 - closed lease rejects before starting work
+  ---
+  duration_ms: 23.8707
+  type: 'test'
+  ...
+# Subtest: closed page rejects delayed response
+ok 3 - closed page rejects delayed response
+  ---
+  duration_ms: 13.3433
+  type: 'test'
+  ...
+# Subtest: logout rejects delayed response
+ok 4 - logout rejects delayed response
+  ---
+  duration_ms: 14.2294
+  type: 'test'
+  ...
+# Subtest: account switch rejects delayed response
+ok 5 - account switch rejects delayed response
+  ---
+  duration_ms: 13.1041
+  type: 'test'
+  ...
+# Subtest: relationship invalidation rejects delayed response
+ok 6 - relationship invalidation rejects delayed response
+  ---
+  duration_ms: 12.7797
+  type: 'test'
+  ...
+# Subtest: relationship revision invalidates old lease
+ok 7 - relationship revision invalidates old lease
+  ---
+  duration_ms: 10.475
+  type: 'test'
+  ...
+# Subtest: stale lease suppresses UI side effects
+ok 8 - stale lease suppresses UI side effects
+  ---
+  duration_ms: 11.0858
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 448.9311
+

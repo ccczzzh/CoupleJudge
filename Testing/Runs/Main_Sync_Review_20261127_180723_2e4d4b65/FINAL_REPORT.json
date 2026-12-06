@@ -1,0 +1,61 @@
+{
+  "STATUS": "B4_PUBLISHED_LOCAL_ARCHIVE_REVIEW_PENDING",
+  "SELF_TEST": {
+    "HTTPS_TARGET": true,
+    "SSH_TARGET": true,
+    "OTHER_REPO_REJECTED": true,
+    "CREDENTIAL_URL_REJECTED": true,
+    "CODE_REVIEW": true,
+    "SECRET_EXCLUDED": true,
+    "DB_EXCLUDED": true,
+    "RUNTIME_SKIP": true,
+    "ARCHIVE_NOT_SKIPPED": true,
+    "DIFF_PARSER": true,
+    "PUBLISH_EXACT": true,
+    "CHANGED_MAIN_REJECTED": true,
+    "DELETION_REJECTED": true,
+    "WRONG_TREE_REJECTED": true,
+    "REAL_GIT_DIFF": true
+  },
+  "REMOTE_PUSH": "VERIFIED_B4_FAST_FORWARD",
+  "LOCAL_STAGE_COMMIT": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\Main_Sync_Review_20261127_180723_2e4d4b65",
+  "REMOTE_BEFORE": {
+    "refs/heads/candidate/b4-unified-20261127_160345_21bc8688": "2629a28217bb3ff14bc64809ac3908a7afe1f718",
+    "refs/heads/main": "1dc533f86e8a5fd5a0bb6ab7ef500b8ad3227e77"
+  },
+  "LOCAL_HEAD": "1dc533f86e8a5fd5a0bb6ab7ef500b8ad3227e77",
+  "LOCAL_BRANCH": "main",
+  "TRACKED_FILES": 576,
+  "TRACKED_STATUS_RECORDS": 0,
+  "B4_DIFF": {
+    "M": 37,
+    "A": 40
+  },
+  "B4_FAST_FORWARD_ELIGIBLE": true,
+  "SEPARATE_B5": {
+    "head": "2629a28217bb3ff14bc64809ac3908a7afe1f718",
+    "branch": "release/b5-20261127_164000_aa16acc2",
+    "tracked_status_records": 8,
+    "included": false
+  },
+  "FILE_ENTRIES_VISITED": 910,
+  "LOCAL_FILE_CATEGORIES": {
+    "SENSITIVE_LOCAL_ONLY": 18,
+    "DOCUMENT_REVIEW": 31,
+    "CODE_REVIEW": 348,
+    "OTHER_REVIEW": 55,
+    "RUNTIME_EVIDENCE_LOCAL_ONLY": 2
+  },
+  "SKIPPED_SUBTREES": 146,
+  "INVENTORY_ERRORS": 0,
+  "INVENTORY_SCOPE": "paths and sizes only; runtime/generated/sensitive subtrees not descended; no secret scan or upload approval",
+  "REMOTE_AFTER": {
+    "refs/heads/candidate/b4-unified-20261127_160345_21bc8688": "2629a28217bb3ff14bc64809ac3908a7afe1f718",
+    "refs/heads/main": "2629a28217bb3ff14bc64809ac3908a7afe1f718"
+  },
+  "LOCAL_TRACKED_STATUS_UNCHANGED": true,
+  "ELAPSED_SECONDS": 176.75,
+  "EXIT_CODE": 0
+}

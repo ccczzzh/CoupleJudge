@@ -1,0 +1,17 @@
+diff --git a/docs/LESSONS_LEARNED.md b/docs/LESSONS_LEARNED.md
+index 1fe3478..978bef0 100644
+--- a/docs/LESSONS_LEARNED.md
++++ b/docs/LESSONS_LEARNED.md
+@@ -1012,6 +1012,12 @@
+ - Correction: use registry-derived exact paths, validate path segments, size/hash/provenance and reparse boundaries before evidence access; missing or ambiguous paths remain UNKNOWN / NOT_AVAILABLE_IN_APPROVED_SCOPE. Future bounded-reader positive/negative/security checks are pending. Status OPEN; LL_RETEST=NOT_EXECUTED. This is a workflow deviation, not a product defect or root-cause finding for CJ-LL-049.
+ 
+ 
++#### 2026-12-06 — CJ-LL-051 Windows R3.3 recurrence (OPEN)
++
++Root rg filename discovery reached both historical CJ45 directory boundaries and exited 1 (access denied). Continued with exact Git objects and named paths. No ACL change. LL_RETEST=NOT_EXECUTED.
++
++Fixture assembly bd4ba0c failed CS8647 before any case executed. Preserved run02. Corrected switch-block scope at a03b84a; reconstructed suite passed 18/18. Native validation remains outstanding.
++
+ #### 2026-12-05 — CJ-LL-051 Windows R3.3 conflict precheck recurrence (OPEN)
+ 
+ - At main `8dbebad14209726e1b14e654347539ed2fdeba5d`, filename discovery used `rg --files --hidden -g '!**/.git/**' | rg -i 'r3[._-]?3|claim_gate' | Select-Object -Last 70` from the project root. The two historical CJ45 test-directory boundaries returned access denied. The combined shell invocation returned 1. Filtering filenames downstream did not restrict traversal. Do not repeat discovery to reconstruct its reach.

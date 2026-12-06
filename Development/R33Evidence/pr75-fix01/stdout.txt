@@ -1,0 +1,24 @@
+Add-Type compiled all candidate and synthetic C# sources.
+1 valid grant and audit PASS 
+2 foreign signer PASS 
+3 signed field modification PASS 
+4 owner scope and ID PASS 
+5 validity boundaries PASS 
+6 source and governing file drift PASS 
+7 registry binding PASS 
+8 issuer principal PASS 
+9 observer authentication PASS 
+10 child SID and PID PASS 
+11 process generation PASS 
+12 exact job membership PASS 
+13 observer lifetime PASS 
+14 invalid capability PASS 
+15 repeat redemption PASS 
+16 restart approval replay PASS 
+17 concurrent redemption PASS 
+18 audit fault burns grant PASS 
+19 protected root substitution and rotation PASS 
+20 verified Git objects and complete source set PASS 
+21 two-role Job policy PASS 
+22 storage descriptor rejection PASS 
+23 authenticated report and replay binding PASS 

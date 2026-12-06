@@ -1,0 +1,175 @@
+{
+  "stage": "D3.4-ADAPTER-D1",
+  "standard": "1.6",
+  "lessons_learned": "3.25",
+  "registry": "1.51",
+  "reviewed_main": "5c44a5e59670a13af9568fd97ca78b080850fe72",
+  "LL_PRECHECK": "PASS_SCOPED",
+  "LL_ERROR_RECORD": "NO_NEW_ERROR",
+  "LL_RETEST": "NOT_EXECUTED",
+  "BASELINE_PRECHECK": "PASS_HISTORICAL_REFERENCE_ONLY",
+  "BASELINE_UPDATE": "NO_CHANGE",
+  "docker_commands": "NO",
+  "database_writes": "NO",
+  "f_drive_access": "NO",
+  "baseline_approved": "NO",
+  "historical_config_match": "NOT_TESTED",
+  "v1_release": "NO_GO",
+  "overall": "DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED",
+  "error": "NONE",
+  "run_id": "20261201_224723_153c88f1",
+  "source_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_Historical_Adapter_D1_20261201_224723_c86fde14.py",
+  "source_sha256": "ddeed1d1bbfaec9b8164fe0e4d07cd764a0e50b6f93b323fce7e1e04a0c53ca3",
+  "id_fixtures": "3/3 PASS",
+  "git_sync": "PASS",
+  "historical_report_hash": "PASS",
+  "historical_containers": 14,
+  "historical_field_errors": 0,
+  "field_coverage": {
+    "id": 14,
+    "name": 14,
+    "image": 14,
+    "state": 14,
+    "listed_state": 14,
+    "mount_types": 14,
+    "mysql_tmpfs": 14,
+    "configured_ports": 14,
+    "runtime_ports": 14,
+    "network_count": 14
+  },
+  "field_shapes": {
+    "id": {
+      "str": 14
+    },
+    "name": {
+      "str": 14
+    },
+    "image": {
+      "str": 14
+    },
+    "state": {
+      "str": 14
+    },
+    "listed_state": {
+      "str": 14
+    },
+    "mount_types": {
+      "str": 14
+    },
+    "mysql_tmpfs": {
+      "bool": 14
+    },
+    "configured_ports": {
+      "list": 14
+    },
+    "runtime_ports": {
+      "list": 14
+    },
+    "network_count": {
+      "str": 14
+    }
+  },
+  "historical_full_ids": 14,
+  "historical_unique_full_ids": 14,
+  "additional_registered_ids": 3,
+  "overlap_count": 0,
+  "combined_unique_ids": 17,
+  "historical_identity_contract": "PASS",
+  "registered_images": 5,
+  "historical_rows_matching_registered_image": 14,
+  "collector_state_field_coverage": {
+    "Status": 0,
+    "Running": 0,
+    "ExitCode": 0,
+    "OOMKilled": 0,
+    "StartedAt": 0,
+    "FinishedAt": 0
+  },
+  "additional_state_coverage": {
+    "state": 3,
+    "exit_code": 3,
+    "oom_killed": 3,
+    "started_at": 2,
+    "finished_at": 2
+  },
+  "historical_adapter": "FIELD_MAPPING_REVIEW_REQUIRED",
+  "live_capture": "NOT_IMPLEMENTED",
+  "git_audit": [
+    {
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "status",
+        "--porcelain",
+        "-uno"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "aa4754b49f2c586cdf0e02282349c2d716489dd9447b5a599115b679a5e25d8c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "fetch",
+        "origin",
+        "main"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6c9861a743ebaef9ec43dfae87a51b3d712ac085486b1f64dd5a6ffce8d0b2f3",
+      "stderr_present": true
+    },
+    {
+      "argv": [
+        "merge",
+        "--ff-only",
+        "--no-overwrite-ignore",
+        "5c44a5e59670a13af9568fd97ca78b080850fe72"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d73a472a0413d5b6f96c66c67ef94f1baf52fb927559b35b7ef7529aff215d9d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "03d02c654b730e23201486e9d0abc495b59191a817cebb0da4fc9a80497a7a10",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    }
+  ]
+}

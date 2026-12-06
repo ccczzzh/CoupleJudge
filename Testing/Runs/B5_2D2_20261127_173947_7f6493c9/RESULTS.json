@@ -1,0 +1,84 @@
+{
+  "B4_REFERENCE_UNCHANGED": "PASS",
+  "B5_2D2_GATE": "PASS",
+  "BUSINESS_WRITES": "NO_EXCEPT_SYNTHETIC_SCHEMA_MIGRATION",
+  "D1_SOURCE": "140/140 PASS",
+  "ELAPSED_SECONDS": 16.11,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2D2_20261127_173947_7f6493c9",
+  "EXIT_CODE": 0,
+  "GIT_STAGE_COMMIT_PUSH": "NO",
+  "HEALTH": "PASS",
+  "HTTP_DENIAL_CHECKS": {
+    "/api/v1/couples/me": {
+      "cache": true,
+      "expected": 401,
+      "status": 401
+    },
+    "/api/v1/decisions": {
+      "cache": true,
+      "expected": 401,
+      "status": 401
+    },
+    "/api/v1/unknown": {
+      "cache": true,
+      "expected": 404,
+      "status": 404
+    },
+    "/docs": {
+      "cache": true,
+      "expected": 404,
+      "status": 404
+    },
+    "/openapi.json": {
+      "cache": true,
+      "expected": 404,
+      "status": 404
+    }
+  },
+  "LOCAL_PROXY_PORT": 7141,
+  "MIGRATION_RESULT": {
+    "empty_tables": 15,
+    "migrations": 9,
+    "status": "PASS",
+    "tables": 15,
+    "triggers": 4
+  },
+  "NETWORK_ISOLATION": "PASS",
+  "NEW_CONTAINERS": {
+    "api": "btwn-b5-93c11eba6002-api",
+    "db": "btwn-b5-93c11eba6002-db",
+    "migration": "btwn-b5-93c11eba6002-migration",
+    "proxy": "btwn-b5-93c11eba6002-proxy"
+  },
+  "NEW_NETWORKS": {
+    "dbnet": "btwn-b5-93c11eba6002-dbnet",
+    "proxynet": "btwn-b5-93c11eba6002-proxynet"
+  },
+  "PINNED_IMAGES": "3/3 PASS",
+  "PREEXISTING_CONTAINERS_UNCHANGED": "PASS",
+  "PRODUCTION_DATABASE_ACCESSED": "NO",
+  "RECOVERY": "RETAIN_OWNED_RESOURCES_AND_EVIDENCE; DO_NOT_RESTART_TMPFS_DB_OR_RERUN_BLINDLY",
+  "RELEASE_GATE": "V1_NO_GO",
+  "RESOURCES_CREATED": true,
+  "RUNNING_APP_SOURCE": "73/73 PASS",
+  "SELF_TEST": {
+    "CHANGED_BYTES": true,
+    "IDENTITY": true,
+    "LOOPBACK": true,
+    "MANIFEST": true,
+    "NO_PORTS": true,
+    "PLAN": true,
+    "PUBLIC_REJECT": true,
+    "PUBLISHED_REJECT": true,
+    "WRONG_DB": true,
+    "WRONG_GATE": true,
+    "WRONG_IMAGE": true,
+    "WRONG_LABEL": true,
+    "WRONG_STAGE": true
+  },
+  "SOURCE_AFTER": "140/140 PASS",
+  "STATUS": "PASS",
+  "SYNTHETIC_DB_CREATED": true,
+  "TAILSCALE_MODIFIED": "NO",
+  "WECHAT_CREDENTIALS_INJECTED": "NO"
+}

@@ -1,0 +1,3 @@
+# L3-P1-E R2
+Windows: extract exact package into canonical Testing/Scripts with no overwrite. Run only python -I -B run_p1e_r2.py. All historical launchers and archives are inert evidence.
+Isolated: python -I -B run_p1e_r2.py --isolated-synthetic. Windows joint gate verifies PR25 exact main, four R1 failure references, all original pins, 41 canonical registry rows and 21 R1 package files. A/B/C/D/E tests unchanged. No Docker, DB, F, live transport, release or baseline promotion. Filesystem behavior limited to actual synthetic test scope. R1 diagnostic retains original local files; raw streams not independently accessible.

@@ -1,0 +1,17 @@
+{
+  "account_projection_pass": true,
+  "bound_relation_pass": true,
+  "contract_run": "B5_2D5C_R2_20261127_185904_23637f12",
+  "exact_exposed_token_revocation": false,
+  "fingerprint": "bb1132b5da355b6ab029c62512c159345b43347f126fd091f33b5e052d088165",
+  "import_run": "B5_2E1_20261127_190334_07ceb511",
+  "old_token_denial_evidence_run": "B5_2E3B_R2_20261127_193806_66aad0ee",
+  "one_valid_session_per_account": true,
+  "ownership": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2D5B_20261127_185256_f32ce877\\OWNERSHIP.json",
+  "prior_account_run": "B5_2E2B_20261127_191929_497d30da",
+  "release_gate": "V1_NO_GO",
+  "session_reset_confirmed": true,
+  "source_manifest_sha256": "8c0b8482ee670f745c0bda3000db3089c6429e61f6240170869f7716ec9b751b",
+  "status": "PASS",
+  "user_supplied_old_tokens_denied": true
+}

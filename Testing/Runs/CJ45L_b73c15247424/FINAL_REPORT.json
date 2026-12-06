@@ -1,0 +1,27 @@
+{
+    "status":  "PASS_SCOPED_WINDOWS_JOINT_REVIEW_REQUIRED",
+    "target":  "dcdf719e57776dea5eef3dd3abd8efaf358ea4b2",
+    "checks":  [
+                   "SOURCE_HASH_AND_NATIVE_PARSE",
+                   "DOWNLOAD_PACKAGE_IDENTITY",
+                   "EXCLUSIVE_SOURCE_AND_ARCHIVE_PRESERVED",
+                   "ZIP_ALL_42_MEMBERS_VERIFIED",
+                   "CANDIDATE_EXACT_42_READBACK",
+                   "PYTHON_ISOLATED_STARTUP",
+                   "JOINT_REPORT_23_PLUS_360_AND_SYNC",
+                   "FINAL_SOURCE_AND_PACKAGE_READBACK"
+               ],
+    "script_sha256":  "7d026379744e767bc1e867b96c4e3f204816b7293f0fc3a14124a49c81e0eb5d",
+    "package_sha256":  "646318728ce686443363540cf1f8f133783314952e4fece8d89fd966dd545f74",
+    "candidate":  "CJ45",
+    "python":  "3.13.15",
+    "runner_exit":  0,
+    "runner_stderr_bytes":  0,
+    "joint_report_path":  "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ45_20261204_131412_1baac3fd369c\\RESULTS.json",
+    "joint_report_sha256":  "581092ec60b1ab4fb96af7da409b0dfb713c5b9e772ab0af8c3be2fae73b2ffd",
+    "local_sync":  "PASS_SCOPED",
+    "build_passed":  23,
+    "joint_passed":  360,
+    "release":  "V1_NO_GO",
+    "error":  null
+}

@@ -1,0 +1,897 @@
+[
+  {
+    "sha256": "01d354eb0c0105324243a3544225adc39a84fc0f0d0a02987c75a5bb1214f6ec",
+    "paths": [
+      "Development/Patches/BTWN_B5_1A_20261127_163456_b8958aed.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1A_prepare.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "047bcac148eaea313037bc15b181b67690a53ad46e7c43692674bbeaa5f0fb39",
+    "paths": [
+      "Development/Patches/b4_unified_u7b_r2_20261127_115641_709027c7.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "056f397be251d01179385bf081465ac37993acd43fba7e7aa02b7ed6dee058bb",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_r9_20261127_155322_49062f40.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "091a8a05695a90069f20013f5e68444f3a029baa79290b23e0a6e009cdeb81c3",
+    "paths": [
+      "Development/Patches/b4_9b1_cache_r1.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL",
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "0a0537a3dc7b9b542a757fc7432ef2b6818abb4b87338bbb5931d75f6bf3a4da",
+    "paths": [
+      "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_R3_独立验证退出码修正版.ps1"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "0db6a6c3fe4da9bf588e844f272335d1e7c26de2b676dc3b4ce8cbb98045efcd",
+    "paths": [
+      "Development/Patches/b4_unified_u9b3b_r1_20261127_134335_0a234977.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "0efa86d0ea74d71e2297b12e6851725d831850e4bc5b66f0b348b71dccc5d3c9",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_r7_20261127_154602_4308bf90.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "0f5dd311a81bf30c58fa8a698c84ff0b7ea669affbf70e32f7a76149e47db6ac",
+    "paths": [
+      "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_R2_原子握手修正版.ps1"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "120cf084849076e365e67e575adfb022066d6c3a3fa6cf87c377147fa5c53aca",
+    "paths": [
+      "Documentation/Archive/Downloads_20261125_205834_613249/archive_summary.txt"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "129d48a79209ab50494f6f48d7387d62866b8ea89569e378f38762ed62e00e55",
+    "paths": [
+      "Development/Patches/b4_unified_u9b3b_r2_20261127_134734_92fd3e23.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "137aa67ee6312a28ed1ca3f8a8596f8582fc033303e6cf98e625594bc37d029a",
+    "paths": [
+      "Development/Patches/b4_unified_u9b1_r1_20261127_122111_dcaefa13.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "144c3dc64e3652f3f3a54257841560291e3ecd7f995160715c2c410e8e0f81de",
+    "paths": [
+      "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/review.json"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "18203c11953238772443452227c55a43cc789faf242906bd240e5121e5849fa7",
+    "paths": [
+      "Development/Patches/b4_unified_u6d_r1_20261127_112416_e28cee7f.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "1998a651c1d193030def1942b570a35235a2d2722bf6bc4a4d7579a41bc7783f",
+    "paths": [
+      "docs/local-private/originals/docs/handovers/CoupleJudge_BTWN_DEV_HANDOVER_2026-11-02_SESSION_END.md"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "1b04228e411b3416767862b1bfc14fee1311e15480127fa745bc5997e32ac1c8",
+    "paths": [
+      "Development/Patches/b4_9b3a_protocol_r1.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL",
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "1becb64f70fb37e4af5515ae585f986423283e939c9e6e9435ee9bb65d8eef1c",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_r10_20261127_155608_1ec1ef91.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "1dd96c2474bb58d93f69eaffdfad214fd96d0fd9e2ad24780fa1d5c05019088d",
+    "paths": [
+      "Development/Patches/b4_8a_supervisor_r1.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL",
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "2635424daa5d995b13fe87149d6067ed77996744ce144018ca2971356f00caf8",
+    "paths": [
+      "Development/Patches/b4_unified_u12f_r2_20261127_161149_dc4dfef9.py"
+    ],
+    "reason": [
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "285a62358b9b2ef037b46e64820854ac20f710e078269e0374b479afd4fb1826",
+    "paths": [
+      "Development/Patches/BTWN_B5_1A_R3_20261127_163959_1d236cb7.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1A_prepare_R3.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "2885a67b04292f68383bb87e0c0cae7a68d4fbf7de86db60436756668959f517",
+    "paths": [
+      "Development/Patches/b4_unified_u7b_r3_20261127_120316_3dba7411.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "2c55c76a3b30fa2daee7db544eb14f4dac998301a7096810243dac501007f95e",
+    "paths": [
+      "Development/Patches/B4_3B1_Patch_20261125_211350_abd784cc/Source/test.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "2f650ed73076274dd8d7490fe3d2f67d342cf71b0f0b8b12f8c91cede695edaa",
+    "paths": [
+      "Development/Patches/b4_9a_network_r1.py"
+    ],
+    "reason": [
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "3a6c682cddd5a1c142b018f6d5088cd8e54e56b0ec52a1c7ae7048d30ee15a3e",
+    "paths": [
+      "Development/Patches/b4_unified_u5c_r1_20261127_112602_dc141966.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "3d7d6b16850454693bacbd8ff55b6bbdf917e5b76bffc6ee3243fe6b1cee0494",
+    "paths": [
+      "Development/Patches/b4_unified_u7b_r1_20261127_115528_15b83a0d.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "3f254339973a5d619cfb9d5526e5b135cbb57dbacea31064de707ed92dc194d5",
+    "paths": [
+      "Testing/Evidence/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B3_R2_Diagnostics/full_report.txt"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "41cf0ee2b2f2b6a224cd81116d2125a580354d47dd3bb45b2483e0b97be17488",
+    "paths": [
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/b4_3c2a_backup_restore.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "42b53353b4280c8811759d2345a4c3053be6071a46048f4a6dbf9de85a574e53",
+    "paths": [
+      "Development/Patches/BTWN_U13_finalize_R2_20261127_162825_7ea1c72b.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_U13_finalize_R2.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "43a3af934b7087ca5267a7af7ea50a2f67ec94a0d529f0938c01ea29984bffff",
+    "paths": [
+      "Development/Patches/b4_4b2a_http_r1.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "4b3034ea77043b28e6471dfdd7c164787ab4b747bb582ae098b4fb5dbd2231e6",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_r4_20261127_154013_21a2337a.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "4c012f3c9c04e452b29803520a8d87072b84bc85dfd8fd422b4cb78b4cd7e3ed",
+    "paths": [
+      "Testing/Scripts/b4_3c2a_backup_restore_r2.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "4ca83b57fed9fd1914324dc6b34f6f3f7ce7aa10a91b8507ee1d3550a6c31755",
+    "paths": [
+      "Development/Patches/BTWN_B5_2D4_20261127_174650_9a0edb81.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2D4_build.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "4e0f8b7a2ecf7e6159bd43becd129290cb269128dc104453277b2de4cfa432f6",
+    "paths": [
+      "Development/Patches/b4_6b2_write_send_r1.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "500eabc0eb48e7319aef4d8fcfac128f735ff8638d79762c3a368303ee4cbe74",
+    "paths": [
+      "Documentation/Archive/Recovered_20261125_205649_da33ba/archive_summary.txt"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "53f394b30fc51f425c7d8f52d6047f67f6c3289975eb83e6128632a22fc21455",
+    "paths": [
+      "Testing/Scripts/b4_3c2a_backup_restore_r3.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "551d5e3ac54f7bf88d2c955f0cd1e6c1e95969f315ce28f51305e6023194940c",
+    "paths": [
+      "Documentation/Archive/Downloads_20261125_205834_613249/cleanup_plan_20261125_210105.csv",
+      "Documentation/Archive/Downloads_20261125_205834_613249/cleanup_plan_20261125_210257.csv"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "57cb6bbaedadef7e25d5e2d78e13d7abd581e9db132d063e00676a48488e33fc",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_r2_20261127_153708_6a532a10.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "59b981428ca71fdc8b4957383f3e74d66566cd82703cf07b51d5a15d1f0e034c",
+    "paths": [
+      "Testing/Evidence/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B3_R2_Diagnostics/probe_3f4b3_real_send_unlink.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "5d2c8a504b395e5dd0a9f79115dcc74732c36f04fef35283fbf205efc9c21a33",
+    "paths": [
+      "Development/Patches/b4_unified_u12f_20261127_161043_c516372b.py"
+    ],
+    "reason": [
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "6310a16e0d62620152b9d67dd04178ebd4c9748627084ce9bb6dc4019a1692b2",
+    "paths": [
+      "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/wechat_auth.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "63f335be424fe1ca6c59e285d61b8e99c9a3ae8d3e31564c795cd25d46abad0d",
+    "paths": [
+      "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_R2_414f02e8.ps1"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "65f815d16f7c228a2639b01231b9c1d0da0d72b74ea757b366182d816656cf6b",
+    "paths": [
+      "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/CONFIG_DRIFT_REVIEW.md"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "6a0f5747f5e3625d7ba87ef0c1f741aa90cf847de30f7aff9299789433c303a1",
+    "paths": [
+      "Development/Patches/b4_8b_entry_r1.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL",
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "6c1d5eb3f5f74a73b3e4501edbfbc6afc5d495c770b939f6ca393b4f58cdbe21",
+    "paths": [
+      "Development/Patches/b4_7_regression_r1.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "6dbc50e89deccee11e5f6992802d4d1e1083845edd9e6177a56570d9e2a5b050",
+    "paths": [
+      "Development/Patches/b4_6a_private_get_r1.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "73bc3e50cf050289622332ccf4a42bed86061602e565c730601119fff5b7b79f",
+    "paths": [
+      "Documentation/Archive/Downloads_20261125_205834_613249/cleanup_result_20261125_210257.csv"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "753ae079f0bca3d01e4d050b9a033e30941d018468eafe2914cb5a7f12cc20e0",
+    "paths": [
+      "Development/Patches/b4_unified_u9b2b_r1_20261127_131953_5a623f84.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "7802bdb1fb88628759a6a7904cd970d6d7cf8104d8344f482f6e11b27e14dc8a",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_r6_20261127_154231_79e7ccd4.py",
+      "Development/Patches/b4_unified_u11i_r6_20261127_154403_f0ef7af3.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "786ced395d1e01ec06e55da3a36feaa3e12d8b1d53fcaf1f1f513eabe0d4904a",
+    "paths": [
+      "Development/Patches/b4_6b1_pending_r1.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "7b1384d27a6317059ec5605565363568b4593b6d0eaba719720376fc20adef72",
+    "paths": [
+      "Development/Patches/b4_9b6b_wire_r1.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL"
+    ]
+  },
+  {
+    "sha256": "7dbcd6a49eade903fe811a88ec5fb039cf4bb92885de52f1ef8ce829f15f41d3",
+    "paths": [
+      "Testing/Evidence/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B3_R2_Diagnostics/probe_3f4b3_r3_diagnostic.py",
+      "Testing/Scripts/Downloads_20261125_205834_613249/probe_3f4b3_r3_diagnostic.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "7eab16defc46aabda438399e02f189909efd190d0714c08eca53a840e6f5f5a2",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_r3_20261127_153902_590c93bb.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "80241d54f018c1266cf30950d19d198baa58d2ed3e348f519b8cf5688562ebf4",
+    "paths": [
+      "Development/Downloads_Archive/Documents/20261127_180330_8b09349e/CoupleJudge_Reusable_Development_Assets_v1.0.md"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "84b1d65e9081af316ae591d8fa71a6fe1b8a1c1309c0205500c1d09125840cb4",
+    "paths": [
+      "Testing/Runs/Downloads_Archive/20261127_180330_8b09349e/RDC-STD-003_v1.0.md"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "86bd81e4dc391da2a4525b31c660879b21f06841d781db5a05d17ca7936c45cd",
+    "paths": [
+      "Development/Patches/b4_unified_u9b2b_r2_20261127_134031_3014760e.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "8c5e53b4ff8baecf06858a77fd10f0416a040ee75934c6f2fe1e1f9910d3f5c9",
+    "paths": [
+      "Development/Patches/b4_6c1_account_invite_r1.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL"
+    ]
+  },
+  {
+    "sha256": "8dfc286c95605294fb00a48a2f7c0eb8301d04141105e8edf4debf3cb961fba1",
+    "paths": [
+      "Development/Patches/BTWN_B5_2B_20261127_173047_f0c27ccd.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2B_identity.py"
+    ],
+    "reason": [
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "8f3a119bc509788fd8b4bdc289984a57de8141a5438c5ca894087b584c6aa50e",
+    "paths": [
+      "Development/Patches/BTWN_B5_2D3_20261127_174353_adf378bf.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2D3_protocol.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "923076c4186798d52b0f036ddb4d4f7d7f0c2ffdd9d882eb55aa87c4c48f8504",
+    "paths": [
+      "Documentation/Archive/Recovered_20261125_205649_da33ba/archive_manifest.csv"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "93c4e0702de630b7965b6b1bc66f95a443718177fb7ab0fc913b42025f8bd9ea",
+    "paths": [
+      "Development/Patches/BTWN_B5_2D1_20261127_173711_ebc18a07.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2D1_prepare.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "95171d7e8f2343f294ae4be8eab9a0a56799846effc37a825b428faebfaedc88",
+    "paths": [
+      "Development/Patches/b4_9b6a_taro_build_r1.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "968648cbe9d7f54b6d2cb0092d140a7e51ae37607e85e11112d18ce97df37ff4",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_r2_prepare_20261127_153708_35d77da5.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "980a42044bc8cb3df157e580bda04e2f26104b949554b14c17ee5b005d097821",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_prepare_20261127_153446_e7289efc.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "9c4f17378c42e4ad56350a7223647f40f3fe591bc43503815018d92101e1039e",
+    "paths": [
+      "Development/Patches/b4_unified_u9b2a_r2_20261127_131809_322d6f65.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "9d934b8a9da4e45899324dd8967e0e43f8588f46752cf5d4617001ea55b46a6c",
+    "paths": [
+      "Development/Patches/b4_unified_u9b3b_d1_20261127_134542_e957a00e.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "a323d929f907776f5d653fc70662c9d57fc13400960eddc0fba6a0a1ee8a5d3a",
+    "paths": [
+      "Development/Patches/b4_9b2_proxy_r1.py"
+    ],
+    "reason": [
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "ac458929054a60df1a01419631c77575ec02b5517b6d7aab288e86e9d1dc6d19",
+    "paths": [
+      "Development/Patches/b4_5b_main_r1.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "af12f48c76108ce0a5d80a96997558f317cf326d75b8ad616e54f84c8eb1adab",
+    "paths": [
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/collect_couplejudge_reusable_assets_v1_1.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL"
+    ]
+  },
+  {
+    "sha256": "b0f5778667a124d684e4f5a646c615255f97cdd8b05d1c3892b31df975e4c68c",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_r11_prepare_20261127_155828_6b8b1700.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "b4a6a4eab51fe1f178312a862f99049936736fad56bb9afef843775b416ed9ee",
+    "paths": [
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/b4_3c1_revision_test.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "b86604daaf8539fb8f7e3cb517fb5bd77d849688015f31e1905a26ed30253c03",
+    "paths": [
+      "Development/Patches/BTWN_B5_2D2_20261127_173946_6da756a7.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2D2_runtime.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "c3a60fd872a66ef7eaded40771c50ffc553ae4ea42da25c6f890df4d889fd503",
+    "paths": [
+      "Development/Tools/BTWN_Main_Sync_Review_20261127_180722_e6fa83f0.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "c756c1867012b0074dd055fabc4aa6bf066832823f335214ef1713eb5375ea2d",
+    "paths": [
+      "Documentation/Archive/Downloads_20261125_205834_613249/downloads_archive_manifest.csv"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "cb8b62e3c692b0cc7503ad3460c469d8b89f981c170e2e5c7c7b95092f1cd7c1",
+    "paths": [
+      "Development/Patches/BTWN_B5_2A_20261127_171750_aea3f093.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2A_diagnose.py"
+    ],
+    "reason": [
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "cc2541fb7fe2a5ce5b6cac26b5a632ccdd1ba4e9a10548fd189ed972df824597",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_r8_prepare_20261127_155152_cbdff10b.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "cd53b669573bb200f2217d4ce36c0bfc829e3d489d7a44327d4cdec95ed4aa04",
+    "paths": [
+      "Development/Patches/b4_5a_safe_send_r1.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "cdf7e286e4b37c9d31bfbebce8bc826028fa2056ddef8af67341ab392be9ca97",
+    "paths": [
+      "Development/Patches/b4_9b6c_https_r1.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/b4_9b6c_https_r1.py"
+    ],
+    "reason": [
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "ced71458d5d8fb6a919575a8ca342b4fdaa1330c4ec07f8fc8b85ca851e5c611",
+    "paths": [
+      "Development/Patches/BTWN_B5_1A_R2_20261127_163640_2a5c3afa.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1A_prepare_R2.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "cf1de557c75093222e3b72705d775eb8c3250e8a50b00bafe3038d6129d17fc8",
+    "paths": [
+      "Development/Patches/b4_unified_u9b3b_r2_prepare_20261127_134734_eaceaf81.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "d1d8e100b080e8a33514b07aa9634f1b0909ad07449151702da0aaec690a7578",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_r11_20261127_155828_42d5dcff.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "d22b441e3777286fddf2d40db02fa0c8fa16c7f1ed5c7685b9a571b4bb8c0abc",
+    "paths": [
+      "Development/Patches/b4_unified_u9a_r1_20261127_121749_98dadc39.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "d2acaf67a26fde7229827069e509e21309a76c14ce3bd9898d3a175f8ecc2e34",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_r5_20261127_154150_8e88ea9d.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "d489870742492f11319e2ce126c80b7c287db3db8cc126790c0c14ffcec2226e",
+    "paths": [
+      "Development/Patches/b4_9b3a_protocol_r2.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL",
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "d5ad5a9e20c4bf37a428fe0ee9eda1ebcd1dd55b7d92f02b985c7cccda4d319b",
+    "paths": [
+      "Development/Patches/b4_unified_u10a_r1_20261127_135440_6012dd87.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "d85bad36846339f6361bc3d3406968c42f3c1ecc61a0fdb7c162c25d6a906a3c",
+    "paths": [
+      "Development/Patches/BTWN_B5_2C_20261127_173356_02801c2e.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_2C_unbound.py"
+    ],
+    "reason": [
+      "SENSITIVE_ASSIGNMENT"
+    ]
+  },
+  {
+    "sha256": "db3bb23b830f4f540833d171248f702f1c9a5c5e3d411bf9ddf36b9e79cd2821",
+    "paths": [
+      "Development/Patches/b4_unified_u12bc_20261127_160345_c231b376.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "e9ce54ada7dc3e2677c3a907113d6301df5dc9fc8ebbb96cc5c3eaf7d201db9a",
+    "paths": [
+      "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/Source/run_mysql.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "eb534444133a319b30beb6ab2d03ebf8fd756bde29ce1250a945ccbd02100e73",
+    "paths": [
+      "Development/Patches/b4_4b2b_terminal_r1.py"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "ec1e025e012325791feda0d1e1493efd6249c5c6ef03f3a14421a39989efd20e",
+    "paths": [
+      "docs/local-private/originals/docs/handovers/CoupleJudge_BTWN_DEV_HANDOVER_2026-11-02_STEP_6_80_62_RUNTIME_PAUSED.md"
+    ],
+    "reason": [
+      "SCOPE_OR_PRIOR_SENSITIVE_FLAG"
+    ]
+  },
+  {
+    "sha256": "ecc0cc075ef29f2760a20b93de7c655026d44b43fe063d2487846dfa646647f2",
+    "paths": [
+      "Development/Patches/b4_unified_u9b3a_r1_20261127_134205_415d559a.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "f069aba13edbfcd2cf88008e8b8425e103cd7f4e50601848d9c9f87a0a75f793",
+    "paths": [
+      "Development/Patches/b4_6c2_unlink_r1.py"
+    ],
+    "reason": [
+      "LONG_ENCODED_LITERAL"
+    ]
+  },
+  {
+    "sha256": "f18c1ef8d1d6baddc7bd7e81aca21f87970f90aa2aa03e289db61472fb2d28b5",
+    "paths": [
+      "Development/Patches/b4_unified_u9b2b_r2_prepare_20261127_134031_e2ae1d89.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "f258800256ff509d19f7b2a4e2edef4c57d46f1d43faacd9a6276157eaf94bcb",
+    "paths": [
+      "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_真实MySQL故障恢复一键测试.ps1"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "f4453cdb42e9cf0cace32e55c2167929df7f589fb2c461045716d5ab82a7f766",
+    "paths": [
+      "Development/Patches/b4_unified_u9b2a_r1_20261127_122312_747dceaf.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "f5ff0c87965a86d8e5f4047107045eeca01f93bda9a6c92796c5c35e3088a992",
+    "paths": [
+      "Development/Patches/b4_unified_u9b4_r1_20261127_135310_89f463d4.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "fb2ad35b25dc3bd606f69efcda4358b9f5284065692afdd25268f29103fdae17",
+    "paths": [
+      "Development/Patches/BTWN_B5_1B_20261127_164256_9d70f434.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1B_preflight.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "fb61ac29a47fa974829e11178427747cc941b2e6ce633975ebad82e2c8cb2936",
+    "paths": [
+      "Development/Patches/b4_unified_u11i_r8_20261127_155152_d077863d.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  },
+  {
+    "sha256": "ff022a2072916c180dd76789b50d255b540fa67f96939e43d83b0dbd53fc0061",
+    "paths": [
+      "Development/Patches/BTWN_U13_finalize_20261127_162400_0ab33d94.py",
+      "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_U13_finalize.py"
+    ],
+    "reason": [
+      "LOCAL_PATH"
+    ]
+  }
+]

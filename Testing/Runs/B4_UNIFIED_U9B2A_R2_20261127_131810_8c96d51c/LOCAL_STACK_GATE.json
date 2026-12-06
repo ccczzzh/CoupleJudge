@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "local_proxy_url": "http://127.0.0.1:7140",
+  "build_fingerprint": "0868263fdb577cd8151009676ce85cf0cddad10817d9c8b4e98c017fac55a609",
+  "backend_image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+  "wechat_credentials_injected": false,
+  "tailscale_modified": false
+}

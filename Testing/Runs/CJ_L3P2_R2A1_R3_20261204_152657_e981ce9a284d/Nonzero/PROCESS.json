@@ -1,0 +1,28 @@
+{
+  "executable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+  "argv": [
+    "-NoProfile",
+    "-NonInteractive",
+    "-File",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\r2a1_r3.ps1",
+    "-RunId",
+    "CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d",
+    "-Mode",
+    "Nonzero",
+    "-SourceHash",
+    "b653e997c1b6fd2a104ee793db41f7e30b3b9a52ec7bc6d331250b103ebf0ee7",
+    "-DependencyHash",
+    "39e96f1ba9b9610c4bbac419e89fd2cf7d619804f7431f787eff53b7514019cd",
+    "-SyntheticHash",
+    ""
+  ],
+  "started": true,
+  "exit_code": 23,
+  "timed_out": false,
+  "error": null,
+  "stdout_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Nonzero\\PROCESS.stdout",
+  "stderr_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Nonzero\\PROCESS.stderr",
+  "stdout_bytes": 202,
+  "stderr_bytes": 0,
+  "duration_ms": 651
+}

@@ -1,0 +1,1291 @@
+{
+  "status": "PASS_SCOPED_PREFLIGHT",
+  "stage": "COMPLETE_PREFLIGHT",
+  "failure": null,
+  "intended_exit": 0,
+  "scope": "DOC_ONLY_SYNC_AND_REMAINING_PREFLIGHT",
+  "source_sha256": "EE0FB211D623E7357605C95BA8B5176502FB76ACE9ADDAEE8C0406591C50EA29",
+  "source_bytes": 27544,
+  "prior_r3_sha256": "a288d91efab9b9b254883e14495a5eb8393b553fa373474c369414ffef4d7323",
+  "prior_r31_sha256": "932554a02bc3cf04e6c1a10496b41713086fa8e0b0ec8cc1e95dfa24b72d0d67",
+  "prior_report_sha256": "f56484e2df66d8e382bca26f80f411bd8f7b46956ffcfb99ae5398b3fa613511",
+  "source_revision": "R3.1_RESUME",
+  "sync_status": "PASS_SCOPED_DOC_ONLY",
+  "technical_base": "f6ff398ae7d953fe2917eb1057907285df4fb15a",
+  "governance_main": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+  "ll_version": "3.84",
+  "registry_version": "1.90",
+  "registry_count": 680,
+  "registry_blob": "643bd44f9d34577529c8d34e9cb88fb22d3bc23d",
+  "LL_PRECHECK": "PASS_SCOPED_RECORD_RECONCILED",
+  "LL_ERROR_RECORD": "UPDATED_PR65_CJ_LL_067_RESOLVED_SCOPED",
+  "LL_RETEST": "REUSED_PASS_SCOPED_GIT_WRAPPER_PR65",
+  "BASELINE_PRECHECK": "PASS_SCOPED",
+  "BASELINE_UPDATE": "UPDATED_PR65",
+  "baseline_keys": [
+    "CJ_B53_WINDOWS_GIT_EXE",
+    "CJ_B53_WINDOWS_PWSH_EXE"
+  ],
+  "expected_git_sha256": "c470d205517c7a53ceca321df16a6e4549fcd52b576ab4d09536d36f26fda5a9",
+  "expected_pwsh_sha256": "e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5",
+  "independent_review": 6204870734,
+  "preflight_authorization": "OWNER_APPROVED_PR65_DOC_ONLY_FF",
+  "git_sha256_observed": "C470D205517C7A53CECA321DF16A6E4549FCD52B576AB4D09536D36F26FDA5A9",
+  "pwsh_sha256_observed": "E94166ED9F376559C1359BAFB08BC49E463A494C330F67644EC1D9F1FFEB5EE5",
+  "checks": {
+    "powershell": "7.6.10",
+    "execution_policy": "RemoteSigned",
+    "source_parser": "PASS",
+    "original_r2": "MATCH",
+    "original_r3": "MATCH",
+    "prior_r31_source": "MATCH",
+    "prior_r31_report": "MATCH",
+    "git_file_version": "2.55.0.windows.4",
+    "git_product_version": "2.55.0.windows.4",
+    "git_runtime": "git version 2.55.0.windows.4",
+    "binary_identity": "MATCH_REGISTERED_SCOPED",
+    "repository_identity": "MATCH",
+    "remote_main": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+    "local_head_before": "8b37dade5c1241ca086f36215c5a7628c92be970",
+    "local_branch": "main",
+    "tracked_clean_before": true,
+    "worktree_count_before": 7,
+    "active_operation": "NONE_FOUND",
+    "relevant_hooks": "NONE_FOUND",
+    "old_registry_raw_blob": "dad31ec3616ad7fe6341525074be536a30794b1c",
+    "fetched_commit": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+    "commit_relation": "LOCAL_0_REMOTE_10",
+    "approved_changed_paths": [
+      "docs/BASELINE_REGISTRY.json",
+      "docs/INDEX.md",
+      "docs/LESSONS_LEARNED.md",
+      "docs/development/B53_CREATE_IDEMPOTENCY_R1_20261205/DELIVERY_STATUS.md"
+    ],
+    "untracked_target_collision": "NONE_FOUND_AT_ADDED_PATH",
+    "local_head": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+    "tracked_clean": true,
+    "worktree_count": 7,
+    "other_worktrees": "UNCHANGED",
+    "local_registry_blob": "daeffb7e7a44ad7364298e8f641eeeb451e8b65b",
+    "registry_bytes_match": false,
+    "registry_checkout_representation": "VERIFIED_CRLF_PROJECTION",
+    "local_registry_committed_blob": "643bd44f9d34577529c8d34e9cb88fb22d3bc23d",
+    "registry_version": "1.90",
+    "registry_count": 680,
+    "local_registry_committed_match": true,
+    "manifests": {
+      "backend\\requirements.txt": true,
+      "backend\\requirements-mysql.txt": true,
+      "frontend\\package.json": true,
+      "frontend\\package-lock.json": true
+    },
+    "dependency_inventory": {
+      "frontend\\node_modules\\@tarojs\\cli\\package.json": true,
+      "frontend\\node_modules\\@tarojs\\runtime\\package.json": true,
+      "frontend\\node_modules\\@tarojs\\webpack5-runner\\package.json": true,
+      "frontend\\node_modules\\react\\package.json": true
+    },
+    "tool_inventory": {
+      "node.exe": true,
+      "npm.cmd": true,
+      "python.exe": true
+    },
+    "final_identity": "MATCH",
+    "final_original_sources": "MATCH"
+  },
+  "git_calls": [
+    {
+      "number": 1,
+      "argv": [
+        "--version"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-001.stdout",
+        "bytes": 29,
+        "sha256": "EE99AC837D332EDD02242EE96DC88815573F74AE0C625BB5CDE4F0F4ADEAEE20"
+      },
+      "stderr": {
+        "file": "git-001.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 2,
+      "argv": [
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-002.stdout",
+        "bytes": 35,
+        "sha256": "3FB96ABDE12C35BC8D28701B3CCBD1878AB020C2D6EF7DC58101AC85C4121E63"
+      },
+      "stderr": {
+        "file": "git-002.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 3,
+      "argv": [
+        "config",
+        "--get",
+        "remote.origin.url"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-003.stdout",
+        "bytes": 43,
+        "sha256": "F5BB4981C207F3CE0CF4AE7D7EC060EDCF8B5AAF0FEAFD0D18546872EBA57D23"
+      },
+      "stderr": {
+        "file": "git-003.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 4,
+      "argv": [
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/main"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-004.stdout",
+        "bytes": 57,
+        "sha256": "03EF366D72B8C90E9D3E1522671BA6471961AA8FA694F2FE4386AFF3A8CFBB60"
+      },
+      "stderr": {
+        "file": "git-004.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 5,
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-005.stdout",
+        "bytes": 41,
+        "sha256": "81C70CCAA4EB569D85B03B33ACD68A2B07822F4F9D2B391ACCAEF80C2600B06A"
+      },
+      "stderr": {
+        "file": "git-005.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 6,
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-006.stdout",
+        "bytes": 5,
+        "sha256": "6403203DD5A0867EB14D104EE8A73730BD72DD9AD92E78D996A6DBA0A5DCFC01"
+      },
+      "stderr": {
+        "file": "git-006.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 7,
+      "argv": [
+        "--no-optional-locks",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=no"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-007.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-007.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 8,
+      "argv": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-008.stdout",
+        "bytes": 1230,
+        "sha256": "8ECDA01272DD8D39AA8538C0537BAB623187A878E08D630F489FC2FE979083BF"
+      },
+      "stderr": {
+        "file": "git-008.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 9,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "MERGE_HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-009.stdout",
+        "bytes": 16,
+        "sha256": "177A2E264397A63FD4CA222D5E7DEF6AD341761B019687C868C1C3C6B0F1B5FB"
+      },
+      "stderr": {
+        "file": "git-009.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 10,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "CHERRY_PICK_HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-010.stdout",
+        "bytes": 22,
+        "sha256": "C175B6954016190B096EC7BC6D85CD5901404FA97310842804FF66FE5F5613F9"
+      },
+      "stderr": {
+        "file": "git-010.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 11,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "REVERT_HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-011.stdout",
+        "bytes": 17,
+        "sha256": "AC4E11E5927F67C9E5D94C17D590E4AAAB763414DD4D6F0EDC648AA1CEF0A05C"
+      },
+      "stderr": {
+        "file": "git-011.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 12,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "REBASE_HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-012.stdout",
+        "bytes": 17,
+        "sha256": "D2F6A12A78FDF71603949DC6CF18BABEE6091D827C387B0DFCD4E471BE0D8E4B"
+      },
+      "stderr": {
+        "file": "git-012.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 13,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "rebase-merge"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-013.stdout",
+        "bytes": 18,
+        "sha256": "5A60707B506B85BBB3A3723159EBEE29411757473C030C89092587F6F31ED335"
+      },
+      "stderr": {
+        "file": "git-013.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 14,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "rebase-apply"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-014.stdout",
+        "bytes": 18,
+        "sha256": "D91D06A0D6E7D45EC75B2603EB5A91CF85899708C20F8825BA0107BA20736D19"
+      },
+      "stderr": {
+        "file": "git-014.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 15,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "sequencer"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-015.stdout",
+        "bytes": 15,
+        "sha256": "09C9A7D1D0657A7AC41C6F30FCDB4EFC0EC79AE85EF69D5D4C5F8912B698D013"
+      },
+      "stderr": {
+        "file": "git-015.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 16,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "BISECT_LOG"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-016.stdout",
+        "bytes": 16,
+        "sha256": "450B0AFABABDF10AC5819080881E0F93CEBF232303C5FC1E7B7706E0BC78034C"
+      },
+      "stderr": {
+        "file": "git-016.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 17,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "index.lock"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-017.stdout",
+        "bytes": 16,
+        "sha256": "6986B304E015D402DF4EBB21E181206FF68265F90B49BA4B04F8BE0D23D4232A"
+      },
+      "stderr": {
+        "file": "git-017.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 18,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "hooks/reference-transaction"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-018.stdout",
+        "bytes": 33,
+        "sha256": "EC331117C9D9C1CD0692AC67F8697900E34FFE3380BC50DE44BEC89655AF36DF"
+      },
+      "stderr": {
+        "file": "git-018.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 19,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "hooks/post-merge"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-019.stdout",
+        "bytes": 22,
+        "sha256": "BD869365E6488C5E8589958B5859A6C70EBCF09D33836051D4EFC6B391841257"
+      },
+      "stderr": {
+        "file": "git-019.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 20,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "hooks/pre-auto-gc"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-020.stdout",
+        "bytes": 23,
+        "sha256": "DD33525E3B92DFDB1A93AC82CBCFA2D1247878E96C22CC4F9542827B0187F11A"
+      },
+      "stderr": {
+        "file": "git-020.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 21,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "hooks/post-index-change"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-021.stdout",
+        "bytes": 29,
+        "sha256": "4448EF9E36622EA27C2F886BADE555CB116B495E7BFF238C53765BC4E3BAC06F"
+      },
+      "stderr": {
+        "file": "git-021.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 22,
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "hooks/fsmonitor-watchman"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-022.stdout",
+        "bytes": 30,
+        "sha256": "390529573BC06DF4D5386E8045E766EACB56C1FEE719890EF9D5BDFA1DFECA06"
+      },
+      "stderr": {
+        "file": "git-022.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 23,
+      "argv": [
+        "rev-parse",
+        "HEAD:docs/BASELINE_REGISTRY.json"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-023.stdout",
+        "bytes": 41,
+        "sha256": "294FDD9E6839EEBF5CA1520EE1D98E1793610F2D12464A1D643A41997A15DAB8"
+      },
+      "stderr": {
+        "file": "git-023.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 24,
+      "argv": [
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\docs\\BASELINE_REGISTRY.json"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-024.stdout",
+        "bytes": 41,
+        "sha256": "7C396FE94FA9F9DAB94B731CB21E3E0C9B0511CB6488A86BFF072B027A9D3981"
+      },
+      "stderr": {
+        "file": "git-024.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 25,
+      "argv": [
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "--no-write-fetch-head",
+        "--no-auto-maintenance",
+        "--refmap=",
+        "origin",
+        "fa5334f3b8c70ded5f8afbbc963fde4638067831"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-025.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-025.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 26,
+      "argv": [
+        "rev-parse",
+        "fa5334f3b8c70ded5f8afbbc963fde4638067831^{commit}"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-026.stdout",
+        "bytes": 41,
+        "sha256": "FBC66063FD97C2A1A575D7F9A7E2EE0F1723FD081407E99FD0EC25C5D4AEB986"
+      },
+      "stderr": {
+        "file": "git-026.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 27,
+      "argv": [
+        "merge-base",
+        "8b37dade5c1241ca086f36215c5a7628c92be970",
+        "fa5334f3b8c70ded5f8afbbc963fde4638067831"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-027.stdout",
+        "bytes": 41,
+        "sha256": "81C70CCAA4EB569D85B03B33ACD68A2B07822F4F9D2B391ACCAEF80C2600B06A"
+      },
+      "stderr": {
+        "file": "git-027.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 28,
+      "argv": [
+        "rev-list",
+        "--left-right",
+        "--count",
+        "8b37dade5c1241ca086f36215c5a7628c92be970...fa5334f3b8c70ded5f8afbbc963fde4638067831"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-028.stdout",
+        "bytes": 5,
+        "sha256": "D3594FF87F2DEC720A113F01B1F4464C6284F4A94A7B769853ACE7188AED1060"
+      },
+      "stderr": {
+        "file": "git-028.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 29,
+      "argv": [
+        "diff",
+        "--no-renames",
+        "--name-status",
+        "8b37dade5c1241ca086f36215c5a7628c92be970",
+        "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+        "--"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-029.stdout",
+        "bytes": 145,
+        "sha256": "709C70F8B09E2744B4D2F4A3A8C167CB4D775E8DE090573B6FAD75528ADDAC7D"
+      },
+      "stderr": {
+        "file": "git-029.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 30,
+      "argv": [
+        "rev-parse",
+        "fa5334f3b8c70ded5f8afbbc963fde4638067831:docs/BASELINE_REGISTRY.json"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-030.stdout",
+        "bytes": 41,
+        "sha256": "EBE3ACBA5DE27515C0AEE5AC99E2CA992AB51EEE5517B4824F823E3BC7753AFE"
+      },
+      "stderr": {
+        "file": "git-030.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 31,
+      "argv": [
+        "ls-files",
+        "-v",
+        "--",
+        "docs/BASELINE_REGISTRY.json"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-031.stdout",
+        "bytes": 30,
+        "sha256": "28DD59A01F01E5DEB3E6332EA3C4C9B525CCA6D6F02811511501ABFD54EC2CE1"
+      },
+      "stderr": {
+        "file": "git-031.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 32,
+      "argv": [
+        "rev-parse",
+        "fa5334f3b8c70ded5f8afbbc963fde4638067831:docs/INDEX.md"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-032.stdout",
+        "bytes": 41,
+        "sha256": "729954117E506948F6AD2DD1FCC7443501114433BAB8615180FE6365640D35AF"
+      },
+      "stderr": {
+        "file": "git-032.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 33,
+      "argv": [
+        "ls-files",
+        "-v",
+        "--",
+        "docs/INDEX.md"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-033.stdout",
+        "bytes": 16,
+        "sha256": "27FD9A134EFC91CFDBF6CD02CCCAC91A5E9CDD8D2FC2E52C37D017DE46AF945B"
+      },
+      "stderr": {
+        "file": "git-033.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 34,
+      "argv": [
+        "rev-parse",
+        "fa5334f3b8c70ded5f8afbbc963fde4638067831:docs/LESSONS_LEARNED.md"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-034.stdout",
+        "bytes": 41,
+        "sha256": "E50BE80715E011734679EE9FD20802013FCFF2F14466BA9FCC1A91A62FFDE9DF"
+      },
+      "stderr": {
+        "file": "git-034.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 35,
+      "argv": [
+        "ls-files",
+        "-v",
+        "--",
+        "docs/LESSONS_LEARNED.md"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-035.stdout",
+        "bytes": 26,
+        "sha256": "5586D1D7B9CEC8EFC54872E75A988219BBD8555969378D848ADC42DA9D894A57"
+      },
+      "stderr": {
+        "file": "git-035.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 36,
+      "argv": [
+        "rev-parse",
+        "fa5334f3b8c70ded5f8afbbc963fde4638067831:docs/development/B53_CREATE_IDEMPOTENCY_R1_20261205/DELIVERY_STATUS.md"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-036.stdout",
+        "bytes": 41,
+        "sha256": "A8B9C33669FAA09757CE3B73341B2CCB9A21F220A5CAE13F3602BB4CB883E2A2"
+      },
+      "stderr": {
+        "file": "git-036.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 37,
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-037.stdout",
+        "bytes": 41,
+        "sha256": "81C70CCAA4EB569D85B03B33ACD68A2B07822F4F9D2B391ACCAEF80C2600B06A"
+      },
+      "stderr": {
+        "file": "git-037.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 38,
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-038.stdout",
+        "bytes": 5,
+        "sha256": "6403203DD5A0867EB14D104EE8A73730BD72DD9AD92E78D996A6DBA0A5DCFC01"
+      },
+      "stderr": {
+        "file": "git-038.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 39,
+      "argv": [
+        "--no-optional-locks",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=no"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-039.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-039.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 40,
+      "argv": [
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/main"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-040.stdout",
+        "bytes": 57,
+        "sha256": "03EF366D72B8C90E9D3E1522671BA6471961AA8FA694F2FE4386AFF3A8CFBB60"
+      },
+      "stderr": {
+        "file": "git-040.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 41,
+      "argv": [
+        "merge",
+        "--ff-only",
+        "--no-overwrite-ignore",
+        "--no-autostash",
+        "--no-edit",
+        "fa5334f3b8c70ded5f8afbbc963fde4638067831"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-041.stdout",
+        "bytes": 449,
+        "sha256": "8F8E8D8CDA6F359048295D1F4183270353A46D633A5585BC24D51C2BA5DCEEC1"
+      },
+      "stderr": {
+        "file": "git-041.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 42,
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-042.stdout",
+        "bytes": 41,
+        "sha256": "FBC66063FD97C2A1A575D7F9A7E2EE0F1723FD081407E99FD0EC25C5D4AEB986"
+      },
+      "stderr": {
+        "file": "git-042.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 43,
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-043.stdout",
+        "bytes": 5,
+        "sha256": "6403203DD5A0867EB14D104EE8A73730BD72DD9AD92E78D996A6DBA0A5DCFC01"
+      },
+      "stderr": {
+        "file": "git-043.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 44,
+      "argv": [
+        "--no-optional-locks",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=no"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-044.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-044.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 45,
+      "argv": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-045.stdout",
+        "bytes": 1230,
+        "sha256": "F42D275B3C05E93F23812F606B785CBB9C6175CCAA598CF461F253E733A31681"
+      },
+      "stderr": {
+        "file": "git-045.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 46,
+      "argv": [
+        "rev-parse",
+        "HEAD:docs/BASELINE_REGISTRY.json"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-046.stdout",
+        "bytes": 41,
+        "sha256": "EBE3ACBA5DE27515C0AEE5AC99E2CA992AB51EEE5517B4824F823E3BC7753AFE"
+      },
+      "stderr": {
+        "file": "git-046.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 47,
+      "argv": [
+        "ls-files",
+        "-v",
+        "--",
+        "docs/BASELINE_REGISTRY.json"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-047.stdout",
+        "bytes": 30,
+        "sha256": "28DD59A01F01E5DEB3E6332EA3C4C9B525CCA6D6F02811511501ABFD54EC2CE1"
+      },
+      "stderr": {
+        "file": "git-047.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 48,
+      "argv": [
+        "rev-parse",
+        "HEAD:docs/INDEX.md"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-048.stdout",
+        "bytes": 41,
+        "sha256": "729954117E506948F6AD2DD1FCC7443501114433BAB8615180FE6365640D35AF"
+      },
+      "stderr": {
+        "file": "git-048.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 49,
+      "argv": [
+        "ls-files",
+        "-v",
+        "--",
+        "docs/INDEX.md"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-049.stdout",
+        "bytes": 16,
+        "sha256": "27FD9A134EFC91CFDBF6CD02CCCAC91A5E9CDD8D2FC2E52C37D017DE46AF945B"
+      },
+      "stderr": {
+        "file": "git-049.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 50,
+      "argv": [
+        "rev-parse",
+        "HEAD:docs/LESSONS_LEARNED.md"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-050.stdout",
+        "bytes": 41,
+        "sha256": "E50BE80715E011734679EE9FD20802013FCFF2F14466BA9FCC1A91A62FFDE9DF"
+      },
+      "stderr": {
+        "file": "git-050.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 51,
+      "argv": [
+        "ls-files",
+        "-v",
+        "--",
+        "docs/LESSONS_LEARNED.md"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-051.stdout",
+        "bytes": 26,
+        "sha256": "5586D1D7B9CEC8EFC54872E75A988219BBD8555969378D848ADC42DA9D894A57"
+      },
+      "stderr": {
+        "file": "git-051.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 52,
+      "argv": [
+        "rev-parse",
+        "HEAD:docs/development/B53_CREATE_IDEMPOTENCY_R1_20261205/DELIVERY_STATUS.md"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-052.stdout",
+        "bytes": 41,
+        "sha256": "A8B9C33669FAA09757CE3B73341B2CCB9A21F220A5CAE13F3602BB4CB883E2A2"
+      },
+      "stderr": {
+        "file": "git-052.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 53,
+      "argv": [
+        "ls-files",
+        "-v",
+        "--",
+        "docs/development/B53_CREATE_IDEMPOTENCY_R1_20261205/DELIVERY_STATUS.md"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-053.stdout",
+        "bytes": 73,
+        "sha256": "FA9D732A9E2A387480F989D1CC421FCBCE2A7592ACAABC689AE220EE6D0A91FD"
+      },
+      "stderr": {
+        "file": "git-053.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 54,
+      "argv": [
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\docs\\BASELINE_REGISTRY.json"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-054.stdout",
+        "bytes": 41,
+        "sha256": "15059153490510449B0B937A7AD12142085FDCBF9FA1DA28500FDFB70094486E"
+      },
+      "stderr": {
+        "file": "git-054.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 55,
+      "argv": [
+        "rev-parse",
+        "HEAD:docs/BASELINE_REGISTRY.json"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-055.stdout",
+        "bytes": 41,
+        "sha256": "EBE3ACBA5DE27515C0AEE5AC99E2CA992AB51EEE5517B4824F823E3BC7753AFE"
+      },
+      "stderr": {
+        "file": "git-055.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 56,
+      "argv": [
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/main"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-056.stdout",
+        "bytes": 57,
+        "sha256": "03EF366D72B8C90E9D3E1522671BA6471961AA8FA694F2FE4386AFF3A8CFBB60"
+      },
+      "stderr": {
+        "file": "git-056.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    }
+  ],
+  "limitations": [
+    "Only owner-approved four document paths may change via fast-forward; no force/reset/stash; raw registry checkout hash reported separately",
+    "Inventory only; no dependency execution or lockfile validation",
+    "Added target collision checked; no general untracked scan or isolated worktree creation",
+    "Prior R3.1 wrapper regression reused; no negative retest",
+    "No product source modification, push, Docker, database, F-drive, backend test, Taro build or release"
+  ],
+  "full_integration": "BLOCKED",
+  "r1_2": "PAUSED",
+  "release_gate": "V1_NO_GO"
+}

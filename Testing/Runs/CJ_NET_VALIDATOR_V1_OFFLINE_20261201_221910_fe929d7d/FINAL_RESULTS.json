@@ -1,0 +1,27 @@
+{
+  "stage": "CJ_NET_VALIDATOR_V1_OFFLINE_LOCAL",
+  "method": "CJ-NET-CANON-1",
+  "overall": "PASS_SCOPED_SYNTHETIC",
+  "error": "NONE",
+  "docker_commands": "NO",
+  "database_writes": "NO",
+  "f_drive_access": "NO",
+  "baseline_approved": "NO",
+  "historical_config_hash_match": "NOT_TESTED",
+  "v1_release": "NO_GO",
+  "run_id": "20261201_221910_fe929d7d",
+  "python": "3.13.15",
+  "source_sha256": {
+    "network_validator.py": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a",
+    "offline_tests.py": "306b907d53c250f0fb51a2fd14295e5ceca588e3888ed28f63f2988e2003f22f",
+    "run_offline.py": "39dc8aa2208ce5313683c0c74f1fcaeeae0205c9f21beb103dd53f75836632b5"
+  },
+  "child_exit_code": 0,
+  "inner_report_sha256": "beba244f734093d71ed7444019a56fa3a686275daeabdbe69456b0bd060e56b2",
+  "tests": 30,
+  "passed": 30,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "sources_unchanged": true
+}

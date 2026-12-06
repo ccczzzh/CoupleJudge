@@ -1,0 +1,23 @@
+{
+  "/api/v1/auth/wechat/login": {
+    "Proxy": "http://127.0.0.1:18069/api/v1/auth/wechat/login"
+  },
+  "/api/v1/couples/invites": {
+    "Proxy": "http://127.0.0.1:18069/api/v1/couples/invites"
+  },
+  "/api/v1/couples/invites/accept": {
+    "Proxy": "http://127.0.0.1:18069/api/v1/couples/invites/accept"
+  },
+  "/api/v1/couples/invites/revoke": {
+    "Proxy": "http://127.0.0.1:18069/api/v1/couples/invites/revoke"
+  },
+  "/api/v1/couples/me": {
+    "Proxy": "http://127.0.0.1:18069/api/v1/couples/me"
+  },
+  "/api/v1/decisions": {
+    "Proxy": "http://127.0.0.1:18069/api/v1/decisions"
+  },
+  "/health": {
+    "Proxy": "http://127.0.0.1:18069/health"
+  }
+}

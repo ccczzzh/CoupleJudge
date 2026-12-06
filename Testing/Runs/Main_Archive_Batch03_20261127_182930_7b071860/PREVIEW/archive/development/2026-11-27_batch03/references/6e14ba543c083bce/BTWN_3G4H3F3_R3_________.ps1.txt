@@ -1,0 +1,122 @@
+# BTWN 3F3-R3 evidence-only retrospective audit.
+# Windows PowerShell 5.1. No database, Docker, process termination, or file mutation.
+& {
+    $ErrorActionPreference = 'Stop'
+    $root = '<USER_HOME>\AppData\Local\Temp\CoupleJudge_P8F6I_Stage_567cb68e7134'
+    $tag = '50258ecf4180'
+    $work = Join-Path $root "P8F6I_3G4H3F3_$tag"
+    $review = '<PROJECT_ROOT>_G01_B1_Review'
+    $guard = Join-Path $root 'P8F6I_3G4H3E1_dc7e3c1e2652\backend\app\services\g01_asgi_couple_me_send_guard_stage_v4.py'
+    $expectedGuardHash = 'EA2D74FBE6FCC470BD260604F3983FE4FBF514FACA807E4EACE7140019291CB9'
+    $expectedHead = '753222b3924304ed81acc4727dad2d91eb131602'
+    $pass = $false
+
+    function Require([bool]$condition, [string]$label) {
+        if (-not $condition) { throw "AUDIT_REQUIREMENT_FAILED: $label" }
+        Write-Host "PASS: $label"
+    }
+
+    Write-Host '===== 3G-4H-3F3-R3 READ-ONLY EVIDENCE AUDIT ====='
+    try {
+        $paths = @{
+            Status = Join-Path $work 'verifier_exit_status.json'
+            Verifier = Join-Path $work 'verify_3f3.py'
+            Worker = Join-Path $work 'worker_stdout.txt'
+            VerifyStdout = Join-Path $work 'verifier_stdout.txt'
+            VerifyStderr = Join-Path $work 'verifier_stderr.txt'
+            LauncherStdout = Join-Path $work 'verifier_launcher_stdout.txt'
+            LauncherStderr = Join-Path $work 'verifier_launcher_stderr.txt'
+            Report = Join-Path $work 'full_report.txt'
+        }
+        foreach ($name in $paths.Keys) {
+            Require (Test-Path -LiteralPath $paths[$name] -PathType Leaf) "FILE_PRESENT_$name"
+        }
+
+        $proof = [IO.File]::ReadAllText($paths.Status) | ConvertFrom-Json -ErrorAction Stop
+        Require ($proof.protocol -ceq 'BTWN_3F3_R3_DIRECT_VERIFIER_EXIT_V1') 'EXIT_PROTOCOL_MATCH'
+        Require ($proof.tag -ceq $tag) 'RUN_TAG_MATCH'
+        Require ($null -ne $proof.returncode -and [int]$proof.returncode -eq 0) 'DIRECT_VERIFIER_RETURN_CODE_ZERO'
+        Require ([int64]$proof.launcher_pid -gt 0) 'RECORDED_LAUNCHER_PID_PRESENT'
+        $actualHash = (Get-FileHash -LiteralPath $paths.Verifier -Algorithm SHA256).Hash
+        Require ($actualHash -ceq [string]$proof.verifier_sha256) 'VERIFIER_SHA256_MATCH'
+
+        $worker = [IO.File]::ReadAllText($paths.Worker)
+        foreach ($marker in @(
+            'PASS: REAL_MYSQL_CONNECTION',
+            'PASS: PRIVATE_RESPONSE_BODY_HELD',
+            'PASS: NONCOOPERATIVE_SEND_IGNORED_CANCEL',
+            'PASS: V4_GUARD_STILL_PENDING_AFTER_SEND_TIMEOUT',
+            'PASS: MYSQL_USER_ROW_LOCK_RETAINED_DURING_HUNG_SEND',
+            'MYSQL_AUTH_ROW_PROBE_RESULT: MYSQL_1205',
+            'PASS: MYSQL_AUTH_ROW_LOCK_RETAINED_DURING_HUNG_SEND',
+            'PASS: NO_PRIVATE_BODY_FORWARDED_BEFORE_FAILSTOP',
+            'READY: 3F3_WORKER_HOLDING_REAL_MYSQL_LOCKS'
+        )) {
+            Require ($worker.Contains($marker)) "WORKER_EVIDENCE_$($marker.Split(':')[0].Trim())"
+        }
+
+        $verifierOutput = [IO.File]::ReadAllText($paths.VerifyStdout)
+        foreach ($marker in @(
+            'START: INDEPENDENT_POST_KILL_MYSQL_VERIFIER',
+            'PASS: POST_KILL_USERS_LOCK_REACQUIRED',
+            'PASS: POST_KILL_AUTH_SESSIONS_LOCK_REACQUIRED',
+            'PASS: ORIGINAL_COUPLE_STILL_ACTIVE_BEFORE_UNLINK',
+            'PASS: REAL_UNLINK_AFTER_PROCESS_KILL_COMMITTED',
+            'PASS: TERMINAL_STATE_AND_MEMBERSHIPS_CONSISTENT',
+            'P8_F6I_3G4H3F3_MYSQL_RECOVERY_AFTER_KILL_PASS'
+        )) {
+            Require ($verifierOutput.Contains($marker)) "POST_KILL_EVIDENCE_$($marker.Split(':')[0].Trim())"
+        }
+        Require (([IO.File]::ReadAllText($paths.LauncherStdout)).Contains('DIRECT_VERIFIER_EXIT_CODE: 0')) 'LAUNCHER_RECORDED_EXIT_ZERO'
+        Require ([string]::IsNullOrWhiteSpace([IO.File]::ReadAllText($paths.VerifyStderr))) 'VERIFIER_STDERR_EMPTY'
+        Require ([string]::IsNullOrWhiteSpace([IO.File]::ReadAllText($paths.LauncherStderr))) 'LAUNCHER_STDERR_EMPTY'
+
+        $report = [IO.File]::ReadAllText($paths.Report)
+        $kill = $report.IndexOf('PASS: EXTERNAL_SUPERVISOR_TERMINATED_WORKER_PROCESS_TREE')
+        $verifyStart = $report.IndexOf('START: INDEPENDENT_POST_KILL_VERIFIER')
+        Require ($kill -ge 0 -and $verifyStart -gt $kill) 'FAILSTOP_OCCURRED_BEFORE_VERIFIER_START'
+        foreach ($marker in @(
+            'PASS: ATOMIC_HANDOFF_READY_WITH_MYSQL_LOCK_CLAIMS',
+            'PASS: HANDOFF_CONTAINER_IDENTITY_MATCHED',
+            'PASS: DISPOSABLE_MYSQL_CONTAINER_REMOVED_BY_UNIQUE_LABEL',
+            'PASS: EPHEMERAL_MYSQL_CREDENTIAL_FILE_REMOVED',
+            'Original Stage/source/runner unchanged: True',
+            'Review HEAD/branch/clean unchanged: True',
+            'P8_F6I_3G4H3F3_R3_NOT_CONCLUSIVE'
+        )) {
+            Require ($report.Contains($marker)) "SUPERVISOR_REPORT_$($marker.Split(':')[0].Trim())"
+        }
+        Require (-not (Test-Path -LiteralPath (Join-Path $work 'private_mysql_handoff.json'))) 'EPHEMERAL_HANDOFF_FILE_ABSENT'
+        Require (-not (Test-Path -LiteralPath (Join-Path $work 'private_mysql_handoff.new'))) 'EPHEMERAL_HANDOFF_TEMP_ABSENT'
+
+        Require ((Get-FileHash -LiteralPath $guard -Algorithm SHA256).Hash -ceq $expectedGuardHash) 'V4_GUARD_STILL_UNCHANGED'
+        $head = ((& git -C $review rev-parse HEAD) -join '').Trim(); $hc = $LASTEXITCODE
+        $branch = ((& git -C $review branch --show-current) -join '').Trim(); $bc = $LASTEXITCODE
+        $changes = @(& git -C $review status --porcelain=v1 -uall); $sc = $LASTEXITCODE
+        Require ($hc -eq 0 -and $bc -eq 0 -and $sc -eq 0 -and
+            $head -ceq $expectedHead -and
+            $branch -ceq 'review/g01-b1-recovery-20261121' -and
+            $changes.Count -eq 0) 'REVIEW_STILL_AT_EXPECTED_CLEAN_BASELINE'
+
+        $pass = $true
+    }
+    catch {
+        Write-Host "STOP: $($_.Exception.Message)" -ForegroundColor Red
+    }
+    finally {
+        if ($pass) {
+            Write-Host 'P8_F6I_3G4H3F3_R3_RETROSPECTIVE_EVIDENCE_AUDIT_PASS'
+            Write-Host 'FINDING: POST_KILL_MYSQL_RECOVERY_EVIDENCE_SUPPORTED'
+        }
+        else {
+            Write-Host 'P8_F6I_3G4H3F3_R3_RETROSPECTIVE_EVIDENCE_AUDIT_INCONCLUSIVE'
+        }
+        Write-Host 'ORIGINAL_R3_RUN_VERDICT: NOT_CONCLUSIVE'
+        Write-Host 'PROCESS_PID_EQUALITY: NOT_ASSERTED_RETROSPECTIVELY'
+        Write-Host 'NO_DATABASE_OR_DOCKER_ACCESSED'
+        Write-Host 'NO_FILES_OR_APPLICATION_CODE_MODIFIED'
+        Write-Host 'V5_PRODUCTION_INTEGRATION: NOT_TESTED'
+        Write-Host 'V1_NO_GO'
+        Write-Host '===== END ====='
+    }
+}

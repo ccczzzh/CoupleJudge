@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/RECOVERY",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "rev-parse",
+    "6933f949934cb47105267377f57fe978c574367d:test-only-source.txt"
+  ],
+  "step": "RECOVERY_BLOB_ID",
+  "started_utc": "2026-12-04T10:35:28.140030+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:35:28.143866+00:00",
+  "result": {
+    "step": "RECOVERY_BLOB_ID",
+    "args": [
+      "rev-parse",
+      "6933f949934cb47105267377f57fe978c574367d:test-only-source.txt"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "dcba4e9ea65336f09742a81ad91f59e4e12845c864dbaf925c8c6294b32c9bb0",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

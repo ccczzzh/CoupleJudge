@@ -1,0 +1,235 @@
+[
+  {
+    "version": "1.1-L3-P1F-R2",
+    "reviewed_main": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f",
+    "scope": "SYNTHETIC_END_TO_END_ONLY",
+    "status": "PASS_SCOPED_SYNTHETIC_REVIEW_REQUIRED",
+    "stage": "FINAL_EVIDENCE",
+    "primary_error": null,
+    "evidence_error": null,
+    "endpoint_operations": [
+      6,
+      6
+    ],
+    "evidence_chain": [
+      {
+        "endpoint_run": "20261204_131431_b07c00de801e4e57bcb602ced7128016",
+        "operation": "CONTEXT_SHOW",
+        "sha256": "190b4eaf8e893e3be2757b06ffc2d076e0195f71353cb95e8507e40a1a599578",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_b07c00de801e4e57bcb602ced7128016",
+        "operation": "CONTEXT_NAME",
+        "sha256": "b7616cd114579005506c44321ee0a7548e0f507ae081b9c9f7595a96191e837c",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_b07c00de801e4e57bcb602ced7128016",
+        "operation": "CONTAINER_IDS",
+        "sha256": "201f5bbe8ecb0344159d4d5e01255991e1cc2744c4288c0fc4e4add7c8eecabb",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_b07c00de801e4e57bcb602ced7128016",
+        "operation": "IMAGE_IDS",
+        "sha256": "800ffff152599c88804e18dc96253d3a289d504b15b17627d83de58d4fd8181e",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_b07c00de801e4e57bcb602ced7128016",
+        "operation": "VOLUME_NAMES",
+        "sha256": "4b3d004f97ff5f531252c62980f0b6d729cfe150cdc6857bc52261a7586f0fae",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_b07c00de801e4e57bcb602ced7128016",
+        "operation": "NETWORK_IDENTITIES",
+        "sha256": "5ed0158f5aaf1c97564a9c1e4a20627529b0988dd8f55bef951810a83e114f21",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_69fa7914639c4cf09dcefb5e5a17f438",
+        "operation": "CONTEXT_SHOW",
+        "sha256": "16787f1d4dd6091c20939f37c33c6c926379b49c7d999632b90e4e382034dbec",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_69fa7914639c4cf09dcefb5e5a17f438",
+        "operation": "CONTEXT_NAME",
+        "sha256": "837f6e62bcddac5813807dee75e28ec3f64da2e11d6414e147539e1ece1f9f1b",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_69fa7914639c4cf09dcefb5e5a17f438",
+        "operation": "CONTAINER_IDS",
+        "sha256": "11b16dc040c42b2b8ab08c7c7f5e38e16d67800267337cbcb5749443a453c492",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_69fa7914639c4cf09dcefb5e5a17f438",
+        "operation": "IMAGE_IDS",
+        "sha256": "fb77300f2e4086ff80f7191159be126ff70e3d18192901c6354b97c88bf80993",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_69fa7914639c4cf09dcefb5e5a17f438",
+        "operation": "VOLUME_NAMES",
+        "sha256": "b02b244b7d984502c1ce98733fe0fa6624dd2469b3e79d81d09bb04ee422afa3",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_69fa7914639c4cf09dcefb5e5a17f438",
+        "operation": "NETWORK_IDENTITIES",
+        "sha256": "8ceeaf6f42217238faf3042d62ef7a4fdb34fc897236fd01bbcb086881957aff",
+        "parsed": true
+      }
+    ],
+    "comparison": {
+      "version": "1.1-L3-P1D-R1",
+      "scope": "SYNTHETIC_ENDPOINT_COMPARISON_ONLY",
+      "status": "SYNTHETIC_ENDPOINT_MATCH_REVIEW_REQUIRED",
+      "historical_semantics_resolved": 0,
+      "unverified_gates": [
+        "SOURCE_FULL_CONFIG",
+        "DEPENDENCY_HELPER_FULL_CONFIG",
+        "FAILED_HELPER_FULL_CONFIG",
+        "HISTORICAL_ATTRIBUTE_MAPPING",
+        "NORMALIZED_PROJECTION_TRANSPORT",
+        "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+      ],
+      "baseline_approved": false,
+      "execution_authorized": false,
+      "live_capture": "NOT_EXECUTED",
+      "actual_cli_compatibility": "NOT_TESTED",
+      "release": "V1_NO_GO",
+      "capture_independence": "NOT_VERIFIED",
+      "intervening_activity": "NOT_VERIFIED",
+      "endpoint_comparison": "MATCH",
+      "containers": 17,
+      "images": 5,
+      "volumes": 1,
+      "networks": 10,
+      "old_state_review_count": 0,
+      "history": {
+        "observations_supplied": 0,
+        "unknown_fields": 0,
+        "representation_counts": {
+          "MISSING": 0,
+          "NULL": 0,
+          "UNKNOWN": 0,
+          "EMPTY_STRING": 0,
+          "EMPTY_LIST": 0,
+          "EMPTY_OBJECT": 0,
+          "OBSERVED_UNMAPPED": 0
+        },
+        "historical_comparison": "NOT_SUPPLIED"
+      },
+      "synthetic_known_state_review": {
+        "scope": "INVENTED_KNOWN_STATE_EXAMPLES_ONLY",
+        "counts": {
+          "MATCH": 1,
+          "DIFFERENCE_REVIEW": 1
+        }
+      }
+    },
+    "historical_semantics_resolved": 0,
+    "unverified_gates": [
+      "SOURCE_FULL_CONFIG",
+      "DEPENDENCY_HELPER_FULL_CONFIG",
+      "FAILED_HELPER_FULL_CONFIG",
+      "HISTORICAL_ATTRIBUTE_MAPPING",
+      "NORMALIZED_PROJECTION_TRANSPORT",
+      "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+    ],
+    "normalized_projection_transport": "NOT_TESTED_REAL",
+    "capture_independence": "NOT_VERIFIED",
+    "intervening_activity": "NOT_VERIFIED",
+    "actual_cli_compatibility": "NOT_TESTED",
+    "runtime": "NOT_EXECUTED",
+    "baseline_approved": false,
+    "execution_authorized": false,
+    "release": "V1_NO_GO",
+    "run_id": "20261204_131431_21ff82a72e6842558953a9df49cb5123",
+    "summary_sha256": "7a77da6c001f7aec437aa72f4424d6b96fabcfd6920504b1de6354fd6e5ce9d6",
+    "final_evidence": "VERIFIED"
+  },
+  {
+    "version": "1.1-L3-P1F-R2",
+    "reviewed_main": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f",
+    "scope": "SYNTHETIC_END_TO_END_ONLY",
+    "status": "BLOCKED",
+    "stage": "ENDPOINT_2_TRANSPORT",
+    "primary_error": "TRANSPORT_TIMEOUT",
+    "evidence_error": null,
+    "endpoint_operations": [
+      6,
+      1
+    ],
+    "evidence_chain": [
+      {
+        "endpoint_run": "20261204_131431_ca3854923df5451b9b2a31db92a3f1eb",
+        "operation": "CONTEXT_SHOW",
+        "sha256": "3c3117f7b7e1ed6a3e1bfde0116ae4b091ed264a6a663702acda64fdce25dab6",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_ca3854923df5451b9b2a31db92a3f1eb",
+        "operation": "CONTEXT_NAME",
+        "sha256": "ce55466892b08a2d9fa7b4a1287de141ff3dd2f98d19b2a71d577cb4b18aad54",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_ca3854923df5451b9b2a31db92a3f1eb",
+        "operation": "CONTAINER_IDS",
+        "sha256": "1f8cd2731400f53482c7079b14798cfe2a8316296c4b2b01849f118a57109add",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_ca3854923df5451b9b2a31db92a3f1eb",
+        "operation": "IMAGE_IDS",
+        "sha256": "265c53d1b5883f4b7e45d47895dcb5ed3e3c77cf83c6216c5ed6a4f93a2c30cd",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_ca3854923df5451b9b2a31db92a3f1eb",
+        "operation": "VOLUME_NAMES",
+        "sha256": "d3a5a82564c5330ae8ebe2e790016bf419dd6f4b46fc1bfd41c57ecf2d02a192",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_ca3854923df5451b9b2a31db92a3f1eb",
+        "operation": "NETWORK_IDENTITIES",
+        "sha256": "10551798288d931eb57fc078e3b643f26c44ff5b95655647c6d7ab75162998a3",
+        "parsed": true
+      },
+      {
+        "endpoint_run": "20261204_131431_0321a2920c5d418e8fda1da7978ad6d8",
+        "operation": "CONTEXT_SHOW",
+        "sha256": "39b1dfb6731bdf3e777f224c0e70fb58f7e3c563d4f8418accbd61e1872c4ff2",
+        "parsed": false
+      }
+    ],
+    "comparison": null,
+    "historical_semantics_resolved": 0,
+    "unverified_gates": [
+      "SOURCE_FULL_CONFIG",
+      "DEPENDENCY_HELPER_FULL_CONFIG",
+      "FAILED_HELPER_FULL_CONFIG",
+      "HISTORICAL_ATTRIBUTE_MAPPING",
+      "NORMALIZED_PROJECTION_TRANSPORT",
+      "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+    ],
+    "normalized_projection_transport": "NOT_TESTED_REAL",
+    "capture_independence": "NOT_VERIFIED",
+    "intervening_activity": "NOT_VERIFIED",
+    "actual_cli_compatibility": "NOT_TESTED",
+    "runtime": "NOT_EXECUTED",
+    "baseline_approved": false,
+    "execution_authorized": false,
+    "release": "V1_NO_GO",
+    "run_id": "20261204_131431_71412562949141d5b8afafe697a0a0d9",
+    "summary_sha256": "fe4641ec22c4cbf688c5800622bf17c9250ac49b01aa73b620ca6b631f2a1b20",
+    "final_evidence": "VERIFIED"
+  }
+]

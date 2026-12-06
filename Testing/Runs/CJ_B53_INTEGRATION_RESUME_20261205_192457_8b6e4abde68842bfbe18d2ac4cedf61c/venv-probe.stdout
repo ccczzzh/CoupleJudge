@@ -1,0 +1,6 @@
+IMPORT_PASS=sqlalchemy==2.1.4
+IMPORT_PASS=fastapi==0.143.1
+IMPORT_PASS=uvicorn==0.54.0
+IMPORT_PASS=httpx==0.28.1
+IMPORT_PASS=alembic==1.20.0
+{"python_version": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]", "prefix": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\.venv", "base_executable": "D:\\Python 3\\python.exe", "isolated": true, "database_environment": "ABSENT", "imports": {"sqlalchemy": "2.1.4", "fastapi": "0.143.1", "uvicorn": "0.54.0", "httpx": "0.28.1", "alembic": "1.20.0"}}

@@ -1,0 +1,10 @@
+PASS: positive notice
+PASS: conflict notice
+PASS: multiple sentences preserved
+PASS: no notice
+PASS: invalid option boundary
+PASS: unknown format fallback
+PASS: stored A selected
+PASS: repeat read stable
+PARSER_CORE_PASS: 8/8
+

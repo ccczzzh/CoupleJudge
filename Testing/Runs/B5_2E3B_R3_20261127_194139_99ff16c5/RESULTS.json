@@ -1,0 +1,146 @@
+{
+  "AUTH_LOGOUT_REQUESTS": 0,
+  "B5_2E3B_GATE": "FAIL",
+  "BOUND_RELATION": "PASS",
+  "CONTAINER_CHANGES_BY_SCRIPT": "NO",
+  "D1_SOURCE": "140/140 PASS",
+  "D5C_CONTRACTS": "109/109 PASS",
+  "DB_WRITES": "SCOPED_AUTH_SESSION_RESET_ATTEMPTED",
+  "ELAPSED_SECONDS": 83.89,
+  "ERROR": "Fresh login/session or preservation check failed; do not repeat reset",
+  "ERROR_TYPE": "RuntimeError",
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2E3B_R3_20261127_194139_99ff16c5",
+  "EXIT_CODE": 1,
+  "FAILED_STAGE": "Awaiting one fresh login on each device",
+  "FROZEN_PAYLOAD": "56/56 PASS",
+  "GIT_STAGE_COMMIT_PUSH": "NO",
+  "PREVIOUS_OLD_TOKEN_REVOCATION": "R2_REPORT_2/2_DENIED",
+  "PRODUCTION_ACCESS": "NO",
+  "REAL_WECHAT_LOGIN": "USER_REPORTED; SCRIPT_NO_LOGIN",
+  "RELEASE_GATE": "V1_NO_GO",
+  "RESET_ATTEMPTED": true,
+  "RESET_CONFIRMED": 2,
+  "RESET_PRESERVATION": "PASS",
+  "RUNNING_APP_SOURCE": "73/73 PASS",
+  "SELF_TEST": {
+    "ACTIVE_OLD_REJECT": true,
+    "COLLISION_REJECT": true,
+    "COPY_EXACT": true,
+    "COUNT_INCONSISTENCY_REJECT": true,
+    "CURRENT_COUNTS": true,
+    "DRIFT_REJECT": true,
+    "DUP_ACTIVE_REJECT": true,
+    "DUP_PREFIX": true,
+    "FULL_ID_REJECT": true,
+    "GATE_ACCEPT": true,
+    "GATE_COUNT_REJECT": true,
+    "GATE_FALSE_CHECK_REJECT": true,
+    "GATE_WRONG_OWNER_REJECT": true,
+    "HTTPS_CONSTRUCTOR_WIRING": true,
+    "IMPORT_CONFIG": true,
+    "IMPORT_COUNT": true,
+    "LOGOUT_204": true,
+    "LOGOUT_BODY_REJECT": true,
+    "MISSING_ROW_REJECT": true,
+    "MULTIPLE_ACTIVE_REJECT": true,
+    "NO_ACTIVE_REJECT": true,
+    "OLD_200_REJECT": true,
+    "OLD_401": true,
+    "OTHER_TABLE_REJECT": true,
+    "PREFIX_PAIR": true,
+    "PRIOR_GATE": true,
+    "PRIOR_GATE_REJECT": true,
+    "PROJECTION_PASS": true,
+    "R2_FAILURE_REJECT": true,
+    "READ_PROBE_SYNTAX": true,
+    "REAL_LOOPBACK_EMPTY_POST": true,
+    "REAL_LOOPBACK_HEALTH": true,
+    "REAL_LOOPBACK_LEGACY": true,
+    "REAL_LOOPBACK_POST": true,
+    "REJECT_ACCOUNT_BOUND_FLAG": true,
+    "REJECT_ACCOUNT_NO_OTHER_VALID_SESSIONS": true,
+    "REJECT_ACCOUNT_ONE_CURRENT_MEMBERSHIP": true,
+    "REJECT_ACCOUNT_ONE_LIVE_RELATIONSHIP": true,
+    "REJECT_ACCOUNT_ONE_VALID_SESSION": true,
+    "REJECT_ACCOUNT_PRIOR_SESSION_REVOKED": true,
+    "REJECT_ACCOUNT_UNIQUE_PREFIX": true,
+    "REJECT_ACCOUNT_WECHAT_IDENTITY_PRESENT": true,
+    "REJECT_COUNT_AUTH_SESSIONS": true,
+    "REJECT_COUNT_COUPLES": true,
+    "REJECT_COUNT_COUPLE_INVITES": true,
+    "REJECT_COUNT_CURRENT_COUPLE_MEMBERSHIPS": true,
+    "REJECT_COUNT_DECISIONS": true,
+    "REJECT_COUNT_USERS": true,
+    "REJECT_REL_ACTIVE": true,
+    "REJECT_REL_CORRECT_PARTNERS": true,
+    "REJECT_REL_MEMBER_SIDES_MATCH": true,
+    "REJECT_REL_NO_DECISIONS": true,
+    "REJECT_REL_NO_PRIOR_RELATIONSHIP": true,
+    "REJECT_REL_ONE_ACCEPTED_INVITE": true,
+    "REJECT_REL_UNIQUE_PREFIX": true,
+    "RESET_PROBE_SYNTAX": true,
+    "SCOPED_CHANGE": true,
+    "SESSION_COUNTS": true,
+    "SESSION_GATE": true,
+    "SHARED_WECHAT_REJECT": true,
+    "UNAPPROVED_CHANGE_REJECT": true,
+    "WRONG_APPID_REJECT": true,
+    "WRONG_HOST_REJECT": true
+  },
+  "SESSION_COUNTS_BEFORE": {
+    "A": {
+      "active": 0,
+      "expired_unrevoked": 0,
+      "revoked": 1,
+      "total": 1
+    },
+    "B": {
+      "active": 2,
+      "expired_unrevoked": 0,
+      "revoked": 1,
+      "total": 3
+    }
+  },
+  "SESSION_COUNTS_FINAL": {
+    "A": {
+      "active": 0,
+      "expired_unrevoked": 0,
+      "revoked": 1,
+      "total": 1
+    },
+    "B": {
+      "active": 1,
+      "expired_unrevoked": 0,
+      "revoked": 3,
+      "total": 4
+    }
+  },
+  "SESSION_COUNTS_RESET": {
+    "A": {
+      "active": 0,
+      "expired_unrevoked": 0,
+      "revoked": 1,
+      "total": 1
+    },
+    "B": {
+      "active": 0,
+      "expired_unrevoked": 0,
+      "revoked": 3,
+      "total": 3
+    }
+  },
+  "STATUS": "FAIL",
+  "TAILSCALE_CHANGES_BY_SCRIPT": "NO",
+  "TRACE": [
+    {
+      "file": "BTWN_B5_2E3B_R3_20261127_194139_c43ab29b.py",
+      "function": "main",
+      "line": 380
+    },
+    {
+      "file": "BTWN_B5_2E3B_R3_20261127_194139_c43ab29b.py",
+      "function": "need",
+      "line": 18
+    }
+  ]
+}

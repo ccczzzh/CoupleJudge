@@ -1,0 +1,106 @@
+"""Isolated V4 ASGI send cleanup experiment.
+
+Not installed in app.main. Not production-ready.
+
+The synchronous MySQL transaction continues to be managed by V2.
+V4 additionally cancels and joins downstream send tasks before
+allowing the database worker to unwind on timeout/cancellation.
+"""
+
+import asyncio
+
+from anyio import CancelScope
+
+from app.services.g01_asgi_couple_me_send_guard_stage_v2 import (
+    StageCoupleMeSendGuardV2,
+)
+
+
+class StageCoupleMeSendGuardV4(StageCoupleMeSendGuardV2):
+
+    async def __call__(self, scope, receive, send):
+
+        if not (
+            scope.get("type") == "http"
+            and scope.get("method") == "GET"
+            and scope.get("path") == "/api/v1/couples/me"
+        ):
+            return await self.inner_app(scope, receive, send)
+
+        abort = asyncio.Event()
+
+        async def managed_send(message):
+
+            if abort.is_set():
+                raise asyncio.CancelledError()
+
+            send_task = asyncio.create_task(send(message))
+            abort_task = asyncio.create_task(abort.wait())
+
+            try:
+                completed, _ = await asyncio.wait(
+                    {send_task, abort_task},
+                    return_when=asyncio.FIRST_COMPLETED,
+                )
+
+                if abort_task in completed or abort.is_set():
+                    raise asyncio.CancelledError()
+
+                # Propagate downstream send errors.
+                await send_task
+
+                if abort.is_set():
+                    raise asyncio.CancelledError()
+
+            finally:
+                # CRITICAL V4 CHANGE:
+                # A timeout in the parent AnyIO CancelScope must
+                # not leave send_task running after DB lock release.
+                if not send_task.done():
+                    send_task.cancel()
+
+                if not abort_task.done():
+                    abort_task.cancel()
+
+                # Shield cleanup from the outer AnyIO deadline.
+                # Wait for both owned tasks to finish before
+                # returning control to the SQL transaction.
+                with CancelScope(shield=True):
+                    await asyncio.gather(
+                        send_task,
+                        abort_task,
+                        return_exceptions=True,
+                    )
+
+        # An independent task owns the database worker lifecycle.
+        inner = asyncio.create_task(
+            StageCoupleMeSendGuardV2.__call__(
+                self,
+                scope,
+                receive,
+                managed_send,
+            )
+        )
+
+        try:
+            return await asyncio.shield(inner)
+
+        except asyncio.CancelledError:
+            abort.set()
+
+            # Preserve V3's request-cancellation handshake.
+            # Never abandon a worker holding MySQL row locks.
+            while not inner.done():
+                try:
+                    await asyncio.shield(inner)
+                except asyncio.CancelledError:
+                    continue
+                except BaseException:
+                    break
+
+            try:
+                inner.result()
+            except BaseException:
+                pass
+
+            raise

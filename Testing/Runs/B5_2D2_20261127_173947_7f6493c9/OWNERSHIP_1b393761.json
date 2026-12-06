@@ -1,0 +1,35 @@
+{
+  "containers": {
+    "api": {
+      "id": "93422a0b16749bc2dfec9fe99ee016efa2098edc5a4cc076a51db9e087de3319",
+      "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+      "name": "btwn-b5-93c11eba6002-api"
+    },
+    "db": {
+      "id": "3da99e6e2f7be5ce927c3d3ee0e89d2e67975aff97051c5c8c019e3c00475d67",
+      "image": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+      "name": "btwn-b5-93c11eba6002-db"
+    },
+    "migration": {
+      "id": "140ffe97e79115840c25f5d4c8c42440ae0ad57eebbcbeb8d39da7d98c6d0a7e",
+      "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+      "name": "btwn-b5-93c11eba6002-migration"
+    }
+  },
+  "database": "btwn_b4_synthetic",
+  "label": "btwn.b5.nonce",
+  "local_proxy_port": 7141,
+  "networks": {
+    "dbnet": {
+      "id": "527e2f34ab9c290d42b8d1570f5c8421f8a09d639bebfa61c96433409773722d",
+      "name": "btwn-b5-93c11eba6002-dbnet"
+    },
+    "proxynet": {
+      "id": "0729b2b3760be82db27048392036f0dea01b9278cc2639612b44e90736cc2756",
+      "name": "btwn-b5-93c11eba6002-proxynet"
+    }
+  },
+  "nonce": "93c11eba60024310b441a93454ef8a60",
+  "source_manifest_sha256": "8c0b8482ee670f745c0bda3000db3089c6429e61f6240170869f7716ec9b751b",
+  "stage": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B5_2D1_20261127_173711_d3846b21"
+}

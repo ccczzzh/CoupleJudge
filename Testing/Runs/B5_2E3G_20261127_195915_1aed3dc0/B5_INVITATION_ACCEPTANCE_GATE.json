@@ -1,0 +1,24 @@
+{
+  "accepted_cases": 2,
+  "checks": {
+    "ACTUAL_TITLES": true,
+    "A_CREATOR": true,
+    "BOTH_ACCEPTED": true,
+    "BOTH_CREATED": true,
+    "B_CREATOR": true,
+    "GLOBAL_SESSION_COUNT": true,
+    "NO_PROPOSALS": true,
+    "PHONE_FRESH_AFTER_EXPOSURE": true,
+    "RELATION_AND_COUNTS": true,
+    "RELATION_NONEMPTY": true,
+    "RESPONSE_TIMESTAMPS": true,
+    "SESSION_COUNTS": true,
+    "TWO_DISTINCT_CASES": true
+  },
+  "creator_run": "B5_2E3E_R2_20261127_195359_7e02165b",
+  "fingerprint": "bb1132b5da355b6ab029c62512c159345b43347f126fd091f33b5e052d088165",
+  "ownership": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2D5B_20261127_185256_f32ce877\\OWNERSHIP.json",
+  "release_gate": "V1_NO_GO",
+  "source_manifest_sha256": "8c0b8482ee670f745c0bda3000db3089c6429e61f6240170869f7716ec9b751b",
+  "status": "PASS"
+}

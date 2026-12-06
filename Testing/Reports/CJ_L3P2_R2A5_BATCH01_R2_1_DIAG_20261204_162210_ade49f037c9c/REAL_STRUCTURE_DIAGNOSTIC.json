@@ -1,0 +1,2400 @@
+[
+  {
+    "key": "R11",
+    "path": "Testing\\Reports\\RECOVERY_R1_1_INSPECT_FIELDS_20261128_205012_a8b75ff2.json",
+    "expected_size": 9322,
+    "expected_sha256": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+    "before": "MATCH",
+    "after": "MATCH",
+    "encoding": "UTF8_NO_BOM",
+    "status": "STRUCTURE_CAPTURED_NOT_SEMANTICALLY_ACCEPTED",
+    "error": null,
+    "shape": [
+      {
+        "path": "$",
+        "type": "Object",
+        "children": 23,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/TEST",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STATUS",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS",
+        "type": "Array",
+        "children": 14,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/mysql_tmpfs",
+        "type": "False",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/configured_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/runtime_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/0/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/mysql_tmpfs",
+        "type": "False",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/configured_ports",
+        "type": "Array",
+        "children": 1,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/configured_ports/0",
+        "type": "Object",
+        "children": 3,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/configured_ports/0/container_port",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/configured_ports/0/host_port",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/configured_ports/0/loopback_only",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/runtime_ports",
+        "type": "Array",
+        "children": 1,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/runtime_ports/0",
+        "type": "Object",
+        "children": 3,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/runtime_ports/0/container_port",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/runtime_ports/0/host_port",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/runtime_ports/0/loopback_only",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/1/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/mysql_tmpfs",
+        "type": "False",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/configured_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/runtime_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/2/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/mysql_tmpfs",
+        "type": "False",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/configured_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/runtime_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/3/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "EMPTY",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/mysql_tmpfs",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/configured_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/runtime_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/4/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "EMPTY",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/mysql_tmpfs",
+        "type": "False",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/configured_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/runtime_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/5/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/mysql_tmpfs",
+        "type": "False",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/configured_ports",
+        "type": "Array",
+        "children": 1,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/configured_ports/0",
+        "type": "Object",
+        "children": 3,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/configured_ports/0/container_port",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/configured_ports/0/host_port",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/configured_ports/0/loopback_only",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/runtime_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/6/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/mysql_tmpfs",
+        "type": "False",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/configured_ports",
+        "type": "Array",
+        "children": 1,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/configured_ports/0",
+        "type": "Object",
+        "children": 3,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/configured_ports/0/container_port",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/configured_ports/0/host_port",
+        "type": "String",
+        "children": null,
+        "detail": "EMPTY",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/configured_ports/0/loopback_only",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/runtime_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/7/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "EMPTY",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/mysql_tmpfs",
+        "type": "False",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/configured_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/runtime_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/8/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "EMPTY",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/mysql_tmpfs",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/configured_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/runtime_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/9/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "EMPTY",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/mysql_tmpfs",
+        "type": "False",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/configured_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/runtime_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/10/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/mysql_tmpfs",
+        "type": "False",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/configured_ports",
+        "type": "Array",
+        "children": 1,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/configured_ports/0",
+        "type": "Object",
+        "children": 3,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/configured_ports/0/container_port",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/configured_ports/0/host_port",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/configured_ports/0/loopback_only",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/runtime_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/11/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "EMPTY",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/mysql_tmpfs",
+        "type": "False",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/configured_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/runtime_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/12/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13",
+        "type": "Object",
+        "children": 10,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/name",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/listed_state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/image",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/state",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/mount_types",
+        "type": "String",
+        "children": null,
+        "detail": "EMPTY",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/mysql_tmpfs",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/configured_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/runtime_ports",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS/13/network_count",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES",
+        "type": "Array",
+        "children": 3,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/0",
+        "type": "Object",
+        "children": 2,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/0/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/0/available",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/1",
+        "type": "Object",
+        "children": 2,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/1/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/1/available",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/2",
+        "type": "Object",
+        "children": 2,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/2/id",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES/2/available",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/FIELD_ERRORS",
+        "type": "Array",
+        "children": 0,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMPLEMENTATION_AUTHORIZED",
+        "type": "False",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/PREVIOUS_REPORT_PIN",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINER_IDENTITY",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/FIELDS_CHECKED",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/FIELD_ERROR_COUNT",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/LOCAL_IMAGE_COUNT",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_IMAGE_AVAILABLE",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/HISTORICAL_API_IMAGE_FOUND",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/HISTORICAL_PROXY_IMAGE_FOUND",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ORIGINAL_RESOURCE_INVENTORY",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ELAPSED_SECONDS",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_CHANGES",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_EXEC",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DATABASE_QUERIES",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DB_WRITES",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIALS_PRINTED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/IMAGES_PULLED",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RELEASE_GATE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      }
+    ],
+    "identity_value_matches": [],
+    "r11": {
+      "containers": 14,
+      "images": 3,
+      "mysql_tmpfs_true": 3,
+      "mysql_tmpfs_false": 11,
+      "host_port_empty": 1,
+      "host_port_nonempty": 4,
+      "exact_identity_pairs": 0,
+      "unbound": 14,
+      "semantic": "UNKNOWN_HISTORICAL"
+    }
+  },
+  {
+    "key": "D4",
+    "path": "Testing\\Reports\\RECOVERY_R1_2_D4_20261128_213908_44bf1186.json",
+    "expected_size": 8409,
+    "expected_sha256": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+    "before": "MATCH",
+    "after": "MATCH",
+    "encoding": "UTF8_BOM",
+    "status": "STRUCTURE_CAPTURED_NOT_SEMANTICALLY_ACCEPTED",
+    "error": null,
+    "shape": [
+      {
+        "path": "$",
+        "type": "Object",
+        "children": 48,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/TEST",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RUN_ID",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STATUS",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/FINAL_STAGE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/FAILURE",
+        "type": "Null",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_CONTEXT",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RECOVERY_CONTAINER",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RECOVERY_CONTAINER_ID",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RECOVERY_VOLUME",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RECOVERY_NETWORK",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RECOVERY_NETWORK_ID",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RECOVERY_DATABASE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS",
+        "type": "Object",
+        "children": 14,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/BASELINE_PIN",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/RESOURCE_IDENTITY",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/CONTAINER_LABEL",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/VOLUME_LABEL",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/NETWORK_LABEL",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/MYSQL_VERSION",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/GLOBAL_FOREIGN_KEY_CHECKS",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/SESSION_FOREIGN_KEY_CHECKS",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/BUSINESS_SCHEMA_EMPTY",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/DOCKER_DATA_FILESYSTEM",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/WINDOWS_HOST_DISK",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/STARTUP_WARNINGS",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/CREDENTIAL_PROTECTION",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ACCEPTANCE_RESULTS/FINAL_INVENTORY",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION",
+        "type": "Object",
+        "children": 6,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION/version",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION/database",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION/current_user",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION/business_table_count",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION/global_foreign_key_checks",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MYSQL_CONFIGURATION/session_foreign_key_checks",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY",
+        "type": "Object",
+        "children": 7,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/FILESYSTEM",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/TOTAL_GIB",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/USED_GIB",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/AVAILABLE_GIB",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/USED_PERCENT",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/PRE_CREATION_CAPACITY_CHECK",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DOCKER_DISK_CAPACITY/CAPACITY_THRESHOLD",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY",
+        "type": "Object",
+        "children": 6,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY/DRIVE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY/LOCATION_SOURCE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY/TOTAL_GIB",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY/AVAILABLE_GIB",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY/BACKING_FILE_MAPPING",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/WINDOWS_DISK_CAPACITY/CAPACITY_THRESHOLD",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW",
+        "type": "Object",
+        "children": 11,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/LOG_SCOPE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/ERROR_COUNT",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNING_COUNT",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/PREVIOUS_WARNING_COUNT",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNING_COUNT_MATCH",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/READY_MARKER",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/INITIALIZATION_MARKER",
+        "type": "True",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/UNCLASSIFIED_WARNING_COUNT",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS",
+        "type": "Array",
+        "children": 8,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/0",
+        "type": "Object",
+        "children": 2,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/0/CODE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/0/CATEGORY",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/1",
+        "type": "Object",
+        "children": 2,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/1/CODE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/1/CATEGORY",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/2",
+        "type": "Object",
+        "children": 2,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/2/CODE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/2/CATEGORY",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/3",
+        "type": "Object",
+        "children": 2,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/3/CODE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/3/CATEGORY",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/4",
+        "type": "Object",
+        "children": 2,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/4/CODE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/4/CATEGORY",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/5",
+        "type": "Object",
+        "children": 2,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/5/CODE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/5/CATEGORY",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/6",
+        "type": "Object",
+        "children": 2,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/6/CODE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/6/CATEGORY",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/7",
+        "type": "Object",
+        "children": 2,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/7/CODE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/WARNINGS/7/CATEGORY",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/RAW_LOGS_EXPORTED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/STARTUP_WARNING_REVIEW/FINAL_WARNING_DISPOSITION",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW",
+        "type": "Object",
+        "children": 11,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/SECURE_STORAGE_USER_REPORT",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/BOOTSTRAP_METHOD",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/DOCKER_ENV_VALUES_INSPECTED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/DOCKER_ADMIN_CAN_ACCESS_BOOTSTRAP_ENV",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/PROTECTED_SECRET_FILE_IMPLEMENTED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/WINDOWS_ACL_VERIFIED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/ORIGINAL_DESIGN_COMPLIANCE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/ROOT_SCOPE_PREVIOUSLY_VERIFIED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/PASSWORD_RESET",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/OWNER_EXCEPTION_APPROVED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIAL_PROTECTION_REVIEW/REMEDIATION_EXECUTED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CURRENT_CONTAINER_COUNT",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CURRENT_VOLUME_COUNT",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CURRENT_NETWORK_COUNT",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS_CREATED",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/VOLUMES_CREATED",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/NETWORKS_CREATED",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CONTAINERS_RESTARTED",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RESOURCES_REMOVED",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/OLD_DATABASE_QUERIES",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/OLD_DATABASE_WRITES",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/BUSINESS_DATA_WRITES",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MIGRATION_EXECUTED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ALEMBIC_EXECUTED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/DATABASE_CONFIGURATION_CHANGED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ROOT_PERMISSIONS_CHANGED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/CREDENTIALS_PRINTED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RAW_LOGS_EXPORTED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/AUTOMATIC_CLEANUP",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/PROJECT_SOURCE_MODIFIED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/GIT_COMMIT_EXECUTED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/GIT_PUSH_EXECUTED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/MASTER_TODOLIST_UPDATED",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/R1_2_FORMAL_GATE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/PERSISTENCE_RESTART_TEST",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/BACKUP_RESTORE_TEST",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/NEXT_STAGE_AUTHORIZED",
+        "type": "False",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RELEASE_GATE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/ELAPSED_SECONDS",
+        "type": "Number",
+        "children": null,
+        "detail": null,
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/REPORT_PATH",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/REPORT_SAVE",
+        "type": "String",
+        "children": null,
+        "detail": "NONEMPTY_REDACTED",
+        "semantic": "UNKNOWN_HISTORICAL"
+      }
+    ],
+    "identity_value_matches": [
+      {
+        "path": "$/RECOVERY_CONTAINER",
+        "role": "R1_SOURCE_CONTAINER",
+        "match": "EXACT_NAME_VALUE_ONLY",
+        "binding": "UNKNOWN_HISTORICAL"
+      },
+      {
+        "path": "$/RECOVERY_CONTAINER_ID",
+        "role": "R1_SOURCE_CONTAINER",
+        "match": "EXACT_ID_VALUE_ONLY",
+        "binding": "UNKNOWN_HISTORICAL"
+      }
+    ],
+    "r11": null
+  }
+]

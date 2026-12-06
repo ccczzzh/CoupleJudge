@@ -1,0 +1,1 @@
+/usr/bin/python3 -I -B '/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Scripts/CJ_L3_P1F_R2_CHECKPOINT_TOOL_R3_OWNER/build_owner_pin.py' '/mnt/data/CJ_R3_OWNER_20261204_e82479f2' '/mnt/data/CJ_R3_6_R2_20261204_4bbe51a4/Testing/Scripts/CJ_L3_P1F_R2_CHECKPOINT_TOOL_R3_R2' '/mnt/data/CJ_R3_6_R2_ISOLATED_PASS_EVIDENCE.zip'

@@ -1,0 +1,488 @@
+[
+  {
+    "tag": "version",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\001_version",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "repository_root",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\002_repository_root",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "git_directory",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\003_git_directory",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "branch",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\004_branch",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "origin",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\005_origin",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "head_before",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\006_head_before",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "index_flags",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\007_index_flags",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "index_inventory",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\008_index_inventory",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "tracked_attributes",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\009_tracked_attributes",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "status_before",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\010_status_before",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "remote_main",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\011_remote_main",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "fetch_exact",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\012_fetch_exact",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "target_type",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\013_target_type",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "ancestor_local",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\014_ancestor_local",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "ancestor_original_pin",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\015_ancestor_original_pin",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "target_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\016_target_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "target_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\017_target_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "target_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\018_target_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "target_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\019_target_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "target_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\020_target_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "target_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\021_target_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "target_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\022_target_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "target_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\023_target_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "target_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\024_target_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "target_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\025_target_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "exact_sync_scope",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\026_exact_sync_scope",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "status_before_merge",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\027_status_before_merge",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "head_before_merge",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\028_head_before_merge",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "remote_main",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\029_remote_main",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "fast_forward_only",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\030_fast_forward_only",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "head_after",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\031_head_after",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "head_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\032_head_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "worktree_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\033_worktree_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "head_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\034_head_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "worktree_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\035_worktree_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "head_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\036_head_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "worktree_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\037_worktree_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "head_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\038_head_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "worktree_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\039_worktree_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "head_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\040_head_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "worktree_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\041_worktree_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "head_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\042_head_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "worktree_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\043_worktree_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "head_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\044_head_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "worktree_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\045_worktree_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "head_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\046_head_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "worktree_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\047_worktree_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "head_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\048_head_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "worktree_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\049_worktree_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "head_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\050_head_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "worktree_blob",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\051_worktree_blob",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "final_status",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\052_final_status",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "final_head",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\053_final_head",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  },
+  {
+    "tag": "remote_main",
+    "evidence_directory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\Sync\\054_remote_main",
+    "started": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "error": null
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "reason": "control_channel_lost",
+  "exitcode": 2,
+  "armed": 0,
+  "completed": 0,
+  "worker_dead": true
+}

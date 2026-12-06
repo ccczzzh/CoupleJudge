@@ -1,0 +1,2 @@
+TARO_APP_API_BASE_URL=https://btwn-u9-conflict.invalid
+TARO_APP_ID=wx0000000000000000

@@ -1,0 +1,273 @@
+{
+  "EXPECTED_CHANGE_COUNT": 73,
+  "WORKTREE_FILES_MATCHED": 143,
+  "SOURCE_MISMATCHES": [],
+  "TEXT_FILES_SCANNED": 134,
+  "SENSITIVE_PATTERN_FINDINGS": [],
+  "RUNTIME_SOURCE_EXTRAS": [
+    "backend/app/__init__.py",
+    "backend/app/services/decision_recommendations.py.bak-20261022-171435",
+    "backend/app/services/decision_recommendations.py.bak-20261022-171819",
+    "frontend/src/assets/CoupleJudge_50KB.png",
+    "frontend/src/assets/Designer (6).png",
+    "frontend/src/assets/Designer_6_40-50KB.png",
+    "frontend/src/index.html",
+    "frontend/src/pages/index/index.tsx.bak",
+    "frontend/src/pages/index/index.tsx1.bak"
+  ],
+  "EXTRA_FILE_COUNT": 9,
+  "UNEXPECTED_RUNTIME_EXTRAS": [],
+  "INHERITED_EXTRA_FILE_REVIEW": [
+    {
+      "file": "backend/app/__init__.py",
+      "category": "EMPTY_PACKAGE_INITIALIZER",
+      "unchanged_from_base": true,
+      "type_verified": true,
+      "direct_candidate_references": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "file": "backend/app/services/decision_recommendations.py.bak-20261022-171435",
+      "category": "HISTORICAL_BACKUP",
+      "unchanged_from_base": true,
+      "type_verified": true,
+      "direct_candidate_references": [],
+      "sha256": "62b090dbea499705f5babee0980dd149888664f6c684db6536c7746471b7efcb",
+      "passed": true
+    },
+    {
+      "file": "backend/app/services/decision_recommendations.py.bak-20261022-171819",
+      "category": "HISTORICAL_BACKUP",
+      "unchanged_from_base": true,
+      "type_verified": true,
+      "direct_candidate_references": [],
+      "sha256": "f1bb18df8b2accfefc3803e2be6975f19641b2d54479fffb0f53a90f06978208",
+      "passed": true
+    },
+    {
+      "file": "frontend/src/assets/CoupleJudge_50KB.png",
+      "category": "LEGACY_IMAGE",
+      "unchanged_from_base": true,
+      "type_verified": true,
+      "direct_candidate_references": [],
+      "sha256": "1de7a885ee8e173acade37661b30fc8d35f2435b2150228cbbb01541b96ae431",
+      "passed": true
+    },
+    {
+      "file": "frontend/src/assets/Designer (6).png",
+      "category": "LEGACY_IMAGE",
+      "unchanged_from_base": true,
+      "type_verified": true,
+      "direct_candidate_references": [],
+      "sha256": "2db6d193e40f238ee6645839d86ea90a087d4b284d9b79c0b24bf0954e39f997",
+      "passed": true
+    },
+    {
+      "file": "frontend/src/assets/Designer_6_40-50KB.png",
+      "category": "LEGACY_IMAGE",
+      "unchanged_from_base": true,
+      "type_verified": true,
+      "direct_candidate_references": [],
+      "sha256": "50e74673b3daad47ce538196fd783a719298872454e0c6b4d95c4336f3867c03",
+      "passed": true
+    },
+    {
+      "file": "frontend/src/index.html",
+      "category": "H5_TEMPLATE_OUTSIDE_WEAPP_SCOPE",
+      "unchanged_from_base": true,
+      "type_verified": true,
+      "direct_candidate_references": [],
+      "sha256": "c8cbdc792a27fe3b8b49a61c02ac743367a02e5b6abb488f30fdb71a74fc44d5",
+      "passed": true
+    },
+    {
+      "file": "frontend/src/pages/index/index.tsx.bak",
+      "category": "HISTORICAL_BACKUP",
+      "unchanged_from_base": true,
+      "type_verified": true,
+      "direct_candidate_references": [],
+      "sha256": "ed1f1e5a2c574f8e9e19f35e333973734a24bff736c8a59af864e1d18a7b4668",
+      "passed": true
+    },
+    {
+      "file": "frontend/src/pages/index/index.tsx1.bak",
+      "category": "HISTORICAL_BACKUP",
+      "unchanged_from_base": true,
+      "type_verified": true,
+      "direct_candidate_references": [],
+      "sha256": "c989aa1fe46bc6131ecac4b8534459d6fdad66a571f77b83d2557b9e1f74e30b",
+      "passed": true
+    }
+  ],
+  "INHERITED_EXTRA_FILES_PASSED": 9,
+  "EXTRA_FILES_DELETED": 0,
+  "CUSTOM_GIT_CONVERSIONS": [],
+  "STAGED_FILES": 73,
+  "STAGED_ADDITIONS": 38,
+  "STAGED_UPDATES": 35,
+  "STAGED_DELETIONS": 0,
+  "GIT_BLOBS_EXACT": 111,
+  "GIT_BLOBS_EOL_ONLY": 32,
+  "EOL_NORMALIZED_PATHS": [
+    "backend/.dockerignore",
+    "backend/Dockerfile",
+    "backend/app/database.py",
+    "backend/app/models/__init__.py",
+    "backend/app/models/base.py",
+    "backend/app/models/couple.py",
+    "backend/app/models/couple_lifecycle_event.py",
+    "backend/app/models/couple_operation_idempotency.py",
+    "backend/app/models/couple_unlink_request.py",
+    "backend/app/models/current_couple_membership.py",
+    "backend/app/schemas/couple_unlink.py",
+    "backend/app/schemas/outcome_reviews.py",
+    "backend/app/services/couple_access.py",
+    "backend/app/services/couple_linking.py",
+    "backend/app/services/couple_unlink.py",
+    "backend/app/services/g01_mysql_f02_stage_v1.py",
+    "backend/app/services/g01_mysql_read_scope_v1.py",
+    "backend/app/services/g01_mysql_unlink_scope_stage_v1.py",
+    "backend/app/services/outcome_revisions.py",
+    "backend/requirements-mysql.txt",
+    "frontend/scripts/build-weapp-isolated.cjs",
+    "frontend/src/app.config.ts",
+    "frontend/src/pages/couple-link/index.scss",
+    "frontend/src/pages/decision-invite/index.scss",
+    "frontend/src/pages/decision-invite/index.tsx",
+    "frontend/src/pages/decisions/index.scss",
+    "frontend/src/pages/index/index.scss",
+    "frontend/src/pages/my-proposal/index.scss",
+    "frontend/src/services/api-config.ts",
+    "frontend/src/services/couple-api.ts",
+    "frontend/tests/test_build_environment.cjs",
+    "frontend/tests/test_saved_random_display.cjs"
+  ],
+  "GIT_BLOB_MISMATCHES": [],
+  "GIT_DIFF_CHECK_OUTPUT_LINES": 51,
+  "WHITESPACE_REVIEW_REQUIRED": true,
+  "WHITESPACE_LOCATIONS": [
+    {
+      "file": "backend/app/api/couples.py",
+      "line": 115
+    },
+    {
+      "file": "frontend/src/pages/couple-link/index.tsx",
+      "line": 57
+    },
+    {
+      "file": "frontend/src/pages/couple-link/index.tsx",
+      "line": 88
+    },
+    {
+      "file": "frontend/src/pages/couple-link/index.tsx",
+      "line": 154
+    },
+    {
+      "file": "frontend/src/pages/decision-outcome/index.tsx",
+      "line": 125
+    },
+    {
+      "file": "frontend/src/pages/decision-outcome/index.tsx",
+      "line": 180
+    },
+    {
+      "file": "frontend/src/pages/decision-outcome/index.tsx",
+      "line": 263
+    },
+    {
+      "file": "frontend/src/pages/decision-outcome/index.tsx",
+      "line": 296
+    },
+    {
+      "file": "frontend/src/pages/decision-outcome/index.tsx",
+      "line": 386
+    },
+    {
+      "file": "frontend/src/pages/decision-outcome/index.tsx",
+      "line": 420
+    },
+    {
+      "file": "frontend/src/pages/decision-recommendation/index.tsx",
+      "line": 103
+    },
+    {
+      "file": "frontend/src/pages/decision-recommendation/index.tsx",
+      "line": 157
+    },
+    {
+      "file": "frontend/src/pages/decision-recommendation/index.tsx",
+      "line": 250
+    },
+    {
+      "file": "frontend/src/pages/decisions/index.tsx",
+      "line": 173
+    },
+    {
+      "file": "frontend/src/pages/decisions/index.tsx",
+      "line": 207
+    },
+    {
+      "file": "frontend/src/pages/decisions/index.tsx",
+      "line": 242
+    },
+    {
+      "file": "frontend/src/pages/decisions/index.tsx",
+      "line": 280
+    },
+    {
+      "file": "frontend/src/pages/decisions/index.tsx",
+      "line": 316
+    },
+    {
+      "file": "frontend/src/pages/decisions/index.tsx",
+      "line": 362
+    },
+    {
+      "file": "frontend/src/pages/index/index.tsx",
+      "line": 67
+    },
+    {
+      "file": "frontend/src/pages/love-bank/index.tsx",
+      "line": 145
+    },
+    {
+      "file": "frontend/src/pages/love-bank/index.tsx",
+      "line": 170
+    },
+    {
+      "file": "frontend/src/pages/my-proposal/index.tsx",
+      "line": 221
+    },
+    {
+      "file": "frontend/src/pages/my-proposal/index.tsx",
+      "line": 393
+    },
+    {
+      "file": "frontend/src/pages/profile/index.tsx",
+      "line": 105
+    },
+    {
+      "file": "frontend/src/pages/profile/index.tsx",
+      "line": 208
+    }
+  ],
+  "NO_UNSTAGED_TRACKED_CHANGES": true,
+  "NO_UNTRACKED_CANDIDATE_FILES": true,
+  "CANDIDATE_BYTES_UNCHANGED": true,
+  "ORIGINAL_WORKTREE_UNCHANGED": true,
+  "GIT_BLOB_MANIFEST_SHA256": "494543cf872f7040ccf66864d3e45b1e5c0e08791f98999c48959ebcf13a0f75",
+  "U12D_CONTENT_GATE": "PASS",
+  "U12D_GATE": "REVIEW_REQUIRED",
+  "GIT_STAGE_ATTEMPTED": true,
+  "GIT_COMMIT_OR_PUSH": "NO",
+  "MAIN_MERGED": "NO",
+  "DATABASE_ACCESSED": "NO",
+  "CONTAINERS_MODIFIED": "NO",
+  "PRODUCTION_DEPLOYMENT": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "STATUS": "REVIEW_REQUIRED",
+  "ELAPSED_SECONDS": 7.39,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U12D_R2_20261127_160630_1f751308",
+  "EXIT_CODE": 1
+}

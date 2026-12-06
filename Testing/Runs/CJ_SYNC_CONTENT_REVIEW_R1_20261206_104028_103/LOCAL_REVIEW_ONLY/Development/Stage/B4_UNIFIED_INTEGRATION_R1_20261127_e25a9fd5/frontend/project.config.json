@@ -1,0 +1,9 @@
+{
+  "appid": "wxc32c1ab93cd379b0",
+  "projectname": "BTWN-B4-UNIFIED-R1",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "dist/",
+  "setting": {
+    "urlCheck": true
+  }
+}

@@ -1,0 +1,4 @@
+# CJ L3-P1-C R2 — synthetic only
+Exact PR22 main, registry1.66/LL3.43. R1 failed archive embedded byte-identical, R1 projection and all tests retained without change; A/B sources unchanged. No real Docker, DB, F drive, historical launcher, endpoint comparison or baseline approval.
+Extract ZIP to E:\Code\Unity Hub\Code\CoupleJudge\Testing\Scripts (one top directory); do not overwrite. Run `python -I -B "E:\Code\Unity Hub\Code\CoupleJudge\Testing\Scripts\CJ_Docker_Collector_v1.1_L3_P1C_R2\run_p1c.py"`. On isolated non-Windows only, --isolated-synthetic.
+Helper accepts PR20, PR21 or exact PR22 HEAD, governance-only fast-forward; 24 old registry references, 7 R2 and 8 R3 package pins, R1-C failed archive registry and exact package pin. Public summary uses invented fixture only. All six gates remain open.

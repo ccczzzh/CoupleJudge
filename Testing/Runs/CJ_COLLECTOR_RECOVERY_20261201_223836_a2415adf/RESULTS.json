@@ -1,0 +1,56 @@
+{
+  "stage": "D3.4 CHECKPOINT RECOVERY",
+  "standard": "1.6",
+  "lessons_learned": "3.22",
+  "registry": "1.48",
+  "LL_PRECHECK": "PENDING",
+  "LL_ERROR_RECORD": "PENDING_SYNC",
+  "LL_RETEST": "NOT_EXECUTED",
+  "BASELINE_PRECHECK": "PENDING",
+  "BASELINE_UPDATE": "NO_CHANGE",
+  "main": "f8956346d38b28b9de642c84814f2de694ab7488",
+  "checkpoint": "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386",
+  "recovered": [],
+  "docker_commands": "NO",
+  "database_writes": "NO",
+  "f_drive_access": "NO",
+  "baseline_approved": "NO",
+  "historical_config_match": "NOT_TESTED",
+  "v1_release": "NO_GO",
+  "overall": "REVIEW_REQUIRED",
+  "error": "UNEXPECTED_ORIGIN",
+  "run_id": "20261201_223836_a2415adf",
+  "recovery_script": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_Collector_Recovery_20261201_223836_7216a46f.py",
+  "recovery_script_sha256": "eff1c346a3794c911f1f4d1937c392bcd185d1f638ee346584a880b4102a44b9",
+  "git_commands": [
+    {
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "status",
+        "--porcelain",
+        "-uno"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr": ""
+    }
+  ]
+}

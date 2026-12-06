@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/CRLF/ACTIVE",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/CRLF/HOOKS",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "status",
+    "--porcelain",
+    "-uno"
+  ],
+  "step": "LOCAL_CLEAN_AFTER",
+  "started_utc": "2026-12-04T10:35:27.629975+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "REPOSITORY_NATIVE",
+  "ended_utc": "2026-12-04T10:35:27.634029+00:00",
+  "result": {
+    "step": "LOCAL_CLEAN_AFTER",
+    "args": [
+      "status",
+      "--porcelain",
+      "-uno"
+    ],
+    "git_config_scope": "REPOSITORY_NATIVE",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "9e26c94c896199255876e6d6af8a475a26d11adb60ccd0c7ef2c7949de91ee30",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

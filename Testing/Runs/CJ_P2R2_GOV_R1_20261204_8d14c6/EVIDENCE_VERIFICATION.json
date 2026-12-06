@@ -1,0 +1,44 @@
+{
+  "status": "PASS_SCOPED_THREE_FILES",
+  "original_reviewed_main": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+  "governance_main": "4cd0bf4866561021882f3c8f5a651b97ad7a50e0",
+  "script": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_P2R2_GOV_R1_20261204_8d14c6\\verify_governance.ps1",
+  "source_sha256": "6b7debfcb4bf4f47d535eae5ac1bfc29005f3e598a35a77ce7df17ab873abbb2",
+  "method": "CJ-P2R2-GOV-EVIDENCE-1",
+  "powershell": "7.6.9",
+  "records": [
+    {
+      "key": "CJ_L3_P2_R2_PREFLIGHT_REPORT",
+      "path": "Testing/Reports/CJ_L3P2_R2_PREFLIGHT_f66dedf02149409284fa22f6a57a1255/FINAL_REPORT.json",
+      "size": 1949,
+      "sha256": "ea408916937504aa179f4a3b7e8929c0faaabd9a041e9819f3378d23094623c9",
+      "second_sha256": "ea408916937504aa179f4a3b7e8929c0faaabd9a041e9819f3378d23094623c9",
+      "readback": "MATCH",
+      "provenance": "Owner explicitly named files; expected hashes from preserved prior chat/report references",
+      "reparse_check": "PASS_SCOPED"
+    },
+    {
+      "key": "CJ_L3_P2_R2_PREFLIGHT_LL_DRAFT",
+      "path": "Testing/Reports/CJ_L3P2_R2_PREFLIGHT_f66dedf02149409284fa22f6a57a1255/LL_ENTRY_DRAFT.txt",
+      "size": 2491,
+      "sha256": "ca12278c1f2f3e029b3180e8aeb85fa2dc89758d4d75c38630cd87c7c0f1d23a",
+      "second_sha256": "ca12278c1f2f3e029b3180e8aeb85fa2dc89758d4d75c38630cd87c7c0f1d23a",
+      "readback": "MATCH",
+      "provenance": "Owner explicitly named files; expected hashes from preserved prior chat/report references",
+      "reparse_check": "PASS_SCOPED"
+    },
+    {
+      "key": "CJ_L3_P2_R2_SYNC_REPORT",
+      "path": "Testing/Reports/CJ_L3P2_R2_SYNC_2c9f88c421824f28b777995e8d8f436f/FINAL_REPORT.json",
+      "size": 3012,
+      "sha256": "7c4cf2a3fa0d760cc7ca40928ed8d45713d66f8209b04a496c7f957d81191035",
+      "second_sha256": "7c4cf2a3fa0d760cc7ca40928ed8d45713d66f8209b04a496c7f957d81191035",
+      "readback": "MATCH",
+      "provenance": "Owner explicitly named files; expected hashes from preserved prior chat/report references",
+      "reparse_check": "PASS_SCOPED"
+    }
+  ],
+  "limitations": "Finite point-in-time path checks; no historical traversal audit or candidate test acceptance",
+  "tests_executed": 0,
+  "release_gate": "V1_NO_GO"
+}

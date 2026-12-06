@@ -1,0 +1,101 @@
+"""P8F6I Stage-only V3 cancellation handshake experiment.
+
+NOT installed in app.main. NOT production-ready.
+
+V2's worker is shielded by an independent asyncio task. On request
+cancellation, the sending callback is signalled to stop. The caller
+waits for the worker to unwind before propagating cancellation.
+"""
+
+import asyncio
+
+from app.services.g01_asgi_couple_me_send_guard_stage_v2 import (
+    StageCoupleMeSendGuardV2,
+)
+
+
+class StageCoupleMeSendGuardV3(StageCoupleMeSendGuardV2):
+    async def __call__(self, scope, receive, send):
+        if not (
+            scope.get("type") == "http"
+            and scope.get("method") == "GET"
+            and scope.get("path") == "/api/v1/couples/me"
+        ):
+            return await self.inner_app(scope, receive, send)
+
+        abort = asyncio.Event()
+
+        async def cancellation_aware_send(message):
+            # Do not begin a new send after cancellation.
+            if abort.is_set():
+                raise asyncio.CancelledError()
+
+            send_task = asyncio.create_task(send(message))
+            abort_task = asyncio.create_task(abort.wait())
+
+            try:
+                finished, _ = await asyncio.wait(
+                    {send_task, abort_task},
+                    return_when=asyncio.FIRST_COMPLETED,
+                )
+
+                # Cancellation wins if both events arrive together.
+                if abort_task in finished:
+                    if not send_task.done():
+                        send_task.cancel()
+
+                    try:
+                        await send_task
+                    except BaseException:
+                        # The original request will report cancellation.
+                        pass
+
+                    raise asyncio.CancelledError()
+
+                # Surface real downstream send errors.
+                await send_task
+
+                if abort.is_set():
+                    raise asyncio.CancelledError()
+
+            finally:
+                abort_task.cancel()
+                await asyncio.gather(
+                    abort_task,
+                    return_exceptions=True,
+                )
+
+        # The inner task must not receive direct task.cancel().
+        # It owns the AnyIO database worker lifecycle.
+        inner = asyncio.create_task(
+            super().__call__(
+                scope,
+                receive,
+                cancellation_aware_send,
+            )
+        )
+
+        try:
+            return await asyncio.shield(inner)
+
+        except asyncio.CancelledError:
+            # Stop any in-flight ASGI send and prohibit later sends.
+            abort.set()
+
+            # Wait for V2 to release its MySQL transaction.
+            # A repeated cancellation must not abandon the worker.
+            while not inner.done():
+                try:
+                    await asyncio.shield(inner)
+                except asyncio.CancelledError:
+                    continue
+                except BaseException:
+                    break
+
+            # Observe inner failure, avoiding an unhandled-task warning.
+            try:
+                inner.result()
+            except BaseException:
+                pass
+
+            raise

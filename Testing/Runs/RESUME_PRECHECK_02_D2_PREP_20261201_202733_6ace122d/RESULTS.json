@@ -1,0 +1,77 @@
+﻿{
+    "Result":  {
+                   "Stage":  "RESUME-PRECHECK-02-D2-PREP",
+                   "RunID":  "20261201_202733_6ace122d",
+                   "Standard":  "1.5",
+                   "LessonsLearned":  "3.13",
+                   "BaselineRegistry":  "1.42",
+                   "LL_PRECHECK":  "PASS_SCOPED",
+                   "LL_ERROR_RECORD":  "NO_NEW_ERROR",
+                   "LL_RETEST":  "NOT_EXECUTED",
+                   "BASELINE_PRECHECK":  "PASS_DIAGNOSTIC_REFERENCE_ONLY",
+                   "BASELINE_UPDATE":  "NO_CHANGE",
+                   "MainCommit":  "b806c5918a883a02e93beeece855995a4ba562fe",
+                   "GitSync":  "PASS",
+                   "D1ReportHash":  "PASS",
+                   "HistoricalNetworkHashes":  9,
+                   "HistoricalBridgeHashes":  3,
+                   "SearchDirectories":  2754,
+                   "ScriptsScanned":  151,
+                   "ReparsePointsSkipped":  1,
+                   "ScanErrors":  0,
+                   "CandidatesFound":  0,
+                   "HistoricalScriptsExecuted":  "NO",
+                   "HistoricalConfigHashMatch":  "NOT_TESTED",
+                   "NetworkBaselineApproved":  "NO",
+                   "DockerCommands":  "NO",
+                   "DatabaseWrites":  "NO",
+                   "FDriveAccess":  "NO",
+                   "Overall":  "DISCOVERY_COMPLETE_REVIEW_REQUIRED",
+                   "Error":  "NONE",
+                   "DurationSeconds":  6.23
+               },
+    "Candidates":  [
+
+                   ],
+    "CommandAudit":  [
+                         {
+                             "Command":  "git branch --show-current",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "git status --porcelain -uno",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "git ls-remote origin refs/heads/main",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "git fetch origin main",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  "From https://github.com/ccczzzh/CoupleJudge\n * branch              main       -\u003e FETCH_HEAD\n   38476407..b806c591  main       -\u003e origin/main\n"
+                         },
+                         {
+                             "Command":  "git merge --ff-only --no-overwrite-ignore b806c5918a883a02e93beeece855995a4ba562fe",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "git rev-parse HEAD",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         }
+                     ],
+    "ScanErrors":  [
+
+                   ]
+}

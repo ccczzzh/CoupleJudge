@@ -1,0 +1,225 @@
+{
+  "STAGED_SOURCE_BLOBS_MATCHED": 143,
+  "WHITESPACE_COUNT": 26,
+  "WHITESPACE_REVIEW": [
+    {
+      "file": "backend/app/api/couples.py",
+      "line": 115,
+      "type": "new blank line at EOF",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/couple-link/index.tsx",
+      "line": 57,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/couple-link/index.tsx",
+      "line": 88,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/couple-link/index.tsx",
+      "line": 154,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decision-outcome/index.tsx",
+      "line": 125,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decision-outcome/index.tsx",
+      "line": 180,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decision-outcome/index.tsx",
+      "line": 263,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decision-outcome/index.tsx",
+      "line": 296,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decision-outcome/index.tsx",
+      "line": 386,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decision-outcome/index.tsx",
+      "line": 420,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decision-recommendation/index.tsx",
+      "line": 103,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decision-recommendation/index.tsx",
+      "line": 157,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decision-recommendation/index.tsx",
+      "line": 250,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decisions/index.tsx",
+      "line": 173,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decisions/index.tsx",
+      "line": 207,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decisions/index.tsx",
+      "line": 242,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decisions/index.tsx",
+      "line": 280,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decisions/index.tsx",
+      "line": 316,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/decisions/index.tsx",
+      "line": 362,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/index/index.tsx",
+      "line": 67,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/love-bank/index.tsx",
+      "line": 145,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/love-bank/index.tsx",
+      "line": 170,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/my-proposal/index.tsx",
+      "line": 221,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/my-proposal/index.tsx",
+      "line": 393,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/profile/index.tsx",
+      "line": 105,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    },
+    {
+      "file": "frontend/src/pages/profile/index.tsx",
+      "line": 208,
+      "type": "trailing whitespace",
+      "blank_line": true,
+      "verified": true
+    }
+  ],
+  "UNEXPECTED_WARNING_OUTPUT": [],
+  "U12D_FINAL_GATE": "PASS_WITH_DOCUMENTED_WHITESPACE_EXCEPTION",
+  "SOURCE_FORMATTING_CHANGED": false,
+  "GLOBAL_RELEASE_BLOCKERS_PRESERVED": true,
+  "OLD_TODO_ARCHIVE_BYTE_EXACT": true,
+  "ARCHIVE_WARNING_OUTPUT_LINES": 4,
+  "FINAL_INDEX_SHA256": "7653c3dd98629d6cbb2878b9d83f235a78ff5f91f9e472fdb1f9380df7980f73",
+  "DOCUMENT_SHA256": {
+    "TODOLIST.md": "90a410518b26ab3a8acc68311ce3c414a4b760af2062f9926778865b3da17c10",
+    "archive/todolist/TODOLIST_2026-11-27_pre-B4-unified.md": "9b5f7f5a0a7291c3fb9f33845adbcdeef9e7a8ebacbd910e7518bb542f21acd2",
+    "archive/todolist/README.md": "b96a059f28834cf416f96b081756cb214fc655b5425ecef2a8aa773b056a1e41",
+    "docs/BTWN_V1_0_Daily_Handover_2026-11-27.md": "f1e1b3e57119cd69bd3605bda84f948c4a2cf34e980f1fa7b20f6e747e7250f4"
+  },
+  "DOCUMENTS_STAGED": [
+    "TODOLIST.md",
+    "archive/todolist/README.md",
+    "archive/todolist/TODOLIST_2026-11-27_pre-B4-unified.md",
+    "docs/BTWN_V1_0_Daily_Handover_2026-11-27.md"
+  ],
+  "SOURCE_FILES_STAGED": 73,
+  "DOCUMENT_FILES_STAGED": 4,
+  "TOTAL_STAGED_FILES": 77,
+  "STAGED_DELETIONS": 0,
+  "ORIGINAL_WORKTREE_UNCHANGED": true,
+  "U12E_DOCUMENT_PREPARATION": "PASS",
+  "U12E_FINAL_REVIEW": "PENDING",
+  "U12F": "AWAITING_AUTHORIZATION",
+  "GIT_COMMIT_OR_PUSH": "NO",
+  "MAIN_MERGED": "NO",
+  "DATABASE_ACCESSED": "NO",
+  "CONTAINERS_MODIFIED": "NO",
+  "PRODUCTION_DEPLOYMENT": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "STATUS": "PASS",
+  "ELAPSED_SECONDS": 5.67,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U12DE_20261127_160844_c7e13523",
+  "EXIT_CODE": 0
+}

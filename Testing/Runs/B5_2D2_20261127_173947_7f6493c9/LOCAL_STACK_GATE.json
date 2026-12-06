@@ -1,0 +1,11 @@
+{
+  "backend_image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+  "database": "btwn_b4_synthetic",
+  "local_proxy_url": "http://127.0.0.1:7141",
+  "ownership": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2D2_20261127_173947_7f6493c9\\OWNERSHIP.json",
+  "release_gate": "V1_NO_GO",
+  "source_manifest_sha256": "8c0b8482ee670f745c0bda3000db3089c6429e61f6240170869f7716ec9b751b",
+  "status": "PASS",
+  "tailscale_modified": false,
+  "wechat_credentials_injected": false
+}

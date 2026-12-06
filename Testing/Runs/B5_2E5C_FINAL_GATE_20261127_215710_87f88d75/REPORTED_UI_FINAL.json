@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "A_CASE_NO_OLD_PRIVATE_CONTENT": true,
+    "A_LOVE_BANK_NO_OLD_DATA": true,
+    "A_NO_LOADING_ERROR_HANG_OR_CRASH": true,
+    "A_PROFILE_UNBOUND": true,
+    "B_CASE_NO_OLD_PRIVATE_CONTENT": true,
+    "B_LOVE_BANK_NO_OLD_DATA": true,
+    "B_NO_LOADING_ERROR_HANG_OR_CRASH": true,
+    "B_PROFILE_UNBOUND": true
+  },
+  "notes": null,
+  "notes_status": "NOT_FILLED_BY_USER",
+  "passed": 8,
+  "planned": 8,
+  "provenance": "USER_SUBMITTED_UI_CHECKLIST_TRANSCRIBED",
+  "reported_date": "2026-11-27"
+}

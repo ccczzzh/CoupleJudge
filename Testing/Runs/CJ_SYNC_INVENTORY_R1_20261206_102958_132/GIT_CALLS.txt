@@ -1,0 +1,11 @@
+git rev-parse --show-toplevel EXIT=0
+git branch --show-current EXIT=0
+git remote get-url origin EXIT=0
+git rev-parse HEAD EXIT=0
+git status --porcelain --untracked-files=no EXIT=0
+git ls-remote --heads origin EXIT=0
+git ls-tree -r 52dbf83421ed1de4021e38ce3dceb5d05bcada81 EXIT=0
+git -c core.quotepath=false ls-files --others --exclude-standard -- Development Documentation Testing/Scripts Tools :(exclude)Development/Stage/B53_INT_d43591484b76/** :(exclude)Documentation/Archive/** EXIT=0
+git rev-parse HEAD EXIT=0
+git ls-remote origin refs/heads/main EXIT=0
+git status --porcelain --untracked-files=no EXIT=0

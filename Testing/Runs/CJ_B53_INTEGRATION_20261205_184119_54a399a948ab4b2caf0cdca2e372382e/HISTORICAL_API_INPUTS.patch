@@ -1,0 +1,203 @@
+diff --git a/backend/tests/test_decision_proposals.py b/backend/tests/test_decision_proposals.py
+--- a/backend/tests/test_decision_proposals.py
++++ b/backend/tests/test_decision_proposals.py
+@@ -41,5 +41,5 @@
+             self.assertEqual(submit_partner_proposal(s, case_id=d.case_id, actor_user_id=b.user_id,
+-                option='烧烤', reason='想吃肉'), 'B')
++                expected_edit_revision=1, option='烧烤', reason='想吃肉'), 'B')
+             self.assertEqual(submit_partner_proposal(s, case_id=d.case_id, actor_user_id=a.user_id,
+-                option='火锅', reason='想吃辣'), 'A')
++                expected_edit_revision=2, option='火锅', reason='想吃辣'), 'A')
+             s.commit()
+@@ -53,5 +53,5 @@
+             a, b, _, _, d = self.new_case(s)
+-            submit_partner_proposal(s, case_id=d.case_id, actor_user_id=b.user_id, option='烧烤')
++            submit_partner_proposal(s, case_id=d.case_id, actor_user_id=b.user_id, expected_edit_revision=1, option='烧烤')
+-            submit_partner_proposal(s, case_id=d.case_id, actor_user_id=a.user_id, option='火锅')
++            submit_partner_proposal(s, case_id=d.case_id, actor_user_id=a.user_id, expected_edit_revision=2, option='火锅')
+-            submit_partner_proposal(s, case_id=d.case_id, actor_user_id=a.user_id, option='面条')
++            submit_partner_proposal(s, case_id=d.case_id, actor_user_id=a.user_id, expected_edit_revision=3, option='面条')
+             self.assertEqual(d.option_a, '面条')
+@@ -63,3 +63,3 @@
+             with self.assertRaises(PermissionError):
+-                submit_partner_proposal(s, case_id=d.case_id, actor_user_id=outsider.user_id, option='其他')
++                submit_partner_proposal(s, case_id=d.case_id, actor_user_id=outsider.user_id, expected_edit_revision=1, option='其他')
+             self.assertIsNone(d.option_a)
+@@ -71,5 +71,5 @@
+             with self.assertRaises(ValueError):
+-                submit_partner_proposal(s, case_id=d.case_id, actor_user_id=a.user_id, option='  ')
++                submit_partner_proposal(s, case_id=d.case_id, actor_user_id=a.user_id, expected_edit_revision=1, option='  ')
+             with self.assertRaises(ValueError):
+-                submit_partner_proposal(s, case_id=uuid4(), actor_user_id=a.user_id, option='火锅')
++                submit_partner_proposal(s, case_id=uuid4(), actor_user_id=a.user_id, expected_edit_revision=1, option='火锅')
+ 
+@@ -80,6 +80,6 @@
+             with self.assertRaises(ValueError):
+-                submit_partner_proposal(s, case_id=d.case_id, actor_user_id=a.user_id, option='火锅')
++                submit_partner_proposal(s, case_id=d.case_id, actor_user_id=a.user_id, expected_edit_revision=1, option='火锅')
+             d.status='created'; couple.status='unlinked';s.flush()
+             with self.assertRaises(ValueError):
+-                submit_partner_proposal(s, case_id=d.case_id, actor_user_id=a.user_id, option='火锅')
++                submit_partner_proposal(s, case_id=d.case_id, actor_user_id=a.user_id, expected_edit_revision=1, option='火锅')
+ 
+diff --git a/backend/tests/test_couple_linking.py b/backend/tests/test_couple_linking.py
+--- a/backend/tests/test_couple_linking.py
++++ b/backend/tests/test_couple_linking.py
+@@ -127,5 +127,5 @@
+             self.assertEqual(submit_partner_proposal(s, case_id=case.case_id,
+-                actor_user_id=male.user_id, option="火锅"), "A")
++                actor_user_id=male.user_id, expected_edit_revision=1, option="火锅"), "A")
+             self.assertEqual(submit_partner_proposal(s, case_id=case.case_id,
+-                actor_user_id=female.user_id, option="烧烤"), "B")
++                actor_user_id=female.user_id, expected_edit_revision=2, option="烧烤"), "B")
+             self.assertEqual((case.option_a, case.option_b), ("火锅", "烧烤"))
+diff --git a/backend/tests/test_http_concurrency_revision.py b/backend/tests/test_http_concurrency_revision.py
+--- a/backend/tests/test_http_concurrency_revision.py
++++ b/backend/tests/test_http_concurrency_revision.py
+@@ -93,6 +93,6 @@
+             ("", {"final_choice": "option_a"}, "A", 201),
+-            ("/confirmation", {"confirmation": "confirmed"}, "A", 201),
++            ("/confirmation", {"expected_revision": 1, "confirmation": "confirmed"}, "A", 201),
+-            ("/feedback", {"satisfaction_score": 2}, "A", 201),
++            ("/feedback", {"expected_revision": 1, "satisfaction_score": 2}, "A", 201),
+-            ("/confirmation", {"confirmation": "disputed"}, "B", 201),
++            ("/confirmation", {"expected_revision": 1, "confirmation": "disputed"}, "B", 201),
+-            ("/feedback", {"satisfaction_score": 5}, "B", 201),
++            ("/feedback", {"expected_revision": 1, "satisfaction_score": 5}, "B", 201),
+         ]
+diff --git a/backend/tests/test_step28d_expected_revision.py b/backend/tests/test_step28d_expected_revision.py
+--- a/backend/tests/test_step28d_expected_revision.py
++++ b/backend/tests/test_step28d_expected_revision.py
+@@ -29,3 +29,3 @@
+             "/confirmation",
+-            {"confirmation": "disputed"},
++            {"expected_revision": 1, "confirmation": "disputed"},
+             "B",
+diff --git a/backend/tests/test_step09_api.py b/backend/tests/test_step09_api.py
+--- a/backend/tests/test_step09_api.py
++++ b/backend/tests/test_step09_api.py
+@@ -61,3 +61,3 @@
+         self.assertEqual(self.client.post("/api/v1/couples/invites", json={}).status_code, 401)
+-        self.assertEqual(self.client.post("/api/v1/decisions", json={"couple_id": str(uuid4()), "title": "test"}).status_code, 401)
++        self.assertEqual(self.client.post("/api/v1/decisions", headers={'Idempotency-Key': uuid4().hex}, json={"couple_id": str(uuid4()), "title": "test"}).status_code, 401)
+ 
+@@ -105,3 +105,3 @@
+         self.actor = self.a
+-        created = self.client.post("/api/v1/decisions", json={"couple_id": couple["couple_id"], "title": "今晚吃什么"})
++        created = self.client.post("/api/v1/decisions", headers={'Idempotency-Key': uuid4().hex}, json={"couple_id": couple["couple_id"], "title": "今晚吃什么"})
+         self.assertEqual(created.status_code, 201, created.text)
+@@ -110,3 +110,3 @@
+         self.assertEqual(created.json()["invitation_status"], "pending")
+-        self.assertEqual(self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"option": "火锅", "reason": "想吃辣"}).status_code, 409)
++        self.assertEqual(self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"expected_edit_revision": 1, "option": "火锅", "reason": "想吃辣"}).status_code, 409)
+         self.actor = self.b
+@@ -115,3 +115,3 @@
+         self.actor = self.a
+-        a = self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"option": "火锅", "reason": "想吃辣"})
++        a = self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"expected_edit_revision": 1, "option": "火锅", "reason": "想吃辣"})
+         self.assertEqual(a.status_code, 200, a.text)
+@@ -119,3 +119,3 @@
+         self.actor = self.b
+-        b = self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"option": "烧烤", "reason": "想吃烤肉"})
++        b = self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"expected_edit_revision": 2, "option": "烧烤", "reason": "想吃烤肉"})
+         self.assertEqual(b.status_code, 200, b.text)
+@@ -131,7 +131,7 @@
+         self.actor = self.a
+-        case_id = self.client.post("/api/v1/decisions", json={"couple_id": couple["couple_id"], "title": "去哪"}).json()["case_id"]
++        case_id = self.client.post("/api/v1/decisions", headers={'Idempotency-Key': uuid4().hex}, json={"couple_id": couple["couple_id"], "title": "去哪"}).json()["case_id"]
+         self.actor = self.outsider
+-        self.assertEqual(self.client.post("/api/v1/decisions", json={"couple_id": couple["couple_id"], "title": "非法"}).status_code, 404)
++        self.assertEqual(self.client.post("/api/v1/decisions", headers={'Idempotency-Key': uuid4().hex}, json={"couple_id": couple["couple_id"], "title": "非法"}).status_code, 404)
+         self.assertEqual(self.client.get(f"/api/v1/decisions/{case_id}").status_code, 404)
+-        self.assertEqual(self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"option": "无权修改"}).status_code, 404)
++        self.assertEqual(self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"expected_edit_revision": 1, "option": "无权修改"}).status_code, 404)
+ 
+@@ -141,3 +141,3 @@
+         couple = self._link()
+-        response = self.client.post("/api/v1/decisions", json={"couple_id": couple["couple_id"], "title": "诱导", "created_by": str(self.outsider)})
++        response = self.client.post("/api/v1/decisions", headers={'Idempotency-Key': uuid4().hex}, json={"couple_id": couple["couple_id"], "title": "诱导", "created_by": str(self.outsider)})
+         self.assertEqual(response.status_code, 422, response.text)
+@@ -146,4 +146,4 @@
+         couple = self._link()
+-        case_id = self.client.post("/api/v1/decisions", json={"couple_id": couple["couple_id"], "title": "玩什么"}).json()["case_id"]
++        case_id = self.client.post("/api/v1/decisions", headers={'Idempotency-Key': uuid4().hex}, json={"couple_id": couple["couple_id"], "title": "玩什么"}).json()["case_id"]
+-        self.assertEqual(self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"option": " "}).status_code, 409)
++        self.assertEqual(self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"expected_edit_revision": 1, "option": " "}).status_code, 409)
+         with Session(self.engine) as db:
+@@ -152,3 +152,3 @@
+             db.commit()
+-        self.assertEqual(self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"option": "新方案"}).status_code, 409)
++        self.assertEqual(self.client.patch(f"/api/v1/decisions/{case_id}/proposal", json={"expected_edit_revision": 1, "option": "新方案"}).status_code, 409)
+         with Session(self.engine) as db:
+diff --git a/backend/tests/test_step22_8_invitations.py b/backend/tests/test_step22_8_invitations.py
+--- a/backend/tests/test_step22_8_invitations.py
++++ b/backend/tests/test_step22_8_invitations.py
+@@ -52,3 +52,3 @@
+         self.actor = actor or self.a
+-        r=self.client.post('/api/v1/decisions',json={'couple_id':str(self.c),'title':'一起看电影'})
++        r=self.client.post('/api/v1/decisions',headers={'Idempotency-Key': uuid4().hex}, json={'couple_id':str(self.c),'title':'一起看电影'})
+         self.assertEqual(r.status_code,201,r.text)
+@@ -63,3 +63,3 @@
+         self.assertEqual(self.client.get(f'/api/v1/decisions/{case}').json()['invitation_status'],'pending')
+-        self.assertEqual(self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'option':'去海边','reason':'散步'}).status_code,409)
++        self.assertEqual(self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'expected_edit_revision': 1, 'option':'去海边','reason':'散步'}).status_code,409)
+         self.assertEqual(self.client.get(f'/api/v1/decisions/{case}/constraints').json()['editable'],False)
+@@ -81,5 +81,5 @@
+         self.assertEqual(self.respond(case,'accept',self.a).status_code,200)
+-        self.assertEqual(self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'option':'A方案','reason':'A理由'}).json()['side'],'A')
++        self.assertEqual(self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'expected_edit_revision': 1, 'option':'A方案','reason':'A理由'}).json()['side'],'A')
+         self.actor=self.b
+-        self.assertEqual(self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'option':'B方案','reason':'B理由'}).json()['side'],'B')
++        self.assertEqual(self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'expected_edit_revision': 2, 'option':'B方案','reason':'B理由'}).json()['side'],'B')
+         with Session(self.engine) as db:
+@@ -93,3 +93,3 @@
+         self.actor=self.a
+-        self.assertEqual(self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'option':'A','reason':'Why'}).status_code,409)
++        self.assertEqual(self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'expected_edit_revision': 1, 'option':'A','reason':'Why'}).status_code,409)
+         self.assertEqual(self.client.post(f'/api/v1/decisions/{case}/recommendation').status_code,409)
+@@ -112,6 +112,6 @@
+         self.respond(case,'accept',self.b)
+-        res=self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'option':'电影院'})
++        res=self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'expected_edit_revision': 1, 'option':'电影院'})
+         self.assertEqual(res.status_code,409,res.text)
+-        self.assertEqual(self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'option':'电影院','reason':'  '}).status_code,409)
++        self.assertEqual(self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'expected_edit_revision': 1, 'option':'电影院','reason':'  '}).status_code,409)
+-        self.assertEqual(self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'option':'电影院','reason':'想看电影'}).status_code,200)
++        self.assertEqual(self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'expected_edit_revision': 1, 'option':'电影院','reason':'想看电影'}).status_code,200)
+         self.assertEqual(self.client.post(f'/api/v1/decisions/{case}/recommendation').status_code,409)
+@@ -122,6 +122,6 @@
+         self.actor=self.a
+-        a=self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'option':'电影院','reason':'想看新片'})
++        a=self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'expected_edit_revision': 1, 'option':'电影院','reason':'想看新片'})
+         self.assertEqual(a.status_code,200,a.text)
+         self.actor=self.b
+-        b=self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'option':'公园','reason':'想晒太阳'})
++        b=self.client.patch(f'/api/v1/decisions/{case}/proposal',json={'expected_edit_revision': 2, 'option':'公园','reason':'想晒太阳'})
+         self.assertEqual(b.status_code,200,b.text)
+diff --git a/backend/tests/test_step13_outcome_reviews.py b/backend/tests/test_step13_outcome_reviews.py
+--- a/backend/tests/test_step13_outcome_reviews.py
++++ b/backend/tests/test_step13_outcome_reviews.py
+@@ -60,6 +60,6 @@
+     def post_confirmation(self, value="confirmed"):
+-        return self.client.post(self.base + "/confirmation", json={"confirmation": value})
++        return self.client.post(self.base + "/confirmation", json={"expected_revision": 1, "confirmation": value})
+ 
+     def post_feedback(self, rating=4):
+-        return self.client.post(self.base + "/feedback", json={"satisfaction_score": rating, "would_repeat": "yes", "resolved": True})
++        return self.client.post(self.base + "/feedback", json={"expected_revision": 1, "satisfaction_score": rating, "would_repeat": "yes", "resolved": True})
+ 
+@@ -141,5 +141,5 @@
+         for payload in ({"confirmation": "unconfirmed"}, {"confirmation": "confirmed", "user_id": str(self.b)}):
+-            self.assertEqual(self.client.post(self.base + "/confirmation", json=payload).status_code, 422)
++            self.assertEqual(self.client.post(self.base + "/confirmation", json={**payload, 'expected_revision': 1}).status_code, 422)
+         for payload in ({"satisfaction_score": 0}, {"satisfaction_score": 6}, {"satisfaction_score": 4, "resolved": "xyz"}, {"satisfaction_score": 4, "actor": str(self.b)}):
+-            self.assertEqual(self.client.post(self.base + "/feedback", json=payload).status_code, 422)
++            self.assertEqual(self.client.post(self.base + "/feedback", json={**payload, 'expected_revision': 1}).status_code, 422)
+         self.assertEqual(self.client.get(self.base + "/reviews").json()["feedback_count"], 0)
+@@ -169,4 +169,4 @@
+         self.assertEqual(self.client.get(self.base + "/reviews").status_code, 401)
+-        self.assertEqual(self.client.post(self.base + "/confirmation", json={"confirmation": "confirmed"}).status_code, 401)
++        self.assertEqual(self.client.post(self.base + "/confirmation", json={"expected_revision": 1, "confirmation": "confirmed"}).status_code, 401)
+-        self.assertEqual(self.client.post(self.base + "/feedback", json={"satisfaction_score": 4}).status_code, 401)
++        self.assertEqual(self.client.post(self.base + "/feedback", json={"expected_revision": 1, "satisfaction_score": 4}).status_code, 401)
+ 

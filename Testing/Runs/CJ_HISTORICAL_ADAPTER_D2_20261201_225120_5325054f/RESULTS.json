@@ -1,0 +1,175 @@
+{
+  "stage": "D3.4-ADAPTER-D2",
+  "standard": "1.6",
+  "lessons_learned": "3.26",
+  "registry": "1.52",
+  "reviewed_main": "b94a23f8aa40e8d41990c1055f99b2487d59163f",
+  "LL_PRECHECK": "PASS_SCOPED",
+  "LL_ERROR_RECORD": "NO_NEW_ERROR",
+  "LL_RETEST": "NOT_EXECUTED",
+  "BASELINE_PRECHECK": "PASS_HISTORICAL_REFERENCE_ONLY",
+  "BASELINE_UPDATE": "NO_CHANGE",
+  "docker_commands": "NO",
+  "database_writes": "NO",
+  "f_drive_access": "NO",
+  "baseline_approved": "NO",
+  "historical_config_match": "NOT_TESTED",
+  "v1_release": "NO_GO",
+  "overall": "DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED",
+  "error": "NONE",
+  "run_id": "20261201_225120_5325054f",
+  "source_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_Historical_Adapter_D2_20261201_225120_c0af4842.py",
+  "source_sha256": "ae6721d4b7ac72e40d37b7a1d60e6982cde8fe016347226834275532cebe55e6",
+  "schema_fixtures": "4/4 PASS",
+  "git_sync": "PASS",
+  "historical_report_hash": "PASS",
+  "expected_container_ids": 17,
+  "historical_status_distribution": {
+    "running": 3,
+    "exited": 11
+  },
+  "candidate_limit": 60,
+  "candidates_discovered": 1,
+  "candidate_scan_truncated": false,
+  "candidate_files_checked": 1,
+  "candidate_files_skipped": 0,
+  "candidate_parse_errors": 0,
+  "pinned_reports_matched": 4,
+  "candidate_evidence_hits": 0,
+  "findings": [
+    {
+      "source": "R1_1_PREFLIGHT_REPORT",
+      "status": "PINNED_REPORT_HASH_MATCH",
+      "matched_ids": 2,
+      "field_coverage": {
+        "Status": 0,
+        "Running": 2,
+        "ExitCode": 0,
+        "OOMKilled": 0,
+        "StartedAt": 0,
+        "FinishedAt": 0
+      },
+      "complete_state_field_sets": 0,
+      "conflicts": 0
+    },
+    {
+      "source": "R1_1_DIAG_REPORT",
+      "status": "PINNED_REPORT_HASH_MATCH",
+      "matched_ids": 14,
+      "field_coverage": {
+        "Status": 14,
+        "Running": 0,
+        "ExitCode": 0,
+        "OOMKilled": 0,
+        "StartedAt": 0,
+        "FinishedAt": 0
+      },
+      "complete_state_field_sets": 0,
+      "conflicts": 0
+    },
+    {
+      "source": "R1_1_INSPECT_FIELDS_REPORT",
+      "status": "PINNED_REPORT_HASH_MATCH",
+      "matched_ids": 14,
+      "field_coverage": {
+        "Status": 14,
+        "Running": 0,
+        "ExitCode": 0,
+        "OOMKilled": 0,
+        "StartedAt": 0,
+        "FinishedAt": 0
+      },
+      "complete_state_field_sets": 0,
+      "conflicts": 0
+    },
+    {
+      "source": "R1_D4_REPORT",
+      "status": "PINNED_REPORT_HASH_MATCH",
+      "matched_ids": 0,
+      "field_coverage": {
+        "Status": 0,
+        "Running": 0,
+        "ExitCode": 0,
+        "OOMKilled": 0,
+        "StartedAt": 0,
+        "FinishedAt": 0
+      },
+      "complete_state_field_sets": 0,
+      "conflicts": 0
+    }
+  ],
+  "historical_state_baseline": "REVIEW_REQUIRED",
+  "historical_fields_fabricated": "NO",
+  "cross_timestamp_merge": "NO",
+  "git_audit": [
+    {
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "status",
+        "--porcelain",
+        "-uno"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "20e42e4cd5a924c2baf8b215b600ede3994be136c32348f78d6dbc9d41172709",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "fetch",
+        "origin",
+        "main"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3eeb116242564c3d930b079209d7fec61bc787843349e9c710865a965585db29"
+    },
+    {
+      "argv": [
+        "merge",
+        "--ff-only",
+        "--no-overwrite-ignore",
+        "b94a23f8aa40e8d41990c1055f99b2487d59163f"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d5f6c4178a39bd4829342aa44a6a15d39bc0e908393c62f759f44659f3a3c3e0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "af4b7bf8e8afb0a584051f26ecbee6098f9c4f13bf1dcde637b25ebe1bbce4db",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

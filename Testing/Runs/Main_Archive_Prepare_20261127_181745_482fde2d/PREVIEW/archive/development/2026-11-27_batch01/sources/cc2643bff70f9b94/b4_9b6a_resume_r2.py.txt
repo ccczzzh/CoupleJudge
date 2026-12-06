@@ -1,0 +1,89 @@
+"""Resume exact B4.9B6A test build; no dependency copy or production edits."""
+import base64, hashlib, importlib.util, json, os, shutil, subprocess, sys, traceback
+from pathlib import Path
+from datetime import datetime
+from uuid import uuid4
+RUN='B4_9B6A_TARO_BUILD_R1_20261125_225159_e49c392f'
+R1_HASH='95171d7e8f2343f294ae4be8eab9a0a56799846effc37a825b428faebfaedc88'
+
+def need(ok,msg):
+    if not ok: raise RuntimeError('STOP: '+msg)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def say(s):print(s,flush=True)
+def load(p):
+    spec=importlib.util.spec_from_file_location('verified_'+p.stem,p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+
+def config_changes(original,tsconfig):
+    old=b'async (merge, { command, mode }) => {';new=b'async (merge) => {'
+    need(original.count(old)==1,'unexpected original config parameters')
+    # Match the prior PowerShell edit exactly, including original newline convention.
+    fixed=original.replace(old,new)
+    anchor=b'"typeRoots": ['
+    need(tsconfig.count(anchor)==1 and b'"skipLibCheck"' not in tsconfig and b'"types"' not in tsconfig,'unexpected tsconfig layout')
+    newline=b'\r\n' if b'\r\n' in tsconfig else b'\n'
+    tsfixed=tsconfig.replace(anchor,b'"types": ["node", "react", "webpack-env"],'+newline+b'    "skipLibCheck": true,'+newline+b'    '+anchor)
+    return fixed,tsfixed
+
+def main():
+    need(len(sys.argv)==2,'usage: script root');root=Path(sys.argv[1]).resolve(strict=True);need(root.drive.upper()=='E:','E drive required')
+    def git(*a):return subprocess.check_output(['git','-C',str(root),*a],text=True,timeout=30).strip()
+    need(Path(git('rev-parse','--show-toplevel')).resolve()==root,'Git root mismatch')
+    run=root/'Testing/Runs'/RUN;build=run/'frontend';local=build/'node_modules'
+    rel=run.relative_to(root).as_posix();need(not git('ls-files','--',rel),'tracked run path');need(subprocess.run(['git','-C',str(root),'check-ignore','--no-index','-q','--',rel+'/probe']).returncode==0,'run not excluded')
+    r1=run/'b4_9b6a_taro_build_r1.py';need(sha(r1)==R1_HASH,'R1 runner hash');m=load(r1)
+    mods={}
+    for k,(stage,name,h) in m.CHAINS.items():
+        p=root/'Testing/Runs'/stage/name;need(sha(p)==h,'previous runner hash '+k);mods[k]=load(p)
+    source=root/'Development/Stage'/m.CHAINS['unlink'][0];proxy=root/'Development/Stage'/m.CHAINS['proxy'][0];proto=mods['protocol'];front=m.expected_front(mods)
+    need(front==m.manifest(source/'frontend')==read(source/'frontend_manifest.json'),'candidate frontend mismatch')
+    back=read(proxy/'candidate_manifest.json');back.update({k:m.digest(base64.b64decode(v,validate=True)) for k,v in proto.BACKEND_PATCH.items()});dep=read(proxy/'deployment_manifest.json')
+    need(back==m.manifest(source/'backend')==read(source/'candidate_manifest.json'),'candidate backend mismatch');need(dep==m.manifest(source/'deployment')==read(source/'deployment_manifest.json'),'candidate deployment mismatch')
+    resources=read(run/'resource_manifest.json');need(set(resources)==set(m.ASSETS+['package-lock.json']),'resource registry mismatch')
+    original=root/'frontend'
+    def original_ok():return all(sha(root/k)==v for k,v in proto.FRONTEND_BEFORE.items()) and all(sha(original/k)==v for k,v in resources.items())
+    need(original_ok(),'original source/resources changed')
+    prior=read(run/'b4_9b6a_result.json');need(all(prior.get(k) is True for k in ('full_taro_build_tested','dist_verified','source_unchanged','candidate_unchanged')) and prior.get('taro_exit_code')==0 and prior.get('real_typescript_passed') is False and prior.get('release_status')=='V1_NO_GO','unexpected R1 result')
+    need(m.validate_dist(build/'dist')==read(run/'dist_manifest.json'),'original dist changed')
+    fixed,tsfixed=config_changes((source/'frontend/config/index.ts').read_bytes(),(source/'frontend/tsconfig.json').read_bytes())
+    need(sha(run/'config_index_before_typefix.ts')==front['config/index.ts'],'config backup mismatch')
+    need((build/'config/index.ts').read_bytes()==fixed,'unexpected corrected config');need(sha(build/'tsconfig.json')==front['tsconfig.json'],'unexpected tsconfig before resume')
+    expected=front.copy();expected['config/index.ts']=m.digest(fixed)
+    def check_build(expected):
+        actual={}
+        for d in ('src','config','types'):
+            actual.update({d+'/'+k:v for k,v in m.manifest(build/d).items()})
+        other={k:sha(build/k) for k in expected if not k.startswith(('src/','config/','types/'))}
+        need({**actual,**other}=={**expected,**{k:v for k,v in resources.items() if k.startswith('src/')}},'build source mismatch')
+        need(all(sha(build/k)==v for k,v in resources.items()),'build resource mismatch')
+        need((build/'.env.production').read_text()==f'TARO_APP_API_BASE_URL={m.TEST_URL}\nTARO_APP_ID=touristappid\n','test environment changed')
+        conf=read(build/'project.config.json');need(conf=={'appid':'touristappid','projectname':'cj-local-validation','compileType':'miniprogram','miniprogramRoot':'dist/','setting':{'urlCheck':True}},'test project configuration changed')
+    check_build(expected);say('PASS: EXACT_R1_SOURCE_DIST_AND_TYPEFIX_VERIFIED')
+    node=shutil.which('node');need(node,'Node missing');taro=read(local/'@tarojs/cli/package.json');ts=read(local/'typescript/package.json');need(taro['version']==prior['taro_version']=='4.3.0' and ts['version']==prior['typescript_version']=='5.9.3','dependency versions changed')
+    entry=taro['bin'];entry=entry['taro'] if isinstance(entry,dict) else entry;cli=(local/'@tarojs/cli'/entry).resolve();need(cli.is_file() and cli.is_relative_to(local.resolve()),'invalid CLI')
+    out=run/('Resume_R2_'+datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid4().hex[:8]);out.mkdir();shutil.copy2(__file__,out/Path(__file__).name)
+    say('RESUME_EVIDENCE_DIRECTORY: '+str(out));tmp=out/'tmp';tmp.mkdir()
+    env={k:v for k,v in os.environ.items() if k.upper() in ('PATH','SYSTEMROOT','WINDIR','COMSPEC','PATHEXT','SYSTEMDRIVE','NUMBER_OF_PROCESSORS','PROCESSOR_ARCHITECTURE','OS')}
+    env.update({'TEMP':str(tmp),'TMP':str(tmp),'HOME':str(tmp),'USERPROFILE':str(tmp),'APPDATA':str(tmp),'LOCALAPPDATA':str(tmp),'NODE_ENV':'production','TARO_ENV':'weapp','TARO_APP_API_BASE_URL':m.TEST_URL,'TARO_APP_ID':'touristappid','CI':'true','npm_config_offline':'true'})
+    (out/'tsconfig.before.json').write_bytes((build/'tsconfig.json').read_bytes());(build/'tsconfig.json').write_bytes(tsfixed);expected['tsconfig.json']=m.digest(tsfixed);check_build(expected)
+    (out/'frontend_manifest.json').write_text(json.dumps(expected,indent=2));say('PASS: EXPLICIT_TYPES_AND_SKIP_LIB_CHECK_RECORDED')
+    report=dict(full_taro_build_tested=False,real_typescript_passed=False,dist_verified=False,source_unchanged=False,candidate_unchanged=False,build_source_verified=False,client_ui_cleanup_tested=False,terminal_http_headers_tested=False,nonterminal_http_headers_tested=False,external_network_tested=False,production_source_modified=False,dependencies_recopied=False,third_party_declaration_check_skipped=True,release_status='V1_NO_GO',taro_version=taro['version'],typescript_version=ts['version'],test_endpoint=m.TEST_URL)
+    try:
+        report['typescript_exit_code']=m.command([node,local/'typescript/bin/tsc','--noEmit','--project',build/'tsconfig.json','--pretty','false'],env,build,out/'typescript.log',180)
+        report['real_typescript_passed']=report['typescript_exit_code']==0;need(report['real_typescript_passed'],'project TypeScript check failed');say('PASS: REAL_TYPESCRIPT_PROJECT_SOURCE_CHECK')
+        # Retain the old validated output; force a fresh build rather than accepting stale artifacts.
+        (build/'dist').rename(out/'dist_r1_preserved')
+        report['taro_exit_code']=m.command([node,cli,'build','--type','weapp'],env,build,out/'taro_build.log',600)
+        report['full_taro_build_tested']=report['taro_exit_code']==0;need(report['full_taro_build_tested'],'Taro build failed; prior dist retained in evidence')
+        dm=m.validate_dist(build/'dist');(out/'dist_manifest.json').write_text(json.dumps(dm,indent=2));report['dist_verified']=True;say('PASS: REAL_TARO_WEAPP_DIST_NINE_PAGES_AND_LOCAL_ENDPOINT')
+        check_build(expected);report['build_source_verified']=True
+    finally:
+        report['source_unchanged']=original_ok();report['candidate_unchanged']=m.manifest(source/'frontend')==front and m.manifest(source/'backend')==back and m.manifest(source/'deployment')==dep
+        (out/'b4_9b6a_r2_result.json').write_text(json.dumps(report,indent=2));say(json.dumps(report,indent=2))
+    need(all(report[k] for k in ('real_typescript_passed','full_taro_build_tested','dist_verified','build_source_verified','source_unchanged','candidate_unchanged')),'R2 gate incomplete')
+    say('PASS: B4_9B6A_R2_REAL_TARO_BUILD_GATE');say('G02_S2_P0_OPEN');say('V1_NO_GO')
+if __name__=='__main__':
+    try:main()
+    except Exception as e:
+        for f in traceback.extract_tb(e.__traceback__):say(f'TRACE_LOCATION: {Path(f.filename).name}:{f.lineno} in {f.name}')
+        say(str(e) if isinstance(e,RuntimeError) and str(e).startswith('STOP:') else 'STOP: '+type(e).__name__);sys.exit(2)

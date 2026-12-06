@@ -1,0 +1,57 @@
+{
+  "STATUS": "PASS",
+  "RUNNER_SELF_TEST": {
+    "VALID_ACCEPTED": true,
+    "FAILED_A": true,
+    "WRONG_BRANCH": true,
+    "CHANGED_SOURCE": true,
+    "WRONG_DOCS": true,
+    "FAILED_B": true,
+    "MISSING_GROUP": true,
+    "WRONG_BUILD": true,
+    "PUBLIC_FUNNEL": true,
+    "RELEASE_CLAIM": true,
+    "NEW_RUNTIME": true
+  },
+  "INHERITED_EVIDENCE_CHECKS": {
+    "A_GATE": true,
+    "A_IDENTITY": true,
+    "A_PRESERVATION": true,
+    "A_DOCUMENTS": true,
+    "B_GATE": true,
+    "B_GROUPS": true,
+    "B_BASE": true,
+    "B_REFERENCE": true,
+    "B_ISOLATION": true,
+    "NO_RUNTIME_CREATION": true,
+    "NO_RELEASE": true
+  },
+  "EVIDENCE_SHA256": {
+    "B5_1A_R3_20261127_164000_aa16acc2": "5beefef5034e5570cb712f3095cd24e390123637c9ebaf90eebd6789ddae47a2",
+    "B5_1B_20261127_164257_83a5d711": "82a48b7c7e596dd28fd3b553e985a9865d91a742816135ed210eb48ad5006ef1"
+  },
+  "CURRENT_BASELINE_CHECKS": {
+    "WORKTREE_PATH": true,
+    "HEAD": true,
+    "BRANCH": true,
+    "DOC_HASHES": true,
+    "NO_STAGED": true,
+    "CHANGED_PATHS": true
+  },
+  "BASELINE_RECORD_SHA256": "9e91e13b74eeb808a82aad0c9f291af94d3728527d5a9f94f76aa45b7140a246",
+  "B5_1C_GATE": "PASS",
+  "B5_1_GATE": "PASS",
+  "B5_COMPLETED_STAGES": "1/10",
+  "NEXT_STAGE": "B5.2A",
+  "FULL_AUDIT_REPEATED": "NO",
+  "B5_RUNTIME_CREATED": "NO",
+  "BUSINESS_SOURCE_MODIFIED": "NO",
+  "GIT_STAGE_COMMIT_PUSH": "NO",
+  "DATABASE_ACCESSED": "NO",
+  "CONTAINERS_MODIFIED": "NO",
+  "PRODUCTION_DEPLOYMENT": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "ELAPSED_SECONDS": 0.41,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_1C_20261127_164758_807f2704",
+  "EXIT_CODE": 0
+}

@@ -1,0 +1,12 @@
+{
+  "child_exit": "UNKNOWN",
+  "stderr": "UNKNOWN",
+  "stdout_rows": "UNKNOWN",
+  "outer_status": "UNKNOWN",
+  "final_report_status": "UNKNOWN",
+  "manifest_entries": "UNKNOWN",
+  "source_file_verification": "NOT_AUTHORIZED",
+  "root_cause": "UNKNOWN",
+  "historical_semantics_accepted": 0,
+  "disposition": "PENDING"
+}

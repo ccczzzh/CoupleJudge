@@ -1,0 +1,144 @@
+﻿{
+    "TEST":  "RECOVERY_R1_2_D4",
+    "RUN_ID":  "20261128_213908_44bf1186",
+    "STATUS":  "EVIDENCE_COLLECTED",
+    "FINAL_STAGE":  "COMPLETE",
+    "FAILURE":  null,
+    "DOCKER_CONTEXT":  "desktop-linux",
+    "RECOVERY_CONTAINER":  "btwn-r1-c8be371179f1-db",
+    "RECOVERY_CONTAINER_ID":  "a9e21e31e37099aa281625901f645315cfe4a673b2fbad02fa8bacab187f8c68",
+    "RECOVERY_VOLUME":  "btwn-r1-c8be371179f1-mysql-data",
+    "RECOVERY_NETWORK":  "btwn-r1-c8be371179f1-net",
+    "RECOVERY_NETWORK_ID":  "d5c0c4e3244b72a009efe9e9fad1561d9c5e0061ba6e1152c99bb65062f11ee9",
+    "RECOVERY_DATABASE":  "cj_r1_c8be371179f1",
+    "ACCEPTANCE_RESULTS":  {
+                               "BASELINE_PIN":  "PASS",
+                               "RESOURCE_IDENTITY":  "PASS",
+                               "CONTAINER_LABEL":  "PASS",
+                               "VOLUME_LABEL":  "PASS",
+                               "NETWORK_LABEL":  "PASS",
+                               "MYSQL_VERSION":  "PASS",
+                               "GLOBAL_FOREIGN_KEY_CHECKS":  "PASS",
+                               "SESSION_FOREIGN_KEY_CHECKS":  "PASS",
+                               "BUSINESS_SCHEMA_EMPTY":  "PASS",
+                               "DOCKER_DATA_FILESYSTEM":  "MEASURED",
+                               "WINDOWS_HOST_DISK":  "MEASURED_USER_REPORTED_LOCATION",
+                               "STARTUP_WARNINGS":  "CLASSIFIED_PENDING_REVIEW",
+                               "CREDENTIAL_PROTECTION":  "REVIEW_REQUIRED",
+                               "FINAL_INVENTORY":  "UNCHANGED"
+                           },
+    "MYSQL_CONFIGURATION":  {
+                                "version":  "8.0.46",
+                                "database":  "cj_r1_c8be371179f1",
+                                "current_user":  "root@localhost",
+                                "business_table_count":  0,
+                                "global_foreign_key_checks":  1,
+                                "session_foreign_key_checks":  1
+                            },
+    "DOCKER_DISK_CAPACITY":  {
+                                 "FILESYSTEM":  "/dev/sde",
+                                 "TOTAL_GIB":  1006.85,
+                                 "USED_GIB":  3.6,
+                                 "AVAILABLE_GIB":  952.04,
+                                 "USED_PERCENT":  "1%",
+                                 "PRE_CREATION_CAPACITY_CHECK":  "NOT_EXECUTED",
+                                 "CAPACITY_THRESHOLD":  "NOT_YET_DEFINED"
+                             },
+    "WINDOWS_DISK_CAPACITY":  {
+                                  "DRIVE":  "C:",
+                                  "LOCATION_SOURCE":  "USER_REPORTED_DOCKER_SETTINGS",
+                                  "TOTAL_GIB":  246.39,
+                                  "AVAILABLE_GIB":  67.89,
+                                  "BACKING_FILE_MAPPING":  "NOT_INDEPENDENTLY_VERIFIED",
+                                  "CAPACITY_THRESHOLD":  "NOT_YET_DEFINED"
+                              },
+    "STARTUP_WARNING_REVIEW":  {
+                                   "LOG_SCOPE":  "LAST_500_LINES",
+                                   "ERROR_COUNT":  0,
+                                   "WARNING_COUNT":  8,
+                                   "PREVIOUS_WARNING_COUNT":  8,
+                                   "WARNING_COUNT_MATCH":  true,
+                                   "READY_MARKER":  true,
+                                   "INITIALIZATION_MARKER":  true,
+                                   "UNCLASSIFIED_WARNING_COUNT":  0,
+                                   "WARNINGS":  [
+                                                    {
+                                                        "CODE":  "MY-011068",
+                                                        "CATEGORY":  "DEPRECATED_CONFIGURATION_SYNTAX"
+                                                    },
+                                                    {
+                                                        "CODE":  "MY-010453",
+                                                        "CATEGORY":  "EMPTY_PASSWORD_INITIALIZATION_WARNING"
+                                                    },
+                                                    {
+                                                        "CODE":  "MY-011068",
+                                                        "CATEGORY":  "DEPRECATED_CONFIGURATION_SYNTAX"
+                                                    },
+                                                    {
+                                                        "CODE":  "MY-010068",
+                                                        "CATEGORY":  "SELF_SIGNED_CA"
+                                                    },
+                                                    {
+                                                        "CODE":  "MY-011810",
+                                                        "CATEGORY":  "PID_FILE_PERMISSION_WARNING"
+                                                    },
+                                                    {
+                                                        "CODE":  "MY-011068",
+                                                        "CATEGORY":  "DEPRECATED_CONFIGURATION_SYNTAX"
+                                                    },
+                                                    {
+                                                        "CODE":  "MY-010068",
+                                                        "CATEGORY":  "SELF_SIGNED_CA"
+                                                    },
+                                                    {
+                                                        "CODE":  "MY-011810",
+                                                        "CATEGORY":  "PID_FILE_PERMISSION_WARNING"
+                                                    }
+                                                ],
+                                   "RAW_LOGS_EXPORTED":  "NO",
+                                   "FINAL_WARNING_DISPOSITION":  "PENDING_REVIEW"
+                               },
+    "CREDENTIAL_PROTECTION_REVIEW":  {
+                                         "SECURE_STORAGE_USER_REPORT":  "YES",
+                                         "BOOTSTRAP_METHOD":  "DOCKER_ENV_FROM_R1_2_B",
+                                         "DOCKER_ENV_VALUES_INSPECTED":  "NO",
+                                         "DOCKER_ADMIN_CAN_ACCESS_BOOTSTRAP_ENV":  "POTENTIAL_RISK",
+                                         "PROTECTED_SECRET_FILE_IMPLEMENTED":  "NOT_VERIFIED",
+                                         "WINDOWS_ACL_VERIFIED":  "NO",
+                                         "ORIGINAL_DESIGN_COMPLIANCE":  "DESIGN_DEVIATION",
+                                         "ROOT_SCOPE_PREVIOUSLY_VERIFIED":  "LOCALHOST_ONLY",
+                                         "PASSWORD_RESET":  "NO",
+                                         "OWNER_EXCEPTION_APPROVED":  "NO",
+                                         "REMEDIATION_EXECUTED":  "NO"
+                                     },
+    "CURRENT_CONTAINER_COUNT":  15,
+    "CURRENT_VOLUME_COUNT":  1,
+    "CURRENT_NETWORK_COUNT":  10,
+    "CONTAINERS_CREATED":  0,
+    "VOLUMES_CREATED":  0,
+    "NETWORKS_CREATED":  0,
+    "CONTAINERS_RESTARTED":  0,
+    "RESOURCES_REMOVED":  0,
+    "OLD_DATABASE_QUERIES":  "NO",
+    "OLD_DATABASE_WRITES":  "NO",
+    "BUSINESS_DATA_WRITES":  "NO",
+    "MIGRATION_EXECUTED":  "NO",
+    "ALEMBIC_EXECUTED":  "NO",
+    "DATABASE_CONFIGURATION_CHANGED":  "NO",
+    "ROOT_PERMISSIONS_CHANGED":  "NO",
+    "CREDENTIALS_PRINTED":  "NO",
+    "RAW_LOGS_EXPORTED":  "NO",
+    "AUTOMATIC_CLEANUP":  "NO",
+    "PROJECT_SOURCE_MODIFIED":  "NO",
+    "GIT_COMMIT_EXECUTED":  "NO",
+    "GIT_PUSH_EXECUTED":  "NO",
+    "MASTER_TODOLIST_UPDATED":  "NO_PENDING_SYNC",
+    "R1_2_FORMAL_GATE":  "PENDING_REVIEW",
+    "PERSISTENCE_RESTART_TEST":  "NOT_EXECUTED",
+    "BACKUP_RESTORE_TEST":  "NOT_EXECUTED",
+    "NEXT_STAGE_AUTHORIZED":  false,
+    "RELEASE_GATE":  "V1_NO_GO",
+    "ELAPSED_SECONDS":  117.73,
+    "REPORT_PATH":  "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Reports\\RECOVERY_R1_2_D4_20261128_213908_44bf1186.json",
+    "REPORT_SAVE":  "SAVED"
+}

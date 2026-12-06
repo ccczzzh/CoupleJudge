@@ -1,0 +1,59 @@
+﻿{
+    "Result":  {
+                   "Stage":  "RESUME-PRECHECK-02-D2-PREP",
+                   "RunID":  "20261201_220354_425bea97",
+                   "Standard":  "1.5",
+                   "LessonsLearned":  "3.13",
+                   "BaselineRegistry":  "1.42",
+                   "LL_PRECHECK":  "PENDING",
+                   "LL_ERROR_RECORD":  "PENDING_SYNC",
+                   "LL_RETEST":  "NOT_EXECUTED",
+                   "BASELINE_PRECHECK":  "PENDING",
+                   "BASELINE_UPDATE":  "NO_CHANGE",
+                   "MainCommit":  "NOT_CHECKED",
+                   "GitSync":  "NOT_EXECUTED",
+                   "D1ReportHash":  "NOT_CHECKED",
+                   "HistoricalNetworkHashes":  0,
+                   "HistoricalBridgeHashes":  0,
+                   "SearchDirectories":  0,
+                   "ScriptsScanned":  0,
+                   "ReparsePointsSkipped":  0,
+                   "ScanErrors":  0,
+                   "CandidatesFound":  0,
+                   "HistoricalScriptsExecuted":  "NO",
+                   "HistoricalConfigHashMatch":  "NOT_TESTED",
+                   "NetworkBaselineApproved":  "NO",
+                   "DockerCommands":  "NO",
+                   "DatabaseWrites":  "NO",
+                   "FDriveAccess":  "NO",
+                   "Overall":  "REVIEW_REQUIRED",
+                   "Error":  "REMOTE_HEAD_CHANGED",
+                   "DurationSeconds":  2.91
+               },
+    "Candidates":  [
+
+                   ],
+    "CommandAudit":  [
+                         {
+                             "Command":  "git branch --show-current",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "git status --porcelain -uno",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "git ls-remote origin refs/heads/main",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "Stderr":  ""
+                         }
+                     ],
+    "ScanErrors":  [
+
+                   ]
+}

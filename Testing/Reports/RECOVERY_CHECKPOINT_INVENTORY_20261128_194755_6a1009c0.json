@@ -1,0 +1,723 @@
+{
+  "allowlist": [
+    {
+      "bytes": 5439,
+      "path": "archive/recovery/2026-11-28/scripts/BTWN_B5_2E5D_PROFILE_DIFF.py",
+      "sha256": "a4235af06323416293915e2c6d3c9335395efa0d30ad7647db68e736f0af1c0c"
+    },
+    {
+      "bytes": 8255,
+      "path": "backend/app/services/g01_account_invite_boundary_candidate.py",
+      "sha256": "d5507fccc3819496ec4edb53418dbeb4cc7f886e6e23be45ceb3640f42907f4a"
+    },
+    {
+      "bytes": 8605,
+      "path": "backend/app/services/g01_business_write_safe_send_candidate.py",
+      "sha256": "722d0e3668caed7838e918a1dab47225f77d99bc85430fa738347b47376e2c04"
+    },
+    {
+      "bytes": 10152,
+      "path": "backend/app/services/g01_couple_me_safe_send_candidate.py",
+      "sha256": "da09b42ee05c9aefd118db3843d98ff6539856db151addd67f01cf4e3012c75e"
+    },
+    {
+      "bytes": 7511,
+      "path": "backend/app/services/g01_unlink_boundary_candidate.py",
+      "sha256": "5a940040470c1bf222173dfb17100e847e6323525ff1f3569f8082db58bfa3a2"
+    },
+    {
+      "bytes": 2040,
+      "path": "deployment/nginx.conf",
+      "sha256": "f17dae99ba7b69eca49a98a0a229cb0ffc8708efb6f4ce9700ab2a3578592d40"
+    },
+    {
+      "bytes": 13212,
+      "path": "frontend/src/pages/profile/index.tsx",
+      "sha256": "59e9e22c7c3b14e46794fcd894c01ef59a36e180f84db39c88d26a614ebfdf87"
+    },
+    {
+      "bytes": 10437,
+      "path": "frontend/src/services/api-client.ts",
+      "sha256": "701e3af5d04267b40df49e4a2c8b89f0e6791366cf11745219d31a5e8c3180f2"
+    }
+  ],
+  "baseline": "371676e39352e175b669a7a30b5d20b6fce3d0a8",
+  "database_backup": "NOT_PERFORMED",
+  "date": "2026-11-28",
+  "merge_to_main_approved": false,
+  "recovered_scripts": [
+    {
+      "bytes": 14260,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2D5A_https.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "5d3adc229e99c41290b7aafbfabfaffe6bf671816c3d0a6dbe0eeb694b1f5571"
+    },
+    {
+      "bytes": 26045,
+      "content_review": "STATIC_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2D5B_wechat.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical API credential configuration",
+      "sha256": "027297a4eb68d6e8b4b4899512525b7fd2b9b15fed631a1b85cba6b1f9de3069"
+    },
+    {
+      "bytes": 30521,
+      "content_review": "STATIC_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2D5C_https_contracts.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Superseded HTTPS contract regression",
+      "sha256": "9df481e4629dfbc183fd164a1b92cd8a62be7dc4dc5ba2c4e6b2d1cf04600b50"
+    },
+    {
+      "bytes": 35849,
+      "content_review": "STATIC_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2D5C_https_contracts_R2.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical HTTPS contract regression R2",
+      "sha256": "767903b9cdfd49df4bc81ea49ed22c51faaa333429af1b532969df39e4582ed0"
+    },
+    {
+      "bytes": 25910,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E1_device_import.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "d18818319ff2e66af8a89fbb0f8357867d5a316c1c9ce58a76110ba33669e2eb"
+    },
+    {
+      "bytes": 30554,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E2B_identity.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "f85cefb0e1b03e247a6db8486898544e415d79b47946c40ee86f63ef6de97ee3"
+    },
+    {
+      "bytes": 33881,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E3B_bound_identity.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "8276d51b6b0decf6d4d0c3c81d59851af6b7e5c66ae5d6bf50f596355586d5e4"
+    },
+    {
+      "bytes": 39976,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E3B_bound_identity_R2.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "c1b5439ab4705b007a4c55a6fd1fa7a676a96900137feaeb1536747baf899e6e"
+    },
+    {
+      "bytes": 44477,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E3B_bound_identity_R3.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "661c601d6ecf50f95a17ccf8cc723f8c53b48d07b7256e95ffc3e4e16084ec23"
+    },
+    {
+      "bytes": 42904,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E3B_bound_identity_R4.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "245da4078c85b239b327d5bf31c73db8b475bdfda08f2579aa96fa85b9162ce2"
+    },
+    {
+      "bytes": 47896,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E3E_decision_creators.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "8d1e86685b629e15dad6084b621518f046cd3ad990b5477e412ac452a5d0d58f"
+    },
+    {
+      "bytes": 56113,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E3E_decision_creators_R2.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "0208735e05bcafd163e3209db3f86f2d6ee360e8b2eb789acabd947a995723f8"
+    },
+    {
+      "bytes": 60741,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E3G_invitation_acceptance.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "0fabd2bd201f3491255dbeee3393c11a369631b7a40e86ae80ec18cd42cd9067"
+    },
+    {
+      "bytes": 65912,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E4A_session_rotation.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "e6a7336fce543401f93f1cdd8dc99699e99f47c7418b95c826b463667d4a7515"
+    },
+    {
+      "bytes": 70604,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E4A_session_rotation_R2.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "6080b3c2d5b16c13d7abb4b7167daaa0c3a216ca5fd204c59c4907d45bbc8c89"
+    },
+    {
+      "bytes": 78382,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E4A_session_rotation_R3.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "b9f60e9da70d7d3508e12d24678b4ef928e237276b180efa71d4cec5e32f4b91"
+    },
+    {
+      "bytes": 88091,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E4A_session_rotation_R4.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "95c4c586947e7cd8e608079f4ec197460f878ebca7aef60390bb05404c5991ac"
+    },
+    {
+      "bytes": 21219,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E4B_account_isolation.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "a479959e7961f559d209afb229b23aee645a93aca97d83b4f48c82d1204495e1"
+    },
+    {
+      "bytes": 25933,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E4B_account_isolation_R2.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "e6e27baddee2ccaa44cf4a2956d4ccc8f11a4d76f209ac8821b56de129ddb54d"
+    },
+    {
+      "bytes": 93998,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E4C_session_isolation_closure.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "353d97c0b67cc27243ce7a7a750240e0cf069d76f1d0a20ac2163c19a265225d"
+    },
+    {
+      "bytes": 20899,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5B_R1_6.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "d6dbaddf3ff20452caae23049849de4f507441bcd17d9476bb457ad02b71e269"
+    },
+    {
+      "bytes": 26771,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5B_R2.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "9f8d5f100ed240ee53ff0b134f7017cc24b9a846b8805258f751715b89943be2"
+    },
+    {
+      "bytes": 101346,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5B_pending_unlink.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "f50e062598a5a02617ecf0c7665aee6066586bac632254b058d61ff820bdf95f"
+    },
+    {
+      "bytes": 37060,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_ACCESS_API_PRECHECK.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "24c6f5c509bad8cbcb6719808a9b1c00696747e1222f410e01272e7e720163eb"
+    },
+    {
+      "bytes": 41684,
+      "content_review": "STATIC_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_ACCESS_API_PRECHECK_R2.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical access preflight",
+      "sha256": "54ecb3a4d7e40cf1d56ae1f31e44123e5ffcf3abffdb09edd5d098ab8274bfc9"
+    },
+    {
+      "bytes": 6792,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_ACCESS_CONTRACT_DIAG.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "bc3754cd7ba610c485b1af67d5f9bbd759a89bb8b00b592059ce7876670c396c"
+    },
+    {
+      "bytes": 10158,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_ACCESS_DEVICE_PREP.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "2050efbc4110c0fc8705ef4e33dd903c29273b0dac3e585523187533f2b6f09c"
+    },
+    {
+      "bytes": 16020,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_ACCESS_DEVICE_PREP_R2.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "3088e8bc874bc62046f0041b4ef07048b1956387b34eed3f22e4953ea7c19606"
+    },
+    {
+      "bytes": 12644,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_ACCESS_DEVICE_PREP_R3_DIAG.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "a8a702eec6f569434ed13f1e64d51337dcbe31d2b0f0b49ed9209548b516cb7d"
+    },
+    {
+      "bytes": 19204,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_ACCESS_DEVICE_PREP_R4.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "f02b02b124d5c8e0ec3a9b4120ac3230b4164c95c6df71c244e507eb1fc7c84a"
+    },
+    {
+      "bytes": 21814,
+      "content_review": "STATIC_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_ACCESS_DEVICE_PREP_R5.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical device test preparation",
+      "sha256": "8f9bcfdf57b25b4016e0e3eafdd27aeebb3282640a1cc0ff1fb6c2cb5b8ec751"
+    },
+    {
+      "bytes": 6964,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_ACCESS_EXTENDED_CONTRACT.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "a5e175c1d30659b98dcd172439265eb1deef8a7617c65e2abcbb5ae2de706106"
+    },
+    {
+      "bytes": 24265,
+      "content_review": "STATIC_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_ACCESS_EXTENDED_PREP.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical extended access checks",
+      "sha256": "f152de448ede37f23a92de008965d8bffbfbfbc403076f92c72b0d13b1518c42"
+    },
+    {
+      "bytes": 24289,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_DB.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "79c53206ecd4ff1f079a1c3e1040c8adce7778012d277273de7b0d90d3ba1c10"
+    },
+    {
+      "bytes": 28599,
+      "content_review": "STATIC_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_DB_R2.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical database verification",
+      "sha256": "1a8280c2b07d78fee6b2f36b622cb6b4582a397a43439e537c1ae094442a516b"
+    },
+    {
+      "bytes": 16656,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_EVIDENCE_FREEZE.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "cad0f18513a8f0b90a340b2383f2445a3560f65d9502740f8811dc043f3a3120"
+    },
+    {
+      "bytes": 7848,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5C_FINAL_GATE.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "a6c1165a60cdafdf15a93f4a91515a1e0caef04a99de21360074754ae9dc15e8"
+    },
+    {
+      "bytes": 21400,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5D_ACCESS_CONTRACT.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "c087745bb1ababccd957b374d37d42c55ad98933718e7f17cacfcd2078d3139e"
+    },
+    {
+      "bytes": 36322,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5D_ACCESS_DEVICE_PREP.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "ac178517572ff030b27349bf956a6b9857f539a7f9bbbe4e8c7c3722941a6fb7"
+    },
+    {
+      "bytes": 10310,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5D_ACCESS_EVIDENCE_FREEZE.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "bcd7079250123d590768823417e6a592d23e78e41a0d1c5da3131e0af4344c7a"
+    },
+    {
+      "bytes": 14600,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5D_ASYNC_ISOLATION.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "020e5bfd8d204962e6dc2fd2729e7447792b977f89f7b393211891d0c5df8124"
+    },
+    {
+      "bytes": 8849,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5D_ISOLATION_GATE.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "cf5f3fd8b1542edf02fc05d687fd64de5405b0cd2481c1bdfc609bdc87dc9759"
+    },
+    {
+      "bytes": 8974,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5D_PAGE_CACHE_AUDIT.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "0f2b89fbd5a0af1d23e82d0ff4334549bbf583219cdd4910c4a6386408c17aa1"
+    },
+    {
+      "bytes": 15928,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5D_POST_REBIND_DB.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "910c0e13725d30de4778bbc0a29b9aac9d2d83a99a5226339534d95701672b17"
+    },
+    {
+      "bytes": 19176,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5D_POST_REBIND_DB_DIAG.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "105b5a2f225f96ba5c84490af8d2da7ad1aaa1845e2f731338435282c99c496a"
+    },
+    {
+      "bytes": 17655,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5D_POST_REBIND_DB_R2.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "571e1bec525825029cdc7e22f04d59362a498e5a3c21cbfb4316188412d79400"
+    },
+    {
+      "bytes": 8591,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5D_PRE_CASE_BASELINE.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "e85c3b8ad4533de2ab5cada0ba3f54ee9cb153573cd4b4dc2f2645ffb15bae26"
+    },
+    {
+      "bytes": 12949,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5D_PRE_REBIND_BASELINE.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "bd51e4931134aa48ebee408b5e7219be87ed30700744d0576240155f6824b789"
+    },
+    {
+      "bytes": 5439,
+      "content_review": "STATIC_REVIEWED",
+      "disposition": "CHECKPOINT_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_B5_2E5D_PROFILE_DIFF.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Offline profile source diff",
+      "sha256": "a4235af06323416293915e2c6d3c9335395efa0d30ad7647db68e736f0af1c0c"
+    },
+    {
+      "bytes": 13965,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_Main_Archive_Batch02.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "cfd81775cc713aeb121adcf48b26fa8012749b623703843c29d102605c453b98"
+    },
+    {
+      "bytes": 16729,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_Main_Archive_Batch03.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "cbb6eb6074aba1e0f26793deefe34c79621c4d45114df5c7419c14cfed329127"
+    },
+    {
+      "bytes": 18869,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_Main_Archive_Batch04.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "38f9642f452ae7785ff6e342e50a8cd3927c330fd24cb5985bcab3c7b1f924ae"
+    },
+    {
+      "bytes": 14640,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_Main_Archive_Close.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "2aa3a46b329ef7868795168ad39c97ec730a8ec015d7440d67ec242ff4d7997f"
+    },
+    {
+      "bytes": 16506,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_Main_Archive_Close_R2.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "77fc657093df93a241cf12b909471140d7b06ca2793af71af1e137b2b915ac7b"
+    },
+    {
+      "bytes": 18103,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_Main_Archive_Close_R3.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "54550822db647ddcace646ad1c11aade9593a5f8a2a67a55349da165e284f57d"
+    },
+    {
+      "bytes": 13393,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_Main_Archive_Prepare.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "afbf92d26478e4fcc08d081368f053dd562728ec4f8780a7bc54a389f6263738"
+    },
+    {
+      "bytes": 10744,
+      "content_review": "STATIC_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_Main_Archive_Review.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical archive review utility",
+      "sha256": "3dfb64213120fee5e83b514f2fbacf5239a1479d778bac9f2e0f95b9e471b1cf"
+    },
+    {
+      "bytes": 8510,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_Main_Local_FastForward.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "d17f773ffdf3898753300aa8c055b6ce845da4dcc968e8d58ce2775b73c8927d"
+    },
+    {
+      "bytes": 13118,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_Main_Sync_Review.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "c3a60fd872a66ef7eaded40771c50ffc553ae4ea42da25c6f890df4d889fd503"
+    },
+    {
+      "bytes": 13232,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_Main_TODO_Update.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "55a57f99ce38c49eb016ccef13ace3eaf372243074cf1d36aea43da96e2271a7"
+    },
+    {
+      "bytes": 14849,
+      "content_review": "NOT_CONTENT_REVIEWED",
+      "disposition": "LOCAL_ONLY",
+      "execution_approved": false,
+      "name": "BTWN_Main_TODO_Update_R2.py",
+      "original_preserved_in_R3": true,
+      "purpose": "Historical tool; filename reference only",
+      "sha256": "21c5b69b78cdb4413ba661a2ce5e7ab95318be89269c898e8ec37db20c0d5312"
+    }
+  ],
+  "release_approved": false,
+  "release_gate": "V1_NO_GO",
+  "schema": "CJ_RECOVERY_CHECKPOINT_V1",
+  "scope": "MINIMAL_CHECKPOINT_PLAN_A",
+  "source_files": [
+    {
+      "bytes": 8255,
+      "disposition": "CHECKPOINT_ONLY",
+      "path": "backend/app/services/g01_account_invite_boundary_candidate.py",
+      "release_approved": false,
+      "sha256": "d5507fccc3819496ec4edb53418dbeb4cc7f886e6e23be45ceb3640f42907f4a"
+    },
+    {
+      "bytes": 8605,
+      "disposition": "CHECKPOINT_ONLY",
+      "path": "backend/app/services/g01_business_write_safe_send_candidate.py",
+      "release_approved": false,
+      "sha256": "722d0e3668caed7838e918a1dab47225f77d99bc85430fa738347b47376e2c04"
+    },
+    {
+      "bytes": 10152,
+      "disposition": "CHECKPOINT_ONLY",
+      "path": "backend/app/services/g01_couple_me_safe_send_candidate.py",
+      "release_approved": false,
+      "sha256": "da09b42ee05c9aefd118db3843d98ff6539856db151addd67f01cf4e3012c75e"
+    },
+    {
+      "bytes": 7511,
+      "disposition": "CHECKPOINT_ONLY",
+      "path": "backend/app/services/g01_unlink_boundary_candidate.py",
+      "release_approved": false,
+      "sha256": "5a940040470c1bf222173dfb17100e847e6323525ff1f3569f8082db58bfa3a2"
+    },
+    {
+      "bytes": 2040,
+      "disposition": "CHECKPOINT_ONLY",
+      "path": "deployment/nginx.conf",
+      "release_approved": false,
+      "sha256": "f17dae99ba7b69eca49a98a0a229cb0ffc8708efb6f4ce9700ab2a3578592d40"
+    },
+    {
+      "bytes": 13212,
+      "disposition": "CHECKPOINT_ONLY",
+      "path": "frontend/src/pages/profile/index.tsx",
+      "release_approved": false,
+      "sha256": "59e9e22c7c3b14e46794fcd894c01ef59a36e180f84db39c88d26a614ebfdf87"
+    },
+    {
+      "bytes": 10437,
+      "disposition": "CHECKPOINT_ONLY",
+      "path": "frontend/src/services/api-client.ts",
+      "release_approved": false,
+      "sha256": "701e3af5d04267b40df49e4a2c8b89f0e6791366cf11745219d31a5e8c3180f2"
+    }
+  ],
+  "summary": {
+    "scripts_in_checkpoint": 1,
+    "scripts_local_only": 60,
+    "scripts_not_content_reviewed": 52,
+    "scripts_preserved": 61,
+    "scripts_static_reviewed": 9,
+    "source_files_in_checkpoint": 7
+  }
+}

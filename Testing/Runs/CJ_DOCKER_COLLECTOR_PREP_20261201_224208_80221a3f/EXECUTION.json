@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "D:\\Python 3\\python.exe",
+    "-I",
+    "-B",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_Docker_Collector_v1.0\\offline_tests.py",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_DOCKER_COLLECTOR_PREP_20261201_224208_80221a3f\\Actual"
+  ],
+  "source_sha256": {
+    "collector.py": "0c3384ae123bdc21852d1c4995a300b6482a3cf1b07dd3b53fb0687eb8a41539",
+    "offline_tests.py": "42ecc216fb6bc69a641fd176a4c6471c7c23ec874cf30741ffdf3233715d65aa",
+    "run_offline.py": "404e77b6de94bdf394659420797a38e839df360cafbca063e10a54d2227f24e1",
+    "network_validator.py": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a"
+  },
+  "scope": "WINDOWS_SYNTHETIC",
+  "reviewed_main": "f4ae42c3fa0301bc20d1a926dd95c41743707bb9",
+  "registry_version": "1.50",
+  "method": "CJ-NET-CANON-1"
+}

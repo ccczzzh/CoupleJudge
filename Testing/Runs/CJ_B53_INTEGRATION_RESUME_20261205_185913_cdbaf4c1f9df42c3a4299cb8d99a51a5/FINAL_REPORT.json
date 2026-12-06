@@ -1,0 +1,419 @@
+{
+  "status": "BLOCKED",
+  "stage": "VENV_IDENTITY",
+  "failure": "BASE_RUNTIME_NOT_PREVIOUSLY_OBSERVED",
+  "intended_exit": 1,
+  "source_sha256": "1FE96C3BD5BB73E322333C0BDB246F157C1D4B4ABC41B803723C4BF5DE2E6B20",
+  "scope": "REUSE_EXISTING_B53_CANDIDATE_VENV_AND_15_DIRECT_SQLITE",
+  "technical_base": "f6ff398ae7d953fe2917eb1057907285df4fb15a",
+  "governance_main": "a389bd9f8dda1c9eec2207bf9ad63ce4f574a652",
+  "ll_version": "3.85",
+  "registry_version": "1.91",
+  "registry_count": 691,
+  "registry_blob": "1800a93c69f30ba21c2127e9c344ce0cb29b4c37",
+  "independent_review": 6205310460,
+  "owner_adoption": "PR66_MERGE_SCOPED_VENV",
+  "prior_report_sha256": "c143ba5838c013e17168e011d9776ed8742666627448f420db012110ab1c4e96",
+  "candidate": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+  "checks": {
+    "prior_preflight": "REUSED_PASS_SCOPED",
+    "prior_patch_application": "REUSED_PASS_APPLIED_EXACT",
+    "prior_97_git_calls": "REUSED",
+    "local_main_before": "fa5334f3b8c70ded5f8afbbc963fde4638067831",
+    "canonical_main": "a389bd9f8dda1c9eec2207bf9ad63ce4f574a652",
+    "canonical_registry_blob": "1800a93c69f30ba21c2127e9c344ce0cb29b4c37",
+    "local_sync": "NOT_NEEDED_FOR_ISOLATED_TEST_NO_MUTATION",
+    "candidate_binding": "MATCH_EXISTING_STAGED_24_PATHS_NO_REAPPLICATION",
+    "python_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\.venv\\Scripts\\python.exe",
+    "python_sha256": "72B29481593C5DA37C99248C82777FBFB56217EA7809B771BC760D0A9ECB179B"
+  },
+  "git_calls": [
+    {
+      "number": 1,
+      "argv": [
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-001.stdout",
+        "bytes": 35,
+        "sha256": "3FB96ABDE12C35BC8D28701B3CCBD1878AB020C2D6EF7DC58101AC85C4121E63"
+      },
+      "stderr": {
+        "file": "git-001.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 2,
+      "argv": [
+        "config",
+        "--get",
+        "remote.origin.url"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-002.stdout",
+        "bytes": 43,
+        "sha256": "F5BB4981C207F3CE0CF4AE7D7EC060EDCF8B5AAF0FEAFD0D18546872EBA57D23"
+      },
+      "stderr": {
+        "file": "git-002.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 3,
+      "argv": [
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/main"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-003.stdout",
+        "bytes": 57,
+        "sha256": "80D9633D2BB5169290E46420C32832BF025A1DEAA48B3AB88EEFB298361E9E9C"
+      },
+      "stderr": {
+        "file": "git-003.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 4,
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-004.stdout",
+        "bytes": 41,
+        "sha256": "FBC66063FD97C2A1A575D7F9A7E2EE0F1723FD081407E99FD0EC25C5D4AEB986"
+      },
+      "stderr": {
+        "file": "git-004.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 5,
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-005.stdout",
+        "bytes": 5,
+        "sha256": "6403203DD5A0867EB14D104EE8A73730BD72DD9AD92E78D996A6DBA0A5DCFC01"
+      },
+      "stderr": {
+        "file": "git-005.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 6,
+      "argv": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=no"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-006.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-006.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 7,
+      "argv": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-007.stdout",
+        "bytes": 1369,
+        "sha256": "CA946E6E196DE44F6B7924EFAD283949386CA9DE8E89695565AB959DE48BE432"
+      },
+      "stderr": {
+        "file": "git-007.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 8,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        "HEAD"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-008.stdout",
+        "bytes": 41,
+        "sha256": "295B17975ECE4799B503B279700783C7F13565979E433CECD2237DA297F225EE"
+      },
+      "stderr": {
+        "file": "git-008.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 9,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-009.stdout",
+        "bytes": 74,
+        "sha256": "0F15041625A9E60A4E68E9A0A2DFF75C4967871C66C15EC9D8DD3D41F9654F67"
+      },
+      "stderr": {
+        "file": "git-009.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 10,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "diff",
+        "--cached",
+        "--raw",
+        "--abbrev=40",
+        "--no-renames",
+        "--"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-010.stdout",
+        "bytes": 3390,
+        "sha256": "8377C1AEFD70A7CF14D375421551C308BFDBBF7B6E52B578C80C6A2CE4B62F5E"
+      },
+      "stderr": {
+        "file": "git-010.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 11,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--name-only",
+        "--"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-011.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-011.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 12,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "ls-files",
+        "-v",
+        "--",
+        "backend",
+        "frontend"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-012.stdout",
+        "bytes": 9431,
+        "sha256": "9435C0666CCA02895D3F91F048E63562736449CE3D9BA21630ECE814A1CE8C6B"
+      },
+      "stderr": {
+        "file": "git-012.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 13,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "--",
+        "backend"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-013.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-013.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 14,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "ls-files",
+        "--others",
+        "--ignored",
+        "--exclude-standard",
+        "--",
+        "backend"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-014.stdout",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "stderr": {
+        "file": "git-014.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "number": 15,
+      "argv": [
+        "-C",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "hash-object",
+        "--no-filters",
+        "--",
+        "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B53_INT_d43591484b76\\backend\\requirements.txt"
+      ],
+      "started": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "file": "git-015.stdout",
+        "bytes": 41,
+        "sha256": "DD3E017AE17F78138F3BAA21C99E0A13ABD8995651C5DB6E7F43A123136319B4"
+      },
+      "stderr": {
+        "file": "git-015.stderr",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    }
+  ],
+  "python_calls": [],
+  "dependency": "NOT_EXECUTED",
+  "backend_reviewed": "NOT_EXECUTED",
+  "backend_process_exit": null,
+  "LL_RETEST": "NOT_ACCEPTED",
+  "full_backend": "NOT_EXECUTED",
+  "taro_build": "NOT_EXECUTED",
+  "full_integration": "BLOCKED",
+  "r1_2": "PAUSED",
+  "release_gate": "V1_NO_GO",
+  "limitations": [
+    "Only two previously reviewed direct SQLite modules; remaining HTTP/migration and Taro acceptance still pending",
+    "Base executable identity compared with previous observed report; DLL identity recorded, not independently pinned; installed dependency provenance not certified by pip check",
+    "No local main sync or product modification; no install, real DB, Docker, F drive, product push or release"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "credential_values_saved": false,
+  "db": {
+    "id": "3da99e6e2f7be5ce927c3d3ee0e89d2e67975aff97051c5c8c019e3c00475d67",
+    "image": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "name": "btwn-b5-93c11eba6002-db"
+  },
+  "new_name": "btwn-b5-93c11eba6002-api-d5b-c7c1f3c9",
+  "old_api": {
+    "id": "93422a0b16749bc2dfec9fe99ee016efa2098edc5a4cc076a51db9e087de3319",
+    "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+    "name": "btwn-b5-93c11eba6002-api"
+  },
+  "proxy": {
+    "id": "863b816aeb8ed9a9f266a396db92a296db94bc159ab387b2133c373f5c6125a7",
+    "image": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+    "name": "btwn-b5-93c11eba6002-proxy"
+  },
+  "scope": "B5_ONLY"
+}

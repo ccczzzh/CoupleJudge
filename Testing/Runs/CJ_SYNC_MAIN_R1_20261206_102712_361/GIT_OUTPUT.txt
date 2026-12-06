@@ -1,0 +1,86 @@
+git --version
+git version 2.55.0.windows.4
+EXIT=0
+git rev-parse --show-toplevel
+E:/Code/Unity Hub/Code/CoupleJudge
+EXIT=0
+git branch --show-current
+main
+EXIT=0
+git remote get-url origin
+https://github.com/ccczzzh/CoupleJudge.git
+EXIT=0
+git rev-parse HEAD
+fa5334f3b8c70ded5f8afbbc963fde4638067831
+EXIT=0
+git status --porcelain=v1 --untracked-files=no
+EXIT=0
+git ls-files --others --exclude-standard --directory
+Backups/
+Development/
+Documentation/
+Testing/
+Tools/
+assets/
+database/
+docs/btwn-session-build-QJQtfW/node_modules/
+docs/local-private/
+frontend/.husky/_/
+frontend_empty_backup/
+EXIT=0
+git ls-remote origin refs/heads/main
+52dbf83421ed1de4021e38ce3dceb5d05bcada81	refs/heads/main
+EXIT=0
+git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
+EXIT=0
+git rev-parse refs/remotes/origin/main
+52dbf83421ed1de4021e38ce3dceb5d05bcada81
+EXIT=0
+git rev-list --left-right --count HEAD...52dbf83421ed1de4021e38ce3dceb5d05bcada81
+0	19
+EXIT=0
+git diff --name-only --no-renames HEAD 52dbf83421ed1de4021e38ce3dceb5d05bcada81
+AGENTS.md
+README.md
+TODOLIST.md
+docs/BASELINE_REGISTRY.json
+docs/BTWN_V1_0_Daily_Handover_2026-12-04_EOD.md
+docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md
+docs/INDEX.md
+docs/LESSONS_LEARNED.md
+docs/product/BTWN_V1_0_RELEASE_SCOPE.md
+docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md
+docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md
+docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md
+docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md
+docs/technical/STEP09_API_SECURITY.md
+EXIT=0
+git merge --ff-only --no-overwrite-ignore --no-edit 52dbf83421ed1de4021e38ce3dceb5d05bcada81
+Updating fa5334f3..52dbf834
+Fast-forward
+ AGENTS.md                                          |   9 +-
+ README.md                                          |  13 +-
+ TODOLIST.md                                        |  20 +
+ docs/BASELINE_REGISTRY.json                        | 628 ++++++++++++++++++++-
+ docs/BTWN_V1_0_Daily_Handover_2026-12-04_EOD.md    |  22 +
+ docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md    |  59 ++
+ docs/INDEX.md                                      |   8 +-
+ docs/LESSONS_LEARNED.md                            |  91 ++-
+ docs/product/BTWN_V1_0_RELEASE_SCOPE.md            |   5 +
+ ...CURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md | 207 +++++++
+ .../standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md |  20 +-
+ .../MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md       |  39 +-
+ .../WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md    |   2 +
+ docs/technical/STEP09_API_SECURITY.md              |   4 +
+ 14 files changed, 1088 insertions(+), 39 deletions(-)
+ create mode 100644 docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md
+ create mode 100644 docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md
+EXIT=0
+git rev-parse HEAD
+52dbf83421ed1de4021e38ce3dceb5d05bcada81
+EXIT=0
+git ls-remote origin refs/heads/main
+52dbf83421ed1de4021e38ce3dceb5d05bcada81	refs/heads/main
+EXIT=0
+git status --porcelain=v1 --untracked-files=no
+EXIT=0

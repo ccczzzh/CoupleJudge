@@ -1,0 +1,287 @@
+[
+  {
+    "sha256": "102f22c17592df58438ace05ddbf6d5abf8e31a5f9a280c77279a12dc6fc5b65",
+    "paths": [
+      "Development/Patches/CoupleJudge_B4_3B2_MySQL_R1.zip",
+      "Development/Patches/B4_3B2_Patch_20261125_211837_66ed73f3/CoupleJudge_B4_3B2_MySQL_R1.zip",
+      "Development/Review/Downloads_Archive/20261127_180330_8b09349e/CoupleJudge_B4_3B2_MySQL_R1.zip"
+    ],
+    "blocked_members": [
+      [
+        "run_mysql.py",
+        "SENSITIVE_ASSIGNMENT"
+      ],
+      [
+        "0008_wechat_auth_sessions.py",
+        "MEMBER_SCOPE_OR_LIMIT"
+      ]
+    ],
+    "reason": "PARTIAL_OR_HELD"
+  },
+  {
+    "sha256": "17af7536466ed3150f98b166d5cfe9343760ef43c6c7706ea9379602f6832d47",
+    "paths": [
+      "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338.zip"
+    ],
+    "blocked_members": [
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/deployment_inventory.txt",
+        "ENCODING"
+      ],
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/auth_session.py",
+        "MEMBER_SCOPE_OR_LIMIT"
+      ],
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/wechat_auth.py",
+        "LOCAL_PATH"
+      ],
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0008_wechat_auth_sessions.py",
+        "MEMBER_SCOPE_OR_LIMIT"
+      ],
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/auth_session.py",
+        "MEMBER_SCOPE_OR_LIMIT"
+      ],
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/wechat_auth.py",
+        "LOCAL_PATH"
+      ],
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0008_wechat_auth_sessions.py",
+        "MEMBER_SCOPE_OR_LIMIT"
+      ]
+    ],
+    "reason": "PARTIAL_OR_HELD"
+  },
+  {
+    "sha256": "34fe496008be71d8fdd446b2cce81e4bb0406109c130eafc583fbd9fe33244e2",
+    "paths": [
+      "frontend/.husky/_/applypatch-msg",
+      "frontend/.husky/_/commit-msg",
+      "frontend/.husky/_/post-applypatch",
+      "frontend/.husky/_/post-checkout",
+      "frontend/.husky/_/post-commit",
+      "frontend/.husky/_/post-merge",
+      "frontend/.husky/_/post-rewrite",
+      "frontend/.husky/_/pre-applypatch",
+      "frontend/.husky/_/pre-auto-gc",
+      "frontend/.husky/_/pre-commit",
+      "frontend/.husky/_/pre-merge-commit",
+      "frontend/.husky/_/pre-push",
+      "frontend/.husky/_/pre-rebase",
+      "frontend/.husky/_/prepare-commit-msg"
+    ],
+    "reason": "GENERATED_OR_PRIVATE_SCOPE"
+  },
+  {
+    "sha256": "3e7ddf5978796d0d4867cbdae1e0e20662f9d840f8eabacfeff2dcc4b1a78f02",
+    "paths": [
+      "Development/Review/B4_UNIFIED_U13C_20261127_161612_3e1ecd35/B4_U13C_SOURCE_REVIEW.zip"
+    ],
+    "blocked_members": [
+      [
+        "scripts/b4_regression_r02_20261127_150334_1037ed18.py",
+        "RUNTIME_EVIDENCE"
+      ],
+      [
+        "scripts/b4_unified_u10a_r1_20261127_135440_6012dd87.py",
+        "LOCAL_PATH+RUNTIME_EVIDENCE"
+      ],
+      [
+        "scripts/b4_unified_u11i_r11_20261127_155828_42d5dcff.py",
+        "LOCAL_PATH+RUNTIME_EVIDENCE"
+      ],
+      [
+        "scripts/b4_unified_u12a_20261127_160206_fbd6e4e0.py",
+        "RUNTIME_EVIDENCE"
+      ],
+      [
+        "scripts/b4_unified_u12bc_20261127_160345_c231b376.py",
+        "EMAIL+LOCAL_PATH+RUNTIME_EVIDENCE"
+      ],
+      [
+        "scripts/b4_unified_u12d_r2_20261127_160630_30ba34a5.py",
+        "RUNTIME_EVIDENCE"
+      ],
+      [
+        "scripts/b4_unified_u12de_20261127_160844_fbf92803.py",
+        "RUNTIME_EVIDENCE"
+      ],
+      [
+        "scripts/b4_unified_u12f_r2_20261127_161149_dc4dfef9.py",
+        "EMAIL+LOCAL_PATH+RUNTIME_EVIDENCE+SENSITIVE_ASSIGNMENT"
+      ],
+      [
+        "scripts/b4_unified_u5c_r1_20261127_112602_dc141966.py",
+        "LOCAL_PATH+RUNTIME_EVIDENCE+SENSITIVE_ASSIGNMENT"
+      ],
+      [
+        "scripts/b4_unified_u6d_r1_20261127_112416_e28cee7f.py",
+        "RUNTIME_EVIDENCE+SENSITIVE_ASSIGNMENT"
+      ],
+      [
+        "scripts/b4_unified_u7a_r1_20261127_115246_821686f5.py",
+        "RUNTIME_EVIDENCE"
+      ],
+      [
+        "scripts/b4_unified_u8_r1_20261127_121059_b596286b.py",
+        "RUNTIME_EVIDENCE"
+      ],
+      [
+        "scripts/b4_unified_u9b1_r1_20261127_122111_dcaefa13.py",
+        "LOCAL_PATH+RUNTIME_EVIDENCE"
+      ],
+      [
+        "scripts/b4_unified_u9b2a_r2_20261127_131809_322d6f65.py",
+        "LOCAL_PATH+RUNTIME_EVIDENCE"
+      ],
+      [
+        "scripts/b4_unified_u9b4_r1_20261127_135310_89f463d4.py",
+        "LOCAL_PATH+RUNTIME_EVIDENCE"
+      ]
+    ],
+    "reason": "PARTIAL_OR_HELD"
+  },
+  {
+    "sha256": "4f7eece37ecc28b7b189a59882f982d2c91ee570f42cf310b0277af043fe79af",
+    "paths": [
+      "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Full_Source_Review_20261125_205338_d5e15744.zip"
+    ],
+    "blocked_members": [
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/deployment_inventory.txt",
+        "ENCODING"
+      ],
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/models/auth_session.py",
+        "MEMBER_SCOPE_OR_LIMIT"
+      ],
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/app/services/wechat_auth.py",
+        "LOCAL_PATH"
+      ],
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/Production/migrations/versions/0008_wechat_auth_sessions.py",
+        "MEMBER_SCOPE_OR_LIMIT"
+      ],
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/models/auth_session.py",
+        "MEMBER_SCOPE_OR_LIMIT"
+      ],
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/app/services/wechat_auth.py",
+        "LOCAL_PATH"
+      ],
+      [
+        "CoupleJudge_B4_Full_Source_Review_20261125_205338/Stage/migrations/versions/0008_wechat_auth_sessions.py",
+        "MEMBER_SCOPE_OR_LIMIT"
+      ]
+    ],
+    "reason": "PARTIAL_OR_HELD"
+  },
+  {
+    "sha256": "64fafacd78d481f936511700dc9751e9930c1ed167a58a3f25022d101296dea2",
+    "paths": [
+      "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/index_ts_3.diff"
+    ],
+    "blocked_members": [
+      [
+        "index_ts_3.diff",
+        "LOCAL_PATH"
+      ]
+    ],
+    "reason": "PARTIAL_OR_HELD"
+  },
+  {
+    "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+    "paths": [
+      "frontend/.husky/_/.gitignore"
+    ],
+    "reason": "GENERATED_OR_PRIVATE_SCOPE"
+  },
+  {
+    "sha256": "70200b200ca709b0622784f93839a5b2872333a917a09afddefd7dc2d8cdc680",
+    "paths": [
+      "frontend/.husky/_/h"
+    ],
+    "reason": "GENERATED_OR_PRIVATE_SCOPE"
+  },
+  {
+    "sha256": "7c398cf2b66edbe3955d35d8c9fa32aa90a2a6373d52c41630553c39cb37b9b2",
+    "paths": [
+      "Development/Review/Downloads_20261125_205834_613249/BTWN_V5_3F2_Sources_3ea4f0058f9e.zip"
+    ],
+    "blocked_members": [
+      [
+        "Dockerfile",
+        "MEMBER_SCOPE_OR_LIMIT"
+      ]
+    ],
+    "reason": "PARTIAL_OR_HELD"
+  },
+  {
+    "sha256": "9061b5ebb0b0ee90870e610fefaabf9530c08b0601532d10f6b173580cb9e410",
+    "paths": [
+      "Development/Patches/CoupleJudge_B4_3B1_SQLite_R1.zip",
+      "Development/Patches/B4_3B1_Patch_20261125_211350_abd784cc/CoupleJudge_B4_3B1_SQLite_R1.zip"
+    ],
+    "blocked_members": [
+      [
+        "test.py",
+        "LOCAL_PATH"
+      ]
+    ],
+    "reason": "PARTIAL_OR_HELD"
+  },
+  {
+    "sha256": "ba740fb28da0c75feed62d0b968b397e36bc181a1aa91da4bb7591280966507e",
+    "paths": [
+      "Development/Review/B4_9B345_FRONTEND_REVIEW_20261125_223127.zip"
+    ],
+    "blocked_members": [
+      [
+        "frontend/config/index.ts",
+        "LOCAL_PATH"
+      ],
+      [
+        "frontend/config/prod.ts",
+        "LOCAL_PATH"
+      ],
+      [
+        "frontend/src/services/auth-session.ts",
+        "MEMBER_SCOPE_OR_LIMIT"
+      ],
+      [
+        "frontend/types/global.d.ts",
+        "LOCAL_PATH"
+      ]
+    ],
+    "reason": "PARTIAL_OR_HELD"
+  },
+  {
+    "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+    "paths": [
+      "docs/local-private/.gitignore"
+    ],
+    "reason": "GENERATED_OR_PRIVATE_SCOPE"
+  },
+  {
+    "sha256": "fabe596c9c3e1ce67cd43b49a77438c437100d33ae84566f4cb4fc2ba7bc2533",
+    "paths": [
+      "Development/Review/Recovered_20261125_205649_da33ba/Desktop/CoupleJudge_B4_Review_20261125_205055.zip"
+    ],
+    "blocked_members": [
+      [
+        "CoupleJudge_B4_Review_20261125_205055/Production/app/models/auth_session.py",
+        "MEMBER_SCOPE_OR_LIMIT"
+      ],
+      [
+        "CoupleJudge_B4_Review_20261125_205055/Stage/app/models/auth_session.py",
+        "MEMBER_SCOPE_OR_LIMIT"
+      ]
+    ],
+    "reason": "PARTIAL_OR_HELD"
+  }
+]

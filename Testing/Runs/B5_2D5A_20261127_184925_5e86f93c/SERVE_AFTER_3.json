@@ -1,0 +1,54 @@
+{
+  "TCP": {
+    "443": {
+      "HTTPS": true
+    },
+    "8443": {
+      "HTTPS": true
+    },
+    "8444": {
+      "HTTPS": true
+    }
+  },
+  "Web": {
+    "zhengismworkpc.tail8cb30a.ts.net:443": {
+      "Handlers": {
+        "/": {
+          "Proxy": "http://127.0.0.1:18067"
+        }
+      }
+    },
+    "zhengismworkpc.tail8cb30a.ts.net:8443": {
+      "Handlers": {
+        "/api/v1/auth/logout": {
+          "Proxy": "http://127.0.0.1:7140/api/v1/auth/logout"
+        },
+        "/api/v1/auth/wechat/login": {
+          "Proxy": "http://127.0.0.1:7140/api/v1/auth/wechat/login"
+        },
+        "/api/v1/couples": {
+          "Proxy": "http://127.0.0.1:7140/api/v1/couples"
+        },
+        "/api/v1/decisions": {
+          "Proxy": "http://127.0.0.1:7140/api/v1/decisions"
+        },
+        "/health": {
+          "Proxy": "http://127.0.0.1:7140/health"
+        }
+      }
+    },
+    "zhengismworkpc.tail8cb30a.ts.net:8444": {
+      "Handlers": {
+        "/api/v1/auth/logout": {
+          "Proxy": "http://127.0.0.1:7141/api/v1/auth/logout"
+        },
+        "/api/v1/auth/wechat/login": {
+          "Proxy": "http://127.0.0.1:7141/api/v1/auth/wechat/login"
+        },
+        "/health": {
+          "Proxy": "http://127.0.0.1:7141/health"
+        }
+      }
+    }
+  }
+}

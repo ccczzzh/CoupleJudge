@@ -1,0 +1,22 @@
+{
+  "GitHEAD": "a3955c661d3afa73f7a7e21fe6fac99ea3a821e1",
+  "RegistryVersion": "1.16",
+  "OriginalFiles": 237,
+  "UniqueContent": 191,
+  "ProtectedContent": 89,
+  "SecurityFiles": 128,
+  "UniqueSecurityContent": 90,
+  "SecurityCategories": {
+    "ENVIRONMENT_REVIEW": 39,
+    "SENSITIVE_VALUE_REVIEW": 23,
+    "SOURCE_REVIEW": 20,
+    "DATA_REVIEW": 4,
+    "ARCHIVE_HOLD": 3,
+    "LARGE_FILE_HOLD": 1
+  },
+  "DuplicateMappings": {
+    "REMOTE_CONTENT_MAPPING_PENDING": 6,
+    "LOCAL_ONLY_PENDING": 40
+  },
+  "ApprovedUploads": 0
+}

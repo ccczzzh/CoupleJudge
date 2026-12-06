@@ -1,0 +1,11 @@
+{
+  "run_id": "CJ_L3P2_R2A5_BATCH01_R2_20261204_161242_4d038db385d2",
+  "source_sha256": "164ce7f956cbd63fd5f35235b245353ee0d0c855b710b0a71b2f5099ad2f2952",
+  "source_bytes": 36232,
+  "governance_main": "b745bff7c49a179c1078562f01db29447d17055f",
+  "original_technical_main": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+  "prior_run": "CJ_L3P2_R2A5_BATCH01_R1_20261204_155225_9e383064009e",
+  "candidate_limit": "D4_RAW_SCHEMA_NOT_INDEPENDENTLY_INSPECTED",
+  "pwsh_sha256": "e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5",
+  "git_sha256": "c470d205517c7a53ceca321df16a6e4549fcd52b576ab4d09536d36f26fda5a9"
+}

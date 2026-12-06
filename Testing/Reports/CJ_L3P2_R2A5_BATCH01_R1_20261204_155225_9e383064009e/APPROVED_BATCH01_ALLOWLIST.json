@@ -1,0 +1,40 @@
+[
+  {
+    "key": "R1_1_INSPECT_FIELDS_REPORT",
+    "path": "Testing/Reports/RECOVERY_R1_1_INSPECT_FIELDS_20261128_205012_a8b75ff2.json",
+    "expected_sha256": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+    "registry_size": null,
+    "previously_reviewed_size": 9322,
+    "read_limit_bytes": 4194304,
+    "source_refs": [
+      {
+        "path": "TODOLIST.md",
+        "line": 315
+      },
+      {
+        "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+        "line": 71
+      },
+      {
+        "path": "docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md",
+        "line": 12
+      }
+    ],
+    "access_scope": "READ_ONLY_EXACT_REGISTERED_REPORT"
+  },
+  {
+    "key": "R1_D4_REPORT",
+    "path": "Testing/Reports/RECOVERY_R1_2_D4_20261128_213908_44bf1186.json",
+    "expected_sha256": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+    "registry_size": null,
+    "previously_reviewed_size": null,
+    "read_limit_bytes": 4194304,
+    "source_refs": [
+      {
+        "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+        "line": 72
+      }
+    ],
+    "access_scope": "READ_ONLY_EXACT_REGISTERED_REPORT"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  "D:\\Program Files\\nodejs\\node.exe",
+  "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U5C_R1_20261127_112603_133d302e\\frontend\\node_modules\\typescript\\bin\\tsc",
+  "--project",
+  "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U5C_R1_20261127_112603_133d302e\\frontend\\tsconfig.json",
+  "--noEmit",
+  "--pretty",
+  "false"
+]

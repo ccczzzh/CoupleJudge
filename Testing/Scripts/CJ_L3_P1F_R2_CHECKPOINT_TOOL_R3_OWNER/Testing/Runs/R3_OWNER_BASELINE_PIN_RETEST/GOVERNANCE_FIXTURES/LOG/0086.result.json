@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/SEED",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/GOVERNANCE_FIXTURES/HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "update-index",
+    "--add",
+    "--cacheinfo",
+    "100644,4f15455a214d64bbcc6d59a23f4b4d3f411bba8d,docs/BTWN_V1_0_Daily_Handover_2026-12-01_FINAL.md"
+  ],
+  "step": "GOV_FIXTURE_INDEX",
+  "started_utc": "2026-12-04T10:35:28.228066+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:35:28.231708+00:00",
+  "result": {
+    "step": "GOV_FIXTURE_INDEX",
+    "args": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "100644,4f15455a214d64bbcc6d59a23f4b4d3f411bba8d,docs/BTWN_V1_0_Daily_Handover_2026-12-01_FINAL.md"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

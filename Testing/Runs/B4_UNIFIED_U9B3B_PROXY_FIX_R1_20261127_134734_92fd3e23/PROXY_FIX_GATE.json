@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "build_fingerprint": "0868263fdb577cd8151009676ce85cf0cddad10817d9c8b4e98c017fac55a609",
+  "fixed_port": 7140,
+  "restart_verified": true,
+  "old_proxy_retained": true
+}

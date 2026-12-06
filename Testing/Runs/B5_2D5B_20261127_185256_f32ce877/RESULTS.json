@@ -1,0 +1,93 @@
+{
+  "API_CANDIDATE_CREATED": true,
+  "APPID_MATCH": "PASS",
+  "B4_CONTAINER_CHANGES_BY_SCRIPT": "NO",
+  "B4_UNCHANGED": "PASS",
+  "B5_2D5B_GATE": "PASS",
+  "B5_DB_UNCHANGED": "PASS",
+  "B5_PROXY_PORT": 7141,
+  "BASELINE": "PASS",
+  "CREDENTIAL_SOURCE": "B4_TEST_API_MEMORY_ONLY",
+  "CUTOVER_STARTED": true,
+  "D1_SOURCE": "140/140 PASS",
+  "DATABASE_BUSINESS_WRITES": "NO",
+  "DATABASE_RESTART_BY_SCRIPT": "NO",
+  "DB_DATA_UNCHANGED": "15/15 PASS",
+  "ELAPSED_SECONDS": 32.83,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2D5B_20261127_185256_f32ce877",
+  "EXIT_CODE": 0,
+  "FROZEN_PAYLOAD": "56/56 PASS",
+  "GIT_STAGE_COMMIT_PUSH": "NO",
+  "HTTP_CHECKS": {
+    "DECISIONS": {
+      "body_equal": true,
+      "cache": true,
+      "https": 401,
+      "local": 401
+    },
+    "HEALTH": {
+      "body_equal": true,
+      "cache": true,
+      "https": 200,
+      "local": 200
+    },
+    "INVALID_LOGIN": {
+      "body_equal": true,
+      "cache": true,
+      "https": 422,
+      "local": 422
+    },
+    "LOGOUT": {
+      "body_equal": true,
+      "cache": true,
+      "https": 401,
+      "local": 401
+    },
+    "ME": {
+      "body_equal": true,
+      "cache": true,
+      "https": 401,
+      "local": 401
+    },
+    "PENDING": {
+      "body_equal": true,
+      "cache": true,
+      "https": 401,
+      "local": 401
+    }
+  },
+  "NEW_API_SOURCE": "73/73 PASS",
+  "OLD_API_RETAINED_STOPPED": true,
+  "PRODUCTION_ACCESS": "NO",
+  "REAL_WECHAT_LOGIN": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "ROLLBACK": "NOT_NEEDED",
+  "RUNNING_APP_SOURCE": "73/73 PASS",
+  "SELF_TEST": {
+    "APPID_MISMATCH": true,
+    "APP_PROBE_SYNTAX": true,
+    "CACHE_REJECTED": true,
+    "CREDENTIAL_MATCH": true,
+    "DB_PROBE_SYNTAX": true,
+    "DIRECT_HEALTH_SYNTAX": true,
+    "DSN_TARGET": true,
+    "DSN_WRONG_DB": true,
+    "DSN_WRONG_HOST": true,
+    "FUNNEL_REJECTED": true,
+    "HEALTH": true,
+    "NO_PUBLISHED_PORT": true,
+    "OWNERSHIP": true,
+    "PORT_REJECTED": true,
+    "PRIVATE_ROUTES": true,
+    "SECRET_ENV_ALLOWLIST": true,
+    "SECRET_MISSING": true,
+    "WRONG_OWNER": true,
+    "WRONG_PROXY": true
+  },
+  "SERVE_UNCHANGED": "PASS",
+  "STATUS": "PASS",
+  "SYNTHETIC_DB_BASELINE": "15 TABLES PASS",
+  "TAILSCALE_CHANGES_BY_SCRIPT": "NO",
+  "USER_APPROVAL": "CONFIRMED",
+  "WECHAT_CREDENTIALS_INJECTED": "YES"
+}

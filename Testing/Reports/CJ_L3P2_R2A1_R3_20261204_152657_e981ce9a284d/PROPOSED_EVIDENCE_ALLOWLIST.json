@@ -1,0 +1,257 @@
+[
+  {
+    "key": "R1_1_INSPECT_FIELDS_REPORT",
+    "registered_object": "Testing/Reports/RECOVERY_R1_1_INSPECT_FIELDS_20261128_205012_a8b75ff2.json",
+    "expected_sha256": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+    "registered_size": null,
+    "type": "REPORT_SHA256",
+    "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+    "source_refs": [
+      {
+        "path": "TODOLIST.md",
+        "line": 315
+      },
+      {
+        "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+        "line": 71
+      },
+      {
+        "path": "docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md",
+        "line": 12
+      }
+    ],
+    "disposition": "REGISTERED_PATH_PENDING_REVIEW",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "R1_D4_REPORT",
+    "registered_object": "Testing/Reports/RECOVERY_R1_2_D4_20261128_213908_44bf1186.json",
+    "expected_sha256": "d1eae0686eca2da937b7533fe110f739ec8a254b544cb011ce53989a5d483062",
+    "registered_size": null,
+    "type": "REPORT_SHA256",
+    "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+    "source_refs": [
+      {
+        "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+        "line": 72
+      }
+    ],
+    "disposition": "REGISTERED_PATH_PENDING_REVIEW",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "R1_PREFLIGHT_REPORT",
+    "registered_object": "R1_PREFLIGHT_REPORT",
+    "expected_sha256": "c4449203b21670643f76158b35f00b95015e22f89f8e5cdad4578b4b63cb23e2",
+    "registered_size": null,
+    "type": "REPORT_SHA256",
+    "registry_status": "HISTORICAL_REFERENCE",
+    "source_refs": [
+      {
+        "path": "TODOLIST.md",
+        "line": 268
+      }
+    ],
+    "disposition": "PATH_UNRESOLVED",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "R1_1_PREFLIGHT_REPORT",
+    "registered_object": "R1_1_PREFLIGHT_REPORT",
+    "expected_sha256": "2b5a267605412aea384cb02ba6457e33857b570db5a25064888965bf16360ee7",
+    "registered_size": null,
+    "type": "REPORT_SHA256",
+    "registry_status": "HISTORICAL_REFERENCE",
+    "source_refs": [
+      {
+        "path": "TODOLIST.md",
+        "line": 313
+      },
+      {
+        "path": "docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md",
+        "line": 12
+      }
+    ],
+    "disposition": "PATH_UNRESOLVED",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "R1_1_DIAG_REPORT",
+    "registered_object": "R1_1_DIAG_REPORT",
+    "expected_sha256": "83ca15e773d2415fcccfd86a45a457a014881716516aae9b905f4a3db9489799",
+    "registered_size": null,
+    "type": "REPORT_SHA256",
+    "registry_status": "HISTORICAL_REFERENCE",
+    "source_refs": [
+      {
+        "path": "TODOLIST.md",
+        "line": 314
+      },
+      {
+        "path": "docs/BTWN_Recovery_R1_Persistent_MySQL_Design_v1.1.md",
+        "line": 12
+      }
+    ],
+    "disposition": "PATH_UNRESOLVED",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "R1_FAILED_FIXTURE_SCRIPT",
+    "registered_object": "R1_FAILED_FIXTURE_SCRIPT",
+    "expected_sha256": "3766da5f1345c62fde979b262cc6d3ba4256c5ff8c7c8e9f1c078f53aa1ad358",
+    "registered_size": null,
+    "type": "SCRIPT_SHA256",
+    "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+    "source_refs": [
+      {
+        "path": "TODOLIST.md",
+        "line": 296
+      },
+      {
+        "path": "docs/LESSONS_LEARNED.md",
+        "line": 245
+      },
+      {
+        "path": "docs/LESSONS_LEARNED.md",
+        "line": 268
+      }
+    ],
+    "disposition": "PATH_UNRESOLVED",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "R1_D4_DEPENDENCY_PROBE_SCRIPT",
+    "registered_object": "D4 dependency probe script",
+    "expected_sha256": "b71ceb10608c596f944928e450b63fa6db9cf0fe3b80ff8cc16c09330b7a96f5",
+    "registered_size": null,
+    "type": "SCRIPT_SHA256",
+    "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+    "source_refs": [],
+    "disposition": "PATH_UNRESOLVED",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "R1_D6_1_FAILED_A_REPORT",
+    "registered_object": "F:/CoupleJudge_Backups/RECOVERY_R1_2_D6_1_A_20261128_220459_7cf5e0c0/D6_1_A_FINAL_REPORT.json",
+    "expected_sha256": "c580afb9b589ec16767a52af211084193ebddd31cb27a3312e2e75ba85bedd86",
+    "registered_size": null,
+    "type": "REPORT_SHA256",
+    "registry_status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+    "source_refs": [
+      {
+        "path": "docs/LESSONS_LEARNED.md",
+        "line": 149
+      },
+      {
+        "path": "docs/BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md",
+        "line": 75
+      }
+    ],
+    "disposition": "EXCLUDED_F_DRIVE",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "CJ_L3_P2_ABC_R1_REPORT",
+    "registered_object": "Testing/Runs/P2ABC_R1/FINAL_REPORT.json",
+    "expected_sha256": "9241318f6e043fcaa5502fc21edca40cd77c63aa96e501cb0083a4197f24f031",
+    "registered_size": 2288,
+    "type": "REPORT_SHA256",
+    "registry_status": "HISTORICAL_REFERENCE",
+    "source_refs": [],
+    "disposition": "HISTORICAL_PACKAGE_LOCATION_PENDING",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "CJ_L3_P2_ABC_R1_OUTER_DISCREPANCY",
+    "registered_object": "Testing/Runs/P2ABC_R1/OUTER_EXECUTION_DISCREPANCY.txt",
+    "expected_sha256": "f3395b5a47785fe767455ace5c065532ed8f11b440516e826875d3f9df177553",
+    "registered_size": 674,
+    "type": "FILE_SHA256",
+    "registry_status": "HISTORICAL_REFERENCE",
+    "source_refs": [],
+    "disposition": "HISTORICAL_PACKAGE_LOCATION_PENDING",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "CJ_L3_P2_ABC_R1_TEST_STDOUT",
+    "registered_object": "Testing/Runs/P2ABC_R1/TEST.stdout",
+    "expected_sha256": "4169b16f5827486a4d7787d90cb6e7b2c135c37c65dcac1708def0442c7fdf06",
+    "registered_size": 2609,
+    "type": "FILE_SHA256",
+    "registry_status": "HISTORICAL_REFERENCE",
+    "source_refs": [],
+    "disposition": "HISTORICAL_PACKAGE_LOCATION_PENDING",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "CJ_L3_P2_ABC_R1_TEST_STDERR",
+    "registered_object": "Testing/Runs/P2ABC_R1/TEST.stderr",
+    "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "registered_size": 0,
+    "type": "FILE_SHA256",
+    "registry_status": "HISTORICAL_REFERENCE",
+    "source_refs": [],
+    "disposition": "HISTORICAL_PACKAGE_LOCATION_PENDING",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "CJ_L3_P2_ABC_R1_TEST_EXIT",
+    "registered_object": "Testing/Runs/P2ABC_R1/TEST.exit",
+    "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "registered_size": 2,
+    "type": "FILE_SHA256",
+    "registry_status": "HISTORICAL_REFERENCE",
+    "source_refs": [],
+    "disposition": "HISTORICAL_PACKAGE_LOCATION_PENDING",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "CJ_L3_P2_ABC_R1_SOURCE_MANIFEST",
+    "registered_object": "Testing/Scripts/P2ABC/SOURCE_SHA256.txt",
+    "expected_sha256": "0968e51545bf81935e90c8af4293b374d398ba3b983fde80799790d01bf69fa8",
+    "registered_size": 238,
+    "type": "MANIFEST_SHA256",
+    "registry_status": "HISTORICAL_REFERENCE",
+    "source_refs": [],
+    "disposition": "HISTORICAL_PACKAGE_LOCATION_PENDING",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "CJ_L3_P2_ABC_R1_EVIDENCE_MANIFEST",
+    "registered_object": "P2ABC_R1/EVIDENCE_MANIFEST.json",
+    "expected_sha256": "f5969dcff3a70942185dd323e4ddee7500c44276547c6d840fc5b47b930e9203",
+    "registered_size": 2570,
+    "type": "MANIFEST_SHA256",
+    "registry_status": "HISTORICAL_REFERENCE",
+    "source_refs": [],
+    "disposition": "PATH_UNRESOLVED",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  },
+  {
+    "key": "CJ_L3_P2_ABC_R1_EVIDENCE_ARCHIVE",
+    "registered_object": "CJ_L3_P2_ABC_R1_Offline_Preparation.zip",
+    "expected_sha256": "fe62490acd995142fdcdb6e78a02b69877c92ff07b1e55a5c9b2bd9cb354d1c6",
+    "registered_size": 33599,
+    "type": "ARCHIVE_SHA256",
+    "registry_status": "HISTORICAL_REFERENCE",
+    "source_refs": [],
+    "disposition": "PATH_UNRESOLVED",
+    "file_access_authorized": false,
+    "file_access_performed": false
+  }
+]

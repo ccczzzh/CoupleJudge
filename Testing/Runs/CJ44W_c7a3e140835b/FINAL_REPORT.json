@@ -1,0 +1,22 @@
+{
+    "status":  "PASS_SCOPED_WINDOWS_COMPATIBILITY",
+    "checks":  [
+                   "FILE_MODE_AND_SOURCE_SHA256",
+                   "NATIVE_POWERSHELL_PARSE",
+                   "ACTUAL_PATH_213",
+                   "ACTUAL_PATH_240",
+                   "REJECT_241_BEFORE_WRITE",
+                   "NO_OVERWRITE",
+                   "COPY_WITH_SPACES_AND_HASH",
+                   "SOURCE_UNCHANGED"
+               ],
+    "script_sha256":  "1affb0608426eb7e321855d761ae03328bef25f38c98451163af6623a4b709cf",
+    "powershell":  "5.1.26100.10068",
+    "os":  "Microsoft Windows NT 10.0.26300.0",
+    "python_runner_executed":  "NO",
+    "github_operations":  "NO",
+    "database_operations":  "NO",
+    "docker_operations":  "NO",
+    "release":  "V1_NO_GO",
+    "error":  null
+}

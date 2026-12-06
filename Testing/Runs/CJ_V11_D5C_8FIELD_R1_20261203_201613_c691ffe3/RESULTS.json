@@ -1,0 +1,523 @@
+{
+  "run_id": "20261203_201613_c691ffe3",
+  "source_sha256": "7bf675a56dd7031405683aa22ef76eb10eb6c9e1cefac978d061a44af5262613",
+  "target": "75bde2922414cc31318adf5bc888453a7fae3924",
+  "python": "3.11.9",
+  "steps": [
+    {
+      "step": "ROOT",
+      "argv": [
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3fb96abde12c35bc8d28701b3ccbd1878ab020c2d6ef7dc58101ac85c4121e63",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "BRANCH",
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "ORIGIN",
+      "argv": [
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "exit": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_CLEAN",
+      "argv": [
+        "status",
+        "--porcelain",
+        "-uno"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GIT_STATE",
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "MERGE_HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "177a2e264397a63fd4ca222d5e7def6ad341761b019687c868c1c3c6b0f1b5fb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GIT_STATE",
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "CHERRY_PICK_HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "c175b6954016190b096ec7bc6d85cd5901404fa97310842804ff66fe5f5613f9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GIT_STATE",
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "REVERT_HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ac4e11e5927f67c9e5d94c17d590e4aaab763414dd4d6f0edc648aa1cef0a05c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GIT_STATE",
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "rebase-merge"
+      ],
+      "exit": 0,
+      "stdout_sha256": "5a60707b506b85bbb3a3723159ebee29411757473c030c89092587f6f31ed335",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GIT_STATE",
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "rebase-apply"
+      ],
+      "exit": 0,
+      "stdout_sha256": "d91d06a0d6e7d45ec75b2603eb5a91cf85899708c20f8825ba0107ba20736d19",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HEAD",
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b6da13bdb04673c707742d4394a1d968c68f1568e40a0df359c2ce479f4db94f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "REMOTE",
+      "argv": [
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/main"
+      ],
+      "exit": 0,
+      "stdout_sha256": "c7d488c9fff8da86f233949b1ce534438806300b6440ae6c31e530bb66414b28",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "FETCH",
+      "argv": [
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "origin",
+        "refs/heads/main"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60366340461fe4cb0214349c7cf794be32cb4837456b70efcd0ffadb69d3934f"
+    },
+    {
+      "step": "FETCH_HEAD",
+      "argv": [
+        "rev-parse",
+        "FETCH_HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "2d0d483bb413611e8a15e1ddabff613655dc706821e474fd5a78592676459c7d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "ANCESTRY",
+      "argv": [
+        "merge-base",
+        "--is-ancestor",
+        "da6387678209c9eee3e07e8cebad82897e62c899",
+        "75bde2922414cc31318adf5bc888453a7fae3924"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "ADDED_PATHS",
+      "argv": [
+        "diff",
+        "--name-only",
+        "--diff-filter=A",
+        "-z",
+        "da6387678209c9eee3e07e8cebad82897e62c899",
+        "75bde2922414cc31318adf5bc888453a7fae3924"
+      ],
+      "exit": 0,
+      "stdout_sha256": "2ba235876e0802ee836fc1391ad175b359f3838582f0226b4aa3ca783b94244b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "SYNC",
+      "argv": [
+        "merge",
+        "--ff-only",
+        "--no-overwrite-ignore",
+        "--no-edit",
+        "75bde2922414cc31318adf5bc888453a7fae3924"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0025bb12e3202b8d20747d33dc1087def47023f61195c1af041f00dbc0428648",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HEAD_AFTER",
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "2d0d483bb413611e8a15e1ddabff613655dc706821e474fd5a78592676459c7d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_CLEAN_AFTER",
+      "argv": [
+        "status",
+        "--porcelain",
+        "-uno"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "argv": [
+        "rev-parse",
+        "75bde2922414cc31318adf5bc888453a7fae3924:TODOLIST.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4f6828dabf4a728d6083b8e259abdea818bce905c9b4e374330e7160149b7231",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_WORKTREE",
+      "argv": [
+        "hash-object",
+        "--path=TODOLIST.md",
+        "TODOLIST.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4f6828dabf4a728d6083b8e259abdea818bce905c9b4e374330e7160149b7231",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "argv": [
+        "rev-parse",
+        "75bde2922414cc31318adf5bc888453a7fae3924:docs/LESSONS_LEARNED.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "61a41822edd56c2102d40f4ac3331212685640403390283975da711ce887ea6b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_WORKTREE",
+      "argv": [
+        "hash-object",
+        "--path=docs/LESSONS_LEARNED.md",
+        "docs/LESSONS_LEARNED.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "61a41822edd56c2102d40f4ac3331212685640403390283975da711ce887ea6b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_BLOB",
+      "argv": [
+        "rev-parse",
+        "75bde2922414cc31318adf5bc888453a7fae3924:AGENTS.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "70d389bcf883898b541cebf96318fcb026d0a599a83c4dba81b5d71dac368e32",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "GOVERNANCE_WORKTREE",
+      "argv": [
+        "hash-object",
+        "--path=AGENTS.md",
+        "AGENTS.md"
+      ],
+      "exit": 0,
+      "stdout_sha256": "70d389bcf883898b541cebf96318fcb026d0a599a83c4dba81b5d71dac368e32",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "EVIDENCE_UNTRACKED",
+      "argv": [
+        "ls-files",
+        "--",
+        "Testing\\Scripts\\CJ_D5C_8Field_Review_R1.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "EVIDENCE_UNTRACKED",
+      "argv": [
+        "ls-files",
+        "--",
+        "Testing\\Runs\\CJ_V11_D5C_8FIELD_R1_20261203_201613_c691ffe3"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "DIAGNOSTIC_COMPLETE_REVIEW_REQUIRED",
+  "inspected": 8,
+  "resolved_semantics": 0,
+  "head_before": "da6387678209c9eee3e07e8cebad82897e62c899",
+  "local_governance_sync": "PASS_SCOPED",
+  "historical_report_sha256": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+  "mount_fields": [
+    {
+      "report_row": 1,
+      "field": "mount_types",
+      "length": 14,
+      "trimmed_length": 14,
+      "ascii_only": true,
+      "contains_whitespace": false,
+      "contains_digit": false,
+      "contains_letter": true,
+      "has_comma": false,
+      "has_semicolon": true,
+      "has_colon": true,
+      "has_slash": true,
+      "has_quote": false,
+      "square_wrapped": false,
+      "brace_wrapped": false,
+      "paren_wrapped": false,
+      "has_at": false,
+      "has_equal": false,
+      "has_dash": false,
+      "contains_control": false,
+      "ascii_decimal": false,
+      "known_mount_word_hits": [
+        "bind"
+      ],
+      "semantic_status": "UNKNOWN"
+    },
+    {
+      "report_row": 2,
+      "field": "mount_types",
+      "length": 27,
+      "trimmed_length": 27,
+      "ascii_only": true,
+      "contains_whitespace": false,
+      "contains_digit": false,
+      "contains_letter": true,
+      "has_comma": false,
+      "has_semicolon": true,
+      "has_colon": true,
+      "has_slash": true,
+      "has_quote": false,
+      "square_wrapped": false,
+      "brace_wrapped": false,
+      "paren_wrapped": false,
+      "has_at": false,
+      "has_equal": false,
+      "has_dash": false,
+      "contains_control": false,
+      "ascii_decimal": false,
+      "known_mount_word_hits": [
+        "bind"
+      ],
+      "semantic_status": "UNKNOWN"
+    },
+    {
+      "report_row": 3,
+      "field": "mount_types",
+      "length": 14,
+      "trimmed_length": 14,
+      "ascii_only": true,
+      "contains_whitespace": false,
+      "contains_digit": false,
+      "contains_letter": true,
+      "has_comma": false,
+      "has_semicolon": true,
+      "has_colon": true,
+      "has_slash": true,
+      "has_quote": false,
+      "square_wrapped": false,
+      "brace_wrapped": false,
+      "paren_wrapped": false,
+      "has_at": false,
+      "has_equal": false,
+      "has_dash": false,
+      "contains_control": false,
+      "ascii_decimal": false,
+      "known_mount_word_hits": [
+        "bind"
+      ],
+      "semantic_status": "UNKNOWN"
+    },
+    {
+      "report_row": 4,
+      "field": "mount_types",
+      "length": 16,
+      "trimmed_length": 16,
+      "ascii_only": true,
+      "contains_whitespace": false,
+      "contains_digit": false,
+      "contains_letter": true,
+      "has_comma": false,
+      "has_semicolon": true,
+      "has_colon": true,
+      "has_slash": true,
+      "has_quote": false,
+      "square_wrapped": false,
+      "brace_wrapped": false,
+      "paren_wrapped": false,
+      "has_at": false,
+      "has_equal": false,
+      "has_dash": false,
+      "contains_control": false,
+      "ascii_decimal": false,
+      "known_mount_word_hits": [
+        "bind"
+      ],
+      "semantic_status": "UNKNOWN"
+    },
+    {
+      "report_row": 7,
+      "field": "mount_types",
+      "length": 27,
+      "trimmed_length": 27,
+      "ascii_only": true,
+      "contains_whitespace": false,
+      "contains_digit": false,
+      "contains_letter": true,
+      "has_comma": false,
+      "has_semicolon": true,
+      "has_colon": true,
+      "has_slash": true,
+      "has_quote": false,
+      "square_wrapped": false,
+      "brace_wrapped": false,
+      "paren_wrapped": false,
+      "has_at": false,
+      "has_equal": false,
+      "has_dash": false,
+      "contains_control": false,
+      "ascii_decimal": false,
+      "known_mount_word_hits": [
+        "bind"
+      ],
+      "semantic_status": "UNKNOWN"
+    },
+    {
+      "report_row": 8,
+      "field": "mount_types",
+      "length": 27,
+      "trimmed_length": 27,
+      "ascii_only": true,
+      "contains_whitespace": false,
+      "contains_digit": false,
+      "contains_letter": true,
+      "has_comma": false,
+      "has_semicolon": true,
+      "has_colon": true,
+      "has_slash": true,
+      "has_quote": false,
+      "square_wrapped": false,
+      "brace_wrapped": false,
+      "paren_wrapped": false,
+      "has_at": false,
+      "has_equal": false,
+      "has_dash": false,
+      "contains_control": false,
+      "ascii_decimal": false,
+      "known_mount_word_hits": [
+        "bind"
+      ],
+      "semantic_status": "UNKNOWN"
+    },
+    {
+      "report_row": 12,
+      "field": "mount_types",
+      "length": 27,
+      "trimmed_length": 27,
+      "ascii_only": true,
+      "contains_whitespace": false,
+      "contains_digit": false,
+      "contains_letter": true,
+      "has_comma": false,
+      "has_semicolon": true,
+      "has_colon": true,
+      "has_slash": true,
+      "has_quote": false,
+      "square_wrapped": false,
+      "brace_wrapped": false,
+      "paren_wrapped": false,
+      "has_at": false,
+      "has_equal": false,
+      "has_dash": false,
+      "contains_control": false,
+      "ascii_decimal": false,
+      "known_mount_word_hits": [
+        "bind"
+      ],
+      "semantic_status": "UNKNOWN"
+    }
+  ],
+  "host_port_fields": [
+    {
+      "report_row": 8,
+      "port_index": 1,
+      "field": "configured_ports.host_port",
+      "length": 0,
+      "trimmed_length": 0,
+      "ascii_only": true,
+      "contains_whitespace": false,
+      "contains_digit": false,
+      "contains_letter": false,
+      "has_comma": false,
+      "has_semicolon": false,
+      "has_colon": false,
+      "has_slash": false,
+      "has_quote": false,
+      "square_wrapped": false,
+      "brace_wrapped": false,
+      "paren_wrapped": false,
+      "has_at": false,
+      "has_equal": false,
+      "has_dash": false,
+      "contains_control": false,
+      "ascii_decimal": false,
+      "known_mount_word_hits": [],
+      "semantic_status": "UNKNOWN"
+    }
+  ],
+  "runtime": "NOT_EXECUTED",
+  "baseline_promotion": "NOT_AUTHORIZED",
+  "release": "V1_NO_GO"
+}

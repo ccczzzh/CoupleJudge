@@ -1,0 +1,47 @@
+{
+  "case_keys": [
+    "74b09e7bb019bfbfdb0e170287786e07497bcaf80d4b56a4a2af461447370e6c",
+    "9c4b5a270c07314dac54c6bf0337524f3ef396d538d4775f8bddec6ccc4f1a47"
+  ],
+  "counts": {
+    "auth_sessions": 16,
+    "compromise_records": 0,
+    "couple_invites": 4,
+    "couple_lifecycle_events": 4,
+    "couple_operation_idempotency": 4,
+    "couple_unlink_requests": 2,
+    "couples": 4,
+    "current_couple_memberships": 6,
+    "decision_constraints": 0,
+    "decisions": 4,
+    "notifications": 0,
+    "outcome_review_archives": 0,
+    "outcome_reviews": 0,
+    "outcome_revisions": 0,
+    "users": 6
+  },
+  "e4c_run": "B5_2E4C_20261127_201840_8d61e4c2",
+  "fingerprint": "bb1132b5da355b6ab029c62512c159345b43347f126fd091f33b5e052d088165",
+  "fingerprints": {
+    "compromise_records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "couple_invites": "8cbf63d3089ab293fe3b3e05d9d5fb30fae0be30877eb2d3c1686dfcb452d6a0",
+    "couple_lifecycle_events": "eaeffb719fd5ab5ebbc47a714776eedf8d49b83a36b8be95cb8bfbf4cacbb04c",
+    "couple_operation_idempotency": "d8bc3aef0cf0c7683ee443b0d62c5613ad65a988b1519250831fd1e5a82f6ca0",
+    "couple_unlink_requests": "23876fae44918545e29cca804cba0d9f2c87973e906e1bd0b7dc7d8d05a2bb01",
+    "couples": "92bee864cfe0c46e79e0f4953afd1c9189a6b712c37f27cdd6a54f4bd78ac269",
+    "current_couple_memberships": "30cd3687bd62a67f1a092539ae121fd5729e165d2715b25975f91555712238e9",
+    "decision_constraints": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decisions": "26a02c88c1c1e8da304634fd4321bf455470669ca1c2fe98734a174f818aec23",
+    "notifications": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "outcome_review_archives": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "outcome_reviews": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "outcome_revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "users": "525e6b80bccc5f0777549d111d99e2006ca1a1d6fef32638289e27d6f480260a"
+  },
+  "ownership": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2D5B_20261127_185256_f32ce877\\OWNERSHIP.json",
+  "release_gate": "V1_NO_GO",
+  "request_key": "905caea33f0f213a267cc52c0329d440712b24c2ae73fa7558aca46da952d145",
+  "session_projection_sha256": "c9d695804a4c29f6a4b40d1246fd4eeede7bed7b9525203d3f817d4e78859ab6",
+  "source_manifest_sha256": "8c0b8482ee670f745c0bda3000db3089c6429e61f6240170869f7716ec9b751b",
+  "status": "PASS"
+}

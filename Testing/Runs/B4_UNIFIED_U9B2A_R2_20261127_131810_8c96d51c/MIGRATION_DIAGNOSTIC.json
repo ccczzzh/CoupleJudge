@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "migrations": 9,
+  "tables": 15,
+  "empty_tables": 15,
+  "triggers": 4
+}

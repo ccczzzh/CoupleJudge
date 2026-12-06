@@ -1,0 +1,43 @@
+{
+  "scope": "chat candidate copies only, no Windows/E-drive verification",
+  "complete_package": {
+    "file": "CJ_A5_R12F1_COMPLETE_A_to_E_REVIEW.zip",
+    "bytes": 112577,
+    "sha256": "fa72b33eb5c130c7ca5d7fddd9df58b2ebdead01f5dc9913c68b162abb725026",
+    "crc_ok": true,
+    "manifest_entries_match": 18,
+    "manifest_entries_total": 18
+  },
+  "nested_originals": [
+    {
+      "file": "CJ_A5_R12A_SOURCE_REVIEW.zip",
+      "bytes": 12022,
+      "sha256": "71b0cd0930468b8a8c83fe6c49845e13356691e184dc92560f307c3bc2cd29ef",
+      "crc_ok": true
+    },
+    {
+      "file": "CJ_A5_R12B_SOURCE_REVIEW.zip",
+      "bytes": 15082,
+      "sha256": "3eace54580a9a9f917e89d998eaa93a08aeb4434048b2a7885a32f059453c9ae",
+      "crc_ok": true
+    },
+    {
+      "file": "CJ_A5_R12C_SOURCE_REVIEW.zip",
+      "bytes": 19243,
+      "sha256": "7499e7fee2a5833fb36b60735baa9b3090f0c52882c7a3bea2d35778eef16cec",
+      "crc_ok": true
+    },
+    {
+      "file": "CJ_A5_R12D_SOURCE_REVIEW.zip",
+      "bytes": 21714,
+      "sha256": "cb182b267396d7ed3c3ce77cb7bdc35a6bcf4026dac9a9e5a0f3fe3b08e50aa5",
+      "crc_ok": true
+    },
+    {
+      "file": "CJ_A5_R12E_SOURCE_REVIEW.zip",
+      "bytes": 16859,
+      "sha256": "ed88788cec77a275a5a1c8dcc3ce1a4066c69ea0c210a05c7a581a6cd8d3fbea",
+      "crc_ok": true
+    }
+  ]
+}

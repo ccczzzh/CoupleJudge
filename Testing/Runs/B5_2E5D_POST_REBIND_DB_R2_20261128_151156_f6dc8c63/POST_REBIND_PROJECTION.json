@@ -1,0 +1,9 @@
+{
+  "baseline_sha256": "1b6e01407b751eab211fbc3420d343dbaba90bf5fd0e15a76ac3f820c7254041",
+  "checks": {},
+  "direction_provenance": "USER_CONFIRMED_PHONE_GENERATED_PC_ACCEPTED",
+  "expected_invite_direction": "B_TO_A",
+  "projection": null,
+  "stable": false,
+  "witnesses": 0
+}

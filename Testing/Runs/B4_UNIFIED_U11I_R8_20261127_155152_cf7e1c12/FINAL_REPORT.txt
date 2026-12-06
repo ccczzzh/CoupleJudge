@@ -1,0 +1,22 @@
+===== B4 UNIFIED U11I R8 FINAL REPORT =====
+RESUMED_FROM_R7: true
+REUSED_EXISTING_CASE: true
+BASELINE: {"relationships": 3, "statuses": {"active": 1, "unlinked": 2}, "decisions": 5, "bank_records": 1, "memberships": 2, "marker_count": 1, "marker_invitation_statuses": ["accepted"]}
+R7_HISTORICAL_METADATA_MATCH: true
+NEW_RELATION_ISOLATED: true
+INVITATION_PERSISTED: true
+NEW_RECOMMENDATION_METADATA: {"status": "recommended", "invitation": "accepted", "recommendation_saved": true, "rule_version": "rules-v2.1-random", "constraint_count": 2, "positive_reminder": false, "conflict_reminder": true, "final_choice": null, "confirmed_count": 0, "bank_count": 0}
+ERROR_TYPE: "RuntimeError"
+ERROR: "Positive recommendation persistence mismatch"
+SCRIPT_DATABASE_WRITES: "NO"
+USER_UI_ACTIONS: "MANUAL_TEST_OPERATIONS_ONLY"
+BUSINESS_SOURCE_MODIFIED: "NO"
+CONTAINERS_MODIFIED: "NO"
+GIT_COMMIT_OR_PUSH: "NO"
+RAW_IDS_OR_TOKENS_EXPORTED: "NO"
+STATUS: "FAIL"
+RELEASE_GATE: "V1_NO_GO"
+ELAPSED_SECONDS: 1.23
+EVIDENCE_PATH: "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U11I_R8_20261127_155152_cf7e1c12"
+EXIT_CODE: 1
+===== END FINAL REPORT =====

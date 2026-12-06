@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/INHERITED/PUBLISH",
+    "-c",
+    "core.hooksPath=/mnt/data/CJ_R3_OWNER_20261204_e82479f2/Testing/Runs/R3_OWNER_BASELINE_PIN_RETEST/INHERITED/HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=always",
+    "update-index",
+    "--add",
+    "--cacheinfo",
+    "100644,e6257b17b07192d06fec3e3a07d84dff4464e81f,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e.py"
+  ],
+  "step": "INDEX_ADD",
+  "started_utc": "2026-12-04T10:35:26.266640+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:35:26.270793+00:00",
+  "result": {
+    "step": "INDEX_ADD",
+    "args": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "100644,e6257b17b07192d06fec3e3a07d84dff4464e81f,Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/run_p1e.py"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

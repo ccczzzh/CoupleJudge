@@ -1,0 +1,10 @@
+{
+  "backend/app/services/g01_couple_me_safe_send_candidate.py": {
+    "before": "4b00a260f161e4213adc9b2d57be6a8f5818d0993564c9922fbff0624d291dca",
+    "after": "da09b42ee05c9aefd118db3843d98ff6539856db151addd67f01cf4e3012c75e"
+  },
+  "frontend/src/services/api-client.ts": {
+    "before": "c1f24cb831906a0d75944caa0b062ce6d1a50f7610a5c50ebc39b9cc634cc633",
+    "after": "701e3af5d04267b40df49e4a2c8b89f0e6791366cf11745219d31a5e8c3180f2"
+  }
+}

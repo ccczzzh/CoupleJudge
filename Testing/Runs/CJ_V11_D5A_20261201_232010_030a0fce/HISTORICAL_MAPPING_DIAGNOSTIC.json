@@ -1,0 +1,12 @@
+{
+  "listed_state_matches": 14,
+  "network_count_decimal_strings": 14,
+  "configured_port_element_types": {
+    "dict": 4
+  },
+  "runtime_port_element_types": {
+    "dict": 1
+  },
+  "mysql_tmpfs_true": 3,
+  "historical_mount_types_string_count": 14
+}

@@ -1,0 +1,818 @@
+{
+  "STATUS": "PASS",
+  "DIAGNOSTIC_ONLY": "YES",
+  "INHERITED_REPORT": {
+    "STATUS": "PASS",
+    "FAILED_DB_CHECKS": [],
+    "DB_PROJECTION_STABLE": "PASS",
+    "E5C_DB_CORE_GATE": "PASS",
+    "ACCESS_PREFLIGHT_GATE": "PASS",
+    "EXIT_CODE": 0
+  },
+  "INHERITED_EXIT_CODE": 0,
+  "CONTRACT_SOURCE": {
+    "frozen_sources": [
+      {
+        "file": "frontend/src/services/api-client.ts",
+        "sha256": "701e3af5d04267b40df49e4a2c8b89f0e6791366cf11745219d31a5e8c3180f2",
+        "matching_lines": 18,
+        "excerpts": [
+          {
+            "line": 10,
+            "source": "type Options = { idempotencyKey?: string; assertBeforeSend?: () => void }"
+          },
+          {
+            "line": 11,
+            "source": "const ME = '/api/v1/couples/me'"
+          },
+          {
+            "line": 12,
+            "source": "const INVITES = '/api/v1/couples/invites'"
+          },
+          {
+            "line": 36,
+            "source": "if (!currentSession(session)) throw stale()"
+          },
+          {
+            "line": 38,
+            "source": "if (path === ME && method === 'GET') header['X-CJ-Relationship-Probe'] = '1'"
+          },
+          {
+            "line": 39,
+            "source": "if (key !== undefined) header['Idempotency-Key'] = key"
+          },
+          {
+            "line": 55,
+            "source": "}"
+          },
+          {
+            "line": 56,
+            "source": "function noRelationMetadata(headers: Headers): boolean {"
+          },
+          {
+            "line": 57,
+            "source": "return !Object.keys(headers).some(k => k.toLowerCase().startsWith('x-cj-'))"
+          },
+          {
+            "line": 58,
+            "source": "}"
+          },
+          {
+            "line": 59,
+            "source": "function unboundHeader(headers: Headers): boolean {"
+          },
+          {
+            "line": 60,
+            "source": "const keys = Object.keys(headers).filter(k => k.toLowerCase().startsWith('x-cj-'))"
+          },
+          {
+            "line": 61,
+            "source": "return keys.length === 1 && keys[0].toLowerCase() === 'x-cj-relationship-status' && headers[keys[0]] === 'unbound'"
+          },
+          {
+            "line": 62,
+            "source": "}"
+          },
+          {
+            "line": 80,
+            "source": "let me: unknown = null"
+          },
+          {
+            "line": 81,
+            "source": "if (r.statusCode === 204) {"
+          },
+          {
+            "line": 82,
+            "source": "if (!unboundHeader(r.header)) throw stale()"
+          },
+          {
+            "line": 83,
+            "source": "} else if (r.statusCode === 404 && noRelationMetadata(r.header)) {"
+          },
+          {
+            "line": 84,
+            "source": "const pending = await send<unknown>(UNLINK+'/requests/pending','GET',session)"
+          },
+          {
+            "line": 86,
+            "source": "// Two generic denials do not prove absence. B5 requires the explicit"
+          },
+          {
+            "line": 87,
+            "source": "// authenticated unbound receipt; legacy server failure stays closed."
+          },
+          {
+            "line": 88,
+            "source": "if (pending.statusCode === 404) throw stale()"
+          },
+          {
+            "line": 89,
+            "source": "check(pending,session)"
+          },
+          {
+            "line": 126,
+            "source": "const observed = await probe(session); verifyProbe(session,observed)"
+          },
+          {
+            "line": 127,
+            "source": "if (!observed.relation) throw new ApiError(404,'\u6ca1\u6709\u5df2\u7ed1\u5b9a\u7684\u60c5\u4fa3\u5173\u7cfb')"
+          },
+          {
+            "line": 128,
+            "source": "if (observed.relation.status === 'paused') throw new ApiError(409,'\u60c5\u4fa3\u5173\u7cfb\u5df2\u6682\u505c\uff0c\u8bf7\u5904\u7406\u89e3\u7ed1\u7533\u8bf7')"
+          },
+          {
+            "line": 145,
+            "source": "if (prior.relation && !privacy.current(prior)) throw stale()"
+          },
+          {
+            "line": 146,
+            "source": "if (!invite && !terminal && !available) throw new ApiError(404,'\u6ca1\u6709\u5df2\u7ed1\u5b9a\u7684\u60c5\u4fa3\u5173\u7cfb')"
+          },
+          {
+            "line": 147,
+            "source": "if (invite && available) throw new Error('\u5df2\u6709\u60c5\u4fa3\u5173\u7cfb\uff0c\u8bf7\u5148\u5237\u65b0\u72b6\u6001')"
+          },
+          {
+            "line": 153,
+            "source": "requireCurrent(session,ticket)"
+          },
+          {
+            "line": 154,
+            "source": "if (r.statusCode === 404 && privateRoute) {"
+          },
+          {
+            "line": 155,
+            "source": "// A missing resource and an unavailable relationship use the same status."
+          },
+          {
+            "line": 161,
+            "source": "if (terminal) {"
+          },
+          {
+            "line": 162,
+            "source": "if (!unboundHeader(r.header) || !privacy.terminal(ticket)) throw stale()"
+          },
+          {
+            "line": 163,
+            "source": "// Confirm current state after the receipt; never return old success after known rebind."
+          },
+          {
+            "line": 177,
+            "source": "if (invite) {"
+          },
+          {
+            "line": 178,
+            "source": "if (path === INVITES ? !unboundHeader(r.header) : (r.statusCode !== 204 || !noRelationMetadata(r.header))) throw stale()"
+          },
+          {
+            "line": 179,
+            "source": "const observed = await probe(session); verifyProbe(session,observed)"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "file": "frontend/src/services/couple-api.ts",
+        "sha256": "6b8aa5f115c07186c11bd84c46a02062942b9fec36181d70244067dab8c351b7",
+        "matching_lines": 1,
+        "excerpts": [
+          {
+            "line": 45,
+            "source": "return authenticatedRequest<CoupleResult>("
+          },
+          {
+            "line": 46,
+            "source": "'/api/v1/couples/me',"
+          },
+          {
+            "line": 47,
+            "source": "'GET'"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "file": "frontend/src/services/relationship-privacy.ts",
+        "sha256": "029449d707edd5ea922416160d19a91e4b995e7916f4daae73246f2a0066d524",
+        "matching_lines": 3,
+        "excerpts": [
+          {
+            "line": 11,
+            "source": "}"
+          },
+          {
+            "line": 12,
+            "source": "const coupleId = single('x-cj-couple-id')"
+          },
+          {
+            "line": 13,
+            "source": "const raw = single('x-cj-relationship-version')"
+          },
+          {
+            "line": 14,
+            "source": "const status = single('x-cj-relationship-status')"
+          },
+          {
+            "line": 15,
+            "source": "const version = Number(raw)"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "file": "backend/app/main.py",
+        "sha256": "712147ee381ae5165c7a2efa35eaa4c14748e7fcb9f06c3c40cb9f9eb02946c2",
+        "matching_lines": 1,
+        "excerpts": [
+          {
+            "line": 62,
+            "source": "return await self.app(scope, receive, send)"
+          },
+          {
+            "line": 63,
+            "source": "return await JSONResponse({'detail':'Unavailable'},status_code=404,headers={'Cache-Control':'no-store'})(scope,receive,send)"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "file": "backend/app/services/g01_account_invite_boundary_candidate.py",
+        "sha256": "d5507fccc3819496ec4edb53418dbeb4cc7f886e6e23be45ceb3640f42907f4a",
+        "matching_lines": 13,
+        "excerpts": [
+          {
+            "line": 14,
+            "source": "from app.services.g01_business_write_safe_send_candidate import BusinessWriteSafeSend, parse_payload"
+          },
+          {
+            "line": 15,
+            "source": "from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send, expected_user_header, expected_actor_matches"
+          },
+          {
+            "line": 18,
+            "source": "'/api/v1/auth/wechat/login':('login',auth.WechatLoginInput,200),"
+          },
+          {
+            "line": 19,
+            "source": "'/api/v1/auth/logout':('logout',None,204),"
+          },
+          {
+            "line": 20,
+            "source": "'/api/v1/couples/invites':('create',couples.InviteCreate,201),"
+          },
+          {
+            "line": 21,
+            "source": "'/api/v1/couples/invites/accept':('accept',couples.InviteCode,200),"
+          },
+          {
+            "line": 22,
+            "source": "'/api/v1/couples/invites/revoke':('revoke',couples.InviteCode,204),"
+          },
+          {
+            "line": 23,
+            "source": "}"
+          },
+          {
+            "line": 36,
+            "source": "response_headers = {'Cache-Control':'no-store'} if headers is None else headers"
+          },
+          {
+            "line": 37,
+            "source": "response=Response(status_code=204,headers=response_headers) if status==204 else JSONResponse(result.model_dump(mode='json'),status_code=status,headers=response_headers)"
+          },
+          {
+            "line": 38,
+            "source": "body=response.body;half=len(body)//2;deadline=time.monotonic()+self.window"
+          },
+          {
+            "line": 52,
+            "source": "try:_eligible(db,actor)"
+          },
+          {
+            "line": 53,
+            "source": "except ValueError:return 404"
+          },
+          {
+            "line": 54,
+            "source": "inv=db.scalar(select(CoupleInvite.invite_id).where(CoupleInvite.inviter_user_id==actor,CoupleInvite.code_hash==sha256(result.code.encode('ascii')).hexdigest(),CoupleInvite.status=='pending',CoupleInvite.expires_at>now()).with_for_update(read=True))"
+          },
+          {
+            "line": 55,
+            "source": "if inv is None:return 404"
+          },
+          {
+            "line": 56,
+            "source": "self._send(result,201,send,abort,headers={'Cache-Control':'no-store','X-CJ-Relationship-Status':'unbound'})"
+          },
+          {
+            "line": 57,
+            "source": "def _forward(self,route,digest,payload,send,abort,expected=()):"
+          },
+          {
+            "line": 75,
+            "source": "if updated.rowcount!=1:return 401"
+          },
+          {
+            "line": 76,
+            "source": "self._send(None,204,send,abort);return None"
+          },
+          {
+            "line": 77,
+            "source": "called=[]"
+          },
+          {
+            "line": 89,
+            "source": "except HTTPException as exc:return exc.status_code if exc.status_code in (400,401,403,404,409,422) else 503"
+          },
+          {
+            "line": 90,
+            "source": "finally:couples.invite_auth_check.reset(marker)"
+          },
+          {
+            "line": 92,
+            "source": "if mode=='create':return self._deliver_invite(actor,digest,result,send,abort)"
+          },
+          {
+            "line": 93,
+            "source": "self._send(None,204,send,abort)"
+          },
+          {
+            "line": 94,
+            "source": "async def __call__(self,scope,receive,send):"
+          },
+          {
+            "line": 97,
+            "source": "route=account_route(scope)"
+          },
+          {
+            "line": 98,
+            "source": "if route is None:return await deny(404)"
+          },
+          {
+            "line": 99,
+            "source": "digest=digest_bearer(scope)"
+          },
+          {
+            "line": 101,
+            "source": "if scope.get('query_string',b''):return await deny(422)"
+          },
+          {
+            "line": 103,
+            "source": "raw=bytearray();types=[v for k,v in scope.get('headers',[]) if k.lower()==b'content-type']"
+          },
+          {
+            "line": 115,
+            "source": "abort=asyncio.Event()"
+          },
+          {
+            "line": 116,
+            "source": "async def worker():return await to_thread.run_sync(self._forward,route,digest,payload,send,abort,expected_user_header(scope),abandon_on_cancel=False)"
+          },
+          {
+            "line": 117,
+            "source": "task=asyncio.create_task(worker())"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "file": "backend/app/services/g01_business_write_safe_send_candidate.py",
+        "sha256": "722d0e3668caed7838e918a1dab47225f77d99bc85430fa738347b47376e2c04",
+        "matching_lines": 6,
+        "excerpts": [
+          {
+            "line": 17,
+            "source": "from app.services.g01_mysql_read_scope_v1 import mysql_current_read_scope"
+          },
+          {
+            "line": 18,
+            "source": "from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send, expected_user_header, expected_actor_matches"
+          },
+          {
+            "line": 76,
+            "source": "if started:raise"
+          },
+          {
+            "line": 77,
+            "source": "return 404"
+          },
+          {
+            "line": 78,
+            "source": "except HTTPException as exc:"
+          },
+          {
+            "line": 79,
+            "source": "if started:raise"
+          },
+          {
+            "line": 80,
+            "source": "return 404"
+          },
+          {
+            "line": 81,
+            "source": "def _forward(self,digest,route,payload,send,abort,expected=()):"
+          },
+          {
+            "line": 101,
+            "source": "if len(captured)!=1:raise RuntimeError('write scope missing')"
+          },
+          {
+            "line": 102,
+            "source": "except HTTPException as exc:return exc.status_code if exc.status_code in (400,401,403,404,409,422) else 503"
+          },
+          {
+            "line": 103,
+            "source": "finally:response_capture.reset(token)"
+          },
+          {
+            "line": 110,
+            "source": "route=write_route(scope)"
+          },
+          {
+            "line": 111,
+            "source": "if route is None:return await deny(404)"
+          },
+          {
+            "line": 112,
+            "source": "digest=digest_bearer(scope)"
+          },
+          {
+            "line": 127,
+            "source": "abort=asyncio.Event()"
+          },
+          {
+            "line": 128,
+            "source": "async def worker():return await to_thread.run_sync(self._forward,digest,route,payload,send,abort,expected_user_header(scope),abandon_on_cancel=False)"
+          },
+          {
+            "line": 129,
+            "source": "task=asyncio.create_task(worker())"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "file": "backend/app/services/g01_couple_me_safe_send_candidate.py",
+        "sha256": "da09b42ee05c9aefd118db3843d98ff6539856db151addd67f01cf4e3012c75e",
+        "matching_lines": 16,
+        "excerpts": [
+          {
+            "line": 1,
+            "source": "\"\"\"B4.5A isolated MySQL /couples/me ASGI candidate; not production wiring."
+          },
+          {
+            "line": 2,
+            "source": "A stuck downstream send requires external fail-stop supervision (not here)."
+          },
+          {
+            "line": 23,
+            "source": "def expected_user_header(scope):"
+          },
+          {
+            "line": 24,
+            "source": "\"\"\"Optional B4-compatible client consistency hint; never an identity source.\"\"\""
+          },
+          {
+            "line": 25,
+            "source": "return tuple(v for k, v in scope.get('headers', [])"
+          },
+          {
+            "line": 26,
+            "source": "if k.lower() == b'x-cj-expected-user-id')"
+          },
+          {
+            "line": 35,
+            "source": "def probe_header(scope):"
+          },
+          {
+            "line": 36,
+            "source": "return tuple(v for k,v in scope.get('headers',[]) if k.lower()==b'x-cj-relationship-probe')"
+          },
+          {
+            "line": 92,
+            "source": "def _deliver_unbound(self, actor, digest, send, abort):"
+          },
+          {
+            "line": 93,
+            "source": "# New contract only for the authenticated actor's own /me. Lock the"
+          },
+          {
+            "line": 95,
+            "source": "# A stale discovery result, paused relation or conflict is not unbound."
+          },
+          {
+            "line": 96,
+            "source": "with self.factory() as db, db.begin():"
+          },
+          {
+            "line": 107,
+            "source": "except ValueError:"
+          },
+          {
+            "line": 108,
+            "source": "return 404"
+          },
+          {
+            "line": 109,
+            "source": "if eligible.is_couple_linked is not False:"
+          },
+          {
+            "line": 110,
+            "source": "return 404"
+          },
+          {
+            "line": 111,
+            "source": "response = Response(status_code=204, headers={'Cache-Control':'no-store','X-CJ-Relationship-Status':'unbound'})"
+          },
+          {
+            "line": 112,
+            "source": "deadline = time.monotonic() + self.window"
+          },
+          {
+            "line": 113,
+            "source": "for frame in ({'type':'http.response.start','status':204,'headers':response.raw_headers}, {'type':'http.response.body','body':b'','more_body':False}):"
+          },
+          {
+            "line": 114,
+            "source": "remaining = deadline - time.monotonic()"
+          },
+          {
+            "line": 157,
+            "source": "raise"
+          },
+          {
+            "line": 158,
+            "source": "return 404"
+          },
+          {
+            "line": 159,
+            "source": "except G01RelationshipUnavailable:"
+          },
+          {
+            "line": 162,
+            "source": "if probe_v1 and route[0] == 'me':"
+          },
+          {
+            "line": 163,
+            "source": "return self._deliver_unbound(actor, digest, send, abort)"
+          },
+          {
+            "line": 164,
+            "source": "return 404"
+          },
+          {
+            "line": 167,
+            "source": "if started:raise"
+          },
+          {
+            "line": 168,
+            "source": "return exc.status_code if exc.status_code in (404,409,422) else 404"
+          },
+          {
+            "line": 177,
+            "source": "if route is None:"
+          },
+          {
+            "line": 178,
+            "source": "return await deny(404)"
+          },
+          {
+            "line": 179,
+            "source": "probe = probe_header(scope)"
+          },
+          {
+            "line": 188,
+            "source": "async def worker():"
+          },
+          {
+            "line": 189,
+            "source": "return await to_thread.run_sync(self._forward, digest, send, abort, route, query, expected_user_header(scope), probe == (b'1',), abandon_on_cancel=False)"
+          },
+          {
+            "line": 190,
+            "source": "task = asyncio.create_task(worker())"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "file": "backend/app/services/g01_private_get_registry_candidate.py",
+        "sha256": "82e8cc04fba40f202e1cde53be0d5a6d1ff5c6830c0413ad8d9e831e8d2eb79e",
+        "matching_lines": 2,
+        "excerpts": [
+          {
+            "line": 17,
+            "source": "ID = r\"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\""
+          },
+          {
+            "line": 18,
+            "source": "STATIC = {'/api/v1/couples/me':'me','/api/v1/decisions':'list','/api/v1/decisions/invitations/pending':'invitations','/api/v1/couples/unlink/requests/pending':'unlink_pending'}"
+          },
+          {
+            "line": 19,
+            "source": "CASES = {'':'detail','/constraints':'constraints','/outcome':'outcome','/outcome/reviews':'reviews','/recommendation':'recommendation'}"
+          },
+          {
+            "line": 62,
+            "source": "d=db.scalar(select(Decision).where(Decision.case_id==target,Decision.couple_id==current.couple_id))"
+          },
+          {
+            "line": 63,
+            "source": "if d is None:raise HTTPException(404,'Unavailable')"
+          },
+          {
+            "line": 64,
+            "source": "require_locked_target(db,current,d.couple_id)"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "file": "backend/app/services/g01_unlink_boundary_candidate.py",
+        "sha256": "5a940040470c1bf222173dfb17100e847e6323525ff1f3569f8082db58bfa3a2",
+        "matching_lines": 10,
+        "excerpts": [
+          {
+            "line": 16,
+            "source": "from app.services.g01_business_write_safe_send_candidate import parse_payload, ID"
+          },
+          {
+            "line": 17,
+            "source": "from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, expected_user_header, expected_actor_matches"
+          },
+          {
+            "line": 38,
+            "source": "row=db.get(CoupleUnlinkRequest,result.request_id)"
+          },
+          {
+            "line": 39,
+            "source": "if row is None or row.couple_id!=cid or actor not in (row.requester_user_id,row.responder_user_id) or row.status!=result.status:return 404"
+          },
+          {
+            "line": 40,
+            "source": "if result.status=='pending' and (row.requester_user_id!=actor or row.expires_at<=now()):return 404"
+          },
+          {
+            "line": 41,
+            "source": "if result.status=='pending':result=result.model_copy(update={'expires_at':row.expires_at})"
+          },
+          {
+            "line": 44,
+            "source": "if started:raise"
+          },
+          {
+            "line": 45,
+            "source": "return 404"
+          },
+          {
+            "line": 46,
+            "source": "def deliver_terminal(self,actor,digest,result,send,abort):"
+          },
+          {
+            "line": 53,
+            "source": "try:_eligible(db,actor)"
+          },
+          {
+            "line": 54,
+            "source": "except ValueError:return 404"
+          },
+          {
+            "line": 55,
+            "source": "if user.is_couple_linked is not False:return 404"
+          },
+          {
+            "line": 56,
+            "source": "self._send(result,200,send,abort,headers={'Cache-Control':'no-store','X-CJ-Relationship-Status':'unbound'})"
+          },
+          {
+            "line": 57,
+            "source": "def _unlink(self,route,digest,token,key,payload,send,abort,expected=()):"
+          },
+          {
+            "line": 75,
+            "source": "result={'create':api.create,'respond':api.respond,'cancel':api.cancel,'exit':api.exit_safety}[mode](**args)"
+          },
+          {
+            "line": 76,
+            "source": "except HTTPException as exc:return exc.status_code if exc.status_code in (400,401,403,404,409,422,502,503) else 503"
+          },
+          {
+            "line": 77,
+            "source": "finally:api.unlink_response_capture.reset(marker)"
+          },
+          {
+            "line": 86,
+            "source": "route=unlink_route(scope)"
+          },
+          {
+            "line": 87,
+            "source": "if route is None:return await deny(404)"
+          },
+          {
+            "line": 88,
+            "source": "digest=digest_bearer(scope)"
+          },
+          {
+            "line": 106,
+            "source": "abort=asyncio.Event()"
+          },
+          {
+            "line": 107,
+            "source": "async def worker():return await to_thread.run_sync(self._unlink,route,digest,token,key,payload,send,abort,expected_user_header(scope),abandon_on_cancel=False)"
+          },
+          {
+            "line": 108,
+            "source": "task=asyncio.create_task(worker())"
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "d5c_runner_found": true,
+    "d5c_hints": [
+      {
+        "line": 99,
+        "headers": [
+          "x-cj-expected-user-id",
+          "x-cj-relationship-probe"
+        ],
+        "statuses": [],
+        "mentions_me": true,
+        "mentions_unbound": false
+      },
+      {
+        "line": 144,
+        "headers": [
+          "x-cj-relationship-status"
+        ],
+        "statuses": [],
+        "mentions_me": false,
+        "mentions_unbound": true
+      },
+      {
+        "line": 145,
+        "headers": [
+          "x-cj-couple-id",
+          "x-cj-relationship-status"
+        ],
+        "statuses": [],
+        "mentions_me": false,
+        "mentions_unbound": false
+      },
+      {
+        "line": 203,
+        "headers": [
+          "x-cj-couple-id",
+          "x-cj-relationship-status"
+        ],
+        "statuses": [
+          401
+        ],
+        "mentions_me": false,
+        "mentions_unbound": true
+      },
+      {
+        "line": 204,
+        "headers": [],
+        "statuses": [
+          200,
+          204,
+          401
+        ],
+        "mentions_me": false,
+        "mentions_unbound": true
+      },
+      {
+        "line": 255,
+        "headers": [],
+        "statuses": [],
+        "mentions_me": false,
+        "mentions_unbound": true
+      },
+      {
+        "line": 259,
+        "headers": [],
+        "statuses": [
+          200,
+          204,
+          400,
+          401,
+          404,
+          422
+        ],
+        "mentions_me": false,
+        "mentions_unbound": true
+      }
+    ],
+    "d5c_hints_truncated": false,
+    "scope": "STATIC_SOURCE_ONLY_NOT_AUTHENTICATED_TEST"
+  },
+  "AUTHENTICATED_A_STATUS": "CONTROL_404_FAIL",
+  "OTHER_AUTHENTICATED_GETS": "NOT_TESTED",
+  "DB_WRITES": "NO",
+  "FORMAL_E5C_GATE_CREATED": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "EXIT_CODE": 0,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2E5C_ACCESS_CONTRACT_DIAG_20261127_213157_1d0fa262"
+}

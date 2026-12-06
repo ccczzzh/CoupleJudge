@@ -1,0 +1,15 @@
+{
+  "executable": "D:\\Program Files\\Git\\cmd\\git.exe",
+  "argv": [
+    "--version"
+  ],
+  "started": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "error": null,
+  "stdout_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\GitVersionProbe\\PROCESS.stdout",
+  "stderr_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d\\GitVersionProbe\\PROCESS.stderr",
+  "stdout_bytes": 29,
+  "stderr_bytes": 0,
+  "duration_ms": 361
+}

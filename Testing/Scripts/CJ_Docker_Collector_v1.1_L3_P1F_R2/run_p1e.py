@@ -1,0 +1,110 @@
+"""P1-E R1 isolated and Windows Git-only joint acceptance. Never run old launchers."""
+import hashlib, importlib, io, json, os, pathlib, re, stat, subprocess, sys, unittest, uuid
+from datetime import datetime, timezone
+BASE=pathlib.Path(__file__).absolute().parent
+NAME='CJ_Docker_Collector_v1.1_L3_P1E_R1'
+ROOT=pathlib.Path(r'E:\Code\Unity Hub\Code\CoupleJudge')
+TARGET='4ebdda461cd15930499596226ef5b7c3d44726b2'
+MANIFEST='P1E_SOURCE_SHA256.txt'
+# Original pins independently derived from the two exact registered archives.
+ORIGINAL_PINS={'endpoint_compare.py': '385e5cd053bb7d6a2977d8a5524261d40aec7db2829cdd31bf41d32816d20fad', 'test_transport.py': 'c73edb1f4430ca78ff3408c2fbaee76f110dbc9eb2485ac5915053520d798a3e', 'README.md': 'e4b07d0f6c3ce855ea0cd0f34596fa9d017bef87e8c5ceb29bd2a3c9724d40d4', 'sync_pr23.py': '995477f62092ece98f6f4d5770b6a8674b461c7a045fc5ebd9bc27f078e8ad8c', 'CJ_L3_P1C_R1_BUILD_FAILED_EVIDENCE.zip': 'c6ed1c4e109f715e97794f59aad998ed387ad797eb7eb1df128bf1a6fed86bce', 'SOURCE_SHA256.txt': 'ad0c5477bd962e5912e10b6e339b8aa30212fcca892f5f1d20a9daf7954ce2fb', 'test_endpoint_compare.py': 'd1f17ea07caee2d4f8966f6bff6a9c552e2f330dd08ec75d584fccc3a3dc36c6', 'run_p1d.py': '385f2aba03dcafd7172f42fced17956017556b272be8d47846ee5d6823b88e7b', 'CJ_L3_P1AB_R3_WINDOWS.zip': '2c275eb32b91e6cc86b9d9e825618cbc57541edb96b2c8244384a4b062f7b1d3', 'projection.py': '05736c39b3e86b3464ed21479eeca66362babd1b8cdecc14575ba783d2aaf2c9', 'test_projection.py': 'd9d279290c2f305879adee04033a62f394314f7778a3df86f2b7626c0c0ca3e2', 'transport.py': '2fd780e5053dac70644f0f42ed85281f6a8c25ba46a4c5ff21077039032cac46', 'CJ_L3_P1C_R2_WINDOWS.zip': 'dec27afd284d635b8668401afe1b68229ab0077c4d0807f0ae743fd50f1a4841', 'CJ_L3_P1D_R1_WINDOWS.zip': 'c2c37b48c95cef8be3ae2ff87f399c40355606e8e5ce0d353c4a7d899b1e7f97', 'CJ_L3_P1D_R1_ISOLATED_EVIDENCE.zip': 'c25295251e41dfebbf942d761dd098767cbbef509fc6890d77276f68064ff2e2'}
+NEW_FILES={'fault_evidence.py','test_fault_evidence.py','sync_pr24.py','run_p1e.py','P1E_README.md'}
+FILES=set(ORIGINAL_PINS)|NEW_FILES
+GROUPS={'governance':10,'source_pins':11,'prior_evidence':5,'failed_evidence':3,'r2_package_pins':7,'r3_package_pins':8,'r3_evidence':5,'c_evidence':6,'c_package_pins':10,'d_evidence':7,'d_package_pins':13,'registry_contract':37}
+SUITES=[('AB','test_transport',88),('C','test_projection',89),('D','test_endpoint_compare',65),('E','test_fault_evidence',46)]
+HELPER_COUNT=31
+GATES=['SOURCE_FULL_CONFIG','DEPENDENCY_HELPER_FULL_CONFIG','FAILED_HELPER_FULL_CONFIG','HISTORICAL_ATTRIBUTE_MAPPING','NORMALIZED_PROJECTION_TRANSPORT','HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE']
+class Blocked(Exception):pass
+def need(ok,code):
+    if not ok:raise Blocked(code)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def check_path(p,kind):
+    need(p.is_absolute() and '..' not in p.parts,'UNSAFE_PATH')
+    for q in reversed((p,*p.parents)):
+        s=q.lstat();need(not stat.S_ISLNK(s.st_mode) and not (getattr(s,'st_file_attributes',0)&1024),'REPARSE_PATH')
+        need(stat.S_ISDIR(s.st_mode) if q!=p or kind=='dir' else stat.S_ISREG(s.st_mode),'NONREGULAR_PATH')
+def read_file(p):
+    check_path(p,'file');need(p.stat().st_size<=4*1024*1024,'PACKAGE_FILE_LIMIT');return p.read_bytes()
+def load_package(base=BASE):
+    need(base.name==NAME,'PACKAGE_NAME');check_path(base,'dir')
+    entries=list(base.iterdir());need(len(entries)==len(FILES)+1 and {p.name for p in entries}==FILES|{MANIFEST},'PACKAGE_EXACT_SET')
+    manifest=read_file(base/MANIFEST);pins={}
+    for line in manifest.decode('ascii').splitlines():
+        h,sep,n=line.partition('  ');need(sep=='  ' and n in FILES and n not in pins and re.fullmatch('[0-9a-f]{64}',h),'MANIFEST_SCHEMA');pins[n]=h
+    need(set(pins)==FILES,'MANIFEST_SET')
+    need(all(pins[n]==h for n,h in ORIGINAL_PINS.items()),'ORIGINAL_PIN_DRIFT')
+    data={}
+    for n,h in pins.items():
+        b=read_file(base/n);need(sha(b)==h,'SOURCE_HASH_MISMATCH');data[n]=b
+    data[MANIFEST]=manifest;return data
+
+def main():
+    args=sys.argv[1:];isolated=args==['--isolated-synthetic']
+    need((isolated and os.name!='nt') or (not args and os.name=='nt'),'MODE_NOT_ALLOWED')
+    if not isolated:need(BASE==ROOT/'Testing'/'Scripts'/NAME,'CANONICAL_PACKAGE_PATH')
+    data=load_package();sys.dont_write_bytecode=True
+    # Only after exact-package verification; use the reviewed new writer for evidence.
+    sys.path.insert(0,str(BASE));import fault_evidence as e
+    need(pathlib.Path(e.__file__).absolute().parent==BASE,'EVIDENCE_MODULE_ORIGIN')
+    parent=BASE.parent/'isolated_evidence' if isolated else ROOT/'Testing'/'Runs'
+    if isolated and not parent.exists():parent.mkdir(exist_ok=False)
+    check_path(parent,'dir')
+    rid=datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:12]
+    rd=parent/('CJ_V11_L3_P1E_R1_'+rid);rd.mkdir(exist_ok=False);saved=rd/'SOURCE';saved.mkdir(exist_ok=False)
+    report=dict(run_id=rid,version='1.1-L3-P1E-R1',python=sys.version.split()[0],mode='ISOLATED_NON_WINDOWS_SYNTHETIC' if isolated else 'WINDOWS_GIT_SYNC_THEN_SYNTHETIC',reviewed_main=TARGET,registry='1.68',lessons_learned='3.45',standard='1.9',status='BLOCKED',local_sync='NOT_EXECUTED',source_pins={},tests={},total_passed=0,total_expected=sum(x[2] for x in SUITES)+HELPER_COUNT,unverified_gates=GATES,historical_semantics_resolved=0,runtime='NOT_EXECUTED',historical_runner='NOT_EXECUTED',baseline_approved=False,release='V1_NO_GO',actual_cli_compatibility='NOT_TESTED',capture_independence='NOT_VERIFIED',intervening_activity='NOT_VERIFIED',windows_filesystem_behavior='NOT_TESTED' if isolated else 'SYNTHETIC_TESTS_ONLY',durability='FILE_FSYNC_AND_READBACK_ONLY_NOT_CRASH_OR_ACL_PROOF',LL_PRECHECK='REVIEWED_3.45',LL_ERROR_RECORD='NONE_REPORTED_BY_THIS_RUN',LL_RETEST='NOT_EXECUTED',BASELINE_UPDATE='PENDING_SYNC')
+    def write(root,name,b):return e.exclusive_write(root,name,b,4*1024*1024)
+    def verify():
+        need(load_package()==data,'SOURCE_CHANGED');need({p.name for p in saved.iterdir()}==set(data),'SAVED_SOURCE_SET');need(all(read_file(saved/n)==b for n,b in data.items()),'SAVED_SOURCE_DRIFT')
+    def child(label,path,arguments,timeout):
+        cmd=[sys.executable,'-I','-B',str(path),*arguments]
+        report[label+'_argv']=cmd
+        try:
+            cp=subprocess.run(cmd,capture_output=True,timeout=timeout,check=False);stdout,stderr=cp.stdout,cp.stderr;exit_code=cp.returncode
+        except subprocess.TimeoutExpired as ex:
+            stdout,stderr=ex.stdout or b'',ex.stderr or b'';exit_code=None
+        # Preserve exact bounded child streams locally; never print raw Git output.
+        report[label+'_exit']=exit_code
+        report[label+'_stdout_sha256']=write(rd,label+'.stdout',stdout)
+        report[label+'_stderr_sha256']=write(rd,label+'.stderr',stderr)
+        need(exit_code==0 and not stderr,label+'_FAILED');return stdout
+    try:
+        for n,b in data.items():report['source_pins'][n]={'sha256':write(saved,n,b),'size':len(b)}
+        verify()
+        if not isolated:
+            raw=child('SYNC',BASE/'sync_pr24.py',[],2400)
+            lines=raw.decode('utf-8').splitlines();need(lines and lines[0].startswith('RESULTS_SHA256=') and lines[-1].startswith('RESULTS_PATH='),'SYNC_REPORT_FORMAT')
+            syncraw=('\n'.join(lines[1:-1])+'\n').encode();need(sha(syncraw)==lines[0].split('=',1)[1],'SYNC_REPORT_HASH')
+            sync=json.loads(syncraw);report['sync_report_sha256']=sha(syncraw);report['sync_run_id']=sync['run_id'];report['sync_child_status']=sync['status'];report['local_sync']=sync['local_sync']
+            need(sync['source_sha256']==sha(data['sync_pr24.py']) and sync['target']==TARGET and sync['status']=='PR24_LOCAL_SYNC_PASS_SCOPED' and sync['local_sync']=='PASS_SCOPED','SYNC_PROVENANCE_OR_GATE')
+            for group,count in GROUPS.items():need(len(sync[group])==count and all(x['status']=='PASS' for x in sync[group]),'SYNC_GROUP_'+group)
+            report['sync_counts']={g:len(sync[g]) for g in GROUPS};report['sync_git_calls']=len(sync['steps'])
+        verify()
+        raw=child('SYNC_HELPER_SELFTEST',saved/'sync_pr24.py',['--self-test'],30)
+        helper=json.loads(raw);need(helper['passed']==HELPER_COUNT and len(set(helper['synthetic_checks']))==HELPER_COUNT,'HELPER_COUNT');report['helper_passed']=HELPER_COUNT;report['total_passed']+=HELPER_COUNT
+        # Execute only the pure source and tests from the exact saved copy. The evidence
+        # writer used for launcher logging was imported from the verified identical package.
+        sys.path.insert(0,str(saved))
+        for mod in ('fault_evidence','transport','projection','endpoint_compare'):
+            sys.modules.pop(mod,None)
+        for label,module,count in SUITES:
+            need(module not in sys.modules,'TEST_ALREADY_IMPORTED');m=importlib.import_module(module)
+            need(pathlib.Path(m.__file__).absolute().parent==saved,'TEST_MODULE_ORIGIN')
+            stream=io.StringIO();tr=unittest.TextTestRunner(stream=stream,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(m));log=stream.getvalue().encode()
+            stats=dict(count=tr.testsRun,failures=len(tr.failures),errors=len(tr.errors),skipped=len(tr.skipped),expected_failures=len(tr.expectedFailures),unexpected_successes=len(tr.unexpectedSuccesses));stats['passed']=tr.testsRun-sum(v for k,v in stats.items() if k!='count');stats['log_sha256']=write(rd,label+'_TESTS.txt',log);report['tests'][label]=stats;report['total_passed']+=stats['passed']
+            verify();need(tr.wasSuccessful() and stats['count']==count and stats['passed']==count,'TEST_ACCEPTANCE_'+label)
+        for mod in ('fault_evidence','transport','projection','endpoint_compare'):
+            need(pathlib.Path(sys.modules[mod].__file__).absolute().parent==saved,'CORE_MODULE_ORIGIN')
+        need(report['total_passed']==report['total_expected'],'TOTAL_COUNT');verify();report['LL_RETEST']='PASS_SCOPED_NEW_SYNTHETIC_ONLY';report['status']='PASS_SCOPED_SYNTHETIC_REVIEW_REQUIRED'
+    except Blocked as ex:report['error']=str(ex);report['LL_ERROR_RECORD']='PENDING_REVIEW'
+    except Exception as ex:report['error']='UNEXPECTED_'+type(ex).__name__;report['LL_ERROR_RECORD']='PENDING_REVIEW'
+    # Final report is not accepted unless both exclusive writes and exact readbacks succeed.
+    try:
+        raw=(json.dumps(report,indent=2,ensure_ascii=True)+'\n').encode();digest=write(rd,'RESULTS.json',raw);write(rd,'RESULTS.sha256',(digest+'\n').encode('ascii'))
+    except Exception as ex:
+        print('BLOCKED_FINAL_EVIDENCE_SAVE='+type(ex).__name__);print('RUN_PATH='+str(rd));return 1
+    print('RESULTS_SHA256='+digest);print(raw.decode(),end='');print('RESULTS_PATH='+str(rd/'RESULTS.json'))
+    return 0 if report['status']=='PASS_SCOPED_SYNTHETIC_REVIEW_REQUIRED' else 1
+if __name__=='__main__':
+    try:sys.exit(main())
+    except Blocked as ex:print('BLOCKED='+str(ex));sys.exit(1)
+    except Exception as ex:print('BLOCKED_UNEXPECTED='+type(ex).__name__);sys.exit(1)

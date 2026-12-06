@@ -1,0 +1,19 @@
+{
+  "status": "SOURCE_INTEGRATION_PASS",
+  "stage": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B4_UNIFIED_INTEGRATION_R1_20261127_111328_266f26d1",
+  "checkpoint": "e8683e824d352e35c72aa5e4f2deb51b4ace0509",
+  "changed_files": [
+    "frontend/config/index.ts",
+    "frontend/src/pages/decision-recommendation/index.tsx"
+  ],
+  "parser_core_tests_passed": 8,
+  "resource_inputs_pending": [],
+  "original_source_unchanged": true,
+  "checkpoint_unchanged": true,
+  "full_frontend_regression": "NOT_EXECUTED",
+  "privacy_lifecycle_regression": "NOT_EXECUTED",
+  "backend_security_regression": "NOT_EXECUTED",
+  "typescript_project_check": "NOT_EXECUTED",
+  "build": "NOT_EXECUTED",
+  "release_status": "V1_NO_GO"
+}

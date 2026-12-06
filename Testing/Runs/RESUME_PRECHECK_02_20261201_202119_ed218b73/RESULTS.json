@@ -1,0 +1,107 @@
+﻿{
+    "Result":  {
+                   "Stage":  "RESUME-04A.2-A-R3-P2 PRECHECK-02",
+                   "RunID":  "20261201_202119_ed218b73",
+                   "MainCommit":  "77b2b5963fd98cb7bb138ace3d3b6d7da7561a18",
+                   "Standard":  "1.5",
+                   "LessonsLearned":  "3.11",
+                   "BaselineRegistry":  "1.40",
+                   "LL_PRECHECK":  "PASS",
+                   "BASELINE_PRECHECK":  "PENDING",
+                   "LL_ERROR_RECORD":  "PENDING_SYNC",
+                   "LL_RETEST":  "NOT_EXECUTED",
+                   "BASELINE_UPDATE":  "REVIEW_REQUIRED",
+                   "DockerContext":  "desktop-linux",
+                   "Containers":  17,
+                   "Images":  5,
+                   "Networks":  10,
+                   "Volumes":  1,
+                   "NetworkIdentity":  false,
+                   "ImageIdentity":  true,
+                   "SourceIdentity":  "NOT_CHECKED",
+                   "SourceStatus":  "NOT_CHECKED",
+                   "SourceMount":  "NOT_CHECKED",
+                   "ActiveVolumeConsumers":  "NOT_CHECKED",
+                   "HistoricalHelpers":  "NOT_CHECKED",
+                   "DockerWrites":  "NO",
+                   "SourceVolumeContentAccess":  "NO",
+                   "DatabaseWrites":  "NO",
+                   "FDriveAccess":  "NO",
+                   "ExecutionAuthorized":  "NO",
+                   "Overall":  "REVIEW_REQUIRED",
+                   "Error":  "NETWORK_IDENTITY_CHANGED",
+                   "DurationSeconds":  5.88
+               },
+    "CommandAudit":  [
+                         {
+                             "Command":  "git rev-parse HEAD",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "StdoutLength":  41,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "git branch --show-current",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "StdoutLength":  5,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "git ls-remote origin refs/heads/main",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "StdoutLength":  57,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "git status --porcelain -uno",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "StdoutLength":  0,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker context show",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "StdoutLength":  14,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker context inspect --format {{.Endpoints.docker.Host}} desktop-linux",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "StdoutLength":  42,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux ps -aq --no-trunc",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "StdoutLength":  1105,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux image ls -aq --no-trunc",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "StdoutLength":  360,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux network ls -q --no-trunc",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "StdoutLength":  650,
+                             "Stderr":  ""
+                         },
+                         {
+                             "Command":  "docker --context desktop-linux volume ls -q",
+                             "ExitCode":  0,
+                             "TimedOut":  false,
+                             "StdoutLength":  32,
+                             "Stderr":  ""
+                         }
+                     ]
+}

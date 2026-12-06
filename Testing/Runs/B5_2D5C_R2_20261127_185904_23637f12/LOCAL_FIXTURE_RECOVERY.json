@@ -1,0 +1,31 @@
+{
+  "counts": {
+    "auth_sessions": 6,
+    "compromise_records": 0,
+    "couple_invites": 3,
+    "couple_lifecycle_events": 1,
+    "couple_operation_idempotency": 1,
+    "couple_unlink_requests": 0,
+    "couples": 3,
+    "current_couple_memberships": 4,
+    "decision_constraints": 0,
+    "decisions": 2,
+    "notifications": 0,
+    "outcome_review_archives": 0,
+    "outcome_reviews": 0,
+    "outcome_revisions": 0,
+    "users": 4
+  },
+  "digests": {
+    "A": "40413ce71f892faaddbd1b526ba62c2a048a3e66e628f40bc33aa8ada660ffa7",
+    "B": "fb5882399cb0e82fdf3edf6ffb89a6690850467bc6529f81240a1ced0bcbe243",
+    "C": "09dea3b723fc09308e19bae16f27af1f30b61b4b78d2ff07a4ca33a8e051a99b",
+    "D": "8b869a6e04dd9a8cc0407bd6d5d164dfe35ff364bce1cd2f888f563a898ae6c7",
+    "U": "efce3687a08272ce48456a853c3eca4ace3082812db1f005de588a5fef2bb71e",
+    "expired": "216d537bda0be18e627509b64f9043a5cb04457405d4cd0a12801481d930e9b6",
+    "logout": "4c4d77283acd35ef948933f9972d354c8243b2a2083d1b50331828bd14175780",
+    "revoked": "3a66488431985b82d9f731d6cb4596185749c9a4fa172d7ec5b87e67167727b9"
+  },
+  "marker": "B5D5C-e07d456b883f-U",
+  "uid": "2d769e9a-7b2a-48b0-9443-9edbb16f6234"
+}

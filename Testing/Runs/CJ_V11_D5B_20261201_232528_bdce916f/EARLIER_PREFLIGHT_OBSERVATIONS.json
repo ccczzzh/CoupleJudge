@@ -1,0 +1,28 @@
+[
+  {
+    "id": "3da99e6e2f7be5ce927c3d3ee0e89d2e67975aff97051c5c8c019e3c00475d67",
+    "field": "running",
+    "value": true,
+    "location": [
+      "CONTAINERS",
+      "B5_DB"
+    ],
+    "source_key": "R1_1_PREFLIGHT_REPORT",
+    "source_sha256": "2b5a267605412aea384cb02ba6457e33857b570db5a25064888965bf16360ee7",
+    "observation": "2026-11-28 PREFLIGHT",
+    "scope": "SEPARATE_EARLIER_OBSERVATION"
+  },
+  {
+    "id": "89429fa3a57e6b1d29f324cfd025a4bf2d78aca7bb4a912dd9a8c55ba7dfa146",
+    "field": "running",
+    "value": false,
+    "location": [
+      "CONTAINERS",
+      "B4_DB"
+    ],
+    "source_key": "R1_1_PREFLIGHT_REPORT",
+    "source_sha256": "2b5a267605412aea384cb02ba6457e33857b570db5a25064888965bf16360ee7",
+    "observation": "2026-11-28 PREFLIGHT",
+    "scope": "SEPARATE_EARLIER_OBSERVATION"
+  }
+]

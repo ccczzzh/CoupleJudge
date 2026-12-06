@@ -1,0 +1,572 @@
+{
+  "base": "5838d275da1bb94042958bdd6844c45ec17bbbdd",
+  "scope": "Historical references; redacted copies are not byte-equivalent or runnable; not release approval",
+  "files": [
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/027dedf19c543574/INTEGRATION_REVIEW.md.txt",
+      "sha256": "4d339f462f7c9d862f2a85424aab260c52d420b941042ae8a09042e296f4b738",
+      "original_sha256": "027dedf19c543574685ccc88a98f2cbfc17418e3d8152d0d72cdb69e07dfddd4",
+      "bytes": 6754,
+      "original_bytes": 6834,
+      "redactions": {
+        "PROJECT_PATH": 4
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Review/B4_INTEGRATION_PREP_R1_20261127_6c00a0fd/INTEGRATION_REVIEW.md"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/102b61c7e7b8583a/CANDIDATE_BASELINE_REVIEW.md.txt",
+      "sha256": "5889121f4d8a8ba58695d4a762f6074abff36a63527cc26c315b803298bc977b",
+      "original_sha256": "102b61c7e7b8583a9713cb9029f5752cd29b11ca6f564704ef8c231a93c0a10d",
+      "bytes": 2543,
+      "original_bytes": 2603,
+      "redactions": {
+        "PROJECT_PATH": 3
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Review/B4_CONFIG_DRIFT_R1_20261127_f9c1f8ce/CANDIDATE_BASELINE_REVIEW.md"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/15dd6ba507c1fa25/b4_unified_u7c_r1_20261127_120540_45eccb3e.py.txt",
+      "sha256": "7bf5f1cd59fd84fa9fd7cf56ac5ecadc2935054e178c8fda2afd4f9515c47e2b",
+      "original_sha256": "15dd6ba507c1fa25c84bccd930611677e57fed9381f7c6c1dc4aeb672b087fda",
+      "bytes": 24959,
+      "original_bytes": 24963,
+      "redactions": {
+        "USER_PATH": 1
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u7c_r1_20261127_120540_45eccb3e.py",
+        "Development/Patches/b4_unified_u7c_r1_20261127_120659_54f577e0.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/17ca2ffb5fa08c1c/BTWN_B5_1A_D1_20261127_163803_ad4ab4e7.py.txt",
+      "sha256": "7d7c1638c37f6910ffc953472ce9d4af4edcc23117bf95e05330fe26cfe53334",
+      "original_sha256": "17ca2ffb5fa08c1c0fd5ea73e2d0e29165b3daf6fa987ffd24da996fcd2cfd0b",
+      "bytes": 5859,
+      "original_bytes": 5879,
+      "redactions": {
+        "PROJECT_PATH": 1
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/BTWN_B5_1A_D1_20261127_163803_ad4ab4e7.py",
+        "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1A_D1.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/1d04a172c0c6aa96/b4_unified_u6c_r1_20261127_112152_8e5b0f6c.py.txt",
+      "sha256": "1d04a172c0c6aa962e9e6c14850202d440201b064c9e8364745bdbedc80fa2bc",
+      "original_sha256": "1d04a172c0c6aa962e9e6c14850202d440201b064c9e8364745bdbedc80fa2bc",
+      "bytes": 13685,
+      "original_bytes": 13685,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u6c_r1_20261127_112152_8e5b0f6c.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/26b81948b41c6921/BTWN_3G4H3F4B3___ASGI_____________.ps1.txt",
+      "sha256": "74aab37f52bc61f3a7727b4f173915f8ebc96ea412d818d116c06215c3c88a17",
+      "original_sha256": "26b81948b41c6921ceb54fd86dd2966bdd21bb5bb8853d4917b379460691eace",
+      "bytes": 29883,
+      "original_bytes": 29908,
+      "redactions": {
+        "PROJECT_PATH": 1,
+        "USER_PATH": 2
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4B3_真实ASGI发送与安全解绑竞争一键测试.ps1"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/2703d03800393791/u10_bug001_d3a_prepare_20261127_143259_63c0e833.py.txt",
+      "sha256": "2703d038003937917299848b77908561527c91fca1f97126336278bc87f0438e",
+      "original_sha256": "2703d038003937917299848b77908561527c91fca1f97126336278bc87f0438e",
+      "bytes": 3829,
+      "original_bytes": 3829,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/u10_bug001_d3a_prepare_20261127_143259_63c0e833.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/2a13b6b092282829/BTWN_3G4H3F4A_R2________.ps1.txt",
+      "sha256": "582d71183e4847bb363da4008b2aef3e21c12ad1f05b6aa204680b20a38431da",
+      "original_sha256": "2a13b6b092282829efb7b1faf1d6f96a021d35affca3583da601890040641626",
+      "bytes": 21702,
+      "original_bytes": 21727,
+      "redactions": {
+        "PROJECT_PATH": 1,
+        "USER_PATH": 2
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4A_R2_语法预检修正版.ps1"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/2b5f50b3b69302d3/b4_unified_u11i_r10_prepare_20261127_155608_07ec34d5.py.txt",
+      "sha256": "2b5f50b3b69302d37aae83c101f07b0ab8550b23bb95d8c96eb1c162000ac372",
+      "original_sha256": "2b5f50b3b69302d37aae83c101f07b0ab8550b23bb95d8c96eb1c162000ac372",
+      "bytes": 8098,
+      "original_bytes": 8098,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u11i_r10_prepare_20261127_155608_07ec34d5.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/2f185a919c9d1c34/BTWN_3F2_V5_________.ps1.txt",
+      "sha256": "14de67258646b89722e4e92a371106de03a55610094fcb5e9c1aadfb3029e9b6",
+      "original_sha256": "2f185a919c9d1c34055765bd5700dbb6a2b6c09bed9234a3ef6be6651706199f",
+      "bytes": 12559,
+      "original_bytes": 12584,
+      "redactions": {
+        "PROJECT_PATH": 1,
+        "USER_PATH": 2
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3F2_V5_隔离原型一键脚本.ps1"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/2f19f5f3bbac33a9/b4_unified_u7c_r2_20261127_120926_722ddb7d.py.txt",
+      "sha256": "31ea3b73797136fada695e67cd44a0873e0670fa53859340c3e101c3c2936412",
+      "original_sha256": "2f19f5f3bbac33a94273f3627540abd3021183f3789e78f0dda7d39d74e72b11",
+      "bytes": 27894,
+      "original_bytes": 27898,
+      "redactions": {
+        "USER_PATH": 1
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u7c_r2_20261127_120926_722ddb7d.py",
+        "Development/Patches/b4_unified_u7c_r2_20261127_131737_b92eb15c.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/38e2cdf513f7209a/u10_bug001_d2_prepare_20261127_142859_6cc49443.py.txt",
+      "sha256": "38e2cdf513f7209a12c38951bbe4a8783294fab3c0661f89267834d115276a65",
+      "original_sha256": "38e2cdf513f7209a12c38951bbe4a8783294fab3c0661f89267834d115276a65",
+      "bytes": 5827,
+      "original_bytes": 5827,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/u10_bug001_d2_prepare_20261127_142859_6cc49443.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/469a3f41ae2df0c6/b4_unified_u11i_r7_prepare_20261127_154602_168dd7c0.py.txt",
+      "sha256": "469a3f41ae2df0c652b602e8b040fc264e66939b96dfd12fbe687cdd534a606e",
+      "original_sha256": "469a3f41ae2df0c652b602e8b040fc264e66939b96dfd12fbe687cdd534a606e",
+      "bytes": 6142,
+      "original_bytes": 6142,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u11i_r7_prepare_20261127_154602_168dd7c0.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/4b5a53b25b585686/u10_bug001_d2_20261127_142859_7e3fe6da.py.txt",
+      "sha256": "4b5a53b25b585686c9f1da75b92386cbba9446a5162c9740d69182eed31fd547",
+      "original_sha256": "4b5a53b25b585686c9f1da75b92386cbba9446a5162c9740d69182eed31fd547",
+      "bytes": 11152,
+      "original_bytes": 11152,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/u10_bug001_d2_20261127_142859_7e3fe6da.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/4bab4c5eda653a4a/b4_unified_u6b_r2_20261127_112042_80aeeffa.py.txt",
+      "sha256": "4bab4c5eda653a4a9f2cab6ce3f8c4250fee6290165945c1632a598f5de3c958",
+      "original_sha256": "4bab4c5eda653a4a9f2cab6ce3f8c4250fee6290165945c1632a598f5de3c958",
+      "bytes": 10627,
+      "original_bytes": 10627,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u6b_r2_20261127_112042_80aeeffa.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/4bc7621ae43f88c4/BTWN_Downloads_Organizer.py.txt",
+      "sha256": "b28b6d937ffe88a8f6462cb54ede168887eec59efdf3c64263cc241be4707ece",
+      "original_sha256": "4bc7621ae43f88c440a84d56b429aefc03ff74b83ff58ba1cb35502d42d30efe",
+      "bytes": 10512,
+      "original_bytes": 10532,
+      "redactions": {
+        "PROJECT_PATH": 1
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_Downloads_Organizer.py",
+        "Development/Tools/BTWN_Downloads_Organizer_20261127_180330_368e08cd.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/5fc88ab98b428eba/b4_unified_u12d_r2_prepare_20261127_160630_b91e0f32.py.txt",
+      "sha256": "5fc88ab98b428ebae5334f7c0c65ffc4e6102bb2dc867f37a6c13f409614dda7",
+      "original_sha256": "5fc88ab98b428ebae5334f7c0c65ffc4e6102bb2dc867f37a6c13f409614dda7",
+      "bytes": 7863,
+      "original_bytes": 7863,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u12d_r2_prepare_20261127_160630_b91e0f32.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/6750899eb63621fe/b4_unified_u12a_20261127_160206_fbd6e4e0.py.txt",
+      "sha256": "6750899eb63621fe568c47ab7ab2b957cb6e101fdea4192ae722a8d299014044",
+      "original_sha256": "6750899eb63621fe568c47ab7ab2b957cb6e101fdea4192ae722a8d299014044",
+      "bytes": 8813,
+      "original_bytes": 8813,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u12a_20261127_160206_fbd6e4e0.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/6821625183b08265/b4_unified_u13c_20261127_161612_e54f1cf1.py.txt",
+      "sha256": "6821625183b08265533529b524a686537fef885876ebc86f9b8bf477c0c3a9f1",
+      "original_sha256": "6821625183b08265533529b524a686537fef885876ebc86f9b8bf477c0c3a9f1",
+      "bytes": 7726,
+      "original_bytes": 7726,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u13c_20261127_161612_e54f1cf1.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/6a92497902e3bcbc/u10_bug001_d1_20261127_142535_c3f8c19c.py.txt",
+      "sha256": "6a92497902e3bcbcfe75cdf20ae2262fb34c3f17fc9999d6e47fb0e18fc242b2",
+      "original_sha256": "6a92497902e3bcbcfe75cdf20ae2262fb34c3f17fc9999d6e47fb0e18fc242b2",
+      "bytes": 9727,
+      "original_bytes": 9727,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/u10_bug001_d1_20261127_142535_c3f8c19c.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/6e14ba543c083bce/BTWN_3G4H3F3_R3_________.ps1.txt",
+      "sha256": "ca3a314e4b43638da76d92a77653edba563893550230f0aa54b364521287badd",
+      "original_sha256": "6e14ba543c083bce4a3f339697bdc6b2366e73181af3787dc9f64d0a427e39b9",
+      "bytes": 6598,
+      "original_bytes": 6619,
+      "redactions": {
+        "PROJECT_PATH": 1,
+        "USER_PATH": 1
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F3_R3_已有证据只读复核.ps1"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/71cda7c7020de7d7/b4_unified_u13b_20261127_161330_f2e37168.py.txt",
+      "sha256": "71cda7c7020de7d729aaef9a554d398aa2c6531fbe494d707e5cf603e0664483",
+      "original_sha256": "71cda7c7020de7d729aaef9a554d398aa2c6531fbe494d707e5cf603e0664483",
+      "bytes": 8705,
+      "original_bytes": 8705,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u13b_20261127_161330_f2e37168.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/79443d3d3d12a794/BTWN_3G4H3F4B1___ASGI__Worker____.ps1.txt",
+      "sha256": "4cf4735a63dcb0f68026bc5f07af45bf8b29f059ba27d93522c1a420a056a03e",
+      "original_sha256": "79443d3d3d12a7945e1a0dba5dd3bd9a62aaea9f5fefd947d5a749e9ef24fa27",
+      "bytes": 17671,
+      "original_bytes": 17696,
+      "redactions": {
+        "PROJECT_PATH": 1,
+        "USER_PATH": 2
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4B1_真实ASGI独立Worker一键测试.ps1"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/7acedc7683aec639/u10_bug001_d3a_20261127_143259_1dd979cc.py.txt",
+      "sha256": "7acedc7683aec6392a7703ca042e24fe97e3cd9999901f0cfe032921ede939c2",
+      "original_sha256": "7acedc7683aec6392a7703ca042e24fe97e3cd9999901f0cfe032921ede939c2",
+      "bytes": 11325,
+      "original_bytes": 11325,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/u10_bug001_d3a_20261127_143259_1dd979cc.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/7b66a315ea57f38b/BTWN_3G4H3F4A_________.ps1.txt",
+      "sha256": "39f4d53b4a120b39bda6beedaedcdb4dbded84403391ee1c389e7f03cc6765c9",
+      "original_sha256": "7b66a315ea57f38b7bb985edde1687b25dc18393a332e75f1aea6d12ce8acd2c",
+      "bytes": 21276,
+      "original_bytes": 21301,
+      "redactions": {
+        "PROJECT_PATH": 1,
+        "USER_PATH": 2
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4A_隔离进程一键验证.ps1"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/7cadf3a77bf561d7/BTWN_3G4H3F4A_R2______.ps1.txt",
+      "sha256": "f529f931665af6177c206dde66385645a9c44c32d565611214afe5002ccb4d7b",
+      "original_sha256": "7cadf3a77bf561d78f101cb47558e4147196875e8e93919c5156b33b3a96c78b",
+      "bytes": 21247,
+      "original_bytes": 21272,
+      "redactions": {
+        "PROJECT_PATH": 1,
+        "USER_PATH": 2
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4A_R2_一行修正版.ps1"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/8628f666170aa867/b4_unified_u9b2a_r2_prepare_20261127_131809_dda8a90d.py.txt",
+      "sha256": "8628f666170aa867730c1e3097914d5abd534ab91b725ec8bbf359dd5fb8b425",
+      "original_sha256": "8628f666170aa867730c1e3097914d5abd534ab91b725ec8bbf359dd5fb8b425",
+      "bytes": 10186,
+      "original_bytes": 10186,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u9b2a_r2_prepare_20261127_131809_dda8a90d.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/86465d7d7ff609f2/b4_unified_u8_r1_20261127_121059_b596286b.py.txt",
+      "sha256": "86465d7d7ff609f2ed3cc0eb634f6115b7dd3f4c3c2ebe7a3252d722f270001e",
+      "original_sha256": "86465d7d7ff609f2ed3cc0eb634f6115b7dd3f4c3c2ebe7a3252d722f270001e",
+      "bytes": 12439,
+      "original_bytes": 12439,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u8_r1_20261127_121059_b596286b.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/87cdb79a8cbe9106/b4_unified_u12d_r2_20261127_160630_30ba34a5.py.txt",
+      "sha256": "87cdb79a8cbe91069ec2950ad19f063a836d713ebc8efc9a3f89a9379a934992",
+      "original_sha256": "87cdb79a8cbe91069ec2950ad19f063a836d713ebc8efc9a3f89a9379a934992",
+      "bytes": 19310,
+      "original_bytes": 19310,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u12d_r2_20261127_160630_30ba34a5.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/914683770b713763/b4_unified_u7a_r1_20261127_115246_821686f5.py.txt",
+      "sha256": "914683770b7137630bd1578d1a2df9d5f2d958672e3a4be03912f3b140601771",
+      "original_sha256": "914683770b7137630bd1578d1a2df9d5f2d958672e3a4be03912f3b140601771",
+      "bytes": 14278,
+      "original_bytes": 14278,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u7a_r1_20261127_115246_821686f5.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/a0070d7e089b4ec5/BTWN_3G4H3F4B2___MySQL_Bearer____.ps1.txt",
+      "sha256": "1adae3adf430e91ed3e83a95813b511e0e5c607fef8e41be3d916b018ca34a5a",
+      "original_sha256": "a0070d7e089b4ec53a3ae60f518d625455cbd38d3e9477d007111367a02d9a61",
+      "bytes": 27306,
+      "original_bytes": 27331,
+      "redactions": {
+        "PROJECT_PATH": 1,
+        "USER_PATH": 2
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4B2_真实MySQL与Bearer一键测试.ps1"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/b376cc95e8267904/b4_regression_r02_20261127_150334_1037ed18.py.txt",
+      "sha256": "b376cc95e826790407d5f3c4ef782cff8ad585f2fe429c53895af1ae9c603924",
+      "original_sha256": "b376cc95e826790407d5f3c4ef782cff8ad585f2fe429c53895af1ae9c603924",
+      "bytes": 11554,
+      "original_bytes": 11554,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_regression_r02_20261127_150334_1037ed18.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/bed751a12e403a83/b4_unified_u12d_20261127_160510_2efd3c23.py.txt",
+      "sha256": "bed751a12e403a83bae684b93c31638cf35ce773b2a1677ef6a7fd8d35fdcb3e",
+      "original_sha256": "bed751a12e403a83bae684b93c31638cf35ce773b2a1677ef6a7fd8d35fdcb3e",
+      "bytes": 13977,
+      "original_bytes": 13977,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u12d_20261127_160510_2efd3c23.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/cdd8e8031135b2a6/b4_unified_u11i_r4_prepare_20261127_154013_dd348941.py.txt",
+      "sha256": "cdd8e8031135b2a61ad65c0df7434fb09569c94cd3541c74099f8fc4eb833858",
+      "original_sha256": "cdd8e8031135b2a61ad65c0df7434fb09569c94cd3541c74099f8fc4eb833858",
+      "bytes": 5220,
+      "original_bytes": 5220,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u11i_r4_prepare_20261127_154013_dd348941.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/d07a2cd4cd9984fc/b4_unified_u12de_20261127_160844_fbf92803.py.txt",
+      "sha256": "d07a2cd4cd9984fc0d02cc193be0c13f16ae10ac6a87046e6bfe6f7b38dae3b3",
+      "original_sha256": "d07a2cd4cd9984fc0d02cc193be0c13f16ae10ac6a87046e6bfe6f7b38dae3b3",
+      "bytes": 20651,
+      "original_bytes": 20651,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u12de_20261127_160844_fbf92803.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/d1be0591b6e53008/b4_unified_u11i_r3_prepare_20261127_153902_4608a5c6.py.txt",
+      "sha256": "d1be0591b6e53008cdce9da7d3d4f65de55ccf5bcae5700c995fb1a96c78b288",
+      "original_sha256": "d1be0591b6e53008cdce9da7d3d4f65de55ccf5bcae5700c995fb1a96c78b288",
+      "bytes": 7761,
+      "original_bytes": 7761,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u11i_r3_prepare_20261127_153902_4608a5c6.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/db2d695d7f24c8b4/b4_unified_u11i_r2_fix_20261127_153708_7ce036ff.py.txt",
+      "sha256": "db2d695d7f24c8b4fd3186b1842218cc8d9c2a295a9315f52b59d12a2f99ddf2",
+      "original_sha256": "db2d695d7f24c8b4fd3186b1842218cc8d9c2a295a9315f52b59d12a2f99ddf2",
+      "bytes": 5234,
+      "original_bytes": 5234,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u11i_r2_fix_20261127_153708_7ce036ff.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/dee3ff147e81469f/BTWN_3G4H3E5B_V4_Noncooperative_MySQL.ps1.txt",
+      "sha256": "67e81c9885cbd5026faff9b83d03d9fd7f0e72b1f110e485252c2d4e1c9dd4fd",
+      "original_sha256": "dee3ff147e81469f9e3177cbaf505adc216f7c3228042ca8a494e577acafab77",
+      "bytes": 22523,
+      "original_bytes": 22548,
+      "redactions": {
+        "PROJECT_PATH": 1,
+        "USER_PATH": 2
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3E5B_V4_Noncooperative_MySQL.ps1"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/e2d789d8e6df827b/BTWN_3G4H3F4B3_R2___ASGI_______.ps1.txt",
+      "sha256": "c896293bb18f9d1c564c4d7ba616625510885f0db9556442a9d2950fd215228b",
+      "original_sha256": "e2d789d8e6df827b4b67d784beded7f6a0f8c797103cd29ebca55a010cc8fed4",
+      "bytes": 30909,
+      "original_bytes": 30934,
+      "redactions": {
+        "PROJECT_PATH": 1,
+        "USER_PATH": 2
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4B3_R2_多帧ASGI发送校验修正版.ps1"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/ec6feb157f243485/b4_unified_u6b_r1_20261127_111900_86dd5b20.py.txt",
+      "sha256": "ec6feb157f243485c59320e1511e946fb84eebdfa4351ac775f3860bb13da46f",
+      "original_sha256": "ec6feb157f243485c59320e1511e946fb84eebdfa4351ac775f3860bb13da46f",
+      "bytes": 10599,
+      "original_bytes": 10599,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u6b_r1_20261127_111900_86dd5b20.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/f140136719fa7553/BTWN_3G4H3F4A_R3_Windows_______.ps1.txt",
+      "sha256": "e7f653b6e75248757b175d3893b22d96249663e8c42122ebe6d86f19bb57a92e",
+      "original_sha256": "f140136719fa75537c796fd317bccf5723f4a456cd0ec44e208239ef558b311d",
+      "bytes": 24143,
+      "original_bytes": 24168,
+      "redactions": {
+        "PROJECT_PATH": 1,
+        "USER_PATH": 2
+      },
+      "mode": "REDACTED_INERT_REFERENCE",
+      "original_paths": [
+        "Testing/Scripts/Downloads_20261125_205834_613249/BTWN_3G4H3F4A_R3_Windows进程握手修正版.ps1"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/fc5ebf2b088e4c9d/BTWN_B5_1C_20261127_164758_69a09cc3.py.txt",
+      "sha256": "fc5ebf2b088e4c9dbaf9bcf1938ad0ae9eb65c56bc30ef5db16d2c36737acc78",
+      "original_sha256": "fc5ebf2b088e4c9dbaf9bcf1938ad0ae9eb65c56bc30ef5db16d2c36737acc78",
+      "bytes": 8232,
+      "original_bytes": 8232,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/BTWN_B5_1C_20261127_164758_69a09cc3.py",
+        "Development/Patches/Downloads_Archive/20261127_180330_8b09349e/BTWN_B5_1C_baseline.py"
+      ]
+    },
+    {
+      "archive_path": "archive/development/2026-11-27_batch03/references/ffb3d9e4881da6bb/b4_unified_u11i_r9_prepare_20261127_155322_6e1d821e.py.txt",
+      "sha256": "ffb3d9e4881da6bb1d9f5e6d319f141129a155a2c2698b3b906a0c504da67521",
+      "original_sha256": "ffb3d9e4881da6bb1d9f5e6d319f141129a155a2c2698b3b906a0c504da67521",
+      "bytes": 8392,
+      "original_bytes": 8392,
+      "redactions": {},
+      "mode": "EXACT_INERT_REFERENCE",
+      "original_paths": [
+        "Development/Patches/b4_unified_u11i_r9_prepare_20261127_155322_6e1d821e.py"
+      ]
+    }
+  ]
+}

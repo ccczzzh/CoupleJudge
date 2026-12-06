@@ -1,0 +1,109 @@
+{
+  "run_id": "20261204_094752_9e1b8e0a9207",
+  "reviewed_main": "f0fc485a090478a24e0e22a6f9ce8164d94daa3f",
+  "reviewed_pr28": "66b2997ed4b52d93f4bcce3c6a663b103063e6c5",
+  "registry": "1.71",
+  "ll": "3.48",
+  "standard": "1.9",
+  "source_sha256": "0cb753f384e30331807e769f0ab526f741bbc69139515bcda5d499e7fcc01539",
+  "python": "3.11.9",
+  "argv": [
+    "C:\\Users\\Cui\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "-I",
+    "-B",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_L3_P1F_R2_CHECKPOINT_TOOL\\CJ_P1F_R2_CHECKPOINT.py"
+  ],
+  "status": "BLOCKED",
+  "stage": "PRECHECK",
+  "git_steps": [
+    {
+      "step": "VERSION",
+      "args": [
+        "--version"
+      ],
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "ee99ac837d332edd02242ee96dc88815573f74ae0c625bb5cde4f0f4adeaee20",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "ROOT",
+      "args": [
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "3fb96abde12c35bc8d28701b3ccbd1878ab020c2d6ef7dc58101ac85c4121e63",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "BRANCH",
+      "args": [
+        "branch",
+        "--show-current"
+      ],
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "ORIGIN",
+      "args": [
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "ORIGIN_PUSH",
+      "args": [
+        "remote",
+        "get-url",
+        "--push",
+        "origin"
+      ],
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "HEAD",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "3efff96eff8ec6303a8b3528a1660d106b3e115518762d583370d2525c1f545e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "TRACKED_CLEAN",
+      "args": [
+        "status",
+        "--porcelain",
+        "-uno"
+      ],
+      "stdin_sha256": null,
+      "exit": 0,
+      "stdout_sha256": "eb55330c890884ff62478baaf2dc4c9aed440b089ef2d48a11efeb326b4a1869",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "runtime": "NOT_EXECUTED",
+  "historical_launchers": "NOT_EXECUTED",
+  "windows_joint_acceptance": "NOT_EXECUTED",
+  "database_recovery": "NOT_TESTED",
+  "release": "V1_NO_GO",
+  "local_only_risk": "E-drive copies are not independent physical-disk protection.",
+  "git_version": "git version 2.55.0.windows.4",
+  "local_head_before": "72a3594d7e228f843f643aa96d9134849f562cad",
+  "error": "TRACKED_DIRTY"
+}

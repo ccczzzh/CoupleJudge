@@ -1,0 +1,16 @@
+{
+  "PowerShell": {
+    "kind": "PowerShell",
+    "path": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "version": "7.6.10.500",
+    "size": 301384,
+    "sha256": "e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5"
+  },
+  "Git": {
+    "kind": "Git",
+    "path": "D:\\Program Files\\Git\\cmd\\git.exe",
+    "version": "2.55.0.4",
+    "size": 46920,
+    "sha256": "c470d205517c7a53ceca321df16a6e4549fcd52b576ab4d09536d36f26fda5a9"
+  }
+}

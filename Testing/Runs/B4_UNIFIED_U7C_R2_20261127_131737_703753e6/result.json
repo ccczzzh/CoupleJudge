@@ -1,0 +1,8 @@
+{
+  "mysql_synthetic_passed": true,
+  "container_removed": true,
+  "candidate_backend_unchanged": true,
+  "production_migration_applied": false,
+  "full_alembic_cli_tested": false,
+  "release_status": "V1_NO_GO"
+}

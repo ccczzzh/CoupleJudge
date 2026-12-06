@@ -1,0 +1,43 @@
+const assert=require('node:assert/strict');
+const path=require('node:path');const out=process.argv[2]||__dirname+'/out';
+const api=require(path.join(out,'api-client.js')), auth=require(path.join(out,'auth-session.js')), login=require(path.join(out,'wechat-login.js')), privacy=require(path.join(out,'relationship-privacy.js')).relationshipPrivacy;
+const A='00000000-0000-0000-0000-000000000001', B='00000000-0000-0000-0000-000000000002';
+const base='/api/v1', me=base+'/couples/me', pending=base+'/couples/unlink/requests/pending', decision=base+'/decisions', terminal=base+'/couples/unlink/safety-exit';
+const h=(id=A,version='0',status='active')=>({'X-CJ-Couple-Id':id,'x-cj-relationship-version':version,'X-CJ-Relationship-Status':status});
+const reply=(statusCode,data,header={})=>({statusCode,data,header});
+const row=(id,status='active')=>({couple_id:id,status});
+let current=A, state='active',version='0', calls=[], next=null, loginCalls=0;
+global.wire=async o=>{calls.push(o);const p=o.url.slice(o.url.indexOf(base));if(next&&next.path===p){const f=next.fn;next=null;return f(o)}if(p===me)return current&&state==='active'?reply(200,row(current),h(current,version,state)):reply(404,{detail:'Unavailable'});if(p===pending)return current?reply(200,null,h(current,version,state)):reply(404,{});if(p===decision)return reply(200,{decisions:[]},h(current,version,state));throw Error('unexpected route '+p)};
+global.login=async()=>{loginCalls++;return {code:'synthetic'}};
+const req=(p=decision,method='GET',data,options)=>api.authenticatedRequest(p,method,data,options);
+const defer=(p)=>{let resolve,entered;const waiting=new Promise(r=>entered=r),value=new Promise(r=>resolve=r);next={path:p,fn:o=>{entered(o);return value}};return {waiting,resolve}};
+const save=(token='tokenA')=>auth.saveAuthSession({access_token:token,user_id:'synthetic-user',expires_in:3600});
+(async()=>{
+ save();assert.equal((await req(me)).couple_id,A);assert.deepEqual(await req(),{decisions:[]});
+ assert.equal(calls.filter(x=>x.url.endsWith(me)).length,2);
+ console.log('PASS: CLIENT_API_REAL_MODULE_PROBE_AND_PRIVATE_HEADER');
+ let hold=defer(decision), p=req();await hold.waiting;current=null;await api.refreshRelationship();hold.resolve(reply(200,{private:'synthetic'},h(A)));await assert.rejects(p,/状态已变化/);assert.equal(privacy.ticket().relation,null);
+ await assert.rejects(req(me),e=>e.statusCode===404);
+ current=B;await api.refreshRelationship();assert.equal(privacy.ticket().relation.coupleId,B);
+ next={path:decision,fn:()=>reply(200,{private:'old'},h(A))};await assert.rejects(req(),/状态已变化/);assert.equal(privacy.ticket().relation,null);
+ console.log('PASS: CLIENT_API_UNLINK_REBIND_AND_MISMATCHED_RESPONSE_DISCARDED');
+ await api.refreshRelationship();hold=defer(decision);p=req();await hold.waiting;save('tokenB');hold.resolve(reply(401,{}));await assert.rejects(p,/状态已变化/);assert.equal(auth.getAuthSession().accessToken,'tokenB');assert.equal(loginCalls,0);
+ await api.refreshRelationship();next={path:decision,fn:()=>reply(401,{})};let before=calls.length;await assert.rejects(req(),e=>e.statusCode===401);assert.equal(calls.length-before,2);assert.equal(loginCalls,0);assert.equal(auth.getAuthSession(),null);
+ console.log('PASS: CLIENT_API_OLD_401_AND_NO_CROSS_SESSION_RETRY');
+ save('tokenC');current=B;state='paused';version='1';await api.refreshRelationship();assert.equal(privacy.ticket().relation.status,'paused');await assert.rejects(req(me),e=>e.statusCode===409);await assert.rejects(req(),e=>e.statusCode===409);assert.equal(await req(pending),null);
+ console.log('PASS: CLIENT_API_PAUSED_RELATION_PENDING_ONLY');
+ await assert.rejects(req(terminal,'POST',{confirm:true}),/幂等编号/);
+ const key='synthetic-key-1234567';hold=defer(terminal);p=req(terminal,'POST',{confirm:true},{idempotencyKey:key});const options=await hold.waiting;assert.equal(options.header['Idempotency-Key'],key);current=null;hold.resolve(reply(200,{status:'unlinked'},{'X-CJ-Relationship-Status':'unbound'}));assert.equal((await p).status,'unlinked');assert.equal(privacy.ticket().relation,null);
+ current=A;state='active';version='0';await api.refreshRelationship();hold=defer(terminal);p=req(terminal,'POST',{confirm:true},{idempotencyKey:key});await hold.waiting;current=B;await api.refreshRelationship();hold.resolve(reply(200,{status:'unlinked'},{'X-CJ-Relationship-Status':'unbound'}));await assert.rejects(p,/状态已变化/);assert.equal(privacy.ticket().relation.coupleId,B);
+ console.log('PASS: CLIENT_API_TERMINAL_RECEIPT_IDEMPOTENCY_AND_OLD_REPLAY_DENIED');
+ // Missing relationship headers fail closed, not an optional legacy fallback.
+ next={path:decision,fn:()=>reply(200,{private:'missing-header'})};await assert.rejects(req(),/relationship header/);assert.equal(privacy.ticket().relation,null);
+ current=null;await api.refreshRelationship();const invites=base+'/couples/invites';
+ next={path:invites,fn:()=>reply(201,{code:'SYNTHETIC'},{'X-CJ-Relationship-Status':'unbound'})};assert.equal((await req(invites,'POST',{})).code,'SYNTHETIC');
+ next={path:invites+'/accept',fn:()=>{current=B;return reply(200,row(B),h(B))}};assert.equal((await req(invites+'/accept','POST',{code:'SYNTHETIC'})).couple_id,B);
+ console.log('PASS: CLIENT_API_INVITE_ACCEPT_REPROBE_AND_MISSING_HEADER_DENIED');
+ hold=defer(decision);p=req();await hold.waiting;auth.clearAuthSession();hold.resolve(reply(200,{private:'old'},h(B)));await assert.rejects(p,/状态已变化/);await assert.rejects(req(),/先登录/);assert.equal(loginCalls,0);
+ // Explicit login can restore session, but an in-flight login invalidated by logout cannot save.
+ let lr;global.login=()=>new Promise(r=>lr=r);p=login.loginWithWechat();auth.clearAuthSession();lr({code:'synthetic'});await assert.rejects(p,/状态已变化/);assert.equal(auth.getAuthSession(),null);
+ console.log('PASS: CLIENT_API_LOGOUT_AND_DELAYED_LOGIN_INVALIDATION');
+})().catch(e=>{console.error(e);process.exitCode=1});

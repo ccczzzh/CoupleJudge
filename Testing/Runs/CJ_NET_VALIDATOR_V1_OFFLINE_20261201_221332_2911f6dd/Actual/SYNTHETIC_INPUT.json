@@ -1,0 +1,494 @@
+{
+  "registry": {
+    "records": {
+      "old": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "object": "bridge"
+      },
+      "new": {
+        "type": "NETWORK_ID",
+        "status": "OBSERVED_UNAPPROVED",
+        "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "object": "bridge"
+      },
+      "protected-0": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "0000000000000000000000000000000000000000000000000000000000000000",
+        "object": "protected-0"
+      },
+      "protected-1": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "1111111111111111111111111111111111111111111111111111111111111111",
+        "object": "protected-1"
+      },
+      "protected-2": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "2222222222222222222222222222222222222222222222222222222222222222",
+        "object": "protected-2"
+      },
+      "protected-3": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "3333333333333333333333333333333333333333333333333333333333333333",
+        "object": "protected-3"
+      },
+      "protected-4": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "4444444444444444444444444444444444444444444444444444444444444444",
+        "object": "protected-4"
+      },
+      "protected-5": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "5555555555555555555555555555555555555555555555555555555555555555",
+        "object": "protected-5"
+      },
+      "protected-6": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "6666666666666666666666666666666666666666666666666666666666666666",
+        "object": "protected-6"
+      },
+      "protected-7": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "7777777777777777777777777777777777777777777777777777777777777777",
+        "object": "protected-7"
+      },
+      "protected-8": {
+        "type": "NETWORK_ID",
+        "status": "REFERENCE_CURRENT_RECHECK_REQUIRED",
+        "value": "8888888888888888888888888888888888888888888888888888888888888888",
+        "object": "protected-8"
+      }
+    },
+    "network_baseline": {
+      "status": "BLOCKED_PENDING_HISTORICAL_CONFIG_REVIEW",
+      "active_keys": [
+        "old",
+        "protected-0",
+        "protected-1",
+        "protected-2",
+        "protected-3",
+        "protected-4",
+        "protected-5",
+        "protected-6",
+        "protected-7",
+        "protected-8"
+      ],
+      "precheck_20261201": {
+        "d1": {
+          "removed_key": "old",
+          "observed_added_key": "new",
+          "approved": false
+        }
+      }
+    }
+  },
+  "before": {
+    "ids": [
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "1111111111111111111111111111111111111111111111111111111111111111",
+      "2222222222222222222222222222222222222222222222222222222222222222",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "4444444444444444444444444444444444444444444444444444444444444444",
+      "5555555555555555555555555555555555555555555555555555555555555555",
+      "6666666666666666666666666666666666666666666666666666666666666666",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "8888888888888888888888888888888888888888888888888888888888888888",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    ],
+    "named": [
+      {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "name": "protected-0"
+      },
+      {
+        "id": "1111111111111111111111111111111111111111111111111111111111111111",
+        "name": "protected-1"
+      },
+      {
+        "id": "2222222222222222222222222222222222222222222222222222222222222222",
+        "name": "protected-2"
+      },
+      {
+        "id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "name": "protected-3"
+      },
+      {
+        "id": "4444444444444444444444444444444444444444444444444444444444444444",
+        "name": "protected-4"
+      },
+      {
+        "id": "5555555555555555555555555555555555555555555555555555555555555555",
+        "name": "protected-5"
+      },
+      {
+        "id": "6666666666666666666666666666666666666666666666666666666666666666",
+        "name": "protected-6"
+      },
+      {
+        "id": "7777777777777777777777777777777777777777777777777777777777777777",
+        "name": "protected-7"
+      },
+      {
+        "id": "8888888888888888888888888888888888888888888888888888888888888888",
+        "name": "protected-8"
+      },
+      {
+        "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "name": "bridge"
+      }
+    ],
+    "inspect": [
+      {
+        "Id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "Name": "protected-0",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "1111111111111111111111111111111111111111111111111111111111111111",
+        "Name": "protected-1",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "2222222222222222222222222222222222222222222222222222222222222222",
+        "Name": "protected-2",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "Name": "protected-3",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "4444444444444444444444444444444444444444444444444444444444444444",
+        "Name": "protected-4",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "5555555555555555555555555555555555555555555555555555555555555555",
+        "Name": "protected-5",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "6666666666666666666666666666666666666666666666666666666666666666",
+        "Name": "protected-6",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "7777777777777777777777777777777777777777777777777777777777777777",
+        "Name": "protected-7",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "8888888888888888888888888888888888888888888888888888888888888888",
+        "Name": "protected-8",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "Name": "bridge",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {
+          "com.docker.network.bridge.default_bridge": "true"
+        },
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      }
+    ]
+  },
+  "after": {
+    "ids": [
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "1111111111111111111111111111111111111111111111111111111111111111",
+      "2222222222222222222222222222222222222222222222222222222222222222",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "4444444444444444444444444444444444444444444444444444444444444444",
+      "5555555555555555555555555555555555555555555555555555555555555555",
+      "6666666666666666666666666666666666666666666666666666666666666666",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "8888888888888888888888888888888888888888888888888888888888888888",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    ],
+    "named": [
+      {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "name": "protected-0"
+      },
+      {
+        "id": "1111111111111111111111111111111111111111111111111111111111111111",
+        "name": "protected-1"
+      },
+      {
+        "id": "2222222222222222222222222222222222222222222222222222222222222222",
+        "name": "protected-2"
+      },
+      {
+        "id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "name": "protected-3"
+      },
+      {
+        "id": "4444444444444444444444444444444444444444444444444444444444444444",
+        "name": "protected-4"
+      },
+      {
+        "id": "5555555555555555555555555555555555555555555555555555555555555555",
+        "name": "protected-5"
+      },
+      {
+        "id": "6666666666666666666666666666666666666666666666666666666666666666",
+        "name": "protected-6"
+      },
+      {
+        "id": "7777777777777777777777777777777777777777777777777777777777777777",
+        "name": "protected-7"
+      },
+      {
+        "id": "8888888888888888888888888888888888888888888888888888888888888888",
+        "name": "protected-8"
+      },
+      {
+        "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "name": "bridge"
+      }
+    ],
+    "inspect": [
+      {
+        "Id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "Name": "protected-0",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "1111111111111111111111111111111111111111111111111111111111111111",
+        "Name": "protected-1",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "2222222222222222222222222222222222222222222222222222222222222222",
+        "Name": "protected-2",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "Name": "protected-3",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "4444444444444444444444444444444444444444444444444444444444444444",
+        "Name": "protected-4",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "5555555555555555555555555555555555555555555555555555555555555555",
+        "Name": "protected-5",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "6666666666666666666666666666666666666666666666666666666666666666",
+        "Name": "protected-6",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "7777777777777777777777777777777777777777777777777777777777777777",
+        "Name": "protected-7",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "8888888888888888888888888888888888888888888888888888888888888888",
+        "Name": "protected-8",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {},
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      },
+      {
+        "Id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "Name": "bridge",
+        "Created": "synthetic",
+        "Driver": "bridge",
+        "Scope": "local",
+        "Internal": false,
+        "Containers": {},
+        "Options": {
+          "com.docker.network.bridge.default_bridge": "true"
+        },
+        "IPAM": {
+          "Config": []
+        },
+        "Labels": {}
+      }
+    ]
+  }
+}

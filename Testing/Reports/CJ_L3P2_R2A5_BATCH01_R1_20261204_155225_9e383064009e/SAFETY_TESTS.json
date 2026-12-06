@@ -1,0 +1,42 @@
+[
+  {
+    "name": "ExactRelativePath",
+    "status": "PASS"
+  },
+  {
+    "name": "RejectTraversal",
+    "status": "PASS"
+  },
+  {
+    "name": "RejectAbsolute",
+    "status": "PASS"
+  },
+  {
+    "name": "RejectUNC",
+    "status": "PASS"
+  },
+  {
+    "name": "RejectADS",
+    "status": "PASS"
+  },
+  {
+    "name": "RejectFDrive",
+    "status": "PASS"
+  },
+  {
+    "name": "RejectDuplicateJsonKey",
+    "status": "PASS"
+  },
+  {
+    "name": "RejectMalformedJson",
+    "status": "PASS"
+  },
+  {
+    "name": "RedactCommandStrings",
+    "status": "PASS"
+  },
+  {
+    "name": "DoNotInferUnknownIdentity",
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,662 @@
+{
+    "TEST": "RECOVERY_R1_PREFLIGHT",
+    "STATUS": "PREFLIGHT_COMPLETE",
+    "SEARCH_SINCE": "2026-11-25",
+    "SCANNED_ROOTS": [
+        {
+            "label": "PROJECT",
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge"
+        },
+        {
+            "label": "DOWNLOADS",
+            "path": "C:\\Users\\Cui\\Downloads"
+        },
+        {
+            "label": "TEMP",
+            "path": "C:\\Users\\Cui\\AppData\\Local\\Temp"
+        },
+        {
+            "label": "F_BACKUPS",
+            "path": "F:\\CoupleJudge_Backups"
+        }
+    ],
+    "MISSING_ROOTS": [],
+    "SCAN_ERRORS": [
+        {
+            "path": "C:\\Users\\Cui\\AppData\\Local\\Temp\\LiveUpdateAPI",
+            "error_type": "PermissionError"
+        }
+    ],
+    "SKIPPED_REPARSE_POINTS": [
+        "C:\\Users\\Cui\\AppData\\Local\\Temp\\BTWN_D2BR2_WINDOWS_pzumig8z\\temp_junction_alias",
+        "C:\\Users\\Cui\\AppData\\Local\\Temp\\BTWN_D2BR3_WINDOWS_yxgljso3\\14_container"
+    ],
+    "ZIP_RESULTS": [
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Patches\\B4_3B1_Patch_20261125_211350_abd784cc\\CoupleJudge_B4_3B1_SQLite_R1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "9061b5ebb0b0ee90870e610fefaabf9530c08b0601532d10f6b173580cb9e410",
+            "bytes": 6666
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Patches\\B4_3B2_Patch_20261125_211837_66ed73f3\\CoupleJudge_B4_3B2_MySQL_R1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 8,
+            "sha256": "102f22c17592df58438ace05ddbf6d5abf8e31a5f9a280c77279a12dc6fc5b65",
+            "bytes": 16760
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Patches\\CoupleJudge_B4_3B1_SQLite_R1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "9061b5ebb0b0ee90870e610fefaabf9530c08b0601532d10f6b173580cb9e410",
+            "bytes": 6666
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Patches\\CoupleJudge_B4_3B2_MySQL_R1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 8,
+            "sha256": "102f22c17592df58438ace05ddbf6d5abf8e31a5f9a280c77279a12dc6fc5b65",
+            "bytes": 16760
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\B4_9B345_FRONTEND_REVIEW_20261125_223127.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 33,
+            "sha256": "ba740fb28da0c75feed62d0b968b397e36bc181a1aa91da4bb7591280966507e",
+            "bytes": 66622
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\B4_UNIFIED_U13C_20261127_161612_3e1ecd35\\B4_U13C_SOURCE_REVIEW.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 17,
+            "sha256": "3e7ddf5978796d0d4867cbdae1e0e20662f9d840f8eabacfeff2dcc4b1a78f02",
+            "bytes": 87824
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\Downloads_20261125_205834_613249\\BTWN_V5_3F2_Sources_3ea4f0058f9e.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 12,
+            "sha256": "7c398cf2b66edbe3955d35d8c9fa32aa90a2a6373d52c41630553c39cb37b9b2",
+            "bytes": 17965
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\Downloads_20261125_205834_613249\\BTWN_V5_Source_Review.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 4,
+            "sha256": "49abffb6d2a90a7fe399f36bdfe861336392b21b17b8fb60c59a01f112670693",
+            "bytes": 6825
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\Downloads_Archive\\20261127_180330_8b09349e\\CoupleJudge_B4_3B2_MySQL_R1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 8,
+            "sha256": "102f22c17592df58438ace05ddbf6d5abf8e31a5f9a280c77279a12dc6fc5b65",
+            "bytes": 16760
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\Recovered_20261125_205649_da33ba\\Desktop\\CoupleJudge_B4_Full_Source_Review_20261125_205338.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 145,
+            "sha256": "17af7536466ed3150f98b166d5cfe9343760ef43c6c7706ea9379602f6832d47",
+            "bytes": 208236
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\Recovered_20261125_205649_da33ba\\Desktop\\CoupleJudge_B4_Full_Source_Review_20261125_205338_d5e15744.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 145,
+            "sha256": "4f7eece37ecc28b7b189a59882f982d2c91ee570f42cf310b0277af043fe79af",
+            "bytes": 208236
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Review\\Recovered_20261125_205649_da33ba\\Desktop\\CoupleJudge_B4_Review_20261125_205055.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 17,
+            "sha256": "fabe596c9c3e1ce67cd43b49a77438c437100d33ae84566f4cb4fc2ba7bc2533",
+            "bytes": 22256
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B4_UNIFIED_U13_FINAL_20261127_162400_c2a4cb5d\\reusable\\categories\\database\\candidate\\CoupleJudge\\B4_20261125\\historical_packages\\CoupleJudge_B4_3B1_SQLite_R1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "9061b5ebb0b0ee90870e610fefaabf9530c08b0601532d10f6b173580cb9e410",
+            "bytes": 6666
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B4_UNIFIED_U13_FINAL_20261127_162400_c2a4cb5d\\reusable\\categories\\database\\candidate\\CoupleJudge\\B4_20261125\\historical_packages\\CoupleJudge_B4_3B2_MySQL_R1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 8,
+            "sha256": "102f22c17592df58438ace05ddbf6d5abf8e31a5f9a280c77279a12dc6fc5b65",
+            "bytes": 16760
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B4_UNIFIED_U13_FINAL_20261127_162400_c2a4cb5d\\reusable\\sources\\CoupleJudge\\stage\\historical_packages\\CoupleJudge_B4_3B1_SQLite_R1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "9061b5ebb0b0ee90870e610fefaabf9530c08b0601532d10f6b173580cb9e410",
+            "bytes": 6666
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B4_UNIFIED_U13_FINAL_20261127_162400_c2a4cb5d\\reusable\\sources\\CoupleJudge\\stage\\historical_packages\\CoupleJudge_B4_3B2_MySQL_R1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 8,
+            "sha256": "102f22c17592df58438ace05ddbf6d5abf8e31a5f9a280c77279a12dc6fc5b65",
+            "bytes": 16760
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B4_UNIFIED_U13_FINAL_R2_20261127_162825_03dd096f\\reusable\\categories\\database\\candidate\\CoupleJudge\\B4_20261125\\historical_packages\\CoupleJudge_B4_3B1_SQLite_R1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "9061b5ebb0b0ee90870e610fefaabf9530c08b0601532d10f6b173580cb9e410",
+            "bytes": 6666
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B4_UNIFIED_U13_FINAL_R2_20261127_162825_03dd096f\\reusable\\categories\\database\\candidate\\CoupleJudge\\B4_20261125\\historical_packages\\CoupleJudge_B4_3B2_MySQL_R1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 8,
+            "sha256": "102f22c17592df58438ace05ddbf6d5abf8e31a5f9a280c77279a12dc6fc5b65",
+            "bytes": 16760
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B4_UNIFIED_U13_FINAL_R2_20261127_162825_03dd096f\\reusable\\sources\\CoupleJudge\\stage\\historical_packages\\CoupleJudge_B4_3B1_SQLite_R1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "9061b5ebb0b0ee90870e610fefaabf9530c08b0601532d10f6b173580cb9e410",
+            "bytes": 6666
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\B4_UNIFIED_U13_FINAL_R2_20261127_162825_03dd096f\\reusable\\sources\\CoupleJudge\\stage\\historical_packages\\CoupleJudge_B4_3B2_MySQL_R1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 8,
+            "sha256": "102f22c17592df58438ace05ddbf6d5abf8e31a5f9a280c77279a12dc6fc5b65",
+            "bytes": 16760
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\Recovered_20261125_205649_da33ba\\Temp\\CoupleJudge_P8F6I_Stage_567cb68e7134\\source\\ss\\CoupleJudge_backup.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 20,
+            "sha256": "9a04dd3d3fe09b0e4f71748abbe8a66b38d53d0b644c1ae288f36893a2d0fb69",
+            "bytes": 3255195
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\Recovered_20261125_205649_da33ba\\Temp\\CoupleJudge_P8F6I_Stage_567cb68e7134\\source\\ss\\CoupleJudge_failed_tests_review.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "40e2b1ae78b7607fd8c138b9d172279a669ac74e85a7ab46dfb540ce83a4599d",
+            "bytes": 9382
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\Recovered_20261125_205649_da33ba\\Temp\\CoupleJudge_P8F6I_Stage_567cb68e7134\\source\\ss\\CoupleJudge_safety_fix_v1_1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "8c134f618ac977535e47ea3e556f0dbbd8f81bbd1ff8649e95015e6762f2b43e",
+            "bytes": 9199
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\Recovered_20261125_205649_da33ba\\Temp\\CoupleJudge_P8F6I_Stage_567cb68e7134\\source\\ss\\CoupleJudge_test_updates_for_keyword_random.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 4,
+            "sha256": "9902ae9754f87f132721eee414ff7cb6438d71bb2826ff778a75fb0eb8e6e4f0",
+            "bytes": 11046
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\Recovered_20261125_205649_da33ba\\Temp\\CoupleJudge_P8F6I_Stage_e9e72d2760a9\\source\\ss\\CoupleJudge_backup.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 20,
+            "sha256": "9a04dd3d3fe09b0e4f71748abbe8a66b38d53d0b644c1ae288f36893a2d0fb69",
+            "bytes": 3255195
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\Recovered_20261125_205649_da33ba\\Temp\\CoupleJudge_P8F6I_Stage_e9e72d2760a9\\source\\ss\\CoupleJudge_failed_tests_review.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "40e2b1ae78b7607fd8c138b9d172279a669ac74e85a7ab46dfb540ce83a4599d",
+            "bytes": 9382
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\Recovered_20261125_205649_da33ba\\Temp\\CoupleJudge_P8F6I_Stage_e9e72d2760a9\\source\\ss\\CoupleJudge_safety_fix_v1_1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "8c134f618ac977535e47ea3e556f0dbbd8f81bbd1ff8649e95015e6762f2b43e",
+            "bytes": 9199
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\Recovered_20261125_205649_da33ba\\Temp\\CoupleJudge_P8F6I_Stage_e9e72d2760a9\\source\\ss\\CoupleJudge_test_updates_for_keyword_random.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 4,
+            "sha256": "9902ae9754f87f132721eee414ff7cb6438d71bb2826ff778a75fb0eb8e6e4f0",
+            "bytes": 11046
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\ss\\CoupleJudge_backup.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 20,
+            "sha256": "9a04dd3d3fe09b0e4f71748abbe8a66b38d53d0b644c1ae288f36893a2d0fb69",
+            "bytes": 3255195
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\ss\\CoupleJudge_failed_tests_review.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "40e2b1ae78b7607fd8c138b9d172279a669ac74e85a7ab46dfb540ce83a4599d",
+            "bytes": 9382
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\ss\\CoupleJudge_safety_fix_v1_1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "8c134f618ac977535e47ea3e556f0dbbd8f81bbd1ff8649e95015e6762f2b43e",
+            "bytes": 9199
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\ss\\CoupleJudge_test_updates_for_keyword_random.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 4,
+            "sha256": "9902ae9754f87f132721eee414ff7cb6438d71bb2826ff778a75fb0eb8e6e4f0",
+            "bytes": 11046
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\Recovered_20261125_205649_da33ba\\Temp\\CoupleJudge_M5L_Test_67273ddca0da\\source\\ss\\CoupleJudge_backup.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 20,
+            "sha256": "9a04dd3d3fe09b0e4f71748abbe8a66b38d53d0b644c1ae288f36893a2d0fb69",
+            "bytes": 3255195
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\Recovered_20261125_205649_da33ba\\Temp\\CoupleJudge_M5L_Test_67273ddca0da\\source\\ss\\CoupleJudge_failed_tests_review.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "40e2b1ae78b7607fd8c138b9d172279a669ac74e85a7ab46dfb540ce83a4599d",
+            "bytes": 9382
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\Recovered_20261125_205649_da33ba\\Temp\\CoupleJudge_M5L_Test_67273ddca0da\\source\\ss\\CoupleJudge_safety_fix_v1_1.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 3,
+            "sha256": "8c134f618ac977535e47ea3e556f0dbbd8f81bbd1ff8649e95015e6762f2b43e",
+            "bytes": 9199
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\Recovered_20261125_205649_da33ba\\Temp\\CoupleJudge_M5L_Test_67273ddca0da\\source\\ss\\CoupleJudge_test_updates_for_keyword_random.zip",
+            "database_members": [],
+            "schema_members": [],
+            "nested_archives": [],
+            "status": "NO_DIRECT_DATABASE_MEMBER",
+            "total_entries": 4,
+            "sha256": "9902ae9754f87f132721eee414ff7cb6438d71bb2826ff778a75fb0eb8e6e4f0",
+            "bytes": 11046
+        }
+    ],
+    "DIRECT_DB_CANDIDATES": [
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\backend\\instance\\couplejudge_dev.sqlite3",
+            "bytes": 167936,
+            "modified": "2026-11-26T21:49:58",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "acdcfbdf007334d312b6166a85d1a76d356a12958eb67748da3825f7382a70d1"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\backend\\instance\\backups\\couplejudge_dev_before_alembic_20261014_184211_403922.sqlite3",
+            "bytes": 77824,
+            "modified": "2026-10-14T19:42:11",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "2475214edf00a3fdf851a91ff45134045379b6641949425967380d4b2fb16dc7"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\backend\\instance\\backups\\couplejudge_dev_before_step12_20261014_191632_364182.sqlite3",
+            "bytes": 86016,
+            "modified": "2026-10-14T20:16:32",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "94af29290fc98999c22e16f0a7867653bba18c5bc967850908e4af23036e7ead"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\backend\\instance\\backups\\couplejudge_dev_before_step13_20261014_194319_006396.sqlite3",
+            "bytes": 94208,
+            "modified": "2026-10-14T20:43:19",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "4256a820383271ee3f5e954855850aaf25cc7f9ac582581935497bc2e87a7be6"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\backend\\instance\\backups\\couplejudge_dev_before_step14_20261014_195805_422988.sqlite3",
+            "bytes": 94208,
+            "modified": "2026-10-14T20:58:05",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "198e4ebc75c2f63e33e0e4e69a37a3844da6547556036e67745bdfdaf1016e3a"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\backend\\instance\\backups\\couplejudge_dev_before_step15_20261014_201021_361101.sqlite3",
+            "bytes": 114688,
+            "modified": "2026-10-14T21:10:21",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "d001d730ebd48dcc7d6a3d3b4b4832306c77ef99abcf3b50c4d95522995a15eb"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\backend\\instance\\backups\\couplejudge_dev_before_step18_20261014_204301_555655.sqlite3",
+            "bytes": 126976,
+            "modified": "2026-10-14T21:43:01",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "04f8aac3eefed987775085a0e52552c156595f7d348e6340388d19e2ecc0ea34"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\backend\\instance\\backups\\couplejudge_dev_before_step22_8_20261014_225808_507624.sqlite3",
+            "bytes": 131072,
+            "modified": "2026-10-14T23:58:08",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "85eebf609bdfb0bdce7c4eb0e60b0c696fb0e881dea943a14ab6586008259c90"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\backend\\instance\\backups\\couplejudge_dev_before_step22_9_7_20261015_164013_872170.sqlite3",
+            "bytes": 131072,
+            "modified": "2026-10-15T17:40:13",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "621859ca3b216a73ca12a8ec40f3bf6e926fb850a71e95f7441ccf40a102afbf"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_3C2A_BACKUP_RESTORE_R1_20261125_212743_700e9ef5\\mysql_0008_backup.sql",
+            "bytes": 24797,
+            "modified": "2026-11-25T21:27:52",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "b4e76dc326ed9a5694d98b9d47eb6e14c666f7ecc1178a220bbfcbb73999d509"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_3C2A_BACKUP_RESTORE_R1_20261125_212743_700e9ef5\\sqlite_0008_backup.sqlite3",
+            "bytes": 147456,
+            "modified": "2026-11-25T21:27:44",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "fdd390c107fa64620ec68b00f996ed8484fbf18d82ad7ad91bb2cb03e3c30cf4"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_3C2A_BACKUP_RESTORE_R2_20261125_212929_2ff3ffa1\\mysql_0008_backup.sql",
+            "bytes": 24797,
+            "modified": "2026-11-25T21:29:38",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "b4e76dc326ed9a5694d98b9d47eb6e14c666f7ecc1178a220bbfcbb73999d509"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_3C2A_BACKUP_RESTORE_R2_20261125_212929_2ff3ffa1\\sqlite_0008_backup.sqlite3",
+            "bytes": 147456,
+            "modified": "2026-11-25T21:29:30",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "4f3a42dc0f36f49240430fab221f455e5882d08d7597adaa5d0b4aa94354c473"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_3C2A_BACKUP_RESTORE_R3_20261125_213154_71cb28de\\mysql_0008_backup.sql",
+            "bytes": 24797,
+            "modified": "2026-11-25T21:32:04",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "b4e76dc326ed9a5694d98b9d47eb6e14c666f7ecc1178a220bbfcbb73999d509"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_3C2A_BACKUP_RESTORE_R3_20261125_213154_71cb28de\\sqlite_0008_backup.sqlite3",
+            "bytes": 147456,
+            "modified": "2026-11-25T21:31:55",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "e75fa1541cf14b79a4438ef7c5c9a8a0641e6989baf75bedf51c423e4c24c80e"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_3C2B_CLI_R1_20261125_213717_bb32f156\\cli_synthetic.sqlite3",
+            "bytes": 212992,
+            "modified": "2026-11-25T21:37:23",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "d8efd29f55b010a26facc4333ea869a2177042c31e60f66384f133b10c93cadc"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_4A_F02_R1_20261125_214059_ea106452\\f02_synthetic.sqlite3",
+            "bytes": 204800,
+            "modified": "2026-11-25T21:41:00",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "75eeee652a4994fbca137c2eb1b63d3218518b09aa57cac7fc9ee6d9d88ee590"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_4B1_WRITE_R1_20261125_214448_9e73ab2a\\write_synthetic.sqlite3",
+            "bytes": 204800,
+            "modified": "2026-11-25T21:44:50",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "24a1d23a0df5d1ca9ec1ade6fd51a0ee9cdc4f12b38b1cca9694772af3552a1d"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_4B2A_HTTP_R1_20261125_214711_ddafd2b4\\write_synthetic.sqlite3",
+            "bytes": 204800,
+            "modified": "2026-11-25T21:47:12",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "5b84838692a979d4385d0ac4dd7bfe1a7f8ab7a15148a12f585d417e06089c4f"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_4B2B_TERMINAL_R1_20261125_214942_4064e3d0\\write_synthetic.sqlite3",
+            "bytes": 204800,
+            "modified": "2026-11-25T21:49:44",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "0c7af35ab637e4fd9c5709618ca04a3cbba4cd3e6f7cf9315374d1ca3383fe7a"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_5A_SAFE_SEND_R1_20261125_215329_2de4f0b5\\send_synthetic.sqlite3",
+            "bytes": 204800,
+            "modified": "2026-11-25T21:53:31",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "4117cbe504cf7c50fea46622f659d1f4b9b5cab431b6a0d2b0bb8cbfea02678a"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_5B_MAIN_R1_20261125_215643_12766559\\send_synthetic.sqlite3",
+            "bytes": 204800,
+            "modified": "2026-11-25T21:56:44",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "7968b0a43aa7d10050d8d96c405bf2e07838430ef597d4ec8f52f3bd3ac2ddda"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_6A_PRIVATE_GET_R1_20261125_220017_26b44551\\send_synthetic.sqlite3",
+            "bytes": 204800,
+            "modified": "2026-11-25T22:00:18",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "85dc900da252fe0d7a2e70814fcdc1fdb33c7f507e58ef1ed0f585413d3a674e"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_6B1_PENDING_R1_20261125_220255_f2712e98\\send_synthetic.sqlite3",
+            "bytes": 204800,
+            "modified": "2026-11-25T22:02:56",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "7825751314f7da173ef63cbeec6492b784fe21306a630b5da4c7517c824b2031"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_6B2_WRITE_SEND_R1_20261125_220628_7d7b7330\\send_synthetic.sqlite3",
+            "bytes": 204800,
+            "modified": "2026-11-25T22:06:30",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "6570f28172884911a891adb1ee649033f9dec538588e5bf33457fd87ed3378e8"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_6C1_ACCOUNT_INVITE_R1_20261125_220918_f6cf59fd\\send_synthetic.sqlite3",
+            "bytes": 204800,
+            "modified": "2026-11-25T22:09:19",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "9d581a13c41e1e1147645e27410d7972bb6ca8547e7880fa0b737a6e69627191"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_6C2_UNLINK_R1_20261125_221211_61dea108\\send_synthetic.sqlite3",
+            "bytes": 204800,
+            "modified": "2026-11-25T22:12:13",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "e56f0cbdcb7c4b432c6c9d9463ce6a8dce03515b112261a3a52816234d3ad428"
+        },
+        {
+            "path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_7_REGRESSION_R1_20261125_221536_097243d2\\send_synthetic.sqlite3",
+            "bytes": 204800,
+            "modified": "2026-11-25T22:15:38",
+            "location": "PROJECT",
+            "classification": "DATABASE_FILE_CANDIDATE",
+            "sha256": "0bff309c0029fbfdb4ed76953de8e6d19efe67f3623458ae2e7652672b2c46e5"
+        }
+    ],
+    "OTHER_ARCHIVES_PENDING": [
+        {
+            "path": "F:\\CoupleJudge_Backups\\Recovery_Verification\\Encryption_R2_20261128_153343_a3218ca2\\test_backup.7z",
+            "bytes": 288,
+            "modified": "2026-11-28T15:33:43",
+            "location": "F_BACKUPS"
+        },
+        {
+            "path": "F:\\CoupleJudge_Backups\\Recovery_Verification\\Encryption_Test_20261128_153207_9dacd5ea\\test_backup.7z",
+            "bytes": 288,
+            "modified": "2026-11-28T15:32:08",
+            "location": "F_BACKUPS"
+        }
+    ],
+    "KNOWN_VERIFIED_ARCHIVES_SKIPPED": [
+        "F:\\CoupleJudge_Backups\\Daily\\FULL_SNAPSHOT_R3_20261128_154327_67d7922b",
+        "F:\\CoupleJudge_Backups\\Daily\\RECOVERY_INCREMENTAL_20261128_200618_f56b60a6"
+    ],
+    "DIRECTORIES_SCANNED": 13606,
+    "FILES_SCANNED": 54343,
+    "ZIP_CANDIDATES": 36,
+    "ZIP_DATABASE_CANDIDATES": 0,
+    "ZIP_INSPECTION_FAILURES": 0,
+    "NESTED_ARCHIVES_FOUND": 0,
+    "DIRECT_DB_CANDIDATE_COUNT": 28,
+    "OTHER_ARCHIVE_COUNT": 2,
+    "SCAN_ERROR_COUNT": 1,
+    "VALIDATED_B5_DATABASE_BACKUPS": 0,
+    "DATABASE_RECOVERY": "NOT_PERFORMED",
+    "BACKUP_COMPATIBILITY": "NOT_VALIDATED",
+    "ELAPSED_SECONDS": 6.49,
+    "ARCHIVES_EXTRACTED": "NO",
+    "DATABASE_CONTENT_READ": "NO",
+    "DATABASE_IMPORT": "NO",
+    "DB_WRITES": "NO",
+    "DOCKER_CHANGES": "NO",
+    "ORIGINAL_FILES_DELETED": "NO",
+    "RECOVERED_SCRIPTS_EXECUTED": "NO",
+    "GITHUB_UPLOAD": "NO",
+    "RELEASE_GATE": "V1_NO_GO"
+}

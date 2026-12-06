@@ -1,0 +1,26 @@
+===== B4 UNIFIED U11I R7 FINAL REPORT =====
+BASELINE: {"relationships": 3, "statuses": {"active": 1, "unlinked": 2}, "decisions": 4, "bank_records": 1, "memberships": 2, "marker_count": 0, "marker_invitation_statuses": []}
+HISTORICAL_CASE_METADATA: [{"status": "recommended", "invitation": "accepted", "recommendation_saved": true, "rule_version": "rules-v2.1-random", "constraint_count": 2, "positive_reminder": false, "conflict_reminder": true, "final_choice": null, "confirmed_count": 0, "bank_count": 0}, {"status": "completed", "invitation": "accepted", "recommendation_saved": true, "rule_version": "keyword-random-v0.1", "constraint_count": 0, "positive_reminder": false, "conflict_reminder": false, "final_choice": "option_b", "confirmed_count": 2, "bank_count": 1}, {"status": "recommended", "invitation": "accepted", "recommendation_saved": true, "rule_version": "rules-v2.1-random", "constraint_count": 2, "positive_reminder": false, "conflict_reminder": true, "final_choice": null, "confirmed_count": 0, "bank_count": 0}, {"status": "completed", "invitation": "accepted", "recommendation_saved": true, "rule_version": "keyword-random-v0.1", "constraint_count": 0, "positive_reminder": false, "conflict_reminder": false, "final_choice": "option_b", "confirmed_count": 1, "bank_count": 0}]
+AFTER_REBIND: {"relationships": 3, "statuses": {"active": 1, "unlinked": 2}, "decisions": 4, "bank_records": 1, "memberships": 2, "marker_count": 0, "marker_invitation_statuses": []}
+REUSED_EXISTING_BINDING: true
+NEW_RELATION_ISOLATED: true
+AFTER_CREATE: {"relationships": 3, "statuses": {"active": 1, "unlinked": 2}, "decisions": 5, "bank_records": 1, "memberships": 2, "marker_count": 1, "marker_invitation_statuses": ["pending"]}
+INVITATION_PERSISTED: true
+AFTER_ACCEPT: {"relationships": 3, "statuses": {"active": 1, "unlinked": 2}, "decisions": 5, "bank_records": 1, "memberships": 2, "marker_count": 1, "marker_invitation_statuses": ["accepted"]}
+ACCEPTANCE_PERSISTED: true
+AFTER_RECOMMENDATION: {"relationships": 3, "statuses": {"active": 1, "unlinked": 2}, "decisions": 5, "bank_records": 1, "memberships": 2, "marker_count": 1, "marker_invitation_statuses": ["accepted"]}
+NEW_RECOMMENDATION_METADATA: {"status": "created", "invitation": "accepted", "recommendation_saved": false, "rule_version": null, "constraint_count": 2, "positive_reminder": false, "conflict_reminder": false, "final_choice": null, "confirmed_count": 0, "bank_count": 0}
+ERROR_TYPE: "RuntimeError"
+ERROR: "Positive recommendation persistence mismatch"
+SCRIPT_DATABASE_WRITES: "NO"
+USER_UI_ACTIONS: "MANUAL_TEST_OPERATIONS_ONLY"
+BUSINESS_SOURCE_MODIFIED: "NO"
+CONTAINERS_MODIFIED: "NO"
+GIT_COMMIT_OR_PUSH: "NO"
+RAW_IDS_OR_TOKENS_EXPORTED: "NO"
+STATUS: "FAIL"
+RELEASE_GATE: "V1_NO_GO"
+ELAPSED_SECONDS: 216.84
+EVIDENCE_PATH: "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_UNIFIED_U11I_R7_20261127_154602_0e7a7964"
+EXIT_CODE: 1
+===== END FINAL REPORT =====

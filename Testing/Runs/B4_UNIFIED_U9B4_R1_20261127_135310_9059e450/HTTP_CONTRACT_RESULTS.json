@@ -1,0 +1,794 @@
+[
+  {
+    "scope": "LOCAL",
+    "method": "GET",
+    "path": "/api/v1/couples/me",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "GET",
+    "path": "/api/v1/decisions",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "GET",
+    "path": "/api/v1/decisions/invitations/pending",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "GET",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "GET",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/constraints",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "GET",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/outcome",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "GET",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/outcome/reviews",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "GET",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/recommendation",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "GET",
+    "path": "/api/v1/couples/00000000-0000-0000-0000-000000000064/love-bank",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "GET",
+    "path": "/api/v1/couples/00000000-0000-0000-0000-000000000064/love-bank/insights",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "GET",
+    "path": "/api/v1/couples/00000000-0000-0000-0000-000000000064/love-bank/history",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "GET",
+    "path": "/api/v1/couples/unlink/requests/pending",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/decisions",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "PATCH",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/proposal",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "PATCH",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/constraints",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/invitation/respond",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/recommendation",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/outcome",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/outcome/confirmation",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/outcome/feedback",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/outcome/revision",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/auth/wechat/login",
+    "expected_status": 422,
+    "actual_status": 422,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/couples/invites",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/couples/invites/accept",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/couples/invites/revoke",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/couples/unlink/requests",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/couples/unlink/requests/00000000-0000-0000-0000-000000000064/respond",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/couples/unlink/requests/00000000-0000-0000-0000-000000000064/cancel",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL",
+    "method": "POST",
+    "path": "/api/v1/couples/unlink/safety-exit",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/auth/wechat/login",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/auth/logout",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL_DENIAL",
+    "method": "DELETE",
+    "path": "/api/v1/couples/me",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/couples/unknown",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/couples/00000000-0000-0000-0000-000000000064/unknown",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL_DENIAL",
+    "method": "DELETE",
+    "path": "/api/v1/decisions",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/unknown",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL_DENIAL",
+    "method": "DELETE",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/couples/me/unknown",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "LOCAL_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/decisions/unknown/extra",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/auth/wechat/login",
+    "expected_status": 422,
+    "actual_status": 422,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "GET",
+    "path": "/api/v1/couples/me",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "GET",
+    "path": "/api/v1/couples/00000000-0000-0000-0000-000000000064/love-bank",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "GET",
+    "path": "/api/v1/couples/00000000-0000-0000-0000-000000000064/love-bank/insights",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "GET",
+    "path": "/api/v1/couples/00000000-0000-0000-0000-000000000064/love-bank/history",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "GET",
+    "path": "/api/v1/couples/unlink/requests/pending",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/couples/invites",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/couples/invites/accept",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/couples/invites/revoke",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/couples/unlink/requests",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/couples/unlink/requests/00000000-0000-0000-0000-000000000064/respond",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/couples/unlink/requests/00000000-0000-0000-0000-000000000064/cancel",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/couples/unlink/safety-exit",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "GET",
+    "path": "/api/v1/decisions",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "GET",
+    "path": "/api/v1/decisions/invitations/pending",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "GET",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "GET",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/constraints",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "GET",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/outcome",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "GET",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/outcome/reviews",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "GET",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/recommendation",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/decisions",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "PATCH",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/proposal",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "PATCH",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/constraints",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/invitation/respond",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/recommendation",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/outcome",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/outcome/confirmation",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/outcome/feedback",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS",
+    "method": "POST",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/outcome/revision",
+    "expected_status": 401,
+    "actual_status": 401,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_MOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/auth/wechat/login",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_MOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/auth/logout",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_MOUNTED_DENIAL",
+    "method": "DELETE",
+    "path": "/api/v1/couples/me",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_MOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/couples/unknown",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_MOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/couples/00000000-0000-0000-0000-000000000064/unknown",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_MOUNTED_DENIAL",
+    "method": "DELETE",
+    "path": "/api/v1/decisions",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_MOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064/unknown",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_MOUNTED_DENIAL",
+    "method": "DELETE",
+    "path": "/api/v1/decisions/00000000-0000-0000-0000-000000000064",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_MOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/couples/me/unknown",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_MOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/decisions/unknown/extra",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": true,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_UNMOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": null,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_UNMOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/docs",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": null,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_UNMOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/openapi.json",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": null,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_UNMOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/redoc",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": null,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_UNMOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/unknown",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": null,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_UNMOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/auth/unknown",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": null,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_UNMOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/users",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": null,
+    "passed": true
+  },
+  {
+    "scope": "HTTPS_UNMOUNTED_DENIAL",
+    "method": "GET",
+    "path": "/api/v1/admin",
+    "expected_status": 404,
+    "actual_status": 404,
+    "cache_policy": null,
+    "passed": true
+  }
+]

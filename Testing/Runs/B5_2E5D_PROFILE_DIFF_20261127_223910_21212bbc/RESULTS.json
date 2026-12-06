@@ -1,0 +1,69 @@
+{
+  "STATUS": "PASS",
+  "SCOPE": "LOCAL_PROFILE_DIFF_CAPTURE_ONLY",
+  "SELF_TEST": "5/5 PASS",
+  "AUDIT_HASH": "PASS",
+  "CANDIDATE_PROFILE_SHA256": "59e9e22c7c3b14e46794fcd894c01ef59a36e180f84db39c88d26a614ebfdf87",
+  "REFERENCE_GIT_BLOB": "5b87d319872961b0b86c3ee093df16cb71349db2",
+  "CLASSIFICATION": "SUBSTANTIVE_OR_FORMATTING_REVIEW_REQUIRED",
+  "DIFF_SUMMARY": {
+    "normalized_text_equal": false,
+    "trailing_whitespace_only": false,
+    "change_groups": [
+      {
+        "change": "insert",
+        "main_lines": [],
+        "candidate_lines": [
+          156,
+          157
+        ],
+        "guard_related": false,
+        "auth_related": true,
+        "network_related": false,
+        "storage_related": false
+      },
+      {
+        "change": "replace",
+        "main_lines": [
+          166,
+          166
+        ],
+        "candidate_lines": [
+          168,
+          168
+        ],
+        "guard_related": false,
+        "auth_related": true,
+        "network_related": false,
+        "storage_related": false
+      },
+      {
+        "change": "replace",
+        "main_lines": [
+          176,
+          176
+        ],
+        "candidate_lines": [
+          178,
+          178
+        ],
+        "guard_related": false,
+        "auth_related": true,
+        "network_related": false,
+        "storage_related": false
+      }
+    ]
+  },
+  "DIFF_SHA256": "f6eada34bca2154a126332bf7b65b073a9e01e68f6b9002db8b0622dcc0ab51c",
+  "LOCAL_DIFF_FILE": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2E5D_PROFILE_DIFF_20261127_223910_21212bbc\\PROFILE_DIFF_LOCAL_ONLY.txt",
+  "SEMANTIC_REVIEW": "NOT_PERFORMED",
+  "REAL_DEVICE_STORAGE": "NOT_TESTED",
+  "REAL_DEVICE_ASYNC_TIMING": "NOT_TESTED",
+  "E5D_5_FORMAL_GATE": "NOT_FINALIZED",
+  "DB_WRITES": "NO",
+  "NETWORK_REQUESTS": 0,
+  "APP_CODE_CHANGES": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2E5D_PROFILE_DIFF_20261127_223910_21212bbc",
+  "EXIT_CODE": 0
+}

@@ -1,0 +1,32 @@
+{
+  "source_commit": "2629a28217bb3ff14bc64809ac3908a7afe1f718",
+  "branch": "release/b5-20261127_164000_aa16acc2",
+  "worktree": "E:\\Code\\Unity Hub\\Code\\CoupleJudge-B5-20261127_164000_aa16acc2",
+  "document_sha256": {
+    "TODOLIST.md": "134c09c32f3383aee743eb0b4698403c84afddbe10f52b4222107769e4d0a4cc",
+    "archive/todolist/README.md": "9167fa0fb3eb67501ca57fa5f67ece5d5d21e5a8351f487e414dd3fc9b7ea1b8",
+    "archive/todolist/TODOLIST_2026-11-27_pre-B5-release.md": "90a410518b26ab3a8acc68311ce3c414a4b760af2062f9926778865b3da17c10",
+    "docs/BTWN_B4_Closure_and_B5_Plan_2026-11-27.md": "b2b6b7ec5d3f572f7e19827a564c6c95fc824f81d4590f4d31672c65400b91e9"
+  },
+  "evidence_sha256": {
+    "B5_1A_R3_20261127_164000_aa16acc2": "5beefef5034e5570cb712f3095cd24e390123637c9ebaf90eebd6789ddae47a2",
+    "B5_1B_20261127_164257_83a5d711": "82a48b7c7e596dd28fd3b553e985a9865d91a742816135ed210eb48ad5006ef1"
+  },
+  "full_byte_audit": "INHERITED_B5_1A_R3",
+  "toolchain_and_network": "INHERITED_B5_1B",
+  "b4_database": "PRESERVE; no B5 mutation tests",
+  "b4_dependencies": "REFERENCE_ONLY; prepare separate B5 runtime when needed",
+  "b5_runtime": "NOT_CREATED",
+  "next": "B5.2A read-only identity and role source diagnosis",
+  "open_gates": [
+    "U10-BUG-001",
+    "OBS-001",
+    "G02_S2_P0",
+    "F5C2_READ_TIMING_RISK",
+    "WEAK_NETWORK_DUPLICATE_POST",
+    "G02-G05",
+    "PRODUCTION_RELEASE"
+  ],
+  "release_gate": "V1_NO_GO",
+  "approval": "TECHNICAL_BASELINE_ONLY_NOT_RELEASE_APPROVAL"
+}

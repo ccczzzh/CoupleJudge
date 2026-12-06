@@ -1,0 +1,13 @@
+{
+  "run_id": "CJ_L3P2_R2A5_BATCH01_R1_20261204_155225_9e383064009e",
+  "source": "a5_batch01_r1.ps1",
+  "sha256": "a314d0c9e1f2ae949b0202f081b50aca358712027677329b1ff6e247bae8672a",
+  "size": 72364,
+  "governance_main": "ec0504a0ee6895cc3e6d6d5d140dbcc14eeb2ee8",
+  "original_technical_main": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+  "ll_version": "3.69",
+  "registry_version": "1.88",
+  "registry_records": 674,
+  "standard_version": "1.9",
+  "historical_scope": "EXACT_TWO_REGISTERED_REPORTS"
+}

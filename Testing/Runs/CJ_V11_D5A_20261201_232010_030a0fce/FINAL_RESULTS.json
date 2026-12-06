@@ -1,0 +1,569 @@
+{
+  "stage": "D3.4-ADAPTER-D5-A",
+  "standard": "1.6",
+  "lessons_learned": "3.33",
+  "registry": "1.57",
+  "reviewed_main": "1d2c3c77549df329642ba97267a5a5dec5ef50c3",
+  "checkpoint": "1c1993f81c096a0dfaeba2efc909be48707d6a9c",
+  "python": "3.13.15",
+  "LL_PRECHECK": "PASS_SCOPED",
+  "LL_ERROR_RECORD": "NO_NEW_ERROR",
+  "LL_RETEST": "PASS_SCOPED",
+  "BASELINE_PRECHECK": "PASS_SCOPED_OFFLINE",
+  "BASELINE_UPDATE": "NO_CHANGE",
+  "docker_commands": "NO",
+  "database_writes": "NO",
+  "f_drive_access": "NO",
+  "baseline_approved": "NO",
+  "live_capture": "NOT_IMPLEMENTED",
+  "historical_config_match": "NOT_TESTED",
+  "v1_release": "NO_GO",
+  "overall": "PASS_SCOPED_OFFLINE",
+  "error": "NONE",
+  "run_id": "20261201_232010_030a0fce",
+  "source_path": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_V11_D5A_20261201_232010_f611d041.py",
+  "source_sha256": "f251269c94b18796925f4e7859d37cac6810162e4814c39faed108c1b43a70f0",
+  "source_size": 15091,
+  "document_blobs": "5/5 PASS",
+  "git_sync": "PASS",
+  "remote_source_verification": "11/11 PASS",
+  "source_recovery": "11/11 PASS",
+  "recovered_files": [
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/historical_adapter.py",
+      "size": 6391,
+      "sha256": "4638912e0e8fbb28d03384d572ad0841f2d421744d71474ddacb49caad52da1d"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/adapter_tests.py",
+      "size": 5824,
+      "sha256": "5b97cd3e0694756dde9192e88d2f037e461e82b4ac805950a470698187af6db5"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/network_validator.py",
+      "size": 6098,
+      "sha256": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/compare.py",
+      "size": 5279,
+      "sha256": "6123fea9694a3e66c859c0b06e5ae52a545695224338ad20622e713dabff0c2b"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/comparator_tests.py",
+      "size": 6363,
+      "sha256": "5d2158d5d6ed8b6a650654b5f7a367fb2ceda50aa5e816149071ac80ad962b27"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/run_isolated.py",
+      "size": 2654,
+      "sha256": "d2e51debec2e961cc2418f0cecb77cecd37947ba81a434c2b0b885e3f508e243"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/SOURCE_SHA256.txt",
+      "size": 503,
+      "sha256": "4c198e1fa6bfa2622085d40f3814d8b820967538dd09c37dc6eb9a9c8fec24e2"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_review.py",
+      "size": 4803,
+      "sha256": "b1ed61bd3cbf99238f256657ff0b50e2391dc1ca3dc0720db3b61c069e3f217b"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_tests.py",
+      "size": 6211,
+      "sha256": "82242cfc8705102118d625b6e36913b0d90e23cd6372306b0aaf377e4728cc7e"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/run_d4c.py",
+      "size": 3181,
+      "sha256": "f375bc35874ecd530d562b2e0e09de17ba83de1aa82b175b46d68fdbf1e03bd4"
+    },
+    {
+      "path": "Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/SOURCE_SHA256.txt",
+      "size": 242,
+      "sha256": "3341f2813c07cee671dec0cecbc8df08622e070885a3d3b7ade2c1bf28ad635a"
+    }
+  ],
+  "synthetic_argv": [
+    "D:\\Python 3\\python.exe",
+    "-I",
+    "-B",
+    "-c",
+    "import sys,runpy; sys.path[:0]=sys.argv[1:3]; sys.argv=sys.argv[3:]; runpy.run_path(sys.argv[0],run_name=\"__main__\")",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_V11_D5A_20261201_232010_030a0fce\\VerifiedSources\\Testing\\Scripts\\CJ_Docker_Collector_v1.1_D4C",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_V11_D5A_20261201_232010_030a0fce\\VerifiedSources\\Testing\\Scripts\\CJ_Docker_Collector_v1.1_D4B",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_V11_D5A_20261201_232010_030a0fce\\VerifiedSources\\Testing\\Scripts\\CJ_Docker_Collector_v1.1_D4C\\config_tests.py",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_V11_D5A_20261201_232010_030a0fce\\Actual"
+  ],
+  "synthetic_exit_code": 0,
+  "synthetic_result_sha256": "d24c0724da669ae5803510f01a335553f68e89c193f0ac7451ad5804564db782",
+  "synthetic_result": {
+    "tests": 72,
+    "passed": 72,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "overall": "PASS_SCOPED_SYNTHETIC",
+    "scope": "NORMALIZED_SELECTED_CONFIG_ONLY",
+    "unverified_gates": [
+      "SOURCE_FULL_CONFIG",
+      "DEPENDENCY_HELPER_FULL_CONFIG",
+      "FAILED_HELPER_FULL_CONFIG",
+      "HISTORICAL_ATTRIBUTE_MAPPING",
+      "NORMALIZED_PROJECTION_TRANSPORT",
+      "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+    ],
+    "baseline_approved": false
+  },
+  "windows_synthetic": "72/72 PASS",
+  "historical_report_sha256": "01a646e0caea61ea266261b3948e25f99e958cb1fc36e064f04ec4f618e784c8",
+  "historical_report_hash": "PASS",
+  "historical_mapping_diagnostic": {
+    "listed_state_matches": 14,
+    "network_count_decimal_strings": 14,
+    "configured_port_element_types": {
+      "dict": 4
+    },
+    "runtime_port_element_types": {
+      "dict": 1
+    },
+    "mysql_tmpfs_true": 3,
+    "historical_mount_types_string_count": 14
+  },
+  "real_historical_adapter": "PASS_SCOPED",
+  "adapted_containers": 17,
+  "adapted_images": 5,
+  "observed_state_fields": {
+    "Status": 17,
+    "Running": 0,
+    "ExitCode": 3,
+    "OOMKilled": 3,
+    "StartedAt": 2,
+    "FinishedAt": 2
+  },
+  "unknown_state_fields": {
+    "Status": 0,
+    "Running": 17,
+    "ExitCode": 14,
+    "OOMKilled": 14,
+    "StartedAt": 15,
+    "FinishedAt": 15
+  },
+  "historical_attribute_mapping": "DIAGNOSTIC_ONLY",
+  "earlier_preflight_observation": "SEPARATE_MAPPING_PENDING",
+  "sources_unchanged": true,
+  "historical_report_unchanged": true,
+  "unverified_gates": [
+    "SOURCE_FULL_CONFIG",
+    "DEPENDENCY_HELPER_FULL_CONFIG",
+    "FAILED_HELPER_FULL_CONFIG",
+    "HISTORICAL_ATTRIBUTE_MAPPING",
+    "NORMALIZED_PROJECTION_TRANSPORT",
+    "HELPER_CAPADD_TMPFS_CMD_ARGV_PROVENANCE"
+  ],
+  "git_audit": [
+    {
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "status",
+        "--porcelain",
+        "-uno"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "75dff1573580aeb53ab638c17fdc5acc901d72a46374f449fa5aa0eaafab88bd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "fetch",
+        "--no-tags",
+        "origin",
+        "main"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1a99ac4466c25446ce4f22dbd27cf0c19ceafc003a4ceefae8b1767a4ab5e079",
+      "stderr_present": true
+    },
+    {
+      "argv": [
+        "merge",
+        "--ff-only",
+        "--no-overwrite-ignore",
+        "1d2c3c77549df329642ba97267a5a5dec5ef50c3"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "714fd1992b4318e34fcd2eaf31e312e3530977fac2f08698803c86f74d587324",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "090b1caf79c8a8afd53c96bc80e0b526ddfd41c5fd16a5fe16fde12372c57dd0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1d2c3c77549df329642ba97267a5a5dec5ef50c3:TODOLIST.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "2f146f54fd020211ae036ccb32adc96f68481e15344de8c0c10a8e9647bfece1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1d2c3c77549df329642ba97267a5a5dec5ef50c3:docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "73b72e2ae34c2524c0bc3491e4e719e67e88fb3c61d8b7334cb6ab5cc44ffa83",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1d2c3c77549df329642ba97267a5a5dec5ef50c3:docs/LESSONS_LEARNED.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b24df95ca9860c00198ec5a79c5ccf8134a95d6ecb276c03f9220067dc0bbfb0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1d2c3c77549df329642ba97267a5a5dec5ef50c3:docs/BASELINE_REGISTRY.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5bcdfcae5f1d701d886b1c057d57f56fe263a78e9892cc216e3159e395bfbfba",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1d2c3c77549df329642ba97267a5a5dec5ef50c3:docs/BTWN_Docker_Collector_V1_1_Layered_Baseline_Contract.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "2afc327f0fe3b12ad79e6a5981a27bca256b0661569da83181a7c6a5ba725d2b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "09b950be2921287e01b0e3c37e16fdab5470e096"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e1a9e6e7106bbf3559d1be93cc70264f9bd39c17e6b73a1837fe67ca39b05865",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "ls-remote",
+        "origin",
+        "refs/heads/checkpoint/2026-12-01-collector-v11-d4c"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b1719e3c5d0a4261ea162f33d353eb4f9c0c73d941390acc02fc5f8902a7e40d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "fetch",
+        "--no-tags",
+        "origin",
+        "checkpoint/2026-12-01-collector-v11-d4c"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e62158c50e0dd64a4be6894d654e70dd1abc453b636384b70ec29ab3f35c2e13",
+      "stderr_present": true
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "FETCH_HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "904e57706d119096c0b19f77f7b10a89455dfca6d2fa427910749701d1eacac4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1c1993f81c096a0dfaeba2efc909be48707d6a9c:Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/historical_adapter.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "019ab489fade422c05380dba3a078d92be48858a04b03fe1537d81ea88e4f256",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "cd42eb0d848193d66fc8df98b01e81b4b9bd6e1f"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4638912e0e8fbb28d03384d572ad0841f2d421744d71474ddacb49caad52da1d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1c1993f81c096a0dfaeba2efc909be48707d6a9c:Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/adapter_tests.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "8e0d36f6a499b8f922d470aefd1e46a65a9fedc69df7d7814d703ecfff54f149",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "3bcc3aaba9f2eeca27f28c6898ca5ea818423ac3"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5b97cd3e0694756dde9192e88d2f037e461e82b4ac805950a470698187af6db5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1c1993f81c096a0dfaeba2efc909be48707d6a9c:Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/network_validator.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "054e97062d16fb144dd24594f908f43943fdd1622e2c56fd704e69183539a2f1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "b56fc29782dafcac9065619a4c151696a6e8a920"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1c1993f81c096a0dfaeba2efc909be48707d6a9c:Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/compare.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bfc1417ff1fb85e94c8209f010e96abd2b18a562d0a582b1a4da3ef3be8a3adc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "7fcd983d16fe8d768d43c193dcede7bff40fa2cd"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6123fea9694a3e66c859c0b06e5ae52a545695224338ad20622e713dabff0c2b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1c1993f81c096a0dfaeba2efc909be48707d6a9c:Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/comparator_tests.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "22c03d1ab4b52960d294af656940036d33c7880e5679555d48e59ccd9d8af916",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "1dceec4172124d5984a5abe6f342c8b2ce979c7f"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5d2158d5d6ed8b6a650654b5f7a367fb2ceda50aa5e816149071ac80ad962b27",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1c1993f81c096a0dfaeba2efc909be48707d6a9c:Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/run_isolated.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5fc91aa8e276be5e4da2d903d95f1f3017f2570559775a987d6aa8767e9b0d8a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "56685da31bd134876f3346a294a735cbdfd76d73"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d2e51debec2e961cc2418f0cecb77cecd37947ba81a434c2b0b885e3f508e243",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1c1993f81c096a0dfaeba2efc909be48707d6a9c:Testing/Scripts/CJ_Docker_Collector_v1.1_D4B/SOURCE_SHA256.txt"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bccef74eb8295948e0d611f7a12772f6a5b43c1c84d522d3953ab2e9e9bbe7db",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "01f6bdd857ac96fd8aae6da2a259b1dbfbc412d9"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4c198e1fa6bfa2622085d40f3814d8b820967538dd09c37dc6eb9a9c8fec24e2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1c1993f81c096a0dfaeba2efc909be48707d6a9c:Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_review.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "a241b6532c99e31f080eff75525e8c61f205f24ec6788059b92db8a9192bd76e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "d74cd13323c06586b5a08ab3900b503b0fc95ea8"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b1ed61bd3cbf99238f256657ff0b50e2391dc1ca3dc0720db3b61c069e3f217b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1c1993f81c096a0dfaeba2efc909be48707d6a9c:Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/config_tests.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "53d9d5b98f61608dd4a786c86fac16134e145521cecc948640a51bc0aede4433",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "e5d97af244fc2286d272f9c82e401e9a84deeb71"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "82242cfc8705102118d625b6e36913b0d90e23cd6372306b0aaf377e4728cc7e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1c1993f81c096a0dfaeba2efc909be48707d6a9c:Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/run_d4c.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "96208a7f6bfee9d21323520eaccf414aa89abc5b187d9caa69eac6f6f2c9ffab",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "f9cde0e8631685fbeb5a8cde172489376c0562ab"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f375bc35874ecd530d562b2e0e09de17ba83de1aa82b175b46d68fdbf1e03bd4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "1c1993f81c096a0dfaeba2efc909be48707d6a9c:Testing/Scripts/CJ_Docker_Collector_v1.1_D4C/SOURCE_SHA256.txt"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e36d120a88267a9a3c413ef11f885536611d05842e35400b31808d532e1552ff",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "72712191cf0713463642d8be947b35bd414ce001"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3341f2813c07cee671dec0cecbc8df08622e070885a3d3b7ade2c1bf28ad635a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_present": false
+    }
+  ]
+}

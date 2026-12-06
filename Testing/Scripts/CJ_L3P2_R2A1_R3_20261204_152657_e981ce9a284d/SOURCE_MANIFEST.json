@@ -1,0 +1,14 @@
+{
+  "run_id": "CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d",
+  "source": "r2a1_r3.ps1",
+  "sha256": "b653e997c1b6fd2a104ee793db41f7e30b3b9a52ec7bc6d331250b103ebf0ee7",
+  "size": 72000,
+  "previous_source_sha256": "28e6a7ac83925d0f41b6f9a794e99c95e1687815ef0a17432742c5f2095a0404",
+  "governance_main": "ace3b6557f4ab0919fbbd88a76fafbba90c9a04b",
+  "original_technical_main": "1d3dbb63d88f4ce8c2c559178567f785d558199c",
+  "ll_version": "3.68",
+  "registry_version": "1.87",
+  "registry_records": 663,
+  "standard_version": "1.9",
+  "approved_git_path": "D:\\Program Files\\Git\\cmd\\git.exe"
+}

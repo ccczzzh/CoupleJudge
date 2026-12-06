@@ -1,0 +1,109 @@
+{
+  "APP_CODE_CHANGES": "NO",
+  "ASYNC_MOCK": "14/14 RECORDED_PASS",
+  "DB_WRITES": "NO",
+  "DYNAMIC_STORAGE_AND_NATIVE_CACHE": "NOT_PROVEN",
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2E5D_PAGE_CACHE_AUDIT_20261127_223710_50bb163b",
+  "EXIT_CODE": 0,
+  "FORMAL_E5D_GATE_CREATED": "NO",
+  "HOC_MAIN_BLOB_MATCH": "EXACT",
+  "PAGE_INVENTORY": {
+    "couple-link": {
+      "guard_calls": 24,
+      "main_blob_match": "EXACT",
+      "sha256": "bee0fe1ba10fb9b1472ca269c18abcbd4cfd9eb6779fb278341de4b90a67ef75",
+      "wrapped": true
+    },
+    "decision-invite": {
+      "guard_calls": 0,
+      "main_blob_match": "LF_NORMALIZED",
+      "sha256": "af0d8dade62e4eb8415d6710b6c7c605ce7c3b174de14779f10ed7bf2c439874",
+      "wrapped": false
+    },
+    "decision-outcome": {
+      "guard_calls": 61,
+      "main_blob_match": "EXACT",
+      "sha256": "3ccbae2244ec2965ccb282986eff8b70827a39e73c136813001b0aac7354452d",
+      "wrapped": true
+    },
+    "decision-recommendation": {
+      "guard_calls": 23,
+      "main_blob_match": "EXACT",
+      "sha256": "572c345a2b093c861c82332419b9ab22c752356963f2a9e4c3a23a670e049b4a",
+      "wrapped": true
+    },
+    "decisions": {
+      "guard_calls": 45,
+      "main_blob_match": "EXACT",
+      "sha256": "9768da6e850f5334f3f5df3407c6769faf32f700e245aea2d67877803b389477",
+      "wrapped": true
+    },
+    "index": {
+      "guard_calls": 8,
+      "main_blob_match": "EXACT",
+      "sha256": "b1dc9ac14aea7cc6ac03c46bf60a0de5cc355e992c046e173418fada4e1b7015",
+      "wrapped": true
+    },
+    "love-bank": {
+      "guard_calls": 15,
+      "main_blob_match": "EXACT",
+      "sha256": "2cb513fd137865e415e358ff59710cd7dd9fe13bf483326174ed6f2a5693b29d",
+      "wrapped": true
+    },
+    "my-proposal": {
+      "guard_calls": 30,
+      "main_blob_match": "EXACT",
+      "sha256": "3836132cdeb5d3e1f0e80581edaf50fcc4c9ae602e806101660c9d8c570c2db4",
+      "wrapped": true
+    },
+    "profile": {
+      "guard_calls": 19,
+      "main_blob_match": "DIFFERENT_REVIEW",
+      "sha256": "59e9e22c7c3b14e46794fcd894c01ef59a36e180f84db39c88d26a614ebfdf87",
+      "wrapped": true
+    }
+  },
+  "PAGE_PROVENANCE_LIMIT": "PAGES_HASHED_AT_SCAN; MAIN_BLOB_DIFFERENCES_RECORDED_NOT_INDEPENDENTLY_D1_PINNED",
+  "PRIOR_EVIDENCE_HASHES": "5/5 PASS",
+  "REAL_DEVICE_ASYNC_TIMING": "NOT_TESTED",
+  "REAL_DEVICE_STORAGE": "NOT_TESTED",
+  "REAL_NETWORK_REQUESTS": 0,
+  "REAL_REACT_RENDER": "NOT_TESTED",
+  "RELEASE_GATE": "V1_NO_GO",
+  "SCOPE": "STATIC_PAGE_AND_EXPLICIT_PERSISTENCE_INVENTORY_ONLY",
+  "SELF_TEST": "6/6 PASS",
+  "SERVICE_PINS": "4/4 PASS",
+  "SOURCE_FILES_SCANNED": 24,
+  "SOURCE_PATH": "Development\\Stage\\B5_2D1_20261127_173711_d3846b21\\frontend\\src",
+  "STATIC_CHECKS": {
+    "AUTH_STORAGE_SYMBOLS_PRESENT": true,
+    "DEMO_PAGE_EXACT_REFERENCE": true,
+    "EIGHT_BUSINESS_PAGES_WRAPPED_AND_GUARDED": true,
+    "HOC_MAIN_BLOB_MATCH": true,
+    "NO_UNEXPECTED_EXPLICIT_PERSISTENCE_SYMBOLS": true,
+    "ROUTE_SET_MATCH": true
+  },
+  "STATIC_CHECKS_PASSED": "6/6",
+  "STATUS": "PASS",
+  "STORAGE_SYMBOLS": [
+    {
+      "expected_auth_module": true,
+      "file": "services/auth-session.ts",
+      "line": 22,
+      "symbol": "setStorageSync"
+    },
+    {
+      "expected_auth_module": true,
+      "file": "services/auth-session.ts",
+      "line": 30,
+      "symbol": "removeStorageSync"
+    },
+    {
+      "expected_auth_module": true,
+      "file": "services/auth-session.ts",
+      "line": 36,
+      "symbol": "getStorageSync"
+    }
+  ],
+  "UNEXPECTED_STORAGE_SYMBOLS": []
+}

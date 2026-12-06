@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "d:\\Program Files\\Git\\cmd\\git.EXE",
+    "-C",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a\\RECOVERY_REPO",
+    "-c",
+    "core.hooksPath=E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a\\NO_HOOKS",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "fetch.recurseSubmodules=false",
+    "-c",
+    "push.recurseSubmodules=no",
+    "-c",
+    "protocol.file.allow=never",
+    "rev-parse",
+    "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_README.md"
+  ],
+  "step": "RECOVERY_BLOB_ID",
+  "started_utc": "2026-12-04T10:43:01.450107+00:00",
+  "stdin_sha256": null,
+  "git_config_scope": "ISOLATED_RAW_BLOB",
+  "ended_utc": "2026-12-04T10:43:01.496310+00:00",
+  "result": {
+    "step": "RECOVERY_BLOB_ID",
+    "args": [
+      "rev-parse",
+      "1c02ba7657f07eff55b2b85e06c13b9ebaa60011:Testing/Scripts/CJ_Docker_Collector_v1.1_L3_P1F_R2/P1E_R2_README.md"
+    ],
+    "git_config_scope": "ISOLATED_RAW_BLOB",
+    "stdin_sha256": null,
+    "exit": 0,
+    "stdout_sha256": "a6b5339722dd4bbce9fa33a7f67bd5048455769c0cadf5fde3477f8a2970b73e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

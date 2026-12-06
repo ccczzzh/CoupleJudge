@@ -1,0 +1,30 @@
+===== B5.2D2 FINAL REPORT =====
+STATUS: "PASS"
+B5_2D2_GATE: "PASS"
+RESOURCES_CREATED: true
+SELF_TEST: {"PLAN": true, "WRONG_STAGE": true, "WRONG_DB": true, "WRONG_GATE": true, "IDENTITY": true, "WRONG_LABEL": true, "WRONG_IMAGE": true, "NO_PORTS": true, "LOOPBACK": true, "PUBLISHED_REJECT": true, "PUBLIC_REJECT": true, "MANIFEST": true, "CHANGED_BYTES": true}
+D1_SOURCE: "140/140 PASS"
+PINNED_IMAGES: "3/3 PASS"
+SYNTHETIC_DB_CREATED: true
+MIGRATION_RESULT: {"status": "PASS", "migrations": 9, "tables": 15, "empty_tables": 15, "triggers": 4}
+LOCAL_PROXY_PORT: 7141
+HEALTH: "PASS"
+HTTP_DENIAL_CHECKS: {"/api/v1/couples/me": {"status": 401, "expected": 401, "cache": true}, "/api/v1/decisions": {"status": 401, "expected": 401, "cache": true}, "/api/v1/unknown": {"status": 404, "expected": 404, "cache": true}, "/docs": {"status": 404, "expected": 404, "cache": true}, "/openapi.json": {"status": 404, "expected": 404, "cache": true}}
+RUNNING_APP_SOURCE: "73/73 PASS"
+NETWORK_ISOLATION: "PASS"
+SOURCE_AFTER: "140/140 PASS"
+PREEXISTING_CONTAINERS_UNCHANGED: "PASS"
+B4_REFERENCE_UNCHANGED: "PASS"
+NEW_CONTAINERS: {"db": "btwn-b5-93c11eba6002-db", "migration": "btwn-b5-93c11eba6002-migration", "api": "btwn-b5-93c11eba6002-api", "proxy": "btwn-b5-93c11eba6002-proxy"}
+NEW_NETWORKS: {"dbnet": "btwn-b5-93c11eba6002-dbnet", "proxynet": "btwn-b5-93c11eba6002-proxynet"}
+RECOVERY: "RETAIN_OWNED_RESOURCES_AND_EVIDENCE; DO_NOT_RESTART_TMPFS_DB_OR_RERUN_BLINDLY"
+WECHAT_CREDENTIALS_INJECTED: "NO"
+TAILSCALE_MODIFIED: "NO"
+PRODUCTION_DATABASE_ACCESSED: "NO"
+BUSINESS_WRITES: "NO_EXCEPT_SYNTHETIC_SCHEMA_MIGRATION"
+GIT_STAGE_COMMIT_PUSH: "NO"
+RELEASE_GATE: "V1_NO_GO"
+ELAPSED_SECONDS: 16.11
+EVIDENCE_PATH: "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2D2_20261127_173947_7f6493c9"
+EXIT_CODE: 0
+===== END FINAL REPORT =====

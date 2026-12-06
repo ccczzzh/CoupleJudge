@@ -1,0 +1,167 @@
+{
+  "TODAY_SOURCE_INTEGRITY": {
+    "expected": 139,
+    "matched": 139,
+    "missing": [],
+    "changed": [],
+    "extra": [],
+    "pass": true
+  },
+  "YESTERDAY_REAL_FRONTEND_COMPARISON": {
+    "old_root_exists": true,
+    "compared": 47,
+    "identical": 45,
+    "changed": [
+      {
+        "file": "config/index.ts",
+        "yesterday_sha256": "6b2e5145d1aba3352c007dc2323c8d9ca835a8a5bac9a5fb0ad3373cb2ce86e0",
+        "today_sha256": "4b90c29c22b909fd19b24aa81ecb3fb7745c2cb166fcda6a16e2b4d9952fb0de"
+      },
+      {
+        "file": "src/pages/decision-recommendation/index.tsx",
+        "yesterday_sha256": "4ffe5d770981dc9ad33b602a7b98d189f7661650966a6c84308eebb44ee8dfd6",
+        "today_sha256": "572c345a2b093c861c82332419b9ab22c752356963f2a9e4c3a23a670e049b4a"
+      }
+    ],
+    "missing_in_old": [],
+    "critical_changes": [
+      "config/index.ts",
+      "src/pages/decision-recommendation/index.tsx"
+    ]
+  },
+  "YESTERDAY_B5_FRONTEND_COMPARISON": {
+    "old_root_exists": true,
+    "compared": 37,
+    "identical": 34,
+    "changed": [
+      {
+        "file": "config/index.ts",
+        "yesterday_sha256": "f75af83e6f0f96a7d9f68a61f3c110af262422258a7afde242064a976f086ac8",
+        "today_sha256": "4b90c29c22b909fd19b24aa81ecb3fb7745c2cb166fcda6a16e2b4d9952fb0de"
+      },
+      {
+        "file": "src/pages/decision-recommendation/index.tsx",
+        "yesterday_sha256": "4ffe5d770981dc9ad33b602a7b98d189f7661650966a6c84308eebb44ee8dfd6",
+        "today_sha256": "572c345a2b093c861c82332419b9ab22c752356963f2a9e4c3a23a670e049b4a"
+      },
+      {
+        "file": "tsconfig.json",
+        "yesterday_sha256": "4d65170a8ec2502ba65dd814a3a0de3308462d01245ab19903e197e68009a4c0",
+        "today_sha256": "647994dd98859858ea1a36344c9ca1311313d5149547aec8588650f3ed7a0898"
+      }
+    ],
+    "missing_in_old": [
+      "package-lock.json",
+      "src/assets/couplejudge-logo.png",
+      "src/assets/tabbar/decisions-off.png",
+      "src/assets/tabbar/decisions-on.png",
+      "src/assets/tabbar/home-off.png",
+      "src/assets/tabbar/home-on.png",
+      "src/assets/tabbar/love-bank-off.png",
+      "src/assets/tabbar/love-bank-on.png",
+      "src/assets/tabbar/profile-off.png",
+      "src/assets/tabbar/profile-on.png"
+    ],
+    "critical_changes": [
+      "config/index.ts",
+      "src/pages/decision-recommendation/index.tsx"
+    ]
+  },
+  "YESTERDAY_BACKEND_COMPARISON": {
+    "old_root_exists": true,
+    "compared": 92,
+    "identical": 92,
+    "changed": [],
+    "missing_in_old": [],
+    "critical_changes": []
+  },
+  "TODAY_BUILD_SOURCE_INTEGRITY": {
+    "expected": 47,
+    "matched": 47,
+    "missing": [],
+    "changed": [],
+    "extra": [],
+    "pass": true
+  },
+  "TODAY_FROZEN_INTEGRITY": {
+    "expected": 56,
+    "matched": 56,
+    "missing": [],
+    "changed": [],
+    "extra": [],
+    "pass": true
+  },
+  "TODAY_DEVTOOLS_INTEGRITY": {
+    "expected": 56,
+    "matched": 56,
+    "missing": [],
+    "changed": [],
+    "extra": [],
+    "pass": true
+  },
+  "YESTERDAY_DIST_COMPARISON": {
+    "expected": 56,
+    "matched": 54,
+    "missing": [],
+    "changed": [
+      "project.config.json",
+      "pages/decision-recommendation/index.js"
+    ],
+    "extra": [
+      "project.private.config.json"
+    ],
+    "pass": false
+  },
+  "YESTERDAY_PROJECT_CONFIG": {
+    "project.config.json": {
+      "exists": true,
+      "urlCheck": true,
+      "compileType": "miniprogram",
+      "miniprogramRoot": "dist/",
+      "libVersion": null,
+      "appid_present": true
+    },
+    "project.private.config.json": {
+      "exists": false
+    }
+  },
+  "TODAY_PROJECT_CONFIG": {
+    "project.config.json": {
+      "exists": true,
+      "urlCheck": true,
+      "compileType": "miniprogram",
+      "miniprogramRoot": "dist/",
+      "libVersion": null,
+      "appid_present": true
+    },
+    "project.private.config.json": {
+      "exists": true,
+      "urlCheck": true,
+      "compileType": null,
+      "miniprogramRoot": null,
+      "libVersion": "3.18.1",
+      "appid_present": false
+    }
+  },
+  "APPID_MATCH": true,
+  "EXPECTED_FRONTEND_CHANGES": [
+    "config/index.ts",
+    "src/pages/decision-recommendation/index.tsx"
+  ],
+  "UNEXPECTED_FRONTEND_CHANGES": [],
+  "EXPECTED_CHANGES_NOT_OBSERVED": [],
+  "BACKEND_ALL_92_IDENTICAL": true,
+  "CURRENT_ARTIFACT_INTEGRITY": true,
+  "SOURCE_MODIFIED": "NO",
+  "BUILD_MODIFIED": "NO",
+  "DATABASE_ACCESSED": "NO",
+  "CONTAINERS_MODIFIED": "NO",
+  "TAILSCALE_MODIFIED": "NO",
+  "SECRETS_EXPORTED": "NO",
+  "BUG001_STATUS": "OPEN",
+  "RELEASE_GATE": "V1_NO_GO",
+  "AUDIT_STATUS": "PASS",
+  "ELAPSED_SECONDS": 1.74,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_REGRESSION_R02_20261127_150334_804e8f3c",
+  "EXIT_CODE": 0
+}

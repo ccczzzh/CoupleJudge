@@ -1,0 +1,43 @@
+{
+  "STATUS": "FAIL",
+  "SELF_TEST": {
+    "MAP": true,
+    "DUPLICATE": true,
+    "UNKNOWN": true,
+    "WRONG_HASH": true,
+    "PATH": true,
+    "TRAVERSAL": true,
+    "DEVICE": true,
+    "ABSOLUTE": true,
+    "BLOB": true,
+    "SUMMARY": true,
+    "REDACTION_DISTINCT": true,
+    "EXACT_READ": true,
+    "CHANGED_REJECT": true,
+    "CLEAN_STATE": true,
+    "BRANCH_CHANGE_DETECTED": true,
+    "NEW_HEAD_ACCEPTED": true,
+    "DIRTY_STATE_ACCEPTED": true,
+    "SAME_STATUS_EDIT_DETECTED": true,
+    "STAGED_CHANGE_DETECTED": true,
+    "STAGED_STATE_ACCEPTED": true
+  },
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\Main_Archive_Close_R2_20261127_183825_8a54c440",
+  "REMOTE_PUSH": "NO",
+  "LOCAL_CHECKOUT": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "LOCAL_HEAD": "87af030a99241259e98172ee3911217614e70f91",
+  "LOCAL_BRANCH": "main",
+  "LOCAL_TRACKED_CLEAN": true,
+  "LOCAL_SNAPSHOT": {
+    "head": "87af030a99241259e98172ee3911217614e70f91",
+    "branch": "main",
+    "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "unstaged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ERROR_TYPE": "RuntimeError",
+  "ERROR": "Disposition counts differ",
+  "ELAPSED_SECONDS": 16.77,
+  "EXIT_CODE": 1
+}

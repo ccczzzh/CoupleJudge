@@ -1,0 +1,1296 @@
+diff --git a/Development/Review/B53_F06_R33/GrantIssuer.cs b/Development/Review/B53_F06_R33/GrantIssuer.cs
+index 8326206a0320c77b4cf1cfdfd3e69a2898d09e71..44e05ff09a1f09488e00b31fd8301e217dacff5b 100644
+--- a/Development/Review/B53_F06_R33/GrantIssuer.cs
++++ b/Development/Review/B53_F06_R33/GrantIssuer.cs
+@@ -38,7 +38,7 @@ public sealed record Approval(Guid Id, string Owner, string Scope, string Manife
+ 
+ // One issuer per supervised launch. Its state directory belongs to the issuer,
+ // is provisioned externally and survives process restarts. Never reopen grants.
+-public sealed class GrantIssuer
++internal sealed class GrantIssuer
+ {
+     private readonly object gate = new();
+     private readonly byte[] ownerKey;
+@@ -49,11 +49,13 @@ public sealed class GrantIssuer
+     private Approval redeemed;
+     private Launch launch;
+     private byte[] digest;
++    private readonly Guid instance;
++    private readonly ECDsa auditKey;
+     public const string Scope = "B53/F06/R33/synthetic";
+ 
+     public GrantIssuer(byte[] publicKey, string owner, string issuerSid, string observerSid,
+         string childSid, string manifest, string protectedLedger, ILaunchBoundary boundary,
+-        Func<long> trustedClock)
++        Func<long> trustedClock, Guid instance=default, ECDsa auditKey=null)
+     {
+         if (String.IsNullOrWhiteSpace(owner) || String.IsNullOrWhiteSpace(issuerSid) ||
+             String.IsNullOrWhiteSpace(observerSid) || String.IsNullOrWhiteSpace(childSid) ||
+@@ -70,6 +72,8 @@ public sealed class GrantIssuer
+         ledger = protectedLedger;
+         this.boundary = boundary;
+         now = trustedClock;
++        this.instance=instance;
++        this.auditKey=auditKey;
+     }
+ 
+     private static void Require(bool ok, string code)
+@@ -98,11 +102,15 @@ public sealed class GrantIssuer
+     private void Record(Approval approval, string phase, string reportHash = "")
+     {
+         string file = Path.Combine(ledger, approval.Id.ToString("N") + "." + phase);
+-        using var output = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None,
+-                                          4096, FileOptions.WriteThrough);
+         byte[] entry = Encoding.UTF8.GetBytes(String.Join("\n", Scope, manifest, phase,
+             approval.Id.ToString("N"), owner, issuerSid, observerSid, launch.Observer.Pid,
+-            launch.Observer.Created, childSid, launch.Child.Pid, launch.Child.Created, now(), reportHash));
++            launch.Observer.Created, childSid, launch.Child.Pid, launch.Child.Created, now(), reportHash, instance.ToString("N")));
++        if (auditKey!=null) {
++            WindowsGrantSession.Audit(ledger,Path.GetFileName(file),entry,auditKey);
++            return;
++        }
++        using var output = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None,
++                                          4096, FileOptions.WriteThrough);
+         output.Write(entry);
+         output.Flush(true);
+     }
+@@ -159,8 +167,13 @@ public sealed class GrantIssuer
+             Require(redeemed != null, "no redemption");
+             Approval approval = redeemed;
+             redeemed = null;
+-            string hash = observe().Verify();
+-            Record(approval, "verified", hash);
++            try {
++                string hash = observe().Verify();
++                Record(approval, "verified", hash);
++            } catch {
++                Record(approval,"failed");
++                throw;
++            }
+         }
+     }
+ }
+diff --git a/Development/Review/B53_F06_R33/Manifest.cs b/Development/Review/B53_F06_R33/Manifest.cs
+index 622776103f76b677efcdb12feef314583c89b8c1..09d21b557601b901aa69f26f407d4d0981e038ff 100644
+--- a/Development/Review/B53_F06_R33/Manifest.cs
++++ b/Development/Review/B53_F06_R33/Manifest.cs
+@@ -6,9 +6,9 @@ using System.Text;
+ 
+ namespace B53.R33;
+ 
+-// The owner signs the resulting digest in Approval. The issuer independently
+-// constructs it from locked file streams and a verified governing Git tree.
+-public static class Manifest
++// Historical synthetic fixture format retained for the original 18 cases.
++// Production verification resolves the protected Git snapshot in Release.cs.
++internal static class Manifest
+ {
+     private static readonly string[] Paths = {
+         "controller", "observer", "issuer", "AGENTS.md", "TODOLIST.md",
+diff --git a/Development/Review/B53_F06_R33/ProtectedStore.cs b/Development/Review/B53_F06_R33/ProtectedStore.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..5f414ac17b2aa793ad56e1f0f8ba03b6d839af3f
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/ProtectedStore.cs
+@@ -0,0 +1,116 @@
++using System;
++using System.Collections.Generic;
++using System.ComponentModel;
++using System.IO;
++using System.Linq;
++using System.Runtime.InteropServices;
++using System.Security.AccessControl;
++using System.Security.Principal;
++using Microsoft.Win32.SafeHandles;
++
++namespace B53.R33;
++
++// The installation is provisioned offline. Its only mutable child is ledger.
++// Hold each ancestor against rename/delete and reject reparse or hardlink aliases.
++internal sealed class ProtectedStore : IDisposable
++{
++    internal const string Root = @"C:\Program Files\BTWN\R33";
++    internal const string Ledger = Root + @"\ledger";
++    internal const string FaultLedger = Root + @"\audit-fault";
++    private const string SystemSid="S-1-5-18", AdminSid="S-1-5-32-544";
++    private const string Installer="S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464";
++    private readonly Dictionary<string,SafeFileHandle> held = new(StringComparer.OrdinalIgnoreCase);
++
++    [DllImport("kernel32",CharSet=CharSet.Unicode,SetLastError=true)]
++    private static extern SafeFileHandle CreateFileW(string path,uint access,uint share,IntPtr sa,uint mode,uint flags,IntPtr template);
++    [StructLayout(LayoutKind.Sequential)]
++    private struct Info { public uint attr; public longDummy creation,access,write; public uint volume,high,low,links,indexHigh,indexLow; }
++    [StructLayout(LayoutKind.Sequential)] private struct longDummy { public uint lo,hi; }
++    [DllImport("kernel32",SetLastError=true)]
++    private static extern bool GetFileInformationByHandle(SafeFileHandle h,out Info info);
++    [DllImport("advapi32")] private static extern uint GetSecurityInfo(SafeFileHandle h,int kind,uint flags,
++        out IntPtr owner,out IntPtr group,out IntPtr dacl,out IntPtr sacl,out IntPtr descriptor);
++    [DllImport("advapi32")] private static extern uint GetSecurityDescriptorLength(IntPtr descriptor);
++    [DllImport("kernel32")] private static extern IntPtr LocalFree(IntPtr p);
++
++    internal static void CheckAcl(RawSecurityDescriptor descriptor,string ledgerSid,bool ancestor)
++    {
++        bool Trusted(SecurityIdentifier id) => id != null &&
++            (id.Value==SystemSid || id.Value==AdminSid || id.Value==Installer || id.Value==ledgerSid);
++        if (!Trusted(descriptor.Owner) || descriptor.DiscretionaryAcl==null)
++            throw new UnauthorizedAccessException("storage owner or null DACL");
++        // Ancestors may grant creation of siblings, never replacement of held children.
++        int mutation = unchecked((int)0x500D0150) | (ancestor ? 0 : 0x06);
++        foreach (GenericAce ace in descriptor.DiscretionaryAcl)
++        {
++            if ((ace.AceFlags & AceFlags.InheritOnly)!=0 && ledgerSid==null) continue;
++            if (ace is not CommonAce rule || rule.IsCallback) throw new UnauthorizedAccessException("unsupported ACL");
++            if (rule.AceQualifier==AceQualifier.AccessAllowed && !Trusted(rule.SecurityIdentifier) &&
++                (rule.AccessMask & mutation)!=0) throw new UnauthorizedAccessException("untrusted storage writer");
++        }
++    }
++    private SafeFileHandle Hold(string path,bool directory,string ledgerSid=null)
++    {
++        if (held.TryGetValue(path,out var existing)) return existing;
++        var parent=Directory.GetParent(path);
++        if (parent!=null) Hold(parent.FullName,true);
++        var h=CreateFileW(path,directory?0x20080u:0x80020000u,directory?3u:1u,IntPtr.Zero,3,0x02200000,IntPtr.Zero);
++        try
++        {
++            if (h.IsInvalid || !GetFileInformationByHandle(h,out var info)) throw new Win32Exception();
++            if ((info.attr&0x400)!=0 || ((info.attr&16)!=0)!=directory || (!directory && info.links!=1))
++                throw new UnauthorizedAccessException("storage alias");
++            uint err=GetSecurityInfo(h,1,5,out _,out _,out _,out _,out var sd);
++            if (err!=0) throw new Win32Exception((int)err);
++            try {
++                var data=new byte[GetSecurityDescriptorLength(sd)];
++                Marshal.Copy(sd,data,0,data.Length);
++                CheckAcl(new RawSecurityDescriptor(data,0),ledgerSid,directory && !path.StartsWith(Root,StringComparison.OrdinalIgnoreCase));
++            } finally { LocalFree(sd); }
++            held.Add(path,h);
++            return h;
++        } catch { h.Dispose(); throw; }
++    }
++    internal void HoldLedger(string issuerSid) => Hold(Ledger,true,issuerSid);
++    internal void HoldFaultLedger(string issuerSid) => Hold(FaultLedger,true,issuerSid);
++    internal static void CheckPackageNames(IEnumerable<string> names)
++    {
++        var expected=new HashSet<string>(StringComparer.OrdinalIgnoreCase) {
++            "policy.json","manifest.json","manifest.sig","approval.json","objects","ledger","audit-fault",
++            "issuer.exe","observer.exe","controller.exe"
++        };
++        foreach(string name in names) if(!expected.Remove(name)) throw new InvalidDataException("unbound package sidecar");
++        if(expected.Count!=0) throw new InvalidDataException("incomplete package");
++    }
++    internal void CheckPackage()
++    {
++        Hold(Root,true);
++        // Exactly one protected directory level. Deny private DLLs, runtime
++        // config, .local redirects and other unmeasured neighbors of the images.
++        CheckPackageNames(Directory.EnumerateFileSystemEntries(Root).Select(Path.GetFileName));
++    }
++    internal byte[] Read(string relative,int limit=4*1024*1024)
++    {
++        string path=Path.GetFullPath(Path.Combine(Root,relative));
++        if (!path.StartsWith(Root+"\\",StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("package path");
++        var file=Hold(path,false);
++        long size=RandomAccess.GetLength(file);
++        if (size<1 || size>limit) throw new InvalidDataException("package size");
++        byte[] bytes=new byte[(int)size];
++        int used=0;
++        while (used<bytes.Length) {
++            int read=RandomAccess.Read(file,bytes.AsSpan(used),used);
++            if (read==0) throw new EndOfStreamException();
++            used+=read;
++        }
++        return bytes;
++    }
++    internal string FileHash(string name)
++    {
++        var handle=Hold(Path.Combine(Root,name),false);
++        using var stream=new FileStream(new SafeFileHandle(handle.DangerousGetHandle(),false),FileAccess.Read);
++        stream.Position=0;
++        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream));
++    }
++    public void Dispose() { foreach(var h in held.Values.Reverse()) h.Dispose(); }
++}
+diff --git a/Development/Review/B53_F06_R33/Release.cs b/Development/Review/B53_F06_R33/Release.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..9938c907cf7c1c57b30e7273b957516c4d0ec4cf
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/Release.cs
+@@ -0,0 +1,178 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.IO.Compression;
++using System.Linq;
++using System.Security.Cryptography;
++using System.Security.Principal;
++using System.Text;
++using System.Text.Json;
++using System.Text.Json.Serialization;
++using System.Text.RegularExpressions;
++
++namespace B53.R33;
++
++internal sealed record RootPolicy(string Owner,string OwnerSpki,string KeyId,int Epoch,string ManifestHash,string AuditKeyId,
++    string Issuer,string Observer,string Controller,string ObserverAccount,string ControllerAccount);
++internal sealed record Release(string Candidate,string CandidateTree,string Governance,string GovernanceTree,
++    string RegistryBlob,string RegistryVersion,int RegistryCount,string PolicyBinding,
++    Dictionary<string,string> SourceHashes,Dictionary<string,string> Images);
++internal sealed record SignedApproval(Approval Approval,string Signature);
++internal static class Bootstrap
++{
++    internal static readonly JsonSerializerOptions Json = new() { UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow };
++    internal static T Parse<T>(byte[] raw) => JsonSerializer.Deserialize<T>(raw,Json) ?? throw new InvalidDataException("empty record");
++    internal static string Hash(byte[] raw) => Convert.ToHexString(SHA256.HashData(raw));
++    internal static void Equal(string actual,string expected)
++    {
++        if (actual!=expected || String.IsNullOrEmpty(actual)) throw new InvalidDataException("protected binding mismatch");
++    }
++    internal static byte[] VerifyRoot(RootPolicy policy,byte[] manifest,byte[] signature)
++    {
++        // The administrator-only policy pins exactly one active epoch, SPKI and
++        // manifest. Rotation requires replacing that policy offline; no request,
++        // fallback key, online enrollment or prior-epoch signature changes it.
++        byte[] key=Convert.FromBase64String(policy.OwnerSpki);
++        Equal(Hash(key),policy.KeyId);
++        Equal(Hash(manifest),policy.ManifestHash);
++        if(policy.Epoch<1 || String.IsNullOrWhiteSpace(policy.Owner)) throw new InvalidDataException("root policy");
++        using var verifier=ECDsa.Create();
++        verifier.ImportSubjectPublicKeyInfo(key,out int used);
++        if(used!=key.Length || verifier.KeySize!=256 || !verifier.VerifyData(manifest,signature,HashAlgorithmName.SHA256))
++            throw new UnauthorizedAccessException("manifest signature");
++        return key;
++    }
++    internal static string PolicyDigest(RootPolicy p) => Hash(JsonSerializer.SerializeToUtf8Bytes(
++        new {p.Owner,p.KeyId,p.Epoch,p.AuditKeyId,p.Issuer,p.Observer,p.Controller,p.ObserverAccount,p.ControllerAccount}));
++    internal static (RootPolicy,Release,byte[],SignedApproval) Load(ProtectedStore store)
++    {
++        var p=Parse<RootPolicy>(store.Read("policy.json"));
++        using var id=WindowsIdentity.GetCurrent();
++        Equal(id.User.Value,p.Issuer);
++        if(new WindowsPrincipal(id).IsInRole(WindowsBuiltInRole.Administrator) ||
++            new[]{p.Issuer,p.Observer,p.Controller}.Distinct().Count()!=3) throw new UnauthorizedAccessException("role isolation");
++        foreach(string sid in new[]{p.Issuer,p.Observer,p.Controller}) {
++            var identity=new SecurityIdentifier(sid);
++            if(identity.AccountDomainSid==null || !sid.StartsWith("S-1-5-21-",StringComparison.Ordinal))
++                throw new UnauthorizedAccessException("dedicated account SID required");
++            Equal(identity.Value,sid);
++        }
++        byte[] manifest=store.Read("manifest.json");
++        byte[] key=VerifyRoot(p,manifest,store.Read("manifest.sig",256));
++        var release=Parse<Release>(manifest);
++        Equal(PolicyDigest(p),release.PolicyBinding);
++        var approval=Parse<SignedApproval>(store.Read("approval.json"));
++        Equal(approval.Approval.Manifest,p.ManifestHash);
++        Equal(approval.Approval.Owner,p.Owner);
++        // Authenticate scope and time again at issue/redemption.
++        using var verifier=ECDsa.Create();
++        verifier.ImportSubjectPublicKeyInfo(key,out _);
++        if (!verifier.VerifyData(approval.Approval.Payload(),Convert.FromBase64String(approval.Signature),HashAlgorithmName.SHA256)
++            || approval.Approval.Scope!=GrantIssuer.Scope || approval.Approval.Id==Guid.Empty ||
++            DateTimeOffset.UtcNow.ToUnixTimeSeconds()<approval.Approval.From ||
++            DateTimeOffset.UtcNow.ToUnixTimeSeconds()>=approval.Approval.Until)
++            throw new UnauthorizedAccessException("approval before launch");
++        return (p,release,key,approval);
++    }
++}
++
++// Offline projection of ordinary loose Git objects exported at provisioning.
++// Resolve commit -> binary tree entries -> regular blob, verifying every object
++// header, length and object ID. No inherited Git config, hooks, refs or filters.
++internal sealed class GitSnapshot
++{
++    private readonly Func<string,byte[]> read;
++    internal GitSnapshot(Func<string,byte[]> readCompressed) { read=readCompressed; }
++    internal static readonly string[] Implementation = {
++        "GrantChannel.cs","GrantIssuer.cs","Manifest.cs","ObservedRun.cs","WindowsGrantSession.cs",
++        "WindowsLaunchBoundary.cs","SyntheticTests.cs","Run-Synthetic.ps1","ProtectedStore.cs","Release.cs",
++        "WindowsLauncher.cs","ReviewCases.cs"
++    };
++    internal static readonly string[] GovernanceFiles = {
++        "AGENTS.md","TODOLIST.md","docs/INDEX.md","docs/LESSONS_LEARNED.md","docs/BASELINE_REGISTRY.json",
++        "docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md","docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md",
++        "docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md","docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md",
++        "docs/product/BTWN_PROGRAM_SCOPE_POLICY.md","docs/product/BTWN_V1_0_RELEASE_SCOPE.md",
++        "docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md","docs/technical/STEP09_API_SECURITY.md"
++    };
++    private byte[] Object(string id,string kind)
++    {
++        if(!Regex.IsMatch(id,@"\A[0-9a-f]{40}\z")) throw new InvalidDataException("Git ID");
++        using var input=new MemoryStream(read(id));
++        using var z=new ZLibStream(input,CompressionMode.Decompress);
++        using var output=new MemoryStream();
++        byte[] buffer=new byte[8192];
++        int n;
++        while((n=z.Read(buffer))>0) {
++            if(output.Length+n>32*1024*1024) throw new InvalidDataException("Git object too large");
++            output.Write(buffer,0,n);
++        }
++        byte[] raw=output.ToArray();
++        Bootstrap.Equal(Convert.ToHexString(SHA1.HashData(raw)).ToLowerInvariant(),id);
++        int end=Array.IndexOf(raw,(byte)0);
++        if(end<0) throw new InvalidDataException("Git header");
++        Bootstrap.Equal(Encoding.ASCII.GetString(raw,0,end),kind+" "+(raw.Length-end-1).ToString(System.Globalization.CultureInfo.InvariantCulture));
++        return raw[(end+1)..];
++    }
++    internal string Tree(string commit)
++    {
++        var match=Regex.Match(Encoding.UTF8.GetString(Object(commit,"commit")),@"\Atree ([0-9a-f]{40})\n");
++        if(!match.Success) throw new InvalidDataException("commit tree");
++        return match.Groups[1].Value;
++    }
++    internal string Resolve(string tree,string path)
++    {
++        string[] parts=path.Split('/');
++        for(int depth=0;depth<parts.Length;depth++)
++        {
++            byte[] data=Object(tree,"tree");
++            string found=null;
++            for(int i=0;i<data.Length;)
++            {
++                int sp=Array.IndexOf(data,(byte)32,i), nul=Array.IndexOf(data,(byte)0,i);
++                if(sp<=i || nul<=sp || nul+21>data.Length) throw new InvalidDataException("Git tree entry");
++                string name=Encoding.UTF8.GetString(data,sp+1,nul-sp-1);
++                if(name==parts[depth]) {
++                    if(found!=null) throw new InvalidDataException("duplicate tree name");
++                    string mode=Encoding.ASCII.GetString(data,i,sp-i);
++                    if(depth==parts.Length-1 ? mode!="100644" && mode!="100755" : mode!="40000")
++                        throw new InvalidDataException("Git entry type");
++                    found=Convert.ToHexString(data.AsSpan(nul+1,20)).ToLowerInvariant();
++                }
++                i=nul+21;
++            }
++            tree=found ?? throw new InvalidDataException("missing Git path");
++        }
++        return tree;
++    }
++    internal void Verify(Release r)
++    {
++        Bootstrap.Equal(Tree(r.Candidate),r.CandidateTree);
++        Bootstrap.Equal(Tree(r.Governance),r.GovernanceTree);
++        const string folder="Development/Review/B53_F06_R33/";
++        var expected=Implementation.Select(name=>folder+name).Concat(GovernanceFiles).ToArray();
++        if(r.SourceHashes.Count!=expected.Length) throw new InvalidDataException("source set");
++        foreach(string path in expected) {
++            string blob=Resolve(r.CandidateTree,path);
++            if(!path.StartsWith(folder,StringComparison.Ordinal))
++                Bootstrap.Equal(blob,Resolve(r.GovernanceTree,path));
++            byte[] bytes=Object(blob,"blob");
++            Bootstrap.Equal(Bootstrap.Hash(bytes),r.SourceHashes[path]);
++            if(path=="docs/BASELINE_REGISTRY.json") {
++                Bootstrap.Equal(blob,r.RegistryBlob);
++                using var json=JsonDocument.Parse(bytes);
++                Bootstrap.Equal(json.RootElement.GetProperty("version").GetString(),r.RegistryVersion);
++                if(json.RootElement.GetProperty("records").GetArrayLength()!=r.RegistryCount) throw new InvalidDataException("registry count");
++            }
++        }
++    }
++
++    internal void VerifyArchivedSources()
++    {
++        const string directory="Development/Review/B53_INTEGRATION_RESUME_R3_2_20261205/CJ_B53_INTEGRATION_RESUME_R3_2";
++        string tree=Tree("736bf0e596d92483593cd79ee99f501eb634c319");
++        string controller=Resolve(tree,directory+".ps1"), observer=Resolve(tree,directory+"_OBSERVER.ps1");
++        Bootstrap.Equal(Bootstrap.Hash(Object(controller,"blob")),"2A7616682A0EC1BD22E1E8588B2CBB7AB17E44C83C17A4F9A04B040998BDCD9F");
++        Bootstrap.Equal(Bootstrap.Hash(Object(observer,"blob")),"0D038ED4D891BA74EBBFE339E4064E505A0FAE2054B2A857F0A04E08B878CA36");
++    }
++}
+diff --git a/Development/Review/B53_F06_R33/ReviewCases.cs b/Development/Review/B53_F06_R33/ReviewCases.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6deafe6f884c74738c3644283355bfa73997a97
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/ReviewCases.cs
+@@ -0,0 +1,131 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.IO.Compression;
++using System.Linq;
++using System.Security.AccessControl;
++using System.Security.Cryptography;
++using System.Text;
++using System.Text.Json;
++
++namespace B53.R33;
++
++public static class ReviewCases
++{
++    private static void Reject(Action test,Type error)
++    {
++        try { test(); } catch(Exception ex) when(ex.GetType()==error) {return;}
++        throw new Exception("expected rejection: "+error.Name);
++    }
++    private sealed class Objects
++    {
++        internal readonly Dictionary<string,byte[]> Data=new();
++        internal readonly Dictionary<string,string> Hashes=new();
++        internal string Add(string type,byte[] data)
++        {
++            byte[] raw=Encoding.ASCII.GetBytes(type+" "+data.Length+"\0").Concat(data).ToArray();
++            string id=Convert.ToHexString(SHA1.HashData(raw)).ToLowerInvariant();
++            using var output=new MemoryStream();
++            using(var z=new ZLibStream(output,CompressionLevel.Fastest,true)) z.Write(raw);
++            Data[id]=output.ToArray();
++            return id;
++        }
++        internal string Tree(Dictionary<string,byte[]> files,string prefix="")
++        {
++            using var tree=new MemoryStream();
++            foreach(var group in files.GroupBy(pair=>pair.Key.Split('/')[0]).OrderBy(group=>group.Key,StringComparer.Ordinal)) {
++                string name=group.Key,mode,id;
++                if(group.First().Key==name) {
++                    byte[] data=group.Single().Value;
++                    mode="100644"; id=Add("blob",data); Hashes[prefix+name]=Bootstrap.Hash(data);
++                } else {
++                    mode="40000"; id=Tree(group.ToDictionary(p=>p.Key[(name.Length+1)..],p=>p.Value),prefix+name+"/");
++                }
++                tree.Write(Encoding.UTF8.GetBytes(mode+" "+name+"\0"));
++                tree.Write(Convert.FromHexString(id));
++            }
++            return Add("tree",tree.ToArray());
++        }
++        internal Release Build()
++        {
++            var files=GitSnapshot.GovernanceFiles.Concat(GitSnapshot.Implementation.Select(n=>"Development/Review/B53_F06_R33/"+n))
++                .ToDictionary(n=>n,n=>Encoding.UTF8.GetBytes(n));
++            files["docs/BASELINE_REGISTRY.json"]=Encoding.UTF8.GetBytes("{\"version\":\"1.95\",\"records\":[1,2]}");
++            string tree=Tree(files),commit=Add("commit",Encoding.ASCII.GetBytes("tree "+tree+"\n\nfixture\n"));
++            string blob=Add("blob",files["docs/BASELINE_REGISTRY.json"]);
++            return new(commit,tree,commit,tree,blob,"1.95",2,"fixture",Hashes,new());
++        }
++    }
++    public static void Run(int number)
++    {
++        switch(number)
++        {
++        case 19: {
++            using var owner=ECDsa.Create(ECCurve.NamedCurves.nistP256);
++            using var other=ECDsa.Create(ECCurve.NamedCurves.nistP256);
++            byte[] manifest="fixture"u8.ToArray(),pub=owner.ExportSubjectPublicKeyInfo();
++            var p=new RootPolicy("owner",Convert.ToBase64String(pub),Bootstrap.Hash(pub),1,Bootstrap.Hash(manifest),"audit","I","O","C","obs","ctl");
++            byte[] sig=owner.SignData(manifest,HashAlgorithmName.SHA256);
++            Bootstrap.VerifyRoot(p,manifest,sig);
++            Reject(()=>Bootstrap.VerifyRoot(p with {OwnerSpki=Convert.ToBase64String(other.ExportSubjectPublicKeyInfo())},manifest,
++                other.SignData(manifest,HashAlgorithmName.SHA256)),typeof(InvalidDataException));
++            Reject(()=>Bootstrap.VerifyRoot(p,"stale"u8.ToArray(),sig),typeof(InvalidDataException));
++            Reject(()=>Bootstrap.Equal(Bootstrap.PolicyDigest(p),Bootstrap.PolicyDigest(p with {Epoch=2})),typeof(InvalidDataException));
++            var package=new[]{"policy.json","manifest.json","manifest.sig","approval.json","objects","ledger","audit-fault","issuer.exe","observer.exe","controller.exe"};
++            ProtectedStore.CheckPackageNames(package);
++            Reject(()=>ProtectedStore.CheckPackageNames(package.Append("issuer.dll")),typeof(InvalidDataException));
++            break;
++        }
++        case 20: {
++            var objects=new Objects(); var r=objects.Build(); var git=new GitSnapshot(id=>objects.Data[id]); git.Verify(r);
++            foreach(var changed in new[]{r with {CandidateTree=r.RegistryBlob},r with {GovernanceTree=r.RegistryBlob},
++                r with {RegistryBlob=r.Candidate},r with {RegistryCount=3},r with {RegistryVersion="old"}})
++                Reject(()=>git.Verify(changed),typeof(InvalidDataException));
++            foreach(string f in GitSnapshot.Implementation) {
++                var h=new Dictionary<string,string>(r.SourceHashes); h["Development/Review/B53_F06_R33/"+f]="wrong";
++                Reject(()=>git.Verify(r with {SourceHashes=h}),typeof(InvalidDataException));
++            }
++            objects.Data[r.RegistryBlob]=objects.Data[r.Candidate];
++            Reject(()=>git.Verify(r),typeof(InvalidDataException)); break;
++        }
++        case 21:
++            WindowsLaunchBoundary.ValidateContainment(true,true,0x2000);
++            Reject(()=>WindowsLaunchBoundary.ValidateContainment(false,true,0x2000),typeof(UnauthorizedAccessException));
++            Reject(()=>WindowsLaunchBoundary.ValidateContainment(true,false,0x2000),typeof(UnauthorizedAccessException));
++            Reject(()=>WindowsLaunchBoundary.ValidateContainment(true,true,0x2800),typeof(UnauthorizedAccessException));
++            Reject(()=>WindowsLaunchBoundary.ValidateContainment(true,true,0),typeof(UnauthorizedAccessException));break;
++        case 22: {
++            // Pure descriptor bytes; no filesystem ACL read or modification.
++            var allowed=new RawSecurityDescriptor("O:SYG:SYD:P(A;;FA;;;SY)(A;;FR;;;BU)");
++            ProtectedStore.CheckAcl(allowed,null,false);
++            foreach(var s in new[]{"O:BUG:SYD:P(A;;FA;;;SY)","O:SYG:SYD:P(A;;FW;;;BU)",
++                "O:SYG:SYD:P(A;OIIO;FA;;;BU)","O:SYG:SYD:P(A;;DC;;;BU)"})
++                Reject(()=>ProtectedStore.CheckAcl(new RawSecurityDescriptor(s),"S-1-5-21-1-2-3-1234",false),
++                    typeof(UnauthorizedAccessException));
++            break;
++        }
++        case 23: {
++            var b=new ReportBinding(Guid.NewGuid(),"manifest",Guid.NewGuid(),new Peer("observer",1,10),new Peer("child",2,20));
++            byte[] bytes=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b}); var frame=new PublishedReport(b,bytes,Bootstrap.Hash(bytes));
++            WindowsGrantSession.AuthenticateReport(b,b.Observer,frame);
++            foreach(var wrong in new[]{b with {Approval=Guid.NewGuid()},b with {Instance=Guid.NewGuid()},
++                b with {Manifest="other"},b with {Observer=b.Observer with {Created=11}},b with {Controller=b.Controller with {Pid=3}}})
++                Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Binding=wrong}),typeof(UnauthorizedAccessException));
++            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Controller,frame),typeof(UnauthorizedAccessException));
++            byte[] stale=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b with {Instance=Guid.NewGuid()}});
++            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,new PublishedReport(b,stale,Bootstrap.Hash(stale))),typeof(UnauthorizedAccessException));
++            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Bytes="altered"u8.ToArray()}),typeof(InvalidDataException));
++            break;
++        }
++        case 24: {
++            using var signer=ECDsa.Create(ECCurve.NamedCurves.nistP256);
++            var data="audit"u8.ToArray();
++            var seal=new WindowsGrantSession.Seal(data,signer.SignData(data,HashAlgorithmName.SHA256));
++            WindowsGrantSession.VerifySeal(seal,signer);
++            Reject(()=>WindowsGrantSession.VerifySeal(seal with {Content="changed"u8.ToArray()},signer),typeof(InvalidDataException));
++            break;
++        }
++        default: throw new ArgumentOutOfRangeException();
++        }
++    }
++}
+diff --git a/Development/Review/B53_F06_R33/Run-Synthetic.ps1 b/Development/Review/B53_F06_R33/Run-Synthetic.ps1
+index 7887368926b0a5b300d16e1ae97ccc800865a967..76f0624bb0c04cbdf267173fcfea84f6db43e417 100644
+--- a/Development/Review/B53_F06_R33/Run-Synthetic.ps1
++++ b/Development/Review/B53_F06_R33/Run-Synthetic.ps1
+@@ -1,33 +1,126 @@
+ #Requires -Version 7.6.10
+-param([Parameter(Mandatory)][string]$Evidence)
+-$ErrorActionPreference = 'Stop'
+-if (Test-Path -LiteralPath $Evidence) { throw 'New evidence path required' }
+-$null = New-Item -ItemType Directory -Path $Evidence
+-$names = @('valid grant and audit','foreign signer','signed field modification','owner scope and ID',
++param([Parameter(Mandatory)][ValidatePattern('^pr75-[a-z0-9-]{1,40}$')][string]$Run,
++    [switch]$Worker,[switch]$Contender)
++$ErrorActionPreference='Stop'
++$root='E:\Code\Unity Hub\Code\CoupleJudge\Development\R33Evidence'
++$evidence=Join-Path $root $Run
++$files=@('GrantIssuer.cs','GrantChannel.cs','Manifest.cs','ObservedRun.cs','WindowsGrantSession.cs',
++    'WindowsLaunchBoundary.cs','ProtectedStore.cs','Release.cs','WindowsLauncher.cs','SyntheticTests.cs','ReviewCases.cs')
++$names=@('valid grant and audit','foreign signer','signed field modification','owner scope and ID',
+     'validity boundaries','source and governing file drift','registry binding','issuer principal',
+     'observer authentication','child SID and PID','process generation','exact job membership',
+     'observer lifetime','invalid capability','repeat redemption','restart approval replay',
+-    'concurrent redemption','audit fault burns grant')
+-$paths = @('GrantIssuer.cs','GrantChannel.cs','Manifest.cs','ObservedRun.cs','WindowsGrantSession.cs','WindowsLaunchBoundary.cs','SyntheticTests.cs') |
+-    ForEach-Object { Join-Path $PSScriptRoot $_ }
+-$hashes = @($paths + $PSCommandPath | Get-FileHash | Select-Object @{n='file';e={Split-Path $_.Path -Leaf}},Hash)
+-$results = @()
+-$failure = $null
++    'concurrent redemption','audit fault burns grant','protected root substitution and rotation',
++    'verified Git objects and complete source set','two-role Job policy','storage descriptor rejection',
++    'authenticated report and replay binding','signed audit tamper rejection','cross-process exclusive grant and restart')
++function Write-New([string]$Name,[string]$Text) {
++    $path=Join-Path $evidence $Name
++    $stream=[IO.FileStream]::new($path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read)
++    try { $stream.Write([Text.Encoding]::UTF8.GetBytes($Text)); $stream.Flush($true) } finally {$stream.Dispose()}
++}
++# Evidence storage only. Directory handles deny rename through process exit.
++# No enumeration, account lookup, ACL operation or candidate native API.
++Add-Type -TypeDefinition @'
++using System;
++using System.ComponentModel;
++using System.IO;
++using System.Runtime.InteropServices;
++using Microsoft.Win32.SafeHandles;
++public static class R33EvidencePath {
++    [DllImport("kernel32",CharSet=CharSet.Unicode,SetLastError=true)]
++    static extern SafeFileHandle CreateFileW(string p,uint a,uint s,IntPtr sa,int d,int f,IntPtr t);
++    [DllImport("kernel32",CharSet=CharSet.Unicode,SetLastError=true)]
++    static extern bool CreateDirectoryW(string p,IntPtr sa);
++    [DllImport("kernel32",SetLastError=true)]
++    static extern bool GetFileInformationByHandleEx(SafeFileHandle f,int c,out Attr data,int size);
++    [StructLayout(LayoutKind.Sequential)] struct Attr {public uint flags,tag;}
++    public static SafeFileHandle Hold(string p) {
++        var h=CreateFileW(p,128,3,IntPtr.Zero,3,0x02200000,IntPtr.Zero);
++        try {
++            if(h.IsInvalid || !GetFileInformationByHandleEx(h,9,out var a,8)) throw new Win32Exception();
++            if((a.flags&0x410)!=0x10) throw new IOException("evidence directory alias");
++            return h;
++        } catch {h.Dispose();throw;}
++    }
++    public static void Create(string p) { if(!CreateDirectoryW(p,IntPtr.Zero)) throw new Win32Exception(); }
++}
++'@
++$holds=[Collections.Generic.List[IDisposable]]::new()
+ try {
+-    Add-Type -Path $paths
+-    for ($i=0; $i -lt $names.Count; $i++) {
+-        $status = 'PASS'
+-        $detail = $null
+-        try { [B53.R33.SyntheticTests]::Run($i+1, $Evidence) }
+-        catch { $status = 'FAIL'; $detail = $_.Exception.GetBaseException().Message }
+-        $results += [ordered]@{id=$i+1; name=$names[$i]; status=$status; detail=$detail}
++    $chain=[Collections.Generic.Stack[string]]::new()
++    $part=[IO.DirectoryInfo]::new($root)
++    while($null -ne $part){$chain.Push($part.FullName);$part=$part.Parent}
++    foreach($p in $chain){$holds.Add([R33EvidencePath]::Hold($p))}
++    if(-not ($Worker -or $Contender)){[R33EvidencePath]::Create($evidence)}
++    $holds.Add([R33EvidencePath]::Hold($evidence))
++    if(-not ($Worker -or $Contender)){
++        $psi=[Diagnostics.ProcessStartInfo]::new([Environment]::ProcessPath)
++        $psi.UseShellExecute=$false
++        $psi.RedirectStandardOutput=$true
++        $psi.RedirectStandardError=$true
++        foreach($arg in @('-NoProfile','-NonInteractive','-File',$PSCommandPath,'-Run',$Run,'-Worker')){$psi.ArgumentList.Add($arg)}
++        $process=[Diagnostics.Process]::Start($psi)
++        $out=$process.StandardOutput.ReadToEndAsync()
++        $err=$process.StandardError.ReadToEndAsync()
++        $process.WaitForExit()
++        Write-New 'stdout.txt' $out.Result
++        Write-New 'stderr.txt' $err.Result
++        Write-New 'exit.txt' ([string]$process.ExitCode)
++        [Console]::Out.Write($out.Result);[Console]::Error.Write($err.Result)
++        exit $process.ExitCode
++    }
++    $repo=(Get-Item -LiteralPath $PSScriptRoot).Parent.Parent.Parent.FullName
++    $head=git -C $repo rev-parse HEAD
++    if($LASTEXITCODE -ne 0){throw 'source HEAD unavailable'}
++    $hashes=foreach($name in ($files+'Run-Synthetic.ps1')){
++        $path=Join-Path $PSScriptRoot $name
++        $blob=git -C $repo rev-parse "${head}:Development/Review/B53_F06_R33/$name"
++        if($LASTEXITCODE -ne 0){throw 'missing committed source'}
++        $actual=git -C $repo hash-object --no-filters -- $path
++        if($LASTEXITCODE -ne 0 -or $actual -cne $blob){throw "source differs from HEAD: $name"}
++        [ordered]@{file=$name;sha256=(Get-FileHash -LiteralPath $path).Hash;blob=$blob}
+     }
+-} catch { $failure = $_.Exception.Message }
+-$exitCode = [int]($null -ne $failure -or $results.Count -ne 18 -or @($results | Where-Object status -eq FAIL).Count -gt 0)
+-[ordered]@{scope='Reconstructed synthetic coverage; ephemeral keys, modeled peers and Job; no native calls';
+-    pwsh=$PSVersionTable.PSVersion.ToString(); dotnet=[Environment]::Version.ToString(); sources=$hashes;
+-    results=$results; failure=$failure; exit=$exitCode} | ConvertTo-Json -Depth 6 |
+-    Set-Content -LiteralPath (Join-Path $Evidence 'results.json') -Encoding utf8NoBOM
+-$results | ForEach-Object { Write-Output "$($_.id) $($_.name) $($_.status) $($_.detail)" }
+-if ($failure) { Write-Output $failure }
+-exit $exitCode
++    $compiled=$false
++    $results=@()
++    $failure=$null
++    try {
++        $paths=$files | ForEach-Object {Join-Path $PSScriptRoot $_}
++        Add-Type -Path $paths -ErrorAction Stop
++        if($Contender){exit ([B53.R33.SyntheticTests]::Contend($evidence))}
++        $compiled=$true
++        Write-Output 'Add-Type compiled all candidate and synthetic C# sources.'
++        for ($i=1;$i -le $names.Count;$i++){
++            $detail=$null
++            try {
++                if($i -le 18){[B53.R33.SyntheticTests]::Run($i,$evidence)}
++                elseif($i -lt 25){[B53.R33.ReviewCases]::Run($i)}
++                else {
++                    [B53.R33.SyntheticTests]::PrepareContenders($evidence)
++                    $start=[Diagnostics.ProcessStartInfo]::new([Environment]::ProcessPath)
++                    $start.UseShellExecute=$false
++                    foreach($a in @('-NoProfile','-NonInteractive','-File',$PSCommandPath,'-Run',$Run,'-Contender')){$start.ArgumentList.Add($a)}
++                    $left=[Diagnostics.Process]::Start($start)
++                    $right=[Diagnostics.Process]::Start($start)
++                    $left.WaitForExit();$right.WaitForExit()
++                    $later=[Diagnostics.Process]::Start($start);$later.WaitForExit()
++                    $codes=@($left.ExitCode,$right.ExitCode) | Sort-Object
++                    if(($codes -join ',') -ne '0,17' -or $later.ExitCode -ne 17){throw "contender outcomes $codes, restart $($later.ExitCode)"}
++                    Write-Output "Contenders $($left.ExitCode), $($right.ExitCode). Fresh process $($later.ExitCode)."
++                }
++            }
++            catch {$detail=$_.Exception.GetBaseException().Message}
++            $status=if($null -eq $detail){'PASS'}else{'FAIL'}
++            $results+=[ordered]@{id=$i;name=$names[$i-1];status=$status;detail=$detail}
++            Write-Output "$i $($names[$i-1]) $status $detail"
++        }
++    } catch {$failure=$_.Exception.Message;[Console]::Error.WriteLine($failure)}
++    $exitCode=[int](-not $compiled -or $results.Count -ne $names.Count -or @($results|Where-Object status -eq FAIL).Count -gt 0)
++    $compile=[ordered]@{operation='Add-Type -Path (11 named C# sources) -ErrorAction Stop';success=$compiled;error=$failure}
++    Write-New 'compile.json' ($compile|ConvertTo-Json)
++    $report=[ordered]@{head=$head;sources=$hashes;compile=$compile;exit=$exitCode;results=$results;
++        scope='Synthetic only. No candidate native calls, accounts, ACL changes, key deployment or runtime.';
++        os=[Environment]::OSVersion.VersionString;arch=[Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString();
++        pwsh=$PSVersionTable.PSVersion.ToString();dotnet=[Environment]::Version.ToString();git=(git --version)}
++    Write-New 'results.json' ($report|ConvertTo-Json -Depth 8)
++    exit $exitCode
++} finally {foreach($h in $holds){$h.Dispose()}}
+diff --git a/Development/Review/B53_F06_R33/SyntheticTests.cs b/Development/Review/B53_F06_R33/SyntheticTests.cs
+index deee1fa2a323288f12d9f97e3e1f6c83ad17802a..de6c3e40657e44baf56f5cfab1cbf4048285d676 100644
+--- a/Development/Review/B53_F06_R33/SyntheticTests.cs
++++ b/Development/Review/B53_F06_R33/SyntheticTests.cs
+@@ -212,11 +212,42 @@ public sealed class SyntheticTests : IDisposable
+                 Deny(() => issuer.Consume(interrupted), "no grant");
+                 Deny(() => issuer.Complete(Outcome), "no redemption");
+                 Deny(() => (Outcome() with {PublishedSha256=new string('0',64)}).Verify(),"report integrity");
++                using(var auditFailure=new SyntheticTests(dir)) {
++                    auditFailure.issuer.Consume(auditFailure.Ready());
++                    Deny(()=>auditFailure.issuer.Complete(()=>Outcome() with {ObserverExit=1}),"supervision");
++                    Check(File.Exists(Path.Combine(auditFailure.dir,auditFailure.a.Id.ToString("N")+".failed")));
++                    Deny(()=>auditFailure.issuer.Complete(Outcome),"no redemption");
++                }
+                 break;
+             default: throw new ArgumentOutOfRangeException();
+         }
+     }
+     public void Dispose() => key.Dispose();
++    // Independent worker processes receive only the public synthetic approval.
++    public static void PrepareContenders(string evidence)
++    {
++        using var signer=ECDsa.Create(ECCurve.NamedCurves.nistP256);
++        var approval=new Approval(Guid.NewGuid(),"owner",GrantIssuer.Scope,Measure(),100,200);
++        var bytes=System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new Contention(
++            signer.ExportSubjectPublicKeyInfo(),approval,signer.SignData(approval.Payload(),HashAlgorithmName.SHA256)));
++        using var file=new FileStream(Path.Combine(evidence,"contention.json"),FileMode.CreateNew);
++        file.Write(bytes);
++    }
++    private sealed record Contention(byte[] PublicKey,Approval Approval,byte[] Signature);
++    public static int Contend(string evidence)
++    {
++        var data=Bootstrap.Parse<Contention>(File.ReadAllBytes(Path.Combine(evidence,"contention.json")));
++        var boundary=new FixtureBoundary { ManifestHash=Measure() };
++        boundary.Peer=boundary.Observer;
++        var issuer=new GrantIssuer(data.PublicKey,"owner","issuer","observer","child",boundary.ManifestHash,
++            evidence,boundary,()=>150);
++        try {
++            byte[] ticket=issuer.Issue(data.Approval,data.Signature);
++            boundary.Peer=boundary.Child;
++            issuer.Consume(ticket);
++            return 0;
++        } catch(IOException ex) when ((ex.HResult & 65535) is 80 or 183) {return 17;}
++    }
+     public static void Run(int index, string output)
+     {
+         using var test = new SyntheticTests(output);
+diff --git a/Development/Review/B53_F06_R33/WindowsGrantSession.cs b/Development/Review/B53_F06_R33/WindowsGrantSession.cs
+index ee3874777c7fb7ade1a8f77221a216ef9ee1b0d4..70edbcb0f58d002f582db96619f10c331a6fb831 100644
+--- a/Development/Review/B53_F06_R33/WindowsGrantSession.cs
++++ b/Development/Review/B53_F06_R33/WindowsGrantSession.cs
+@@ -1,82 +1,223 @@
+ using System;
++using System.Buffers.Binary;
+ using System.Diagnostics;
+ using System.IO;
+ using System.IO.Pipes;
++using System.Runtime.InteropServices;
+ using System.Security.Cryptography;
++using System.Security.Principal;
++using System.Text.Json;
+ using System.Threading;
+ using System.Threading.Tasks;
+-using Microsoft.Win32.SafeHandles;
+ 
+ namespace B53.R33;
+ 
+-// Source-only host entry. Handles, trust anchors, approved manifest, fixed
+-// protected ledger and deadline belong to the external low-privilege issuer.
+-// Each instance is for a single launch; the issuer owns and serializes both
+-// authenticated connections. No untrusted request selects files or processes.
++public sealed record ReportBinding(Guid Approval,string Manifest,Guid Instance,Peer Observer,Peer Controller);
++internal sealed record PublishedReport(ReportBinding Binding,byte[] Bytes,string Sha256);
+ public static class WindowsGrantSession
+ {
+-    public static async Task AuthorizeChild(Process observer, Process child, SafeFileHandle job,
+-        NamedPipeServerStream observerPipe, NamedPipeServerStream childPipe,
+-        byte[] ownerPublicKey, string owner, string issuerSid, string observerSid, string childSid,
+-        string approvedManifest, string ledger, Func<string> measureLockedManifest,
+-        Approval approval, byte[] signature, Func<Launch, CancellationToken, Task<ObservedRun>> supervise,
+-        CancellationToken deadline)
++    private static string PipeName(Guid id,string role) => "BTWN.R33."+id.ToString("N")+"."+role;
++    private static long Now() => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
++    private static async Task<byte[]> ReadFrame(Stream pipe,int max,CancellationToken ct)
+     {
+-        using var ownedJob = job; // host transfers its sole non-inheritable job handle
+-        using var lifetime = CancellationTokenSource.CreateLinkedTokenSource(deadline);
+-        lifetime.CancelAfter(TimeSpan.FromMinutes(30)); // retained R3.2 upper bound
+-        var token = lifetime.Token;
+-        NamedPipeServerStream active = observerPipe;
+-        var boundary = new WindowsLaunchBoundary(observer, child, job, () => active, measureLockedManifest);
+-        var issuer = new GrantIssuer(ownerPublicKey, owner, issuerSid, observerSid, childSid,
+-            approvedManifest, ledger, boundary, () => DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+-        var channel = new GrantChannel(issuer);
+-        await observerPipe.WaitForConnectionAsync(token);
+-        // RunAsClient impersonates the security context of the last message read.
+-        var hello = new byte[1];
+-        await observerPipe.ReadExactlyAsync(hello.AsMemory(), token);
+-        if (hello[0] != 1) throw new InvalidDataException("observer hello");
+-        channel.ObserverConnected(approval, signature);
+-        Launch launched = boundary.HeldLaunch();
+-        active = childPipe;
+-        await childPipe.WaitForConnectionAsync(token);
+-        await childPipe.ReadExactlyAsync(hello.AsMemory(), token);
+-        if (hello[0] != 2) throw new InvalidDataException("child hello");
+-        await channel.ChildConnected(childPipe, token);
+-        var observed = await supervise(launched, token).WaitAsync(token);
+-        token.ThrowIfCancellationRequested();
+-        issuer.Complete(() => boundary.MeasureExit(observed));
++        var prefix=new byte[4];
++        await pipe.ReadExactlyAsync(prefix,ct);
++        int count=BinaryPrimitives.ReadInt32LittleEndian(prefix);
++        if(count<=0 || count>max) throw new InvalidDataException("frame size");
++        byte[] data=new byte[count];
++        await pipe.ReadExactlyAsync(data,ct);
++        return data;
+     }
+-
+-    public static async Task EnterObserver(NamedPipeClientStream pipe, Process heldIssuer,
+-        Peer trustedIssuer, CancellationToken deadline)
++    private static async Task SendFrame(Stream pipe,byte[] data,CancellationToken ct)
++    {
++        byte[] prefix=new byte[4];
++        BinaryPrimitives.WriteInt32LittleEndian(prefix,data.Length);
++        await pipe.WriteAsync(prefix,ct);
++        await pipe.WriteAsync(data,ct);
++        await pipe.FlushAsync(ct);
++    }
++    internal static ObservedRun AuthenticateReport(ReportBinding expected,Peer observed,PublishedReport frame)
++    {
++        if(observed!=expected.Observer || frame.Binding!=expected || frame.Bytes==null || frame.Bytes.Length>1048576)
++            throw new UnauthorizedAccessException("report publisher or launch");
++        Bootstrap.Equal(Bootstrap.Hash(frame.Bytes),frame.Sha256);
++        using var json=JsonDocument.Parse(frame.Bytes);
++        int count=0;
++        foreach(var property in json.RootElement.EnumerateObject()) {
++            if(property.Name!="r33_binding") continue;
++            count++;
++            if(property.Value.Deserialize<ReportBinding>(Bootstrap.Json)!=expected)
++                throw new UnauthorizedAccessException("stale observer payload");
++        }
++        if(count!=1) throw new InvalidDataException("missing or duplicate report binding");
++        return new ObservedRun(0,0,false,true,true,new MemoryStream(frame.Bytes,false),frame.Sha256);
++    }
++    internal sealed record Seal(byte[] Content,byte[] Signature);
++    internal static byte[] VerifySeal(Seal sealedRecord,ECDsa key)
+     {
+-        WindowsLaunchBoundary.CheckServer(pipe, heldIssuer, trustedIssuer);
+-        await pipe.WriteAsync(new byte[] { 1 }.AsMemory(), deadline);
+-        await pipe.FlushAsync(deadline);
++        if (!key.VerifyData(sealedRecord.Content,sealedRecord.Signature,HashAlgorithmName.SHA256))
++            throw new InvalidDataException("audit signature");
++        return sealedRecord.Content;
++    }
++    internal static void Audit(string dir,string name,object record,ECDsa key)
++    {
++        byte[] content=JsonSerializer.SerializeToUtf8Bytes(record);
++        byte[] signature=key.SignData(content,HashAlgorithmName.SHA256);
++        using var file=new FileStream(Path.Combine(dir,name),FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None,4096,FileOptions.WriteThrough);
++        file.Write(JsonSerializer.SerializeToUtf8Bytes(new Seal(content,signature)));
++        file.Flush(true);
++        file.Position=0;
++        var persisted=JsonSerializer.Deserialize<Seal>(file,Bootstrap.Json);
++        if (!VerifySeal(persisted,key).AsSpan().SequenceEqual(content)) throw new InvalidDataException("audit readback");
+     }
+ 
+-    // The controller must finish this handshake before entering scoped work.
+-    // Its deployment bootstrap retains the independently authenticated issuer.
+-    public static async Task RunController(NamedPipeClientStream pipe, Process heldIssuer,
+-        Peer trustedIssuer, Func<CancellationToken,Task> reviewedControllerBody, CancellationToken deadline)
++    // Sole issuer entry. All inputs, including current approval, are selected
++    // by protected offline provisioning. No command-line or peer policy input.
++    public static async Task AuthorizeChild()
+     {
+-        WindowsLaunchBoundary.CheckServer(pipe, heldIssuer, trustedIssuer);
+-        await pipe.WriteAsync(new byte[] { 2 }.AsMemory(), deadline);
+-        await pipe.FlushAsync(deadline);
+-        var ticket = new byte[32];
+-        try
+-        {
+-            await pipe.ReadExactlyAsync(ticket.AsMemory(), deadline);
+-            await pipe.WriteAsync(ticket.AsMemory(), deadline);
+-            await pipe.FlushAsync(deadline);
+-            var ack = new byte[1];
+-            await pipe.ReadExactlyAsync(ack.AsMemory(), deadline);
+-            WindowsLaunchBoundary.CheckServer(pipe, heldIssuer, trustedIssuer);
+-            if (ack[0] != 1) throw new UnauthorizedAccessException("issuer denied");
++        try { await RunProtected(); }
++        catch(Exception failure) {
++            // Independent Windows Application log for bootstrap failures and
++            // unavailable journals. Never register/configure a source here.
++            try { LogFailure(failure.GetType().Name); }
++            catch(Exception auditFailure) {throw new AggregateException("issuer and fallback audit failed",failure,auditFailure);}
++            throw;
+         }
+-        finally { CryptographicOperations.ZeroMemory(ticket); }
+-        deadline.ThrowIfCancellationRequested();
+-        await reviewedControllerBody(deadline);
++    }
++    [DllImport("advapi32",CharSet=CharSet.Unicode,SetLastError=true)]
++    private static extern IntPtr RegisterEventSourceW(string server,string source);
++    [DllImport("advapi32",CharSet=CharSet.Unicode,SetLastError=true)]
++    private static extern bool ReportEventW(IntPtr source,ushort type,ushort category,uint id,IntPtr sid,
++        ushort count,uint size,[MarshalAs(UnmanagedType.LPArray,ArraySubType=UnmanagedType.LPWStr)] string[] message,IntPtr raw);
++    [DllImport("advapi32")] private static extern bool DeregisterEventSource(IntPtr source);
++    private static void LogFailure(string kind)
++    {
++        IntPtr source=RegisterEventSourceW(null,"BTWN-R33-Issuer");
++        if(source==IntPtr.Zero) throw new System.ComponentModel.Win32Exception();
++        try {
++            if(!ReportEventW(source,1,0,3306,IntPtr.Zero,1,0,new[]{"R3.3 issuance denied: "+kind},IntPtr.Zero))
++                throw new System.ComponentModel.Win32Exception();
++        } finally {DeregisterEventSource(source);}
++    }
++    private static async Task RunProtected()
++    {
++        using var store=new ProtectedStore();
++        var (policy,release,ownerKey,record)=Bootstrap.Load(store);
++        Bootstrap.Equal(Environment.ProcessPath,Path.Combine(ProtectedStore.Root,"issuer.exe"));
++        if(typeof(WindowsGrantSession).Assembly.IsDynamic || typeof(WindowsGrantSession).Assembly.Location.Length!=0)
++            throw new UnauthorizedAccessException("issuer must contain its reviewed implementation in the measured executable");
++        store.CheckPackage();
++        store.HoldLedger(policy.Issuer);
++        store.HoldFaultLedger(policy.Issuer);
++        using var key=CngKey.Open("BTWN-R33-Audit-v1",CngProvider.MicrosoftSoftwareKeyStorageProvider);
++        using var audit=new ECDsaCng(key);
++        Bootstrap.Equal(Bootstrap.Hash(audit.ExportSubjectPublicKeyInfo()),policy.AuditKeyId);
++        var approval=record.Approval;
++        Guid instance=Guid.NewGuid();
++        string prefix=approval.Id.ToString("N");
++        var watch=Stopwatch.StartNew();
++        using var lifetime=new CancellationTokenSource(TimeSpan.FromMinutes(30));
++        var ct=lifetime.Token;
++        using var job=WindowsLauncher.Job(policy.Issuer);
++        try {
++            // Reserve before launch. A partial journal or crash requires a new approval.
++            Audit(ProtectedStore.Ledger,prefix+".attempt",new {approval.Id,approval.Manifest,instance},audit);
++            var git=new GitSnapshot(id=>store.Read("objects/"+id[..2]+"/"+id[2..],32*1024*1024));
++            git.Verify(release);
++            git.VerifyArchivedSources();
++            if(release.Images.Count!=3) throw new InvalidDataException("unexpected executable set");
++            foreach(string role in new[]{"issuer","observer","controller"})
++                Bootstrap.Equal(store.FileHash(role+".exe"),release.Images[role+".exe"]);
++            using var op=WindowsLauncher.Pipe(PipeName(instance,"observer"),policy.Issuer,policy.Observer);
++            using var cp=WindowsLauncher.Pipe(PipeName(instance,"controller"),policy.Issuer,policy.Controller);
++            using var observer=WindowsLauncher.Start("observer",policy.ObserverAccount,policy.Observer,instance,job);
++            using var child=WindowsLauncher.Start("controller",policy.ControllerAccount,policy.Controller,instance,job);
++            NamedPipeServerStream active=op;
++            var boundary=new WindowsLaunchBoundary(observer,child,job,()=>active,()=>policy.ManifestHash);
++            var issuer=new GrantIssuer(ownerKey,policy.Owner,policy.Issuer,policy.Observer,policy.Controller,
++                policy.ManifestHash,ProtectedStore.Ledger,boundary,Now,instance,audit);
++            var channel=new GrantChannel(issuer);
++            await op.WaitForConnectionAsync(ct);
++            await Hello(op,1,ct);
++            channel.ObserverConnected(approval,Convert.FromBase64String(record.Signature));
++            var launch=boundary.HeldLaunch();
++            var binding=new ReportBinding(approval.Id,approval.Manifest,instance,launch.Observer,launch.Child);
++            await SendFrame(op,JsonSerializer.SerializeToUtf8Bytes(binding),ct);
++            active=cp;
++            await cp.WaitForConnectionAsync(ct);
++            await Hello(cp,2,ct);
++            await channel.ChildConnected(cp,ct);
++            active=op;
++            // Verify the sender after the final pipe read, while it waits for our receipt.
++            var frame=Bootstrap.Parse<PublishedReport>(await ReadFrame(op,1500000,ct));
++            var observed=AuthenticateReport(binding,boundary.ConnectedPeer(),frame);
++            string reportName=prefix+"."+instance.ToString("N")+".report";
++            Audit(ProtectedStore.Ledger,reportName,frame,audit);
++            await op.WriteAsync(new byte[]{1},ct);
++            await op.FlushAsync(ct);
++            await Task.WhenAll(observer.WaitForExitAsync(ct),child.WaitForExitAsync(ct));
++            ct.ThrowIfCancellationRequested();
++            issuer.Complete(()=>boundary.MeasureExit(observed with {TimedOut=watch.Elapsed>=TimeSpan.FromMinutes(30)}));
++        } catch(Exception error) {
++            bool empty=false;
++            try {
++                if(!WindowsLauncher.TerminateJobObject(job,1)) throw new System.ComponentModel.Win32Exception();
++                var cleanup=Stopwatch.StartNew();
++                while(!(empty=WindowsLaunchBoundary.Empty(job)) && cleanup.Elapsed<TimeSpan.FromSeconds(5))
++                    await Task.Delay(25);
++            } finally {
++                var failure=new {approval.Id,approval.Manifest,instance,error=error.GetType().Name,elapsedMs=watch.ElapsedMilliseconds,empty};
++                string name=prefix+"."+instance.ToString("N")+".failure";
++                try { Audit(ProtectedStore.Ledger,name,failure,audit); }
++                catch { Audit(ProtectedStore.FaultLedger,name,new {auditFault=true,failure},audit); }
++            }
++            throw;
++        }
++    }
++    private static async Task Hello(Stream pipe,byte expected,CancellationToken ct)
++    {
++        var hello=new byte[1]; await pipe.ReadExactlyAsync(hello,ct);
++        if(hello[0]!=expected) throw new InvalidDataException("unexpected role");
++    }
++    private static async Task<NamedPipeClientStream> Connect(Guid id,string role,RootPolicy policy,CancellationToken ct)
++    {
++        var pipe=new NamedPipeClientStream(".",PipeName(id,role),PipeDirection.InOut,PipeOptions.Asynchronous,TokenImpersonationLevel.Identification);
++        try {
++            await pipe.ConnectAsync(ct);
++            using var server=WindowsLaunchBoundary.Server(pipe,policy);
++            await pipe.WriteAsync(new byte[]{role=="observer"?(byte)1:(byte)2},ct);
++            await pipe.FlushAsync(ct);
++            return pipe;
++        } catch {pipe.Dispose();throw;}
++    }
++    // Called only by the measured role image. Observer retains its live
++    // connection until the issuer acknowledges its exact report bytes.
++    public static async Task RunObserver(Guid instance,Func<ReportBinding,Task<byte[]>> reviewedObserver)
++    {
++        using var store=new ProtectedStore();
++        var policy=Bootstrap.Parse<RootPolicy>(store.Read("policy.json"));
++        using var ct=new CancellationTokenSource(TimeSpan.FromMinutes(30));
++        using var pipe=await Connect(instance,"observer",policy,ct.Token);
++        var binding=Bootstrap.Parse<ReportBinding>(await ReadFrame(pipe,4096,ct.Token));
++        using var me=LaunchedProcess.Query(Environment.ProcessId);
++        if(binding.Instance!=instance || binding.Observer!=WindowsLaunchBoundary.Observe(me)) throw new UnauthorizedAccessException("observer binding");
++        byte[] report=await reviewedObserver(binding).WaitAsync(ct.Token);
++        await SendFrame(pipe,JsonSerializer.SerializeToUtf8Bytes(new PublishedReport(binding,report,Bootstrap.Hash(report))),ct.Token);
++        await Hello(pipe,1,ct.Token);
++    }
++    public static async Task RunController(Guid instance,Func<Task> reviewedController)
++    {
++        using var store=new ProtectedStore();
++        var policy=Bootstrap.Parse<RootPolicy>(store.Read("policy.json"));
++        using var ct=new CancellationTokenSource(TimeSpan.FromMinutes(30));
++        using var pipe=await Connect(instance,"controller",policy,ct.Token);
++        byte[] grant=new byte[32];
++        try {
++            await pipe.ReadExactlyAsync(grant,ct.Token);
++            await pipe.WriteAsync(grant,ct.Token);
++            await pipe.FlushAsync(ct.Token);
++            await Hello(pipe,1,ct.Token);
++        } finally {CryptographicOperations.ZeroMemory(grant);}
++        await reviewedController().WaitAsync(ct.Token);
+     }
+ }
+diff --git a/Development/Review/B53_F06_R33/WindowsLaunchBoundary.cs b/Development/Review/B53_F06_R33/WindowsLaunchBoundary.cs
+index 2b085e03990965d6593808b678dd57689cc57c31..2f4761c8a8214bfea780df2fabfe24dff9cb704f 100644
+--- a/Development/Review/B53_F06_R33/WindowsLaunchBoundary.cs
++++ b/Development/Review/B53_F06_R33/WindowsLaunchBoundary.cs
+@@ -10,12 +10,12 @@ namespace B53.R33;
+ 
+ // Host retains ownership of all handles. One authenticated pipe connection per
+ // call. The issuer serializes dispatch and selects the connection internally.
+-public sealed class WindowsLaunchBoundary : ILaunchBoundary
++internal sealed class WindowsLaunchBoundary : ILaunchBoundary
+ {
+     // R3.2 native layouts and flags. Query the retained launch Job itself.
+-    [StructLayout(LayoutKind.Sequential)] struct BasicLimits { public long perProcess,perJob; public uint flags; public UIntPtr minWorking,maxWorking; public uint activeLimit; public UIntPtr affinity; public uint priority,scheduling; }
+-    [StructLayout(LayoutKind.Sequential)] struct IOCounts { public ulong a,b,c,d,e,f; }
+-    [StructLayout(LayoutKind.Sequential)] struct ExtendedLimits { public BasicLimits basic; public IOCounts io; public UIntPtr processMem,jobMem,peakProcess,peakJob; }
++    [StructLayout(LayoutKind.Sequential)] internal struct BasicLimits { public long perProcess,perJob; public uint flags; public UIntPtr minWorking,maxWorking; public uint activeLimit; public UIntPtr affinity; public uint priority,scheduling; }
++    [StructLayout(LayoutKind.Sequential)] internal struct IOCounts { public ulong a,b,c,d,e,f; }
++    [StructLayout(LayoutKind.Sequential)] internal struct ExtendedLimits { public BasicLimits basic; public IOCounts io; public UIntPtr processMem,jobMem,peakProcess,peakJob; }
+     [StructLayout(LayoutKind.Sequential)] struct Accounting { public long a,b,c,d; public uint faults,total,active,terminated; }
+     [DllImport("kernel32", EntryPoint="QueryInformationJobObject", SetLastError=true)]
+     private static extern bool Limits(SafeFileHandle job,int kind,out ExtendedLimits info,uint size,IntPtr returned);
+@@ -29,12 +29,12 @@ public sealed class WindowsLaunchBoundary : ILaunchBoundary
+     private static extern bool IsProcessInJob(SafeProcessHandle process, SafeFileHandle job, out bool member);
+     [DllImport("advapi32", SetLastError=true)]
+     private static extern bool OpenProcessToken(SafeProcessHandle process, uint access, out SafeAccessTokenHandle token);
+-    private readonly Process observer, child;
++    private readonly LaunchedProcess observer, child;
+     private readonly SafeFileHandle job;
+     private readonly Func<NamedPipeServerStream> connection;
+     private readonly Func<string> measure;
+ 
+-    public WindowsLaunchBoundary(Process retainedObserver, Process retainedChild, SafeFileHandle exactJob,
++    public WindowsLaunchBoundary(LaunchedProcess retainedObserver, LaunchedProcess retainedChild, SafeFileHandle exactJob,
+                                  Func<NamedPipeServerStream> issuerConnection, Func<string> lockedManifest)
+     {
+         observer = retainedObserver;
+@@ -49,15 +49,15 @@ public sealed class WindowsLaunchBoundary : ILaunchBoundary
+     {
+         get { using var identity = WindowsIdentity.GetCurrent(); return identity.User.Value; }
+     }
+-    private static Peer Observe(Process process)
++    internal static Peer Observe(LaunchedProcess process)
+     {
+         if (!OpenProcessToken(process.SafeHandle, 8, out var token)) throw new Win32Exception();
+         using (token)
+         using (var identity = new WindowsIdentity(token.DangerousGetHandle()))
+-            return new Peer(identity.User.Value, process.Id, process.StartTime.ToUniversalTime().ToFileTimeUtc());
++            return new Peer(identity.User.Value, process.Id, process.Generation);
+     }
+ 
+-    internal static void CheckServer(NamedPipeClientStream pipe, Process heldIssuer, Peer pinnedIssuer)
++    internal static void CheckServer(NamedPipeClientStream pipe, LaunchedProcess heldIssuer, Peer pinnedIssuer)
+     {
+         if (!GetNamedPipeServerProcessId(pipe.SafePipeHandle, out uint pid)) throw new Win32Exception();
+         if (pid != heldIssuer.Id || Observe(heldIssuer) != pinnedIssuer || heldIssuer.HasExited)
+@@ -85,12 +85,18 @@ public sealed class WindowsLaunchBoundary : ILaunchBoundary
+     {
+         if (job.IsInvalid || job.IsClosed || child.HasExited) throw new UnauthorizedAccessException("inactive job");
+         if (!IsProcessInJob(child.SafeHandle, job, out bool member)) throw new Win32Exception();
++        if (!IsProcessInJob(observer.SafeHandle, job, out bool observerMember)) throw new Win32Exception();
+         if (!Limits(job,9,out var limits,(uint)Marshal.SizeOf<ExtendedLimits>(),IntPtr.Zero)) throw new Win32Exception();
+-        if ((limits.basic.flags & 0x2000) == 0 || (limits.basic.flags & 0x1800) != 0)
+-            throw new UnauthorizedAccessException("job limits");
++        ValidateContainment(observerMember,member,limits.basic.flags);
+         return new Launch(Observe(observer), Observe(child), member, !observer.HasExited);
+     }
+ 
++    internal static void ValidateContainment(bool observerMember,bool childMember,uint flags)
++    {
++        if (!observerMember || !childMember || (flags & 0x2000)==0 || (flags & 0x1800)!=0)
++            throw new UnauthorizedAccessException("job limits");
++    }
++
+     internal ObservedRun MeasureExit(ObservedRun evidence)
+     {
+         if (!observer.HasExited || !child.HasExited) throw new UnauthorizedAccessException("live process");
+@@ -98,4 +104,22 @@ public sealed class WindowsLaunchBoundary : ILaunchBoundary
+         return evidence with { ObserverExit=observer.ExitCode, ControllerExit=child.ExitCode,
+             TreeEmpty=evidence.TreeEmpty && counts.active==0 };
+     }
++
++    internal static bool Empty(SafeFileHandle job)
++    {
++        if (!Counts(job,1,out var counts,(uint)Marshal.SizeOf<Accounting>(),IntPtr.Zero)) throw new Win32Exception();
++        return counts.active==0;
++    }
++    internal static LaunchedProcess Server(NamedPipeClientStream pipe,RootPolicy policy)
++    {
++        if (!GetNamedPipeServerProcessId(pipe.SafePipeHandle,out uint pid)) throw new Win32Exception();
++        var process=LaunchedProcess.Query(checked((int)pid));
++        try {
++            var peer=Observe(process);
++            Bootstrap.Equal(peer.Sid,policy.Issuer);
++            Bootstrap.Equal(process.Image,System.IO.Path.Combine(ProtectedStore.Root,"issuer.exe"));
++            CheckServer(pipe,process,peer);
++            return process;
++        } catch {process.Dispose();throw;}
++    }
+ }
+diff --git a/Development/Review/B53_F06_R33/WindowsLauncher.cs b/Development/Review/B53_F06_R33/WindowsLauncher.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..57e1a24b9c669bc7a8c891435a5a40a36231463f
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/WindowsLauncher.cs
+@@ -0,0 +1,165 @@
++using System;
++using System.ComponentModel;
++using System.Diagnostics;
++using System.IO;
++using System.IO.Pipes;
++using System.Runtime.InteropServices;
++using System.Security.Principal;
++using System.Text;
++using System.Threading;
++using System.Threading.Tasks;
++using Microsoft.Win32.SafeHandles;
++
++namespace B53.R33;
++
++internal sealed class LaunchedProcess : IDisposable
++{
++    internal readonly SafeProcessHandle SafeHandle;
++    internal readonly int Id;
++    internal LaunchedProcess(SafeProcessHandle h,int pid) {SafeHandle=h;Id=pid;}
++    [DllImport("kernel32",SetLastError=true)] private static extern SafeProcessHandle OpenProcess(uint rights,bool inherit,int pid);
++    [DllImport("kernel32",SetLastError=true)] private static extern bool GetProcessTimes(SafeProcessHandle h,out long created,out long end,out long kernel,out long user);
++    [DllImport("kernel32",SetLastError=true)] private static extern uint WaitForSingleObject(SafeProcessHandle h,uint ms);
++    [DllImport("kernel32",SetLastError=true)] private static extern bool GetExitCodeProcess(SafeProcessHandle h,out int code);
++    [DllImport("kernel32",CharSet=CharSet.Unicode,SetLastError=true)] private static extern bool QueryFullProcessImageNameW(SafeProcessHandle h,uint flags,StringBuilder name,ref int length);
++    internal static LaunchedProcess Query(int pid) {
++        var h=OpenProcess(0x101000,false,pid); // SYNCHRONIZE | QUERY_LIMITED_INFORMATION
++        if(h.IsInvalid) {h.Dispose();throw new Win32Exception();}
++        return new LaunchedProcess(h,pid);
++    }
++    internal long Generation => GetProcessTimes(SafeHandle,out long created,out _,out _,out _) ? created : throw new Win32Exception();
++    internal bool HasExited => WaitForSingleObject(SafeHandle,0) switch {0=>true,258=>false,_=>throw new Win32Exception()};
++    internal int ExitCode => GetExitCodeProcess(SafeHandle,out int code) ? code : throw new Win32Exception();
++    internal string Image {
++        get {int size=32768;var name=new StringBuilder(size);
++            if(!QueryFullProcessImageNameW(SafeHandle,0,name,ref size))throw new Win32Exception();return name.ToString();}
++    }
++    internal async Task WaitForExitAsync(CancellationToken token) {
++        while(!HasExited) await Task.Delay(25,token);
++    }
++    public void Dispose() => SafeHandle.Dispose();
++}
++
++internal static class WindowsLauncher
++{
++    [StructLayout(LayoutKind.Sequential)] private struct SA { internal int size; internal IntPtr descriptor; internal int inherit; }
++    [StructLayout(LayoutKind.Sequential)] private struct Startup {
++        internal int cb; internal IntPtr reserved,desktop,title; internal uint x,y,cx,cy,xc,yc,fill,flags;
++        internal ushort show,unused; internal IntPtr reserved2,input,output,error;
++    }
++    [StructLayout(LayoutKind.Sequential)] private struct Extended { internal Startup startup; internal IntPtr attributes; }
++    [StructLayout(LayoutKind.Sequential)] private struct Pi { internal IntPtr process,thread; internal int pid,tid; }
++    [StructLayout(LayoutKind.Sequential)] private struct Credential {
++        internal uint flags,type; internal IntPtr target,comment; internal uint lo,hi,size; internal IntPtr secret;
++        internal uint persist,count; internal IntPtr attrs,alias,user;
++    }
++    [DllImport("advapi32",CharSet=CharSet.Unicode,SetLastError=true)]
++    private static extern bool ConvertStringSecurityDescriptorToSecurityDescriptorW(string text,uint revision,out IntPtr sd,IntPtr size);
++    [DllImport("kernel32")] private static extern IntPtr LocalFree(IntPtr p);
++    [DllImport("kernel32",CharSet=CharSet.Unicode,SetLastError=true)]
++    private static extern SafePipeHandle CreateNamedPipeW(string name,uint access,uint mode,uint instances,uint output,uint input,uint timeout,ref SA sa);
++    [DllImport("kernel32",CharSet=CharSet.Unicode,SetLastError=true)]
++    private static extern SafeFileHandle CreateJobObjectW(ref SA sa,string name);
++    [DllImport("kernel32",SetLastError=true)] private static extern bool SetInformationJobObject(SafeFileHandle h,int kind,ref WindowsLaunchBoundary.ExtendedLimits limits,int size);
++    [DllImport("kernel32",SetLastError=true)] internal static extern bool TerminateJobObject(SafeFileHandle h,uint code);
++    [DllImport("advapi32",CharSet=CharSet.Unicode,SetLastError=true)] private static extern bool CredReadW(string target,uint type,uint flags,out IntPtr credential);
++    [DllImport("advapi32")] private static extern void CredFree(IntPtr credential);
++    [DllImport("advapi32",CharSet=CharSet.Unicode,SetLastError=true)] private static extern bool LogonUserW(string name,string domain,IntPtr password,int type,int provider,out SafeAccessTokenHandle token);
++    [DllImport("advapi32",CharSet=CharSet.Unicode,SetLastError=true)] private static extern bool CreateProcessAsUserW(SafeAccessTokenHandle token,string exe,StringBuilder args,IntPtr pa,IntPtr ta,bool inherit,uint flags,IntPtr env,string cwd,ref Extended start,out Pi info);
++    [DllImport("kernel32",SetLastError=true)] private static extern bool InitializeProcThreadAttributeList(IntPtr p,int count,int flags,ref IntPtr length);
++    [DllImport("kernel32",SetLastError=true)] private static extern bool UpdateProcThreadAttribute(IntPtr p,uint flags,IntPtr attr,IntPtr value,IntPtr size,IntPtr previous,IntPtr returned);
++    [DllImport("kernel32")] private static extern void DeleteProcThreadAttributeList(IntPtr p);
++    [DllImport("kernel32",SetLastError=true)] private static extern uint ResumeThread(SafeFileHandle thread);
++    private static void Require(bool ok) { if (!ok) throw new Win32Exception(); }
++    private static SA Descriptor(string sddl) {
++        Require(ConvertStringSecurityDescriptorToSecurityDescriptorW(sddl,1,out var sd,IntPtr.Zero));
++        return new SA{size=Marshal.SizeOf<SA>(),descriptor=sd};
++    }
++    internal static SafeFileHandle Job(string issuer) {
++        var sa=Descriptor("D:P(A;;GA;;;SY)(A;;GA;;;"+issuer+")");
++        try {
++            var job=CreateJobObjectW(ref sa,null);
++            try {
++                Require(!job.IsInvalid);
++                var limits=new WindowsLaunchBoundary.ExtendedLimits();
++                limits.basic.flags=0x2000;
++                Require(SetInformationJobObject(job,9,ref limits,Marshal.SizeOf(limits)));
++                return job;
++            } catch {job.Dispose();throw;}
++        } finally {LocalFree(sa.descriptor);}
++    }
++    internal static NamedPipeServerStream Pipe(string name,string issuer,string client) {
++        var sa=Descriptor("D:P(A;;GA;;;"+issuer+")(A;;GRGW;;;"+client+")");
++        try {
++            // FIRST_PIPE_INSTANCE, OVERLAPPED, DUPLEX; local connections only.
++            var h=CreateNamedPipeW(@"\\.\pipe\"+name,0x40080003,8,1,4096,4096,0,ref sa);
++            try {Require(!h.IsInvalid);return new NamedPipeServerStream(PipeDirection.InOut,true,false,h);}
++            catch {h.Dispose();throw;}
++        } finally {LocalFree(sa.descriptor);}
++    }
++    private static SafeAccessTokenHandle Token(string role,string account,string sid)
++    {
++        // Credential Manager entry belongs to the dedicated issuer user.
++        Require(CredReadW("BTWN/R33/"+role,1,0,out var ptr));
++        IntPtr password=IntPtr.Zero;
++        int length=0;
++        try {
++            var cred=Marshal.PtrToStructure<Credential>(ptr);
++            Bootstrap.Equal(Marshal.PtrToStringUni(cred.user),account);
++            if(cred.size==0 || cred.size>512 || cred.size%2!=0) throw new InvalidDataException("credential encoding");
++            var parts=account.Split('\\');
++            if(parts.Length!=2) throw new InvalidDataException("role account");
++            length=(int)cred.size;
++            password=Marshal.AllocHGlobal(length+2);
++            for(int i=0;i<length;i++) Marshal.WriteByte(password,i,Marshal.ReadByte(cred.secret,i));
++            Marshal.WriteInt16(password,length,0);
++            Require(LogonUserW(parts[1],parts[0],password,4,0,out var token));
++            try {
++                using var id=new WindowsIdentity(token.DangerousGetHandle());
++                Bootstrap.Equal(id.User.Value,sid);
++                if(new WindowsPrincipal(id).IsInRole(WindowsBuiltInRole.Administrator)) throw new UnauthorizedAccessException("privileged role");
++                return token;
++            } catch {token.Dispose();throw;}
++        } finally {
++            if(password!=IntPtr.Zero) {
++                for(int i=0;i<length+2;i++) Marshal.WriteByte(password,i,0);
++                Marshal.FreeHGlobal(password);
++            }
++            CredFree(ptr);
++        }
++    }
++    internal static LaunchedProcess Start(string role,string account,string sid,Guid launch,SafeFileHandle job)
++    {
++        using var token=Token(role,account,sid);
++        string exe=Path.Combine(ProtectedStore.Root,role+".exe");
++        var args=new StringBuilder("\""+exe+"\" "+launch.ToString("N"));
++        IntPtr size=IntPtr.Zero;
++        InitializeProcThreadAttributeList(IntPtr.Zero,1,0,ref size);
++        if(size==IntPtr.Zero) throw new Win32Exception();
++        var list=Marshal.AllocHGlobal(size);
++        var value=Marshal.AllocHGlobal(IntPtr.Size);
++        var env=Marshal.StringToHGlobalUni("SystemRoot=C:\\Windows\0WINDIR=C:\\Windows\0\0");
++        bool initialized=false;
++        try {
++            Require(InitializeProcThreadAttributeList(list,1,0,ref size)); initialized=true;
++            Marshal.WriteIntPtr(value,job.DangerousGetHandle());
++            Require(UpdateProcThreadAttribute(list,0,(IntPtr)0x2000D,value,(IntPtr)IntPtr.Size,IntPtr.Zero,IntPtr.Zero));
++            var start=new Extended{attributes=list};
++            start.startup.cb=Marshal.SizeOf<Extended>();
++            // R3.2 atomic JOB_LIST assignment. No handles or caller environment inherited.
++            Require(CreateProcessAsUserW(token,exe,args,IntPtr.Zero,IntPtr.Zero,false,0x08080404,env,ProtectedStore.Root,ref start,out var pi));
++            var process=new LaunchedProcess(new SafeProcessHandle(pi.process,true),pi.pid);
++            using var thread=new SafeFileHandle(pi.thread,true);
++            try {
++                // Retain the creation handle itself through exit, without PID lookup.
++                Bootstrap.Equal(WindowsLaunchBoundary.Observe(process).Sid,sid);
++                Require(ResumeThread(thread)==1);
++                return process;
++            } catch {process.Dispose();throw;}
++        } finally {
++            if(initialized) DeleteProcThreadAttributeList(list);
++            Marshal.FreeHGlobal(list); Marshal.FreeHGlobal(value); Marshal.FreeHGlobal(env);
++            GC.KeepAlive(job);
++        }
++    }
++}

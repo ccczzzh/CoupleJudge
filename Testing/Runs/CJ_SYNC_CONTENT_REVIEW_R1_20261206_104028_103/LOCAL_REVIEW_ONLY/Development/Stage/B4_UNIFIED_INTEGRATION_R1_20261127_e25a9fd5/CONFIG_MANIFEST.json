@@ -1,0 +1,12 @@
+{
+  "authorization": "User explicitly authorized reuse of B6D test AppID and HTTPS endpoint in this chat",
+  "source_project_config": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_9B6D_WEAPP_REAL_R1_20261126_191944_db0b1619\\frontend\\project.config.json",
+  "source_env": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B4_9B6D_WEAPP_REAL_R1_20261126_191944_db0b1619\\frontend\\.env.production",
+  "values": "REDACTED",
+  "new_public_config_generated": true,
+  "urlCheck": true,
+  "private_config_inherited": false,
+  "build_mode": "must pass explicit development or production",
+  "precedence": "Taro dotenv loads selected mode; process environment has dotenv-expand precedence; config env statically maps API",
+  "allowed_local_changes": "No appid/root/URL-check/endpoint change. Record optional developer presentation changes separately after frozen build manifest. Private config never inherited."
+}

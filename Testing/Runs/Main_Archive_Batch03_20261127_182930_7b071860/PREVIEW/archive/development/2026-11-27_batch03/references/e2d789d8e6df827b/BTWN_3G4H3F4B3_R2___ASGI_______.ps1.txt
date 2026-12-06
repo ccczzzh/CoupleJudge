@@ -1,0 +1,444 @@
+# 3F4-B3-R2 real ASGI / V4 guarded send / real safety unlink race experiment.
+# Isolated Stage ONLY, synthetic data, disposable Docker MySQL, Windows PowerShell 5.1.
+# Deliberately reproduces a stale-200 vulnerability; never deploys a fix.
+& {
+$ErrorActionPreference = 'Stop'
+$root = '<USER_HOME>\AppData\Local\Temp\CoupleJudge_P8F6I_Stage_567cb68e7134'
+$sourceStage = Join-Path $root 'P8F6I_3G4H3E1_dc7e3c1e2652\backend'
+$review = '<PROJECT_ROOT>_G01_B1_Review'
+$python = '<USER_HOME>\AppData\Local\Temp\CoupleJudge_M5L_Test_67273ddca0da\source\.venv-p8f6e\Scripts\python.exe'
+$vendor = Join-Path $root 'mysql_driver_0a57a5d632b4\vendor'
+$expectedHead = '753222b3924304ed81acc4727dad2d91eb131602'
+$expectedGuard = 'EA2D74FBE6FCC470BD260604F3983FE4FBF514FACA807E4EACE7140019291CB9'
+$expectedRunner = '59B981428CA71FDC8B4957383F3E74D66566CD82703CF07B51D5A15D1F0E034C'
+$work = Join-Path $root ('P8F6I_3G4H3F4B3_R2_STAGE_' + [guid]::NewGuid().ToString('N').Substring(0,12))
+$copy = Join-Path $work 'backend'
+$runner = Join-Path $work 'probe_3f4b3_real_send_unlink.py'
+$runDir = Join-Path $work 'run'
+$stdoutFile = Join-Path $work 'probe_stdout.txt'
+$stderrFile = Join-Path $work 'probe_stderr.txt'
+$reportFile = Join-Path $work 'full_report.txt'
+$success = $false
+$cleanOK = $true
+$process = $null
+$originalHashes = @{}
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+$protocol = 'BTWN_3G4H3F4B3_MYSQL_REAL_ASGI_V2'
+
+function Get-SafeText([string]$path) {
+    if (Test-Path -LiteralPath $path -PathType Leaf) {
+        try { return [IO.File]::ReadAllText($path) } catch {}
+    }
+    return ''
+}
+function Test-ReviewBaseline {
+    $head = ((& git -C $review rev-parse HEAD) -join '').Trim(); $rc1=$LASTEXITCODE
+    $branch = ((& git -C $review branch --show-current) -join '').Trim(); $rc2=$LASTEXITCODE
+    $stat = @(& git -C $review status --porcelain=v1 -uall); $rc3=$LASTEXITCODE
+    return ($rc1 -eq 0 -and $rc2 -eq 0 -and $rc3 -eq 0 -and
+        $head -eq $expectedHead -and $branch -eq 'review/g01-b1-recovery-20261121' -and
+        $stat.Count -eq 0)
+}
+function Stop-OwnedPython($p) {
+    if ($null -eq $p) { return }
+    try {
+        $p.Refresh()
+        if (-not $p.HasExited) {
+            & taskkill.exe /PID $p.Id /T /F | Out-Null
+            [void]$p.WaitForExit(9000)
+            $p.Refresh()
+            if (-not $p.HasExited) { throw 'Owned B3 controller is still alive' }
+        }
+    } catch {
+        Set-Variable -Name cleanOK -Value $false -Scope 1
+        Write-Host ('WARN: OWNED_B3_PYTHON_STOP: ' + $_.Exception.Message)
+    }
+}
+function Get-AllDockerContainerIDs {
+    # Docker ls has 0 exit code whether or not the old container exists.
+    # Do not call docker inspect on a container known to have been removed:
+    # in Windows PS 5.1 its expected stderr can throw with EAP Stop.
+    $dout = @(& docker container ls --all --no-trunc --format '{{.ID}}' 2>&1)
+    $drc = $LASTEXITCODE
+    if ($drc -ne 0) { throw 'DOCKER_CONTAINER_READ_ONLY_LIST_FAILED' }
+    return @($dout | ForEach-Object { $_.ToString().Trim() } | Where-Object { $_ -match '^[a-f0-9]{64}$' })
+}
+function Remove-OnlyB3OwnedContainer {
+    $proofPath=Join-Path $runDir 'owned_container.json'
+    if (-not (Test-Path -LiteralPath $proofPath -PathType Leaf)) { return }
+    try {
+        $claim = [IO.File]::ReadAllText($proofPath) | ConvertFrom-Json
+        if ($claim.protocol -ne $protocol -or $claim.nonce -notmatch '^[a-f0-9]{32}$' -or
+            $claim.id -notmatch '^[a-f0-9]{64}$' -or
+            $claim.name -ne ('btwn-b3-' + $claim.nonce.Substring(0,14)) -or
+            $claim.label -ne ('btwn.b3.nonce=' + $claim.nonce)) {
+            throw 'B3_OWNED_IDENTITY_INVALID_NO_REMOVAL'
+        }
+        $ids = @(Get-AllDockerContainerIDs)
+        if (-not ($ids -contains $claim.id)) { return }
+        $inspect = @(& docker inspect $claim.id 2>&1)
+        if ($LASTEXITCODE -ne 0) { throw 'B3_OWNED_INSPECT_FAILED' }
+        $info = @((($inspect -join [Environment]::NewLine) | ConvertFrom-Json))
+        if ($info.Count -ne 1 -or $info[0].Id -ne $claim.id -or
+            $info[0].Name.TrimStart('/') -ne $claim.name -or
+            $info[0].Config.Labels.'btwn.b3.nonce' -ne $claim.nonce) {
+            throw 'B3_DOCKER_LABEL_OR_NAME_MISMATCH_NO_REMOVAL'
+        }
+        $removed = @(& docker rm -f $claim.id 2>&1)
+        if ($LASTEXITCODE -ne 0) { throw 'B3_ONLY_OWNED_DOCKER_RM_FAILED' }
+        if (@(Get-AllDockerContainerIDs) -contains $claim.id) {
+            throw 'B3_OWNED_DOCKER_STILL_PRESENT'
+        }
+        Write-Host 'PASS: OWNED_B3_DOCKER_FALLBACK_CLEANUP'
+    } catch {
+        Set-Variable -Name cleanOK -Value $false -Scope 1
+        Write-Host ('WARN: OWNED_B3_DOCKER_CLEANUP: ' + $_.Exception.Message)
+    }
+}
+
+Write-Host '===== 3F4-B3-R2 REAL ASGI MULTI-BODY SEND VS REAL SAFETY UNLINK RACE ====='
+try {
+    if (-not (Test-ReviewBaseline)) { throw 'REVIEW_BASELINE_MISMATCH' }
+    Write-Host 'PASS: REVIEW_BASELINE'
+    foreach($name in @('DATABASE_URL','COUPLEJUDGE_DATABASE_URL','SQLALCHEMY_DATABASE_URL','BTWN_B3_STAGE_NONCE')) {
+        if ([Environment]::GetEnvironmentVariable($name,'Process')) {
+            throw ('APPLICATION_DB_OR_NONCE_ENV_FORBIDDEN: ' + $name)
+        }
+    }
+    Write-Host 'PASS: NO_PREEXISTING_APPLICATION_DB_CONFIGURATION'
+    foreach($path in @($sourceStage,$vendor)) {
+        if (-not (Test-Path -LiteralPath $path -PathType Container)) { throw ('SOURCE_OR_VENDOR_MISSING: ' + $path) }
+    }
+    if (-not (Test-Path -LiteralPath $python -PathType Leaf)) { throw 'TEST_PYTHON_MISSING' }
+    $venvPath = Split-Path (Split-Path $python -Parent) -Parent
+    $venvSite = Join-Path $venvPath 'Lib\site-packages'
+    if (-not (Test-Path -LiteralPath $venvSite -PathType Container)) { throw 'VENV_SITE_PACKAGES_MISSING' }
+    foreach($name in @('pymysql','cryptography','cffi')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $vendor $name) -PathType Container)) {
+            throw ('MYSQL_DRIVER_VENDOR_MISSING: ' + $name)
+        }
+    }
+    Write-Host 'PASS: STAGED_PYTHON_AND_MYSQL_DRIVER'
+    $dockerType = @(& docker info --format '{{.OSType}}' 2>&1); $dockerRC = $LASTEXITCODE
+    if ($dockerRC -ne 0 -or (($dockerType -join '').Trim()) -ne 'linux') {
+        throw 'DOCKER_LINUX_ENGINE_UNAVAILABLE'
+    }
+    $dockerImage = @(& docker image inspect mysql:8.0 --format '{{.Id}}' 2>&1)
+    if ($LASTEXITCODE -ne 0) { throw 'MYSQL8_IMAGE_NOT_ALREADY_PRESENT' }
+    Write-Host 'PASS: PREPULLED_MYSQL8_IMAGE'
+    $guard = Join-Path $sourceStage 'app\services\g01_asgi_couple_me_send_guard_stage_v4.py'
+    if (-not (Test-Path -LiteralPath $guard -PathType Leaf) -or
+        (Get-FileHash -LiteralPath $guard -Algorithm SHA256).Hash -ne $expectedGuard) {
+        throw 'GUARD_V4_SHA256_MISMATCH'
+    }
+    Write-Host 'PASS: V4_GUARD_SHA256'
+    $entries = @(Get-ChildItem -LiteralPath $sourceStage -Recurse -Force)
+    foreach($entry in $entries) {
+        if (($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+            throw ('STAGE_REPARSE_POINT_REFUSED: ' + $entry.FullName)
+        }
+    }
+    $files = @($entries | Where-Object { -not $_.PSIsContainer } | Sort-Object FullName)
+    if ($files.Count -ne 182) { throw ('ORIGINAL_STAGE_NOT_182_FILES: ' + $files.Count) }
+    Write-Host 'PASS: ORIGINAL_STAGE_182_FILES'
+    if (Test-Path -LiteralPath $work) { throw 'RANDOM_WORKDIR_ALREADY_EXISTS' }
+    New-Item -ItemType Directory -Path $copy -Force | Out-Null
+    foreach($file in $files) {
+        $relative=$file.FullName.Substring($sourceStage.Length).TrimStart([char[]]@('\','/'))
+        $dest=Join-Path $copy $relative
+        $parent=Split-Path $dest -Parent
+        if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
+        $hash=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+        Copy-Item -LiteralPath $file.FullName -Destination $dest
+        if ((Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -ne $hash) {
+            throw ('STAGE_HASH_COPY_MISMATCH: ' + $relative)
+        }
+        $originalHashes[$relative]=$hash
+    }
+    Write-Host 'PASS: ISOLATED_STAGE_182_FILES_HASH_MATCHED'
+    $encodedPayload=@'
+H4sIAAAAAAAC/7U9a3ebSJbf/Svo9Aegg7H8SCbjDHNWtpXEM47tsZT09vHx4SAJ24wlYADZcffmv+99VBUFFIrS053daQuo561b
+t+67Xrx4cTT5+dzaf3ewfbR/aM2TMs/KaLqIrY/P43+dWS+tIo4WVllFd7E1HL8/tXZm2SpfxOXOMrYek8hKymwRVfHcmt0ni7m/
+tTWeDN+PrNH/Xo6uTj+OzifWxfnZL751nlVWXmTz1axKstSaZfPYs9Lmy2hV3VtJeltEZVXAu1UR+1uT+9jK0sWzNY+qaBqVMXRp
+RVYRpfNsCa/TaBnPPWuRzaLFfVZW21gYnqNpvFjAuHgiJ9nsIS6g27SKkjQu/K0rnNhRHBXweh7ncTqP0xlUzIrkLknh2zsYxfDy
+1CqyVQVjhf7qb9wowGZulbMsjy1oxlqV8RzHC+ObZ3EpZ/cYWzmOa5UukvQBKgGMU5hGGd3G1TO0acVfqriAZrfTuHrKigdcBxhp
+Gs8q6x76hXp3/taLFy+2botsaYXh7QphE4ZWssyzooKxQV8RwrDc2pLvirs8KspYPZfP6SzJuAmAZVwlsITio3z2LPzvPF5UEf/8
+NUtjrnIflfeLZCprlPfR3qvX4lNV5X4ZF48ASvH5CBbqw2RyeRX/ZxWX1QecRVx41uQegQbzwY9jqsJt5FGlN38Jj/xhVSzgvR8X
+RaZax8ojfNEoUnBfspDo2sPPsESpKLtK5rLEp0+nJx69OZBQ+neZpfJ3VspfZTwr4qp+TO5gtdTTagqrPIvL+vuz+lnJ+aoXAFT1
+u4hm8TSaPWxtXV5dTC6OL86swLJxS4b77w8+wLY82g8//gK4Fl6Nhmch7sDw8569dXIUjs4/h+fDj6MxVHHsk+FkeDQcj8JPV2e2
+Z9nHF58uz0b/+HTyfhS2v0Fzw7PjD6OPvzQ/uVuT0XgSnhzhIKbVUxpO90PAmuoecGNm89dP49GV/r0CEMN4Lo7/OboKTz/i3oev
+y+fyP4vDN/7A3tramse3QB3i2YPzGC1WgGNLgBUQFPdwy4J/yS3tFPrGb/BfESWwR4YloBXiNa22IyuKRhfZnbMs70Q7eZGkFT57
+1u1iVd4Hk2KlikZVtkxmIS6vg6jmETkRNSvYK3EF40aso88utwi/wmqZwxcu4j8l8AYpjiNe4G+gkrZvw38JkxzXv4+/0DuoanNL
+WA/wyb+dIyY68Iv+yg48/HYR/nyFtNL6P346hiWfyIfR/x6fedYgez0YuLCET7COQK4yxKzAXlW3229sF7a4BbSqhiHO1p+vlrmD
+k/XwI1YrkXZE5SxJgnfRooQFKQEbw4f4uRQwkw1ABZ9g6WjvYBZIShz6mCziNHNc/gyfijhfAFJrM2NAyXWYZcsl0AIHXpae9RMT
+GWgp+OsA8GJVVmG5ms3ieM4j4bkAyVwtcH3qreYXq1Q0UlZzbED7dnl6OaL3QDQ679VETP8qIMXUcxe88AZxsAxsMUe7Hrz460p8
+1idCBwfPAKADdBvbja0fAmtQr9SP1nmM1BMayVdEu1fLOK1KOJL54ILp4ttSnmBwJMbbRMHVsZhHZQmnx7z0W5voapViSd5C9jGv
+gHUbwdrNDy1EXDhuCZjXgxsXMdcqZoF83xm6uw6CWFkA3ibugSrzm+vtvVeDwxtXrCm2JwoI5AASkOBJFBK/4dB/BQowByJ2KH+A
+IQHv8YjlimRWaaiLB0FSAOiRMkZ5vrMEiPn5MxI/fIzyRLIx2lsJSHrVmSMXkXxC0qiJR18CGLZzN9gNifSFSPVDYg3Cx901LS4B
+oItyBzmfsAQcBVKHpXket3Di4UYCnkjNqcYZJqkMDGuHCrp+Uoa4Jx0kEmP6go/WMoGm0zte7ZrAiUWgJhRNhYFHwHtFixAGaFwE
+4zpxiWeACzTvJykSbmfgEQ5xCbE9BDuS5z4uCxIt/BsCJFaLuF0ElsoXS4Ulxc+ewmorQMn5tK+QtoZUMM772pPr6vesK1bn31p9
+XDR49AC4wBgnwP3BJB1Hm6PAGomU7jqS5DRnbEbg9S0oSBjw/Bs1a9B45g2wvr4Om+/YKq7bRnLa9dCOHxJ2h2G9+V0rgF0uN4GE
+ufa9PUL7PEu3eWvwyMSKS1rI3eC5Dt1QXRg3IL22gICV+VY9OuReGpj1HALTXxTJPC7VNqw/Wuoj4so0mcNbseHLPJ5BV9gY8gew
+zMBNwOnp2LipSqA3v311tZ5t+GYjfmFFLrhzD3JNdc9FofePvPMt3tKW/PytVhDDHnc1Ya+3Qa1Io9Fjev+P1fwupsZxUlVSESYM
+AaL0GwnTMqpmckCCICF8t7ZIYrGIeyvvkhAHBh88i/m3KYlukofkTYuCyBd6AdOEI6cEYP5mD+Ecziv7kDBwkcxIUNpB5sj+Kk9s
+bg1FS1xNQBGNFRVtXdtDoNIgAv5KDdg3xKtzPUQcboIxhkZOTB8NyR/ii+NFAme6A1x/WuJwA/ENmPqJfIczDGiWdHYjCQ7jLzh+
+FO6YX3PX8zD0Dzd4CIJPYGMnhzs7yK9vT/e3aacAeWaJU+Nhdl/5A2IhZzRMjROXAisg5lOUVKIAIQovhQBQIP7qaADsoSMb8JF3
+gZqu9bfAOhj89TVgwpVsfIFsYgHyUpRaR3sWihXWNFulc4EZ02z+DCNQbREnr/eUAFbC5FJgPrEsMPjAFCDCjr4AWqOG4h/ji3Mr
+m/4bnuw2E8KNQv1qVYasnMBWJGMSF8ntcy0LhUBTAbiOwD4SLIGURQsYyvLZj9O7JFWy9TJ6oKWgovA3RCYTpgLccpw+JgWc+LTn
+1olsja2l2kA2DtG13VJLqquxoq9Cr0QIXX9KUVFRs5miIrKnom0YD9FHnqYaXmvI/rwAwlyQwBRIEfFl/kx/7dYgsTwqc6jk7t5f
+/AH8366plBoXlJTiq/y2Kuv+lPDaakNDG6yCK+YBuQIkla3QIv7d2h3sHegbz/45K4gzj29R8QNwTbc1/RkMg6HPGPSQLBZh9pTG
+cwelkVr0xSfoYgHIZKY+VAD3nSN36oGr7U1EYNkWLKsCL6yOdooukReWste1XUXlA47Ij78gYbd3Lk9PbGbVeDzJHJd+Z0If39k3
+fRRHEY+9lvTGhKp1jMMwdBEIhjlA9VcPCDoHtxw1coELRmSgYsskBVbUIthavCYCL4Gx1uAIwMHK+Z2aoicUOf749P0/T8/OhNDf
+gfcbHZP7BqvwoaxwiMAhA+cX3cIArfuomMPrLFfYAAgHArdSRjqo9ENtKGChxIz0NmssGcuBuB74Cf9ubwP7AIcn/v7tN/9iPHnO
+469fYbE0mu76LB77KCTlTYJJXQCqLJJ09QVbEUrSM3y2BBGTcoekQKYBLeFI4ZEhB4ED0vVBzfFQK4ylrETCQwmPT5r99eHuwQ0V
+If2tLONP9336HqiSTL+zrArzJ0RuoaLzq+whTsP7+Iuzd6DYt2+WUUsRJo2dorBHmy6I4gz+fLVYBCnK7fw8j6tods+/i6Um8cEz
+zhi+4B/6TtOzhZq6WZJ1wNjMFLhEhix2Nl0kJbWu6OHh4f7+4HWzo2qZ35a0bR+jYmeRTHdYF1c8eWXyaxwgGWuNbRkvs4KE2d1X
++6+X3N8sX1Eze6L7ZF5uL5JlQui296rZK41R6CkvLibh5XA8/vni6oR1AGKReirIA4fKCgreUxTJd10Mn3oKNvoX618X1ZGT397o
+eqg1Wwa5GR1VSPh4fUBHRQQkYYaMrj3Y3ds/ePX6L2/+Gk1nsN1tkgnpm17ZX2RPsPfdBjtnn6YkXQt6pspbQKB5JD9aJ6uCjhgs
+UpT3SY40K7vFEWRPJbBQMeqRoM4ldjC+j4EePSGTPc/urCoD/i0GJmuVi+bIuFKh1eIWGKF7eIBdgiYdz1qlyX9WMbxR1pR6QEzb
+IqZusyIq71nvpGtayZixY9k0mZreEfOGAoUNA6+yWbYA5lxqwGERaYPDK/prUJwkc/iogxLr4AY7lBuMt9chj1uITMgpwN4mpShq
+OUrHTF0lDdM7MNJU93pwoyEHtn9tn85RMAgatVssBxc8ztLb5M6+ubbPcJClfcO8WIPe2YRhNcHrb+SUiDB1reO3sdYH4KzqmudM
+cD7Ckcz1Fd3R8fKC8FGcECC8piC/PbfFtyXsNZANUey6dngpcpewnx+gVoFqF9gJPBLR9ziuKqyHw7kEdguBkVTxsnS6ykZSipFO
+RbYGL65v3JvWPpVjIQju0uzlK1g3+H+aKhLQnWqWt1lLvejuDYPsNBfwqRnSBojYKCgINQBrGj9n0JSyTAogET8ZWGSsMPSC87dv
+dKqDJBtFJqoIf1+/erX/ylP94duEqUZTrGnuEOZsBTGU2nja6Jpcc5t8Qcuiw4d/j3gDXIeUbcassqyLkVqPdJqyiIOmQM/6VKL5
+j5UC8HdVFLB8/PgxXk6ZkHkWitii0fVSLlcFapmgcZafPpGFVdn9+OVZchvPnoHmjR6hx00avcjjgkT803kMc6hQacOAxan4Szjm
+EXt9AT0k/AwvNHYAYS6Da5ytH4b0GIZyKNqbehg9oNBra0AxN6HBottrAypr6jcB1W3HBJa6lMDYCORmMjSVQCNgwWfETwnDmNf/
+g+1wyJeRzgbJxWGLXwNZDCVRZ3+vJimA+K0FdeyIWCf8jxwGcW3xI7Qyx5/xl5w4Wvi5Sh9SOJxs92uLepRAink4PhkmgRK5REnw
+I39oC9aIB/SVyh3s0yBxa1rthqDjCb6y7uIUYYoa4yYhhUEBGKRVHs6CJ0da4/1VNXOVna36Fdn4AEUQzdIokEVuY9aH16IQlZlP
+/WkMnx1N20rH5NSP5nPC6uvOZkG8dlCsBpISwFrTT1yIwD7at8aSjlhDAG6CihREnBDxT1r0vPVtTvvbPPq9bdbY2Nf0RY0onR5M
+Krcbtw2ytpW0hqTDu0co8nE8MyLHIAEiaY4EJOXzlKGwhkyxkiqwoxlqumHIIIDgagcD9zuG1bPAPdRIX/PWRBBwgY0LLtjGMKoC
+QFjDqnyr8WlP40ffary1HjXDQc4eaH4hqhDBznOINEzpl0Yf5M9v6lYdjZJwezU5idzWXtKwQKPhar4wut7uhIwKbHXArjaC6lzj
+xG58sk7HMC0049su+RzMkzug8E7/FJowtLYtR3n7APf6XAYHLnljSB2SnBlpUmrPIGeZpCBflMGu298X1y3rvlpd7a/rCmu81Grc
+Z6sCu+vtTayJ7E1vWS4Xt0yEsmlr6J5YnqDYgksCtjwEJu6hVMf8SpVRckEIhxVwezhKI9ek/KbiBYgXHnkamJXHX2ay7MnR8PKU
+/Zz+ez6MGTANDbeEhweet3z8MQKhokTDuLWopiyeD/EzbTQbcZvs4iu0MtXbAc6aVYqONHieLbMU5L40mWmkqSqem5tnk5NsoxNN
+24nxl3gGqOsg9B17PJpY49F4fHpxDoNPs/mU1jlE7V8o1hVVUMITorXSrmv2hADkQ2gg7hEwDnspCjEEeM5P/RJkhKhwGDscYh8F
+lXD9p/sYWHL9HTa+ok/ojwTwD1c5MgtOz5CamtCNh6HzncI5QRvQWkKpV20OusnO1mQOPzNabTwtzamspYs9g2Vkq40w91kFkAXh
+BWE3W4MlvYYFuyFvkeHxvz6dXo1OhGFMx1SgYYTEdW02zGnbFNETXjZBzbpupCJRBVgk/0I5ZFELEMI9Jku4a4o71Lo5NA1XKRg0
+1JKa8929wavukjbmwrowLLjRbPoRhUyROs2EbgRtROsiWWaBOxckMeA1ADHpPpsH9vvRRLMy7g3E5tQMtMoIS9X/KxsstbDVISdE
+HoQbqCMkIR5xy3Sphs1/3K6LFy6xtBc2IWU2Jnq6wkl9Q58Hx/XnMZNW4cAnzBaMVcrHlZCqNRdz12hhRcul1mN/V/DvR2sb/llH
++9uo88K9Yt1G6GmXpGgkJZdscl5DF3DyVpZOzKi0uV3guQ7/GBNy2MSxMAiz4k7wYD/99PAkFv3FixdDUg9SAzGZfu4AKOgChM/l
+W6m0QBwAvHuSHtpkJkoe0dJDsjc6Q0sXTYPjJhz6DcxinyTpG6Ub16igBjAqSS4pdEZ0nCzFGqGIjMiLDbDejl8Bql/f6GXQVyRO
+585vLQ0lbsUwLeFFc2fCOxSLEWhCb9l1Xf2delOpp8pJf5qVOG74Tb5iYvSHYtRfpaWKH0PkKUTnP6nlhboseB6uWQrh3du3AAJz
+r2+6m5aV2r9ncXgDOZ/xYKAt5FkXY/rR27My7mW3wuFGQpikeeWejftBK9VW0jYNxEWW3pEDf3ZLhl5qcEfUUaiJIoqJ5HWHhAo+
+7Ipsl9LeeHl60uNFo1VtICevLDE59F5uWkJMsbawymjpFLRc8bb7AoBzWIMFmge7DB0yS1yc9RH36H/YKfQ31UQ9YbWpukjHxj8N
+76QNV5rQNe5etUcgQVelwLqGbY5sKvwBLlV0lCB6i3XEvcnLiOLVlnbgylaMFFd+vN7ebVSiIWmrKvFmvam/1+9drnX8JalIsQxz
+ienAk/7nnu6ySx1pDrsak43rUC7iOHf8gbB9mnucCPaXXH4QiIJiE+wOVd8Sm9iVjw+JkA8JJS1Fswq3IPAlv1OhbPDD5C6E2yD5
+NKE/pvS40Ys8FQmquLFgT6tC5yCONimn8VQQ4t+nV+vr3JlPBSha4glAeZaRPVzrsy4dCPAltdYVXfUD+B/ZqG6TYtly2//RwqAp
+8rb6UpExO6k0vHmKBfpyANYSmPnFs/xIGiNfo4lieIKdYbEmZd2YzUFRogCzTFSAJ9K0jgzZX1Cbo5p5AmhaFB23LPG5gWEMeQfd
+w0Ji4H6i0K+HsMNg9sjfQmnP7TSsJfoHrQMOcEPRZwG4vwjsq9HwxDq++PjxdDIhQSHPskUIjECIthyOHqiJOIdxhcjYB7/Z8lGM
+Fs7bA9JN44mmXu29wQgPwpzGy54D3U7SBJ1JyJaJXo7fKdbq4HPVwT9PcEHQOXcR3q2iYs4+tkrtsSROUxxu5Owck50nmpKdSfdl
+Qa6PF3+VQjXgMwEXx3VI4UvpS/r5wKKu3sIJAogFsugCo6M44I88ApXvpL9FTVOwHfz/+cUEisjwuRKtlJVvHT0juxijK07xjJZv
+NI0TN8sujFhTKH6ACfblYP97GkX+qoKsLGH/w2wYiJJUHai28FkqRMdQ7j0W+3ygOR6bPfKZ02EfnaC5OWrvvut+p0LBpNKooIG+
+cdRSPjmlSi3ALRGl52ARLafz6LBNGD1awPApAex4qjVjA38g/JwpZhJ9c6vnHDhWclIlrREAzj78zRYqbfiy7w/sr/CFBM369W7L
++Ir7gAkQfGSR0y5x5fTWOUTRPnR0C67VUSvajB3tcnvIJyM7Ai2a/KNbjYDwEnLpqdmd2mbHGG4Qn0EsLZ5D9DpJ77BWp0khpNqH
+186UFGy1IOxZ044c3NHc3bA8VMYxauIE54turuHsfpU+lPXL2vUaqECcPJp49sbiyeBL27OxQR4+CDlAFfmZzChfW43n0QrdlNMq
+WXQkg/Us5u6b+tQlDhNPMhI9BCVyfThiyqpsKwNRzdBu7u8GZrTJjwluSPJGMNFtPF6LjJxiiIoRyRKdkwgSz5XXnNpD5D8tInFr
+Pkx4xdVwwbacZpSk0dFZFKl9naX3EI0IBkwe1MyzoVI3j7UBweoh5eAmmA2mBXV1RpYKBZZc41q1UVQtxWYdC4H4hd6EK3a2j3dg
+INvZ7XZWAPby0FotuYaWGgNj5oM59L3BAFon+gTzZj9QYF2e8JmIOxRotYhsvNCb2XhQm8ZPIifpMOShxuKGfXk1CseT4RW6tX0a
+j07srjKS17WLzY2CCBapDbBN8zb2zj0Pj49Hl5NG33Cs9S0P7zgDTKfAqTg4DvZuxl/SEYYHpF4jU5xWapykcTQxIDYtJznnCwZy
+g6VFK7lGdlAa3EWHlrot+mDRGPr2EhdpITDNHGlhqzASonbZmjh5Vstd2bjZqENoG5iKkuGH28XBZkieQ+AaQfQxWqCnriQUKp6C
+Zkp70wglxGudOIP4qj2ixHm9e4MdNzlO49qws57wll4A1xIt41anP1pHyAla/14hnwWM0rvTq/FEG+RbDL8tkcynFYcA8kdqrGy1
+hc7ggBFyY4owWBk4SEZZ6CMp6pQKRB389rZtA4F8s3Ark7FpmczFCpImJsvYReUxtt0NN/fRxckv4Xh0ftK/uXXi0erFbFOBMTOP
+GzBeGQvxqYVL12+Y6ZjEzHSnfZ686Y/QFaoxWeMYERuPMDrY1vclFkNO7vCbMUhGeB8Pz49HZ2fDCQgn4en784srI8zXgBRB9gcQ
+YEKb5ncNz2Qxuelpk29ArQmdFLH2iFYE5DWM7bieojkBtbjVb3cxa2U+pbGMZqLNLbUxL8k++Zy7bU4C/f0wVF7bDwwrIdMhI+5J
+Jo/Z9nYTreoYhRFIBBJCM75zVFf1tOpGZoRpIbkht1mymoHDdvx5lmJYp4xVIqaOpMo+lm4NZ+Wa6Em7l816WIPO4dXoX59G44kR
+lak3nr6GjwSIuDACsgkrVxKgIGiTn1rp2W9FZ8Bgu4YjhiSB38EJGPYrFu+c63+XnrcscoB4IZq5ARb+mvfgjfVTp6LxNDuFuS9B
+fKqEDE8Y3D5UUXWAJ5QIFSnivGCGx3TCogsUcQbiECUVcci7HQ8Y/bg9hPOW0cV8CHMmjfXH/3K1qJJtOjRp0Ld48G3T+VkbwG4X
+0V2Jg98yubnAdK5peP1DvWnPVUAtFCGUwBz5/84SQZM4NoGpXNhqyQSzATBrHAahtapHdL7Xl0Xa7Cj0EuNPWp7KanNFz6jm6Ljn
+112YbaW9zJpoUEhGuG4GcJYUwUoFCa9RPyfcz4Cj0D30tMcpPwqJ5GtP06LZa1mOt5Zw2eupg+jYncL1ww1F5rlqi9UfaNT7r3uO
+T/LLYUZp03mZHbqYkZT7rcm/LiV2byLMUP6id6fnp+MPeDwy5xhssvvpu3acNrCv7pl21OK5I/ILcmtwHOIPXQJtPlju4KjAeD2u
+5bEmRA/QrhXxDUos6+P5qJ2RneGy/sznOFLkX2T2pGQBnO4+JWkRZ5PQzrcieSl31NF+SFnYwvMLOJ6YZmNNv2ujlNH8Ze1mu6+H
++Fq6tbI3DFobEPVTc+izKMeAAsQzJXd7a/h2TxgXmpklgO8hP20cnLBDYRcyzjN9jBesUNSoB6YiKat5krIHxN7g4I2rD1TW+qa5
+t1lQs/j2gBTGSOulLL5t8yy7uQSthjl9QCPQW/nDkAkRdrNOHlgP3yAM9MoNgoP9NvQU11ivMzcO1e5UOoie/C40z+9M8nJr1YiA
+lE/iQVuZ1XH5wdxlXFaMsBWAupFevHaT9mTiAH0HNtJJGJWzDMl2/LLwvA72BgPB1VREuADkv+fo6AQ4U0pCorUCXCxG30eYQlCc
+pE3l1o/WcAHiPEftWKcnJSUi5NyIvjV8zBIcZZHAgv6K25xVxLWUrfuW0IIpg47uY6JcTKSHiRnz2y4muoeJnPShWBapJYb/fu0L
+Z29ikKALGk1FEwSsLGbx48GzdVUVQCspvYcfOoX9ffYSr2lmXOO4ahTbewzkHlt30Ta+ZRDUR/JkMXoWfp/7sEES0sgJuiPWFVyk
+Npqnoo9qGk+4J2reiT8EZj/Eptdgly9o4JqGTfbZxfE/w5+HpxP2W9zEO/EbLX46Pzs9/2dYG2y7Z7yGdr1MBKyVdiz/0dh0sAad
+vhNzfj84vmPeGsT66LiNVkSRkMFMyvtMzHyyqd3vdecirc2868niXM9RJVnII0pRKdIEco6Fpcg7K52cdI9Vdrfg30g7+JfoS5bB
+znSvtxcvXhyT7I4Z+cSUFs8cvu3V2XGPL5+r+4x8sigVocj3V2JwNhmhlUdjmVQq0R1N6hHQKcS3azLe5dy6qCY3LhzUnh1SKiB2
+fMdQPdvD87t+dtc0q2xchWy6m4CrU0nkMAwsEf3t2MyyhaYUmRQJLrkPTBK4YT0u7FdfpO4cQPUYXJP3E8ECjpztUzhst4/wPysb
+OSWnng9+3ub2m24q25whictrnA+Wh5WYZ4X2iV/Ib4/buEr8mdar1TAfnlIW2t4mFtYjjIQngeBcnWEoYprxKKSzTncaowlbL1Gl
+sr1Nn8W46AxUFSkuo68afLSRgKjS0nzZW0MU4K6kpbUe5ZRikXtHiZ/FKEnbdlN7Von1JAdt+2nKyUzhjeYO2sjkSQWxcY94/E6W
+z25S0JPR5/NPZ2eeyE4J/2vxLrOneYBjQ6xwPVLIwcHL6hhHa4jysoJsNfo5BMboeDQeh++vgNBrGXhQVVcJ9dygLc9y8pc0fpIJ
+HwNHJu75gRP3uDL9LMn5wVpWTGCTkB4OiZ6xmT0X4g95EjkqF2ypVB7KP0CqVN7KKrNFTe6lM6nHOCngJ2isgEmYPTi5B6+ROHg/
+eSpXwmuZYVc/1IpZkDcz7DTypwrWR4O4tL5zjNg3cgTrvpLSe/+tykn6UgxyjRex187z6l5vv64Tl/J5B3MIBl7LLxNdMEkTX8zc
+l/Z/2+dfB9QnA1qa7lAkq2R8vmABlOSxUeTZ7Sqd/QHhZCKSvy+QH6OVNvabnAXzKQnBotF6QrUvb9CJTsKJCOU0nGH8kn2GewZl
+Dlzqi7+vI1GDejz1gEAOVCMq9bgtU7wWSMqh48x8XS706scpNQ2TQA1gm8myoJ4Qmma+cCtlTyd4Fg5R3tK7Xvnt0GVSAK5QD7Mq
+FSKB/NtSJGnhe3pa8bakbsgbh7ynh8kcZVJFzHqmK49yYBLIcsyk391a25xZeeXZI7TJkPS6z5xbN28mHtHBN9QWfFgHDcYKT+9+
+TgZPAq08PgKDp+UWVaX8JX4ByoqoxFpAj0xJQBn1XGjsx64xM83sU8RYvkWeW/xij7XGQ8gp5QNl9iFWM7i+Qfv8DOkld/hWZHgW
+lYt4mT3KcHYJNEAVNCngBQzy01up50WP1vYrslyKd5j3B5OaQQszzGhaN0A07DmcoojT6LFxCqhJe5SZJKfT15AWTfD0shrmfLcx
+v9OhdfHz+egkBIlxePbhYjwJMXk6Z8t/o0s1ZmoIUpgnSGJf0T6KKHIeBtCEsNs5rWyGnsw8GNSZqmR67qCRi6r1D9PEBLrXIeUJ
+JQDJRIeByJHVyMi+gcQZYC7DAnPQAv0phZuhc5/M41ANreUGozds2ps3QTMzEeLt7/ZEpcXFBGNB2z/v5V9etZz92iX+RhU30MJw
+8ByItMIR2+GMp1lqVmE8eiDAAflPSV4KOYNlCBPE2OGz0fHE+jy6Qj9rx/X+53/IOTmiuLlQeY3brk+W5q2e4FV2kypxYI79Bhbd
+dkVeysxf5TkmCFPJPuwQZRnbDdgJfVtzQu/zDecYJM4UJA6LHW1snWpTwOeHtZqoLqT0oJK/tHwaeni0+v4UQJOylHyabdznvKXx
+BowTo94CU+Z+Qxn8o/WZbBcWuw1+PhB+R5y4Jc8BMXA7IJWk4MPaUb3WlXbV3m2t97r04Ru4hAMm0hvoem1zzXiVCEeLv/RqWtps
+2aQpd3YQUOc73dTc3x6uKak9a7DZtZ89y0nLKPJr265pfGrwmw+wAYBvjUOASVReP6C1mbxlBAuiSyOJvChSsyMt/B0eTz4NzwTl
+5CtcDsL3n4ZXJ+Hw/CQUGrnTj5cXV03EzqMEZILrdVm6OBUSGe6B+gDXc+DemMYw/uV88mE0OT0OmQ6Pw+GnyQe9f6DI8BpTlNab
+hsKDj1EjsHtoKU6BvAOP9qw7GNVT9KzlIbyLcoIGO2ioxGcUy8yhwmrPelMvQ1uqh/k2ON1GQPPVY96RQDwH6g4dnzJTOe7bmI6J
+zms5olBIU8gT8QUTgQgFpqVewHFncVrj91zBMV9X1PICklK4DEMIbKyys9tMTGxZ4mqaUHibonBw6/0UuodtRbMsPM/C96MJlTM4
+HiXoD764JdrzQ2DvhOpqHmLg7Jd0CJsPMKpIm5dA4rwa7LtvDaOg6XkUMCoVJE31KbFitTWXtQ6sPBV5aezIvumeJ8ScSm+63OAd
+1efiKD3yu9zA7sEah0px51Z2Wwcbs6tum2Po9/jXwzhN4ZqGM7LvNFSu/R1Y63oTBvi6FBetGXlkYxYmQmEPTzOed48zpSg9D/Ro
+amr1m+HU5iHJBq9r5dRNEDQM53UR1lXB93Ymy7YHmdZqMscKOQX5Nj9JlxoyxG7UGDuasZBZ22npdCmcGSa7XuOBah/tbS+Sh9ia
+rm5vUc7hTKJmR6YG5fLRQNybJAYRCgkZq8JUaHWvKa3DRAnixYJcHecmlbjYvnDs7BslyXOaZrANsY6K8BtERroGObAw3yrLwUx4
+TwRdCrCN2auBve1c0fC97ZyxRwMxZ9KzqC9Vj7GVlFNfwFhIDbpuAHXNEo4fevVEmj7WuVLX+mtTOrZGg9RjOFODCIzezhsbhynC
+r3EmSlJMoQtQx1V3nby0D1l5iW/NQ0RibTxSttb4mteCA91Q1TVgm6yO67aR0IkYbhJ0GgF7A9drHPLtFvx5FMOJIPQpZdD01W8q
+W2peg7sV178FoiX6gwmL0KjnyQSDguPD8YXvh5PRz8NfbNfcAUuB2iRXRaKu7qjzffMC6Z0WIbKy7ss+tkDjejCmsXciMpBTXNgl
+8i79muSOCr4SPhuup+X8SWBnted7fHY6Op/ovDXfF9KeolCk0wozCXxVe303sdazzzPmKTmkRRJiPSWM1mGvxdwzZxTdO+i4+nT1
+7VAbT4rrwz04eJw6Bt6T0e5wLI8R9NszpL4ym4ByWtZDt5DqE1K/FbAhf9zdPZM8IkrA4U93Cjj9MJLngQyKkwcBnw9NxyEJfFrt
+Rohd7d6kf2Vvvd++ut9xiNY3r8AJWlbPC20ofA3JlHBYP506SskGASSB5up0jP4L5+9Orz6OTg6hcUC8X85Gco9hOM8kvLw6/Yxm
+OugrHL6bjK74Bs2G+4Pd8RYDGe45+B2uYoL97XMYOxhwjngNbiyIphb2CKIlxmfJ5EqUhl3eSES3z1JhKJk0YKWJd5eo/xRze3c1
+Gn/Q7gsF0SI8GZ2fjk5CGEeHAvnl/aqaA59OJ5hOWYQV8G2TUhGqvjZharNcjbCeuAKLpEApNHIppXChop2xsZLbJJCW1t72waEh
+EKCROcDDoFckFBTZ9lg2sk805FE6hWTWDkrf14yrQCk7AYn/iyd9W+N0tUSv1dhxNvRtdT0qozJENhzZPGEM8lQmyo5gTP3ftNLQ
+sHMKCgE7mJqUHoH44yjdt+ytIj7Sg/zUaAWdXXop49amsXAmGOqed5vJmOQO0SNeenK6yv+H5sfOBFubip0x3n0FlKUb2KtF2tQr
+ylb8bqBgM4RJS6ZEExSdiJlQKqXcU4kQXrdDL8fYFSa5KFaLZ0I01i9VevI1RlshOkpN+H3MKE8YDmLqfbyYN6MoxYLknvxBAxQP
+fZK+8LYU49cT0YjcM2vgLftx+0DUGEjb5U8HmRq6gtxeX6RslD47zWxOsIodZ7dOEig2GDcGpOeawlRT8iPdimSOj+AU61qmHV6c
+miBR+lhaG3Nkeje2yxDihmjui7wwlL+Uo89srxbcRaYHQ5hDCz/NgZhmdH3dZ7zQ1SPs83femITwg0dMnpPpBRPPlKscVbFlVhjG
+qV+T1f2qaU3aSI3uPCZvSi0ICnWGvUjYwZS1aLjfB5FeTGwGhvagoRn/1iAeId+lYIK1aG+68BBjrinsu4lZxGItDLA3GHSN0qfG
+dqAZ8OLicnQFaPR5xOTxA+q1x5OLS3Vx+dkITX2aqrnDfa1JPcqUvoH2osVN8N6gZ6udkw7+UAzjhQw2Xc8tQ1r3AupvlqkOMKqV
+GOJmy6jc2bi5JoLemMR0utVk8xabwV43PTuGLlugqUOd3UYYqft37YXsH0v1boVG7KEcmpLAOMVhX2xlHV/ZSgrYnuyN27f76SaQ
+x3Z2CbcRXsot4QcOKV2jv6RCUMbYYG+8qSnlBFEFlf2B08HAKOokrEa9MU9KAv56IAbCUXu4xGqhegIadbxR1etIPpIdV0sFMn7p
+be+6LUj10z4RZIqJQrWUITvYksge0oq9MsRAE/LhDTwqJ+uN9TcGfvNl/yRx4alCYmolebnbeE2yRG2xU1CEia+DpESHZg8afLUP
+6wGmEqvN7guoAQQ9mckMHGv02oq9+dOPUd5IzYmq3tug3ARPOgyaSFbTEB21bCYqaHrenxCkISX06F41VyrjWdo6T5VduBZN6EyV
+VDQ8Gr27wE/Dd6PJL+I4NYywP997w5Pru4b08RS6V0LQ94yIVGiBSaPG7qvt07DWncSA1QDmZr5J/rCLH4TmTXuNyrm+9ARcYh9K
+DLTnA3i+ZmpK/70xR0DLBIYNZwKpaWO8Qj+iMinRClETW+oEM3RwKgJ8crvgWZUercgfoXr6LvUTXZVsvyONU56VldRBQfvERpal
+WffUwhLWKkiHpZd2OBldfTw9H56FH0cfj0ZX4w+nl8QBsnKK9VCaXuckXiRT0qaQ+EtX8Fkc8ssaInbOQb9CdhIjA5FnzTNOYZqU
+CF5yNrUoXJtsDX7T3aBXsbJ/03QB7PN2Nt2AtdV3XQV5lomI6faVFWX0SLls1OeWa/Oae8j6Ll9Yc0cXbbNQu4Uh8r6neiZfaqld
+SRVhf1czDzFMVFwwom4YaauM1l42YsZxAmU71TK99VmBHfZmruVSalPQtY3mK3la+1/LxQvM6fyOPF5mcH4arpjYPJ7Pa0Ojc9PE
+eotfb2ZjsZEFLr8f7F7F7ACITjuf0ugxShYYCtZSSo2+AOZgkJDceSxOChjMopSNDNGMovqsGTvSiyucLJLYONOnvz5XB4ae9g+q
+T+OiQtrF4NDbeVUQqe0aN92W1rThoNw4BjfPxCSc7Dk0K5uSzzK6KgCA+OYRNFBpJFWMk5GyrcY/OqNLO5ua/NOT0cfLiwmaM65G
+l2fDX8Lziwk6ip2NPsJLOH1Pz4XRbXwMYrhtsD80rCmE9RpT0nhm1QG86CoCtrqHaROGwiOlRK4baqC232j5qtk7k2tNfbcnqYBc
+FV8jdZ58tzYcjmlzj0nHd7WSYr+gW1f/nhH+8fBO26zRLEbW2M+LJK0ws4fTl6pDGfGQIbTx0cahk9dbCW+7yZnIkwvtGv3p34WJ
+fSPDjMlNd/2MtYHw5KXm7tAEDDVcYdLZaNR9ZqI/aYxNjNnAA7zl1cUN96sd/xywYtj4emCaw67/pBFpcTh5ljv9rvpe84KFdj1T
+jECrCt1gJK+QXguC7lzwosu1tzfXlzerPm5qdd+gc2+z4VSCPvgOZ4z6Ulddoz8+fdnw0mbh6NYrjl7FtyuklXgR9yo/7Fz2TddW
+r1VddOeON87b27fGue+/6pO0vxuIHqYkCYngqssxtbsmfggG/UopcvqnPO71VJmkC97dmJuB45Y6suqfsA8MZ3+7d6ETa7TFvCQf
+QeJspFrtrEDIsRQJBcZpgiMdkUpA5JZd13iV+o4tXDL4/vTftup8K98MEJb5V+zRZ2ArYGeikgZ2+WQUNh0qNK7elgEVlJWdgtrk
+K3n/BnOa8iOxtm9CXGLgsQ+biWnt6Z7wTZKOK+hIhP4ZNYNC+WEaLItW//FAhCAotQvfa0B6q1DyXPahxuCYaksD/frKJBjXtZs2
+FI6HwLVq8kn2YZd30hpBblBCrsE/FaG4yAObaHFWdfW5Kiqu9RZ4JqHP6twSE2rkBvAzRCk6ifymZs8khIjU7J4df6kwaG0RimsU
+1DK2VM16Q8TDL0Q0kcjxzrjbidNjaxDqAH6+uML76Y/PRsPzT5cKD2XkA9d8E757fRruvz/4sP/uQJ0pV0NA3G9isLqUJqovg8wx
+FVAeFWXsD4u7Fe7CS3wqxPGa86W44pOjZYfgiK4AdhBq4CsAqt1XRaSOkHlO9AQdnbIymcSmhWV2iY3Ki1DV3oGKc+pt9wvnVTN8
+kPkp+prkHBSmmphmwvReJpMwfdMDhrtfYRzou79N1HjNCtGtK7lPy05XsDjN9GQqtUpN9fEp+L7kK2uCwxKl7fv+6GNzk6Jacx4C
+HiHB41B3alsbFv12g8i5P/WCk7Vai/X3MWnSZJ539D9o4UDlgdPXvdssprXedWOUORKVA6ongtsypQxJ8BhH7GzHVepk8N07kOpF
+BNi3wr8ou7+KOtczV2ppFuXVchTEqPIf1Y+cWkbI0HL/lAYdVTO/5FaXF9I6FaTFo1swLPFkaFNPNAD0GKYjlTFBYIch0uYwtOv0
+IIJa94rvhxsI6XLb0A1ae+7W/wOq8mEB4KAAAA==
+'@
+    $raw=[Convert]::FromBase64String(($encodedPayload -replace '\s',''))
+    $mem=New-Object IO.MemoryStream(,$raw)
+    $gzip=New-Object IO.Compression.GzipStream($mem,[IO.Compression.CompressionMode]::Decompress)
+    $out=New-Object IO.MemoryStream
+    try { $gzip.CopyTo($out); $runnerBytes=$out.ToArray() }
+    finally { $out.Dispose();$gzip.Dispose();$mem.Dispose() }
+    [IO.File]::WriteAllBytes($runner,$runnerBytes)
+    if ((Get-FileHash -LiteralPath $runner -Algorithm SHA256).Hash -ne $expectedRunner) {
+        throw 'EMBEDDED_B3_SOURCE_SHA256_MISMATCH'
+    }
+    Write-Host 'PASS: B3_RUNNER_SHA256'
+    $oldPref=$ErrorActionPreference;$ErrorActionPreference='Continue'
+    try {
+        $syntaxOut=@(& $python -I -B -X utf8 -m py_compile $runner 2>&1)
+        $syntaxRc=$LASTEXITCODE
+    } finally { $ErrorActionPreference=$oldPref }
+    if ($syntaxRc -ne 0) { throw ('B3_PYTHON_SYNTAX_INVALID: ' + (($syntaxOut | Out-String).Trim())) }
+    Write-Host 'PASS: B3_RUNNER_SYNTAX'
+    $param=@('-I','-B','-X','utf8','-u',('"'+$runner+'"'),
+          '--stage',('"'+$copy+'"'),
+          '--vendor',('"'+$vendor+'"'),
+          '--venv-site',('"'+$venvSite+'"'),
+          '--workdir',('"'+$runDir+'"'))
+    Write-Host 'START: B3_REAL_MYSQL_ASGI_UNLINK_RACE'
+    $process=Start-Process -FilePath $python -ArgumentList $param -WorkingDirectory $work `
+       -NoNewWindow -PassThru -RedirectStandardOutput $stdoutFile -RedirectStandardError $stderrFile
+    $finished=$process.WaitForExit(300000)
+    if (-not $finished) {
+        Stop-OwnedPython $process
+        throw 'B3_TEST_300_SECOND_WATCHDOG'
+    }
+    $process.Refresh()
+    if (-not $process.HasExited) { throw 'B3_PARENT_TEST_PROCESS_STILL_ALIVE' }
+    $stdout=Get-SafeText $stdoutFile;$stderr=Get-SafeText $stderrFile
+    if ($stdout) { Write-Host $stdout }
+    if ($stderr.Trim()) { Write-Host 'B3_PROBE_STDERR:';Write-Host $stderr }
+    [IO.File]::WriteAllText($reportFile,($stdout+[Environment]::NewLine+$stderr),$utf8)
+    if ($stderr.Trim()) { throw 'B3_TEST_STDERR_NOT_EMPTY' }
+    $resultPath=Join-Path $runDir 'result.json'
+    if (-not (Test-Path -LiteralPath $resultPath -PathType Leaf)) {
+        throw 'B3_ATOMIC_RESULT_MISSING'
+    }
+    $result=[IO.File]::ReadAllText($resultPath) | ConvertFrom-Json
+    if ($result.protocol -ne $protocol -or $result.status -ne 'EVIDENCE_COMPLETE_RISK_CONFIRMED' -or
+        $result.nonce -notmatch '^[a-f0-9]{32}$' -or
+        $result.actual_asgi -ne $true -or $result.actual_unlink_service -ne $true -or
+        $result.mysql8_tested -ne $true -or
+        $result.b2_stale_gateway_http200_reproduced -ne $true -or
+        $result.v4_guard_pre_start_lock_order_verified -ne $true -or
+        $result.v4_guard_mid_body_lock_order_verified -ne $true -or
+        $result.noncooperative_send_failstop_recovered -ne $true -or
+        $result.post_unlink_replay_blocker_confirmed -ne $true -or
+        $result.docker_container_removed -ne $true -or
+        $result.workers_reaped -ne $true -or
+        $result.production_privacy_safe -ne $false -or
+        $result.external_network_tested -ne $false -or
+        $result.production_installation -ne $false) {
+        throw 'B3_ATOMIC_FIELDS_INVALID'
+    }
+    Write-Host 'PASS: B3_ATOMIC_EVIDENCE_VERIFIED'
+    $marks=@(
+       'PASS: OWNED_LOCALHOST_ONLY_MYSQL8',
+       'PASS: MYSQL8_READ_COMMITTED',
+       'PASS: ACTUAL_STAGE_ASGI_V4_GUARD_AND_UNLINK_IMPORTED',
+       'PASS: SYNTHETIC_COUPLES_AUTH_AND_UNLINK_TABLES',
+       'RISK_CONFIRMED: B2_STYLE_GATEWAY_SENT_PRIVATE_200_AFTER_REAL_UNLINK_COMMIT',
+       'PASS: POST_UNLINK_FRESH_REAL_ASGI_GET_DENIED_404',
+       'PASS: V4_GUARD_PRE_START_SEND_FINISHED_BEFORE_SAFETY_UNLINK',
+       'PASS: V4_GUARD_MID_BODY_SEND_FINISHED_BEFORE_SAFETY_UNLINK',
+       'PASS: NONCOOPERATIVE_SEND_HARD_STOP_MYSQL_RELEASE_AND_UNLINK_COMMIT',
+       'BLOCKER: POST_UNLINK_IDEMPOTENT_REPLAY_NOT_IMPLEMENTED_IN_STAGE_SCOPE',
+       'PASS: OWNED_MYSQL_AND_WORKER_CLEANUP_COMPLETED',
+       'P8_F6I_3G4H3F4B3_STAGE_RACE_EVIDENCE_COMPLETE_RISK_CONFIRMED'
+    )
+    foreach($mark in $marks) {
+        if (-not $stdout.Contains($mark)) { throw ('MISSING_B3_PROOF_MARKER: ' + $mark) }
+    }
+    Write-Host 'PASS: B3_REQUIRED_RACE_MARKERS'
+    $claimFile=Join-Path $runDir 'owned_container.json'
+    if (-not (Test-Path -LiteralPath $claimFile -PathType Leaf)) { throw 'B3_CONTAINER_CLAIM_MISSING' }
+    $claim=[IO.File]::ReadAllText($claimFile) | ConvertFrom-Json
+    if ($claim.protocol -ne $result.protocol -or $claim.nonce -ne $result.nonce -or
+       $claim.id -notmatch '^[a-f0-9]{64}$' -or
+       $claim.label -ne ('btwn.b3.nonce=' + $result.nonce)) {
+        throw 'B3_CONTAINER_CLAIM_INVALID'
+    }
+    if (@(Get-AllDockerContainerIDs) -contains $claim.id) { throw 'B3_MYSQL_CONTAINER_NOT_REMOVED' }
+    Write-Host 'PASS: B3_DISPOSABLE_DOCKER_CONTAINER_ABSENT'
+    foreach($entry in $originalHashes.GetEnumerator()) {
+        if ((Get-FileHash -LiteralPath (Join-Path $sourceStage $entry.Key) -Algorithm SHA256).Hash -ne $entry.Value -or
+            (Get-FileHash -LiteralPath (Join-Path $copy $entry.Key) -Algorithm SHA256).Hash -ne $entry.Value) {
+            throw ('B3_STAGE_CHANGED: ' + $entry.Key)
+        }
+    }
+    if (-not (Test-ReviewBaseline)) { throw 'B3_REVIEW_BASELINE_CHANGED' }
+    Write-Host 'PASS: REVIEW_AND_ORIGINAL_STAGE_UNCHANGED'
+    $success=$true
+} catch {
+    Write-Host ('STOP: ' + $_.Exception.Message) -ForegroundColor Red
+} finally {
+    Stop-OwnedPython $process
+    Remove-OnlyB3OwnedContainer
+    if ($success -and $cleanOK) {
+        Write-Host 'P8_F6I_3G4H3F4B3_WINDOWS_RACE_EVIDENCE_VERIFIED_RISK_CONFIRMED'
+    } else {
+        Write-Host 'P8_F6I_3G4H3F4B3_NOT_CONCLUSIVE'
+        $success=$false
+    }
+    Write-Host ('TEST_DIRECTORY: ' + $work)
+    Write-Host 'NO_APPLICATION_PRODUCTION_DB_USED'
+    Write-Host 'PRODUCTION_SAFE_SEND_IMPLEMENTED: FALSE'
+    Write-Host 'REAL_EXTERNAL_NETWORK_DISCONNECT: NOT_TESTED'
+    Write-Host 'PRODUCTION_SUPERVISOR: NOT_CONFIGURED'
+    Write-Host 'REVIEW_AND_PRODUCTION_CODE_NOT_MODIFIED'
+    Write-Host 'G02_S2_P0_OPEN'
+    Write-Host 'V1_NO_GO'
+    if (Test-Path -LiteralPath $reportFile -PathType Leaf) { Write-Host ('FULL_REPORT: '+$reportFile) }
+    Write-Host '===== END ====='
+}
+if (-not $success) { exit 2 }
+}

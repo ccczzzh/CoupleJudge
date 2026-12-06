@@ -1,0 +1,1501 @@
+COUPLEJUDGE PRIVATE SCRIPT REVIEW
+BATCH B1 - PRIORITY AUTH AND DB CHECKS
+LOCAL ONLY - REVIEW BEFORE SHARING
+
+================================================================================
+FILE: BTWN_B5_2E5C_ACCESS_API_PRECHECK_R2.py
+SHA256: 54ecb3a4d7e40cf1d56ae1f31e44123e5ffcf3abffdb09edd5d098ab8274bfc9
+BYTES: 41684
+
+FULL SOURCE:
+"""Read-only E5C database verification on the existing local test host.
+API discovery and anonymous HTTPS access checks; no formal E5C closure gate is written.
+"""
+import ast, copy, hashlib, json, sys, textwrap, types
+from pathlib import Path
+from collections import Counter
+
+ROOT=Path(r'E:\Code\Unity Hub\Code\CoupleJudge')
+SOURCE='BTWN_B5_2E5B_20261127_202411_ec0a2a77.py'
+SOURCE_SHA='f50e062598a5a02617ecf0c7665aee6066586bac632254b058d61ff820bdf95f'
+BASE_RUN='B5_2E5B_R1_6_20261127_204325_8711ab10'
+BASE_SHA='72b0942a04ed8bd7d8e4e1fee4e5cf56d5ef0d9c3a5cea5f32e858cadd86b3fd'
+GATE_RUN='B5_2E5B_R2_20261127_205104_0501b1ba'
+GATE_SHA='a60a4ecfc0ea802b9136fb0b3a39132b788b574ffa16c35f585291d56bc7c377'
+NEW='905caea33f0f213a267cc52c0329d440712b24c2ae73fa7558aca46da952d145'
+OLD='92110dfe272521f4dda04d5dfb7f1f8d62477cd4d70c9c2c6440c945b9fe4b97'
+TABLES=('couple_unlink_requests','couple_lifecycle_events','couple_operation_idempotency')
+KEY='__E5C_DB__'
+
+def require(ok,msg):
+    if not ok: raise RuntimeError(msg)
+def sha(raw): return hashlib.sha256(raw).hexdigest()
+def canonical(obj): return json.dumps(obj,sort_keys=True,ensure_ascii=True,separators=(',',':')).encode()
+def digest(obj): return sha(canonical(obj))
+def is_sha(x): return isinstance(x,str) and len(x)==64 and all(c in '0123456789abcdef' for c in x)
+def replace_once(s,a,b):
+    require(s.count(a)==1,'SOURCE_ANCHOR_MISMATCH');return s.replace(a,b,1)
+def replace_line(s,marker,new):
+    lines=s.splitlines(keepends=True);hits=[i for i,l in enumerate(lines) if marker in l]
+    require(len(hits)==1,'SOURCE_LINE_ANCHOR_MISMATCH: '+marker[:55]);lines[hits[0]]=new+'\n';return ''.join(lines)
+
+def evidence(root):
+    runs=root/'Testing'/'Runs';bp=runs/BASE_RUN/'B5_CANCELLED_HISTORY_BASELINE.json';gp=runs/GATE_RUN/'B5_PENDING_UNLINK_GATE.json'
+    br=bp.read_bytes();gr=gp.read_bytes();require(sha(br)==BASE_SHA and sha(gr)==GATE_SHA,'PREDECESSOR_SHA256_MISMATCH')
+    b=json.loads(br);g=json.loads(gr);r=json.loads((gp.parent/'RESULTS.json').read_bytes())
+    for k,w in dict(status='PASS',request_key=NEW,release_gate='V1_NO_GO').items():require(g.get(k)==w,'E5B_GATE_'+k)
+    for k,w in dict(STATUS='PASS',B5_2E5B_GATE='PASS',B5_2E5B_R2_GATE='PASS',FORMAL_E5B_GATE_CREATED='YES',GATE_SHA256=GATE_SHA,BASELINE_SHA256=BASE_SHA,BASELINE_RUN=BASE_RUN,NEW_PENDING='PASS',CANCELLED_HISTORY='PASS',DB_PROJECTION_STABLE='PASS',DB_WRITES='NO',PRODUCTION_ACCESS='NO',RELEASE_GATE='V1_NO_GO',EXIT_CODE=0).items():require(r.get(k)==w,'E5B_REPORT_'+k)
+    require(b.get('cancelled_request_key')==OLD and b.get('next_expected_counts')==g['counts'] and sorted(g['case_keys'])==b['case_keys'],'PREDECESSOR_SCOPE_MISMATCH')
+    require(len(r['R2_CHECKS'])==42 and all(x is True for x in r['R2_CHECKS'].values()),'E5B_R2_CHECKS')
+    require(len(r['PENDING_CHECKS'])==10 and all(x is True for x in r['PENDING_CHECKS'].values()),'E5B_PENDING_CHECKS')
+    require(len(r['SCOPE_CHECKS'])==24 and all(x is True for x in r['SCOPE_CHECKS'].values()),'E5B_SCOPE_CHECKS')
+    return b,g,r
+
+# Added statements execute inside the original read-only transaction.
+ADDITION=r'''
+def c_hash(x): return hashlib.sha256(x.encode()).hexdigest()
+def c_key(x): return None if x is None else c_hash(str(x))
+def c_role(x): return 'A' if x==uids[0] else 'B' if x==uids[1] else 'SYSTEM_OR_NULL' if x is None else 'OTHER'
+def c_time(x): return None if x is None else str(x)
+def c_label(x):
+    s=None if x is None else str(x)
+    return s if s is None or re.fullmatch(r'[A-Za-z0-9_-]{1,64}',s) else 'REDACTED'
+def c_sort(rows): return sorted(rows,key=lambda z:json.dumps(z,sort_keys=True))
+def c_strings(rows): return sorted(json.dumps(z,default=str,ensure_ascii=True) for z in rows)
+c_new='905caea33f0f213a267cc52c0329d440712b24c2ae73fa7558aca46da952d145'
+c_old='92110dfe272521f4dda04d5dfb7f1f8d62477cd4d70c9c2c6440c945b9fe4b97'
+q.execute('SELECT status,unlink_method,unlinked_at,partner_a_id,partner_b_id FROM couples WHERE couple_id=%s',(cid,))
+c_rel=q.fetchall();assert len(c_rel)==1
+z=c_rel[0]
+c_diag=dict(couple=dict(status=c_label(z[0]),unlink_method=c_label(z[1]),unlinked_at=c_time(z[2]),same_partners=set(z[3:5])==set(uids)),bound_flags=e5c_bound,member_counts=[],live_relation_counts=[])
+for c_uid in uids:
+    q.execute('SELECT COUNT(*) FROM current_couple_memberships WHERE user_id=%s',(c_uid,));c_diag['member_counts'].append(int(q.fetchone()[0]))
+    q.execute("SELECT COUNT(*) FROM couples WHERE (partner_a_id=%s OR partner_b_id=%s) AND status IN ('active','paused')",(c_uid,c_uid));c_diag['live_relation_counts'].append(int(q.fetchone()[0]))
+q.execute('SELECT COUNT(*) FROM current_couple_memberships WHERE couple_id=%s',(cid,));c_diag['couple_member_count']=int(q.fetchone()[0])
+q.execute('SELECT request_id,requester_user_id,responder_user_id,status,pending_slot,version,created_at,responded_at,expires_at FROM couple_unlink_requests WHERE couple_id=%s',(cid,))
+c_req=q.fetchall()
+c_diag['requests']=c_sort([dict(request_key=c_key(z[0]),requester=c_role(z[1]),responder=c_role(z[2]),status=c_label(z[3]),pending_slot=None if z[4] is None else int(z[4]),version=int(z[5]),created_at=c_time(z[6]),responded_at=c_time(z[7]),expires_at=c_time(z[8])) for z in c_req])
+q.execute('SELECT actor_user_id,event_type,request_id,occurred_at FROM couple_lifecycle_events WHERE couple_id=%s',(cid,))
+c_diag['lifecycle_events']=c_sort([dict(actor=c_role(z[0]),event_type=c_label(z[1]),request_key=c_key(z[2]),timestamp=c_time(z[3])) for z in q.fetchall()])
+q.execute('SELECT actor_user_id,operation,result_status,result_request_id,created_at FROM couple_operation_idempotency WHERE couple_id=%s',(cid,))
+c_diag['idempotency_operations']=c_sort([dict(actor=c_role(z[0]),operation=c_label(z[1]),result_status=c_label(z[2]),request_key=c_key(z[3]),timestamp=c_time(z[4])) for z in q.fetchall()])
+c_global={};c_scoped={};c_fps={};c_old_rows={};c_pre_fps={};c_removed_counts={}
+for c_t,c_col,c_kind,c_initial in (('couple_unlink_requests','request_id',None,None),('couple_lifecycle_events','request_id','event_type','unlink_requested'),('couple_operation_idempotency','result_request_id','operation','create_request')):
+    q.execute('SELECT * FROM `'+c_t+'`');c_cols=[x[0] for x in q.description];c_rows=q.fetchall()
+    c_ci=c_cols.index(c_col);c_couple=c_cols.index('couple_id')
+    c_global[c_t]=sorted(c_hash(s) for s in c_strings(c_rows));c_fps[c_t]=c_hash(json.dumps(c_strings(c_rows)))
+    c_scoped[c_t]=sorted(c_hash(s) for s in c_strings([z for z in c_rows if z[c_couple]==cid]))
+    c_old_rows[c_t]=sorted(c_hash(s) for s in c_strings([z for z in c_rows if z[c_couple]==cid and c_key(z[c_ci])==c_old]))
+    if c_kind is not None:
+        c_ki=c_cols.index(c_kind)
+        c_ai=c_cols.index('actor_user_id')
+        c_ti=c_cols.index('occurred_at' if c_t=='couple_lifecycle_events' else 'created_at')
+        c_at=c_diag['couple']['unlinked_at']
+        if c_t=='couple_lifecycle_events':
+            c_drop=lambda z: z[c_couple]==cid and z[c_ai]==uids[1] and z[c_ci] is None and z[c_ki]=='unlink_accepted' and c_time(z[c_ti])==c_at
+        else:
+            c_si=c_cols.index('result_status')
+            c_drop=lambda z: z[c_couple]==cid and z[c_ai]==uids[1] and c_key(z[c_ci])==c_new and z[c_ki]=='respond' and z[c_si]=='unlinked' and c_time(z[c_ti])==c_at
+        c_keep=[z for z in c_rows if not c_drop(z)]
+        c_pre_fps[c_t]=c_hash(json.dumps(c_strings(c_keep)));c_removed_counts[c_t]=len(c_rows)-len(c_keep)
+pending['__E5C_DB__']=dict(diagnostic=c_diag,global_rows=c_global,scoped_rows=c_scoped,fingerprints=c_fps,old_rows=c_old_rows,pre_accept_fingerprints=c_pre_fps,new_terminal_row_counts=c_removed_counts)
+'''
+
+def build_probe(probe):
+    require(isinstance(probe,str) and 'START TRANSACTION READ ONLY' in probe,'READ_ONLY_PROBE_MISSING')
+    # The original probe asserts one active membership. Remove only that assertion;
+    # terminal membership and flags are independently verified below.
+    probe=replace_once(probe,'members=q.fetchall();assert len(members)==1','members=q.fetchall()')
+    probe=replace_once(probe,'len(relationships)==1 and relationships[0][0]==members[0][0]','len(members)==1 and len(relationships)==1 and relationships[0][0]==members[0][0]')
+    # Record the actual bound flag without exposing user identity.
+    lines=probe.splitlines(keepends=True);hits=[i for i,l in enumerate(lines) if 'uid,w,bound=rows[0];uids.append(uid)' in l]
+    require(len(hits)==1,'BOUND_FLAG_ANCHOR');i=hits[0];ind=lines[i][:len(lines[i])-len(lines[i].lstrip())]
+    lines.insert(i+1,ind+'if len(uids)==1: e5c_bound=[]\n'+ind+'e5c_bound.append(None if bound is None else int(bound))\n')
+    probe=''.join(lines);tree=ast.parse(probe)
+    hits=[n for n in ast.walk(tree) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='request_key' for t in n.targets)]
+    require(len(hits)==1,'REQUEST_KEY_ANCHOR')
+    require(any(isinstance(n,ast.Dict) and any(isinstance(k,ast.Constant) and k.value=='pending_checks' and isinstance(v,ast.Name) and v.id=='pending' for k,v in zip(n.keys,n.values)) for n in ast.walk(tree)),'TRANSPORT_ANCHOR')
+    lines=probe.splitlines(keepends=True);line=lines[hits[0].lineno-1];ind=line[:len(line)-len(line.lstrip())];lines.insert(hits[0].end_lineno,textwrap.indent(ADDITION.strip('\n'),ind)+'\n')
+    out=''.join(lines);compile(out,'e5c_readonly_probe','exec');return out
+
+def extract(v):
+    require(isinstance(v,dict) and isinstance(v.get('pending_checks'),dict),'PROBE_RESPONSE_INVALID')
+    x=v['pending_checks'].pop(KEY,None)
+    require(isinstance(x,dict) and set(x)=={'diagnostic','global_rows','scoped_rows','fingerprints','old_rows','pre_accept_fingerprints','new_terminal_row_counts'},'E5C_TRANSPORT_MISSING')
+    v['e5c']=x;return v
+
+def verify(v,b,g,previous):
+    x=v['e5c'];d=x['diagnostic'];out={}
+    def check(k,ok):out[k]=bool(ok)
+    old=[z for z in d['requests'] if z['request_key']==OLD];new=[z for z in d['requests'] if z['request_key']==NEW]
+    prev=previous['UNLINK_DIAGNOSTIC'];pnew=[z for z in prev['requests'] if z['request_key']==NEW]
+    c=d['couple'];check('COUPLE_UNLINKED_MUTUAL',c['status']=='unlinked' and c['unlink_method']=='mutual' and isinstance(c['unlinked_at'],str) and c['same_partners'] is True)
+    check('BOTH_MEMBERSHIPS_REMOVED',d['member_counts']==[0,0] and d['couple_member_count']==0 and d['live_relation_counts']==[0,0])
+    check('BOTH_BOUND_FLAGS_ZERO',d['bound_flags']==[0,0])
+    check('EXACT_REQUEST_KEYS',len(d['requests'])==2 and len(old)==len(new)==len(pnew)==1)
+    check('OLD_REQUEST_FIELDS_UNCHANGED',old==[z for z in prev['requests'] if z['request_key']==OLD])
+    check('NEW_ACCEPTED_FIELDS',len(new)==len(pnew)==1 and new[0]['status']=='accepted' and new[0]['pending_slot'] is None and new[0]['version']==pnew[0]['version']+1 and isinstance(new[0]['responded_at'],str) and pnew[0]['created_at']<=new[0]['responded_at']<pnew[0]['expires_at'] and isinstance(c['unlinked_at'],str) and c['unlinked_at']==new[0]['responded_at'] and all(new[0][k]==pnew[0][k] for k in ('request_key','requester','responder','created_at','expires_at')))
+    check('TABLE_SET',set(v['counts'])==set(g['counts']) and set(v['fingerprints'])==set(g['fingerprints']))
+    changed={'users','couples','current_couple_memberships',*TABLES}
+    check('UNRELATED_TABLES_UNCHANGED',all(v['fingerprints'].get(k)==z for k,z in g['fingerprints'].items() if k not in changed))
+    check('EXACT_NON_LEDGER_COUNTS',all(v['counts'].get(k)==n-(2 if k=='current_couple_memberships' else 0) for k,n in g['counts'].items() if k not in TABLES[1:]))
+    check('SESSION_COUNTS_UNCHANGED',v['session_counts']==b['session_counts'])
+    check('SESSION_PROJECTION_UNCHANGED',sha(json.dumps(v['sessions'],sort_keys=True).encode())==g['session_projection_sha256'])
+    check('CASE_PROJECTION_UNCHANGED',digest(v['accepted_cases'])==b['accepted_cases_sha256'] and sorted(z['case_key'] for z in v['accepted_cases'])==sorted(g['case_keys']))
+    check('FROZEN_CANCELLED_ROW_HASHES',all(x['old_rows'][t]==b['scoped_row_sha256'][t] for t in TABLES))
+    for t,field in zip(TABLES,('requests','lifecycle_events','idempotency_operations')):
+        a=x['global_rows'][t];s=x['scoped_rows'][t];prior=b['global_row_sha256'][t]
+        check('ROW_HASH_AND_COVERAGE_'+t,all(is_sha(h) for h in a+s) and len(a)==v['counts'][t] and len(s)==len(d[field]) and not(Counter(s)-Counter(a)))
+        check('PRE_CANCEL_BASELINE_UNCHANGED_'+t,not(Counter(prior)-Counter(a)))
+        check('FINGERPRINT_MATCH_'+t,x['fingerprints'][t]==v['fingerprints'][t])
+        terminal_event=dict(actor='B',event_type='unlink_accepted',request_key=None,timestamp=c['unlinked_at'])
+        check('ONLY_KNOWN_REQUEST_REFERENCES_'+t,all(z['request_key'] in (OLD,NEW) or (t=='couple_lifecycle_events' and z==terminal_event) for z in d[field]))
+    for t,field in zip(TABLES[1:],('lifecycle_events','idempotency_operations')):
+        check('E5B_FULL_LEDGER_HISTORY_UNCHANGED_'+t,x['pre_accept_fingerprints'][t]==g['fingerprints'][t])
+        additions=list((Counter(json.dumps(z,sort_keys=True) for z in d[field])-Counter(json.dumps(z,sort_keys=True) for z in prev[field])).elements())
+        removed=Counter(json.dumps(z,sort_keys=True) for z in prev[field])-Counter(json.dumps(z,sort_keys=True) for z in d[field]);new_rows=[json.loads(z) for z in additions]
+        expected=terminal_event if t=='couple_lifecycle_events' else dict(actor='B',operation='respond',result_status='unlinked',request_key=NEW,timestamp=c['unlinked_at'])
+        check('TERMINAL_LEDGER_SCOPE_'+t,not removed and new_rows==[expected] and x['new_terminal_row_counts'][t]==v['counts'][t]-g['counts'][t]==1)
+    # The one allowed null reference is an exact relationship-level event.
+    return out
+
+def verify_contract_ast(tree):
+    def fn(name):
+        nodes=[n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name==name]
+        require(len(nodes)==1,'TERMINAL_CONTRACT_FUNCTION_'+name);return nodes[0]
+    def calls(n,name):return [x for x in ast.walk(n) if isinstance(x,ast.Call) and isinstance(x.func,ast.Name) and x.func.id==name]
+    def kw(n):return {k.arg:ast.unparse(k.value) for k in n.keywords}
+    def matching(n,name,expected,absent=()):
+        return any(all(kw(x).get(k)==v for k,v in expected.items()) and all(k not in kw(x) for k in absent) and not any(k.arg is None for k in x.keywords) for x in calls(n,name))
+    f=fn('_finalize_unlink');r=fn('respond_unlink_request')
+    require(matching(f,'_event',dict(couple_id='ctx.couple_id',actor='actor',event_type="'unlink_accepted' if method == 'mutual' else 'safety_exit'",at='at'),('request_id',)),'TERMINAL_EVENT_SOURCE_CONTRACT')
+    require(matching(r,'_finalize_unlink',dict(ctx='ctx',actor='actor',method="'mutual'",at='at')),'MUTUAL_FINALIZE_SOURCE_CONTRACT')
+    require(matching(r,'_record_operation',dict(couple_id='ctx.couple_id',actor='actor',operation="'respond'",result_status='result_status',request_id='request_id',now='at')),'TERMINAL_OPERATION_SOURCE_CONTRACT')
+    require(any(isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='result_status' for t in n.targets) and ast.unparse(n.value)=="'unlinked' if action == 'accept' else 'rejected'" for n in ast.walk(r)),'TERMINAL_RESULT_SOURCE_CONTRACT')
+    return True
+
+def contract_source(stage):
+    # Static source only; no execution. Expose bounded, literal terminal contract lines.
+    candidates=[stage/'backend'/'app'/'services'/'couple_unlink.py',stage/'backend'/'app'/'services'/'g01_unlink_candidate.py',stage/'backend'/'app'/'api'/'g01_unlink_candidate.py',stage/'backend'/'app'/'services'/'g01_unlink_boundary_candidate.py']
+    service=candidates[0];require(service.is_file(),'TERMINAL_CONTRACT_SOURCE_MISSING')
+    tree=ast.parse(service.read_text(encoding='utf-8-sig'))
+    verify_contract_ast(tree)
+    out=[]
+    for p in candidates:
+        if not p.is_file():continue
+        source=p.read_text(encoding='utf-8-sig');tree=ast.parse(source);lines=source.splitlines()
+        for n in ast.walk(tree):
+            if not isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) or not any(s in n.name.lower() for s in ('accept','terminal','unlink','event','idempot')):continue
+            selected=set()
+            for sub in ast.walk(n):
+                if isinstance(sub,ast.Constant) and isinstance(sub.value,str) and (sub.value in ('accept','accepted','unlinked','mutual') or sub.value.startswith(('unlink_','couple_unlink'))):
+                    selected.update(range(max(n.lineno,sub.lineno-2),min(n.end_lineno,sub.lineno+2)+1))
+            for i in sorted(selected):
+                line=lines[i-1].strip()
+                if any(k in line.lower() for k in ('password','secret','token','openid','authorization','credential','database_url','api_key')):continue
+                if len(line)<=220:out.append({'file':str(p.relative_to(stage)),'function':n.name,'line':i,'source':line})
+    # Deduplicate and cap only the output, not source validation.
+    unique={(z['file'],z['line']):z for z in out};return list(unique.values())[:90]
+
+
+# API preflight: no credentials are read, copied, printed, or requested.
+# Source inventory is limited to route literals and sanitized static snippets.
+import re
+
+DB_RUN='B5_2E5C_DB_R2_20261127_210002_94691ecc'
+D5C_RUN='B5_2D5C_20261127_185640_7b4e8884'
+ROUTE_PATTERN=re.compile(r"(?:/api/v1/|/)(?:auth|users|couples|decisions|love-bank|love_bank|notifications|profile)(?:/[A-Za-z0-9_{}.-]+)*")
+SENSITIVE=re.compile(r'(?i)password|passwd|secret|bearer|token|openid|unionid|authorization|credential|api[_-]?key|database_url|cookie|session[_-]?id')
+
+def verify_db_report(root):
+    path=root/'Testing'/'Runs'/DB_RUN/'RESULTS.json'
+    data=path.read_bytes();require(sha(data)=='f0ca1caff05cf8414e1e4852f605f77f4238bd73ccb00c87541f20f503fbefb2','E5C_DB_PREDECESSOR_SHA_MISMATCH');r=json.loads(data)
+    required=dict(STATUS='PASS',E5C_DB_CORE_GATE='PASS',EXACT_TERMINAL_LEDGER_CONTRACT='PASS',DB_PROJECTION_STABLE='PASS',E5B_GATE_SHA256=GATE_SHA,DB_WRITES='NO',PRODUCTION_ACCESS='NO',POST_UNLINK_API_ACCESS='NOT_TESTED',FORMAL_E5C_GATE_CREATED='NO',RELEASE_GATE='V1_NO_GO',EXIT_CODE=0)
+    require(all(r.get(k)==v for k,v in required.items()),'E5C_DB_PREDECESSOR_MISMATCH')
+    require(len(r.get('E5C_DB_CHECKS',{}))==29 and all(x is True for x in r['E5C_DB_CHECKS'].values()) and r.get('FAILED_DB_CHECKS')==[],'E5C_DB_PREDECESSOR_CHECKS')
+    return sha(data),r
+
+def safe_path_literal(value):
+    return isinstance(value,str) and len(value)<=160 and re.fullmatch(r'/[A-Za-z0-9_/{}/.\-]*',value) is not None and not any(re.fullmatch(r'[0-9a-fA-F-]{24,}',x) for x in value.split('/'))
+
+def route_literal(value):
+    return isinstance(value,str) and (value=='' or safe_path_literal(value))
+
+def static_value(node, names):
+    if isinstance(node,ast.Constant):return node.value
+    if isinstance(node,ast.Name):return names.get(node.id)
+    if isinstance(node,(ast.List,ast.Tuple)):
+        return [static_value(x,names) for x in node.elts]
+    if isinstance(node,ast.BinOp) and isinstance(node.op,ast.Add):
+        left,right=static_value(node.left,names),static_value(node.right,names)
+        if isinstance(left,str) and isinstance(right,str):return left+right
+    return None
+
+def arg_at(call,index,*keys):
+    for k in call.keywords:
+        if k.arg in keys:return k.value
+    return call.args[index] if len(call.args)>index else None
+
+def scan_backend(app,stage):
+    require(app.is_dir(),'FROZEN_BACKEND_NOT_FOUND')
+    result=[];prefixes=[];registrations=[];unresolved=[];parse_errors=[];files=0
+    verbs={'GET','POST','PUT','DELETE','PATCH','HEAD','OPTIONS','API_ROUTE','ADD_API_ROUTE','ADD_ROUTE','ROUTE'}
+    for path in sorted(app.rglob('*.py')):
+        rel=str(path.relative_to(stage));files+=1
+        try: tree=ast.parse(path.read_text(encoding='utf-8-sig'))
+        except (SyntaxError,UnicodeError,OSError) as exc:
+            parse_errors.append(dict(file=rel,error_type=type(exc).__name__));continue
+        names={}; ambiguous=set()
+        # Resolve only simple top-level literal aliases, never evaluate code.
+        for n in tree.body:
+            if isinstance(n,ast.Assign):targets=n.targets;value=n.value
+            elif isinstance(n,ast.AnnAssign):targets=[n.target];value=n.value
+            else:continue
+            for t in targets:
+                if not isinstance(t,ast.Name):continue
+                if t.id in names:ambiguous.add(t.id)
+                names[t.id]=static_value(value,names)
+        for k in ambiguous:names.pop(k,None)
+        owners={id(d):n for n in ast.walk(tree) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) for d in n.decorator_list}
+        for d in ast.walk(tree):
+            if not isinstance(d,ast.Call):continue
+            func=d.func; attr=func.attr if isinstance(func,ast.Attribute) else func.id if isinstance(func,ast.Name) else ''
+            if attr in ('APIRouter','include_router','mount'):
+                pref=static_value(arg_at(d,0 if attr=='mount' else 99,'prefix','path'),names)
+                target=arg_at(d,0,'router') if attr=='include_router' else None
+                entry=dict(file=rel,line=d.lineno,kind=attr,prefix=pref if route_literal(pref) else None)
+                if isinstance(target,ast.Name):entry['router_symbol']=target.id
+                if attr=='APIRouter':prefixes.append(entry)
+                else:registrations.append(entry)
+            method=attr.upper()
+            if method not in verbs:continue
+            # GET-like calls are declarations only when used as decorators;
+            # add_api_route is a registration call. Exclude ordinary client requests.
+            owner=owners.get(id(d))
+            if owner is None and method not in ('ADD_API_ROUTE','ADD_ROUTE'):continue
+            route=static_value(arg_at(d,0,'path','route'),names)
+            if not route_literal(route):
+                unresolved.append(dict(file=rel,line=d.lineno,kind=method));continue
+            methods=static_value(arg_at(d,99,'methods'),names)
+            methods=sorted(set(x.upper() for x in methods if isinstance(x,str) and x.upper() in verbs)) if isinstance(methods,list) else []
+            receiver=func.value.id if isinstance(func,ast.Attribute) and isinstance(func.value,ast.Name) else None
+            statuses=set()
+            for sub in ast.walk(owner if owner is not None else d):
+                if isinstance(sub,ast.Call):
+                    for k in sub.keywords:
+                        if k.arg=='status_code' and isinstance(k.value,ast.Constant) and type(k.value.value) is int and 100<=k.value.value<=599:statuses.add(k.value.value)
+            result.append(dict(file=rel,line=d.lineno,function=owner.name if owner else None,method=method,methods=methods,router_symbol=receiver,path_literal=route,local_explicit_statuses=sorted(statuses)))
+    return dict(backend_route_declarations=result,router_prefix_declarations=prefixes,router_registrations=registrations,unresolved_route_declarations=unresolved,python_files_scanned=files,parse_errors=parse_errors)
+
+def route_inventory(stage,root):
+    inventory=scan_backend(stage/'backend'/'app',stage)
+    # Test scripts may contain credentials. Never output complete lines, only route literals
+    # and nearby status numbers, which are discovery hints, not certified expectations.
+    matches=sorted((root/'Development'/'Patches').glob('*D5C*https*contract*R2*.py'))
+    if not matches:matches=sorted((root/'Development'/'Patches').glob('*D5C*R2*.py'))
+    hints=[]
+    for p in matches[:5]:
+        lines=p.read_text(encoding='utf-8-sig',errors='replace').splitlines()
+        for i,line in enumerate(lines):
+            paths=sorted(set(x.group(0) for x in ROUTE_PATTERN.finditer(line) if safe_path_literal(x.group(0)) and x.group(0).startswith('/api/v1/')))
+            if not paths:continue
+            nearby=' '.join(lines[max(0,i-1):i+2]);statuses=sorted(set(int(x) for x in re.findall(r'\b(?:200|201|204|400|401|403|404|409|410|422|429|503)\b',nearby)))
+            hints.append(dict(file=p.name,line=i+1,paths=paths,nearby_status_literals=statuses))
+    # The report lists source locations only, never storage values or auth code contents.
+    # These locations permit later device-side testing through the existing application session.
+    clients=[]
+    roots=[(stage/'frontend'/'src','FROZEN_STAGE'),(root/'frontend'/'src','WORKTREE_UNVERIFIED')]
+    for directory,scope in roots:
+        if not directory.is_dir():continue
+        for p in sorted(directory.rglob('*')):
+            if p.suffix.lower() not in ('.ts','.tsx','.js','.jsx') or not p.is_file():continue
+            if p.stat().st_size>500000:continue
+            lines=p.read_text(encoding='utf-8-sig',errors='replace').splitlines()
+            for i,line in enumerate(lines):
+                labels=[]
+                if re.search(r'\b(?:getStorageSync|getStorage|setStorageSync)\s*\(',line):labels.append('STORAGE_CALL')
+                if re.search(r'\b(?:Taro|wx)\.request\s*\(',line):labels.append('REQUEST_CALL')
+                if re.search(r'(?i)authorization|bearer',line):labels.append('AUTH_HEADER_REFERENCE')
+                routes=sorted(set(x.group(0) for x in ROUTE_PATTERN.finditer(line) if safe_path_literal(x.group(0)) and x.group(0).startswith('/api/v1/')))
+                if labels or routes:clients.append(dict(scope=scope,file=str(p.relative_to(directory)),line=i+1,kinds=labels,paths=routes))
+    inventory.update(d5c_route_hints=hints,client_source_locations=clients[:100],client_locations_truncated=len(clients)>100,d5c_test_files=[p.name for p in matches[:5]])
+    return inventory
+
+def response_status(response):
+    if type(response) is int:return response
+    if isinstance(response,dict):
+        for k in ('status','status_code','code','http_status'):
+            if type(response.get(k)) is int and 100<=response[k]<=599:return response[k]
+    if isinstance(response,(tuple,list)) and response and type(response[0]) is int and 100<=response[0]<=599:return response[0]
+    for k in ('status','status_code','code'):
+        v=getattr(response,k,None)
+        if type(v) is int and 100<=v<=599:return v
+    raise RuntimeError('HTTP_HELPER_STATUS_SHAPE_UNRECOGNIZED')
+
+def anonymous_checks(request_http):
+    # Existing helper performs the test-host routing established by the original preflight.
+    # No authentication header, no request body, no response contents in report.
+    out=[]
+    for path in ('/api/v1/couples/me','/api/v1/decisions'):
+        try:
+            status=response_status(request_http(True,'GET',path))
+            out.append(dict(method='GET',path=path,expected=401,actual=status,passed=status==401))
+        except Exception as exc:
+            out.append(dict(method='GET',path=path,expected=401,actual=None,passed=False,error_type=type(exc).__name__))
+    return out
+
+def access_precheck(stage,root,request_http):
+    try:
+        inventory=route_inventory(stage,root)
+        inventory_ok=bool(inventory['backend_route_declarations']) and not inventory['parse_errors']
+        inventory['discovery_scope']='STATIC_DECLARATIONS_ONLY_NOT_EFFECTIVE_ROUTE_OR_AUTH_CONTRACT'
+        if not inventory_ok:inventory['error_code']='NO_STATIC_ROUTES_FOUND' if not inventory['backend_route_declarations'] else 'BACKEND_PARSE_ERRORS'
+    except Exception as exc:
+        inventory=dict(error_type=type(exc).__name__,error_code='FROZEN_BACKEND_NOT_FOUND' if isinstance(exc,RuntimeError) and str(exc)=='FROZEN_BACKEND_NOT_FOUND' else 'ROUTE_SCAN_EXCEPTION');inventory_ok=False
+    anonymous=anonymous_checks(request_http)
+    return dict(route_inventory=inventory,inventory_ok=inventory_ok,anonymous_https=anonymous,anonymous_pass=all(x['passed'] for x in anonymous),authenticated_A='NOT_TESTED',authenticated_B='NOT_TESTED')
+
+
+def prepare(source):
+    raw=source.read_bytes();require(sha(raw)==SOURCE_SHA,'ORIGINAL_SOURCE_SHA_MISMATCH');s=raw.decode('utf-8-sig').replace('\r\n','\n')
+    s=replace_line(s,"v=json.loads(docker('exec','-i',api,'python','-B','-c',PENDING_PROBE", "        v=json.loads(docker('exec','-i',api,'python','-B','-c',E5C_PROBE,input=json.dumps(db_input),timeout=40))\n        need(v.get('status')=='PASS','Read-only terminal DB projection failed');return e5c_extract(v)")
+    s=replace_line(s,"progress(65,'Checking scoped pending unlink",'''        progress(65,'Checking mutual unlink terminal state and preserved history')
+        need(counts==E5C_BASE['original_d3_counts'],'Original D3 baseline mismatch')
+        need(E5C_PRE['fingerprint']==FP and E5C_PRE['source_manifest_sha256']==MAN and Path(E5C_PRE['ownership']).resolve()==(runs/D5B/'OWNERSHIP.json').resolve() and E5C_PRE['e4c_run']==E4C,'E5B predecessor scope mismatch')
+        v=witness();r['SESSION_COUNTS']=dict(zip(('A','B'),v['session_counts']))
+        r['UNLINK_DIAGNOSTIC']=v['e5c']['diagnostic'];r['E5B_GATE_SHA256']=E5C_GATE_SHA
+        r['GLOBAL_DELTAS_FROM_E5B']={k:v['counts'][k]-n for k,n in E5C_PRE['counts'].items()}
+        r['TERMINAL_LEDGER_ROW_COUNTS']=v['e5c']['new_terminal_row_counts']
+        r['TERMINAL_CONTRACT_SOURCE']=e5c_contract(stage)
+        r['E5C_DB_CHECKS']=e5c_verify(v,E5C_BASE,E5C_PRE,E5C_REPORT)
+        r['FAILED_DB_CHECKS']=[k for k,b in r['E5C_DB_CHECKS'].items() if not b]
+        r['E5C_DB_PREDECESSOR_SHA256']=ACCESS_DB_SHA
+        if not r['FAILED_DB_CHECKS']:
+            r['ACCESS_PREFLIGHT']=access_precheck(stage,ACCESS_ROOT,request_http)
+        # Always complete preservation checks even when a business predicate fails.''')
+    s=replace_line(s,"r.update(STATUS='PASS',B5_2E5B_GATE='PASS'",'''        r.update(DB_PROJECTION_STABLE='PASS',CONTAINERS_UNCHANGED='PASS',SERVE_UNCHANGED='PASS')
+        e5c_recheck();need(not r['FAILED_DB_CHECKS'],'Terminal DB mismatch: '+','.join(r['FAILED_DB_CHECKS']))
+        r['E5C_DB_CORE_GATE']='PASS'
+        need(r.get('ACCESS_PREFLIGHT',{}).get('anonymous_pass') is True,'Anonymous HTTPS access contract mismatch')
+        need(r.get('ACCESS_PREFLIGHT',{}).get('inventory_ok') is True,'Route inventory unavailable')
+        r.update(STATUS='PASS',ACCESS_PREFLIGHT_GATE='PASS',NEXT='AUTHENTICATED_A_B_GET_ACCESS_TESTS')''')
+    s=replace_line(s,"save(run/'B5_PENDING_UNLINK_GATE.json'",'        pass  # No formal gate in this core-only database review.')
+    s=replace_once(s,'===== B5.2E5B FINAL REPORT =====','===== B5.2E5C-ACCESS-API-PRECHECK-R2 FINAL REPORT =====')
+    s=replace_once(s,'Pending unlink verification finished','E5C access precheck R2 finished')
+    s=replace_once(s,'        stop.set();r.update(','''        r['B5_2E5B_GATE']='PREDECESSOR_PASS_NOT_REVALIDATED'
+        r.setdefault('E5C_DB_CORE_GATE','FAIL')
+        r['B5_2E5C_GATE']='NOT_FINALIZED'
+        r['EXACT_TERMINAL_LEDGER_CONTRACT']='PASS' if r.get('E5C_DB_CORE_GATE')=='PASS' else 'NOT_PASSED'
+        r['POST_UNLINK_API_ACCESS']='ANONYMOUS_ONLY_PASS' if r.get('ACCESS_PREFLIGHT',{}).get('anonymous_pass') is True else 'NOT_PASSED'
+        r.setdefault('ACCESS_PREFLIGHT_GATE','FAIL')
+        r['AUTHENTICATED_A_B_API_ACCESS']='NOT_TESTED'
+        r['FORMAL_E5C_GATE_CREATED']='NO'
+        r['SOURCE_FILE_MODIFIED_BY_SCRIPT']='NO'
+        stop.set();r.update(''')
+    tree=ast.parse(s,filename=str(source));main=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main'];require(len(main)==1,'MAIN_ANCHOR')
+    assignments=[n for n in ast.walk(main[0]) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='run' for t in n.targets) or isinstance(n,ast.AnnAssign) and isinstance(n.target,ast.Name) and n.target.id=='run' and n.value is not None]
+    require(len(assignments)==1,'RUN_DIRECTORY_ANCHOR');n=assignments[0];n.value=ast.Call(func=ast.parse('lambda p:p.with_name("B5_2E5C_ACCESS_API_PRECHECK_R2_"+p.name.removeprefix("B5_2E5B_"))',mode='eval').body,args=[n.value],keywords=[])
+    ast.fix_missing_locations(tree);return compile(tree,str(source),'exec')
+
+def selftest():
+    probe="""def f():
+    q.execute('START TRANSACTION READ ONLY')
+    for x in xs:
+        uid,w,bound=rows[0];uids.append(uid)
+        members=q.fetchall();assert len(members)==1
+        matches.append({'one_live_relationship':len(relationships)==1 and relationships[0][0]==members[0][0]})
+    request_key='x'
+    return {'pending_checks':pending}
+"""
+    require(KEY in build_probe(probe),'PROBE_TEST');require(extract({'pending_checks':{KEY:dict(diagnostic={},global_rows={},scoped_rows={},fingerprints={},old_rows={},pre_accept_fingerprints={},new_terminal_row_counts={})}})['e5c']['diagnostic']=={},'TRANSPORT_TEST')
+    # Synthetic terminal state: check predicates, not a live database.
+    ts='2026-11-27 20:55:00';created='2026-11-27 20:47:27';expiry='2026-11-30 20:47:27'
+    old=dict(request_key=OLD,requester='A',responder='B',status='cancelled',pending_slot=None,version=1,created_at='2026-11-27 20:20:15',responded_at='2026-11-27 20:20:32',expires_at='2026-11-30 20:20:15')
+    new=dict(request_key=NEW,requester='A',responder='B',status='pending',pending_slot=1,version=0,created_at=created,responded_at=None,expires_at=expiry)
+    ev=[dict(request_key=OLD,actor='A',event_type='unlink_requested',timestamp=old['created_at']),dict(request_key=OLD,actor='A',event_type='unlink_cancelled',timestamp=old['responded_at']),dict(request_key=NEW,actor='A',event_type='unlink_requested',timestamp=created)]
+    op=[dict(request_key=OLD,actor='A',operation='create_request',result_status='pending',timestamp=old['created_at']),dict(request_key=OLD,actor='A',operation='cancel',result_status='cancelled',timestamp=old['responded_at']),dict(request_key=NEW,actor='A',operation='create_request',result_status='pending',timestamp=created)]
+    previous={'UNLINK_DIAGNOSTIC':dict(requests=[old,new],lifecycle_events=ev,idempotency_operations=op)}
+    pre=dict(zip(TABLES,(2,4,4)));pre.update(users=6,couples=4,current_couple_memberships=6,decisions=4,auth_sessions=16)
+    fps={k:sha(k.encode()) for k in pre if k!='auth_sessions'};newfps={k:(sha(('new'+k).encode()) if k in {*TABLES,'users','couples','current_couple_memberships'} else h) for k,h in fps.items()}
+    cases=[{'case_key':'a'*64},{'case_key':'b'*64}];sessions={'a':{'owner_slot':0}};sc=[{'active':1},{'active':1}]
+    oldg={t:[sha((t+str(i)).encode()) for i in range(n)] for t,n in zip(TABLES,(1,3,3))};olds={t:oldg[t][:n] for t,n in zip(TABLES,(1,2,2))}
+    glob={t:sorted(oldg[t]+[sha((t+'new'+str(i)).encode()) for i in range(n)]) for t,n in zip(TABLES,(1,2,2))};scope={t:sorted(olds[t]+[sha((t+'new'+str(i)).encode()) for i in range(n)]) for t,n in zip(TABLES,(1,2,2))}
+    g=dict(counts=pre,fingerprints=fps,case_keys=[z['case_key'] for z in cases],session_projection_sha256=sha(json.dumps(sessions,sort_keys=True).encode()))
+    b=dict(session_counts=sc,accepted_cases_sha256=digest(cases),global_row_sha256=oldg,scoped_row_sha256=olds)
+    counts=pre.copy();counts['current_couple_memberships']-=2
+    for t in TABLES[1:]:counts[t]+=1
+    d=dict(couple=dict(status='unlinked',unlink_method='mutual',unlinked_at=ts,same_partners=True),bound_flags=[0,0],member_counts=[0,0],live_relation_counts=[0,0],couple_member_count=0,requests=[old,{**new,'status':'accepted','pending_slot':None,'version':1,'responded_at':ts}],lifecycle_events=ev+[dict(request_key=None,actor='B',event_type='unlink_accepted',timestamp=ts)],idempotency_operations=op+[dict(request_key=NEW,actor='B',operation='respond',result_status='unlinked',timestamp=ts)])
+    v=dict(counts=counts,fingerprints=newfps,session_counts=sc,sessions=sessions,accepted_cases=cases,e5c=dict(diagnostic=d,global_rows=glob,scoped_rows=scope,fingerprints={t:newfps[t] for t in TABLES},old_rows=olds,pre_accept_fingerprints={t:fps[t] for t in TABLES[1:]},new_terminal_row_counts={t:1 for t in TABLES[1:]}))
+    actual=verify(v,b,g,previous);require(all(actual.values()),'SYNTHETIC_POSITIVE:'+','.join(k for k,x in actual.items() if not x))
+    mutations=[lambda z:z['e5c']['diagnostic']['couple'].update(status='active'),lambda z:z['e5c']['diagnostic'].update(member_counts=[0,1]),lambda z:z['e5c']['diagnostic']['requests'][1].update(status='pending'),lambda z:z['e5c']['diagnostic']['requests'][0].update(version=9),lambda z:z['fingerprints'].update(decisions='f'*64),lambda z:z['sessions']['a'].update(owner_slot=1),lambda z:z['e5c']['pre_accept_fingerprints'].update(couple_lifecycle_events='f'*64),lambda z:z['e5c']['diagnostic']['idempotency_operations'][-1].update(actor='A')]
+    mutations.extend([
+        lambda z:z['e5c']['diagnostic']['lifecycle_events'][-1].update(request_key=NEW),
+        lambda z:z['e5c']['diagnostic']['lifecycle_events'][-1].update(actor='A'),
+        lambda z:z['e5c']['diagnostic']['lifecycle_events'][-1].update(event_type='safety_exit'),
+        lambda z:z['e5c']['diagnostic']['lifecycle_events'][-1].update(timestamp=created),
+        lambda z:z['e5c']['diagnostic']['lifecycle_events'].append(copy.deepcopy(z['e5c']['diagnostic']['lifecycle_events'][-1])),
+        lambda z:z['e5c']['diagnostic']['lifecycle_events'][0].update(timestamp=created),
+        lambda z:z['e5c']['new_terminal_row_counts'].update(couple_lifecycle_events=0),
+        lambda z:z['e5c']['diagnostic']['idempotency_operations'][-1].update(operation='cancel'),
+        lambda z:z['e5c']['diagnostic']['idempotency_operations'][-1].update(result_status='accepted'),
+        lambda z:z['e5c']['diagnostic']['idempotency_operations'][-1].update(request_key=None),
+        lambda z:z['e5c']['diagnostic']['requests'][1].update(responded_at=created),
+    ])
+    for i,mutate in enumerate(mutations):
+        bad=copy.deepcopy(v);mutate(bad);require(not all(verify(bad,b,g,previous).values()),'SYNTHETIC_NEGATIVE_'+str(i))
+    fixture="""def _finalize_unlink():
+    _event(session, couple_id=ctx.couple_id, actor=actor, event_type='unlink_accepted' if method == 'mutual' else 'safety_exit', at=at)
+def respond_unlink_request():
+    _finalize_unlink(session,ctx=ctx,actor=actor,method='mutual',at=at)
+    result_status='unlinked' if action=='accept' else 'rejected'
+    _record_operation(session,couple_id=ctx.couple_id,actor=actor,operation='respond',result_status=result_status,request_id=request_id,now=at)
+"""
+    require(verify_contract_ast(ast.parse(fixture)),'SOURCE_CONTRACT_TEST')
+    try: verify_contract_ast(ast.parse(fixture.replace('at=at)\n','at=at,request_id=request_id)\n',1)))
+    except RuntimeError: pass
+    else: raise RuntimeError('SOURCE_CONTRACT_NEGATIVE_TEST')
+    return {'probe_compile':True,'transport':True,'positive_checks':len(actual),'negative_mutations':len(mutations),'source_contract_test':True}
+
+def main():
+    tests=selftest()
+    require(response_status({'status':401})==401 and response_status((204,{}))==204,'STATUS_PARSER_SELFTEST')
+    require(anonymous_checks(lambda tls,method,path:(401,{}))[0]['passed'],'ANONYMOUS_POSITIVE_SELFTEST')
+    require(not anonymous_checks(lambda tls,method,path:(200,{}))[0]['passed'],'ANONYMOUS_NEGATIVE_SELFTEST')
+    tests['access_precheck_selftest']=True
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        stage=Path(tmp);app=stage/'backend'/'app';app.mkdir(parents=True)
+        (app/'routes.py').write_text("""from fastapi import APIRouter
+router=APIRouter(prefix='/decisions')
+PATH='/'+ 'detail'
+@router.get('')
+def list_items():pass
+@router.get(path=PATH)
+def detail():pass
+router.add_api_route('/{item_id}',detail,methods=['GET'])
+app.include_router(router,prefix='/api/v1')
+@router.get(dynamic_path())
+def unknown():pass
+""",encoding='utf-8')
+        result=route_inventory(stage,stage)
+        require({z['path_literal'] for z in result['backend_route_declarations']}=={'','/detail','/{item_id}'},'ROUTE_SCANNER_POSITIVE')
+        require(len(result['unresolved_route_declarations'])==1 and result['router_prefix_declarations'][0]['prefix']=='/decisions' and result['router_registrations'][0]['prefix']=='/api/v1','ROUTE_SCANNER_PREFIX_TEST')
+        (app/'routes.py').write_text('x=1',encoding='utf-8')
+        require(not access_precheck(stage,stage,lambda *a:(401,{}))['inventory_ok'],'ROUTE_SCANNER_EMPTY_NEGATIVE')
+    tests['route_scanner_selftest']=True
+    if len(sys.argv)>1 and sys.argv[1]=='--self-test':print(json.dumps(tests));return 0
+    root=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else ROOT.resolve();source=root/'Development'/'Patches'/SOURCE
+    b,g,r=evidence(root);db_sha,db_report=verify_db_report(root);code=prepare(source)
+    def recheck():
+        require(sha(source.read_bytes())==SOURCE_SHA and evidence(root)==(b,g,r) and verify_db_report(root)==(db_sha,db_report),'PREDECESSOR_EVIDENCE_CHANGED')
+    m=types.ModuleType('btwn_e5c_db');m.__file__=str(source);sys.modules[m.__name__]=m;sys.argv=[str(source)];exec(code,m.__dict__)
+    m.ACCESS_ROOT=root;m.ACCESS_DB_SHA=db_sha;m.access_precheck=access_precheck
+    m.E5C_PROBE=build_probe(m.PENDING_PROBE);m.E5C_BASE=b;m.E5C_PRE=g;m.E5C_REPORT=r;m.E5C_GATE_SHA=GATE_SHA;m.e5c_extract=extract;m.e5c_verify=verify;m.e5c_contract=contract_source;m.e5c_recheck=recheck
+    print('[#-----------------------------] 3% | Frozen E5B/E5C evidence and access precheck prepared',flush=True)
+    return m.main()
+if __name__=='__main__':
+    try:rc=main()
+    except Exception as exc:
+        print('\n===== B5.2E5C-ACCESS-API-PRECHECK-R2 FINAL REPORT =====');print('STATUS: "FAIL"\nE5C_DB_CORE_GATE: "FAIL"\nB5_2E5C_GATE: "NOT_FINALIZED"');print('ERROR_TYPE:',type(exc).__name__);print('ERROR:',str(exc) if isinstance(exc,RuntimeError) else 'Preparation or execution failed; raw details suppressed');print('FORMAL_E5C_GATE_CREATED: "NO"\nRELEASE_GATE: "V1_NO_GO"\nEXIT_CODE: 1\n===== END FINAL REPORT =====',flush=True);rc=1
+    sys.exit(rc)
+
+
+================================================================================
+FILE: BTWN_B5_2E5C_ACCESS_DEVICE_PREP_R5.py
+SHA256: 8f9bcfdf57b25b4016e0e3eafdd27aeebb3282640a1cc0ff1fb6c2cb5b8ec751
+BYTES: 21814
+
+FULL SOURCE:
+"""Prepare GET-only device test scripts, using the already verified E5C probe.
+No credentials are read by this Python script. Raw test IDs remain in local JS files.
+"""
+import ast, contextlib, hashlib, importlib.util, inspect, io, json, re, sys, textwrap, uuid
+from pathlib import Path
+from datetime import datetime
+ROOT=Path(r'E:\Code\Unity Hub\Code\CoupleJudge')
+PRECHECK='BTWN_B5_2E5C_ACCESS_API_PRECHECK_R2.py'
+PRECHECK_SHA='54ecb3a4d7e40cf1d56ae1f31e44123e5ffcf3abffdb09edd5d098ab8274bfc9'
+RUN='B5_2E5C_ACCESS_API_PRECHECK_R2_20261127_210749_8acf99b8'
+HOST='https://zhengismworkpc.tail8cb30a.ts.net:8444'
+
+def need(x,code):
+    if not x: raise RuntimeError(code)
+def sha(x):return hashlib.sha256(x).hexdigest()
+def digest_id(x):return sha(x.encode())
+def canonical_uuid(x):
+    try:return isinstance(x,str) and bool(re.fullmatch(r"[0-9a-fA-F]{32}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",x)) and uuid.UUID(x).hex==x.replace("-","").lower()
+    except (ValueError,TypeError,AttributeError):return False
+
+def wire_uuid(x):
+    need(canonical_uuid(x),"INVALID_WIRE_UUID")
+    return str(uuid.UUID(x))
+
+CLIENT_SHA="701e3af5d04267b40df49e4a2c8b89f0e6791366cf11745219d31a5e8c3180f2"
+SERVER_SHA="da09b42ee05c9aefd118db3843d98ff6539856db151addd67f01cf4e3012c75e"
+AUTH_SHA="eee34b859f851588a42b681146c80a4518bbb74ac92da6d44060486d90428d36"
+ORIGIN_SHA="b7260ec4da6cfe8c4bf0142a63da0a4f1f68e5b8687799e06a941ef64d5da319"
+def verify_origins(frozen,dist):
+    need(sha(HOST.encode())==ORIGIN_SHA,"EXPECTED_ORIGIN_HASH_MISMATCH")
+    need(isinstance(frozen,Path) and isinstance(dist,Path),"FROZEN_BUILD_CONTEXT_MISSING")
+    for folder in (frozen,dist):
+        p=folder/"common.js"
+        need(p.is_file() and p.stat().st_size<=20_000_000,"COMMON_JS_MISSING_OR_OVERSIZE")
+        raw=p.read_bytes()
+        origins=set(re.findall(rb"https?://[A-Za-z0-9.-]+\.ts\.net(?::[0-9]{1,5})?(?![A-Za-z0-9.:-])",raw))
+        need(origins=={HOST.encode()},"FROZEN_BUILD_ORIGIN_NOT_EXACT_OR_AMBIGUOUS")
+    need(sha((frozen/"common.js").read_bytes())==sha((dist/"common.js").read_bytes()),"DEVICE_COMMON_JS_HASH_MISMATCH")
+    return sha((frozen/"common.js").read_bytes())
+
+def storage_keys(source):
+    names={m.group(1):m.group(3) for m in re.finditer(r'\b(?:const|let)\s+([A-Za-z_$][\w$]*)\s*(?::[^=;\n]+)?=\s*([\'\"])([^\'\"\r\n]{1,100})\2',source)}
+    keys=[]
+    for m in re.finditer(r'\bgetStorageSync\s*(?:<[^>]+>)?\s*\(\s*([\'\"])([^\'\"\r\n]{1,100})\1\s*\)',source):keys.append(m.group(2))
+    for m in re.finditer(r'\bgetStorageSync\s*(?:<[^>]+>)?\s*\(\s*([A-Za-z_$][\w$]*)\s*\)',source):
+        if m.group(1) in names:keys.append(names[m.group(1)])
+    return sorted(set(keys))
+
+# This code runs only in the inherited verified READ ONLY transaction.
+# Match both frozen case hashes in one actual column rather than assuming a name.
+LOCAL_PROBE=r'''
+local_payload={'status':'NOT_RUN'}
+try:
+    import uuid as local_uuid
+    def local_is_uuid(value):
+        try: return isinstance(value,str) and len(value)==32 and local_uuid.UUID(value).hex==value
+        except (ValueError,TypeError,AttributeError): return False
+    def local_match(columns, rows, expected):
+        if len(rows)!=2 or len(expected)!=2 or len(set(expected))!=2:
+            return {'status':'LOCAL_CASE_COUNT_OR_BASELINE_MISMATCH'}
+        matches=[]
+        for i,col in enumerate(columns):
+            vals=[str(row[i]) for row in rows]
+            if all(local_is_uuid(z) for z in vals) and sorted(hashlib.sha256(z.encode()).hexdigest() for z in vals)==sorted(expected):
+                matches.append((col,sorted(vals)))
+        if len(matches)!=1: return {'status':'LOCAL_CASE_HASH_COLUMN_NOT_UNIQUE','match_count':len(matches)}
+        return {'status':'PASS','cases':matches[0][1]}
+    q.execute('SELECT case_id FROM decisions WHERE couple_id=%s',(cid,))
+    local_columns=[z[0] for z in q.description]
+    local_rows=q.fetchall()
+    local_payload=local_match(local_columns,local_rows,__EXPECTED_CASE_HASHES__)
+    if local_payload['status']=='PASS' and local_columns!=['case_id']:
+        local_payload={'status':'LOCAL_CASE_COLUMN_MISMATCH'}
+    if local_payload['status']=='PASS':
+        local_payload['users']=[str(z) for z in uids]
+except Exception as local_exc:
+    local_errno=getattr(local_exc,'errno',None)
+    if not isinstance(local_errno,int):
+        local_args=getattr(local_exc,'args',())
+        local_errno=local_args[0] if local_args and type(local_args[0]) is int else None
+    local_payload={'status':'LOCAL_CASE_QUERY_FAILED','error_type':type(local_exc).__name__,'error_number':local_errno if type(local_errno) is int else None}
+pending['__LOCAL_DEVICE_IDS__']=local_payload
+'''
+
+def probe_extra(hashes):
+    need(len(hashes)==2 and len(set(hashes))==2 and all(re.fullmatch(r'[0-9a-f]{64}',x) for x in hashes),'LOCAL_BASELINE_CASE_HASHES_INVALID')
+    return LOCAL_PROBE.replace('__EXPECTED_CASE_HASHES__',repr(sorted(hashes)))
+
+def inherited_summary(output):
+    # Read only fixed safe fields; do not forward raw inherited output or exceptions.
+    allowed={'STATUS','FAILED_STAGE','ERROR_TYPE','ERROR','EXIT_CODE','E5C_DB_CORE_GATE','ACCESS_PREFLIGHT_GATE','DB_PROJECTION_STABLE','FAILED_DB_CHECKS'}
+    summary={}
+    for line in output.splitlines():
+        k,sep,v=line.partition(': ')
+        if not sep or k not in allowed:continue
+        try: val=json.loads(v)
+        except ValueError: continue
+        if k=='ERROR':
+            if isinstance(val,str) and re.fullmatch(r'[A-Z0-9_]{3,100}',val): summary[k]=val
+            elif isinstance(val,str) and ('command' in val.lower() or 'docker' in val.lower()): summary[k]='INHERITED_COMMAND_FAILURE_DETAILS_REDACTED'
+            else: summary[k]='DETAIL_REDACTED'
+        elif isinstance(val,str) and re.fullmatch(r'[A-Za-z0-9 _./-]{1,120}',val):summary[k]=val
+        elif type(val) is int:summary[k]=val
+        elif k=='FAILED_DB_CHECKS' and isinstance(val,list) and all(isinstance(z,str) and re.fullmatch(r'[A-Za-z0-9_]{1,120}',z) for z in val):summary[k]=val
+    return summary
+
+JS=r'''(async function () {
+  'use strict';
+  const config = __CONFIG__;
+  const results = [];
+  let identity = 'NOT_VERIFIED_FROM_STORAGE';
+  let error = null;
+  try {
+    if (typeof wx === 'undefined' || typeof wx.request !== 'function') throw Error('WECHAT_APP_SERVICE_CONSOLE_REQUIRED');
+    let session = wx.getStorageSync(config.storageKey);
+    if (typeof session === 'string') {
+      try { session = JSON.parse(session); } catch (_) { throw Error('STORAGE_SHAPE_NOT_RECOGNIZED'); }
+    }
+    if (!session || typeof session !== 'object') throw Error('SESSION_STORAGE_NOT_FOUND');
+    const norm = x => typeof x==='string' && /^(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.test(x) ? x.replace(/-/g,'').toLowerCase() : null;
+    if (!norm(session.userId) || norm(session.userId)!==norm(config.expectedUser)) throw Error('STORED_ACCOUNT_MISMATCH');
+    identity = 'LOCAL_STORED_ACCOUNT_MATCH';
+    if (!Number.isFinite(session.expiresAt) || session.expiresAt <= Date.now()+60000) throw Error('SESSION_EXPIRED_OR_NEAR_EXPIRY');
+    if (typeof session.accessToken !== 'string' || !session.accessToken || /\s/.test(session.accessToken)) throw Error('TOKEN_FIELD_NOT_RECOGNIZED');
+    const token = session.accessToken;
+    const request = (path) => {
+      const header={Authorization:'Bearer '+token};
+      if(path==='/api/v1/couples/me') header['X-CJ-Relationship-Probe']='1';
+      return new Promise((resolve,reject)=>wx.request({url:config.host+path,method:'GET',header,timeout:10000,success:resolve,fail:()=>reject(Error('NETWORK_REQUEST_FAILED'))}));
+    };
+    const cases = config.caseIds;
+    const plan = [{name:'CURRENT_RELATION',path:'/api/v1/couples/me',expected:204},{name:'CASE_LIST_OBSERVATION',path:'/api/v1/decisions',expected:null},...cases.map((id,i)=>({name:'OLD_CASE_'+(i+1),path:'/api/v1/decisions/'+encodeURIComponent(id),expected:404}))];
+    for (const item of plan) {
+      const response = await request(item.path);
+      const status = response.statusCode;
+      let listEmpty = null;
+      if (item.name==='CASE_LIST_OBSERVATION' && status===200) {
+        const d=response.data;
+        const list=Array.isArray(d)?d:d&&Array.isArray(d.items)?d.items:d&&Array.isArray(d.decisions)?d.decisions:null;
+        listEmpty=list===null?null:list.length===0;
+      }
+      const h=response.header;
+      const hasHeaders=!!h && typeof h==='object' && !Array.isArray(h);
+      const keys=hasHeaders?Object.keys(h).filter(k=>k.toLowerCase().startsWith('x-cj-')):[];
+      const unboundReceipt=hasHeaders && keys.length===1 && keys[0].toLowerCase()==='x-cj-relationship-status' && h[keys[0]]==='unbound';
+      const bodyEmpty=response.data==='' || response.data===null || typeof response.data==='undefined';
+      const control=item.name==='CURRENT_RELATION';
+      const oldCase=item.name.startsWith('OLD_CASE_');
+      const noRelationMetadata=hasHeaders && keys.length===0;
+      const passed=control?status===204 && unboundReceipt && bodyEmpty:oldCase?status===404 && noRelationMetadata:null;
+      results.push({test:item.name,expected:item.expected,status,pass:passed,emptyList:listEmpty,
+        unboundReceipt:control?unboundReceipt:null,emptyBody:control?bodyEmpty:null,
+        noRelationMetadata:oldCase?noRelationMetadata:null});
+      if (status===401) throw Error('AUTHENTICATION_FAILED');
+      if (control && !passed) throw Error('CURRENT_RELATION_CONTROL_FAILED');
+    }
+  } catch (e) {
+    const code=String(e&&e.message||'');
+    error=/^[A-Z_]{3,80}$/.test(code)?code:'DEVICE_TEST_ERROR';
+  }
+  console.log('===== B5.2E5C-ACCESS-DEVICE-R5 FINAL REPORT =====\n'+JSON.stringify({account:config.role,identity,checks:results,error,GET_ONLY:true,formalGate:'NOT_FINALIZED'},null,2)+'\n===== END FINAL REPORT =====');
+})();'''
+
+DIAGNOSTICS={}
+
+def main():
+    if '--self-test' in sys.argv:
+        need(storage_keys("const SESSION_KEY = 'test_session'; Taro.getStorageSync<Session>(SESSION_KEY); wx.getStorageSync('test_session')")==['test_session'],'STORAGE_KEY_SELFTEST')
+        need(storage_keys('Taro.getStorageSync(variable)')==[],'STORAGE_KEY_NEGATIVE')
+        ids=['00000000000000000000000000000001','00000000000000000000000000000002']
+        expected=[digest_id(z) for z in ids]
+        class Cursor:
+            def __init__(self,cols,rows,fail=False):self.description=[(c,) for c in cols];self.rows=rows;self.fail=fail
+            def execute(self,sql,args):
+                assert sql=='SELECT case_id FROM decisions WHERE couple_id=%s' and args==('test-couple',)
+                if self.fail:raise RuntimeError(1054,'raw test secret')
+            def fetchall(self):return self.rows
+        def run(cols,rows,fail=False):
+            ns={'q':Cursor(cols,rows,fail),'cid':'test-couple','uids':ids,'hashlib':hashlib,'pending':{}}
+            exec(compile(probe_extra(expected),'mock_probe','exec'),ns)
+            return ns['pending']['__LOCAL_DEVICE_IDS__']
+        need(run(['case_id'],[(ids[0],),(ids[1],)])=={'status':'PASS','cases':ids,'users':ids},'PROBE_MATCH_TEST')
+        need(run(['id','other_id'],[(ids[0],ids[0]),(ids[1],ids[1])])['status']=='LOCAL_CASE_HASH_COLUMN_NOT_UNIQUE','PROBE_AMBIGUOUS_TEST')
+        need(run(['id'],[(ids[0],)])['status']=='LOCAL_CASE_COUNT_OR_BASELINE_MISMATCH','PROBE_COUNT_TEST')
+        need(run(['id'],[(ids[0],),(ids[0],)])['status']=='LOCAL_CASE_HASH_COLUMN_NOT_UNIQUE','PROBE_WRONG_HASH_TEST')
+        need(run(['id'],[],True)=={'status':'LOCAL_CASE_QUERY_FAILED','error_type':'RuntimeError','error_number':1054},'PROBE_SANITIZED_EXCEPTION_TEST')
+        need(inherited_summary('ERROR: "command failed: raw secret"\nEXIT_CODE: 1\nTOKEN: "secret"')=={'ERROR':'INHERITED_COMMAND_FAILURE_DETAILS_REDACTED','EXIT_CODE':1},'REPORT_REDACTION_TEST')
+        need(wire_uuid(ids[0])=='00000000-0000-0000-0000-000000000001' and canonical_uuid(wire_uuid(ids[0])) and not canonical_uuid('x'*32),'WIRE_UUID_TEST')
+        need(digest_id(ids[0])!=digest_id(wire_uuid(ids[0])),'RAW_HASH_TEST')
+        need(run(['case_id'],[(wire_uuid(ids[0]),),(wire_uuid(ids[1]),)])['status']=='LOCAL_CASE_HASH_COLUMN_NOT_UNIQUE','RAW_UUID_NEGATIVE')
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            a=Path(tmp)/'a';b=Path(tmp)/'b';a.mkdir();b.mkdir()
+            for p in (a,b):(p/'common.js').write_bytes(HOST.encode())
+            need(verify_origins(a,b)==sha(HOST.encode()),'BUILD_ORIGIN_TEST')
+            (b/'common.js').write_bytes(b'https://other.ts.net:8444')
+            try:verify_origins(a,b)
+            except RuntimeError:pass
+            else:raise RuntimeError('WRONG_ORIGIN_ACCEPTED')
+            (b/'common.js').write_bytes(HOST.encode()+b' https://other.ts.net:8444')
+            try:verify_origins(a,b)
+            except RuntimeError:pass
+            else:raise RuntimeError('AMBIGUOUS_ORIGIN_ACCEPTED')
+        print('SELF_TEST PASS: 14 checks');return 0
+    r4=ROOT/'Testing'/'Runs'/'B5_2E5C_ACCESS_DEVICE_PREP_R4_20261127_212517_4c49fd01'/'RESULTS.json'
+    diag=ROOT/'Testing'/'Runs'/'B5_2E5C_ACCESS_CONTRACT_DIAG_20261127_213157_1d0fa262'/'RESULTS.json'
+    need(r4.is_file() and diag.is_file(),'PREDECESSOR_REPORT_MISSING')
+    r4_data=json.loads(r4.read_bytes());diag_data=json.loads(diag.read_bytes())
+    need(all(r4_data.get(k)==v for k,v in {'STATUS':'PASS','DEVICE_PREP_GATE':'PASS','ORIGIN_MATCH':'PASS','OLD_CASE_HASH_MATCH':'PASS','EXIT_CODE':0}.items()),'R4_PREDECESSOR_NOT_PASS')
+    need(all(diag_data.get(k)==v for k,v in {'STATUS':'PASS','DIAGNOSTIC_ONLY':'YES','AUTHENTICATED_A_STATUS':'CONTROL_404_FAIL','EXIT_CODE':0}.items()),'CONTRACT_DIAG_NOT_PASS')
+    previous=Path(__file__).resolve().with_name(PRECHECK)
+    need(previous.is_file(),'PRECHECK_R2_SCRIPT_MISSING_KEEP_BOTH_IN_SAME_FOLDER')
+    need(sha(previous.read_bytes())==PRECHECK_SHA,'PRECHECK_R2_SCRIPT_SHA_MISMATCH')
+    r=json.loads((ROOT/'Testing'/'Runs'/RUN/'RESULTS.json').read_bytes())
+    need(all(r.get(k)==v for k,v in {'STATUS':'PASS','ACCESS_PREFLIGHT_GATE':'PASS','E5C_DB_CORE_GATE':'PASS','AUTHENTICATED_A_B_API_ACCESS':'NOT_TESTED','DB_PROJECTION_STABLE':'PASS','EXIT_CODE':0,'RELEASE_GATE':'V1_NO_GO'}.items()),'PRECHECK_PREDECESSOR_NOT_PASS')
+    spec=importlib.util.spec_from_file_location('verified_e5c_precheck',previous);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+    b,g,_=m.evidence(ROOT)
+    inherited_selftest=m.selftest()
+    m.selftest=lambda: dict(inherited_selftest)
+    captured={}; original_build=m.build_probe; original_extract=m.extract; original_access=m.access_precheck
+    def build(probe):
+        probe=original_build(probe)
+        anchor="pending['__E5C_DB__']=dict("
+        lines=probe.splitlines(keepends=True); hits=[i for i,l in enumerate(lines) if anchor in l];need(len(hits)==1,'LOCAL_ID_PROBE_ANCHOR')
+        i=hits[0]; ind=lines[i][:len(lines[i])-len(lines[i].lstrip())]
+        extra=probe_extra(g['case_keys'])
+        lines.insert(i,textwrap.indent(extra,ind)); result=''.join(lines);compile(result,'local_device_ids_probe','exec');return result
+    def extract(v):
+        local=v['pending_checks'].pop('__LOCAL_DEVICE_IDS__',None)
+        if not isinstance(local,dict):
+            captured['local_error']={'status':'LOCAL_ID_TRANSPORT_MISSING'}
+        elif local.get('status')!='PASS':
+            captured['local_error']={k:local[k] for k in ('status','error_type','error_number','match_count') if k in local}
+        else:
+            ids={k:local.get(k,[]) for k in ('users','cases')}
+            if not (len(ids['users'])==2 and len(ids['cases'])==2 and all(canonical_uuid(z) for z in ids['users']+ids['cases']) and len(set(ids['users']))==2 and len(set(ids['cases']))==2 and sorted(digest_id(z) for z in ids['cases'])==sorted(g['case_keys'])):
+                captured['local_error']={'status':'LOCAL_ID_SCOPE_OR_HASH_MISMATCH'}
+            elif captured.get('ids') is not None and captured['ids']!=ids:
+                captured['local_error']={'status':'LOCAL_ID_SCOPE_CHANGED'}
+            else:
+                captured['ids']=ids
+        return original_extract(v)
+    def access(stage,root,http):
+        if Path(root).resolve()!=ROOT.resolve():return original_access(stage,root,http)
+        # Only the verified frozen frontend may supply the credential destination.
+        try:
+            frontend=stage/'frontend'
+            frame=inspect.currentframe().f_back
+            try:
+                ctx=frame.f_locals;frozen=ctx.get('frozen');project=ctx.get('project')
+                need(isinstance(project,Path),'DEVICE_PROJECT_CONTEXT_MISSING')
+                captured['build_sha']=verify_origins(frozen,project/'dist')
+            finally:del frame
+            auth=frontend/'src'/'services'/'auth-session.ts'
+            need(auth.is_file() and sha(auth.read_bytes())==AUTH_SHA,'FROZEN_AUTH_SOURCE_HASH_MISMATCH')
+            source=auth.read_text(encoding='utf-8-sig')
+            keys=storage_keys(source);need(len(keys)==1,'STORAGE_KEY_NOT_UNIQUE_OR_UNRESOLVED')
+            need(all(z in source for z in ('accessToken','userId','expiresAt')),'SESSION_FIELDS_NOT_CONFIRMED')
+            client=frontend/'src'/'services'/'decision-api.ts'
+            need(client.is_file(),'FROZEN_DECISION_CLIENT_MISSING')
+            client_source=client.read_text(encoding='utf-8-sig')
+            need('/api/v1/decisions/${caseId}' in client_source and 'validateCaseId' in client_source,'FROZEN_CASE_DETAIL_PATH_NOT_CONFIRMED')
+            api_client=frontend/'src'/'services'/'api-client.ts'
+            guard=stage/'backend'/'app'/'services'/'g01_couple_me_safe_send_candidate.py'
+            need(api_client.is_file() and sha(api_client.read_bytes())==CLIENT_SHA,'FROZEN_PROBE_CLIENT_HASH_MISMATCH')
+            need(guard.is_file() and sha(guard.read_bytes())==SERVER_SHA,'FROZEN_PROBE_SERVER_HASH_MISMATCH')
+            need("header['X-CJ-Relationship-Probe'] = '1'" in api_client.read_text(encoding='utf-8-sig'),'FROZEN_PROBE_HEADER_MISSING')
+            captured['key']=keys[0]
+            captured['auth_source_sha']=sha(auth.read_bytes())
+        except Exception as exc:
+            msg=str(exc)
+            captured['storage_error']=msg if re.fullmatch('[A-Z0-9_]{3,100}',msg) else 'FROZEN_CLIENT_INSPECTION_FAILED'
+        return original_access(stage,root,http)
+    m.build_probe=build;m.extract=extract;m.access_precheck=access
+    print('[##----------------------------] 8% | Preparing old-case identifiers from verified read-only scope',flush=True)
+    # Capture safe details instead of replacing the underlying failure with a single code.
+    oldargv=sys.argv[:];sys.argv=[str(previous),str(ROOT)];buf=io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):rc=m.main()
+    finally:sys.argv=oldargv
+    DIAGNOSTICS.update(INHERITED_REPORT=inherited_summary(buf.getvalue()),INHERITED_EXIT_CODE=rc,LOCAL_QUERY_STATUS=captured.get('local_error',{'status':'PASS' if 'ids' in captured else 'NOT_REACHED'}),STORAGE_STATUS=captured.get('storage_error','PASS' if 'key' in captured else 'NOT_REACHED'))
+    need(rc==0,'INHERITED_READ_ONLY_PREFLIGHT_FAILED')
+    need('local_error' not in captured and 'ids' in captured,'LOCAL_ID_PREPARATION_FAILED')
+    need('storage_error' not in captured and 'key' in captured,'CLIENT_STORAGE_PREPARATION_FAILED')
+    print('[########################------] 80% | Read-only scope, predecessor and preservation checks passed',flush=True)
+    out=ROOT/'Testing'/'Runs'/('B5_2E5C_ACCESS_DEVICE_PREP_R5_'+datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:8]);out.mkdir(parents=True,exist_ok=False)
+    need(captured['build_sha']==r4_data.get('FROZEN_AND_DEVICE_COMMON_JS_SHA256'),'R4_BUILD_SHA_DRIFT')
+    for i,role in enumerate(('A','B')):
+        cfg=dict(role=role,host=HOST,storageKey=captured['key'],expectedUser=wire_uuid(captured['ids']['users'][i]),caseIds=sorted(wire_uuid(z) for z in captured['ids']['cases']))
+        p=out/('DEVICE_'+role+'_GET_TEST.js');p.write_text(JS.replace('__CONFIG__',json.dumps(cfg,ensure_ascii=True)),encoding='utf-8')
+    report=dict(**DIAGNOSTICS,STATUS='PASS',PROBE_CONTRACT_SOURCE='PASS',PROBE_REQUEST_HEADER='X-CJ-Relationship-Probe: 1',EXPECTED_UNBOUND_RECEIPT='204 + unbound + empty body',DEVICE_PREP_GATE='PASS',OLD_CASE_HASH_MATCH='PASS',OLD_CASE_COUNT=2,CASE_DB_FORMAT='32_HEX_RAW_HASH',CASE_API_FORMAT='36_HYPHENATED_UUID',FROZEN_AND_DEVICE_COMMON_JS_SHA256=captured['build_sha'],ORIGIN_MATCH='PASS',STORAGE_KEY_RESOLVED='PASS',AUTH_SOURCE_SHA256=captured['auth_source_sha'],LOCAL_DEVICE_A_SCRIPT=str(out/'DEVICE_A_GET_TEST.js'),LOCAL_DEVICE_B_SCRIPT=str(out/'DEVICE_B_GET_TEST.js'),AUTHENTICATED_A_B_API_ACCESS='NOT_TESTED',SERVER_IDENTITY_AND_FULL_BODY_LEAKAGE='NOT_TESTED',DB_WRITES='NO',FORMAL_E5C_GATE_CREATED='NO',RELEASE_GATE='V1_NO_GO',EXIT_CODE=0)
+    (out/'RESULTS.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+    print('[##############################] 100% | Device test files prepared',flush=True)
+    print('===== B5.2E5C-ACCESS-DEVICE-PREP-R5 FINAL REPORT =====')
+    for k,v in report.items():print(k+': '+json.dumps(v))
+    print('===== END FINAL REPORT =====');return 0
+if __name__=='__main__':
+    try:rc=main()
+    except Exception as e:
+        msg=str(e);print('===== B5.2E5C-ACCESS-DEVICE-PREP-R5 FINAL REPORT =====');print('STATUS: "FAIL"');print('ERROR_TYPE:',type(e).__name__);print('ERROR:',msg if re.fullmatch('[A-Z0-9_]{3,100}',msg) else 'Scoped preparation failed; raw details suppressed')
+        for k,v in DIAGNOSTICS.items():print(k+': '+json.dumps(v))
+        print('AUTHENTICATED_A_B_API_ACCESS: "NOT_TESTED"\nFORMAL_E5C_GATE_CREATED: "NO"\nRELEASE_GATE: "V1_NO_GO"\nEXIT_CODE: 1\n===== END FINAL REPORT =====');rc=1
+    sys.exit(rc)
+
+
+================================================================================
+FILE: BTWN_B5_2E5C_ACCESS_EXTENDED_PREP.py
+SHA256: f152de448ede37f23a92de008965d8bffbfbfbc403076f92c72b0d13b1518c42
+BYTES: 24265
+
+FULL SOURCE:
+"""Prepare GET-only device test scripts, using the already verified E5C probe.
+No credentials are read by this Python script. Raw test IDs remain in local JS files.
+"""
+import ast, contextlib, hashlib, importlib.util, inspect, io, json, re, sys, textwrap, uuid
+from pathlib import Path
+from datetime import datetime
+ROOT=Path(r'E:\Code\Unity Hub\Code\CoupleJudge')
+PRECHECK='BTWN_B5_2E5C_ACCESS_API_PRECHECK_R2.py'
+PRECHECK_SHA='54ecb3a4d7e40cf1d56ae1f31e44123e5ffcf3abffdb09edd5d098ab8274bfc9'
+RUN='B5_2E5C_ACCESS_API_PRECHECK_R2_20261127_210749_8acf99b8'
+HOST='https://zhengismworkpc.tail8cb30a.ts.net:8444'
+
+def need(x,code):
+    if not x: raise RuntimeError(code)
+def sha(x):return hashlib.sha256(x).hexdigest()
+def digest_id(x):return sha(x.encode())
+def canonical_uuid(x):
+    try:return isinstance(x,str) and bool(re.fullmatch(r"[0-9a-fA-F]{32}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",x)) and uuid.UUID(x).hex==x.replace("-","").lower()
+    except (ValueError,TypeError,AttributeError):return False
+
+def wire_uuid(x):
+    need(canonical_uuid(x),"INVALID_WIRE_UUID")
+    return str(uuid.UUID(x))
+
+CLIENT_SHA="701e3af5d04267b40df49e4a2c8b89f0e6791366cf11745219d31a5e8c3180f2"
+SERVER_SHA="da09b42ee05c9aefd118db3843d98ff6539856db151addd67f01cf4e3012c75e"
+AUTH_SHA="eee34b859f851588a42b681146c80a4518bbb74ac92da6d44060486d90428d36"
+ORIGIN_SHA="b7260ec4da6cfe8c4bf0142a63da0a4f1f68e5b8687799e06a941ef64d5da319"
+def verify_origins(frozen,dist):
+    need(sha(HOST.encode())==ORIGIN_SHA,"EXPECTED_ORIGIN_HASH_MISMATCH")
+    need(isinstance(frozen,Path) and isinstance(dist,Path),"FROZEN_BUILD_CONTEXT_MISSING")
+    for folder in (frozen,dist):
+        p=folder/"common.js"
+        need(p.is_file() and p.stat().st_size<=20_000_000,"COMMON_JS_MISSING_OR_OVERSIZE")
+        raw=p.read_bytes()
+        origins=set(re.findall(rb"https?://[A-Za-z0-9.-]+\.ts\.net(?::[0-9]{1,5})?(?![A-Za-z0-9.:-])",raw))
+        need(origins=={HOST.encode()},"FROZEN_BUILD_ORIGIN_NOT_EXACT_OR_AMBIGUOUS")
+    need(sha((frozen/"common.js").read_bytes())==sha((dist/"common.js").read_bytes()),"DEVICE_COMMON_JS_HASH_MISMATCH")
+    return sha((frozen/"common.js").read_bytes())
+
+def storage_keys(source):
+    names={m.group(1):m.group(3) for m in re.finditer(r'\b(?:const|let)\s+([A-Za-z_$][\w$]*)\s*(?::[^=;\n]+)?=\s*([\'\"])([^\'\"\r\n]{1,100})\2',source)}
+    keys=[]
+    for m in re.finditer(r'\bgetStorageSync\s*(?:<[^>]+>)?\s*\(\s*([\'\"])([^\'\"\r\n]{1,100})\1\s*\)',source):keys.append(m.group(2))
+    for m in re.finditer(r'\bgetStorageSync\s*(?:<[^>]+>)?\s*\(\s*([A-Za-z_$][\w$]*)\s*\)',source):
+        if m.group(1) in names:keys.append(names[m.group(1)])
+    return sorted(set(keys))
+
+# This code runs only in the inherited verified READ ONLY transaction.
+# Match both frozen case hashes in one actual column rather than assuming a name.
+LOCAL_PROBE=r'''
+local_payload={'status':'NOT_RUN'}
+try:
+    import uuid as local_uuid
+    def local_is_uuid(value):
+        try: return isinstance(value,str) and len(value)==32 and local_uuid.UUID(value).hex==value
+        except (ValueError,TypeError,AttributeError): return False
+    def local_match(columns, rows, expected):
+        if len(rows)!=2 or len(expected)!=2 or len(set(expected))!=2:
+            return {'status':'LOCAL_CASE_COUNT_OR_BASELINE_MISMATCH'}
+        matches=[]
+        for i,col in enumerate(columns):
+            vals=[str(row[i]) for row in rows]
+            if all(local_is_uuid(z) for z in vals) and sorted(hashlib.sha256(z.encode()).hexdigest() for z in vals)==sorted(expected):
+                matches.append((col,sorted(vals)))
+        if len(matches)!=1: return {'status':'LOCAL_CASE_HASH_COLUMN_NOT_UNIQUE','match_count':len(matches)}
+        return {'status':'PASS','cases':matches[0][1]}
+    q.execute('SELECT case_id FROM decisions WHERE couple_id=%s',(cid,))
+    local_columns=[z[0] for z in q.description]
+    local_rows=q.fetchall()
+    local_payload=local_match(local_columns,local_rows,__EXPECTED_CASE_HASHES__)
+    if local_payload['status']=='PASS' and local_columns!=['case_id']:
+        local_payload={'status':'LOCAL_CASE_COLUMN_MISMATCH'}
+    if local_payload['status']=='PASS':
+        local_payload['users']=[str(z) for z in uids]
+        local_payload['couple']=str(cid)
+except Exception as local_exc:
+    local_errno=getattr(local_exc,'errno',None)
+    if not isinstance(local_errno,int):
+        local_args=getattr(local_exc,'args',())
+        local_errno=local_args[0] if local_args and type(local_args[0]) is int else None
+    local_payload={'status':'LOCAL_CASE_QUERY_FAILED','error_type':type(local_exc).__name__,'error_number':local_errno if type(local_errno) is int else None}
+pending['__LOCAL_DEVICE_IDS__']=local_payload
+'''
+
+def probe_extra(hashes):
+    need(len(hashes)==2 and len(set(hashes))==2 and all(re.fullmatch(r'[0-9a-f]{64}',x) for x in hashes),'LOCAL_BASELINE_CASE_HASHES_INVALID')
+    return LOCAL_PROBE.replace('__EXPECTED_CASE_HASHES__',repr(sorted(hashes)))
+
+def inherited_summary(output):
+    # Read only fixed safe fields; do not forward raw inherited output or exceptions.
+    allowed={'STATUS','FAILED_STAGE','ERROR_TYPE','ERROR','EXIT_CODE','E5C_DB_CORE_GATE','ACCESS_PREFLIGHT_GATE','DB_PROJECTION_STABLE','FAILED_DB_CHECKS'}
+    summary={}
+    for line in output.splitlines():
+        k,sep,v=line.partition(': ')
+        if not sep or k not in allowed:continue
+        try: val=json.loads(v)
+        except ValueError: continue
+        if k=='ERROR':
+            if isinstance(val,str) and re.fullmatch(r'[A-Z0-9_]{3,100}',val): summary[k]=val
+            elif isinstance(val,str) and ('command' in val.lower() or 'docker' in val.lower()): summary[k]='INHERITED_COMMAND_FAILURE_DETAILS_REDACTED'
+            else: summary[k]='DETAIL_REDACTED'
+        elif isinstance(val,str) and re.fullmatch(r'[A-Za-z0-9 _./-]{1,120}',val):summary[k]=val
+        elif type(val) is int:summary[k]=val
+        elif k=='FAILED_DB_CHECKS' and isinstance(val,list) and all(isinstance(z,str) and re.fullmatch(r'[A-Za-z0-9_]{1,120}',z) for z in val):summary[k]=val
+    return summary
+
+JS=r'''(async function () {
+  'use strict';
+  const config = __CONFIG__;
+  const checks = [];
+  let identity = 'NOT_VERIFIED_FROM_STORAGE', error = null;
+  const norm = x => typeof x==='string' && /^(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.test(x) ? x.replace(/-/g,'').toLowerCase() : null;
+  const me='/api/v1/couples/me';
+  const plan=[{name:'CURRENT_RELATION',path:me,expected:204},
+    {name:'CASE_LIST',path:'/api/v1/decisions',expected:404},
+    {name:'PENDING_INVITATIONS',path:'/api/v1/decisions/invitations/pending',expected:404},
+    {name:'PENDING_UNLINK',path:'/api/v1/couples/unlink/requests/pending',expected:404}];
+  for (const [i,id] of config.caseIds.entries()) {
+    for (const [label,suffix] of [['DETAIL',''],['CONSTRAINTS','/constraints'],['RECOMMENDATION','/recommendation'],['OUTCOME','/outcome'],['REVIEWS','/outcome/reviews']])
+      plan.push({name:'OLD_CASE_'+(i+1)+'_'+label,path:'/api/v1/decisions/'+id+suffix,expected:404});
+  }
+  for (const [label,suffix] of [['LOVE_BANK',''],['LOVE_BANK_INSIGHTS','/insights'],['LOVE_BANK_HISTORY','/history']])
+    plan.push({name:label,path:'/api/v1/couples/'+config.coupleId+'/love-bank'+suffix,expected:404});
+  plan.push({name:'WRONG_EXPECTED_USER',path:me,expected:401,wrong:true});
+  try {
+    if(typeof wx==='undefined'||typeof wx.request!=='function')throw Error('WECHAT_APP_SERVICE_CONSOLE_REQUIRED');
+    if(plan.length!==18||new Set(plan.map(x=>x.name)).size!==18||!norm(config.peerUser)||norm(config.peerUser)===norm(config.expectedUser)||!norm(config.coupleId)||config.caseIds.length!==2||new Set(config.caseIds).size!==2||!config.caseIds.every(norm))throw Error('INVALID_PLAN');
+    const readSession=()=>{let x=wx.getStorageSync(config.storageKey);if(typeof x==='string'){try{x=JSON.parse(x)}catch(_){throw Error('STORAGE_SHAPE_NOT_RECOGNIZED')}}return x;};
+    const session=readSession();
+    if(!session||!norm(session.userId)||norm(session.userId)!==norm(config.expectedUser))throw Error('STORED_ACCOUNT_MISMATCH');
+    identity='LOCAL_STORED_ACCOUNT_MATCH';
+    const token=session.accessToken;
+    if(typeof token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(token))throw Error('TOKEN_FIELD_NOT_RECOGNIZED');
+    const ensureCurrent=()=>{const x=readSession();if(!x||norm(x.userId)!==norm(config.expectedUser)||x.accessToken!==token||!Number.isFinite(x.expiresAt)||x.expiresAt<=Date.now()+60000)throw Error('SESSION_CHANGED_OR_NEAR_EXPIRY');};
+    for(const item of plan){
+      ensureCurrent();
+      const header={Authorization:'Bearer '+token,'X-CJ-Expected-User-Id':item.wrong?config.peerUser:config.expectedUser};
+      if(item.path===me)header['X-CJ-Relationship-Probe']='1';
+      const response=await new Promise((resolve,reject)=>wx.request({url:config.host+item.path,method:'GET',header,timeout:10000,success:resolve,fail:()=>reject(Error('NETWORK_REQUEST_FAILED'))}));
+      ensureCurrent();
+      const h=response.header, valid=!!h&&typeof h==='object'&&!Array.isArray(h);
+      const keys=valid?Object.keys(h).filter(k=>k.toLowerCase().startsWith('x-cj-')):[];
+      const value=name=>{const ks=valid?Object.keys(h).filter(k=>k.toLowerCase()===name):[];return ks.length===1?h[ks[0]]:null;};
+      const receipt=valid&&keys.length===1&&value('x-cj-relationship-status')==='unbound';
+      const noMetadata=valid&&keys.length===0;
+      const noStore=typeof value('cache-control')==='string'&&/(^|,)\s*no-store\s*(,|$)/i.test(value('cache-control'));
+      const empty=response.data===''||response.data===null||typeof response.data==='undefined';
+      let body=response.data;if(typeof body==='string'){try{body=JSON.parse(body)}catch(_){body=null;}}
+      const generic=!!body&&typeof body==='object'&&!Array.isArray(body)&&Object.keys(body).length===1&&Object.prototype.hasOwnProperty.call(body,'detail')&&body.detail==='Unavailable';
+      const bearerChallenge=value('www-authenticate')==='Bearer';
+      const pass=response.statusCode===item.expected&&noStore&&(item.expected===204?receipt&&empty:generic&&noMetadata&&(item.expected!==401||bearerChallenge));
+      checks.push({test:item.name,expected:item.expected,status:response.statusCode,pass,cacheNoStore:noStore,unboundReceipt:item.expected===204?receipt:null,emptyBody:item.expected===204?empty:null,genericDenialBody:item.expected!==204?generic:null,noRelationMetadata:item.expected!==204?noMetadata:null,bearerChallenge:item.expected===401?bearerChallenge:null});
+      if(!pass)throw Error('CONTRACT_CHECK_FAILED');
+    }
+  }catch(e){const x=String(e&&e.message||'');error=/^[A-Z_]{3,80}$/.test(x)?x:'DEVICE_TEST_ERROR';}
+  const report={account:config.role,identity,checks,passed:checks.filter(x=>x.pass).length,planned:18,status:checks.length===18&&checks.every(x=>x.pass)&&!error?'PASS':'FAIL',error,GET_ONLY:true,formalGate:'NOT_FINALIZED'};
+  return '===== B5.2E5C-ACCESS-EXTENDED-DEVICE FINAL REPORT =====\n'+JSON.stringify(report,null,2)+'\n===== END FINAL REPORT =====';
+})();'''
+
+DIAGNOSTICS={}
+
+def main():
+    if '--self-test' in sys.argv:
+        need(storage_keys("const SESSION_KEY = 'test_session'; Taro.getStorageSync<Session>(SESSION_KEY); wx.getStorageSync('test_session')")==['test_session'],'STORAGE_KEY_SELFTEST')
+        need(storage_keys('Taro.getStorageSync(variable)')==[],'STORAGE_KEY_NEGATIVE')
+        ids=['00000000000000000000000000000001','00000000000000000000000000000002']
+        expected=[digest_id(z) for z in ids]
+        class Cursor:
+            def __init__(self,cols,rows,fail=False):self.description=[(c,) for c in cols];self.rows=rows;self.fail=fail
+            def execute(self,sql,args):
+                assert sql=='SELECT case_id FROM decisions WHERE couple_id=%s' and args==('test-couple',)
+                if self.fail:raise RuntimeError(1054,'raw test secret')
+            def fetchall(self):return self.rows
+        def run(cols,rows,fail=False):
+            ns={'q':Cursor(cols,rows,fail),'cid':'test-couple','uids':ids,'hashlib':hashlib,'pending':{}}
+            exec(compile(probe_extra(expected),'mock_probe','exec'),ns)
+            return ns['pending']['__LOCAL_DEVICE_IDS__']
+        need(run(['case_id'],[(ids[0],),(ids[1],)])=={'status':'PASS','cases':ids,'users':ids,'couple':'test-couple'},'PROBE_MATCH_TEST')
+        need(run(['id','other_id'],[(ids[0],ids[0]),(ids[1],ids[1])])['status']=='LOCAL_CASE_HASH_COLUMN_NOT_UNIQUE','PROBE_AMBIGUOUS_TEST')
+        need(run(['id'],[(ids[0],)])['status']=='LOCAL_CASE_COUNT_OR_BASELINE_MISMATCH','PROBE_COUNT_TEST')
+        need(run(['id'],[(ids[0],),(ids[0],)])['status']=='LOCAL_CASE_HASH_COLUMN_NOT_UNIQUE','PROBE_WRONG_HASH_TEST')
+        need(run(['id'],[],True)=={'status':'LOCAL_CASE_QUERY_FAILED','error_type':'RuntimeError','error_number':1054},'PROBE_SANITIZED_EXCEPTION_TEST')
+        need(inherited_summary('ERROR: "command failed: raw secret"\nEXIT_CODE: 1\nTOKEN: "secret"')=={'ERROR':'INHERITED_COMMAND_FAILURE_DETAILS_REDACTED','EXIT_CODE':1},'REPORT_REDACTION_TEST')
+        need(wire_uuid(ids[0])=='00000000-0000-0000-0000-000000000001' and canonical_uuid(wire_uuid(ids[0])) and not canonical_uuid('x'*32),'WIRE_UUID_TEST')
+        need(digest_id(ids[0])!=digest_id(wire_uuid(ids[0])),'RAW_HASH_TEST')
+        need(run(['case_id'],[(wire_uuid(ids[0]),),(wire_uuid(ids[1]),)])['status']=='LOCAL_CASE_HASH_COLUMN_NOT_UNIQUE','RAW_UUID_NEGATIVE')
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            a=Path(tmp)/'a';b=Path(tmp)/'b';a.mkdir();b.mkdir()
+            for p in (a,b):(p/'common.js').write_bytes(HOST.encode())
+            need(verify_origins(a,b)==sha(HOST.encode()),'BUILD_ORIGIN_TEST')
+            (b/'common.js').write_bytes(b'https://other.ts.net:8444')
+            try:verify_origins(a,b)
+            except RuntimeError:pass
+            else:raise RuntimeError('WRONG_ORIGIN_ACCEPTED')
+            (b/'common.js').write_bytes(HOST.encode()+b' https://other.ts.net:8444')
+            try:verify_origins(a,b)
+            except RuntimeError:pass
+            else:raise RuntimeError('AMBIGUOUS_ORIGIN_ACCEPTED')
+        print('SELF_TEST PASS: 14 checks');return 0
+    r4=ROOT/'Testing'/'Runs'/'B5_2E5C_ACCESS_DEVICE_PREP_R4_20261127_212517_4c49fd01'/'RESULTS.json'
+    diag=ROOT/'Testing'/'Runs'/'B5_2E5C_ACCESS_CONTRACT_DIAG_20261127_213157_1d0fa262'/'RESULTS.json'
+    need(r4.is_file() and diag.is_file(),'PREDECESSOR_REPORT_MISSING')
+    r4_data=json.loads(r4.read_bytes());diag_data=json.loads(diag.read_bytes())
+    runs=ROOT/'Testing'/'Runs'
+    r5=json.loads((runs/'B5_2E5C_ACCESS_DEVICE_PREP_R5_20261127_213329_90b0c849'/'RESULTS.json').read_bytes())
+    ext=json.loads((runs/'B5_2E5C_ACCESS_EXTENDED_CONTRACT_20261127_214117_7d3a760a'/'RESULTS.json').read_bytes())
+    need(all(r5.get(k)==v for k,v in {'STATUS':'PASS','DEVICE_PREP_GATE':'PASS','PROBE_CONTRACT_SOURCE':'PASS','EXIT_CODE':0}.items()),'R5_PREDECESSOR_NOT_PASS')
+    need(all(ext.get(k)==v for k,v in {'STATUS':'PASS','DIAGNOSTIC_ONLY':'YES','DB_WRITES':'NO','EXIT_CODE':0}.items()),'EXTENDED_CONTRACT_NOT_PASS')
+    need(ext.get('INHERITED_REPORT',{}).get('DB_PROJECTION_STABLE')=='PASS','EXTENDED_PREDECESSOR_DB_NOT_STABLE')
+    need(all(r4_data.get(k)==v for k,v in {'STATUS':'PASS','DEVICE_PREP_GATE':'PASS','ORIGIN_MATCH':'PASS','OLD_CASE_HASH_MATCH':'PASS','EXIT_CODE':0}.items()),'R4_PREDECESSOR_NOT_PASS')
+    need(all(diag_data.get(k)==v for k,v in {'STATUS':'PASS','DIAGNOSTIC_ONLY':'YES','AUTHENTICATED_A_STATUS':'CONTROL_404_FAIL','EXIT_CODE':0}.items()),'CONTRACT_DIAG_NOT_PASS')
+    previous=Path(__file__).resolve().with_name(PRECHECK)
+    need(previous.is_file(),'PRECHECK_R2_SCRIPT_MISSING_KEEP_BOTH_IN_SAME_FOLDER')
+    need(sha(previous.read_bytes())==PRECHECK_SHA,'PRECHECK_R2_SCRIPT_SHA_MISMATCH')
+    r=json.loads((ROOT/'Testing'/'Runs'/RUN/'RESULTS.json').read_bytes())
+    need(all(r.get(k)==v for k,v in {'STATUS':'PASS','ACCESS_PREFLIGHT_GATE':'PASS','E5C_DB_CORE_GATE':'PASS','AUTHENTICATED_A_B_API_ACCESS':'NOT_TESTED','DB_PROJECTION_STABLE':'PASS','EXIT_CODE':0,'RELEASE_GATE':'V1_NO_GO'}.items()),'PRECHECK_PREDECESSOR_NOT_PASS')
+    spec=importlib.util.spec_from_file_location('verified_e5c_precheck',previous);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+    b,g,_=m.evidence(ROOT)
+    inherited_selftest=m.selftest()
+    m.selftest=lambda: dict(inherited_selftest)
+    captured={}; original_build=m.build_probe; original_extract=m.extract; original_access=m.access_precheck
+    def build(probe):
+        probe=original_build(probe)
+        anchor="pending['__E5C_DB__']=dict("
+        lines=probe.splitlines(keepends=True); hits=[i for i,l in enumerate(lines) if anchor in l];need(len(hits)==1,'LOCAL_ID_PROBE_ANCHOR')
+        i=hits[0]; ind=lines[i][:len(lines[i])-len(lines[i].lstrip())]
+        extra=probe_extra(g['case_keys'])
+        lines.insert(i,textwrap.indent(extra,ind)); result=''.join(lines);compile(result,'local_device_ids_probe','exec');return result
+    def extract(v):
+        local=v['pending_checks'].pop('__LOCAL_DEVICE_IDS__',None)
+        if not isinstance(local,dict):
+            captured['local_error']={'status':'LOCAL_ID_TRANSPORT_MISSING'}
+        elif local.get('status')!='PASS':
+            captured['local_error']={k:local[k] for k in ('status','error_type','error_number','match_count') if k in local}
+        else:
+            ids={k:local.get(k,[]) for k in ('users','cases')}
+            ids['couple']=local.get('couple')
+            if not (canonical_uuid(ids['couple']) and len(ids['users'])==2 and len(ids['cases'])==2 and all(canonical_uuid(z) for z in ids['users']+ids['cases']) and len(set(ids['users']))==2 and len(set(ids['cases']))==2 and sorted(digest_id(z) for z in ids['cases'])==sorted(g['case_keys'])):
+                captured['local_error']={'status':'LOCAL_ID_SCOPE_OR_HASH_MISMATCH'}
+            elif captured.get('ids') is not None and captured['ids']!=ids:
+                captured['local_error']={'status':'LOCAL_ID_SCOPE_CHANGED'}
+            else:
+                captured['ids']=ids
+        return original_extract(v)
+    def access(stage,root,http):
+        if Path(root).resolve()!=ROOT.resolve():return original_access(stage,root,http)
+        # Only the verified frozen frontend may supply the credential destination.
+        try:
+            frontend=stage/'frontend'
+            frame=inspect.currentframe().f_back
+            try:
+                ctx=frame.f_locals;frozen=ctx.get('frozen');project=ctx.get('project')
+                need(isinstance(project,Path),'DEVICE_PROJECT_CONTEXT_MISSING')
+                captured['build_sha']=verify_origins(frozen,project/'dist')
+            finally:del frame
+            auth=frontend/'src'/'services'/'auth-session.ts'
+            need(auth.is_file() and sha(auth.read_bytes())==AUTH_SHA,'FROZEN_AUTH_SOURCE_HASH_MISMATCH')
+            source=auth.read_text(encoding='utf-8-sig')
+            keys=storage_keys(source);need(len(keys)==1,'STORAGE_KEY_NOT_UNIQUE_OR_UNRESOLVED')
+            need(all(z in source for z in ('accessToken','userId','expiresAt')),'SESSION_FIELDS_NOT_CONFIRMED')
+            client=frontend/'src'/'services'/'decision-api.ts'
+            need(client.is_file(),'FROZEN_DECISION_CLIENT_MISSING')
+            client_source=client.read_text(encoding='utf-8-sig')
+            need('/api/v1/decisions/${caseId}' in client_source and 'validateCaseId' in client_source,'FROZEN_CASE_DETAIL_PATH_NOT_CONFIRMED')
+            api_client=frontend/'src'/'services'/'api-client.ts'
+            guard=stage/'backend'/'app'/'services'/'g01_couple_me_safe_send_candidate.py'
+            need(api_client.is_file() and sha(api_client.read_bytes())==CLIENT_SHA,'FROZEN_PROBE_CLIENT_HASH_MISMATCH')
+            need(guard.is_file() and sha(guard.read_bytes())==SERVER_SHA,'FROZEN_PROBE_SERVER_HASH_MISMATCH')
+            registry=guard.with_name('g01_private_get_registry_candidate.py')
+            need(registry.is_file() and sha(registry.read_bytes())=='82e8cc04fba40f202e1cde53be0d5a6d1ff5c6830c0413ad8d9e831e8d2eb79e','FROZEN_GET_REGISTRY_SHA_MISMATCH')
+            need("header['X-CJ-Relationship-Probe'] = '1'" in api_client.read_text(encoding='utf-8-sig'),'FROZEN_PROBE_HEADER_MISSING')
+            captured['key']=keys[0]
+            captured['auth_source_sha']=sha(auth.read_bytes())
+        except Exception as exc:
+            msg=str(exc)
+            captured['storage_error']=msg if re.fullmatch('[A-Z0-9_]{3,100}',msg) else 'FROZEN_CLIENT_INSPECTION_FAILED'
+        return original_access(stage,root,http)
+    m.build_probe=build;m.extract=extract;m.access_precheck=access
+    print('[##----------------------------] 8% | Preparing old-case identifiers from verified read-only scope',flush=True)
+    # Capture safe details instead of replacing the underlying failure with a single code.
+    oldargv=sys.argv[:];sys.argv=[str(previous),str(ROOT)];buf=io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):rc=m.main()
+    finally:sys.argv=oldargv
+    DIAGNOSTICS.update(INHERITED_REPORT=inherited_summary(buf.getvalue()),INHERITED_EXIT_CODE=rc,LOCAL_QUERY_STATUS=captured.get('local_error',{'status':'PASS' if 'ids' in captured else 'NOT_REACHED'}),STORAGE_STATUS=captured.get('storage_error','PASS' if 'key' in captured else 'NOT_REACHED'))
+    need(rc==0,'INHERITED_READ_ONLY_PREFLIGHT_FAILED')
+    need('local_error' not in captured and 'ids' in captured,'LOCAL_ID_PREPARATION_FAILED')
+    need('storage_error' not in captured and 'key' in captured,'CLIENT_STORAGE_PREPARATION_FAILED')
+    print('[########################------] 80% | Read-only scope, predecessor and preservation checks passed',flush=True)
+    out=ROOT/'Testing'/'Runs'/('B5_2E5C_ACCESS_EXTENDED_PREP_'+datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:8]);out.mkdir(parents=True,exist_ok=False)
+    need(captured['build_sha']==r4_data.get('FROZEN_AND_DEVICE_COMMON_JS_SHA256'),'R4_BUILD_SHA_DRIFT')
+    for i,role in enumerate(('A','B')):
+        cfg=dict(role=role,host=HOST,storageKey=captured['key'],expectedUser=wire_uuid(captured['ids']['users'][i]),caseIds=sorted(wire_uuid(z) for z in captured['ids']['cases']),coupleId=wire_uuid(captured['ids']['couple']),peerUser=wire_uuid(captured['ids']['users'][1-i]))
+        p=out/('DEVICE_'+role+'_EXTENDED_GET_TEST.js');p.write_text(JS.replace('__CONFIG__',json.dumps(cfg,ensure_ascii=True)),encoding='utf-8')
+    report=dict(**DIAGNOSTICS,STATUS='PASS',PROBE_CONTRACT_SOURCE='PASS',PROBE_REQUEST_HEADER='X-CJ-Relationship-Probe: 1',EXPECTED_UNBOUND_RECEIPT='204 + unbound + empty body',DEVICE_PREP_GATE='PASS',OLD_CASE_HASH_MATCH='PASS',OLD_CASE_COUNT=2,CASE_DB_FORMAT='32_HEX_RAW_HASH',CASE_API_FORMAT='36_HYPHENATED_UUID',FROZEN_AND_DEVICE_COMMON_JS_SHA256=captured['build_sha'],ORIGIN_MATCH='PASS',STORAGE_KEY_RESOLVED='PASS',AUTH_SOURCE_SHA256=captured['auth_source_sha'],LOCAL_DEVICE_A_SCRIPT=str(out/'DEVICE_A_EXTENDED_GET_TEST.js'),LOCAL_DEVICE_B_SCRIPT=str(out/'DEVICE_B_EXTENDED_GET_TEST.js'),PLANNED_GETS_PER_ACCOUNT=18,AUTHENTICATED_EXTENDED_GETS='NOT_TESTED',AUTHENTICATED_A_B_API_ACCESS='NOT_TESTED',SERVER_IDENTITY_AND_FULL_BODY_LEAKAGE='NOT_TESTED',DB_WRITES='NO',FORMAL_E5C_GATE_CREATED='NO',RELEASE_GATE='V1_NO_GO',EXIT_CODE=0)
+    (out/'RESULTS.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+    print('[##############################] 100% | Device test files prepared',flush=True)
+    print('===== B5.2E5C-ACCESS-EXTENDED-PREP FINAL REPORT =====')
+    for k,v in report.items():print(k+': '+json.dumps(v))
+    print('===== END FINAL REPORT =====');return 0
+if __name__=='__main__':
+    try:rc=main()
+    except Exception as e:
+        msg=str(e);print('===== B5.2E5C-ACCESS-EXTENDED-PREP FINAL REPORT =====');print('STATUS: "FAIL"');print('ERROR_TYPE:',type(e).__name__);print('ERROR:',msg if re.fullmatch('[A-Z0-9_]{3,100}',msg) else 'Scoped preparation failed; raw details suppressed')
+        for k,v in DIAGNOSTICS.items():print(k+': '+json.dumps(v))
+        print('AUTHENTICATED_A_B_API_ACCESS: "NOT_TESTED"\nFORMAL_E5C_GATE_CREATED: "NO"\nRELEASE_GATE: "V1_NO_GO"\nEXIT_CODE: 1\n===== END FINAL REPORT =====');rc=1
+    sys.exit(rc)
+
+
+================================================================================
+FILE: BTWN_B5_2E5C_DB_R2.py
+SHA256: 1a8280c2b07d78fee6b2f36b622cb6b4582a397a43439e537c1ae094442a516b
+BYTES: 28599
+
+FULL SOURCE:
+"""Read-only E5C database verification on the existing local test host.
+Corrected relationship-level accept event contract; no formal E5C closure gate is written.
+"""
+import ast, copy, hashlib, json, sys, textwrap, types
+from pathlib import Path
+from collections import Counter
+
+ROOT=Path(r'E:\Code\Unity Hub\Code\CoupleJudge')
+SOURCE='BTWN_B5_2E5B_20261127_202411_ec0a2a77.py'
+SOURCE_SHA='f50e062598a5a02617ecf0c7665aee6066586bac632254b058d61ff820bdf95f'
+BASE_RUN='B5_2E5B_R1_6_20261127_204325_8711ab10'
+BASE_SHA='72b0942a04ed8bd7d8e4e1fee4e5cf56d5ef0d9c3a5cea5f32e858cadd86b3fd'
+GATE_RUN='B5_2E5B_R2_20261127_205104_0501b1ba'
+GATE_SHA='a60a4ecfc0ea802b9136fb0b3a39132b788b574ffa16c35f585291d56bc7c377'
+NEW='905caea33f0f213a267cc52c0329d440712b24c2ae73fa7558aca46da952d145'
+OLD='92110dfe272521f4dda04d5dfb7f1f8d62477cd4d70c9c2c6440c945b9fe4b97'
+TABLES=('couple_unlink_requests','couple_lifecycle_events','couple_operation_idempotency')
+KEY='__E5C_DB__'
+
+def require(ok,msg):
+    if not ok: raise RuntimeError(msg)
+def sha(raw): return hashlib.sha256(raw).hexdigest()
+def canonical(obj): return json.dumps(obj,sort_keys=True,ensure_ascii=True,separators=(',',':')).encode()
+def digest(obj): return sha(canonical(obj))
+def is_sha(x): return isinstance(x,str) and len(x)==64 and all(c in '0123456789abcdef' for c in x)
+def replace_once(s,a,b):
+    require(s.count(a)==1,'SOURCE_ANCHOR_MISMATCH');return s.replace(a,b,1)
+def replace_line(s,marker,new):
+    lines=s.splitlines(keepends=True);hits=[i for i,l in enumerate(lines) if marker in l]
+    require(len(hits)==1,'SOURCE_LINE_ANCHOR_MISMATCH: '+marker[:55]);lines[hits[0]]=new+'\n';return ''.join(lines)
+
+def evidence(root):
+    runs=root/'Testing'/'Runs';bp=runs/BASE_RUN/'B5_CANCELLED_HISTORY_BASELINE.json';gp=runs/GATE_RUN/'B5_PENDING_UNLINK_GATE.json'
+    br=bp.read_bytes();gr=gp.read_bytes();require(sha(br)==BASE_SHA and sha(gr)==GATE_SHA,'PREDECESSOR_SHA256_MISMATCH')
+    b=json.loads(br);g=json.loads(gr);r=json.loads((gp.parent/'RESULTS.json').read_bytes())
+    for k,w in dict(status='PASS',request_key=NEW,release_gate='V1_NO_GO').items():require(g.get(k)==w,'E5B_GATE_'+k)
+    for k,w in dict(STATUS='PASS',B5_2E5B_GATE='PASS',B5_2E5B_R2_GATE='PASS',FORMAL_E5B_GATE_CREATED='YES',GATE_SHA256=GATE_SHA,BASELINE_SHA256=BASE_SHA,BASELINE_RUN=BASE_RUN,NEW_PENDING='PASS',CANCELLED_HISTORY='PASS',DB_PROJECTION_STABLE='PASS',DB_WRITES='NO',PRODUCTION_ACCESS='NO',RELEASE_GATE='V1_NO_GO',EXIT_CODE=0).items():require(r.get(k)==w,'E5B_REPORT_'+k)
+    require(b.get('cancelled_request_key')==OLD and b.get('next_expected_counts')==g['counts'] and sorted(g['case_keys'])==b['case_keys'],'PREDECESSOR_SCOPE_MISMATCH')
+    require(len(r['R2_CHECKS'])==42 and all(x is True for x in r['R2_CHECKS'].values()),'E5B_R2_CHECKS')
+    require(len(r['PENDING_CHECKS'])==10 and all(x is True for x in r['PENDING_CHECKS'].values()),'E5B_PENDING_CHECKS')
+    require(len(r['SCOPE_CHECKS'])==24 and all(x is True for x in r['SCOPE_CHECKS'].values()),'E5B_SCOPE_CHECKS')
+    return b,g,r
+
+# Added statements execute inside the original read-only transaction.
+ADDITION=r'''
+def c_hash(x): return hashlib.sha256(x.encode()).hexdigest()
+def c_key(x): return None if x is None else c_hash(str(x))
+def c_role(x): return 'A' if x==uids[0] else 'B' if x==uids[1] else 'SYSTEM_OR_NULL' if x is None else 'OTHER'
+def c_time(x): return None if x is None else str(x)
+def c_label(x):
+    s=None if x is None else str(x)
+    return s if s is None or re.fullmatch(r'[A-Za-z0-9_-]{1,64}',s) else 'REDACTED'
+def c_sort(rows): return sorted(rows,key=lambda z:json.dumps(z,sort_keys=True))
+def c_strings(rows): return sorted(json.dumps(z,default=str,ensure_ascii=True) for z in rows)
+c_new='905caea33f0f213a267cc52c0329d440712b24c2ae73fa7558aca46da952d145'
+c_old='92110dfe272521f4dda04d5dfb7f1f8d62477cd4d70c9c2c6440c945b9fe4b97'
+q.execute('SELECT status,unlink_method,unlinked_at,partner_a_id,partner_b_id FROM couples WHERE couple_id=%s',(cid,))
+c_rel=q.fetchall();assert len(c_rel)==1
+z=c_rel[0]
+c_diag=dict(couple=dict(status=c_label(z[0]),unlink_method=c_label(z[1]),unlinked_at=c_time(z[2]),same_partners=set(z[3:5])==set(uids)),bound_flags=e5c_bound,member_counts=[],live_relation_counts=[])
+for c_uid in uids:
+    q.execute('SELECT COUNT(*) FROM current_couple_memberships WHERE user_id=%s',(c_uid,));c_diag['member_counts'].append(int(q.fetchone()[0]))
+    q.execute("SELECT COUNT(*) FROM couples WHERE (partner_a_id=%s OR partner_b_id=%s) AND status IN ('active','paused')",(c_uid,c_uid));c_diag['live_relation_counts'].append(int(q.fetchone()[0]))
+q.execute('SELECT COUNT(*) FROM current_couple_memberships WHERE couple_id=%s',(cid,));c_diag['couple_member_count']=int(q.fetchone()[0])
+q.execute('SELECT request_id,requester_user_id,responder_user_id,status,pending_slot,version,created_at,responded_at,expires_at FROM couple_unlink_requests WHERE couple_id=%s',(cid,))
+c_req=q.fetchall()
+c_diag['requests']=c_sort([dict(request_key=c_key(z[0]),requester=c_role(z[1]),responder=c_role(z[2]),status=c_label(z[3]),pending_slot=None if z[4] is None else int(z[4]),version=int(z[5]),created_at=c_time(z[6]),responded_at=c_time(z[7]),expires_at=c_time(z[8])) for z in c_req])
+q.execute('SELECT actor_user_id,event_type,request_id,occurred_at FROM couple_lifecycle_events WHERE couple_id=%s',(cid,))
+c_diag['lifecycle_events']=c_sort([dict(actor=c_role(z[0]),event_type=c_label(z[1]),request_key=c_key(z[2]),timestamp=c_time(z[3])) for z in q.fetchall()])
+q.execute('SELECT actor_user_id,operation,result_status,result_request_id,created_at FROM couple_operation_idempotency WHERE couple_id=%s',(cid,))
+c_diag['idempotency_operations']=c_sort([dict(actor=c_role(z[0]),operation=c_label(z[1]),result_status=c_label(z[2]),request_key=c_key(z[3]),timestamp=c_time(z[4])) for z in q.fetchall()])
+c_global={};c_scoped={};c_fps={};c_old_rows={};c_pre_fps={};c_removed_counts={}
+for c_t,c_col,c_kind,c_initial in (('couple_unlink_requests','request_id',None,None),('couple_lifecycle_events','request_id','event_type','unlink_requested'),('couple_operation_idempotency','result_request_id','operation','create_request')):
+    q.execute('SELECT * FROM `'+c_t+'`');c_cols=[x[0] for x in q.description];c_rows=q.fetchall()
+    c_ci=c_cols.index(c_col);c_couple=c_cols.index('couple_id')
+    c_global[c_t]=sorted(c_hash(s) for s in c_strings(c_rows));c_fps[c_t]=c_hash(json.dumps(c_strings(c_rows)))
+    c_scoped[c_t]=sorted(c_hash(s) for s in c_strings([z for z in c_rows if z[c_couple]==cid]))
+    c_old_rows[c_t]=sorted(c_hash(s) for s in c_strings([z for z in c_rows if z[c_couple]==cid and c_key(z[c_ci])==c_old]))
+    if c_kind is not None:
+        c_ki=c_cols.index(c_kind)
+        c_ai=c_cols.index('actor_user_id')
+        c_ti=c_cols.index('occurred_at' if c_t=='couple_lifecycle_events' else 'created_at')
+        c_at=c_diag['couple']['unlinked_at']
+        if c_t=='couple_lifecycle_events':
+            c_drop=lambda z: z[c_couple]==cid and z[c_ai]==uids[1] and z[c_ci] is None and z[c_ki]=='unlink_accepted' and c_time(z[c_ti])==c_at
+        else:
+            c_si=c_cols.index('result_status')
+            c_drop=lambda z: z[c_couple]==cid and z[c_ai]==uids[1] and c_key(z[c_ci])==c_new and z[c_ki]=='respond' and z[c_si]=='unlinked' and c_time(z[c_ti])==c_at
+        c_keep=[z for z in c_rows if not c_drop(z)]
+        c_pre_fps[c_t]=c_hash(json.dumps(c_strings(c_keep)));c_removed_counts[c_t]=len(c_rows)-len(c_keep)
+pending['__E5C_DB__']=dict(diagnostic=c_diag,global_rows=c_global,scoped_rows=c_scoped,fingerprints=c_fps,old_rows=c_old_rows,pre_accept_fingerprints=c_pre_fps,new_terminal_row_counts=c_removed_counts)
+'''
+
+def build_probe(probe):
+    require(isinstance(probe,str) and 'START TRANSACTION READ ONLY' in probe,'READ_ONLY_PROBE_MISSING')
+    # The original probe asserts one active membership. Remove only that assertion;
+    # terminal membership and flags are independently verified below.
+    probe=replace_once(probe,'members=q.fetchall();assert len(members)==1','members=q.fetchall()')
+    probe=replace_once(probe,'len(relationships)==1 and relationships[0][0]==members[0][0]','len(members)==1 and len(relationships)==1 and relationships[0][0]==members[0][0]')
+    # Record the actual bound flag without exposing user identity.
+    lines=probe.splitlines(keepends=True);hits=[i for i,l in enumerate(lines) if 'uid,w,bound=rows[0];uids.append(uid)' in l]
+    require(len(hits)==1,'BOUND_FLAG_ANCHOR');i=hits[0];ind=lines[i][:len(lines[i])-len(lines[i].lstrip())]
+    lines.insert(i+1,ind+'if len(uids)==1: e5c_bound=[]\n'+ind+'e5c_bound.append(None if bound is None else int(bound))\n')
+    probe=''.join(lines);tree=ast.parse(probe)
+    hits=[n for n in ast.walk(tree) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='request_key' for t in n.targets)]
+    require(len(hits)==1,'REQUEST_KEY_ANCHOR')
+    require(any(isinstance(n,ast.Dict) and any(isinstance(k,ast.Constant) and k.value=='pending_checks' and isinstance(v,ast.Name) and v.id=='pending' for k,v in zip(n.keys,n.values)) for n in ast.walk(tree)),'TRANSPORT_ANCHOR')
+    lines=probe.splitlines(keepends=True);line=lines[hits[0].lineno-1];ind=line[:len(line)-len(line.lstrip())];lines.insert(hits[0].end_lineno,textwrap.indent(ADDITION.strip('\n'),ind)+'\n')
+    out=''.join(lines);compile(out,'e5c_readonly_probe','exec');return out
+
+def extract(v):
+    require(isinstance(v,dict) and isinstance(v.get('pending_checks'),dict),'PROBE_RESPONSE_INVALID')
+    x=v['pending_checks'].pop(KEY,None)
+    require(isinstance(x,dict) and set(x)=={'diagnostic','global_rows','scoped_rows','fingerprints','old_rows','pre_accept_fingerprints','new_terminal_row_counts'},'E5C_TRANSPORT_MISSING')
+    v['e5c']=x;return v
+
+def verify(v,b,g,previous):
+    x=v['e5c'];d=x['diagnostic'];out={}
+    def check(k,ok):out[k]=bool(ok)
+    old=[z for z in d['requests'] if z['request_key']==OLD];new=[z for z in d['requests'] if z['request_key']==NEW]
+    prev=previous['UNLINK_DIAGNOSTIC'];pnew=[z for z in prev['requests'] if z['request_key']==NEW]
+    c=d['couple'];check('COUPLE_UNLINKED_MUTUAL',c['status']=='unlinked' and c['unlink_method']=='mutual' and isinstance(c['unlinked_at'],str) and c['same_partners'] is True)
+    check('BOTH_MEMBERSHIPS_REMOVED',d['member_counts']==[0,0] and d['couple_member_count']==0 and d['live_relation_counts']==[0,0])
+    check('BOTH_BOUND_FLAGS_ZERO',d['bound_flags']==[0,0])
+    check('EXACT_REQUEST_KEYS',len(d['requests'])==2 and len(old)==len(new)==len(pnew)==1)
+    check('OLD_REQUEST_FIELDS_UNCHANGED',old==[z for z in prev['requests'] if z['request_key']==OLD])
+    check('NEW_ACCEPTED_FIELDS',len(new)==len(pnew)==1 and new[0]['status']=='accepted' and new[0]['pending_slot'] is None and new[0]['version']==pnew[0]['version']+1 and isinstance(new[0]['responded_at'],str) and pnew[0]['created_at']<=new[0]['responded_at']<pnew[0]['expires_at'] and isinstance(c['unlinked_at'],str) and c['unlinked_at']==new[0]['responded_at'] and all(new[0][k]==pnew[0][k] for k in ('request_key','requester','responder','created_at','expires_at')))
+    check('TABLE_SET',set(v['counts'])==set(g['counts']) and set(v['fingerprints'])==set(g['fingerprints']))
+    changed={'users','couples','current_couple_memberships',*TABLES}
+    check('UNRELATED_TABLES_UNCHANGED',all(v['fingerprints'].get(k)==z for k,z in g['fingerprints'].items() if k not in changed))
+    check('EXACT_NON_LEDGER_COUNTS',all(v['counts'].get(k)==n-(2 if k=='current_couple_memberships' else 0) for k,n in g['counts'].items() if k not in TABLES[1:]))
+    check('SESSION_COUNTS_UNCHANGED',v['session_counts']==b['session_counts'])
+    check('SESSION_PROJECTION_UNCHANGED',sha(json.dumps(v['sessions'],sort_keys=True).encode())==g['session_projection_sha256'])
+    check('CASE_PROJECTION_UNCHANGED',digest(v['accepted_cases'])==b['accepted_cases_sha256'] and sorted(z['case_key'] for z in v['accepted_cases'])==sorted(g['case_keys']))
+    check('FROZEN_CANCELLED_ROW_HASHES',all(x['old_rows'][t]==b['scoped_row_sha256'][t] for t in TABLES))
+    for t,field in zip(TABLES,('requests','lifecycle_events','idempotency_operations')):
+        a=x['global_rows'][t];s=x['scoped_rows'][t];prior=b['global_row_sha256'][t]
+        check('ROW_HASH_AND_COVERAGE_'+t,all(is_sha(h) for h in a+s) and len(a)==v['counts'][t] and len(s)==len(d[field]) and not(Counter(s)-Counter(a)))
+        check('PRE_CANCEL_BASELINE_UNCHANGED_'+t,not(Counter(prior)-Counter(a)))
+        check('FINGERPRINT_MATCH_'+t,x['fingerprints'][t]==v['fingerprints'][t])
+        terminal_event=dict(actor='B',event_type='unlink_accepted',request_key=None,timestamp=c['unlinked_at'])
+        check('ONLY_KNOWN_REQUEST_REFERENCES_'+t,all(z['request_key'] in (OLD,NEW) or (t=='couple_lifecycle_events' and z==terminal_event) for z in d[field]))
+    for t,field in zip(TABLES[1:],('lifecycle_events','idempotency_operations')):
+        check('E5B_FULL_LEDGER_HISTORY_UNCHANGED_'+t,x['pre_accept_fingerprints'][t]==g['fingerprints'][t])
+        additions=list((Counter(json.dumps(z,sort_keys=True) for z in d[field])-Counter(json.dumps(z,sort_keys=True) for z in prev[field])).elements())
+        removed=Counter(json.dumps(z,sort_keys=True) for z in prev[field])-Counter(json.dumps(z,sort_keys=True) for z in d[field]);new_rows=[json.loads(z) for z in additions]
+        expected=terminal_event if t=='couple_lifecycle_events' else dict(actor='B',operation='respond',result_status='unlinked',request_key=NEW,timestamp=c['unlinked_at'])
+        check('TERMINAL_LEDGER_SCOPE_'+t,not removed and new_rows==[expected] and x['new_terminal_row_counts'][t]==v['counts'][t]-g['counts'][t]==1)
+    # The one allowed null reference is an exact relationship-level event.
+    return out
+
+def verify_contract_ast(tree):
+    def fn(name):
+        nodes=[n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name==name]
+        require(len(nodes)==1,'TERMINAL_CONTRACT_FUNCTION_'+name);return nodes[0]
+    def calls(n,name):return [x for x in ast.walk(n) if isinstance(x,ast.Call) and isinstance(x.func,ast.Name) and x.func.id==name]
+    def kw(n):return {k.arg:ast.unparse(k.value) for k in n.keywords}
+    def matching(n,name,expected,absent=()):
+        return any(all(kw(x).get(k)==v for k,v in expected.items()) and all(k not in kw(x) for k in absent) and not any(k.arg is None for k in x.keywords) for x in calls(n,name))
+    f=fn('_finalize_unlink');r=fn('respond_unlink_request')
+    require(matching(f,'_event',dict(couple_id='ctx.couple_id',actor='actor',event_type="'unlink_accepted' if method == 'mutual' else 'safety_exit'",at='at'),('request_id',)),'TERMINAL_EVENT_SOURCE_CONTRACT')
+    require(matching(r,'_finalize_unlink',dict(ctx='ctx',actor='actor',method="'mutual'",at='at')),'MUTUAL_FINALIZE_SOURCE_CONTRACT')
+    require(matching(r,'_record_operation',dict(couple_id='ctx.couple_id',actor='actor',operation="'respond'",result_status='result_status',request_id='request_id',now='at')),'TERMINAL_OPERATION_SOURCE_CONTRACT')
+    require(any(isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='result_status' for t in n.targets) and ast.unparse(n.value)=="'unlinked' if action == 'accept' else 'rejected'" for n in ast.walk(r)),'TERMINAL_RESULT_SOURCE_CONTRACT')
+    return True
+
+def contract_source(stage):
+    # Static source only; no execution. Expose bounded, literal terminal contract lines.
+    candidates=[stage/'backend'/'app'/'services'/'couple_unlink.py',stage/'backend'/'app'/'services'/'g01_unlink_candidate.py',stage/'backend'/'app'/'api'/'g01_unlink_candidate.py',stage/'backend'/'app'/'services'/'g01_unlink_boundary_candidate.py']
+    service=candidates[0];require(service.is_file(),'TERMINAL_CONTRACT_SOURCE_MISSING')
+    tree=ast.parse(service.read_text(encoding='utf-8-sig'))
+    verify_contract_ast(tree)
+    out=[]
+    for p in candidates:
+        if not p.is_file():continue
+        source=p.read_text(encoding='utf-8-sig');tree=ast.parse(source);lines=source.splitlines()
+        for n in ast.walk(tree):
+            if not isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) or not any(s in n.name.lower() for s in ('accept','terminal','unlink','event','idempot')):continue
+            selected=set()
+            for sub in ast.walk(n):
+                if isinstance(sub,ast.Constant) and isinstance(sub.value,str) and (sub.value in ('accept','accepted','unlinked','mutual') or sub.value.startswith(('unlink_','couple_unlink'))):
+                    selected.update(range(max(n.lineno,sub.lineno-2),min(n.end_lineno,sub.lineno+2)+1))
+            for i in sorted(selected):
+                line=lines[i-1].strip()
+                if any(k in line.lower() for k in ('password','secret','token','openid','authorization','credential','database_url','api_key')):continue
+                if len(line)<=220:out.append({'file':str(p.relative_to(stage)),'function':n.name,'line':i,'source':line})
+    # Deduplicate and cap only the output, not source validation.
+    unique={(z['file'],z['line']):z for z in out};return list(unique.values())[:90]
+
+def prepare(source):
+    raw=source.read_bytes();require(sha(raw)==SOURCE_SHA,'ORIGINAL_SOURCE_SHA_MISMATCH');s=raw.decode('utf-8-sig').replace('\r\n','\n')
+    s=replace_line(s,"v=json.loads(docker('exec','-i',api,'python','-B','-c',PENDING_PROBE", "        v=json.loads(docker('exec','-i',api,'python','-B','-c',E5C_PROBE,input=json.dumps(db_input),timeout=40))\n        need(v.get('status')=='PASS','Read-only terminal DB projection failed');return e5c_extract(v)")
+    s=replace_line(s,"progress(65,'Checking scoped pending unlink",'''        progress(65,'Checking mutual unlink terminal state and preserved history')
+        need(counts==E5C_BASE['original_d3_counts'],'Original D3 baseline mismatch')
+        need(E5C_PRE['fingerprint']==FP and E5C_PRE['source_manifest_sha256']==MAN and Path(E5C_PRE['ownership']).resolve()==(runs/D5B/'OWNERSHIP.json').resolve() and E5C_PRE['e4c_run']==E4C,'E5B predecessor scope mismatch')
+        v=witness();r['SESSION_COUNTS']=dict(zip(('A','B'),v['session_counts']))
+        r['UNLINK_DIAGNOSTIC']=v['e5c']['diagnostic'];r['E5B_GATE_SHA256']=E5C_GATE_SHA
+        r['GLOBAL_DELTAS_FROM_E5B']={k:v['counts'][k]-n for k,n in E5C_PRE['counts'].items()}
+        r['TERMINAL_LEDGER_ROW_COUNTS']=v['e5c']['new_terminal_row_counts']
+        r['TERMINAL_CONTRACT_SOURCE']=e5c_contract(stage)
+        r['E5C_DB_CHECKS']=e5c_verify(v,E5C_BASE,E5C_PRE,E5C_REPORT)
+        r['FAILED_DB_CHECKS']=[k for k,b in r['E5C_DB_CHECKS'].items() if not b]
+        # Always complete preservation checks even when a business predicate fails.''')
+    s=replace_line(s,"r.update(STATUS='PASS',B5_2E5B_GATE='PASS'",'''        r.update(DB_PROJECTION_STABLE='PASS',CONTAINERS_UNCHANGED='PASS',SERVE_UNCHANGED='PASS')
+        e5c_recheck();need(not r['FAILED_DB_CHECKS'],'Terminal DB mismatch: '+','.join(r['FAILED_DB_CHECKS']))
+        r.update(STATUS='PASS',E5C_DB_CORE_GATE='PASS',NEXT='POST_UNLINK_ACCESS_ISOLATION')''')
+    s=replace_line(s,"save(run/'B5_PENDING_UNLINK_GATE.json'",'        pass  # No formal gate in this core-only database review.')
+    s=replace_once(s,'===== B5.2E5B FINAL REPORT =====','===== B5.2E5C-DB-R2 FINAL REPORT =====')
+    s=replace_once(s,'Pending unlink verification finished','E5C-DB-R2 database checks finished')
+    s=replace_once(s,'        stop.set();r.update(','''        r['B5_2E5B_GATE']='PREDECESSOR_PASS_NOT_REVALIDATED'
+        r.setdefault('E5C_DB_CORE_GATE','FAIL')
+        r['B5_2E5C_GATE']='NOT_FINALIZED'
+        r['EXACT_TERMINAL_LEDGER_CONTRACT']='PASS' if r.get('STATUS')=='PASS' else 'NOT_PASSED'
+        r['POST_UNLINK_API_ACCESS']='NOT_TESTED'
+        r['FORMAL_E5C_GATE_CREATED']='NO'
+        r['SOURCE_FILE_MODIFIED_BY_SCRIPT']='NO'
+        stop.set();r.update(''')
+    tree=ast.parse(s,filename=str(source));main=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main'];require(len(main)==1,'MAIN_ANCHOR')
+    assignments=[n for n in ast.walk(main[0]) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='run' for t in n.targets) or isinstance(n,ast.AnnAssign) and isinstance(n.target,ast.Name) and n.target.id=='run' and n.value is not None]
+    require(len(assignments)==1,'RUN_DIRECTORY_ANCHOR');n=assignments[0];n.value=ast.Call(func=ast.parse('lambda p:p.with_name("B5_2E5C_DB_R2_"+p.name.removeprefix("B5_2E5B_"))',mode='eval').body,args=[n.value],keywords=[])
+    ast.fix_missing_locations(tree);return compile(tree,str(source),'exec')
+
+def selftest():
+    probe="""def f():
+    q.execute('START TRANSACTION READ ONLY')
+    for x in xs:
+        uid,w,bound=rows[0];uids.append(uid)
+        members=q.fetchall();assert len(members)==1
+        matches.append({'one_live_relationship':len(relationships)==1 and relationships[0][0]==members[0][0]})
+    request_key='x'
+    return {'pending_checks':pending}
+"""
+    require(KEY in build_probe(probe),'PROBE_TEST');require(extract({'pending_checks':{KEY:dict(diagnostic={},global_rows={},scoped_rows={},fingerprints={},old_rows={},pre_accept_fingerprints={},new_terminal_row_counts={})}})['e5c']['diagnostic']=={},'TRANSPORT_TEST')
+    # Synthetic terminal state: check predicates, not a live database.
+    ts='2026-11-27 20:55:00';created='2026-11-27 20:47:27';expiry='2026-11-30 20:47:27'
+    old=dict(request_key=OLD,requester='A',responder='B',status='cancelled',pending_slot=None,version=1,created_at='2026-11-27 20:20:15',responded_at='2026-11-27 20:20:32',expires_at='2026-11-30 20:20:15')
+    new=dict(request_key=NEW,requester='A',responder='B',status='pending',pending_slot=1,version=0,created_at=created,responded_at=None,expires_at=expiry)
+    ev=[dict(request_key=OLD,actor='A',event_type='unlink_requested',timestamp=old['created_at']),dict(request_key=OLD,actor='A',event_type='unlink_cancelled',timestamp=old['responded_at']),dict(request_key=NEW,actor='A',event_type='unlink_requested',timestamp=created)]
+    op=[dict(request_key=OLD,actor='A',operation='create_request',result_status='pending',timestamp=old['created_at']),dict(request_key=OLD,actor='A',operation='cancel',result_status='cancelled',timestamp=old['responded_at']),dict(request_key=NEW,actor='A',operation='create_request',result_status='pending',timestamp=created)]
+    previous={'UNLINK_DIAGNOSTIC':dict(requests=[old,new],lifecycle_events=ev,idempotency_operations=op)}
+    pre=dict(zip(TABLES,(2,4,4)));pre.update(users=6,couples=4,current_couple_memberships=6,decisions=4,auth_sessions=16)
+    fps={k:sha(k.encode()) for k in pre if k!='auth_sessions'};newfps={k:(sha(('new'+k).encode()) if k in {*TABLES,'users','couples','current_couple_memberships'} else h) for k,h in fps.items()}
+    cases=[{'case_key':'a'*64},{'case_key':'b'*64}];sessions={'a':{'owner_slot':0}};sc=[{'active':1},{'active':1}]
+    oldg={t:[sha((t+str(i)).encode()) for i in range(n)] for t,n in zip(TABLES,(1,3,3))};olds={t:oldg[t][:n] for t,n in zip(TABLES,(1,2,2))}
+    glob={t:sorted(oldg[t]+[sha((t+'new'+str(i)).encode()) for i in range(n)]) for t,n in zip(TABLES,(1,2,2))};scope={t:sorted(olds[t]+[sha((t+'new'+str(i)).encode()) for i in range(n)]) for t,n in zip(TABLES,(1,2,2))}
+    g=dict(counts=pre,fingerprints=fps,case_keys=[z['case_key'] for z in cases],session_projection_sha256=sha(json.dumps(sessions,sort_keys=True).encode()))
+    b=dict(session_counts=sc,accepted_cases_sha256=digest(cases),global_row_sha256=oldg,scoped_row_sha256=olds)
+    counts=pre.copy();counts['current_couple_memberships']-=2
+    for t in TABLES[1:]:counts[t]+=1
+    d=dict(couple=dict(status='unlinked',unlink_method='mutual',unlinked_at=ts,same_partners=True),bound_flags=[0,0],member_counts=[0,0],live_relation_counts=[0,0],couple_member_count=0,requests=[old,{**new,'status':'accepted','pending_slot':None,'version':1,'responded_at':ts}],lifecycle_events=ev+[dict(request_key=None,actor='B',event_type='unlink_accepted',timestamp=ts)],idempotency_operations=op+[dict(request_key=NEW,actor='B',operation='respond',result_status='unlinked',timestamp=ts)])
+    v=dict(counts=counts,fingerprints=newfps,session_counts=sc,sessions=sessions,accepted_cases=cases,e5c=dict(diagnostic=d,global_rows=glob,scoped_rows=scope,fingerprints={t:newfps[t] for t in TABLES},old_rows=olds,pre_accept_fingerprints={t:fps[t] for t in TABLES[1:]},new_terminal_row_counts={t:1 for t in TABLES[1:]}))
+    actual=verify(v,b,g,previous);require(all(actual.values()),'SYNTHETIC_POSITIVE:'+','.join(k for k,x in actual.items() if not x))
+    mutations=[lambda z:z['e5c']['diagnostic']['couple'].update(status='active'),lambda z:z['e5c']['diagnostic'].update(member_counts=[0,1]),lambda z:z['e5c']['diagnostic']['requests'][1].update(status='pending'),lambda z:z['e5c']['diagnostic']['requests'][0].update(version=9),lambda z:z['fingerprints'].update(decisions='f'*64),lambda z:z['sessions']['a'].update(owner_slot=1),lambda z:z['e5c']['pre_accept_fingerprints'].update(couple_lifecycle_events='f'*64),lambda z:z['e5c']['diagnostic']['idempotency_operations'][-1].update(actor='A')]
+    mutations.extend([
+        lambda z:z['e5c']['diagnostic']['lifecycle_events'][-1].update(request_key=NEW),
+        lambda z:z['e5c']['diagnostic']['lifecycle_events'][-1].update(actor='A'),
+        lambda z:z['e5c']['diagnostic']['lifecycle_events'][-1].update(event_type='safety_exit'),
+        lambda z:z['e5c']['diagnostic']['lifecycle_events'][-1].update(timestamp=created),
+        lambda z:z['e5c']['diagnostic']['lifecycle_events'].append(copy.deepcopy(z['e5c']['diagnostic']['lifecycle_events'][-1])),
+        lambda z:z['e5c']['diagnostic']['lifecycle_events'][0].update(timestamp=created),
+        lambda z:z['e5c']['new_terminal_row_counts'].update(couple_lifecycle_events=0),
+        lambda z:z['e5c']['diagnostic']['idempotency_operations'][-1].update(operation='cancel'),
+        lambda z:z['e5c']['diagnostic']['idempotency_operations'][-1].update(result_status='accepted'),
+        lambda z:z['e5c']['diagnostic']['idempotency_operations'][-1].update(request_key=None),
+        lambda z:z['e5c']['diagnostic']['requests'][1].update(responded_at=created),
+    ])
+    for i,mutate in enumerate(mutations):
+        bad=copy.deepcopy(v);mutate(bad);require(not all(verify(bad,b,g,previous).values()),'SYNTHETIC_NEGATIVE_'+str(i))
+    fixture="""def _finalize_unlink():
+    _event(session, couple_id=ctx.couple_id, actor=actor, event_type='unlink_accepted' if method == 'mutual' else 'safety_exit', at=at)
+def respond_unlink_request():
+    _finalize_unlink(session,ctx=ctx,actor=actor,method='mutual',at=at)
+    result_status='unlinked' if action=='accept' else 'rejected'
+    _record_operation(session,couple_id=ctx.couple_id,actor=actor,operation='respond',result_status=result_status,request_id=request_id,now=at)
+"""
+    require(verify_contract_ast(ast.parse(fixture)),'SOURCE_CONTRACT_TEST')
+    try: verify_contract_ast(ast.parse(fixture.replace('at=at)\n','at=at,request_id=request_id)\n',1)))
+    except RuntimeError: pass
+    else: raise RuntimeError('SOURCE_CONTRACT_NEGATIVE_TEST')
+    return {'probe_compile':True,'transport':True,'positive_checks':len(actual),'negative_mutations':len(mutations),'source_contract_test':True}
+
+def main():
+    tests=selftest()
+    if len(sys.argv)>1 and sys.argv[1]=='--self-test':print(json.dumps(tests));return 0
+    root=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else ROOT.resolve();source=root/'Development'/'Patches'/SOURCE
+    b,g,r=evidence(root);code=prepare(source)
+    def recheck():
+        require(sha(source.read_bytes())==SOURCE_SHA and evidence(root)==(b,g,r),'PREDECESSOR_EVIDENCE_CHANGED')
+    m=types.ModuleType('btwn_e5c_db');m.__file__=str(source);sys.modules[m.__name__]=m;sys.argv=[str(source)];exec(code,m.__dict__)
+    m.E5C_PROBE=build_probe(m.PENDING_PROBE);m.E5C_BASE=b;m.E5C_PRE=g;m.E5C_REPORT=r;m.E5C_GATE_SHA=GATE_SHA;m.e5c_extract=extract;m.e5c_verify=verify;m.e5c_contract=contract_source;m.e5c_recheck=recheck
+    print('[#-----------------------------] 3% | Frozen E5B evidence and terminal read-only probe verified',flush=True)
+    return m.main()
+if __name__=='__main__':
+    try:rc=main()
+    except Exception as exc:
+        print('\n===== B5.2E5C-DB-R2 FINAL REPORT =====');print('STATUS: "FAIL"\nE5C_DB_CORE_GATE: "FAIL"\nB5_2E5C_GATE: "NOT_FINALIZED"');print('ERROR_TYPE:',type(exc).__name__);print('ERROR:',str(exc) if isinstance(exc,RuntimeError) else 'Preparation or execution failed; raw details suppressed');print('FORMAL_E5C_GATE_CREATED: "NO"\nRELEASE_GATE: "V1_NO_GO"\nEXIT_CODE: 1\n===== END FINAL REPORT =====',flush=True);rc=1
+    sys.exit(rc)
+
+
+================================================================================
+FILE: BTWN_B5_2E5D_PROFILE_DIFF.py
+SHA256: a4235af06323416293915e2c6d3c9335395efa0d30ad7647db68e736f0af1c0c
+BYTES: 5439
+
+FULL SOURCE:
+"""Offline profile provenance diagnostic. Does not modify source or app storage.
+Diff is local only; stdout contains no source text or credentials.
+"""
+import difflib, hashlib, json, os, re, subprocess, sys, uuid
+from datetime import datetime
+from pathlib import Path
+ROOT=Path(r'E:\Code\Unity Hub\Code\CoupleJudge')
+AUDIT='B5_2E5D_PAGE_CACHE_AUDIT_20261127_223710_50bb163b'
+AUDIT_HASH='54c5be964f9144271342e983140a21ddd8dce9ded5f952766429d659fa3a9970'
+STAGE=Path('Development/Stage/B5_2D1_20261127_173711_d3846b21/frontend/src')
+PROFILE=Path('pages/profile/index.tsx')
+PIN='59e9e22c7c3b14e46794fcd894c01ef59a36e180f84db39c88d26a614ebfdf87'
+MAIN_BLOB='5b87d319872961b0b86c3ee093df16cb71349db2'
+def sha(b):return hashlib.sha256(b).hexdigest()
+def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+def need(ok, code):
+    if not ok:raise RuntimeError(code)
+def normalized(b):return b.decode('utf-8-sig').replace('\r\n','\n').replace('\r','\n')
+def analyze(a,b):
+    a,b=normalized(a),normalized(b)
+    aa,bb=a.splitlines(keepends=True),b.splitlines(keepends=True)
+    groups=[]
+    for t,i,j,k,l in difflib.SequenceMatcher(None,aa,bb,autojunk=False).get_opcodes():
+        if t=='equal':continue
+        delta=''.join(aa[i:j]+bb[k:l]);groups.append({'change':t,'main_lines':[i+1,j] if j>i else [],'candidate_lines':[k+1,l] if l>k else [],'guard_related':bool(re.search(r'\b(?:guard|privacyPage|relationshipPrivacy)\b',delta)),'auth_related':bool(re.search(r'(?i)auth|login|token|session|openid',delta)),'network_related':bool(re.search(r'(?i)request|https?://|api_',delta)),'storage_related':bool(re.search(r'(?i)storage|cache|filesystem',delta))})
+    return {'normalized_text_equal':a==b,'trailing_whitespace_only':a!=b and [x.rstrip() for x in a.splitlines()]==[x.rstrip() for x in b.splitlines()],'change_groups':groups},''.join(difflib.unified_diff(aa,bb,fromfile='verified-main-profile',tofile='frozen-candidate-profile',n=3))
+def selftest():
+    need(analyze(b'a\r\n',b'a\n')[0]['normalized_text_equal'],'LF_TEST')
+    need(analyze(b'a\n',b'a  \n')[0]['trailing_whitespace_only'],'SPACE_TEST')
+    v,d=analyze(b'guard.run(x)\n',b'guard.run(y)\n');need(v['change_groups'][0]['guard_related'] and '-guard.run(x)' in d,'GUARD_TEST')
+    need(analyze(b'a\n',b'getStorageSync(x)\n')[0]['change_groups'][0]['storage_related'],'STORAGE_TEST')
+    need(blob(b'')=='e69de29bb2d1d6434b8b29ae775ad8c2e48c5391','BLOB_TEST')
+    return '5/5 PASS'
+def main():
+    t=selftest()
+    if '--self-test' in sys.argv:print('SELF_TEST: '+t);return 0
+    runs=ROOT/'Testing/Runs';audit=runs/AUDIT/'RESULTS.json';raw=audit.read_bytes();need(sha(raw)==AUDIT_HASH,'AUDIT_HASH_MISMATCH');r=json.loads(raw)
+    need(r.get('STATUS')=='PASS' and r.get('PAGE_INVENTORY',{}).get('profile',{}).get('sha256')==PIN and r['PAGE_INVENTORY']['profile']['main_blob_match']=='DIFFERENT_REVIEW','AUDIT_SCOPE_MISMATCH')
+    p=ROOT/STAGE/PROFILE;b=p.read_bytes();need(sha(b)==PIN,'CANDIDATE_PROFILE_CHANGED')
+    print('[######------------------------] 20% | Frozen audit and profile verified',flush=True)
+    # Local object only; suppress lazy fetch for partial clones and reject object replacements.
+    env={**os.environ,'GIT_NO_LAZY_FETCH':'1','GIT_TERMINAL_PROMPT':'0','GIT_NO_REPLACE_OBJECTS':'1'}
+    proc=subprocess.run(['git','--no-replace-objects','-C',str(ROOT),'cat-file','blob',MAIN_BLOB],capture_output=True,env=env,timeout=15)
+    need(proc.returncode==0,'REFERENCE_BLOB_NOT_AVAILABLE_LOCALLY');a=proc.stdout;need(blob(a)==MAIN_BLOB,'REFERENCE_BLOB_HASH_MISMATCH')
+    info,diff=analyze(a,b);need(p.read_bytes()==b and audit.read_bytes()==raw,'SOURCE_DRIFT')
+    out=runs/('B5_2E5D_PROFILE_DIFF_'+datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:8]);out.mkdir()
+    dpath=out/'PROFILE_DIFF_LOCAL_ONLY.txt';dpath.write_bytes(diff.encode('utf-8'));need(dpath.read_bytes()==diff.encode('utf-8'),'DIFF_READBACK')
+    # Non-substantive classifications are diagnostic, not formal approval.
+    category='NORMALIZED_TEXT_EQUAL' if info['normalized_text_equal'] else 'TRAILING_WHITESPACE_ONLY' if info['trailing_whitespace_only'] else 'SUBSTANTIVE_OR_FORMATTING_REVIEW_REQUIRED'
+    res={'STATUS':'PASS','SCOPE':'LOCAL_PROFILE_DIFF_CAPTURE_ONLY','SELF_TEST':t,'AUDIT_HASH':'PASS','CANDIDATE_PROFILE_SHA256':sha(b),'REFERENCE_GIT_BLOB':blob(a),'CLASSIFICATION':category,'DIFF_SUMMARY':info,'DIFF_SHA256':sha(diff.encode('utf-8')),'LOCAL_DIFF_FILE':str(dpath),'SEMANTIC_REVIEW':'NOT_PERFORMED','REAL_DEVICE_STORAGE':'NOT_TESTED','REAL_DEVICE_ASYNC_TIMING':'NOT_TESTED','E5D_5_FORMAL_GATE':'NOT_FINALIZED','DB_WRITES':'NO','NETWORK_REQUESTS':0,'APP_CODE_CHANGES':'NO','RELEASE_GATE':'V1_NO_GO','EVIDENCE_PATH':str(out),'EXIT_CODE':0}
+    (out/'RESULTS.json').write_text(json.dumps(res,ensure_ascii=False,indent=2),encoding='utf-8');print('[##############################] 100% | Local diff captured',flush=True);report(res);return 0
+def report(r):
+    print('===== B5.2E5D-PROFILE-DIFF FINAL REPORT =====')
+    for k,v in r.items():print(k+': '+json.dumps(v,ensure_ascii=True))
+    print('===== END FINAL REPORT =====')
+if __name__=='__main__':
+    try:sys.exit(main())
+    except Exception as e:
+        report({'STATUS':'FAIL','ERROR_TYPE':type(e).__name__,'ERROR':str(e) if isinstance(e,RuntimeError) else 'LOCAL_READ_OR_GIT_ERROR','DB_WRITES':'NO','APP_CODE_CHANGES':'NO','RELEASE_GATE':'V1_NO_GO','EXIT_CODE':1});sys.exit(1)
+

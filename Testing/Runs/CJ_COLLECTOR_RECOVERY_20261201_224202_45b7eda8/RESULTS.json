@@ -1,0 +1,274 @@
+{
+  "stage": "D3.4 CHECKPOINT RECOVERY R2",
+  "standard": "1.6",
+  "lessons_learned": "3.24",
+  "registry": "1.50",
+  "LL_PRECHECK": "PASS_SCOPED",
+  "LL_ERROR_RECORD": "UPDATED_PRIOR_FAILURE",
+  "LL_RETEST": "PASS_SCOPED",
+  "BASELINE_PRECHECK": "PASS_SCOPED_SYNTHETIC",
+  "BASELINE_UPDATE": "NO_CHANGE",
+  "main": "f4ae42c3fa0301bc20d1a926dd95c41743707bb9",
+  "checkpoint": "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386",
+  "parent_source_sha256": "eff1c346a3794c911f1f4d1937c392bcd185d1f638ee346584a880b4102a44b9",
+  "recovered": [
+    {
+      "file": "collector.py",
+      "sha256": "0c3384ae123bdc21852d1c4995a300b6482a3cf1b07dd3b53fb0687eb8a41539",
+      "result": "PASS"
+    },
+    {
+      "file": "offline_tests.py",
+      "sha256": "42ecc216fb6bc69a641fd176a4c6471c7c23ec874cf30741ffdf3233715d65aa",
+      "result": "PASS"
+    },
+    {
+      "file": "run_offline.py",
+      "sha256": "404e77b6de94bdf394659420797a38e839df360cafbca063e10a54d2227f24e1",
+      "result": "PASS"
+    },
+    {
+      "file": "SOURCE_SHA256.json",
+      "sha256": "ee2bad8e1019b54dbc1c485deeb7b90e10402645935269a76da5ffd67867cfe1",
+      "result": "PASS"
+    }
+  ],
+  "docker_commands": "NO",
+  "database_writes": "NO",
+  "f_drive_access": "NO",
+  "baseline_approved": "NO",
+  "historical_config_match": "NOT_TESTED",
+  "v1_release": "NO_GO",
+  "overall": "PASS_SCOPED",
+  "error": "NONE",
+  "run_id": "20261201_224202_45b7eda8",
+  "recovery_script": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_Collector_Recovery_R2_20261201_224202_48dc459f.py",
+  "recovery_script_sha256": "8e5bc47cf5e9f4282dda5e20e9d28129520ff86dffbce0ada3910205f9ad04bd",
+  "source_recovery": "4/4 PASS",
+  "dependency_hash": "PASS",
+  "offline_argv": [
+    "D:\\Python 3\\python.exe",
+    "-I",
+    "-B",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_Docker_Collector_v1.0\\run_offline.py",
+    "--reviewed-main",
+    "f4ae42c3fa0301bc20d1a926dd95c41743707bb9"
+  ],
+  "offline_exit_code": 0,
+  "offline_output": [
+    "========== FINAL REPORT ==========",
+    "stage: D3.4-PREP COLLECTOR OFFLINE",
+    "version: 1.0",
+    "overall: PASS_SCOPED_SYNTHETIC",
+    "error: NONE",
+    "live_capture: NOT_IMPLEMENTED",
+    "docker_commands: NO",
+    "database_writes: NO",
+    "f_drive_access: NO",
+    "baseline_approved: NO",
+    "historical_config_hash_match: NOT_TESTED",
+    "v1_release: NO_GO",
+    "run_id: 20261201_224208_80221a3f",
+    "python: 3.13.15",
+    "scope: WINDOWS_SYNTHETIC",
+    "source_sha256: {\"collector.py\": \"0c3384ae123bdc21852d1c4995a300b6482a3cf1b07dd3b53fb0687eb8a41539\", \"offline_tests.py\": \"42ecc216fb6bc69a641fd176a4c6471c7c23ec874cf30741ffdf3233715d65aa\", \"run_offline.py\": \"404e77b6de94bdf394659420797a38e839df360cafbca063e10a54d2227f24e1\", \"network_validator.py\": \"862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a\"}",
+    "LL_PRECHECK: PASS_SCOPED",
+    "BASELINE_PRECHECK: PASS_SYNTHETIC_ONLY",
+    "LL_ERROR_RECORD: NO_NEW_ERROR",
+    "BASELINE_UPDATE: NO_CHANGE",
+    "LL_RETEST: PASS_SCOPED_SYNTHETIC",
+    "reviewed_main: f4ae42c3fa0301bc20d1a926dd95c41743707bb9",
+    "registry_version: 1.50",
+    "lessons_version: 3.24",
+    "standard: 1.6",
+    "historical_report_hash: PASS",
+    "historical_report_shape: {\"TEST\": \"str\", \"STATUS\": \"str\", \"CONTAINERS\": \"list[14] keys=['configured_ports', 'id', 'image', 'listed_state', 'mount_types', 'mysql_tmpfs', 'name', 'network_count', 'runtime_ports', 'state']\", \"IMAGES\": \"list[3] keys=['available', 'id']\", \"FIELD_ERRORS\": \"list[0] keys=[]\", \"IMPLEMENTATION_AUTHORIZED\": \"bool\", \"PREVIOUS_REPORT_PIN\": \"str\", \"CONTAINER_IDENTITY\": \"str\", \"FIELDS_CHECKED\": \"int\", \"FIELD_ERROR_COUNT\": \"int\", \"LOCAL_IMAGE_COUNT\": \"int\", \"MYSQL_IMAGE_AVAILABLE\": \"bool\", \"HISTORICAL_API_IMAGE_FOUND\": \"bool\", \"HISTORICAL_PROXY_IMAGE_FOUND\": \"bool\", \"ORIGINAL_RESOURCE_INVENTORY\": \"str\", \"ELAPSED_SECONDS\": \"float\", \"DOCKER_CHANGES\": \"str\", \"DOCKER_EXEC\": \"str\", \"DATABASE_QUERIES\": \"str\", \"DB_WRITES\": \"str\", \"CREDENTIALS_PRINTED\": \"str\", \"IMAGES_PULLED\": \"int\", \"RELEASE_GATE\": \"str\"}",
+    "child_exit_code: 0",
+    "tests: 30",
+    "passed: 30",
+    "errors: 0",
+    "failures: 0",
+    "skipped: 0",
+    "inner_report_sha256: 74e428a5c4857fbbd1bbebcd81b541bcddf9f39eb64482b2a7ff495b8e8b5b6d",
+    "sources_unchanged: True",
+    "Report path: E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_DOCKER_COLLECTOR_PREP_20261201_224208_80221a3f\\FINAL_RESULTS.json",
+    "Report SHA256: ed70a6b75a8137f1b3d9bf86230daeb1d3814f80dd081c2d29895dc2f1318652",
+    "=================================="
+  ],
+  "git_commands": [
+    {
+      "argv": [
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "status",
+        "--porcelain",
+        "-uno"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f5bb4981c207f3ce0cf4ae7d7ec060edcf8b5aaf0feafd0d18546872eba57d23",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3ac3d9ee819d7eef73a54ff3d1217220909b313b117304bbf4812efd6bc5efc5",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "fetch",
+        "origin",
+        "main"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "From https://github.com/ccczzzh/CoupleJudge\n * branch              main       -> FETCH_HEAD\n   9e6b903d..f4ae42c3  main       -> origin/main\n"
+    },
+    {
+      "argv": [
+        "merge",
+        "--ff-only",
+        "--no-overwrite-ignore",
+        "f4ae42c3fa0301bc20d1a926dd95c41743707bb9"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ee801514e423813cf2d791df81bd5bc9d6d0959efbff3200b919de728f284a3a",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c6b4553a380a3f5cd21bc899cc4031c77c9ca824721355b79c7eeb1566d3bb39",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ls-remote",
+        "origin",
+        "refs/heads/checkpoint/2026-12-01-docker-collector-v1-source"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ff83192122c41cb16e3a348e486ae4a009f45e2656b53a5f939894171681f837",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "fetch",
+        "origin",
+        "checkpoint/2026-12-01-docker-collector-v1-source"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "From https://github.com/ccczzzh/CoupleJudge\n * branch              checkpoint/2026-12-01-docker-collector-v1-source -> FETCH_HEAD\n * [new branch]        checkpoint/2026-12-01-docker-collector-v1-source -> origin/checkpoint/2026-12-01-docker-collector-v1-source\n"
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "FETCH_HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6cda952e4632eccbdb2176e894c3e8f2b5ddb1bda84e119bedfc2d3da51aba12",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386:Testing/Scripts/CJ_Docker_Collector_v1.0/collector.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "425c7334034adf8bbe547a8a4e56dc3e0c524e00a44669ea943a66cfc3739d6a",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "252071fcf591cc8c577c9a3d5abf2ef017e2f7ff"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "0c3384ae123bdc21852d1c4995a300b6482a3cf1b07dd3b53fb0687eb8a41539",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386:Testing/Scripts/CJ_Docker_Collector_v1.0/offline_tests.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "905b48e74d7e4c5f07b8fc8846229fb7a71f9e431b19a6f7ae0b94739189402e",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "bc4907992c2e51bf4f1e889209bce7eafd66e200"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "42ecc216fb6bc69a641fd176a4c6471c7c23ec874cf30741ffdf3233715d65aa",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386:Testing/Scripts/CJ_Docker_Collector_v1.0/run_offline.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "39fb79b52219bf99b82fd34d9c89b00cfe78349a1008ee48bc02e20e7976a804",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "bf9592e6615eb54167ba1d55d95f28d68106ffcf"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "404e77b6de94bdf394659420797a38e839df360cafbca063e10a54d2227f24e1",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "2151289ccf6b18702c0b0e2f3f5db7d9c1d79386:Testing/Scripts/CJ_Docker_Collector_v1.0/SOURCE_SHA256.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f2b9a0622cc72a0c7f0768dd3cc118549ae919fbafdda2b647d5c4c92c32949c",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cat-file",
+        "blob",
+        "bfbcb6ac1c50685733814a5de7df6614520e049b"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ee2bad8e1019b54dbc1c485deeb7b90e10402645935269a76da5ffd67867cfe1",
+      "stderr": ""
+    }
+  ]
+}

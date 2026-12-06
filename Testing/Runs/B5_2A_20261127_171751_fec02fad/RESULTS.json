@@ -1,0 +1,122 @@
+{
+  "STATUS": "PASS",
+  "SELF_TEST": {
+    "EXACT": true,
+    "EOL": true,
+    "EDIT": true,
+    "BINARY": true
+  },
+  "MOCK_SELF_TEST": {
+    "MOCK_ACTOR": true,
+    "MOCK_UNAUTHORIZED": true,
+    "MOCK_UNBOUND": true,
+    "EXTERNAL_ORIGIN_REJECTED": true
+  },
+  "SOURCE_SCOPE": {
+    "frontend/src/services/auth-session.ts": {
+      "comparison": "EOL_ONLY",
+      "sha256": "fc8f7537e18bdfe28db84f5d7f9f1172d131529bd3cdef4ca3bd97284bfbbe13"
+    },
+    "frontend/src/services/relationship-privacy.ts": {
+      "comparison": "EOL_ONLY",
+      "sha256": "8261e1565406713f328f8dce7f24c83dfbfe1dff61cca0a49cf0a62223df166f"
+    },
+    "frontend/src/services/api-client.ts": {
+      "comparison": "EOL_ONLY",
+      "sha256": "c12c01f549a13f4f348cb7ce2ab7dbf91bb6d27be1186b545d8d71ccec8f04a9"
+    },
+    "frontend/src/services/wechat-login.ts": {
+      "comparison": "EOL_ONLY",
+      "sha256": "ebff2e9d66215c791c45d88aa13caaf57ff4d076eca2f28b74df67fe3437c9e9"
+    },
+    "frontend/src/services/couple-api.ts": {
+      "comparison": "EOL_ONLY",
+      "sha256": "6b8aa5f115c07186c11bd84c46a02062942b9fec36181d70244067dab8c351b7"
+    },
+    "frontend/src/services/decision-api.ts": {
+      "comparison": "EOL_ONLY",
+      "sha256": "d4b93b2616d1879fff5eafd6999a8aca12eb929609e57ba40182d9c58c7b0ec0"
+    },
+    "frontend/src/services/page-privacy.ts": {
+      "comparison": "EOL_ONLY",
+      "sha256": "9938fceb06ca1c737e208a392051f36ec1bd87c0ccbd97916d3e95284aa15601"
+    },
+    "frontend/src/services/foreground-privacy.ts": {
+      "comparison": "EOL_ONLY",
+      "sha256": "92c574512b784a3e7c2930c65a5b910e66330aa31afeef18e6da956c9b534743"
+    },
+    "frontend/src/pages/profile/index.tsx": {
+      "comparison": "EOL_ONLY",
+      "sha256": "1003c4950997304852a9aed16a5f18190ccc62e5718654c251028077dd5ea020"
+    },
+    "frontend/src/pages/decisions/index.tsx": {
+      "comparison": "EOL_ONLY",
+      "sha256": "7213c599537cc186df02b863db6d68ad01d55388e67f4887efbd8eb32cc9b775"
+    },
+    "backend/app/api/decisions.py": {
+      "comparison": "EOL_ONLY",
+      "sha256": "8a0c071f27aa5a7c3bc4282476192f73d21d5331e7495a2dd029f8ff7f7767f2"
+    },
+    "backend/app/dependencies.py": {
+      "comparison": "EOL_ONLY",
+      "sha256": "aab962e6dc26df84fe933b6fdb0ec58bccaf4a6289d6018d30d2b951592e5db1"
+    },
+    "backend/app/services/g01_couple_me_safe_send_candidate.py": {
+      "comparison": "EOL_ONLY",
+      "sha256": "430f06f3d3dc76eed5c158e29e5db7a2b2eac372acf22cbc11bda5b20d27ab29"
+    },
+    "backend/app/services/g01_business_write_safe_send_candidate.py": {
+      "comparison": "EOL_ONLY",
+      "sha256": "b6a5b7961c20cd60f47b1eea4b890bca6e58d9f87461b6f1e99dcb7a072bdc67"
+    },
+    "backend/app/services/g01_private_get_registry_candidate.py": {
+      "comparison": "EOL_ONLY",
+      "sha256": "ab2321ce53c25214f3864587e064615f95a130af9318dc50a44fbbd17fbd04da"
+    }
+  },
+  "MOCK_RESULT": {
+    "checks": {
+      "A_CREATOR": true,
+      "B_CREATOR": true,
+      "A_FLAGS": true,
+      "B_FLAGS": true,
+      "SAME_BEARER_SAME_FLAGS": true,
+      "LATE_OLD_ACCOUNT_REJECTED": true,
+      "UNBOUND_PRIVATE_LIST_BLOCKED": true,
+      "UNBOUND_NO_DECISION_GET": true,
+      "PAUSED_RECOGNIZED": true,
+      "PAUSED_PRIVATE_LIST_BLOCKED": true,
+      "UNAUTHORIZED_REJECTED": true,
+      "UNAUTHORIZED_SESSION_CLEARED": true
+    },
+    "observations": {
+      "storage_bearer_mismatch": "ACCEPTED_LOCAL_ID_B_BEARER_A",
+      "sequential_unbound_requests": [
+        "ME",
+        "PENDING",
+        "ME",
+        "PENDING"
+      ],
+      "parallel_unbound_requests": [
+        "ME",
+        "PENDING"
+      ]
+    },
+    "scope": "ACTUAL_FRONTEND_MODULES_MOCK_TRANSPORT_AND_MOCK_SERVER_NOT_REAL_WECHAT_OR_DB"
+  },
+  "B5_2A_GATE": "PASS",
+  "ORIGINAL_INCIDENT_ROOT_CAUSE": "UNPROVEN",
+  "BUG001": "OPEN",
+  "OBS001": "OPEN",
+  "NEXT": "B5.2B targeted review",
+  "BUSINESS_SOURCE_MODIFIED": "NO",
+  "REAL_NETWORK_REQUESTS_BY_HARNESS": "NO",
+  "REAL_WECHAT_LOGIN": "NO",
+  "DATABASE_ACCESSED": "NO",
+  "CONTAINERS_MODIFIED": "NO",
+  "GIT_STAGE_COMMIT_PUSH": "NO",
+  "RELEASE_GATE": "V1_NO_GO",
+  "ELAPSED_SECONDS": 1.5,
+  "EVIDENCE_PATH": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\B5_2A_20261127_171751_fec02fad",
+  "EXIT_CODE": 0
+}

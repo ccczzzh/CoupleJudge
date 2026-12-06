@@ -1,0 +1,20 @@
+{
+  "btwn-b6d-auth-a95760f3badd": {
+    "exists": true,
+    "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+    "state": "exited"
+  },
+  "btwn-b6d-api-a95760f3badd": {
+    "exists": true,
+    "image": "sha256:902451100580c2614a487eaeac218ef0f84fec4f03b6f8dfef5ef325c0825dc0",
+    "state": "exited"
+  },
+  "btwn-b6d-proxy-a95760f3badd": {
+    "exists": true,
+    "image": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+    "state": "exited"
+  },
+  "btwn-b6d-db-a95760f3badd": {
+    "exists": false
+  }
+}

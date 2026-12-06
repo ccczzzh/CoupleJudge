@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "build_fingerprint": "0868263fdb577cd8151009676ce85cf0cddad10817d9c8b4e98c017fac55a609",
+  "fixed_proxy_port": 7140,
+  "https_health": true,
+  "business_mounts": [
+    "/api/v1/auth/wechat/login",
+    "/api/v1/auth/logout",
+    "/api/v1/couples",
+    "/api/v1/decisions"
+  ],
+  "http_contracts": 30,
+  "public_funnel": false,
+  "tailnet_access_review": "USER_CONFIRMED_PRIVATE_TEST",
+  "real_wechat_login_verified": false,
+  "simulator_verified": false,
+  "real_devices_verified": false,
+  "release_ready": false
+}

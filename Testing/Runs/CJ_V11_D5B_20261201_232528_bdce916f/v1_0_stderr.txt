@@ -1,0 +1,35 @@
+test_01_valid (__main__.Tests.test_01_valid) ... ok
+test_02_timeout (__main__.Tests.test_02_timeout) ... ok
+test_03_exit (__main__.Tests.test_03_exit) ... ok
+test_04_stderr (__main__.Tests.test_04_stderr) ... ok
+test_05_argv (__main__.Tests.test_05_argv) ... ok
+test_06_truncated (__main__.Tests.test_06_truncated) ... ok
+test_07_extra (__main__.Tests.test_07_extra) ... ok
+test_08_missing_reference (__main__.Tests.test_08_missing_reference) ... ok
+test_09_container_identity (__main__.Tests.test_09_container_identity) ... ok
+test_10_image_identity (__main__.Tests.test_10_image_identity) ... ok
+test_11_volume (__main__.Tests.test_11_volume) ... ok
+test_12_network (__main__.Tests.test_12_network) ... ok
+test_13_named (__main__.Tests.test_13_named) ... ok
+test_14_member (__main__.Tests.test_14_member) ... ok
+test_15_running (__main__.Tests.test_15_running) ... ok
+test_16_timestamp (__main__.Tests.test_16_timestamp) ... ok
+test_17_mount (__main__.Tests.test_17_mount) ... ok
+test_18_mount_array (__main__.Tests.test_18_mount_array) ... ok
+test_19_other_consumer (__main__.Tests.test_19_other_consumer) ... ok
+test_20_volume_metadata (__main__.Tests.test_20_volume_metadata) ... ok
+test_21_second_network_delta (__main__.Tests.test_21_second_network_delta) ... ok
+test_22_second_mount_delta (__main__.Tests.test_22_second_mount_delta) ... ok
+test_23_duplicate_json (__main__.Tests.test_23_duplicate_json) ... ok
+test_24_registry_type (__main__.Tests.test_24_registry_type) ... ok
+test_25_unapproved_bridge (__main__.Tests.test_25_unapproved_bridge) ... ok
+test_26_registered_state (__main__.Tests.test_26_registered_state) ... ok
+test_27_duplicate_id (__main__.Tests.test_27_duplicate_id) ... ok
+test_28_missing_state (__main__.Tests.test_28_missing_state) ... ok
+test_29_second_volume_delta (__main__.Tests.test_29_second_volume_delta) ... ok
+test_30_gate (__main__.Tests.test_30_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.028s
+
+OK

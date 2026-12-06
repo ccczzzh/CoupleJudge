@@ -1,0 +1,1185 @@
+diff --git a/backend/app/api/decision_constraints.py b/backend/app/api/decision_constraints.py
+--- a/backend/app/api/decision_constraints.py
++++ b/backend/app/api/decision_constraints.py
+@@ -4,6 +4,7 @@
+ from sqlalchemy.orm import Session
+ from app.services.couple_business_write import business_write_scope
+ from app.database import get_db
++from app.models import Decision
+ from app.dependencies import get_current_user_id
+ from app.schemas.decision_constraints import ConstraintInput, ConstraintResult, ConstraintsOverview
+ from app.services.decision_constraints import require_case, rows_for_case, submit_constraints
+@@ -11,9 +12,10 @@
+ router = APIRouter(prefix="/decisions", tags=["decision-constraints"])
+ 
+ 
+-def _result(row) -> ConstraintResult:
++def _result(row, edit_revision: int) -> ConstraintResult:
+     return ConstraintResult.model_validate({
+         "case_id": row.case_id, "submitted_by": row.submitted_by, "side": row.side,
++        "edit_revision": edit_revision,
+         "budget_max_minor": row.budget_max_minor, "available_minutes": row.available_minutes,
+         "required_features": row.required_features, "option_cost_minor": row.option_cost_minor,
+         "option_minutes": row.option_minutes, "offered_features": row.offered_features,
+@@ -26,7 +28,7 @@
+     try:
+         with business_write_scope(db, actor, case_id=case_id):
+             row = submit_constraints(db, case_id=case_id, actor=actor, payload=payload)
+-            response = _result(row)
++            response = _result(row, db.get(Decision, case_id).edit_revision)
+         return response
+     except LookupError as exc:
+         raise HTTPException(status_code=404, detail=str(exc)) from exc
+@@ -42,9 +44,9 @@
+         decision, _ = require_case(db, case_id=case_id, actor=actor)
+         rows = rows_for_case(db, case_id)
+         return ConstraintsOverview(
+-            case_id=case_id,
+-            partner_a=_result(rows["A"]) if "A" in rows else None,
+-            partner_b=_result(rows["B"]) if "B" in rows else None,
++            case_id=case_id, edit_revision=decision.edit_revision,
++            partner_a=_result(rows["A"], decision.edit_revision) if "A" in rows else None,
++            partner_b=_result(rows["B"], decision.edit_revision) if "B" in rows else None,
+             editable=(decision.invitation_status not in ("pending", "declined")
+                       and decision.status == "created" and not decision.outcome_submitted
+                       and decision.recommendation is None),
+diff --git a/backend/app/api/decisions.py b/backend/app/api/decisions.py
+--- a/backend/app/api/decisions.py
++++ b/backend/app/api/decisions.py
+@@ -1,4 +1,5 @@
+ """Authenticated decision endpoints. Partner A owns option A; B owns B."""
++from contextvars import ContextVar
+ from datetime import datetime, timezone
+ from uuid import UUID
+ 
+@@ -12,12 +13,17 @@
+ from app.dependencies import get_current_user_id
+ from app.models import Couple, Decision
+ from app.schemas.decisions import (
+-    DecisionCreate, DecisionResult, ProposalInput, ProposalResult,
++    DecisionCreate, DecisionCreateRecovery, DecisionCreateReceipt,
++    DecisionResult, ProposalInput, ProposalResult,
+ )
+ from app.services.decision_proposals import submit_partner_proposal
+ 
+ router = APIRouter(prefix="/decisions", tags=["decisions"])
+ 
++# Set only by the authenticated create-decision response boundary.
++# None preserves direct/internal caller compatibility, not a public HTTP bypass.
++create_request_case_id: ContextVar[UUID | None] = ContextVar("create_request_case_id", default=None)
++
+ 
+ def _get_authorised_decision(db: Session, case_id: UUID, actor: UUID) -> Decision:
+     decision = db.get(Decision, case_id)
+@@ -33,6 +39,7 @@
+ def _result(decision: Decision) -> DecisionResult:
+     return DecisionResult(
+         case_id=decision.case_id, couple_id=decision.couple_id,
++        edit_revision=decision.edit_revision,
+         created_by=decision.created_by, title=decision.title,
+         description=decision.description, status=decision.status,
+         invitation_status=decision.invitation_status,
+@@ -55,7 +62,15 @@
+         title = payload.title.strip()
+         if not title:
+             raise HTTPException(status_code=422, detail="标题不能为空")
++        request_id = create_request_case_id.get()
++        if request_id is not None and db.scalar(
++            select(Decision.case_id).where(Decision.case_id == request_id)
++        ) is not None:
++            # Never replay the previous private DTO or disclose its contents.
++            # A retained primary key prevents a second write even if the payload changed.
++            raise HTTPException(status_code=409, detail="操作已提交或编号冲突")
+         decision = Decision(
++            **({"case_id": request_id} if request_id is not None else {}),
+             couple_id=couple.couple_id, created_by=actor, title=title,
+             description=payload.description, decision_type=payload.decision_type,
+             status="created", invitation_status="pending",
+@@ -69,6 +84,29 @@
+     return result
+ 
+ 
++def recover_created_decision(
++    payload: DecisionCreateRecovery,
++    actor: UUID,
++    db: Session,
++) -> DecisionCreateReceipt:
++    """Read-only confirmation, not a retry of the create mutation."""
++    request_id = create_request_case_id.get()
++    if request_id is None:
++        raise HTTPException(status_code=400, detail="Unavailable")
++    # Reuse the current relationship lock and the boundary's credential capture.
++    # A missing or foreign row never falls through to create_decision().
++    with business_write_scope(db, actor, couple_id=payload.couple_id):
++        case_id = db.scalar(select(Decision.case_id).where(
++            Decision.case_id == request_id,
++            Decision.created_by == actor,
++            Decision.couple_id == payload.couple_id,
++        ))
++        if case_id is None:
++            raise HTTPException(status_code=404, detail="Unavailable")
++        receipt = DecisionCreateReceipt(case_id=case_id)
++    return receipt
++
++
+ # The list endpoint returns submission flags, never private proposal text.
+ class DecisionListItem(BaseModel):
+     case_id: UUID
+@@ -173,6 +211,7 @@
+             side = submit_partner_proposal(
+                 db, case_id=case_id, actor_user_id=actor,
+                 option=payload.option, reason=payload.reason,
++                expected_edit_revision=payload.expected_edit_revision,
+             )
+             result = _result(db.get(Decision, case_id))
+         return ProposalResult(side=side, decision=result)
+diff --git a/backend/app/models/decision.py b/backend/app/models/decision.py
+--- a/backend/app/models/decision.py
++++ b/backend/app/models/decision.py
+@@ -85,6 +85,9 @@
+     invitation_status: Mapped[str | None] = mapped_column(String(20), nullable=True)
+     invitation_responded_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+ 
++    # Shared monotonic precondition for proposal and constraint edits.
++    edit_revision: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
++
+     # Starts at version 1; only a disputed outcome may be revised.
+     outcome_revision: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
+ 
+diff --git a/backend/app/schemas/decision_constraints.py b/backend/app/schemas/decision_constraints.py
+--- a/backend/app/schemas/decision_constraints.py
++++ b/backend/app/schemas/decision_constraints.py
+@@ -13,7 +13,7 @@
+ Currency = Literal["CNY", "GBP", "USD", "EUR"]
+ 
+ 
+-class ConstraintInput(BaseModel):
++class ConstraintValues(BaseModel):
+     model_config = ConfigDict(extra="forbid")
+     budget_max_minor: int | None = Field(default=None, ge=0, le=1_000_000_000)
+     available_minutes: int | None = Field(default=None, ge=1, le=10_080)
+@@ -36,7 +36,12 @@
+         return self
+ 
+ 
+-class ConstraintResult(ConstraintInput):
++class ConstraintInput(ConstraintValues):
++    expected_edit_revision: int = Field(ge=1, le=2147483646, strict=True)
++
++
++class ConstraintResult(ConstraintValues):
++    edit_revision: int = Field(ge=1, le=2147483647, strict=True)
+     case_id: UUID
+     side: Literal["A", "B"]
+     submitted_by: UUID
+@@ -44,6 +49,7 @@
+ 
+ class ConstraintsOverview(BaseModel):
+     case_id: UUID
++    edit_revision: int = Field(ge=1, le=2147483647, strict=True)
+     partner_a: ConstraintResult | None
+     partner_b: ConstraintResult | None
+     editable: bool
+diff --git a/backend/app/schemas/decisions.py b/backend/app/schemas/decisions.py
+--- a/backend/app/schemas/decisions.py
++++ b/backend/app/schemas/decisions.py
+@@ -10,6 +10,15 @@
+     decision_type: str | None = Field(default=None, max_length=50)
+ 
+ 
++class DecisionCreateRecovery(BaseModel):
++    model_config = ConfigDict(extra="forbid")
++    couple_id: UUID
++
++
++class DecisionCreateReceipt(BaseModel):
++    case_id: UUID
++
++
+ class InvitationRespond(BaseModel):
+     model_config = ConfigDict(extra="forbid")
+     action: str = Field(pattern="^(accept|decline)$")
+@@ -26,12 +35,14 @@
+ 
+ class ProposalInput(BaseModel):
+     model_config = ConfigDict(extra="forbid")
++    expected_edit_revision: int = Field(ge=1, le=2147483646, strict=True)
+     option: str = Field(min_length=1, max_length=2000)
+     reason: str | None = Field(default=None, max_length=4000)
+ 
+ 
+ class DecisionResult(BaseModel):
+     case_id: UUID
++    edit_revision: int = Field(ge=1, le=2147483647, strict=True)
+     couple_id: UUID
+     created_by: UUID
+     title: str
+diff --git a/backend/app/schemas/outcome_reviews.py b/backend/app/schemas/outcome_reviews.py
+--- a/backend/app/schemas/outcome_reviews.py
++++ b/backend/app/schemas/outcome_reviews.py
+@@ -8,13 +8,13 @@
+ 
+ class ConfirmationInput(BaseModel):
+     model_config = ConfigDict(extra="forbid")
+-    expected_revision: int | None = Field(default=None, ge=1, strict=True)
++    expected_revision: int = Field(ge=1, strict=True)
+     confirmation: Literal["confirmed", "disputed"]
+ 
+ 
+ class FeedbackInput(BaseModel):
+     model_config = ConfigDict(extra="forbid")
+-    expected_revision: int | None = Field(default=None, ge=1, strict=True)
++    expected_revision: int = Field(ge=1, strict=True)
+     satisfaction_score: int = Field(ge=1, le=5)
+     would_repeat: Literal["yes", "no", "maybe"] | None = None
+     resolved: bool | None = None
+diff --git a/backend/app/services/couple_business_write.py b/backend/app/services/couple_business_write.py
+--- a/backend/app/services/couple_business_write.py
++++ b/backend/app/services/couple_business_write.py
+@@ -3,6 +3,7 @@
+ from contextvars import ContextVar
+ 
+ response_capture = ContextVar("g01_write_response_capture", default=None)
++write_abort_check = ContextVar("g01_write_abort_check", default=None)
+ from uuid import UUID
+ 
+ from fastapi import HTTPException
+@@ -80,6 +81,8 @@
+                 capture = response_capture.get()
+                 if capture is not None: capture(db, actor, current)
+                 yield current
++                check = write_abort_check.get()
++                if check is not None: check()
+         elif dialect == "sqlite":
+             with db.begin():
+                 lock_g01_sqlite_transaction(db)
+@@ -87,6 +90,8 @@
+                 capture = response_capture.get()
+                 if capture is not None: capture(db, actor, current)
+                 yield current
++                check = write_abort_check.get()
++                if check is not None: check()
+         else:
+             raise RuntimeError("STOP: unsupported business write dialect")
+     except G01RelationshipUnavailable as exc:
+diff --git a/backend/app/services/decision_constraints.py b/backend/app/services/decision_constraints.py
+--- a/backend/app/services/decision_constraints.py
++++ b/backend/app/services/decision_constraints.py
+@@ -7,6 +7,7 @@
+ from sqlalchemy.orm import Session
+ from app.models import Couple, Decision, DecisionConstraint
+ from app.schemas.decision_constraints import ConstraintInput
++from app.services.decision_proposals import claim_edit_revision
+ 
+ 
+ def require_case(db: Session, *, case_id: UUID, actor: UUID) -> tuple[Decision, str]:
+@@ -38,6 +39,7 @@
+     if not my_option or not my_option.strip() or not my_reason or not my_reason.strip():
+         raise ValueError("请先填写自己完整的方案与理由")
+ 
++    claim_edit_revision(db, decision, payload.expected_edit_revision)
+     row = rows_for_case(db, case_id).get(side)
+     if row is None:
+         row = DecisionConstraint(case_id=case_id, side=side, submitted_by=actor)
+@@ -45,7 +47,7 @@
+     else:
+         if row.submitted_by != actor:
+             raise PermissionError("不可修改他人的条件")
+-    for key, value in payload.model_dump().items():
++    for key, value in payload.model_dump(exclude={"expected_edit_revision"}).items():
+         setattr(row, key, value)
+     db.flush()
+     return row
+diff --git a/backend/app/services/decision_proposals.py b/backend/app/services/decision_proposals.py
+--- a/backend/app/services/decision_proposals.py
++++ b/backend/app/services/decision_proposals.py
+@@ -10,14 +10,33 @@
+ """
+ 
+ from uuid import UUID
++from sqlalchemy import update
+ from sqlalchemy.orm import Session
+ 
+ from app.models.couple import Couple
+ from app.models.decision import Decision
+ 
+ 
++def claim_edit_revision(session: Session, decision: Decision, expected: int) -> None:
++    """Claim the loaded edit version in the existing relationship transaction."""
++    if type(expected) is not int or not 1 <= expected <= 2147483646:
++        raise ValueError("编辑版本无效，请刷新后重试")
++    claim = session.execute(
++        update(Decision).where(
++            Decision.case_id == decision.case_id,
++            Decision.edit_revision == expected,
++            Decision.status == "created",
++        ).values(edit_revision=Decision.edit_revision + 1)
++        .execution_options(synchronize_session=False)
++    )
++    if claim.rowcount != 1:
++        raise ValueError("编辑版本已变化，请刷新后重试")
++    session.refresh(decision)
++
++
+ def submit_partner_proposal(
+-    session: Session, *, case_id: UUID, actor_user_id: UUID, option: str, reason: str | None = None
++    session: Session, *, case_id: UUID, actor_user_id: UUID, option: str,
++    expected_edit_revision: int, reason: str | None = None
+ ) -> str:
+     """Write only the proposal assigned to the authenticated partner.
+ 
+@@ -57,6 +76,7 @@
+     if decision.status != "created":
+         raise ValueError("只有尚未进入推荐阶段的决策可以修改方案")
+ 
++    claim_edit_revision(session, decision, expected_edit_revision)
+     if side == "A":
+         decision.option_a = option.strip()
+         decision.reason_a = reason.strip() if reason is not None else None
+diff --git a/backend/app/services/g01_business_write_safe_send_candidate.py b/backend/app/services/g01_business_write_safe_send_candidate.py
+--- a/backend/app/services/g01_business_write_safe_send_candidate.py
++++ b/backend/app/services/g01_business_write_safe_send_candidate.py
+@@ -3,7 +3,7 @@
+ import json
+ import re
+ import time
+-from uuid import UUID
++from uuid import UUID, uuid5
+ from anyio import to_thread, from_thread
+ from fastapi import HTTPException
+ from fastapi.responses import JSONResponse
+@@ -12,13 +12,14 @@
+ from sqlalchemy.orm import Session
+ from app.models import AuthSession
+ from app.api import decisions, decision_constraints, decision_invitations, outcomes, outcome_reviews, outcome_revisions, recommendations
+-from app.services.couple_business_write import response_capture
++from app.services.couple_business_write import response_capture, write_abort_check
+ from app.services.couple_access import G01MembershipConflict, G01RelationshipUnavailable
+ from app.services.g01_mysql_read_scope_v1 import mysql_current_read_scope
+-from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send
++from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send, run_observed_worker
+ 
+ # Exact allowlist; keep all other writes closed until separately protected.
+ CREATE = (decisions.create_decision, decisions.DecisionCreate, 201)
++RECOVER_CREATE = (decisions.recover_created_decision, decisions.DecisionCreateRecovery, 200)
+ ROUTES = {
+  ('PATCH','proposal'):(decisions.submit_proposal,decisions.ProposalInput,200),
+  ('PATCH','constraints'):(decision_constraints.update_own_constraints,decision_constraints.ConstraintInput,200),
+@@ -29,6 +30,26 @@
+  ('POST','outcome/revision'):(outcome_revisions.revise_outcome,outcome_revisions.RevisionInput,200),
+  ('POST','recommendation'):(recommendations.create_recommendation,None,201),
+ }
++# Stable, operation-specific namespace. This ID is not an authentication secret.
++_CREATE_REQUEST_NAMESPACE = UUID('4b9dfb79-1d7b-456b-8c4d-837ad58c7fa3')
++
++def create_request_key(scope):
++    values = [v for k,v in scope.get('headers', []) if k.lower() == b'idempotency-key']
++    if len(values) != 1 or re.fullmatch(rb'[A-Za-z0-9_-]{16,128}', values[0]) is None:
++        raise ValueError('Exactly one valid request key required')
++    return values[0].decode('ascii')
++
++def recovery_mode(scope):
++    values = [v for k,v in scope.get('headers', []) if k.lower() == b'idempotency-recovery']
++    if not values:return False
++    if values != [b'1']:raise ValueError('Invalid recovery mode')
++    return True
++
++def stable_create_case_id(actor, key):
++    if not isinstance(actor, UUID) or not isinstance(key, str) or re.fullmatch(r'[A-Za-z0-9_-]{16,128}', key) is None:
++        raise ValueError('Invalid authenticated request identity')
++    return uuid5(_CREATE_REQUEST_NAMESPACE, f'{actor.hex}:{key}')
++
+ ID=r'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
+ def write_route(scope):
+     p=scope.get('path'); m=scope.get('method')
+@@ -59,11 +80,13 @@
+ class BusinessWriteSafeSend:
+     def __init__(self,factory,window=8):self.factory=factory;self.window=window
+     def _deliver(self,actor,digest,cid,result,status,send,abort):
++        if abort.is_set():return None
+         started=False
+         try:
+             with self.factory() as db:
+                 with mysql_current_read_scope(db,actor,requested_couple_id=cid) as current:
+                     credential=db.scalar(select(AuthSession.session_id).where(AuthSession.user_id==actor,AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()).with_for_update(read=True))
++                    if abort.is_set():return None
+                     if credential is None:return 401
+                     response=JSONResponse(result.model_dump(mode='json'),status_code=status,headers=relation_headers(current))
+                     body=response.body;half=len(body)//2;deadline=time.monotonic()+self.window
+@@ -78,31 +101,48 @@
+         except HTTPException as exc:
+             if started:raise
+             return 404
+-    def _forward(self,digest,route,payload,send,abort):
++    def _forward(self,digest,route,payload,send,abort,create_key=None):
++        if abort.is_set():return None
+         with self.factory() as lookup:
+             if not isinstance(lookup,Session) or lookup.get_bind().dialect.name!='mysql':return 503
+             actor=lookup.scalar(select(AuthSession.user_id).where(AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()))
++        if abort.is_set():return None
+         if not isinstance(actor,UUID):return 401
+-        if abort.is_set():raise asyncio.CancelledError()
+         captured=[]
++        def check_abort():
++            if abort.is_set():raise HTTPException(503,'Unavailable')
+         def capture(db,actual_actor,current):
+             if actual_actor!=actor or captured:raise RuntimeError('unexpected write scope')
+             credential=db.scalar(select(AuthSession.session_id).where(AuthSession.user_id==actor,AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()).with_for_update(read=True))
+             if credential is None:raise HTTPException(401,'Unavailable')
+-            if abort.is_set():raise RuntimeError('request cancelled before write')
++            check_abort()
+             captured.append(current.couple_id)
++        # Bind the client uniqueness key to the server-authenticated actor.
++        # The restricted CREATE entry never accepts an unkeyed write.
++        create_token = None
++        if route[0] is CREATE or route[0] is RECOVER_CREATE:
++            if create_key is None:return 400
++            create_token = decisions.create_request_case_id.set(stable_create_case_id(actor,create_key))
+         token=response_capture.set(capture)
++        abort_token=write_abort_check.set(check_abort)
+         try:
+             (fn,model,status),case=route
+             with self.factory() as db:
++                check_abort()
+                 args=dict(actor=actor,db=db,payload=payload)
+                 if case is not None:args['case_id']=case
+                 result=fn(**args)
+             if len(captured)!=1:raise RuntimeError('write scope missing')
+         except HTTPException as exc:return exc.status_code if exc.status_code in (400,401,403,404,409,422) else 503
+-        finally:response_capture.reset(token)
++        finally:
++            write_abort_check.reset(abort_token)
++            response_capture.reset(token)
++            if create_token is not None:decisions.create_request_case_id.reset(create_token)
+         # Commit already completed. Never send the old DTO unless the exact
+         # relationship and credential are authorized again in a fresh read scope.
++        # A completed commit cannot be undone by a transport disconnect.
++        # Do not retry it here; durable request recovery is a separate gate.
++        if abort.is_set():return None
+         return self._deliver(actor,digest,captured[0],result,status,send,abort)
+     async def __call__(self,scope,receive,send):
+         async def deny(status):
+@@ -112,6 +152,14 @@
+         digest=digest_bearer(scope)
+         if digest is None:return await deny(401)
+         if scope.get('query_string',b''):return await deny(422)
++        create_key = None
++        try:recover=recovery_mode(scope)
++        except ValueError:return await deny(400)
++        if route[0] is CREATE:
++            try:create_key=create_request_key(scope)
++            except ValueError:return await deny(400)
++            if recover:route=(RECOVER_CREATE,None)
++        elif recover:return await deny(400)
+         raw=bytearray();types=[v for k,v in scope.get('headers',[]) if k.lower()==b'content-type']
+         if len(types)>1:return await deny(415)
+         while True:
+@@ -125,17 +173,6 @@
+         try:payload=parse_payload(bytes(raw),route[0][1])
+         except (ValueError,UnicodeError,RecursionError,ValidationError):return await deny(422)
+         abort=asyncio.Event()
+-        async def worker():return await to_thread.run_sync(self._forward,digest,route,payload,send,abort,abandon_on_cancel=False)
+-        task=asyncio.create_task(worker())
+-        try:denial=await asyncio.shield(task)
+-        except asyncio.CancelledError:
+-            abort.set()
+-            while not task.done():
+-                try:await asyncio.shield(task)
+-                except asyncio.CancelledError:continue
+-                except BaseException:break
+-            if task.done():
+-                try:task.result()
+-                except BaseException:pass
+-            raise
+-        if denial is not None:await deny(denial)
++        async def worker():return await to_thread.run_sync(self._forward,digest,route,payload,send,abort,create_key,abandon_on_cancel=False)
++        # Request body is fully consumed before the sole receive watcher starts.
++        await run_observed_worker(worker, receive, abort, deny)
+diff --git a/backend/app/services/g01_couple_me_safe_send_candidate.py b/backend/app/services/g01_couple_me_safe_send_candidate.py
+--- a/backend/app/services/g01_couple_me_safe_send_candidate.py
++++ b/backend/app/services/g01_couple_me_safe_send_candidate.py
+@@ -45,7 +45,13 @@
+ async def _managed_send_inner(send, message, abort, seconds):
+     if abort.is_set():
+         raise asyncio.CancelledError()
+-    task = asyncio.create_task(send(message))
++    async def send_if_live():
++        # The abort event can be set after task creation but before dispatch.
++        if abort.is_set():
++            raise asyncio.CancelledError()
++        return await send(message)
++
++    task = asyncio.create_task(send_if_live())
+     watcher = asyncio.create_task(abort.wait())
+     try:
+         with fail_after(seconds):
+@@ -63,6 +69,62 @@
+             await asyncio.gather(task, watcher, return_exceptions=True)
+ 
+ 
++async def _watch_disconnect(receive, abort):
++    """Observe ASGI disconnects; a request task is not always cancelled by ASGI."""
++    try:
++        while not abort.is_set():
++            message = await receive()
++            if message.get('type') == 'http.disconnect':
++                abort.set()
++                return
++            if message.get('type') != 'http.request':
++                raise RuntimeError('Unexpected ASGI receive event')
++            # GET does not use the request body. Yield even on buffered frames.
++            await asyncio.sleep(0)
++    except asyncio.CancelledError:
++        raise
++    except Exception:
++        abort.set()
++        raise
++
++
++async def run_observed_worker(worker, receive, abort, deny):
++    """Own the receive watcher and worker until all protected work has exited."""
++    receive_task = asyncio.create_task(_watch_disconnect(receive, abort))
++    task = asyncio.create_task(worker())
++    try:
++        try:
++            denial = await asyncio.shield(task)
++        except asyncio.CancelledError:
++            if (abort.is_set() and task.cancelled()
++                    and not asyncio.current_task().cancelling()):
++                # An observed disconnect cancelled the owned send, not this
++                # request task. The worker has exited its transaction.
++                denial = None
++            else:
++                abort.set()
++                # Request cancellation is not permission to abandon a DB worker.
++                while not task.done():
++                    try:
++                        await asyncio.shield(task)
++                    except asyncio.CancelledError:
++                        continue
++                    except BaseException:
++                        break
++                if task.done():
++                    try: task.result()
++                    except BaseException: pass
++                raise
++        if denial is not None and not abort.is_set():
++            await deny(denial)
++    finally:
++        receive_task.cancel()
++        with CancelScope(shield=True):
++            receive_result, = await asyncio.gather(receive_task, return_exceptions=True)
++    if isinstance(receive_result, Exception):
++        raise RuntimeError('ASGI receive failed') from None
++
++
+ from app.services.g01_relationship_headers_candidate import relation_headers
+ 
+ class CoupleMeSafeSendCandidate:
+@@ -73,6 +135,8 @@
+         self.window = float(send_window_seconds)
+ 
+     def _forward(self, digest, send, abort, route, query):
++        if abort.is_set():
++            return None
+         started = False
+         try:
+             with self.factory() as lookup:
+@@ -80,6 +144,8 @@
+                     return 503
+                 actor = lookup.scalar(select(AuthSession.user_id).where(
+                     AuthSession.token_hash == digest, AuthSession.revoked_at.is_(None), AuthSession.expires_at > now()))
++            if abort.is_set():
++                return None
+             if not isinstance(actor, UUID):
+                 return 401
+             with self.factory() as db:
+@@ -87,6 +153,8 @@
+                     credential = db.scalar(select(AuthSession.session_id).where(
+                         AuthSession.token_hash == digest, AuthSession.user_id == actor,
+                         AuthSession.revoked_at.is_(None), AuthSession.expires_at > now()).with_for_update(read=True))
++                    if abort.is_set():
++                        return None
+                     if credential is None:
+                         return 401
+                     # Construct and encode the approved DTO in the same transaction.
+@@ -133,22 +201,4 @@
+         abort = asyncio.Event()
+         async def worker():
+             return await to_thread.run_sync(self._forward, digest, send, abort, route, query, abandon_on_cancel=False)
+-        task = asyncio.create_task(worker())
+-        try:
+-            denial = await asyncio.shield(task)
+-        except asyncio.CancelledError:
+-            abort.set()
+-            # Request cancellation is not permission to abandon a DB worker.
+-            while not task.done():
+-                try:
+-                    await asyncio.shield(task)
+-                except asyncio.CancelledError:
+-                    continue
+-                except BaseException:
+-                    break
+-            if task.done():
+-                try: task.result()
+-                except BaseException: pass
+-            raise
+-        if denial is not None:
+-            await deny(denial)
++        await run_observed_worker(worker, receive, abort, deny)
+diff --git a/backend/app/services/outcome_reviews.py b/backend/app/services/outcome_reviews.py
+--- a/backend/app/services/outcome_reviews.py
++++ b/backend/app/services/outcome_reviews.py
+@@ -55,10 +55,7 @@
+ 
+ def submit_confirmation(db: Session, *, case_id: UUID, actor: UUID, payload: ConfirmationInput):
+     decision, _ = _require_active_outcome(db, case_id, actor)
+-    if (
+-        payload.expected_revision is not None
+-        and payload.expected_revision != decision.outcome_revision
+-    ):
++    if type(payload.expected_revision) is not int or payload.expected_revision != decision.outcome_revision:
+         raise ValueError("\u7ed3\u679c\u7248\u672c\u5df2\u53d8\u5316\uff0c\u8bf7\u5237\u65b0\u540e\u91cd\u8bd5")
+     expected_revision = decision.outcome_revision
+ 
+@@ -114,10 +111,7 @@
+ 
+ def submit_feedback(db: Session, *, case_id: UUID, actor: UUID, payload: FeedbackInput):
+     decision, _ = _require_active_outcome(db, case_id, actor)
+-    if (
+-        payload.expected_revision is not None
+-        and payload.expected_revision != decision.outcome_revision
+-    ):
++    if type(payload.expected_revision) is not int or payload.expected_revision != decision.outcome_revision:
+         raise ValueError("\u7ed3\u679c\u7248\u672c\u5df2\u53d8\u5316\uff0c\u8bf7\u5237\u65b0\u540e\u91cd\u8bd5")
+     expected_revision = decision.outcome_revision
+ 
+diff --git a/backend/migrations/versions/0010_b53_edit_revision.py b/backend/migrations/versions/0010_b53_edit_revision.py
+new file mode 100644
+--- /dev/null
++++ b/backend/migrations/versions/0010_b53_edit_revision.py
+@@ -0,0 +1,34 @@
++"""Candidate: add monotonic edit version to decisions; synthetic targets only."""
++from pathlib import Path
++from importlib.util import spec_from_file_location, module_from_spec
++from alembic import op
++import sqlalchemy as sa
++
++revision = "0010_b53_edit_revision"
++down_revision = "0009_g01_unlink_lifecycle"
++branch_labels = None
++depends_on = None
++
++
++def upgrade():
++    connection = op.get_bind()
++    if connection.dialect.name == "sqlite":
++        if ((connection.engine.url.database != ":memory:"
++                and connection.info.get("b4_cli_sqlite_file") != connection.engine.url.database)
++                or connection.info.get("b4_3b1_synthetic") is not True
++                or connection.exec_driver_sql("PRAGMA foreign_keys").scalar() != 1):
++            raise RuntimeError("STOP: synthetic SQLite target only")
++    elif connection.dialect.name == "mysql":
++        # Reuse the established synthetic-only MySQL target/version/settings guard.
++        source = Path(__file__).resolve().parents[1] / "g01_mysql_implementation.py"
++        spec = spec_from_file_location("g01_mysql_guard", source)
++        module = module_from_spec(spec)
++        spec.loader.exec_module(module)
++        module._require_synthetic(connection)
++    else:
++        raise RuntimeError("STOP: unsupported dialect")
++    op.add_column("decisions", sa.Column("edit_revision", sa.Integer(), nullable=False, server_default="1"))
++
++
++def downgrade():
++    raise RuntimeError("STOP: destructive downgrade of edit-version protection prohibited")
+diff --git a/frontend/src/pages/decisions/index.tsx b/frontend/src/pages/decisions/index.tsx
+--- a/frontend/src/pages/decisions/index.tsx
++++ b/frontend/src/pages/decisions/index.tsx
+@@ -5,6 +5,7 @@
+ 
+ import {
+   createDecisionInvite,
++  hasPendingDecisionCreate,
+   getDecisionDetail,
+   getMyDecisions,
+   getOutcomeReviewSummary,
+@@ -127,7 +128,9 @@
+ function Decisions({ guard }: PrivacyPageProps) {
+   const [topic, setTopic] = useState('')
+   const [submitting, setSubmitting] = useState(false)
+-  const [showCreateForm, setShowCreateForm] = useState(false)
++  const createLock = useRef(false)
++  const [createPending, setCreatePending] = useState(hasPendingDecisionCreate)
++  const [showCreateForm, setShowCreateForm] = useState(hasPendingDecisionCreate)
+   const [showDemo, setShowDemo] = useState(false)
+   const [expandedCaseId, setExpandedCaseId] = useState<string | null>(null)
+ 
+@@ -251,36 +254,36 @@
+   }, [])
+ 
+   const handleCreateDecisionInvite = async () => {
+-    try {
+-    if (!guard.current()) return
+-
+-    if (submitting) return
++    if (!guard.current() || createLock.current) return
++    const recovering = hasPendingDecisionCreate()
+     const title = topic.trim()
+-    if (!title) {
+-      guard.fire(() => Taro.showToast({ title: '请先填写决策主题', icon: 'none' }))
++    if (!recovering && !title) {
++      guard.fire(() => Taro.showToast({title:'请先填写决策主题',icon:'none'}))
+       return
+     }
++    createLock.current = true
+     setSubmitting(true)
+     try {
+       await guard.run(() => createDecisionInvite(title, guard))
+       setTopic('')
++      setCreatePending(false)
+       setShowCreateForm(false)
+       setExpandedCaseId(null)
+-      guard.fire(() => Taro.showToast({ title: '邀请已发出', icon: 'success' }))
+-      // 列表 GET 使用后端真实数据；最新创建的邀请将排到第一行。
++      guard.fire(() => Taro.showToast({title:recovering?'已确认上次邀请':'邀请已发出',icon:'success'}))
+       void loadMyDecisionList()
+     } catch (error) {
+       if (!guard.current()) return
+-
+-      const message = error instanceof Error ? error.message : '创建失败，请稍后重试'
+-      guard.fire(() => Taro.showToast({ title: message.slice(0, 18), icon: 'none', duration: 2500 }))
++      const pending = hasPendingDecisionCreate()
++      setCreatePending(pending)
++      if (pending) setTopic('')
++      const message = pending ? '结果未确认，请核对上次操作' : error instanceof Error ? error.message : '操作未确认，请刷新'
++      guard.fire(() => Taro.showToast({title:message.slice(0,18),icon:'none',duration:2500}))
+     } finally {
+-      setSubmitting(false)
+-    }
+-  
+-    } catch {
+-      if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
+-      return
++      createLock.current = false
++      if (guard.current()) {
++        setCreatePending(hasPendingDecisionCreate())
++        setSubmitting(false)
++      }
+     }
+   }
+ 
+@@ -392,7 +395,7 @@
+           onClick={() => setShowCreateForm(previous => !previous)}
+           style={{ marginBottom: '16px' }}
+         >
+-          {showCreateForm ? '收起新决策表单' : '＋ 发起新的共同决策'}
++          {showCreateForm ? '收起新决策表单' : createPending ? '确认上次提交结果' : '＋ 发起新的共同决策'}
+         </Button>
+ 
+         {showCreateForm && (
+@@ -404,16 +407,17 @@
+               placeholder='例如：这个周末去哪里约会？'
+               maxlength={100}
+               value={topic}
+-              onInput={event => setTopic(event.detail.value)}
++              disabled={submitting || createPending}
++              onInput={event => { if (!createLock.current && !hasPendingDecisionCreate()) setTopic(event.detail.value) }}
+             />
+-            <Text className='decision-subtitle'>另一半接受后，两个人再分别填写自己的方案和理由。</Text>
++            <Text className='decision-subtitle'>{createPending ? '上次操作结果尚未确认。点击下方只读核对，不会重复创建；未找到时请刷新列表或稍后确认。' : '另一半接受后，两个人再分别填写自己的方案和理由。'}</Text>
+             <Button
+               className='decision-button'
+               loading={submitting}
+               disabled={submitting}
+               onClick={() => void handleCreateDecisionInvite()}
+             >
+-              {submitting ? '正在发送邀请…' : '邀请另一半共同决定'}
++              {submitting ? '正在处理…' : createPending ? '确认上次提交结果' : '邀请另一半共同决定'}
+             </Button>
+           </View>
+         )}
+diff --git a/frontend/src/services/api-client.ts b/frontend/src/services/api-client.ts
+--- a/frontend/src/services/api-client.ts
++++ b/frontend/src/services/api-client.ts
+@@ -7,7 +7,7 @@
+ type ApiMethod = 'GET' | 'POST' | 'PATCH'
+ type ApiData = Record<string, unknown>
+ type Wire<T> = { statusCode: number; data: T; header: Headers }
+-type Options = { idempotencyKey?: string; assertBeforeSend?: () => void }
++type Options = { idempotencyKey?: string; recoverDecisionCreate?: boolean; assertBeforeSend?: () => void }
+ const ME = '/api/v1/couples/me'
+ const INVITES = '/api/v1/couples/invites'
+ const UNLINK = '/api/v1/couples/unlink'
+@@ -35,6 +35,7 @@
+   if (key !== undefined && !/^[A-Za-z0-9_-]{16,128}$/.test(key)) throw new Error('操作编号无效')
+   const header: Record<string,string> = {'content-type':'application/json', Authorization:`Bearer ${session.accessToken}`}
+   if (key !== undefined) header['Idempotency-Key'] = key
++  if (options?.recoverDecisionCreate) header['Idempotency-Recovery'] = '1'
+   try {
+     const response = await Taro.request<T>({url:`${API_BASE_URL}${path}`, method, header, ...(data !== undefined ? {data} : {})})
+     return {statusCode:response.statusCode, data:response.data, header:response.header || {}}
+@@ -112,6 +113,9 @@
+   verifyProbe(session,await probe(session))
+ }
+ export async function authenticatedRequest<T>(path: string, method: ApiMethod, data?: ApiData, options?: Options): Promise<T> {
++  const create = method === 'POST' && path === '/api/v1/decisions'
++  if (options?.recoverDecisionCreate && !create) throw new Error('恢复模式仅适用于创建决策')
++  if (create && !options?.idempotencyKey) throw new Error('创建决策需要操作编号')
+   // Capture an existing identity before the first asynchronous boundary.
+   const existing = getAuthSession()
+   const entry = privacy.ticket()
+@@ -152,6 +156,7 @@
+     requireCurrent(session,ticket)
+   }
+   const result = check(r,session)
++  if (create && r.statusCode !== (options?.recoverDecisionCreate ? 200 : 201)) throw new Error('操作结果未确认')
+   try {
+     if (terminal) {
+       if (!unboundHeader(r.header) || !privacy.terminal(ticket)) throw stale()
+diff --git a/frontend/src/services/decision-api.ts b/frontend/src/services/decision-api.ts
+--- a/frontend/src/services/decision-api.ts
++++ b/frontend/src/services/decision-api.ts
+@@ -3,10 +3,12 @@
+ import { getMyCouple } from './couple-api'
+ import { PagePrivacyLease } from './page-privacy'
+ import { relationshipPrivacy } from './relationship-privacy'
++import { authGeneration } from './auth-session'
+ 
+ // 后端完整决策信息
+ export interface DecisionResult {
+   case_id: string
++  edit_revision: number
+   couple_id: string
+   created_by: string
+   title: string
+@@ -52,33 +54,71 @@
+   }
+ }
+ 
+-// 1. 创建真实共同决策邀请
+-export async function createDecisionInvite(
+-  topic: string, guard: PagePrivacyLease
+-): Promise<DecisionInviteResult> {
+-  const title = topic.trim()
+-
+-  if (!title) {
+-    throw new Error('请先填写决策主题')
+-  }
+-
++// One uncertain create per current app runtime. Keep only opaque request identity,
++// never a private title, DTO, bearer or durable local storage record.
++type PendingCreate = Readonly<{key: string; generation: number; coupleId: string; version: number}>
++let pendingCreate: PendingCreate | null = null
++let createInFlight = false
++let createSequence = 0
++function currentPendingCreate(): PendingCreate | null {
+   const ticket = relationshipPrivacy.ticket()
+-  const couple = await guard.run(() => getMyCouple())
+-  guard.assert()
+-  if (!relationshipPrivacy.current(ticket)) throw new Error('关系已变化，请重新操作')
+-
+-  if (couple.status !== 'active') {
+-    throw new Error('请先完成情侣绑定')
++  const relation = ticket.relation
++  if (pendingCreate && (pendingCreate.generation !== authGeneration() || !ticket.session ||
++      (relation && (relation.coupleId !== pendingCreate.coupleId || relation.version !== pendingCreate.version)))) {
++    pendingCreate = null
+   }
++  return pendingCreate
++}
++// A failed probe can make the relationship temporarily unknown. Preserve only
++// the opaque intent in that case; a new session or known changed pair clears it.
++relationshipPrivacy.subscribe(() => { currentPendingCreate() })
++export function hasPendingDecisionCreate(): boolean { return currentPendingCreate() !== null }
+ 
+-  return authenticatedRequest<DecisionInviteResult>(
+-    '/api/v1/decisions',
+-    'POST',
+-    {
+-      couple_id: couple.couple_id,
+-      title
++function newCreateKey(): string {
++  // Uniqueness identifier, not authentication. Match the existing unlink key pattern.
++  return 'create_'+Date.now().toString(36)+'_'+(++createSequence).toString(36)+'_'+Array.from({length:5},()=>Math.floor(Math.random()*0x100000000).toString(16).padStart(8,'0')).join('')
++}
++
++// 1. 创建真实共同决策邀请；结果不确定时只读确认，不自动再写入。
++export async function createDecisionInvite(
++  topic: string, guard: PagePrivacyLease
++): Promise<Pick<DecisionInviteResult, 'case_id'>> {
++  guard.assert()
++  if (createInFlight) throw new Error('上一次操作仍在处理中')
++  createInFlight = true
++  try {
++    const generation = authGeneration()
++    const ticket = relationshipPrivacy.ticket()
++    const couple = await guard.run(() => getMyCouple())
++    const check = () => {
++      guard.assert()
++      if (generation !== authGeneration() || !relationshipPrivacy.current(ticket) ||
++          ticket.relation?.status !== 'active' || ticket.relation.coupleId !== couple.couple_id || couple.status !== 'active') {
++        throw new Error('关系已变化，请重新查看')
++      }
+     }
+-  )
++    check()
++    const existing = currentPendingCreate()
++    const title = topic.trim()
++    if (!existing && !title) throw new Error('请先填写决策主题')
++    const intent: PendingCreate = existing ?? {key:newCreateKey(), generation,
++      coupleId:couple.couple_id, version:ticket.relation!.version}
++    const result = await authenticatedRequest<Pick<DecisionInviteResult, 'case_id'>>(
++      '/api/v1/decisions', 'POST', existing ? {couple_id:intent.coupleId} : {couple_id:intent.coupleId,title},
++      {idempotencyKey:intent.key, recoverDecisionCreate:!!existing, assertBeforeSend:() => {
++        check()
++        if (currentPendingCreate() !== existing) throw new Error('操作状态已变化')
++        // Mark uncertainty immediately before the first actual send, not on a failed preflight.
++        pendingCreate = intent
++      }}
++    )
++    check()
++    if (!result || typeof result.case_id !== 'string') throw new Error('操作结果未确认')
++    validateCaseId(result.case_id)
++    if (pendingCreate !== intent) throw new Error('操作状态已变化')
++    pendingCreate = null
++    return {case_id:result.case_id}
++  } finally { createInFlight = false }
+ }
+ 
+ // 2. 查询另一半发来的待处理邀请
+@@ -117,12 +157,20 @@
+   )
+ }
+ 
++export function validateEditRevision(value: number): void {
++  if (!Number.isInteger(value) || value < 1 || value > 2147483646) throw new Error('编辑版本无效，请刷新后重试')
++}
++
+ // 5. 提交我自己的方案和理由
+ export async function submitMyProposal(
+   caseId: string,
+   option: string,
+-  reason: string
++  reason: string,
++  expectedEditRevision: number,
++  guard: PagePrivacyLease
+ ): Promise<ProposalSubmitResult> {
++  guard.assert()
++  validateEditRevision(expectedEditRevision)
+   validateCaseId(caseId)
+ 
+   const cleanedOption = option.trim()
+@@ -134,14 +182,18 @@
+ 
+   // 后端根据登录身份决定属于 A 还是 B
+   // 前端不传 side，也不能修改另一半的内容
+-  return authenticatedRequest<ProposalSubmitResult>(
++  const result = await authenticatedRequest<ProposalSubmitResult>(
+     `/api/v1/decisions/${caseId}/proposal`,
+     'PATCH',
+     {
+       option: cleanedOption,
+-      reason: cleanedReason
+-    }
++      reason: cleanedReason,
++      expected_edit_revision: expectedEditRevision
++    }, { assertBeforeSend: () => guard.assert() }
+   )
++  guard.assert()
++  if (result?.decision?.case_id !== caseId || result.decision.edit_revision !== expectedEditRevision + 1) throw new Error('方案提交结果未确认，请刷新')
++  return result
+ }
+ 
+ // 6. 我的决策列表：只显示状态，不包含双方方案和理由的正文
+diff --git a/frontend/src/pages/my-proposal/index.tsx b/frontend/src/pages/my-proposal/index.tsx
+--- a/frontend/src/pages/my-proposal/index.tsx
++++ b/frontend/src/pages/my-proposal/index.tsx
+@@ -4,5 +4,6 @@
+ import { View, Text, Input, Textarea, Button } from '@tarojs/components'
+ 
+-import { getDecisionDetail, submitMyProposal } from '../../services/decision-api'
++import { getDecisionDetail, submitMyProposal, validateEditRevision } from '../../services/decision-api'
++import type { PagePrivacyLease } from '../../services/page-privacy'
+ import type { DecisionResult } from '../../services/decision-api'
+ import { getMyCouple } from '../../services/couple-api'
+@@ -30,11 +31,13 @@
+   currency: Currency | null
+ }
+-interface ConditionRow extends ConditionValues {
+-  case_id: string
++interface ConditionRow extends ConditionValues {
++  case_id: string
++  edit_revision: number
+   side: Side
+   submitted_by: string
+ }
+-interface ConditionsOverview {
+-  case_id: string
++interface ConditionsOverview {
++  case_id: string
++  edit_revision: number
+   partner_a: ConditionRow | null
+   partner_b: ConditionRow | null
+@@ -113,11 +116,15 @@
+   )
+ }
+-async function saveConditions(caseId: string, payload: ConditionValues): Promise<ConditionRow> {
+-  // 数组属于后端约定的 JSON 数据类型。仅做 TS 类型适配，数据不转换为字符串。
+-  const data = payload as unknown as NonNullable<Parameters<typeof authenticatedRequest>[2]>
+-  return authenticatedRequest<ConditionRow>(
+-    `/api/v1/decisions/${caseId}/constraints`, 'PATCH', data
+-  )
+-}
++async function saveConditions(caseId: string, payload: ConditionValues, expected: number, guard: PagePrivacyLease): Promise<ConditionRow> {
++  guard.assert()
++  validateEditRevision(expected)
++  const data = { ...payload, expected_edit_revision: expected }
++  const saved = await authenticatedRequest<ConditionRow>(
++    `/api/v1/decisions/${caseId}/constraints`, 'PATCH', data, { assertBeforeSend: () => guard.assert() }
++  )
++  guard.assert()
++  if (saved?.case_id !== caseId || saved.edit_revision !== expected + 1) throw new Error('条件提交结果未确认，请刷新')
++  return saved
++}
+ 
+ function MyProposal({ guard }: PrivacyPageProps) {
+@@ -142,5 +149,6 @@
+   const [myConditionsSaved, setMyConditionsSaved] = useState(false)
+   const [partnerConditionsSaved, setPartnerConditionsSaved] = useState(false)
+-  const [conditionsLoaded, setConditionsLoaded] = useState(false)
++  const [conditionsLoaded, setConditionsLoaded] = useState(false)
++  const [conditionsRevision, setConditionsRevision] = useState<number | null>(null)
+   const [conditionsError, setConditionsError] = useState('')
+   const [conditionsEditable, setConditionsEditable] = useState(false)
+@@ -158,14 +166,16 @@
+     if (!guard.current()) return
+ 
+-    if (isDemo) return
+-    const version = ++requestVersion.current
++    if (isDemo || writeLock.current || confirmationLock.current) return
++    const version = ++requestVersion.current
+     setLoading(true)
+     setError('')
+-    setConditionsLoaded(false)
+-    setConditionsError('')
++    setConditionsLoaded(false)
++    setConditionsRevision(null)
++    setConditionsError('')
+     setSaveNotice('')
+     try {
+       // 独立登录身份确定 A/B，绝不能用“谁发起邀请”推断归属。
+-      const detail = await guard.run(() => getDecisionDetail(caseId))
++      const detail = await guard.run(() => getDecisionDetail(caseId))
++      if (detail.case_id !== caseId || !Number.isInteger(detail.edit_revision) || detail.edit_revision < 1 || detail.edit_revision > 2147483647) throw new Error('编辑版本无效，请刷新')
+       const couple = await guard.run(() => getMyCouple())
+       if (version !== requestVersion.current) return
+@@ -186,11 +196,13 @@
+         const overview = await guard.run(() => readConditions(caseId))
+         if (version !== requestVersion.current) return
+-        const ownRow = side === 'A' ? overview.partner_a : overview.partner_b
++        if (overview.case_id !== caseId || overview.edit_revision !== detail.edit_revision) throw new Error('方案或条件已变化，请刷新')
++        const ownRow = side === 'A' ? overview.partner_a : overview.partner_b
+         const partnerRow = side === 'A' ? overview.partner_b : overview.partner_a
+         setMyConditionsSaved(Boolean(ownRow))
+         setPartnerConditionsSaved(Boolean(partnerRow))
+         setConditionsEditable(overview.editable)
+-        setConditionsLoaded(true)
+-        setStructuredEnabled(Boolean(ownRow))
++        setConditionsLoaded(true)
++        setConditionsRevision(overview.edit_revision)
++        setStructuredEnabled(Boolean(ownRow))
+         // 再次进入页面也保持快速填写的简洁布局；已保存条件不会丢失。
+         setExpanded(false)
+@@ -231,6 +243,6 @@
+ 
+   const canSubmit = isDemo || (
+-    !!decision && !!mySide && decision.invitation_status === 'accepted' &&
+-    decision.status === 'created'
++    !!decision && !!mySide && decision.invitation_status === 'accepted' &&
++    decision.status === 'created' && decision.edit_revision < 2147483647
+   )
+   const inputsEnabled = !submitting && canSubmit
+@@ -252,5 +264,5 @@
+     if (!guard.current()) return
+ 
+-    if (submitting || writeLock.current || confirmationLock.current) return
++    if (loading || submitting || writeLock.current || confirmationLock.current) return
+     const cleanedOption = option.trim()
+     const cleanedReason = reason.trim()
+@@ -268,7 +280,11 @@
+     }
+ 
+-    let conditionPayload: ConditionValues | null = null
+-    if (structuredEnabled) {
+-      if (!conditionsLoaded) {
++    const loaded = decision
++    if (!loaded) return
++    const expected = loaded.edit_revision
++    const viewVersion = requestVersion.current
++    let conditionPayload: ConditionValues | null = null
++    if (structuredEnabled) {
++      if (!conditionsLoaded || conditionsRevision !== expected || expected >= 2147483646) {
+         guard.fire(() => Taro.showToast({ title: '请先确认已有条件', icon: 'none' }))
+         return
+@@ -322,11 +338,14 @@
+     }
+ 
+-    writeLock.current = true
+-    setSubmitting(true)
++    guard.assert()
++    if (viewVersion !== requestVersion.current || writeLock.current || confirmationLock.current) return
++    writeLock.current = true
++    setSubmitting(true)
+     setSaveNotice('')
+     try {
+-      const result = await guard.run(() => submitMyProposal(caseId, cleanedOption, cleanedReason))
+-      setSubmittedSide(result.side)
+-      setDecision(result.decision)
++      const result = await guard.run(() => submitMyProposal(caseId, cleanedOption, cleanedReason, expected, guard))
++      setSubmittedSide(result.side)
++      setDecision(result.decision)
++      setConditionsRevision(previous => previous === expected ? result.decision.edit_revision : null)
+ 
+       if (!conditionPayload) {
+@@ -341,6 +360,9 @@
+       // 两次 PATCH 不是同一个事务，必须区分“方案已保存”和“条件已确认”。
+       try {
+-        await guard.run(() => saveConditions(caseId, conditionPayload))
+-        setMyConditionsSaved(true)
++        const saved = await guard.run(() => saveConditions(caseId, conditionPayload!, result.decision.edit_revision, guard))
++        if (saved.side !== result.side) throw new Error('条件提交结果未确认，请刷新')
++        setDecision({ ...result.decision, edit_revision: saved.edit_revision })
++        setConditionsRevision(saved.edit_revision)
++        setMyConditionsSaved(true)
+         setConditionsLoaded(true)
+         setSaveNotice('方案及结构化条件均已由服务器确认保存。请等待另一半填写条件。')
+@@ -349,10 +371,15 @@
+       if (!guard.current()) return
+ 
+-        // 只使用 GET 核查是否已保存；绝不因超时自动重发 PATCH。
++        // Do not upgrade the stale form to a fresh edit version on an uncertain response.
++        setDecision(null)
++        setConditionsLoaded(false)
++        setConditionsRevision(null)
++        setError('请重新加载当前方案和条件后再编辑')
++        // 只使用 GET 核查是否已保存；绝不因超时自动重发 PATCH。
+         let confirmed = false
+         try {
+           const overview = await guard.run(() => readConditions(caseId))
+           const own = result.side === 'A' ? overview.partner_a : overview.partner_b
+-          confirmed = !!own && matchesConditions(own, conditionPayload)
++          confirmed = overview.case_id === caseId && overview.edit_revision === result.decision.edit_revision + 1 && !!own && matchesConditions(own, conditionPayload!)
+           if (confirmed) {
+             setMyConditionsSaved(true)
+@@ -380,5 +407,9 @@
+       if (!guard.current()) return
+ 
+-      // 文字方案 PATCH 未获得成功响应时，不自动重发写入。
++      setDecision(null)
++      setConditionsLoaded(false)
++      setConditionsRevision(null)
++      setError('请重新加载当前方案和条件后再编辑')
++      // 文字方案 PATCH 未获得成功响应时，不自动重发写入。
+       setSaveNotice('方案提交未获得成功确认，请重新进入本页核对服务器状态后再操作。')
+       await guard.run(() => Taro.showModal({
