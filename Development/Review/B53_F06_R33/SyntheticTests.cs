@@ -212,11 +212,42 @@ public sealed class SyntheticTests : IDisposable
                 Deny(() => issuer.Consume(interrupted), "no grant");
                 Deny(() => issuer.Complete(Outcome), "no redemption");
                 Deny(() => (Outcome() with {PublishedSha256=new string('0',64)}).Verify(),"report integrity");
+                using(var auditFailure=new SyntheticTests(dir)) {
+                    auditFailure.issuer.Consume(auditFailure.Ready());
+                    Deny(()=>auditFailure.issuer.Complete(()=>Outcome() with {ObserverExit=1}),"supervision");
+                    Check(File.Exists(Path.Combine(auditFailure.dir,auditFailure.a.Id.ToString("N")+".failed")));
+                    Deny(()=>auditFailure.issuer.Complete(Outcome),"no redemption");
+                }
                 break;
             default: throw new ArgumentOutOfRangeException();
         }
     }
     public void Dispose() => key.Dispose();
+    // Independent worker processes receive only the public synthetic approval.
+    public static void PrepareContenders(string evidence)
+    {
+        using var signer=ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        var approval=new Approval(Guid.NewGuid(),"owner",GrantIssuer.Scope,Measure(),100,200);
+        var bytes=System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new Contention(
+            signer.ExportSubjectPublicKeyInfo(),approval,signer.SignData(approval.Payload(),HashAlgorithmName.SHA256)));
+        using var file=new FileStream(Path.Combine(evidence,"contention.json"),FileMode.CreateNew);
+        file.Write(bytes);
+    }
+    private sealed record Contention(byte[] PublicKey,Approval Approval,byte[] Signature);
+    public static int Contend(string evidence)
+    {
+        var data=Bootstrap.Parse<Contention>(File.ReadAllBytes(Path.Combine(evidence,"contention.json")));
+        var boundary=new FixtureBoundary { ManifestHash=Measure() };
+        boundary.Peer=boundary.Observer;
+        var issuer=new GrantIssuer(data.PublicKey,"owner","issuer","observer","child",boundary.ManifestHash,
+            evidence,boundary,()=>150);
+        try {
+            byte[] ticket=issuer.Issue(data.Approval,data.Signature);
+            boundary.Peer=boundary.Child;
+            issuer.Consume(ticket);
+            return 0;
+        } catch(IOException ex) when ((ex.HResult & 65535) is 80 or 183) {return 17;}
+    }
     public static void Run(int index, string output)
     {
         using var test = new SyntheticTests(output);

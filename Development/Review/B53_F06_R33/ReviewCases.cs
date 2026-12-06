@@ -112,6 +112,14 @@ public static class ReviewCases
             Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Bytes="altered"u8.ToArray()}),typeof(InvalidDataException));
             break;
         }
+        case 24: {
+            using var signer=ECDsa.Create(ECCurve.NamedCurves.nistP256);
+            var data="audit"u8.ToArray();
+            var seal=new WindowsGrantSession.Seal(data,signer.SignData(data,HashAlgorithmName.SHA256));
+            WindowsGrantSession.VerifySeal(seal,signer);
+            Reject(()=>WindowsGrantSession.VerifySeal(seal with {Content="changed"u8.ToArray()},signer),typeof(InvalidDataException));
+            break;
+        }
         default: throw new ArgumentOutOfRangeException();
         }
     }

@@ -29,12 +29,12 @@ internal sealed class WindowsLaunchBoundary : ILaunchBoundary
     private static extern bool IsProcessInJob(SafeProcessHandle process, SafeFileHandle job, out bool member);
     [DllImport("advapi32", SetLastError=true)]
     private static extern bool OpenProcessToken(SafeProcessHandle process, uint access, out SafeAccessTokenHandle token);
-    private readonly Process observer, child;
+    private readonly LaunchedProcess observer, child;
     private readonly SafeFileHandle job;
     private readonly Func<NamedPipeServerStream> connection;
     private readonly Func<string> measure;
 
-    public WindowsLaunchBoundary(Process retainedObserver, Process retainedChild, SafeFileHandle exactJob,
+    public WindowsLaunchBoundary(LaunchedProcess retainedObserver, LaunchedProcess retainedChild, SafeFileHandle exactJob,
                                  Func<NamedPipeServerStream> issuerConnection, Func<string> lockedManifest)
     {
         observer = retainedObserver;
@@ -49,15 +49,15 @@ internal sealed class WindowsLaunchBoundary : ILaunchBoundary
     {
         get { using var identity = WindowsIdentity.GetCurrent(); return identity.User.Value; }
     }
-    internal static Peer Observe(Process process)
+    internal static Peer Observe(LaunchedProcess process)
     {
         if (!OpenProcessToken(process.SafeHandle, 8, out var token)) throw new Win32Exception();
         using (token)
         using (var identity = new WindowsIdentity(token.DangerousGetHandle()))
-            return new Peer(identity.User.Value, process.Id, process.StartTime.ToUniversalTime().ToFileTimeUtc());
+            return new Peer(identity.User.Value, process.Id, process.Generation);
     }
 
-    internal static void CheckServer(NamedPipeClientStream pipe, Process heldIssuer, Peer pinnedIssuer)
+    internal static void CheckServer(NamedPipeClientStream pipe, LaunchedProcess heldIssuer, Peer pinnedIssuer)
     {
         if (!GetNamedPipeServerProcessId(pipe.SafePipeHandle, out uint pid)) throw new Win32Exception();
         if (pid != heldIssuer.Id || Observe(heldIssuer) != pinnedIssuer || heldIssuer.HasExited)
@@ -110,14 +110,14 @@ internal sealed class WindowsLaunchBoundary : ILaunchBoundary
         if (!Counts(job,1,out var counts,(uint)Marshal.SizeOf<Accounting>(),IntPtr.Zero)) throw new Win32Exception();
         return counts.active==0;
     }
-    internal static Process Server(NamedPipeClientStream pipe,RootPolicy policy)
+    internal static LaunchedProcess Server(NamedPipeClientStream pipe,RootPolicy policy)
     {
         if (!GetNamedPipeServerProcessId(pipe.SafePipeHandle,out uint pid)) throw new Win32Exception();
-        var process=Process.GetProcessById(checked((int)pid));
+        var process=LaunchedProcess.Query(checked((int)pid));
         try {
             var peer=Observe(process);
             Bootstrap.Equal(peer.Sid,policy.Issuer);
-            Bootstrap.Equal(process.MainModule.FileName,System.IO.Path.Combine(ProtectedStore.Root,"issuer.exe"));
+            Bootstrap.Equal(process.Image,System.IO.Path.Combine(ProtectedStore.Root,"issuer.exe"));
             CheckServer(pipe,process,peer);
             return process;
         } catch {process.Dispose();throw;}

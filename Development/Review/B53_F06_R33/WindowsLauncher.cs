@@ -6,9 +6,39 @@ using System.IO.Pipes;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using Microsoft.Win32.SafeHandles;
 
 namespace B53.R33;
+
+internal sealed class LaunchedProcess : IDisposable
+{
+    internal readonly SafeProcessHandle SafeHandle;
+    internal readonly int Id;
+    internal LaunchedProcess(SafeProcessHandle h,int pid) {SafeHandle=h;Id=pid;}
+    [DllImport("kernel32",SetLastError=true)] private static extern SafeProcessHandle OpenProcess(uint rights,bool inherit,int pid);
+    [DllImport("kernel32",SetLastError=true)] private static extern bool GetProcessTimes(SafeProcessHandle h,out long created,out long end,out long kernel,out long user);
+    [DllImport("kernel32",SetLastError=true)] private static extern uint WaitForSingleObject(SafeProcessHandle h,uint ms);
+    [DllImport("kernel32",SetLastError=true)] private static extern bool GetExitCodeProcess(SafeProcessHandle h,out int code);
+    [DllImport("kernel32",CharSet=CharSet.Unicode,SetLastError=true)] private static extern bool QueryFullProcessImageNameW(SafeProcessHandle h,uint flags,StringBuilder name,ref int length);
+    internal static LaunchedProcess Query(int pid) {
+        var h=OpenProcess(0x101000,false,pid); // SYNCHRONIZE | QUERY_LIMITED_INFORMATION
+        if(h.IsInvalid) {h.Dispose();throw new Win32Exception();}
+        return new LaunchedProcess(h,pid);
+    }
+    internal long Generation => GetProcessTimes(SafeHandle,out long created,out _,out _,out _) ? created : throw new Win32Exception();
+    internal bool HasExited => WaitForSingleObject(SafeHandle,0) switch {0=>true,258=>false,_=>throw new Win32Exception()};
+    internal int ExitCode => GetExitCodeProcess(SafeHandle,out int code) ? code : throw new Win32Exception();
+    internal string Image {
+        get {int size=32768;var name=new StringBuilder(size);
+            if(!QueryFullProcessImageNameW(SafeHandle,0,name,ref size))throw new Win32Exception();return name.ToString();}
+    }
+    internal async Task WaitForExitAsync(CancellationToken token) {
+        while(!HasExited) await Task.Delay(25,token);
+    }
+    public void Dispose() => SafeHandle.Dispose();
+}
 
 internal static class WindowsLauncher
 {
@@ -98,7 +128,7 @@ internal static class WindowsLauncher
             CredFree(ptr);
         }
     }
-    internal static Process Start(string role,string account,string sid,Guid launch,SafeFileHandle job)
+    internal static LaunchedProcess Start(string role,string account,string sid,Guid launch,SafeFileHandle job)
     {
         using var token=Token(role,account,sid);
         string exe=Path.Combine(ProtectedStore.Root,role+".exe");
@@ -118,12 +148,10 @@ internal static class WindowsLauncher
             start.startup.cb=Marshal.SizeOf<Extended>();
             // R3.2 atomic JOB_LIST assignment. No handles or caller environment inherited.
             Require(CreateProcessAsUserW(token,exe,args,IntPtr.Zero,IntPtr.Zero,false,0x08080404,env,ProtectedStore.Root,ref start,out var pi));
-            using var retained=new SafeProcessHandle(pi.process,true);
+            var process=new LaunchedProcess(new SafeProcessHandle(pi.process,true),pi.pid);
             using var thread=new SafeFileHandle(pi.thread,true);
-            var process=Process.GetProcessById(pi.pid);
             try {
-                // Open and retain the same process instance before resuming its only thread.
-                _=process.SafeHandle;
+                // Retain the creation handle itself through exit, without PID lookup.
                 Bootstrap.Equal(WindowsLaunchBoundary.Observe(process).Sid,sid);
                 Require(ResumeThread(thread)==1);
                 return process;

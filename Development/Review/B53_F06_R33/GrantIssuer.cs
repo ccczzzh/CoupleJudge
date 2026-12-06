@@ -102,15 +102,15 @@ internal sealed class GrantIssuer
     private void Record(Approval approval, string phase, string reportHash = "")
     {
         string file = Path.Combine(ledger, approval.Id.ToString("N") + "." + phase);
-        using var output = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None,
-                                          4096, FileOptions.WriteThrough);
         byte[] entry = Encoding.UTF8.GetBytes(String.Join("\n", Scope, manifest, phase,
             approval.Id.ToString("N"), owner, issuerSid, observerSid, launch.Observer.Pid,
             launch.Observer.Created, childSid, launch.Child.Pid, launch.Child.Created, now(), reportHash, instance.ToString("N")));
         if (auditKey!=null) {
-            byte[] signature=auditKey.SignData(entry,HashAlgorithmName.SHA256);
-            entry=System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new {entry,signature});
+            WindowsGrantSession.Audit(ledger,Path.GetFileName(file),entry,auditKey);
+            return;
         }
+        using var output = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None,
+                                          4096, FileOptions.WriteThrough);
         output.Write(entry);
         output.Flush(true);
     }

@@ -1,6 +1,6 @@
 #Requires -Version 7.6.10
 param([Parameter(Mandatory)][ValidatePattern('^pr75-[a-z0-9-]{1,40}$')][string]$Run,
-    [switch]$Worker)
+    [switch]$Worker,[switch]$Contender)
 $ErrorActionPreference='Stop'
 $root='E:\Code\Unity Hub\Code\CoupleJudge\Development\R33Evidence'
 $evidence=Join-Path $root $Run
@@ -12,7 +12,7 @@ $names=@('valid grant and audit','foreign signer','signed field modification','o
     'observer lifetime','invalid capability','repeat redemption','restart approval replay',
     'concurrent redemption','audit fault burns grant','protected root substitution and rotation',
     'verified Git objects and complete source set','two-role Job policy','storage descriptor rejection',
-    'authenticated report and replay binding')
+    'authenticated report and replay binding','signed audit tamper rejection','cross-process exclusive grant and restart')
 function Write-New([string]$Name,[string]$Text) {
     $path=Join-Path $evidence $Name
     $stream=[IO.FileStream]::new($path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read)
@@ -51,9 +51,9 @@ try {
     $part=[IO.DirectoryInfo]::new($root)
     while($null -ne $part){$chain.Push($part.FullName);$part=$part.Parent}
     foreach($p in $chain){$holds.Add([R33EvidencePath]::Hold($p))}
-    if(-not $Worker){[R33EvidencePath]::Create($evidence)}
+    if(-not ($Worker -or $Contender)){[R33EvidencePath]::Create($evidence)}
     $holds.Add([R33EvidencePath]::Hold($evidence))
-    if(-not $Worker){
+    if(-not ($Worker -or $Contender)){
         $psi=[Diagnostics.ProcessStartInfo]::new([Environment]::ProcessPath)
         $psi.UseShellExecute=$false
         $psi.RedirectStandardOutput=$true
@@ -86,11 +86,28 @@ try {
     try {
         $paths=$files | ForEach-Object {Join-Path $PSScriptRoot $_}
         Add-Type -Path $paths -ErrorAction Stop
+        if($Contender){exit ([B53.R33.SyntheticTests]::Contend($evidence))}
         $compiled=$true
         Write-Output 'Add-Type compiled all candidate and synthetic C# sources.'
         for ($i=1;$i -le $names.Count;$i++){
             $detail=$null
-            try { if($i -le 18){[B53.R33.SyntheticTests]::Run($i,$evidence)}else{[B53.R33.ReviewCases]::Run($i)} }
+            try {
+                if($i -le 18){[B53.R33.SyntheticTests]::Run($i,$evidence)}
+                elseif($i -lt 25){[B53.R33.ReviewCases]::Run($i)}
+                else {
+                    [B53.R33.SyntheticTests]::PrepareContenders($evidence)
+                    $start=[Diagnostics.ProcessStartInfo]::new([Environment]::ProcessPath)
+                    $start.UseShellExecute=$false
+                    foreach($a in @('-NoProfile','-NonInteractive','-File',$PSCommandPath,'-Run',$Run,'-Contender')){$start.ArgumentList.Add($a)}
+                    $left=[Diagnostics.Process]::Start($start)
+                    $right=[Diagnostics.Process]::Start($start)
+                    $left.WaitForExit();$right.WaitForExit()
+                    $later=[Diagnostics.Process]::Start($start);$later.WaitForExit()
+                    $codes=@($left.ExitCode,$right.ExitCode) | Sort-Object
+                    if(($codes -join ',') -ne '0,17' -or $later.ExitCode -ne 17){throw "contender outcomes $codes, restart $($later.ExitCode)"}
+                    Write-Output "Contenders $($left.ExitCode), $($right.ExitCode). Fresh process $($later.ExitCode)."
+                }
+            }
             catch {$detail=$_.Exception.GetBaseException().Message}
             $status=if($null -eq $detail){'PASS'}else{'FAIL'}
             $results+=[ordered]@{id=$i;name=$names[$i-1];status=$status;detail=$detail}

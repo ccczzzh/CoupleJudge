@@ -42,13 +42,23 @@ public static class WindowsGrantSession
         Bootstrap.Equal(Bootstrap.Hash(frame.Bytes),frame.Sha256);
         return new ObservedRun(0,0,false,true,true,new MemoryStream(frame.Bytes,false),frame.Sha256);
     }
-    private static void Audit(string dir,string name,object record,ECDsa key)
+    internal sealed record Seal(byte[] Content,byte[] Signature);
+    internal static byte[] VerifySeal(Seal sealedRecord,ECDsa key)
+    {
+        if (!key.VerifyData(sealedRecord.Content,sealedRecord.Signature,HashAlgorithmName.SHA256))
+            throw new InvalidDataException("audit signature");
+        return sealedRecord.Content;
+    }
+    internal static void Audit(string dir,string name,object record,ECDsa key)
     {
         byte[] content=JsonSerializer.SerializeToUtf8Bytes(record);
         byte[] signature=key.SignData(content,HashAlgorithmName.SHA256);
-        using var file=new FileStream(Path.Combine(dir,name),FileMode.CreateNew,FileAccess.Write,FileShare.None,4096,FileOptions.WriteThrough);
-        file.Write(JsonSerializer.SerializeToUtf8Bytes(new {content,signature}));
+        using var file=new FileStream(Path.Combine(dir,name),FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None,4096,FileOptions.WriteThrough);
+        file.Write(JsonSerializer.SerializeToUtf8Bytes(new Seal(content,signature)));
         file.Flush(true);
+        file.Position=0;
+        var persisted=JsonSerializer.Deserialize<Seal>(file,Bootstrap.Json);
+        if (!VerifySeal(persisted,key).AsSpan().SequenceEqual(content)) throw new InvalidDataException("audit readback");
     }
 
     // Sole issuer entry. All inputs, including current approval, are selected
@@ -150,7 +160,7 @@ public static class WindowsGrantSession
         using var ct=new CancellationTokenSource(TimeSpan.FromMinutes(30));
         using var pipe=await Connect(instance,"observer",policy,ct.Token);
         var binding=Bootstrap.Parse<ReportBinding>(await ReadFrame(pipe,4096,ct.Token));
-        using var me=Process.GetCurrentProcess();
+        using var me=LaunchedProcess.Query(Environment.ProcessId);
         if(binding.Instance!=instance || binding.Observer!=WindowsLaunchBoundary.Observe(me)) throw new UnauthorizedAccessException("observer binding");
         byte[] report=await reviewedObserver().WaitAsync(ct.Token);
         await SendFrame(pipe,JsonSerializer.SerializeToUtf8Bytes(new PublishedReport(binding,report,Bootstrap.Hash(report))),ct.Token);
