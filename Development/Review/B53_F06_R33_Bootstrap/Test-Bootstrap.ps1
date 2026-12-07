@@ -7,8 +7,8 @@ $results=[Collections.Generic.List[object]]::new()
 $real=[IO.File]::ReadAllBytes((Join-Path $BuildDirectory 'statement.json'))
 $build=[Text.Encoding]::UTF8.GetString($real)|ConvertFrom-Json -AsHashtable
 if($build.Candidate -cne $ExpectedHead){throw 'unexpected build evidence'}
-$issuer=[Security.Cryptography.ECDsa]::Create([Security.Cryptography.ECCurve]::NamedCurves.nistP256)
-$other=[Security.Cryptography.ECDsa]::Create([Security.Cryptography.ECCurve]::NamedCurves.nistP256)
+$issuer=[Security.Cryptography.ECDsa]::Create([Security.Cryptography.ECCurve+NamedCurves]::nistP256)
+$other=[Security.Cryptography.ECDsa]::Create([Security.Cryptography.ECCurve+NamedCurves]::nistP256)
 $command=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Installed-Command.ps1'))
 $verifier=Join-Path $PSScriptRoot 'Verify-Launcher.ps1'
 function Bytes($obj){return ,[Text.Encoding]::UTF8.GetBytes(($obj|ConvertTo-Json -Depth 8 -Compress))}
@@ -20,6 +20,7 @@ $cases=[ordered]@{
     'admitted'=''
     'replaced-launcher'='launcher digest rejected'
     'foreign-builder'='builder signature rejected'
+    'altered-signature'='builder signature rejected'
     'wrong-head'='unapproved build: Candidate'
     'wrong-tree'='unapproved build: Tree'
     'wrong-recipe'='unapproved build: Recipe'
@@ -39,12 +40,13 @@ try {
         $b=[ordered]@{};foreach($key in $build.Keys){$b[$key]=$build[$key]}
         $b.Launcher=Digest ([IO.File]::ReadAllBytes($launcher))
         $raw=Bytes $b
-        if($case -eq 'generated-launcher'){
+        if($case -in @('generated-launcher','replaced-launcher')){
             Copy-Item -LiteralPath (Join-Path $BuildDirectory 'Start-VerifiedIssuer.ps1') -Destination $launcher -Force
             $raw=$real
         }
         $keyForSignature=if($case -eq 'foreign-builder'){$other}else{$issuer}
         $sig=$keyForSignature.SignData($raw,[Security.Cryptography.HashAlgorithmName]::SHA256)
+        if($case -eq 'altered-signature'){$sig[0]=$sig[0] -bxor 1}
         $manifest=[ordered]@{Candidate=$build.Candidate;CandidateTree=$build.Tree;Images=$build.Images
             SourceHashes=@{'Development/Review/B53_F06_R33/Build-Roles.ps1'=$build.Recipe}
             Build=@{Statement=[Convert]::ToBase64String($raw);Signature=[Convert]::ToBase64String($sig)}}
