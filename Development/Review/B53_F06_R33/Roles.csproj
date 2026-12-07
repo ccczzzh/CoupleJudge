@@ -7,7 +7,8 @@
     <PublishSingleFile>true</PublishSingleFile>
     <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
     <EnableDefaultItems>false</EnableDefaultItems>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <DebugType>none</DebugType>
     <Deterministic>true</Deterministic>
     <PathMap>$(MSBuildProjectDirectory)=/reviewed</PathMap>

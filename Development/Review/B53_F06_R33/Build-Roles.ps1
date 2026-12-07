@@ -39,6 +39,26 @@ $toolBytes=[Text.Encoding]::UTF8.GetBytes(($tools|ConvertTo-Json -Compress))
 [IO.File]::WriteAllBytes((Join-Path $dest 'toolchain.json'),$toolBytes)
 $inputHashes|ConvertTo-Json|Set-Content (Join-Path $dest 'inputs.json')
 $images=[ordered]@{}
+# Emit a standalone verifier for provisioning outside the measured package.
+# Its trust comes from the externally pinned builder output, before issuer.exe
+# can execute. Embed the already exported sources so Add-Type never reopens
+# mutable source paths at launch.
+$usingLines=[Collections.Generic.SortedSet[string]]::new([StringComparer]::Ordinal)
+$bodies=foreach($name in $inputs){
+    if(!$name.EndsWith('.cs') -or $name -eq 'RoleMain.cs'){continue}
+    $body=foreach($line in [IO.File]::ReadAllLines((Join-Path $src $name))){
+        if($line -cmatch '^using [\w.]+;$'){$null=$usingLines.Add($line)}
+        elseif($line -cne 'namespace B53.R33;'){$line}
+    }
+    $body -join "`n"
+}
+$code=(@($usingLines)+@('namespace B53.R33;')+@($bodies)) -join "`n"
+Add-Type -TypeDefinition $code -ErrorAction Stop
+$encoded=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($code))
+$launcher="#Requires -Version 7.6.10`n`$ErrorActionPreference='Stop'`nAdd-Type -TypeDefinition ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('$encoded')))`nexit ([B53.R33.WindowsGrantSession]::StartVerifiedIssuer('$ExpectedHead').GetAwaiter().GetResult())`n"
+$launcherPath=Join-Path $dest 'Start-VerifiedIssuer.ps1'
+[IO.File]::WriteAllText($launcherPath,$launcher)
+$env:DOTNET_NOLOGO='1'
 $env:DOTNET_CLI_HOME=$dest
 $env:DOTNET_CLI_TELEMETRY_OPTOUT='1'
 $env:DOTNET_GENERATE_ASPNET_CERTIFICATE='false'
@@ -64,5 +84,6 @@ try {
 # A trusted offline builder signs these exact statement bytes. The owner
 # manifest carries that signature and pins a separately provisioned builder.
 $statement=[ordered]@{Candidate=$ExpectedHead;Tree=$tree;Sdk=$sdk;Runtime=$runtime;Target='win-x64';
-    Recipe=$inputHashes['Build-Roles.ps1'];Toolchain=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($toolBytes));Images=$images}
+    Recipe=$inputHashes['Build-Roles.ps1'];Toolchain=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($toolBytes));
+    Launcher=(Get-FileHash -LiteralPath $launcherPath).Hash;Images=$images}
 [IO.File]::WriteAllText((Join-Path $dest 'statement.json'),($statement|ConvertTo-Json -Compress))

@@ -84,6 +84,7 @@ try {
         if($wr.r32_review_reference_owner_supplied -cne $ReviewReference){throw 'controller report from another execution'}
         . (Section '    $report=[ordered]@{status=' '    $reportHash=Publish-Report')
         $report.r33_binding=$Request.Binding
+        $report.r33_evidence_sha256=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Convert]::FromBase64String($Request.Evidence)))
         [Console]::Out.Write(($report|ConvertTo-Json -Compress -Depth 24))
     } else {throw 'unknown role'}
 } finally {Release-Locks}

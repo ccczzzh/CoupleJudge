@@ -17,6 +17,7 @@ public static class ReviewCases
         byte[] raw=File.ReadAllBytes(Path.Combine(dir,"statement.json"));
         var b=Bootstrap.Parse<BuildStatement>(raw);
         Bootstrap.Equal(b.Candidate,expectedHead);
+        Bootstrap.Equal(b.Launcher,Bootstrap.Hash(File.ReadAllBytes(Path.Combine(dir,"Start-VerifiedIssuer.ps1"))));
         using var builder=ECDsa.Create(ECCurve.NamedCurves.nistP256);
         using var other=ECDsa.Create(ECCurve.NamedCurves.nistP256);
         var p=new RootPolicy("fixture",Convert.ToBase64String(other.ExportSubjectPublicKeyInfo()),"key",1,"manifest","audit","i","o","c","oa","ca",
@@ -130,15 +131,17 @@ public static class ReviewCases
         }
         case 23: {
             var b=new ReportBinding(Guid.NewGuid(),"manifest",Guid.NewGuid(),new Peer("observer",1,10),new Peer("child",2,20));
-            byte[] bytes=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b}); var frame=new PublishedReport(b,bytes,Bootstrap.Hash(bytes));
-            WindowsGrantSession.AuthenticateReport(b,b.Observer,frame);
+            string evidence=Bootstrap.Hash("observed"u8.ToArray());
+            byte[] bytes=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b,r33_evidence_sha256=evidence}); var frame=new PublishedReport(b,bytes,Bootstrap.Hash(bytes));
+            WindowsGrantSession.AuthenticateReport(b,b.Observer,frame,evidence);
+            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame,Bootstrap.Hash("other"u8.ToArray())),typeof(InvalidDataException));
             foreach(var wrong in new[]{b with {Approval=Guid.NewGuid()},b with {Instance=Guid.NewGuid()},
                 b with {Manifest="other"},b with {Observer=b.Observer with {Created=11}},b with {Controller=b.Controller with {Pid=3}}})
-                Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Binding=wrong}),typeof(UnauthorizedAccessException));
-            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Controller,frame),typeof(UnauthorizedAccessException));
+                Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Binding=wrong},evidence),typeof(UnauthorizedAccessException));
+            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Controller,frame,evidence),typeof(UnauthorizedAccessException));
             byte[] stale=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b with {Instance=Guid.NewGuid()}});
-            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,new PublishedReport(b,stale,Bootstrap.Hash(stale))),typeof(UnauthorizedAccessException));
-            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Bytes="altered"u8.ToArray()}),typeof(InvalidDataException));
+            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,new PublishedReport(b,stale,Bootstrap.Hash(stale)),evidence),typeof(UnauthorizedAccessException));
+            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Bytes="altered"u8.ToArray()},evidence),typeof(InvalidDataException));
             break;
         }
         case 24: {

@@ -62,6 +62,24 @@ function Test-ObserverEvidence {
     $caught=$false
     try {Assert-ExactArgv @('git','other') @('git','status')}catch {$caught=$true}
     if(!$caught){throw 'archived observer accepted changed command'}
+    $fn=$archiveAst.Find({param($a) $a -is [Management.Automation.Language.FunctionDefinitionAst] -and $a.Name -ceq 'Assert-CallEvidence'},$true)
+    . ([scriptblock]::Create($fn.Extent.Text))
+    # Substitute only the file-handle provider for this synthetic observation.
+    # Exercise the archived verifier on real bytes and its actual digest check.
+    Add-Type 'public static class B53R31Native { public static string Sha256(System.IO.Stream s) {s.Position=0;return System.Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(s)).ToLowerInvariant();} }'
+    $memory=[IO.MemoryStream]::new([byte[]](1,2,3))
+    function Lock-File($path){return ,$memory}
+    try {
+        $record=@{started=$true;tree_empty=$true;exit_code=0;timed_out=$false;primary_failure=$null;cleanup_failure=$null;evidence_failure=$null}
+        foreach($stream in @('stdout','stderr')){
+            $record[$stream]=@{file="fixture.$stream";bytes=3;sha256=[B53R31Native]::Sha256($memory)}
+        }
+        Assert-CallEvidence $record $evidence 'fixture'
+        $memory.Position=0;$memory.WriteByte(99)
+        $caught=$false
+        try {Assert-CallEvidence $record $evidence 'fixture'}catch {$caught=$_.Exception.Message -eq 'STREAM_EVIDENCE_MISMATCH'}
+        if(!$caught){throw 'archived observer accepted substituted stream'}
+    } finally {$memory.Dispose()}
 }
 function Write-New([string]$Name,[string]$Text) {
     $path=Join-Path $evidence $Name

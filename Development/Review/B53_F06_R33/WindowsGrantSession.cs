@@ -18,6 +18,28 @@ public static class WindowsGrantSession
 {
     private static string PipeName(Guid id,string role) => "BTWN.R33."+id.ToString("N")+"."+role;
     private static long Now() => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+    // Entry for the independently pinned provisioning-side PowerShell host.
+    // A substituted issuer cannot be its own first verifier.
+    public static async Task<int> StartVerifiedIssuer(string expectedHead)
+    {
+        using var store=new ProtectedStore();
+        var (policy,release,_,_)=Bootstrap.Load(store);
+        Bootstrap.Equal(release.Candidate,expectedHead);
+        store.CheckPackage();
+        var git=new GitSnapshot(id=>store.Read("objects/"+id[..2]+"/"+id[2..],32*1024*1024));
+        git.Verify(release);
+        git.VerifyArchivedSources();
+        BuildVerification.Verify(policy,release,store.FileHash);
+        var start=new ProcessStartInfo(Path.Combine(ProtectedStore.Root,"issuer.exe")){
+            UseShellExecute=false,WorkingDirectory=ProtectedStore.Root
+        };
+        start.Environment.Clear();
+        start.Environment["SystemRoot"]=@"C:\Windows";
+        start.Environment["WINDIR"]=@"C:\Windows";
+        using var issuer=Process.Start(start) ?? throw new IOException("issuer launch");
+        await issuer.WaitForExitAsync();
+        return issuer.ExitCode;
+    }
     private static async Task<byte[]> ReadFrame(Stream pipe,int max,CancellationToken ct)
     {
         var prefix=new byte[4];
@@ -36,20 +58,24 @@ public static class WindowsGrantSession
         await pipe.WriteAsync(data,ct);
         await pipe.FlushAsync(ct);
     }
-    internal static ObservedRun AuthenticateReport(ReportBinding expected,Peer observed,PublishedReport frame)
+    internal static ObservedRun AuthenticateReport(ReportBinding expected,Peer observed,PublishedReport frame,string evidenceHash)
     {
         if(observed!=expected.Observer || frame.Binding!=expected || frame.Bytes==null || frame.Bytes.Length>1048576)
             throw new UnauthorizedAccessException("report publisher or launch");
         Bootstrap.Equal(Bootstrap.Hash(frame.Bytes),frame.Sha256);
         using var json=JsonDocument.Parse(frame.Bytes);
-        int count=0;
+        int count=0,observations=0;
         foreach(var property in json.RootElement.EnumerateObject()) {
+            if(property.Name=="r33_evidence_sha256") {
+                Bootstrap.Equal(property.Value.GetString(),evidenceHash);
+                observations++;
+            }
             if(property.Name!="r33_binding") continue;
             count++;
             if(property.Value.Deserialize<ReportBinding>(Bootstrap.Json)!=expected)
                 throw new UnauthorizedAccessException("stale observer payload");
         }
-        if(count!=1) throw new InvalidDataException("missing or duplicate report binding");
+        if(count!=1 || observations!=1) throw new InvalidDataException("missing or duplicate report binding");
         return new ObservedRun(0,0,false,true,true,new MemoryStream(frame.Bytes,false),frame.Sha256);
     }
     internal sealed record Seal(byte[] Content,byte[] Signature);
@@ -157,7 +183,7 @@ public static class WindowsGrantSession
             await SendFrame(op,evidence,ct);
             // Verify the sender after the final pipe read, while it waits for our receipt.
             var frame=Bootstrap.Parse<PublishedReport>(await ReadFrame(op,1500000,ct));
-            var observed=AuthenticateReport(binding,boundary.ConnectedPeer(),frame);
+            var observed=AuthenticateReport(binding,boundary.ConnectedPeer(),frame,Bootstrap.Hash(evidence));
             string reportName=prefix+"."+instance.ToString("N")+".report";
             Audit(ProtectedStore.Ledger,reportName,frame,audit);
             await op.WriteAsync(new byte[]{1},ct);

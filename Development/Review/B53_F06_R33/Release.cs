@@ -19,14 +19,14 @@ internal sealed record Release(string Candidate,string CandidateTree,string Gove
     Dictionary<string,string> SourceHashes,Dictionary<string,string> Images, BuildProof Build=null);
 internal sealed record BuildProof(byte[] Statement,byte[] Signature);
 internal sealed record BuildStatement(string Candidate,string Tree,string Sdk,string Runtime,string Target,
-    string Recipe,string Toolchain,Dictionary<string,string> Images);
+    string Recipe,string Toolchain,string Launcher,Dictionary<string,string> Images);
 internal static class BuildVerification
 {
     internal static void Verify(RootPolicy policy,Release release,Func<string,string> measure)
     {
         var proof=release.Build ?? throw new InvalidDataException("missing build proof");
         byte[] spki=Convert.FromBase64String(policy.BuilderSpki ?? throw new InvalidDataException("builder key missing"));
-        if(Convert.ToBase64String(spki)==policy.OwnerSpki) throw new InvalidDataException("builder must be independent");
+        if(spki.AsSpan().SequenceEqual(Convert.FromBase64String(policy.OwnerSpki))) throw new InvalidDataException("builder must be independent");
         using var signer=ECDsa.Create();
         signer.ImportSubjectPublicKeyInfo(spki,out int used);
         if(used!=spki.Length || signer.KeySize!=256 ||
