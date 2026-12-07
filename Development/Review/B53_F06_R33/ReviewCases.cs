@@ -12,6 +12,30 @@ namespace B53.R33;
 
 public static class ReviewCases
 {
+    public static void VerifyBuiltRoles(string dir,string expectedHead)
+    {
+        byte[] raw=File.ReadAllBytes(Path.Combine(dir,"statement.json"));
+        var b=Bootstrap.Parse<BuildStatement>(raw);
+        Bootstrap.Equal(b.Candidate,expectedHead);
+        using var builder=ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        using var other=ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        var p=new RootPolicy("fixture",Convert.ToBase64String(other.ExportSubjectPublicKeyInfo()),"key",1,"manifest","audit","i","o","c","oa","ca",
+            Convert.ToBase64String(builder.ExportSubjectPublicKeyInfo()));
+        var proof=new BuildProof(raw,builder.SignData(raw,HashAlgorithmName.SHA256));
+        var r=new Release(expectedHead,b.Tree,"g","t","r","v",1,"p",new() {
+            ["Development/Review/B53_F06_R33/Build-Roles.ps1"]=b.Recipe},b.Images,proof);
+        string ImagePath(string name)=>Path.Combine(dir,Path.GetFileNameWithoutExtension(name),name);
+        string Measure(string name)=>Bootstrap.Hash(File.ReadAllBytes(ImagePath(name)));
+        BuildVerification.Verify(p,r,Measure);
+        foreach(string name in b.Images.Keys) {
+            byte[] changed=File.ReadAllBytes(ImagePath(name));
+            changed[^1]^=1;
+            Reject(()=>BuildVerification.Verify(p,r,n=>n==name?Bootstrap.Hash(changed):Measure(n)),typeof(InvalidDataException));
+        }
+        Reject(()=>BuildVerification.Verify(p,r with {Candidate=b.Tree},Measure),typeof(InvalidDataException));
+        Reject(()=>BuildVerification.Verify(p,r with {Build=null},Measure),typeof(InvalidDataException));
+        Reject(()=>BuildVerification.Verify(p,r with {Build=proof with {Signature=other.SignData(raw,HashAlgorithmName.SHA256)}},Measure),typeof(UnauthorizedAccessException));
+    }
     private static void Reject(Action test,Type error)
     {
         try { test(); } catch(Exception ex) when(ex.GetType()==error) {return;}

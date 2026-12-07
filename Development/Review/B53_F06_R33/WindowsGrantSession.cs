@@ -125,9 +125,7 @@ public static class WindowsGrantSession
             var git=new GitSnapshot(id=>store.Read("objects/"+id[..2]+"/"+id[2..],32*1024*1024));
             git.Verify(release);
             git.VerifyArchivedSources();
-            if(release.Images.Count!=3) throw new InvalidDataException("unexpected executable set");
-            foreach(string role in new[]{"issuer","observer","controller"})
-                Bootstrap.Equal(store.FileHash(role+".exe"),release.Images[role+".exe"]);
+            BuildVerification.Verify(policy,release,store.FileHash);
             using var op=WindowsLauncher.Pipe(PipeName(instance,"observer"),policy.Issuer,policy.Observer);
             using var cp=WindowsLauncher.Pipe(PipeName(instance,"controller"),policy.Issuer,policy.Controller);
             using var observer=WindowsLauncher.Start("observer",policy.ObserverAccount,policy.Observer,instance,job);
@@ -143,11 +141,20 @@ public static class WindowsGrantSession
             var launch=boundary.HeldLaunch();
             var binding=new ReportBinding(approval.Id,approval.Manifest,instance,launch.Observer,launch.Child);
             await SendFrame(op,JsonSerializer.SerializeToUtf8Bytes(binding),ct);
+            await Hello(op,1,ct);
             active=cp;
             await cp.WaitForConnectionAsync(ct);
             await Hello(cp,2,ct);
             await channel.ChildConnected(cp,ct);
+            await SendFrame(cp,JsonSerializer.SerializeToUtf8Bytes(binding),ct);
+            byte[] evidence=await ReadFrame(cp,ReviewedRoles.MaxEvidence,ct);
+            if(boundary.ConnectedPeer()!=binding.Controller) throw new UnauthorizedAccessException("controller evidence sender");
+            await cp.WriteAsync(new byte[]{1},ct);
+            await cp.FlushAsync(ct);
+            await child.WaitForExitAsync(ct);
+            if(child.ExitCode!=0) throw new InvalidDataException("controller role failed");
             active=op;
+            await SendFrame(op,evidence,ct);
             // Verify the sender after the final pipe read, while it waits for our receipt.
             var frame=Bootstrap.Parse<PublishedReport>(await ReadFrame(op,1500000,ct));
             var observed=AuthenticateReport(binding,boundary.ConnectedPeer(),frame);
@@ -192,7 +199,7 @@ public static class WindowsGrantSession
     }
     // Called only by the measured role image. Observer retains its live
     // connection until the issuer acknowledges its exact report bytes.
-    public static async Task RunObserver(Guid instance,Func<ReportBinding,Task<byte[]>> reviewedObserver)
+    internal static async Task RunObserver(Guid instance)
     {
         using var store=new ProtectedStore();
         var policy=Bootstrap.Parse<RootPolicy>(store.Read("policy.json"));
@@ -201,11 +208,19 @@ public static class WindowsGrantSession
         var binding=Bootstrap.Parse<ReportBinding>(await ReadFrame(pipe,4096,ct.Token));
         using var me=LaunchedProcess.Query(Environment.ProcessId);
         if(binding.Instance!=instance || binding.Observer!=WindowsLaunchBoundary.Observe(me)) throw new UnauthorizedAccessException("observer binding");
-        byte[] report=await reviewedObserver(binding).WaitAsync(ct.Token);
+        using var child=LaunchedProcess.Query(binding.Controller.Pid);
+        if(WindowsLaunchBoundary.Observe(child)!=binding.Controller) throw new UnauthorizedAccessException("controller generation");
+        // Retain the controller process object before it receives its grant.
+        await pipe.WriteAsync(new byte[]{1},ct.Token);
+        await pipe.FlushAsync(ct.Token);
+        byte[] input=await ReadFrame(pipe,ReviewedRoles.MaxEvidence,ct.Token);
+        await child.WaitForExitAsync(ct.Token);
+        if(child.ExitCode!=0) throw new InvalidDataException("observed controller exit");
+        byte[] report=await ReviewedRoles.Observe(binding,child.ExitCode,input,store,ct.Token);
         await SendFrame(pipe,JsonSerializer.SerializeToUtf8Bytes(new PublishedReport(binding,report,Bootstrap.Hash(report))),ct.Token);
         await Hello(pipe,1,ct.Token);
     }
-    public static async Task RunController(Guid instance,Func<Task> reviewedController)
+    internal static async Task RunController(Guid instance)
     {
         using var store=new ProtectedStore();
         var policy=Bootstrap.Parse<RootPolicy>(store.Read("policy.json"));
@@ -218,6 +233,12 @@ public static class WindowsGrantSession
             await pipe.FlushAsync(ct.Token);
             await Hello(pipe,1,ct.Token);
         } finally {CryptographicOperations.ZeroMemory(grant);}
-        await reviewedController().WaitAsync(ct.Token);
+        var binding=Bootstrap.Parse<ReportBinding>(await ReadFrame(pipe,4096,ct.Token));
+        using var me=LaunchedProcess.Query(Environment.ProcessId);
+        if(binding.Instance!=instance || WindowsLaunchBoundary.Observe(me)!=binding.Controller)
+            throw new UnauthorizedAccessException("controller binding");
+        byte[] evidence=await ReviewedRoles.Control(binding,store,ct.Token);
+        await SendFrame(pipe,evidence,ct.Token);
+        await Hello(pipe,1,ct.Token);
     }
 }

@@ -107,7 +107,11 @@ internal sealed class ProtectedStore : IDisposable
     }
     internal string FileHash(string name)
     {
-        var handle=Hold(Path.Combine(Root,name),false);
+        return ExternalToolHash(Path.Combine(Root,name));
+    }
+    internal string ExternalToolHash(string path)
+    {
+        var handle=Hold(path,false);
         using var stream=new FileStream(new SafeFileHandle(handle.DangerousGetHandle(),false),FileAccess.Read);
         stream.Position=0;
         return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream));

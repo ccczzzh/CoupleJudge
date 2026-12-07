@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/reviewed</PathMap>
+    <AssemblyName>$(Role)</AssemblyName>
+    <DefineConstants>$(DefineConstants);$(Role)</DefineConstants>
+    <RuntimeFrameworkVersion>10.0.12</RuntimeFrameworkVersion>
+    <RollForward>Disable</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="RoleMain.cs;GrantIssuer.cs;GrantChannel.cs;ObservedRun.cs;ProtectedStore.cs;Release.cs;WindowsGrantSession.cs;WindowsLaunchBoundary.cs;WindowsLauncher.cs;ReviewedRoles.cs" />
+    <EmbeddedResource Include="Observe.ps1" LogicalName="B53.Observe.ps1" />
+  </ItemGroup>
+</Project>

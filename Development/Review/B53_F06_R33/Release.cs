@@ -13,10 +13,40 @@ using System.Text.RegularExpressions;
 namespace B53.R33;
 
 internal sealed record RootPolicy(string Owner,string OwnerSpki,string KeyId,int Epoch,string ManifestHash,string AuditKeyId,
-    string Issuer,string Observer,string Controller,string ObserverAccount,string ControllerAccount);
+    string Issuer,string Observer,string Controller,string ObserverAccount,string ControllerAccount,string BuilderSpki=null);
 internal sealed record Release(string Candidate,string CandidateTree,string Governance,string GovernanceTree,
     string RegistryBlob,string RegistryVersion,int RegistryCount,string PolicyBinding,
-    Dictionary<string,string> SourceHashes,Dictionary<string,string> Images);
+    Dictionary<string,string> SourceHashes,Dictionary<string,string> Images, BuildProof Build=null);
+internal sealed record BuildProof(byte[] Statement,byte[] Signature);
+internal sealed record BuildStatement(string Candidate,string Tree,string Sdk,string Runtime,string Target,
+    string Recipe,string Toolchain,Dictionary<string,string> Images);
+internal static class BuildVerification
+{
+    internal static void Verify(RootPolicy policy,Release release,Func<string,string> measure)
+    {
+        var proof=release.Build ?? throw new InvalidDataException("missing build proof");
+        byte[] spki=Convert.FromBase64String(policy.BuilderSpki ?? throw new InvalidDataException("builder key missing"));
+        if(Convert.ToBase64String(spki)==policy.OwnerSpki) throw new InvalidDataException("builder must be independent");
+        using var signer=ECDsa.Create();
+        signer.ImportSubjectPublicKeyInfo(spki,out int used);
+        if(used!=spki.Length || signer.KeySize!=256 ||
+            !signer.VerifyData(proof.Statement,proof.Signature,HashAlgorithmName.SHA256))
+            throw new UnauthorizedAccessException("builder signature");
+        var b=Bootstrap.Parse<BuildStatement>(proof.Statement);
+        Bootstrap.Equal(b.Candidate,release.Candidate);
+        Bootstrap.Equal(b.Tree,release.CandidateTree);
+        Bootstrap.Equal(b.Sdk,"10.0.401");
+        Bootstrap.Equal(b.Runtime,"10.0.12");
+        Bootstrap.Equal(b.Target,"win-x64");
+        Bootstrap.Equal(b.Recipe,release.SourceHashes["Development/Review/B53_F06_R33/Build-Roles.ps1"]);
+        if(!Regex.IsMatch(b.Toolchain,@"\A[0-9A-F]{64}\z") || b.Images.Count!=3 || release.Images.Count!=3)
+            throw new InvalidDataException("build inputs or role set");
+        foreach(string name in new[]{"issuer.exe","observer.exe","controller.exe"}) {
+            Bootstrap.Equal(b.Images[name],release.Images[name]);
+            Bootstrap.Equal(measure(name),b.Images[name]);
+        }
+    }
+}
 internal sealed record SignedApproval(Approval Approval,string Signature);
 internal static class Bootstrap
 {
@@ -43,7 +73,7 @@ internal static class Bootstrap
         return key;
     }
     internal static string PolicyDigest(RootPolicy p) => Hash(JsonSerializer.SerializeToUtf8Bytes(
-        new {p.Owner,p.KeyId,p.Epoch,p.AuditKeyId,p.Issuer,p.Observer,p.Controller,p.ObserverAccount,p.ControllerAccount}));
+        new {p.Owner,p.KeyId,p.Epoch,p.AuditKeyId,p.Issuer,p.Observer,p.Controller,p.ObserverAccount,p.ControllerAccount,p.BuilderSpki}));
     internal static (RootPolicy,Release,byte[],SignedApproval) Load(ProtectedStore store)
     {
         var p=Parse<RootPolicy>(store.Read("policy.json"));
@@ -86,7 +116,7 @@ internal sealed class GitSnapshot
     internal static readonly string[] Implementation = {
         "GrantChannel.cs","GrantIssuer.cs","Manifest.cs","ObservedRun.cs","WindowsGrantSession.cs",
         "WindowsLaunchBoundary.cs","SyntheticTests.cs","Run-Synthetic.ps1","ProtectedStore.cs","Release.cs",
-        "WindowsLauncher.cs","ReviewCases.cs"
+        "WindowsLauncher.cs","ReviewCases.cs","RoleMain.cs","ReviewedRoles.cs","Observe.ps1","Roles.csproj","global.json","Build-Roles.ps1"
     };
     internal static readonly string[] GovernanceFiles = {
         "AGENTS.md","TODOLIST.md","docs/INDEX.md","docs/LESSONS_LEARNED.md","docs/BASELINE_REGISTRY.json",

@@ -1,18 +1,68 @@
 #Requires -Version 7.6.10
 param([Parameter(Mandatory)][ValidatePattern('^pr75-[a-z0-9-]{1,40}$')][string]$Run,
+    [Parameter(Mandatory)][ValidatePattern('\A[0-9a-f]{40}\z')][string]$ExpectedHead,
+    [ValidatePattern('\A(?:[1-9][0-9]*)(?:,[1-9][0-9]*)*\z')][string]$Cases,
     [switch]$Worker,[switch]$Contender)
 $ErrorActionPreference='Stop'
-$root='E:\Code\Unity Hub\Code\CoupleJudge\Development\R33Evidence'
+$root='E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs'
 $evidence=Join-Path $root $Run
 $files=@('GrantIssuer.cs','GrantChannel.cs','Manifest.cs','ObservedRun.cs','WindowsGrantSession.cs',
-    'WindowsLaunchBoundary.cs','ProtectedStore.cs','Release.cs','WindowsLauncher.cs','SyntheticTests.cs','ReviewCases.cs')
+    'WindowsLaunchBoundary.cs','ProtectedStore.cs','Release.cs','WindowsLauncher.cs','SyntheticTests.cs','ReviewCases.cs','ReviewedRoles.cs')
 $names=@('valid grant and audit','foreign signer','signed field modification','owner scope and ID',
     'validity boundaries','source and governing file drift','registry binding','issuer principal',
     'observer authentication','child SID and PID','process generation','exact job membership',
     'observer lifetime','invalid capability','repeat redemption','restart approval replay',
     'concurrent redemption','audit fault burns grant','protected root substitution and rotation',
     'verified Git objects and complete source set','two-role Job policy','storage descriptor rejection',
-    'authenticated report and replay binding','signed audit tamper rejection','cross-process exclusive grant and restart')
+    'authenticated report and replay binding','signed audit tamper rejection','cross-process exclusive grant and restart','independent build statement and substituted images',
+    'reviewed observer input and archived evidence checks')
+function Test-ObserverEvidence {
+    $tokens=$null;$errors=$null
+    $ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot 'Observe.ps1'),[ref]$tokens,[ref]$errors)
+    if($errors.Count){throw 'adapter syntax'}
+    $def=$ast.Find({param($a) $a -is [Management.Automation.Language.FunctionDefinitionAst] -and $a.Name -ceq 'Read-ObserverBundle'},$true)
+    . ([scriptblock]::Create($def.Extent.Text))
+    $binding=[ordered]@{Approval='a';Instance='b';Manifest='c'}
+    $data=@{Binding=$binding;Files=@{'controller.stdout'='YWJj'};Record=@{}}
+    $req=@{Binding=$binding;Exit=0;Evidence=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($data|ConvertTo-Json -Depth 8)))}
+    $null=Read-ObserverBundle $req @('controller.stdout')
+    foreach($change in @('exit','instance','file','report')){
+        $bad=$req.Clone();$name='controller.stdout'
+        switch($change){
+            'exit' {$bad.Exit=1}
+            instance {$bad.Binding=@{Instance='old'}}
+            file {$name='missing.stderr'}
+            report {$bad.Evidence=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('{"status":"PASS"}'))}
+        }
+        $caught=$false
+        try {$null=Read-ObserverBundle $bad @($name)}catch {$caught=$true}
+        if(!$caught){throw "observer accepted $change"}
+    }
+    # Exercise the archived stream verifier against a synthetic observation.
+    $archive='736bf0e596d92483593cd79ee99f501eb634c319:Development/Review/B53_INTEGRATION_RESUME_R3_2_20261205/CJ_B53_INTEGRATION_RESUME_R3_2_OBSERVER.ps1'
+    $project=(Get-Item $root).Parent.Parent.FullName
+    $lines=git -C $project cat-file blob $archive
+    if($LASTEXITCODE){throw 'archive unavailable'}
+    $text=($lines -join "`n")+"`n"
+    if([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($text))) -cne '0D038ED4D891BA74EBBFE339E4064E505A0FAE2054B2A857F0A04E08B878CA36'){throw 'archived validator identity'}
+    $source=$text
+    $def=$ast.Find({param($a) $a -is [Management.Automation.Language.FunctionDefinitionAst] -and $a.Name -ceq 'Section'},$true)
+    . ([scriptblock]::Create($def.Extent.Text))
+    foreach($bounds in @(
+        @('$ObserverSourceSha256=','$outerRun=$null;'),
+        @('$envCopy=[Collections.Generic.Dictionary','    $controllerReport=Join-Path'),
+        @('    Assert-CallEvidence $outerRecord','    Lock-Directory $controllerRun'),
+        @('    $controllerReport=Join-Path','    foreach($pair in @(@($controller,$SourceHash)'),
+        @('    $report=[ordered]@{status=','    $reportHash=Publish-Report')
+    )){$null=Section $bounds[0] $bounds[1]}
+    $archiveAst=[Management.Automation.Language.Parser]::ParseInput($text,[ref]$tokens,[ref]$errors)
+    $fn=$archiveAst.Find({param($a) $a -is [Management.Automation.Language.FunctionDefinitionAst] -and $a.Name -ceq 'Assert-ExactArgv'},$true)
+    . ([scriptblock]::Create($fn.Extent.Text))
+    Assert-ExactArgv @('git','status') @('git','status')
+    $caught=$false
+    try {Assert-ExactArgv @('git','other') @('git','status')}catch {$caught=$true}
+    if(!$caught){throw 'archived observer accepted changed command'}
+}
 function Write-New([string]$Name,[string]$Text) {
     $path=Join-Path $evidence $Name
     $stream=[IO.FileStream]::new($path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read)
@@ -51,14 +101,37 @@ try {
     $part=[IO.DirectoryInfo]::new($root)
     while($null -ne $part){$chain.Push($part.FullName);$part=$part.Parent}
     foreach($p in $chain){$holds.Add([R33EvidencePath]::Hold($p))}
-    if(-not ($Worker -or $Contender)){[R33EvidencePath]::Create($evidence)}
+    if(-not ($Worker -or $Contender)){[R33EvidencePath]::Create($evidence);$created=$true}
     $holds.Add([R33EvidencePath]::Hold($evidence))
+    $lease=Join-Path $evidence 'active-run'
+    if($Worker -or $Contender){
+        # DeleteOnClose makes the lease absent in completed runs. Opening read
+        # only with shared access requires the live parent's original handle.
+        $holds.Add([IO.File]::Open($lease,'Open','Read',([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete)))
+    } else {
+        $holds.Add([IO.FileStream]::new($lease,'CreateNew','ReadWrite',([IO.FileShare]::Read -bor [IO.FileShare]::Delete),1,[IO.FileOptions]::DeleteOnClose))
+    }
+    $repo=(Get-Item -LiteralPath $PSScriptRoot).Parent.Parent.Parent.FullName
+    $head=git -c "safe.directory=$($repo.Replace('\','/'))" -C $repo rev-parse --verify HEAD
+    if($LASTEXITCODE -ne 0){throw 'source HEAD unavailable'}
+    if($head -cne $ExpectedHead){throw 'source HEAD differs from external approval'}
+    $hashes=foreach($name in ($files+@('Run-Synthetic.ps1','Build-Roles.ps1','RoleMain.cs','Observe.ps1','global.json','Roles.csproj'))){
+        $path=Join-Path $PSScriptRoot $name
+        $holds.Add([IO.File]::Open($path,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read))
+        $blob=git -c "safe.directory=$($repo.Replace('\','/'))" -C $repo rev-parse "${head}:Development/Review/B53_F06_R33/$name"
+        if($LASTEXITCODE -ne 0){throw 'missing committed source'}
+        $actual=git -c "safe.directory=$($repo.Replace('\','/'))" -C $repo hash-object --no-filters -- $path
+        if($LASTEXITCODE -ne 0 -or $actual -cne $blob){throw "source differs from HEAD: $name"}
+        [ordered]@{file=$name;sha256=(Get-FileHash -LiteralPath $path).Hash;blob=$blob}
+    }
+    $selected=if($Cases){@($Cases.Split(',') | ForEach-Object {[int]$_})}else{1..$names.Count}
+    if(@($selected | Where-Object {$_ -gt $names.Count}).Count){throw 'unknown case'}
     if(-not ($Worker -or $Contender)){
         $psi=[Diagnostics.ProcessStartInfo]::new([Environment]::ProcessPath)
         $psi.UseShellExecute=$false
         $psi.RedirectStandardOutput=$true
         $psi.RedirectStandardError=$true
-        foreach($arg in @('-NoProfile','-NonInteractive','-File',$PSCommandPath,'-Run',$Run,'-Worker')){$psi.ArgumentList.Add($arg)}
+        foreach($arg in @('-NoProfile','-NonInteractive','-File',$PSCommandPath,'-Run',$Run,'-ExpectedHead',$ExpectedHead,'-Cases',($selected -join ','),'-Worker')){$psi.ArgumentList.Add($arg)}
         $process=[Diagnostics.Process]::Start($psi)
         $out=$process.StandardOutput.ReadToEndAsync()
         $err=$process.StandardError.ReadToEndAsync()
@@ -69,17 +142,6 @@ try {
         [Console]::Out.Write($out.Result);[Console]::Error.Write($err.Result)
         exit $process.ExitCode
     }
-    $repo=(Get-Item -LiteralPath $PSScriptRoot).Parent.Parent.Parent.FullName
-    $head=git -C $repo rev-parse HEAD
-    if($LASTEXITCODE -ne 0){throw 'source HEAD unavailable'}
-    $hashes=foreach($name in ($files+'Run-Synthetic.ps1')){
-        $path=Join-Path $PSScriptRoot $name
-        $blob=git -C $repo rev-parse "${head}:Development/Review/B53_F06_R33/$name"
-        if($LASTEXITCODE -ne 0){throw 'missing committed source'}
-        $actual=git -C $repo hash-object --no-filters -- $path
-        if($LASTEXITCODE -ne 0 -or $actual -cne $blob){throw "source differs from HEAD: $name"}
-        [ordered]@{file=$name;sha256=(Get-FileHash -LiteralPath $path).Hash;blob=$blob}
-    }
     $compiled=$false
     $results=@()
     $failure=$null
@@ -89,16 +151,16 @@ try {
         if($Contender){exit ([B53.R33.SyntheticTests]::Contend($evidence))}
         $compiled=$true
         Write-Output 'Add-Type compiled all candidate and synthetic C# sources.'
-        for ($i=1;$i -le $names.Count;$i++){
+        foreach ($i in $selected){
             $detail=$null
             try {
                 if($i -le 18){[B53.R33.SyntheticTests]::Run($i,$evidence)}
                 elseif($i -lt 25){[B53.R33.ReviewCases]::Run($i)}
-                else {
+                elseif($i -eq 25) {
                     [B53.R33.SyntheticTests]::PrepareContenders($evidence)
                     $start=[Diagnostics.ProcessStartInfo]::new([Environment]::ProcessPath)
                     $start.UseShellExecute=$false
-                    foreach($a in @('-NoProfile','-NonInteractive','-File',$PSCommandPath,'-Run',$Run,'-Contender')){$start.ArgumentList.Add($a)}
+                    foreach($a in @('-NoProfile','-NonInteractive','-File',$PSCommandPath,'-Run',$Run,'-ExpectedHead',$ExpectedHead,'-Cases','25','-Contender')){$start.ArgumentList.Add($a)}
                     $left=[Diagnostics.Process]::Start($start)
                     $right=[Diagnostics.Process]::Start($start)
                     $left.WaitForExit();$right.WaitForExit()
@@ -106,6 +168,17 @@ try {
                     $codes=@($left.ExitCode,$right.ExitCode) | Sort-Object
                     if(($codes -join ',') -ne '0,17' -or $later.ExitCode -ne 17){throw "contender outcomes $codes, restart $($later.ExitCode)"}
                     Write-Output "Contenders $($left.ExitCode), $($right.ExitCode). Fresh process $($later.ExitCode)."
+                } elseif($i -eq 26) {
+                    foreach($build in @('build-a','build-b')){
+                        $dest=Join-Path $evidence $build
+                        & ([Environment]::ProcessPath) -NoProfile -NonInteractive -File (Join-Path $PSScriptRoot 'Build-Roles.ps1') -ExpectedHead $ExpectedHead -Output $dest
+                        if($LASTEXITCODE){throw "build failed in $build"}
+                        [B53.R33.ReviewCases]::VerifyBuiltRoles($dest,$ExpectedHead)
+                    }
+                    if((Get-FileHash (Join-Path $evidence 'build-a/statement.json')).Hash -cne
+                        (Get-FileHash (Join-Path $evidence 'build-b/statement.json')).Hash){throw 'independent build outputs differ'}
+                } else {
+                    Test-ObserverEvidence
                 }
             }
             catch {$detail=$_.Exception.GetBaseException().Message}
@@ -114,13 +187,17 @@ try {
             Write-Output "$i $($names[$i-1]) $status $detail"
         }
     } catch {$failure=$_.Exception.Message;[Console]::Error.WriteLine($failure)}
-    $exitCode=[int](-not $compiled -or $results.Count -ne $names.Count -or @($results|Where-Object status -eq FAIL).Count -gt 0)
-    $compile=[ordered]@{operation='Add-Type -Path (11 named C# sources) -ErrorAction Stop';success=$compiled;error=$failure}
+    $exitCode=[int](-not $compiled -or $results.Count -ne @($selected).Count -or @($results|Where-Object status -eq FAIL).Count -gt 0)
+    $compile=[ordered]@{operation='Add-Type -Path (12 named C# sources) -ErrorAction Stop';success=$compiled;error=$failure}
     Write-New 'compile.json' ($compile|ConvertTo-Json)
-    $report=[ordered]@{head=$head;sources=$hashes;compile=$compile;exit=$exitCode;results=$results;
+    $report=[ordered]@{expectedHead=$ExpectedHead;head=$head;sources=$hashes;compile=$compile;exit=$exitCode;results=$results;
         scope='Synthetic only. No candidate native calls, accounts, ACL changes, key deployment or runtime.';
         os=[Environment]::OSVersion.VersionString;arch=[Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString();
         pwsh=$PSVersionTable.PSVersion.ToString();dotnet=[Environment]::Version.ToString();git=(git --version)}
     Write-New 'results.json' ($report|ConvertTo-Json -Depth 8)
     exit $exitCode
+} catch {
+    if($created){Write-New 'failure.txt' $_.Exception.Message;Write-New 'failure-exit.txt' '1'}
+    [Console]::Error.WriteLine($_.Exception.Message)
+    exit 1
 } finally {foreach($h in $holds){$h.Dispose()}}
