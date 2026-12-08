@@ -1,0 +1,25 @@
+Add-Type compiled all candidate and synthetic C# sources.
+1 valid grant and audit PASS 
+2 foreign signer PASS 
+3 signed field modification PASS 
+4 owner scope and ID PASS 
+15 repeat redemption PASS 
+16 restart approval replay PASS 
+18 audit fault burns grant PASS 
+19 protected root substitution and rotation PASS 
+20 verified Git objects and complete source set PASS 
+23 authenticated report and replay binding PASS 
+28 signed native-only dispatch, observation and replay PASS 
+  Determining projects to restore...
+  Restored E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-isolated-fba4cd9c4a2d474b\build-a\src\Roles.csproj (in 86 ms).
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-isolated-fba4cd9c4a2d474b\build-a\src\bin\Release\net10.0-windows\win-x64\issuer.dll
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-isolated-fba4cd9c4a2d474b\build-a\issuer\
+  Determining projects to restore...
+  Restored E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-isolated-fba4cd9c4a2d474b\build-a\src\Roles.csproj (in 100 ms).
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-isolated-fba4cd9c4a2d474b\build-a\src\bin\Release\net10.0-windows\win-x64\observer.dll
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-isolated-fba4cd9c4a2d474b\build-a\observer\
+  Determining projects to restore...
+  Restored E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-isolated-fba4cd9c4a2d474b\build-a\src\Roles.csproj (in 114 ms).
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-isolated-fba4cd9c4a2d474b\build-a\src\bin\Release\net10.0-windows\win-x64\controller.dll
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-isolated-fba4cd9c4a2d474b\build-a\controller\
+29 compile changed roles and verify signed build and image bindings PASS 

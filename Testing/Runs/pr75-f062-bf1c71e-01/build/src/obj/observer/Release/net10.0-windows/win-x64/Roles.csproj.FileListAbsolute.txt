@@ -1,0 +1,12 @@
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\bin\Release\net10.0-windows\win-x64\observer.exe
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\bin\Release\net10.0-windows\win-x64\observer.deps.json
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\bin\Release\net10.0-windows\win-x64\observer.runtimeconfig.json
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\bin\Release\net10.0-windows\win-x64\observer.dll
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\obj\observer\Release\net10.0-windows\win-x64\Roles.GeneratedMSBuildEditorConfig.editorconfig
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\obj\observer\Release\net10.0-windows\win-x64\Roles.AssemblyInfoInputs.cache
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\obj\observer\Release\net10.0-windows\win-x64\Roles.AssemblyInfo.cs
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\obj\observer\Release\net10.0-windows\win-x64\Roles.csproj.CoreCompileInputs.cache
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\obj\observer\Release\net10.0-windows\win-x64\observer.dll
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\obj\observer\Release\net10.0-windows\win-x64\refint\observer.dll
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\obj\observer\Release\net10.0-windows\win-x64\Roles.genruntimeconfig.cache
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\obj\observer\Release\net10.0-windows\win-x64\ref\observer.dll

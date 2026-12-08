@@ -1,0 +1,5 @@
+{
+  "operation": "Add-Type -Path (12 named C# sources) -ErrorAction Stop",
+  "success": true,
+  "error": null
+}

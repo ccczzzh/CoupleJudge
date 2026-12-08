@@ -1,0 +1,7 @@
+{
+  "exit": 1,
+  "status": "PASS",
+  "test": "traversal",
+  "prior": "pr75-neg-57400f0-a/traversal.stderr",
+  "head": "57400f0611ed6bf69059274602c61787cc791a41"
+}

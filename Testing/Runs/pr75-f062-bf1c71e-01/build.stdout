@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\Roles.csproj (in 106 ms).
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\bin\Release\net10.0-windows\win-x64\issuer.dll
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\issuer\
+  Determining projects to restore...
+  Restored E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\Roles.csproj (in 114 ms).
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\bin\Release\net10.0-windows\win-x64\observer.dll
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\observer\
+  Determining projects to restore...
+  Restored E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\Roles.csproj (in 106 ms).
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\src\bin\Release\net10.0-windows\win-x64\controller.dll
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-f062-bf1c71e-01\build\controller\

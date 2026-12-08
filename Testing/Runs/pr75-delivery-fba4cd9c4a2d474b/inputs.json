@@ -1,0 +1,26 @@
+{
+  "started": "2026-12-08T18:13:08.1989689+00:00",
+  "candidate": "0aba977789a7cc1e876374dd772050cd325e9daa",
+  "candidateTree": "fc237d8f433724bfaac42c73e249e8e8206e5d7e",
+  "governance": "807d6df69375632bccd2276227f101aa5903aeff",
+  "governanceTree": "61ea83aa340ea52a8a5ec3c9c4641d1ad69521b4",
+  "previous": "9943a79c5e7f6e3d5eff962f7c5f081ff751d872",
+  "refs": [
+    "9943a79c5e7f6e3d5eff962f7c5f081ff751d872\trefs/heads/ai/windows/b53-f06-r33",
+    "807d6df69375632bccd2276227f101aa5903aeff\trefs/heads/main"
+  ],
+  "host": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+  "arguments": [
+    "-NoProfile",
+    "-NonInteractive",
+    "-File",
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\R33Candidate\\Development\\Review\\B53_F06_R33\\Run-Synthetic.ps1",
+    "-Run",
+    "pr75-isolated-fba4cd9c4a2d474b",
+    "-ExpectedHead",
+    "0aba977789a7cc1e876374dd772050cd325e9daa",
+    "-Cases",
+    "1,2,3,4,15,16,18,19,20,23,28,29"
+  ],
+  "runDirectory": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\pr75-isolated-fba4cd9c4a2d474b"
+}

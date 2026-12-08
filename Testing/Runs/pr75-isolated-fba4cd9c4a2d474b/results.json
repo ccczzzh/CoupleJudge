@@ -1,0 +1,182 @@
+{
+  "expectedHead": "0aba977789a7cc1e876374dd772050cd325e9daa",
+  "head": "0aba977789a7cc1e876374dd772050cd325e9daa",
+  "sources": [
+    {
+      "file": "GrantIssuer.cs",
+      "sha256": "39FE0A24CB2720EEC7FBAAE1E3886F073A08129FFE73A41AC617BB92506BCDEC",
+      "blob": "6c77716309b98d79ea10dd2e9985a9e925d288db"
+    },
+    {
+      "file": "GrantChannel.cs",
+      "sha256": "3CD7A46940F1F060ACF1C4E7C026E301530EFF624665367214169959313B7F15",
+      "blob": "3647adf41574b29b2b058728e2c0c27ce796b8e6"
+    },
+    {
+      "file": "Manifest.cs",
+      "sha256": "4E0F242EC4F8810990977CF99B9886916C534D159DDF2301E59D9B729E9CB6EE",
+      "blob": "09d21b557601b901aa69f26f407d4d0981e038ff"
+    },
+    {
+      "file": "ObservedRun.cs",
+      "sha256": "FB4A22616C8A04F6B57A5D32AB8C541C8436C41ED294D3445F7B4EE4571C1359",
+      "blob": "de9f250e7e9719ef71d4772282ffeb2a72bba12e"
+    },
+    {
+      "file": "WindowsGrantSession.cs",
+      "sha256": "6A1FB5B76B1924C4D3F8D3D4478C7F6418083323288A1B614C6BC1B89EC6B956",
+      "blob": "67411c104f1ed71f6aa45c5ce9668ba3f7267a82"
+    },
+    {
+      "file": "WindowsLaunchBoundary.cs",
+      "sha256": "FCD0CBE6AF18557B5CFAA575A6B20D8F5694DD4731D53C7E4CE763491EC68845",
+      "blob": "2f4761c8a8214bfea780df2fabfe24dff9cb704f"
+    },
+    {
+      "file": "ProtectedStore.cs",
+      "sha256": "C94418853A311BC7BD0FBBE890FF07E18AB7E5ED5C8C97ACDEE404EAE637BD7A",
+      "blob": "f8e88f840b3c474734eb4e92f6d5cc8a3c627bf0"
+    },
+    {
+      "file": "Release.cs",
+      "sha256": "B35CAA2A260D602D74791141F90C9F96F805ABAABD7B5408FEBD2217A08C5CC3",
+      "blob": "d769cd669d81997a526d1881556b28d6d690e2b2"
+    },
+    {
+      "file": "WindowsLauncher.cs",
+      "sha256": "1314AB79013E4D4580240DA3764CA1A9DB838033B5455F9AAB37F5F798F80439",
+      "blob": "57e1a24b9c669bc7a8c891435a5a40a36231463f"
+    },
+    {
+      "file": "SyntheticTests.cs",
+      "sha256": "F09C269FEE6AB5F3D9801C999DD13F959A48EA7274958ECB34DBA6FD3CBBB528",
+      "blob": "45d939b283d8f9d752644b20731f2108237d508f"
+    },
+    {
+      "file": "ReviewCases.cs",
+      "sha256": "BC0BDBDCDD2E743EC966ED8A1EB3592129886A4AE9D2A6706ABD663A8E2C1AFD",
+      "blob": "15565d947effecf186171bb5a026fab0f8ba2c35"
+    },
+    {
+      "file": "ReviewedRoles.cs",
+      "sha256": "A39E11232BDCCB2D8D574914E03EFEE9807ACBEC7FCD56D6E65DC3A1D64AB700",
+      "blob": "7d32cdc98fe6a909ae5905363546bc29bf285341"
+    },
+    {
+      "file": "Run-Synthetic.ps1",
+      "sha256": "F006DFCAB924B50054338119BAD4E1355B2FBFF41019F898C762C58378C20D2C",
+      "blob": "131ecea29d6282446c4e76a3635bcac0b658fef7"
+    },
+    {
+      "file": "Build-Roles.ps1",
+      "sha256": "3F082BF7F8C2B668F68EE19FB9E191E72CF5299C5743930FB4AF650861D3F2D3",
+      "blob": "9ba3a480be15432bc08ab99ef93ed11c75406038"
+    },
+    {
+      "file": "RoleMain.cs",
+      "sha256": "7B297F34495695F8ED996EE06574209A6949BFABBEDA1256A425A5073F3FBB35",
+      "blob": "bf5566a420096c44ee50cce9227822995143c220"
+    },
+    {
+      "file": "Observe.ps1",
+      "sha256": "0D92A6B2F92F7622790B1EED0B95A01EE0D8A14530FFA32D21E52B94FC3A372B",
+      "blob": "27aeb1ad57929544668425d638db783368996c32"
+    },
+    {
+      "file": "global.json",
+      "sha256": "289E45AAFD6EB59ADCC4B7DDA4D6FE5F1924065345AA8AB75BE4A0C2B9CB00DB",
+      "blob": "b20e273489325f856a9e1e42219e1fda603a2856"
+    },
+    {
+      "file": "Roles.csproj",
+      "sha256": "7B9B3F3FFFD81928AFB299F2D51C4E97FCB3EC652B848D409CC0EA6EB356B5DC",
+      "blob": "0dd9f1920fb99c22412b812be2d18580b9bb3d02"
+    }
+  ],
+  "compile": {
+    "operation": "Add-Type -Path (12 named C# sources) -ErrorAction Stop",
+    "success": true,
+    "error": null
+  },
+  "exit": 0,
+  "results": [
+    {
+      "id": 1,
+      "name": "valid grant and audit",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 2,
+      "name": "foreign signer",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 3,
+      "name": "signed field modification",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 4,
+      "name": "owner scope and ID",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 15,
+      "name": "repeat redemption",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 16,
+      "name": "restart approval replay",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 18,
+      "name": "audit fault burns grant",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 19,
+      "name": "protected root substitution and rotation",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 20,
+      "name": "verified Git objects and complete source set",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 23,
+      "name": "authenticated report and replay binding",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 28,
+      "name": "signed native-only dispatch, observation and replay",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 29,
+      "name": "compile changed roles and verify signed build and image bindings",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "scope": "Synthetic only. No candidate native calls, accounts, ACL changes, key deployment or runtime.",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "arch": "X64",
+  "pwsh": "7.6.10",
+  "dotnet": "10.0.15",
+  "git": "git version 2.55.0.windows.4"
+}

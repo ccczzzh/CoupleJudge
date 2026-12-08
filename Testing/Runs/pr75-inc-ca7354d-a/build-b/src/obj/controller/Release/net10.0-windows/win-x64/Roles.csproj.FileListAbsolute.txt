@@ -1,0 +1,10 @@
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-ca7354d-a\build-b\src\bin\Release\net10.0-windows\win-x64\controller.exe
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-ca7354d-a\build-b\src\bin\Release\net10.0-windows\win-x64\controller.deps.json
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-ca7354d-a\build-b\src\bin\Release\net10.0-windows\win-x64\controller.runtimeconfig.json
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-ca7354d-a\build-b\src\bin\Release\net10.0-windows\win-x64\controller.dll
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-ca7354d-a\build-b\src\obj\controller\Release\net10.0-windows\win-x64\Roles.GeneratedMSBuildEditorConfig.editorconfig
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-ca7354d-a\build-b\src\obj\controller\Release\net10.0-windows\win-x64\Roles.csproj.CoreCompileInputs.cache
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-ca7354d-a\build-b\src\obj\controller\Release\net10.0-windows\win-x64\controller.dll
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-ca7354d-a\build-b\src\obj\controller\Release\net10.0-windows\win-x64\refint\controller.dll
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-ca7354d-a\build-b\src\obj\controller\Release\net10.0-windows\win-x64\Roles.genruntimeconfig.cache
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-ca7354d-a\build-b\src\obj\controller\Release\net10.0-windows\win-x64\ref\controller.dll

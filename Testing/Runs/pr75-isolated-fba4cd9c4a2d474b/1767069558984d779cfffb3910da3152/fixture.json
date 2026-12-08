@@ -1,0 +1,1 @@
+{"fixture":"R33-NATIVE-IPC-1","binding":{"Approval":"775af9b9-d0d7-4a71-a082-b1471e1642b8","Manifest":"4E989745599D100063DB71AA382D7BB6FDF4CD953DD71A2461BFEC6DB0813E66","Instance":"1a994a20-5ebd-43a6-bff4-b4a7f21839e7","Observer":{"Sid":"observer","Pid":71,"Created":100},"Controller":{"Sid":"child","Pid":72,"Created":101},"Scope":"B53/F06/R33/native-only"}}

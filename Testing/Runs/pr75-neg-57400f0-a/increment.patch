@@ -1,0 +1,835 @@
+diff --git a/Development/Review/B53_F06_R33/Build-Roles.ps1 b/Development/Review/B53_F06_R33/Build-Roles.ps1
+new file mode 100644
+index 0000000000000000000000000000000000000000..9ba3a480be15432bc08ab99ef93ed11c75406038
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/Build-Roles.ps1
+@@ -0,0 +1,89 @@
++#Requires -Version 7.6.10
++param([Parameter(Mandatory)][ValidatePattern('\A[0-9a-f]{40}\z')][string]$ExpectedHead,
++      [Parameter(Mandatory)][string]$Output)
++$ErrorActionPreference='Stop'
++$repo=(Get-Item $PSScriptRoot).Parent.Parent.Parent.FullName
++$git=@('--no-replace-objects','-c',"safe.directory=$($repo.Replace('\','/'))",'-C',$repo)
++$folder='Development/Review/B53_F06_R33'
++$head=git @git rev-parse --verify HEAD
++if($LASTEXITCODE -or $head -cne $ExpectedHead){throw 'unapproved build HEAD'}
++$tree=git @git rev-parse "${ExpectedHead}^{tree}"
++if($LASTEXITCODE){throw 'missing source tree'}
++$dest=[IO.Path]::GetFullPath($Output)
++# Create a fresh build directory. Never merge with earlier outputs.
++$null=New-Item -ItemType Directory -Path $dest -ErrorAction Stop
++$src=Join-Path $dest 'src'
++$null=New-Item -ItemType Directory -Path $src
++$inputs=@('Build-Roles.ps1','global.json','Roles.csproj','RoleMain.cs','ReviewedRoles.cs','Observe.ps1',
++    'GrantIssuer.cs','GrantChannel.cs','ObservedRun.cs','ProtectedStore.cs','Release.cs',
++    'WindowsGrantSession.cs','WindowsLaunchBoundary.cs','WindowsLauncher.cs')
++$inputHashes=[ordered]@{}
++foreach($name in $inputs){
++    $path=Join-Path $src $name
++    git @git cat-file blob "${ExpectedHead}:${folder}/$name" > $path
++    if($LASTEXITCODE){throw "missing build input $name"}
++    $inputHashes[$name]=(Get-FileHash -LiteralPath $path).Hash
++}
++if((Get-FileHash -LiteralPath $PSCommandPath).Hash -cne $inputHashes['Build-Roles.ps1']){throw 'unapproved build recipe'}
++$dotnetRoot='C:\Program Files\dotnet'
++$dotnet=Join-Path $dotnetRoot 'dotnet.exe'
++$sdk='10.0.401'
++$runtime='10.0.12'
++$tools=[ordered]@{}
++foreach($relative in @('dotnet.exe',"sdk/$sdk/Roslyn/bincore/csc.dll","sdk/$sdk/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll",
++    "sdk/$sdk/Roslyn/bincore/Microsoft.CodeAnalysis.dll","sdk/$sdk/MSBuild.dll","sdk/$sdk/Microsoft.NET.HostModel.dll",
++    "packs/Microsoft.NETCore.App.Host.win-x64/$runtime/runtimes/win-x64/native/apphost.exe")){
++    $tools[$relative]=(Get-FileHash -LiteralPath (Join-Path $dotnetRoot $relative)).Hash
++}
++$toolBytes=[Text.Encoding]::UTF8.GetBytes(($tools|ConvertTo-Json -Compress))
++[IO.File]::WriteAllBytes((Join-Path $dest 'toolchain.json'),$toolBytes)
++$inputHashes|ConvertTo-Json|Set-Content (Join-Path $dest 'inputs.json')
++$images=[ordered]@{}
++# Emit a standalone verifier for provisioning outside the measured package.
++# Its trust comes from the externally pinned builder output, before issuer.exe
++# can execute. Embed the already exported sources so Add-Type never reopens
++# mutable source paths at launch.
++$usingLines=[Collections.Generic.SortedSet[string]]::new([StringComparer]::Ordinal)
++$bodies=foreach($name in $inputs){
++    if(!$name.EndsWith('.cs') -or $name -eq 'RoleMain.cs'){continue}
++    $body=foreach($line in [IO.File]::ReadAllLines((Join-Path $src $name))){
++        if($line -cmatch '^using [\w.]+;$'){$null=$usingLines.Add($line)}
++        elseif($line -cne 'namespace B53.R33;'){$line}
++    }
++    $body -join "`n"
++}
++$code=(@($usingLines)+@('namespace B53.R33;')+@($bodies)) -join "`n"
++Add-Type -TypeDefinition $code -ErrorAction Stop
++$encoded=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($code))
++$launcher="#Requires -Version 7.6.10`n`$ErrorActionPreference='Stop'`nAdd-Type -TypeDefinition ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('$encoded')))`nexit ([B53.R33.WindowsGrantSession]::StartVerifiedIssuer('$ExpectedHead').GetAwaiter().GetResult())`n"
++$launcherPath=Join-Path $dest 'Start-VerifiedIssuer.ps1'
++[IO.File]::WriteAllText($launcherPath,$launcher)
++$env:DOTNET_NOLOGO='1'
++$env:DOTNET_CLI_HOME=$dest
++$env:DOTNET_CLI_TELEMETRY_OPTOUT='1'
++$env:DOTNET_GENERATE_ASPNET_CERTIFICATE='false'
++$env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false'
++$env:MSBuildEnableWorkloadResolver='false'
++Push-Location $src
++try {
++    if((& $dotnet --version) -cne $sdk -or $LASTEXITCODE){throw 'SDK mismatch'}
++    foreach($role in @('issuer','observer','controller')){
++        $out=Join-Path $dest $role
++        $argsList=@('publish','Roles.csproj','--disable-build-servers','-c','Release','-o',$out,
++            "-p:Role=$role","-p:BaseIntermediateOutputPath=obj/$role/","-p:RestoreSources=$src",
++            '-p:NuGetAudit=false','-p:ImportDirectoryBuildProps=false','-p:ImportDirectoryBuildTargets=false',
++            '-p:UseSharedCompilation=false')
++        & $dotnet @argsList
++        if($LASTEXITCODE){throw "publish failed for $role"}
++        $name="$role.exe"
++        $outputs=@(Get-ChildItem -LiteralPath $out)
++        if($outputs.Count -ne 1 -or $outputs[0].Name -cne $name){throw 'unexpected publish outputs'}
++        $images[$name]=(Get-FileHash -LiteralPath $outputs[0].FullName).Hash
++    }
++} finally {Pop-Location}
++# A trusted offline builder signs these exact statement bytes. The owner
++# manifest carries that signature and pins a separately provisioned builder.
++$statement=[ordered]@{Candidate=$ExpectedHead;Tree=$tree;Sdk=$sdk;Runtime=$runtime;Target='win-x64';
++    Recipe=$inputHashes['Build-Roles.ps1'];Toolchain=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($toolBytes));
++    Launcher=(Get-FileHash -LiteralPath $launcherPath).Hash;Images=$images}
++[IO.File]::WriteAllText((Join-Path $dest 'statement.json'),($statement|ConvertTo-Json -Compress))
+diff --git a/Development/Review/B53_F06_R33/Observe.ps1 b/Development/Review/B53_F06_R33/Observe.ps1
+new file mode 100644
+index 0000000000000000000000000000000000000000..27aeb1ad57929544668425d638db783368996c32
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/Observe.ps1
+@@ -0,0 +1,90 @@
++param([Collections.IDictionary]$Request)
++Set-StrictMode -Version Latest
++$ErrorActionPreference='Stop'
++$observerHash='0d038ed4d891ba74ebbfe339e4064e505a0fae2054b2a857f0a04e08b878ca36'
++$controllerHash='2a7616682a0ec1bd22e1e8588b2cbb7ab17e44c83c17a4f9a04b040998bdcd9f'
++$scripts='E:\Code\Unity Hub\Code\CoupleJudge\Testing\Scripts'
++function Read-ObserverBundle($request,$names) {
++    if($null -eq $request.Exit -or $request.Exit -ne 0){throw 'observer measured a failed exit'}
++    $text=[Text.UTF8Encoding]::new($false,$true).GetString([Convert]::FromBase64String($request.Evidence))
++    $bundle=$text|ConvertFrom-Json -AsHashtable -Depth 32 -DateKind String
++    if(($bundle.Binding|ConvertTo-Json -Compress -Depth 6) -cne ($request.Binding|ConvertTo-Json -Compress -Depth 6)){throw 'stale controller evidence'}
++    if($bundle.Files.Count -ne $names.Count){throw 'incomplete evidence'}
++    foreach($name in $names){if(!$bundle.Files.Contains($name)){throw 'missing named stream'}}
++    return $bundle
++}
++$controller=Join-Path $scripts 'CJ_B53_INTEGRATION_RESUME_R3_2.ps1'
++$observer=Join-Path $scripts 'CJ_B53_INTEGRATION_RESUME_R3_2_OBSERVER.ps1'
++function Read-Pinned([string]$path,[string]$digest) {
++    $raw=[IO.File]::ReadAllBytes($path)
++    if([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($raw)) -ne $digest){throw 'archive identity'}
++    return [Text.UTF8Encoding]::new($false,$true).GetString($raw)
++}
++$source=Read-Pinned $observer $observerHash
++$controllerSource=Read-Pinned $controller $controllerHash
++# Select exact sections of the hash-verified R3.2 Observer. Only this immutable
++# text becomes code. Controller output and copied evidence remain data.
++function Section([string]$first,[string]$after) {
++    $start=if($first -ceq '$ObserverSourceSha256='){0}else{$source.IndexOf('$outerRun=$null;',[StringComparison]::Ordinal)}
++    $i=$source.IndexOf($first,$start,[StringComparison]::Ordinal)
++    $j=$source.IndexOf($after,$i+1,[StringComparison]::Ordinal)
++    if($i -lt 0 -or $j -le $i){throw 'archived observer section missing'}
++    [scriptblock]::Create($source.Substring($i,$j-$i))
++}
++$ExpectedObserverSha256=$observerHash
++$ApprovedGovernanceMain=$Request.Governance
++$ApprovedRegistryBlob=$Request.RegistryBlob
++$ReviewReference="$($Request.Binding.Approval)/$($Request.Binding.Instance)/$($Request.Binding.Manifest)"
++. (Section '$ObserverSourceSha256=' '$outerRun=$null;')
++$match=[regex]::Match($controllerSource,'(?ms)^\$NativeCode=@''\n(.*?)\n''@(?=\n)')
++if(!$match.Success){throw 'archive native helper absent'}
++$NativeCode=$match.Groups[1].Value
++Initialize-Native
++try {
++    if((Get-LockedHash $controller) -ne $controllerHash -or (Get-LockedHash $observer) -ne $observerHash){throw 'archive changed'}
++    $pwsh=Join-Path $PSHOME 'pwsh.exe'
++    if([Environment]::ProcessPath -ne $pwsh -or (Get-LockedHash $pwsh) -ne $PwshHashExpected){throw 'host changed'}
++    $runs=Join-Path $ProjectRoot 'Testing\Runs'
++    $outerRun=Join-Path $runs ("pr75-"+$Request.Role+"-"+$Request.Binding.Instance)
++    New-OwnedDirectory $outerRun
++    $names=@('CONTROLLER_REPORT.json','SOURCE.ps1','native-helper.cs','venv-probe.py','http-fail-closed.py','migration-synthetic.py')
++    foreach($stem in (@(1..40|ForEach-Object {'git-{0:D3}' -f $_})+@('venv-probe','pip-check','http-fail-closed','migration-synthetic'))){
++        $names+="$stem.stdout","$stem.stderr"
++    }
++    if($Request.Role -ceq 'controller'){
++        . (Section '$envCopy=[Collections.Generic.Dictionary' '    $controllerReport=Join-Path')
++        $files=[ordered]@{}
++        $size=0L
++        foreach($name in ($names+@('controller.stdout','controller.stderr'))){
++            $dir=if($name -cin @('controller.stdout','controller.stderr')){$outerRun}else{$controllerRun}
++            $f=Lock-File (Join-Path $dir $name)
++            $size+=$f.Length
++            if($size -gt 45MB){throw 'controller evidence limit'}
++            $f.Position=0
++            $raw=[byte[]]::new($f.Length)
++            $f.ReadExactly($raw)
++            $files[$name]=[Convert]::ToBase64String($raw)
++        }
++        $bundle=@{Binding=$Request.Binding;Record=$outerRecord;Files=$files}
++        [Console]::Out.Write(($bundle|ConvertTo-Json -Depth 24 -Compress))
++    } elseif($Request.Role -ceq 'observer'){
++        $bundle=Read-ObserverBundle $Request ($names+@('controller.stdout','controller.stderr'))
++        foreach($name in ($names+@('controller.stdout','controller.stderr'))){
++            Save-NewBytes (Join-Path $outerRun $name) ([Convert]::FromBase64String($bundle.Files[$name]))
++        }
++        $actual=$Request.Exit
++        $outerRecord=$bundle.Record
++        . (Section '    Assert-CallEvidence $outerRecord' '    Lock-Directory $controllerRun')
++        # R3.2 checks the original argument paths. Map its locked file reads to
++        # this Observer's private immutable copies, without opening caller paths.
++        foreach($name in $names){
++            $HeldFiles.Add((Join-Path $controllerRun $name),(Lock-File (Join-Path $outerRun $name)))
++        }
++        . (Section '    $controllerReport=Join-Path' '    foreach($pair in @(@($controller,$SourceHash)')
++        if($wr.r32_review_reference_owner_supplied -cne $ReviewReference){throw 'controller report from another execution'}
++        . (Section '    $report=[ordered]@{status=' '    $reportHash=Publish-Report')
++        $report.r33_binding=$Request.Binding
++        $report.r33_evidence_sha256=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Convert]::FromBase64String($Request.Evidence)))
++        [Console]::Out.Write(($report|ConvertTo-Json -Compress -Depth 24))
++    } else {throw 'unknown role'}
++} finally {Release-Locks}
+diff --git a/Development/Review/B53_F06_R33/ProtectedStore.cs b/Development/Review/B53_F06_R33/ProtectedStore.cs
+index 5f414ac17b2aa793ad56e1f0f8ba03b6d839af3f..f8e88f840b3c474734eb4e92f6d5cc8a3c627bf0 100644
+--- a/Development/Review/B53_F06_R33/ProtectedStore.cs
++++ b/Development/Review/B53_F06_R33/ProtectedStore.cs
+@@ -107,7 +107,11 @@ internal sealed class ProtectedStore : IDisposable
+     }
+     internal string FileHash(string name)
+     {
+-        var handle=Hold(Path.Combine(Root,name),false);
++        return ExternalToolHash(Path.Combine(Root,name));
++    }
++    internal string ExternalToolHash(string path)
++    {
++        var handle=Hold(path,false);
+         using var stream=new FileStream(new SafeFileHandle(handle.DangerousGetHandle(),false),FileAccess.Read);
+         stream.Position=0;
+         return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream));
+diff --git a/Development/Review/B53_F06_R33/Release.cs b/Development/Review/B53_F06_R33/Release.cs
+index 9938c907cf7c1c57b30e7273b957516c4d0ec4cf..4d050ea76ed87498f17017632166e72c999aff6a 100644
+--- a/Development/Review/B53_F06_R33/Release.cs
++++ b/Development/Review/B53_F06_R33/Release.cs
+@@ -13,10 +13,40 @@ using System.Text.RegularExpressions;
+ namespace B53.R33;
+ 
+ internal sealed record RootPolicy(string Owner,string OwnerSpki,string KeyId,int Epoch,string ManifestHash,string AuditKeyId,
+-    string Issuer,string Observer,string Controller,string ObserverAccount,string ControllerAccount);
++    string Issuer,string Observer,string Controller,string ObserverAccount,string ControllerAccount,string BuilderSpki=null);
+ internal sealed record Release(string Candidate,string CandidateTree,string Governance,string GovernanceTree,
+     string RegistryBlob,string RegistryVersion,int RegistryCount,string PolicyBinding,
+-    Dictionary<string,string> SourceHashes,Dictionary<string,string> Images);
++    Dictionary<string,string> SourceHashes,Dictionary<string,string> Images, BuildProof Build=null);
++internal sealed record BuildProof(byte[] Statement,byte[] Signature);
++internal sealed record BuildStatement(string Candidate,string Tree,string Sdk,string Runtime,string Target,
++    string Recipe,string Toolchain,string Launcher,Dictionary<string,string> Images);
++internal static class BuildVerification
++{
++    internal static void Verify(RootPolicy policy,Release release,Func<string,string> measure)
++    {
++        var proof=release.Build ?? throw new InvalidDataException("missing build proof");
++        byte[] spki=Convert.FromBase64String(policy.BuilderSpki ?? throw new InvalidDataException("builder key missing"));
++        if(spki.AsSpan().SequenceEqual(Convert.FromBase64String(policy.OwnerSpki))) throw new InvalidDataException("builder must be independent");
++        using var signer=ECDsa.Create();
++        signer.ImportSubjectPublicKeyInfo(spki,out int used);
++        if(used!=spki.Length || signer.KeySize!=256 ||
++            !signer.VerifyData(proof.Statement,proof.Signature,HashAlgorithmName.SHA256))
++            throw new UnauthorizedAccessException("builder signature");
++        var b=Bootstrap.Parse<BuildStatement>(proof.Statement);
++        Bootstrap.Equal(b.Candidate,release.Candidate);
++        Bootstrap.Equal(b.Tree,release.CandidateTree);
++        Bootstrap.Equal(b.Sdk,"10.0.401");
++        Bootstrap.Equal(b.Runtime,"10.0.12");
++        Bootstrap.Equal(b.Target,"win-x64");
++        Bootstrap.Equal(b.Recipe,release.SourceHashes["Development/Review/B53_F06_R33/Build-Roles.ps1"]);
++        if(!Regex.IsMatch(b.Toolchain,@"\A[0-9A-F]{64}\z") || b.Images.Count!=3 || release.Images.Count!=3)
++            throw new InvalidDataException("build inputs or role set");
++        foreach(string name in new[]{"issuer.exe","observer.exe","controller.exe"}) {
++            Bootstrap.Equal(b.Images[name],release.Images[name]);
++            Bootstrap.Equal(measure(name),b.Images[name]);
++        }
++    }
++}
+ internal sealed record SignedApproval(Approval Approval,string Signature);
+ internal static class Bootstrap
+ {
+@@ -43,7 +73,7 @@ internal static class Bootstrap
+         return key;
+     }
+     internal static string PolicyDigest(RootPolicy p) => Hash(JsonSerializer.SerializeToUtf8Bytes(
+-        new {p.Owner,p.KeyId,p.Epoch,p.AuditKeyId,p.Issuer,p.Observer,p.Controller,p.ObserverAccount,p.ControllerAccount}));
++        new {p.Owner,p.KeyId,p.Epoch,p.AuditKeyId,p.Issuer,p.Observer,p.Controller,p.ObserverAccount,p.ControllerAccount,p.BuilderSpki}));
+     internal static (RootPolicy,Release,byte[],SignedApproval) Load(ProtectedStore store)
+     {
+         var p=Parse<RootPolicy>(store.Read("policy.json"));
+@@ -86,7 +116,7 @@ internal sealed class GitSnapshot
+     internal static readonly string[] Implementation = {
+         "GrantChannel.cs","GrantIssuer.cs","Manifest.cs","ObservedRun.cs","WindowsGrantSession.cs",
+         "WindowsLaunchBoundary.cs","SyntheticTests.cs","Run-Synthetic.ps1","ProtectedStore.cs","Release.cs",
+-        "WindowsLauncher.cs","ReviewCases.cs"
++        "WindowsLauncher.cs","ReviewCases.cs","RoleMain.cs","ReviewedRoles.cs","Observe.ps1","Roles.csproj","global.json","Build-Roles.ps1"
+     };
+     internal static readonly string[] GovernanceFiles = {
+         "AGENTS.md","TODOLIST.md","docs/INDEX.md","docs/LESSONS_LEARNED.md","docs/BASELINE_REGISTRY.json",
+diff --git a/Development/Review/B53_F06_R33/ReviewCases.cs b/Development/Review/B53_F06_R33/ReviewCases.cs
+index f6deafe6f884c74738c3644283355bfa73997a97..5efeaf627a404fb205567449e5c594f794bcc19d 100644
+--- a/Development/Review/B53_F06_R33/ReviewCases.cs
++++ b/Development/Review/B53_F06_R33/ReviewCases.cs
+@@ -12,6 +12,31 @@ namespace B53.R33;
+ 
+ public static class ReviewCases
+ {
++    public static void VerifyBuiltRoles(string dir,string expectedHead)
++    {
++        byte[] raw=File.ReadAllBytes(Path.Combine(dir,"statement.json"));
++        var b=Bootstrap.Parse<BuildStatement>(raw);
++        Bootstrap.Equal(b.Candidate,expectedHead);
++        Bootstrap.Equal(b.Launcher,Bootstrap.Hash(File.ReadAllBytes(Path.Combine(dir,"Start-VerifiedIssuer.ps1"))));
++        using var builder=ECDsa.Create(ECCurve.NamedCurves.nistP256);
++        using var other=ECDsa.Create(ECCurve.NamedCurves.nistP256);
++        var p=new RootPolicy("fixture",Convert.ToBase64String(other.ExportSubjectPublicKeyInfo()),"key",1,"manifest","audit","i","o","c","oa","ca",
++            Convert.ToBase64String(builder.ExportSubjectPublicKeyInfo()));
++        var proof=new BuildProof(raw,builder.SignData(raw,HashAlgorithmName.SHA256));
++        var r=new Release(expectedHead,b.Tree,"g","t","r","v",1,"p",new() {
++            ["Development/Review/B53_F06_R33/Build-Roles.ps1"]=b.Recipe},b.Images,proof);
++        string ImagePath(string name)=>Path.Combine(dir,Path.GetFileNameWithoutExtension(name),name);
++        string Measure(string name)=>Bootstrap.Hash(File.ReadAllBytes(ImagePath(name)));
++        BuildVerification.Verify(p,r,Measure);
++        foreach(string name in b.Images.Keys) {
++            byte[] changed=File.ReadAllBytes(ImagePath(name));
++            changed[^1]^=1;
++            Reject(()=>BuildVerification.Verify(p,r,n=>n==name?Bootstrap.Hash(changed):Measure(n)),typeof(InvalidDataException));
++        }
++        Reject(()=>BuildVerification.Verify(p,r with {Candidate=b.Tree},Measure),typeof(InvalidDataException));
++        Reject(()=>BuildVerification.Verify(p,r with {Build=null},Measure),typeof(InvalidDataException));
++        Reject(()=>BuildVerification.Verify(p,r with {Build=proof with {Signature=other.SignData(raw,HashAlgorithmName.SHA256)}},Measure),typeof(UnauthorizedAccessException));
++    }
+     private static void Reject(Action test,Type error)
+     {
+         try { test(); } catch(Exception ex) when(ex.GetType()==error) {return;}
+@@ -106,15 +131,17 @@ public static class ReviewCases
+         }
+         case 23: {
+             var b=new ReportBinding(Guid.NewGuid(),"manifest",Guid.NewGuid(),new Peer("observer",1,10),new Peer("child",2,20));
+-            byte[] bytes=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b}); var frame=new PublishedReport(b,bytes,Bootstrap.Hash(bytes));
+-            WindowsGrantSession.AuthenticateReport(b,b.Observer,frame);
++            string evidence=Bootstrap.Hash("observed"u8.ToArray());
++            byte[] bytes=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b,r33_evidence_sha256=evidence}); var frame=new PublishedReport(b,bytes,Bootstrap.Hash(bytes));
++            WindowsGrantSession.AuthenticateReport(b,b.Observer,frame,evidence);
++            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame,Bootstrap.Hash("other"u8.ToArray())),typeof(InvalidDataException));
+             foreach(var wrong in new[]{b with {Approval=Guid.NewGuid()},b with {Instance=Guid.NewGuid()},
+                 b with {Manifest="other"},b with {Observer=b.Observer with {Created=11}},b with {Controller=b.Controller with {Pid=3}}})
+-                Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Binding=wrong}),typeof(UnauthorizedAccessException));
+-            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Controller,frame),typeof(UnauthorizedAccessException));
++                Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Binding=wrong},evidence),typeof(UnauthorizedAccessException));
++            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Controller,frame,evidence),typeof(UnauthorizedAccessException));
+             byte[] stale=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b with {Instance=Guid.NewGuid()}});
+-            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,new PublishedReport(b,stale,Bootstrap.Hash(stale))),typeof(UnauthorizedAccessException));
+-            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Bytes="altered"u8.ToArray()}),typeof(InvalidDataException));
++            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,new PublishedReport(b,stale,Bootstrap.Hash(stale)),evidence),typeof(UnauthorizedAccessException));
++            Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Bytes="altered"u8.ToArray()},evidence),typeof(InvalidDataException));
+             break;
+         }
+         case 24: {
+diff --git a/Development/Review/B53_F06_R33/ReviewedRoles.cs b/Development/Review/B53_F06_R33/ReviewedRoles.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..917e8b09baf17f8c5d1eaf26a747bddb500bc8f5
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/ReviewedRoles.cs
+@@ -0,0 +1,70 @@
++using System;
++using System.Diagnostics;
++using System.IO;
++using System.Security.Cryptography;
++using System.Text;
++using System.Text.Json;
++using System.Threading;
++using System.Threading.Tasks;
++
++namespace B53.R33;
++
++internal static class ReviewedRoles
++{
++    internal const int MaxEvidence=64*1024*1024;
++    private const string Pwsh=@"C:\Program Files\PowerShell\7\pwsh.exe";
++    private const string PwshDigest="E94166ED9F376559C1359BAFB08BC49E463A494C330F67644EC1D9F1FFEB5EE5";
++    // Only the embedded adapter is evaluated. IPC data is a separate JSON value.
++    private const string Loader="$ErrorActionPreference='Stop';try {$request=[Console]::In.ReadToEnd()|ConvertFrom-Json -AsHashtable -Depth 48 -DateKind String; & ([scriptblock]::Create($request.Adapter)) $request} catch {[Console]::Error.WriteLine($_.Exception.Message);exit 1}";
++
++    internal static Task<byte[]> Control(ReportBinding binding,ProtectedStore store,CancellationToken ct) =>
++        Run("controller",binding,null,null,store,ct);
++    internal static Task<byte[]> Observe(ReportBinding binding,int exit,byte[] evidence,ProtectedStore store,CancellationToken ct) =>
++        Run("observer",binding,exit,evidence,store,ct);
++
++    private static async Task<byte[]> Capture(Stream stream,int limit,CancellationToken ct)
++    {
++        using var result=new MemoryStream();
++        var buffer=new byte[32768];
++        int n;
++        while((n=await stream.ReadAsync(buffer,ct))!=0) {
++            if(result.Length+n>limit) throw new InvalidDataException("role output limit");
++            result.Write(buffer,0,n);
++        }
++        return result.ToArray();
++    }
++
++    private static async Task<byte[]> Run(string role,ReportBinding binding,int? exit,byte[] evidence,
++        ProtectedStore store,CancellationToken ct)
++    {
++        var policy=Bootstrap.Parse<RootPolicy>(store.Read("policy.json"));
++        byte[] manifest=store.Read("manifest.json");
++        Bootstrap.VerifyRoot(policy,manifest,store.Read("manifest.sig",256));
++        Bootstrap.Equal(binding.Manifest,Bootstrap.Hash(manifest));
++        var release=Bootstrap.Parse<Release>(manifest);
++        using var script=typeof(ReviewedRoles).Assembly.GetManifestResourceStream("B53.Observe.ps1")
++            ?? throw new InvalidDataException("missing embedded role adapter");
++        using var bytes=new MemoryStream();
++        script.CopyTo(bytes);
++        Bootstrap.Equal(Bootstrap.Hash(bytes.ToArray()),release.SourceHashes["Development/Review/B53_F06_R33/Observe.ps1"]);
++        var request=new {Role=role,Binding=binding,Exit=exit,Evidence=evidence,release.Governance,release.RegistryBlob,
++            Adapter=new UTF8Encoding(false,true).GetString(bytes.ToArray())};
++        // Pin the registered host and retain its protected installation path through exit.
++        Bootstrap.Equal(store.ExternalToolHash(Pwsh),PwshDigest);
++        var start=new ProcessStartInfo(Pwsh){UseShellExecute=false,RedirectStandardInput=true,
++            RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true,
++            StandardInputEncoding=new UTF8Encoding(false),WorkingDirectory=ProtectedStore.Root};
++        foreach(string arg in new[]{"-NoLogo","-NoProfile","-NonInteractive","-Command",Loader}) start.ArgumentList.Add(arg);
++        using var process=Process.Start(start) ?? throw new IOException("PowerShell launch");
++        try {
++            var stdout=Capture(process.StandardOutput.BaseStream,role=="observer"?1048576:MaxEvidence,ct);
++            var stderr=Capture(process.StandardError.BaseStream,65536,ct);
++            await JsonSerializer.SerializeAsync(process.StandardInput.BaseStream,request,cancellationToken:ct);
++            process.StandardInput.Close();
++            await Task.WhenAll(stdout,stderr,process.WaitForExitAsync(ct)).WaitAsync(ct);
++            if(process.ExitCode!=0 || stderr.Result.Length!=0 || stdout.Result.Length==0)
++                throw new InvalidDataException("reviewed "+role+" adapter failed");
++            return stdout.Result;
++        } finally {if(!process.HasExited) process.Kill(true);}
++    }
++}
+diff --git a/Development/Review/B53_F06_R33/RoleMain.cs b/Development/Review/B53_F06_R33/RoleMain.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf5566a420096c44ee50cce9227822995143c220
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/RoleMain.cs
+@@ -0,0 +1,30 @@
++using System;
++using System.Threading.Tasks;
++
++namespace B53.R33;
++internal static class RoleMain
++{
++    public static async Task<int> Main(string[] args)
++    {
++        try {
++#if issuer
++            if (args.Length != 0) throw new ArgumentException("issuer arguments");
++            await WindowsGrantSession.AuthorizeChild();
++#elif observer || controller
++            if (args.Length != 1 || !Guid.TryParseExact(args[0], "N", out var instance) || instance == Guid.Empty)
++                throw new ArgumentException("launch instance");
++#if observer
++            await WindowsGrantSession.RunObserver(instance);
++#else
++            await WindowsGrantSession.RunController(instance);
++#endif
++#else
++            throw new InvalidOperationException("no compiled role");
++#endif
++            return 0;
++        } catch (Exception error) {
++            Console.Error.WriteLine(error.GetType().Name + ": " + error.Message);
++            return 1;
++        }
++    }
++}
+diff --git a/Development/Review/B53_F06_R33/Roles.csproj b/Development/Review/B53_F06_R33/Roles.csproj
+new file mode 100644
+index 0000000000000000000000000000000000000000..0dd9f1920fb99c22412b812be2d18580b9bb3d02
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/Roles.csproj
+@@ -0,0 +1,24 @@
++<Project Sdk="Microsoft.NET.Sdk">
++  <PropertyGroup>
++    <OutputType>Exe</OutputType>
++    <TargetFramework>net10.0-windows</TargetFramework>
++    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
++    <SelfContained>false</SelfContained>
++    <PublishSingleFile>true</PublishSingleFile>
++    <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
++    <EnableDefaultItems>false</EnableDefaultItems>
++    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
++    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
++    <DebugType>none</DebugType>
++    <Deterministic>true</Deterministic>
++    <PathMap>$(MSBuildProjectDirectory)=/reviewed</PathMap>
++    <AssemblyName>$(Role)</AssemblyName>
++    <DefineConstants>$(DefineConstants);$(Role)</DefineConstants>
++    <RuntimeFrameworkVersion>10.0.12</RuntimeFrameworkVersion>
++    <RollForward>Disable</RollForward>
++  </PropertyGroup>
++  <ItemGroup>
++    <Compile Include="RoleMain.cs;GrantIssuer.cs;GrantChannel.cs;ObservedRun.cs;ProtectedStore.cs;Release.cs;WindowsGrantSession.cs;WindowsLaunchBoundary.cs;WindowsLauncher.cs;ReviewedRoles.cs" />
++    <EmbeddedResource Include="Observe.ps1" LogicalName="B53.Observe.ps1" />
++  </ItemGroup>
++</Project>
+diff --git a/Development/Review/B53_F06_R33/Run-Synthetic.ps1 b/Development/Review/B53_F06_R33/Run-Synthetic.ps1
+index 76f0624bb0c04cbdf267173fcfea84f6db43e417..bf9aa59bafe5ef21bd21a2cd572f0d0f22003f1e 100644
+--- a/Development/Review/B53_F06_R33/Run-Synthetic.ps1
++++ b/Development/Review/B53_F06_R33/Run-Synthetic.ps1
+@@ -1,18 +1,86 @@
+ #Requires -Version 7.6.10
+ param([Parameter(Mandatory)][ValidatePattern('^pr75-[a-z0-9-]{1,40}$')][string]$Run,
++    [Parameter(Mandatory)][ValidatePattern('\A[0-9a-f]{40}\z')][string]$ExpectedHead,
++    [ValidatePattern('\A(?:[1-9][0-9]*)(?:,[1-9][0-9]*)*\z')][string]$Cases,
+     [switch]$Worker,[switch]$Contender)
+ $ErrorActionPreference='Stop'
+-$root='E:\Code\Unity Hub\Code\CoupleJudge\Development\R33Evidence'
++$root='E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs'
+ $evidence=Join-Path $root $Run
+ $files=@('GrantIssuer.cs','GrantChannel.cs','Manifest.cs','ObservedRun.cs','WindowsGrantSession.cs',
+-    'WindowsLaunchBoundary.cs','ProtectedStore.cs','Release.cs','WindowsLauncher.cs','SyntheticTests.cs','ReviewCases.cs')
++    'WindowsLaunchBoundary.cs','ProtectedStore.cs','Release.cs','WindowsLauncher.cs','SyntheticTests.cs','ReviewCases.cs','ReviewedRoles.cs')
+ $names=@('valid grant and audit','foreign signer','signed field modification','owner scope and ID',
+     'validity boundaries','source and governing file drift','registry binding','issuer principal',
+     'observer authentication','child SID and PID','process generation','exact job membership',
+     'observer lifetime','invalid capability','repeat redemption','restart approval replay',
+     'concurrent redemption','audit fault burns grant','protected root substitution and rotation',
+     'verified Git objects and complete source set','two-role Job policy','storage descriptor rejection',
+-    'authenticated report and replay binding','signed audit tamper rejection','cross-process exclusive grant and restart')
++    'authenticated report and replay binding','signed audit tamper rejection','cross-process exclusive grant and restart','independent build statement and substituted images',
++    'reviewed observer input and archived evidence checks')
++function Test-ObserverEvidence {
++    $tokens=$null;$errors=$null
++    $ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot 'Observe.ps1'),[ref]$tokens,[ref]$errors)
++    if($errors.Count){throw 'adapter syntax'}
++    $def=$ast.Find({param($a) $a -is [Management.Automation.Language.FunctionDefinitionAst] -and $a.Name -ceq 'Read-ObserverBundle'},$true)
++    . ([scriptblock]::Create($def.Extent.Text))
++    $binding=[ordered]@{Approval='a';Instance='b';Manifest='c'}
++    $data=@{Binding=$binding;Files=@{'controller.stdout'='YWJj'};Record=@{}}
++    $req=@{Binding=$binding;Exit=0;Evidence=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($data|ConvertTo-Json -Depth 8)))}
++    $null=Read-ObserverBundle $req @('controller.stdout')
++    foreach($change in @('exit','instance','file','report')){
++        $bad=$req.Clone();$name='controller.stdout'
++        switch($change){
++            'exit' {$bad.Exit=1}
++            instance {$bad.Binding=@{Instance='old'}}
++            file {$name='missing.stderr'}
++            report {$bad.Evidence=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('{"status":"PASS"}'))}
++        }
++        $caught=$false
++        try {$null=Read-ObserverBundle $bad @($name)}catch {$caught=$true}
++        if(!$caught){throw "observer accepted $change"}
++    }
++    # Exercise the archived stream verifier against a synthetic observation.
++    $archive='736bf0e596d92483593cd79ee99f501eb634c319:Development/Review/B53_INTEGRATION_RESUME_R3_2_20261205/CJ_B53_INTEGRATION_RESUME_R3_2_OBSERVER.ps1'
++    $project=(Get-Item $root).Parent.Parent.FullName
++    $lines=git -C $project cat-file blob $archive
++    if($LASTEXITCODE){throw 'archive unavailable'}
++    $text=($lines -join "`n")+"`n"
++    if([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($text))) -cne '0D038ED4D891BA74EBBFE339E4064E505A0FAE2054B2A857F0A04E08B878CA36'){throw 'archived validator identity'}
++    $source=$text
++    $def=$ast.Find({param($a) $a -is [Management.Automation.Language.FunctionDefinitionAst] -and $a.Name -ceq 'Section'},$true)
++    . ([scriptblock]::Create($def.Extent.Text))
++    foreach($bounds in @(
++        @('$ObserverSourceSha256=','$outerRun=$null;'),
++        @('$envCopy=[Collections.Generic.Dictionary','    $controllerReport=Join-Path'),
++        @('    Assert-CallEvidence $outerRecord','    Lock-Directory $controllerRun'),
++        @('    $controllerReport=Join-Path','    foreach($pair in @(@($controller,$SourceHash)'),
++        @('    $report=[ordered]@{status=','    $reportHash=Publish-Report')
++    )){$null=Section $bounds[0] $bounds[1]}
++    $archiveAst=[Management.Automation.Language.Parser]::ParseInput($text,[ref]$tokens,[ref]$errors)
++    $fn=$archiveAst.Find({param($a) $a -is [Management.Automation.Language.FunctionDefinitionAst] -and $a.Name -ceq 'Assert-ExactArgv'},$true)
++    . ([scriptblock]::Create($fn.Extent.Text))
++    Assert-ExactArgv @('git','status') @('git','status')
++    $caught=$false
++    try {Assert-ExactArgv @('git','other') @('git','status')}catch {$caught=$true}
++    if(!$caught){throw 'archived observer accepted changed command'}
++    $fn=$archiveAst.Find({param($a) $a -is [Management.Automation.Language.FunctionDefinitionAst] -and $a.Name -ceq 'Assert-CallEvidence'},$true)
++    . ([scriptblock]::Create($fn.Extent.Text))
++    # Substitute only the file-handle provider for this synthetic observation.
++    # Exercise the archived verifier on real bytes and its actual digest check.
++    Add-Type 'public static class B53R31Native { public static string Sha256(System.IO.Stream s) {s.Position=0;return System.Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(s)).ToLowerInvariant();} }'
++    $memory=[IO.MemoryStream]::new([byte[]](1,2,3))
++    function Lock-File($path){return ,$memory}
++    try {
++        $record=@{started=$true;tree_empty=$true;exit_code=0;timed_out=$false;primary_failure=$null;cleanup_failure=$null;evidence_failure=$null}
++        foreach($stream in @('stdout','stderr')){
++            $record[$stream]=@{file="fixture.$stream";bytes=3;sha256=[B53R31Native]::Sha256($memory)}
++        }
++        Assert-CallEvidence $record $evidence 'fixture'
++        $memory.Position=0;$memory.WriteByte(99)
++        $caught=$false
++        try {Assert-CallEvidence $record $evidence 'fixture'}catch {$caught=$_.Exception.Message -eq 'STREAM_EVIDENCE_MISMATCH'}
++        if(!$caught){throw 'archived observer accepted substituted stream'}
++    } finally {$memory.Dispose()}
++}
+ function Write-New([string]$Name,[string]$Text) {
+     $path=Join-Path $evidence $Name
+     $stream=[IO.FileStream]::new($path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read)
+@@ -51,14 +119,37 @@ try {
+     $part=[IO.DirectoryInfo]::new($root)
+     while($null -ne $part){$chain.Push($part.FullName);$part=$part.Parent}
+     foreach($p in $chain){$holds.Add([R33EvidencePath]::Hold($p))}
+-    if(-not ($Worker -or $Contender)){[R33EvidencePath]::Create($evidence)}
++    if(-not ($Worker -or $Contender)){[R33EvidencePath]::Create($evidence);$created=$true}
+     $holds.Add([R33EvidencePath]::Hold($evidence))
++    $lease=Join-Path $evidence 'active-run'
++    if($Worker -or $Contender){
++        # DeleteOnClose makes the lease absent in completed runs. Opening read
++        # only with shared access requires the live parent's original handle.
++        $holds.Add([IO.File]::Open($lease,'Open','Read',([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete)))
++    } else {
++        $holds.Add([IO.FileStream]::new($lease,'CreateNew','ReadWrite',([IO.FileShare]::Read -bor [IO.FileShare]::Delete),1,[IO.FileOptions]::DeleteOnClose))
++    }
++    $repo=(Get-Item -LiteralPath $PSScriptRoot).Parent.Parent.Parent.FullName
++    $head=git -c "safe.directory=$($repo.Replace('\','/'))" -C $repo rev-parse --verify HEAD
++    if($LASTEXITCODE -ne 0){throw 'source HEAD unavailable'}
++    if($head -cne $ExpectedHead){throw 'source HEAD differs from external approval'}
++    $hashes=foreach($name in ($files+@('Run-Synthetic.ps1','Build-Roles.ps1','RoleMain.cs','Observe.ps1','global.json','Roles.csproj'))){
++        $path=Join-Path $PSScriptRoot $name
++        $holds.Add([IO.File]::Open($path,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read))
++        $blob=git -c "safe.directory=$($repo.Replace('\','/'))" -C $repo rev-parse "${head}:Development/Review/B53_F06_R33/$name"
++        if($LASTEXITCODE -ne 0){throw 'missing committed source'}
++        $actual=git -c "safe.directory=$($repo.Replace('\','/'))" -C $repo hash-object --no-filters -- $path
++        if($LASTEXITCODE -ne 0 -or $actual -cne $blob){throw "source differs from HEAD: $name"}
++        [ordered]@{file=$name;sha256=(Get-FileHash -LiteralPath $path).Hash;blob=$blob}
++    }
++    $selected=if($Cases){@($Cases.Split(',') | ForEach-Object {[int]$_})}else{1..$names.Count}
++    if(@($selected | Where-Object {$_ -gt $names.Count}).Count){throw 'unknown case'}
+     if(-not ($Worker -or $Contender)){
+         $psi=[Diagnostics.ProcessStartInfo]::new([Environment]::ProcessPath)
+         $psi.UseShellExecute=$false
+         $psi.RedirectStandardOutput=$true
+         $psi.RedirectStandardError=$true
+-        foreach($arg in @('-NoProfile','-NonInteractive','-File',$PSCommandPath,'-Run',$Run,'-Worker')){$psi.ArgumentList.Add($arg)}
++        foreach($arg in @('-NoProfile','-NonInteractive','-File',$PSCommandPath,'-Run',$Run,'-ExpectedHead',$ExpectedHead,'-Cases',($selected -join ','),'-Worker')){$psi.ArgumentList.Add($arg)}
+         $process=[Diagnostics.Process]::Start($psi)
+         $out=$process.StandardOutput.ReadToEndAsync()
+         $err=$process.StandardError.ReadToEndAsync()
+@@ -69,17 +160,6 @@ try {
+         [Console]::Out.Write($out.Result);[Console]::Error.Write($err.Result)
+         exit $process.ExitCode
+     }
+-    $repo=(Get-Item -LiteralPath $PSScriptRoot).Parent.Parent.Parent.FullName
+-    $head=git -C $repo rev-parse HEAD
+-    if($LASTEXITCODE -ne 0){throw 'source HEAD unavailable'}
+-    $hashes=foreach($name in ($files+'Run-Synthetic.ps1')){
+-        $path=Join-Path $PSScriptRoot $name
+-        $blob=git -C $repo rev-parse "${head}:Development/Review/B53_F06_R33/$name"
+-        if($LASTEXITCODE -ne 0){throw 'missing committed source'}
+-        $actual=git -C $repo hash-object --no-filters -- $path
+-        if($LASTEXITCODE -ne 0 -or $actual -cne $blob){throw "source differs from HEAD: $name"}
+-        [ordered]@{file=$name;sha256=(Get-FileHash -LiteralPath $path).Hash;blob=$blob}
+-    }
+     $compiled=$false
+     $results=@()
+     $failure=$null
+@@ -89,16 +169,16 @@ try {
+         if($Contender){exit ([B53.R33.SyntheticTests]::Contend($evidence))}
+         $compiled=$true
+         Write-Output 'Add-Type compiled all candidate and synthetic C# sources.'
+-        for ($i=1;$i -le $names.Count;$i++){
++        foreach ($i in $selected){
+             $detail=$null
+             try {
+                 if($i -le 18){[B53.R33.SyntheticTests]::Run($i,$evidence)}
+                 elseif($i -lt 25){[B53.R33.ReviewCases]::Run($i)}
+-                else {
++                elseif($i -eq 25) {
+                     [B53.R33.SyntheticTests]::PrepareContenders($evidence)
+                     $start=[Diagnostics.ProcessStartInfo]::new([Environment]::ProcessPath)
+                     $start.UseShellExecute=$false
+-                    foreach($a in @('-NoProfile','-NonInteractive','-File',$PSCommandPath,'-Run',$Run,'-Contender')){$start.ArgumentList.Add($a)}
++                    foreach($a in @('-NoProfile','-NonInteractive','-File',$PSCommandPath,'-Run',$Run,'-ExpectedHead',$ExpectedHead,'-Cases','25','-Contender')){$start.ArgumentList.Add($a)}
+                     $left=[Diagnostics.Process]::Start($start)
+                     $right=[Diagnostics.Process]::Start($start)
+                     $left.WaitForExit();$right.WaitForExit()
+@@ -106,6 +186,17 @@ try {
+                     $codes=@($left.ExitCode,$right.ExitCode) | Sort-Object
+                     if(($codes -join ',') -ne '0,17' -or $later.ExitCode -ne 17){throw "contender outcomes $codes, restart $($later.ExitCode)"}
+                     Write-Output "Contenders $($left.ExitCode), $($right.ExitCode). Fresh process $($later.ExitCode)."
++                } elseif($i -eq 26) {
++                    foreach($build in @('build-a','build-b')){
++                        $dest=Join-Path $evidence $build
++                        & ([Environment]::ProcessPath) -NoProfile -NonInteractive -File (Join-Path $PSScriptRoot 'Build-Roles.ps1') -ExpectedHead $ExpectedHead -Output $dest
++                        if($LASTEXITCODE){throw "build failed in $build"}
++                        [B53.R33.ReviewCases]::VerifyBuiltRoles($dest,$ExpectedHead)
++                    }
++                    if((Get-FileHash (Join-Path $evidence 'build-a/statement.json')).Hash -cne
++                        (Get-FileHash (Join-Path $evidence 'build-b/statement.json')).Hash){throw 'independent build outputs differ'}
++                } else {
++                    Test-ObserverEvidence
+                 }
+             }
+             catch {$detail=$_.Exception.GetBaseException().Message}
+@@ -114,13 +205,17 @@ try {
+             Write-Output "$i $($names[$i-1]) $status $detail"
+         }
+     } catch {$failure=$_.Exception.Message;[Console]::Error.WriteLine($failure)}
+-    $exitCode=[int](-not $compiled -or $results.Count -ne $names.Count -or @($results|Where-Object status -eq FAIL).Count -gt 0)
+-    $compile=[ordered]@{operation='Add-Type -Path (11 named C# sources) -ErrorAction Stop';success=$compiled;error=$failure}
++    $exitCode=[int](-not $compiled -or $results.Count -ne @($selected).Count -or @($results|Where-Object status -eq FAIL).Count -gt 0)
++    $compile=[ordered]@{operation='Add-Type -Path (12 named C# sources) -ErrorAction Stop';success=$compiled;error=$failure}
+     Write-New 'compile.json' ($compile|ConvertTo-Json)
+-    $report=[ordered]@{head=$head;sources=$hashes;compile=$compile;exit=$exitCode;results=$results;
++    $report=[ordered]@{expectedHead=$ExpectedHead;head=$head;sources=$hashes;compile=$compile;exit=$exitCode;results=$results;
+         scope='Synthetic only. No candidate native calls, accounts, ACL changes, key deployment or runtime.';
+         os=[Environment]::OSVersion.VersionString;arch=[Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString();
+         pwsh=$PSVersionTable.PSVersion.ToString();dotnet=[Environment]::Version.ToString();git=(git --version)}
+     Write-New 'results.json' ($report|ConvertTo-Json -Depth 8)
+     exit $exitCode
++} catch {
++    if($created){Write-New 'failure.txt' $_.Exception.Message;Write-New 'failure-exit.txt' '1'}
++    [Console]::Error.WriteLine($_.Exception.Message)
++    exit 1
+ } finally {foreach($h in $holds){$h.Dispose()}}
+diff --git a/Development/Review/B53_F06_R33/WindowsGrantSession.cs b/Development/Review/B53_F06_R33/WindowsGrantSession.cs
+index 70edbcb0f58d002f582db96619f10c331a6fb831..0a40c415a2f15ab3611ad162725865c9e5dfb6fb 100644
+--- a/Development/Review/B53_F06_R33/WindowsGrantSession.cs
++++ b/Development/Review/B53_F06_R33/WindowsGrantSession.cs
+@@ -18,6 +18,28 @@ public static class WindowsGrantSession
+ {
+     private static string PipeName(Guid id,string role) => "BTWN.R33."+id.ToString("N")+"."+role;
+     private static long Now() => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
++    // Entry for the independently pinned provisioning-side PowerShell host.
++    // A substituted issuer cannot be its own first verifier.
++    public static async Task<int> StartVerifiedIssuer(string expectedHead)
++    {
++        using var store=new ProtectedStore();
++        var (policy,release,_,_)=Bootstrap.Load(store);
++        Bootstrap.Equal(release.Candidate,expectedHead);
++        store.CheckPackage();
++        var git=new GitSnapshot(id=>store.Read("objects/"+id[..2]+"/"+id[2..],32*1024*1024));
++        git.Verify(release);
++        git.VerifyArchivedSources();
++        BuildVerification.Verify(policy,release,store.FileHash);
++        var start=new ProcessStartInfo(Path.Combine(ProtectedStore.Root,"issuer.exe")){
++            UseShellExecute=false,WorkingDirectory=ProtectedStore.Root
++        };
++        start.Environment.Clear();
++        start.Environment["SystemRoot"]=@"C:\Windows";
++        start.Environment["WINDIR"]=@"C:\Windows";
++        using var issuer=Process.Start(start) ?? throw new IOException("issuer launch");
++        await issuer.WaitForExitAsync();
++        return issuer.ExitCode;
++    }
+     private static async Task<byte[]> ReadFrame(Stream pipe,int max,CancellationToken ct)
+     {
+         var prefix=new byte[4];
+@@ -36,20 +58,24 @@ public static class WindowsGrantSession
+         await pipe.WriteAsync(data,ct);
+         await pipe.FlushAsync(ct);
+     }
+-    internal static ObservedRun AuthenticateReport(ReportBinding expected,Peer observed,PublishedReport frame)
++    internal static ObservedRun AuthenticateReport(ReportBinding expected,Peer observed,PublishedReport frame,string evidenceHash)
+     {
+         if(observed!=expected.Observer || frame.Binding!=expected || frame.Bytes==null || frame.Bytes.Length>1048576)
+             throw new UnauthorizedAccessException("report publisher or launch");
+         Bootstrap.Equal(Bootstrap.Hash(frame.Bytes),frame.Sha256);
+         using var json=JsonDocument.Parse(frame.Bytes);
+-        int count=0;
++        int count=0,observations=0;
+         foreach(var property in json.RootElement.EnumerateObject()) {
++            if(property.Name=="r33_evidence_sha256") {
++                Bootstrap.Equal(property.Value.GetString(),evidenceHash);
++                observations++;
++            }
+             if(property.Name!="r33_binding") continue;
+             count++;
+             if(property.Value.Deserialize<ReportBinding>(Bootstrap.Json)!=expected)
+                 throw new UnauthorizedAccessException("stale observer payload");
+         }
+-        if(count!=1) throw new InvalidDataException("missing or duplicate report binding");
++        if(count!=1 || observations!=1) throw new InvalidDataException("missing or duplicate report binding");
+         return new ObservedRun(0,0,false,true,true,new MemoryStream(frame.Bytes,false),frame.Sha256);
+     }
+     internal sealed record Seal(byte[] Content,byte[] Signature);
+@@ -125,9 +151,7 @@ public static class WindowsGrantSession
+             var git=new GitSnapshot(id=>store.Read("objects/"+id[..2]+"/"+id[2..],32*1024*1024));
+             git.Verify(release);
+             git.VerifyArchivedSources();
+-            if(release.Images.Count!=3) throw new InvalidDataException("unexpected executable set");
+-            foreach(string role in new[]{"issuer","observer","controller"})
+-                Bootstrap.Equal(store.FileHash(role+".exe"),release.Images[role+".exe"]);
++            BuildVerification.Verify(policy,release,store.FileHash);
+             using var op=WindowsLauncher.Pipe(PipeName(instance,"observer"),policy.Issuer,policy.Observer);
+             using var cp=WindowsLauncher.Pipe(PipeName(instance,"controller"),policy.Issuer,policy.Controller);
+             using var observer=WindowsLauncher.Start("observer",policy.ObserverAccount,policy.Observer,instance,job);
+@@ -143,14 +167,23 @@ public static class WindowsGrantSession
+             var launch=boundary.HeldLaunch();
+             var binding=new ReportBinding(approval.Id,approval.Manifest,instance,launch.Observer,launch.Child);
+             await SendFrame(op,JsonSerializer.SerializeToUtf8Bytes(binding),ct);
++            await Hello(op,1,ct);
+             active=cp;
+             await cp.WaitForConnectionAsync(ct);
+             await Hello(cp,2,ct);
+             await channel.ChildConnected(cp,ct);
++            await SendFrame(cp,JsonSerializer.SerializeToUtf8Bytes(binding),ct);
++            byte[] evidence=await ReadFrame(cp,ReviewedRoles.MaxEvidence,ct);
++            if(boundary.ConnectedPeer()!=binding.Controller) throw new UnauthorizedAccessException("controller evidence sender");
++            await cp.WriteAsync(new byte[]{1},ct);
++            await cp.FlushAsync(ct);
++            await child.WaitForExitAsync(ct);
++            if(child.ExitCode!=0) throw new InvalidDataException("controller role failed");
+             active=op;
++            await SendFrame(op,evidence,ct);
+             // Verify the sender after the final pipe read, while it waits for our receipt.
+             var frame=Bootstrap.Parse<PublishedReport>(await ReadFrame(op,1500000,ct));
+-            var observed=AuthenticateReport(binding,boundary.ConnectedPeer(),frame);
++            var observed=AuthenticateReport(binding,boundary.ConnectedPeer(),frame,Bootstrap.Hash(evidence));
+             string reportName=prefix+"."+instance.ToString("N")+".report";
+             Audit(ProtectedStore.Ledger,reportName,frame,audit);
+             await op.WriteAsync(new byte[]{1},ct);
+@@ -192,7 +225,7 @@ public static class WindowsGrantSession
+     }
+     // Called only by the measured role image. Observer retains its live
+     // connection until the issuer acknowledges its exact report bytes.
+-    public static async Task RunObserver(Guid instance,Func<ReportBinding,Task<byte[]>> reviewedObserver)
++    internal static async Task RunObserver(Guid instance)
+     {
+         using var store=new ProtectedStore();
+         var policy=Bootstrap.Parse<RootPolicy>(store.Read("policy.json"));
+@@ -201,11 +234,19 @@ public static class WindowsGrantSession
+         var binding=Bootstrap.Parse<ReportBinding>(await ReadFrame(pipe,4096,ct.Token));
+         using var me=LaunchedProcess.Query(Environment.ProcessId);
+         if(binding.Instance!=instance || binding.Observer!=WindowsLaunchBoundary.Observe(me)) throw new UnauthorizedAccessException("observer binding");
+-        byte[] report=await reviewedObserver(binding).WaitAsync(ct.Token);
++        using var child=LaunchedProcess.Query(binding.Controller.Pid);
++        if(WindowsLaunchBoundary.Observe(child)!=binding.Controller) throw new UnauthorizedAccessException("controller generation");
++        // Retain the controller process object before it receives its grant.
++        await pipe.WriteAsync(new byte[]{1},ct.Token);
++        await pipe.FlushAsync(ct.Token);
++        byte[] input=await ReadFrame(pipe,ReviewedRoles.MaxEvidence,ct.Token);
++        await child.WaitForExitAsync(ct.Token);
++        if(child.ExitCode!=0) throw new InvalidDataException("observed controller exit");
++        byte[] report=await ReviewedRoles.Observe(binding,child.ExitCode,input,store,ct.Token);
+         await SendFrame(pipe,JsonSerializer.SerializeToUtf8Bytes(new PublishedReport(binding,report,Bootstrap.Hash(report))),ct.Token);
+         await Hello(pipe,1,ct.Token);
+     }
+-    public static async Task RunController(Guid instance,Func<Task> reviewedController)
++    internal static async Task RunController(Guid instance)
+     {
+         using var store=new ProtectedStore();
+         var policy=Bootstrap.Parse<RootPolicy>(store.Read("policy.json"));
+@@ -218,6 +259,12 @@ public static class WindowsGrantSession
+             await pipe.FlushAsync(ct.Token);
+             await Hello(pipe,1,ct.Token);
+         } finally {CryptographicOperations.ZeroMemory(grant);}
+-        await reviewedController().WaitAsync(ct.Token);
++        var binding=Bootstrap.Parse<ReportBinding>(await ReadFrame(pipe,4096,ct.Token));
++        using var me=LaunchedProcess.Query(Environment.ProcessId);
++        if(binding.Instance!=instance || WindowsLaunchBoundary.Observe(me)!=binding.Controller)
++            throw new UnauthorizedAccessException("controller binding");
++        byte[] evidence=await ReviewedRoles.Control(binding,store,ct.Token);
++        await SendFrame(pipe,evidence,ct.Token);
++        await Hello(pipe,1,ct.Token);
+     }
+ }
+diff --git a/Development/Review/B53_F06_R33/global.json b/Development/Review/B53_F06_R33/global.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b20e273489325f856a9e1e42219e1fda603a2856
+--- /dev/null
++++ b/Development/Review/B53_F06_R33/global.json
+@@ -0,0 +1 @@
++{"sdk":{"version":"10.0.401","rollForward":"disable","allowPrerelease":false}}

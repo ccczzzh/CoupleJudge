@@ -1,0 +1,20 @@
+[
+  {
+    "path": "Development/Review/B53_F06_R33_Bootstrap/Installed-Command.ps1",
+    "sha256": "969A6E47510471849C914F97CE70598872ECD138D7958A1B1AE8CAAC2B1C0D1F",
+    "blob": "75b8dde0c8acb7a8077734080f44dc8ec57af0f5",
+    "status": "MATCH"
+  },
+  {
+    "path": "Development/Review/B53_F06_R33_Bootstrap/Test-Bootstrap.ps1",
+    "sha256": "ACFA70BA5FA0452EB43EB0A832305B2EE8D7EB4DFA5583B0DE11038598AFE9A8",
+    "blob": "a25310737f52caa037f1fd19db49add27b19a0d3",
+    "status": "MATCH"
+  },
+  {
+    "path": "Development/Review/B53_F06_R33_Bootstrap/Verify-Launcher.ps1",
+    "sha256": "C39AD2CC3CCBDF4C8D2D2A18B3D1ED44ABB4915A07DAC7076932D714C9F3C3B9",
+    "blob": "41a6329e8ef9a2e1e1b70dfe9ca4533762f1e097",
+    "status": "MATCH"
+  }
+]

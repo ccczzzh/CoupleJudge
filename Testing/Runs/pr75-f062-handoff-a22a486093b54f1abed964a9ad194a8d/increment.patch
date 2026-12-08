@@ -1,0 +1,249 @@
+diff --git a/Development/Review/B53_F06_R33_Bootstrap/Installed-Command.ps1 b/Development/Review/B53_F06_R33_Bootstrap/Installed-Command.ps1
+new file mode 100644
+index 0000000000000000000000000000000000000000..75b8dde0c8acb7a8077734080f44dc8ec57af0f5
+--- /dev/null
++++ b/Development/Review/B53_F06_R33_Bootstrap/Installed-Command.ps1
+@@ -0,0 +1,19 @@
++# Installation contract: store this literal command in the existing protected
++# host configuration outside the candidate. Use the registered absolute pwsh.exe
++# in a clean environment with -NoProfile -NonInteractive -EncodedCommand
++# (UTF-16LE base64 of this text). Never load this command from a build output.
++# R33Trust/approved.json comes from trusted provisioning: BuilderSpki (DER SPKI
++# base64), Candidate, Tree, Recipe, Toolchain and ManifestHash (upper SHA-256).
++# The trust directory and its ancestors must be controlled by the installer.
++# Production start is this command, not -File Start-VerifiedIssuer.ps1.
++$ErrorActionPreference='Stop'
++$installRoot='C:\Program Files\BTWN'
++$verifier=[IO.File]::ReadAllBytes([IO.Path]::Combine($installRoot,'R33Trust','Verify-Launcher.ps1'))
++if([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($verifier)) -cne 'C39AD2CC3CCBDF4C8D2D2A18B3D1ED44ABB4915A07DAC7076932D714C9F3C3B9'){
++    throw 'external bootstrap digest rejected'
++}
++$verify=[scriptblock]::Create([Text.UTF8Encoding]::new($false,$true).GetString($verifier))
++$approvedLauncher=& $verify $installRoot
++if($approvedLauncher -isnot [scriptblock]){throw 'invalid bootstrap result'}
++& $approvedLauncher
++exit $LASTEXITCODE
+diff --git a/Development/Review/B53_F06_R33_Bootstrap/Test-Bootstrap.ps1 b/Development/Review/B53_F06_R33_Bootstrap/Test-Bootstrap.ps1
+new file mode 100644
+index 0000000000000000000000000000000000000000..a25310737f52caa037f1fd19db49add27b19a0d3
+--- /dev/null
++++ b/Development/Review/B53_F06_R33_Bootstrap/Test-Bootstrap.ps1
+@@ -0,0 +1,122 @@
++#Requires -Version 7.6.10
++param([Parameter(Mandatory)][string]$BuildDirectory,[Parameter(Mandatory)][string]$Evidence,
++      [Parameter(Mandatory)][ValidatePattern('\A[0-9a-f]{40}\z')][string]$ExpectedHead)
++$ErrorActionPreference='Stop'
++$null=New-Item -ItemType Directory -Path $Evidence -ErrorAction Stop
++$results=[Collections.Generic.List[object]]::new()
++$real=[IO.File]::ReadAllBytes((Join-Path $BuildDirectory 'statement.json'))
++$build=[Text.Encoding]::UTF8.GetString($real)|ConvertFrom-Json -AsHashtable
++if($build.Candidate -cne $ExpectedHead){throw 'unexpected build evidence'}
++$issuer=[Security.Cryptography.ECDsa]::Create([Security.Cryptography.ECCurve+NamedCurves]::nistP256)
++$other=[Security.Cryptography.ECDsa]::Create([Security.Cryptography.ECCurve+NamedCurves]::nistP256)
++$command=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Installed-Command.ps1'))
++$verifier=Join-Path $PSScriptRoot 'Verify-Launcher.ps1'
++function Bytes($obj){return ,[Text.Encoding]::UTF8.GetBytes(($obj|ConvertTo-Json -Depth 8 -Compress))}
++function Digest([byte[]]$raw){[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($raw))}
++$good='[IO.File]::AppendAllText($env:R33_MARKER,"approved");exit 0'
++$replacement='[IO.File]::AppendAllText($env:R33_MARKER,"replacement");exit 0'
++$cases=[ordered]@{
++    'generated-launcher'=''
++    'admitted'=''
++    'replaced-launcher'='launcher digest rejected'
++    'foreign-builder'='builder signature rejected'
++    'altered-signature'='builder signature rejected'
++    'wrong-head'='unapproved build: Candidate'
++    'wrong-tree'='unapproved build: Tree'
++    'wrong-recipe'='unapproved build: Recipe'
++    'wrong-toolchain'='unapproved build: Toolchain'
++    'wrong-manifest'='unapproved manifest'
++    'replaced-bootstrap'='external bootstrap digest rejected'
++    'replace-after-verification'=''
++}
++try {
++    foreach($case in $cases.Keys){
++        $dir=Join-Path $Evidence $case
++        foreach($name in @('R33Trust','R33Build','R33')){$null=New-Item -Type Directory (Join-Path $dir $name) -Force}
++        $copy=Join-Path $dir 'R33Trust/Verify-Launcher.ps1'
++        Copy-Item -LiteralPath $verifier -Destination $copy
++        $launcher=Join-Path $dir 'R33Build/Start-VerifiedIssuer.ps1'
++        [IO.File]::WriteAllText($launcher,$good)
++        $b=[ordered]@{};foreach($key in $build.Keys){$b[$key]=$build[$key]}
++        $b.Launcher=Digest ([IO.File]::ReadAllBytes($launcher))
++        $raw=Bytes $b
++        if($case -in @('generated-launcher','replaced-launcher')){
++            Copy-Item -LiteralPath (Join-Path $BuildDirectory 'Start-VerifiedIssuer.ps1') -Destination $launcher -Force
++            $raw=$real
++        }
++        $keyForSignature=if($case -eq 'foreign-builder'){$other}else{$issuer}
++        $sig=$keyForSignature.SignData($raw,[Security.Cryptography.HashAlgorithmName]::SHA256)
++        if($case -eq 'altered-signature'){$sig[0]=$sig[0] -bxor 1}
++        $manifest=[ordered]@{Candidate=$build.Candidate;CandidateTree=$build.Tree;Images=$build.Images
++            SourceHashes=@{'Development/Review/B53_F06_R33/Build-Roles.ps1'=$build.Recipe}
++            Build=@{Statement=[Convert]::ToBase64String($raw);Signature=[Convert]::ToBase64String($sig)}}
++        $rawManifest=Bytes $manifest
++        [IO.File]::WriteAllBytes((Join-Path $dir 'R33/manifest.json'),$rawManifest)
++        $anchor=@{Candidate=$build.Candidate;Tree=$build.Tree;Recipe=$build.Recipe;Toolchain=$build.Toolchain
++            ManifestHash=(Digest $rawManifest);BuilderSpki=[Convert]::ToBase64String($issuer.ExportSubjectPublicKeyInfo())}
++        switch($case){
++            'wrong-head' {$anchor.Candidate='0'*40}
++            'wrong-tree' {$anchor.Tree='0'*40}
++            'wrong-recipe' {$anchor.Recipe='0'*64}
++            'wrong-toolchain' {$anchor.Toolchain='0'*64}
++            'wrong-manifest' {$anchor.ManifestHash='0'*64}
++            'replaced-bootstrap' {[IO.File]::WriteAllText($copy,$replacement)}
++            'replaced-launcher' {[IO.File]::WriteAllText($launcher,$replacement)}
++        }
++        [IO.File]::WriteAllBytes((Join-Path $dir 'R33Trust/approved.json'),(Bytes $anchor))
++        $entry=$command.Replace("'C:\Program Files\BTWN'","'"+$dir.Replace("'","''")+"'")
++        $marker=Join-Path $dir 'executed'
++        $race=Join-Path $dir 'replacement-written'
++        if($case -eq 'generated-launcher'){
++            # Stop at the verified boundary for the real artifact. No native entry.
++            $entry=$entry.Replace('& $approvedLauncher',@'
++if($approvedLauncher.ToString() -cne [IO.File]::ReadAllText($env:R33_LAUNCHER)){throw 'different admitted script'}
++exit 0
++'@)
++        }
++        if($case -eq 'replace-after-verification'){
++            # A test-only debugger action runs on the first read after the
++            # verifier returns. The production command remains intact.
++            $entry=@'
++$null=Set-PSBreakpoint -Variable approvedLauncher -Mode Read -Action {
++    if(![IO.File]::Exists($env:R33_RACE)){
++        [IO.File]::WriteAllText($env:R33_LAUNCHER,$env:R33_REPLACEMENT)
++        [IO.File]::WriteAllText($env:R33_RACE,'replaced')
++    }
++}
++'@ + "`n"+$entry
++        }
++        $start=[Diagnostics.ProcessStartInfo]::new([Environment]::ProcessPath)
++        $start.UseShellExecute=$false
++        $start.RedirectStandardOutput=$true;$start.RedirectStandardError=$true
++        $start.Environment['R33_MARKER']=$marker;$start.Environment['R33_LAUNCHER']=$launcher
++        $start.Environment['R33_RACE']=$race;$start.Environment['R33_REPLACEMENT']=$replacement
++        foreach($arg in @('-NoLogo','-NoProfile','-NonInteractive','-EncodedCommand',
++            [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($entry)))){$start.ArgumentList.Add($arg)}
++        $child=[Diagnostics.Process]::Start($start)
++        try {
++            $stdout=$child.StandardOutput.ReadToEndAsync();$stderr=$child.StandardError.ReadToEndAsync()
++            if(!$child.WaitForExit(30000)){$child.Kill($true);throw 'fixture timeout'}
++            $exitCode=$child.ExitCode
++            [IO.File]::WriteAllText((Join-Path $dir 'stdout.txt'),$stdout.Result)
++            [IO.File]::WriteAllText((Join-Path $dir 'stderr.txt'),$stderr.Result)
++        } finally {$child.Dispose()}
++        $trace=if([IO.File]::Exists($marker)){[IO.File]::ReadAllText($marker)}else{'ABSENT'}
++        $expected=$cases[$case]
++        if($expected){$ok=$exitCode -ne 0 -and $trace -ceq 'ABSENT' -and $stderr.Result.Contains($expected)}
++        elseif($case -eq 'generated-launcher'){$ok=$exitCode -eq 0 -and $trace -ceq 'ABSENT'}
++        else {$ok=$exitCode -eq 0 -and $trace -ceq 'approved'}
++        if($case -eq 'replace-after-verification'){
++            $ok=$ok -and [IO.File]::Exists($race) -and [IO.File]::ReadAllText($launcher) -ceq $replacement
++        }
++        $status=if($ok){'PASS'}else{'FAIL'}
++        $results.Add([ordered]@{case=$case;status=$status;exit=$exitCode;executionMarker=$trace;expectedRejection=$expected;
++            replacementObserved=[IO.File]::Exists($race)})
++        Write-Output "$case $status (exit $exitCode, marker $trace)"
++    }
++} finally {
++    $issuer.Dispose();$other.Dispose()
++    [IO.File]::WriteAllBytes((Join-Path $Evidence 'results.json'),(Bytes ([ordered]@{head=$ExpectedHead;
++        bootstrap=(Get-FileHash $verifier).Hash;host=[Environment]::ProcessPath;pwsh=$PSVersionTable.PSVersion.ToString();results=$results})))
++}
++if($results.Count -ne $cases.Count -or $results.status -contains 'FAIL'){exit 1}
+diff --git a/Development/Review/B53_F06_R33_Bootstrap/Verify-Launcher.ps1 b/Development/Review/B53_F06_R33_Bootstrap/Verify-Launcher.ps1
+new file mode 100644
+index 0000000000000000000000000000000000000000..41a6329e8ef9a2e1e1b70dfe9ca4533762f1e097
+--- /dev/null
++++ b/Development/Review/B53_F06_R33_Bootstrap/Verify-Launcher.ps1
+@@ -0,0 +1,90 @@
++param([Parameter(Mandatory)][string]$InstallRoot)
++Set-StrictMode -Version Latest
++$ErrorActionPreference='Stop'
++
++# Executed from bytes pinned in the installed command. R33Trust is provisioned
++# independently of R33 (role package) and R33Build (generated launcher).
++function Read-Snapshot([string]$path,[int]$limit) {
++    $f=[IO.File]::Open($path,'Open','Read','Read')
++    try {
++        if($f.Length -lt 1 -or $f.Length -gt $limit){throw "invalid size: $path"}
++        $bytes=[byte[]]::new([int]$f.Length)
++        $f.ReadExactly($bytes)
++        return ,$bytes
++    } finally {$f.Dispose()}
++}
++function Digest([byte[]]$bytes) {
++    [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes))
++}
++function Field([Text.Json.JsonElement]$obj,[string]$name) {
++    $found=$false
++    foreach($pair in $obj.EnumerateObject()){
++        if($pair.Name -ceq $name){
++            if($found){throw "duplicate field: $name"}
++            $value=$pair.Value
++            $found=$true
++        }
++    }
++    if(!$found){throw "missing field: $name"}
++    return $value
++}
++function Pin([Text.Json.JsonElement]$obj,[string]$name,[string]$pattern) {
++    $value=(Field $obj $name).GetString()
++    if($null -eq $value -or $value -cnotmatch $pattern){throw "invalid pin: $name"}
++    return $value
++}
++$utf8=[Text.UTF8Encoding]::new($false,$true)
++$hashPattern='\A[0-9A-F]{64}\z'
++$oidPattern='\A[0-9a-f]{40}\z'
++$anchorBytes=Read-Snapshot (Join-Path $InstallRoot 'R33Trust/approved.json') 16384
++$manifestBytes=Read-Snapshot (Join-Path $InstallRoot 'R33/manifest.json') 4194304
++$anchorDoc=[Text.Json.JsonDocument]::Parse($utf8.GetString($anchorBytes))
++try {
++    $anchor=$anchorDoc.RootElement
++    if((Digest $manifestBytes) -cne (Pin $anchor 'ManifestHash' $hashPattern)){throw 'unapproved manifest'}
++    $manifestDoc=[Text.Json.JsonDocument]::Parse($utf8.GetString($manifestBytes))
++    try {
++        $manifest=$manifestDoc.RootElement
++        $proof=Field $manifest 'Build'
++        $statement=(Field $proof 'Statement').GetBytesFromBase64()
++        $signature=(Field $proof 'Signature').GetBytesFromBase64()
++        $key=(Field $anchor 'BuilderSpki').GetBytesFromBase64()
++        $signer=[Security.Cryptography.ECDsa]::Create()
++        try {
++            $used=0
++            $signer.ImportSubjectPublicKeyInfo($key,[ref]$used)
++            if($used -ne $key.Length -or $signer.ExportParameters($false).Curve.Oid.Value -cne '1.2.840.10045.3.1.7' -or
++                !$signer.VerifyData($statement,$signature,[Security.Cryptography.HashAlgorithmName]::SHA256)){
++                throw 'builder signature rejected'
++            }
++        } finally {$signer.Dispose()}
++        $buildDoc=[Text.Json.JsonDocument]::Parse($utf8.GetString($statement))
++        try {
++            $build=$buildDoc.RootElement
++            foreach($name in @('Candidate','Tree','Recipe','Toolchain')){
++                $format=if($name -in @('Candidate','Tree')){$oidPattern}else{$hashPattern}
++                if((Pin $build $name $format) -cne (Pin $anchor $name $format)){throw "unapproved build: $name"}
++            }
++            if((Field $build 'Sdk').GetString() -cne '10.0.401' -or
++                (Field $build 'Runtime').GetString() -cne '10.0.12' -or
++                (Field $build 'Target').GetString() -cne 'win-x64'){throw 'unsupported build tools or target'}
++            $sources=Field $manifest 'SourceHashes'
++            if((Field $manifest 'Candidate').GetString() -cne (Field $build 'Candidate').GetString() -or
++                (Field $manifest 'CandidateTree').GetString() -cne (Field $build 'Tree').GetString() -or
++                (Field $sources 'Development/Review/B53_F06_R33/Build-Roles.ps1').GetString() -cne (Field $build 'Recipe').GetString()){
++                throw 'manifest source binding'
++            }
++            $images=Field $build 'Images'
++            $releaseImages=Field $manifest 'Images'
++            if(@($images.EnumerateObject()).Count -ne 3 -or @($releaseImages.EnumerateObject()).Count -ne 3){throw 'role set'}
++            foreach($role in @('issuer.exe','observer.exe','controller.exe')){
++                if((Pin $images $role $hashPattern) -cne (Pin $releaseImages $role $hashPattern)){throw 'role build binding'}
++            }
++            $launcher=Read-Snapshot (Join-Path $InstallRoot 'R33Build/Start-VerifiedIssuer.ps1') 4194304
++            if((Digest $launcher) -cne (Pin $build 'Launcher' $hashPattern)){throw 'launcher digest rejected'}
++            # Return code parsed from this exact snapshot. The entry never
++            # resolves the candidate path again, including after replacement.
++            return [scriptblock]::Create($utf8.GetString($launcher))
++        } finally {$buildDoc.Dispose()}
++    } finally {$manifestDoc.Dispose()}
++} finally {$anchorDoc.Dispose()}

@@ -1,0 +1,533 @@
+diff --git a/Development/Review/B53_F06_R33/GrantIssuer.cs b/Development/Review/B53_F06_R33/GrantIssuer.cs
+index 44e05ff09a1f09488e00b31fd8301e217dacff5b..6c77716309b98d79ea10dd2e9985a9e925d288db 100644
+--- a/Development/Review/B53_F06_R33/GrantIssuer.cs
++++ b/Development/Review/B53_F06_R33/GrantIssuer.cs
+@@ -52,10 +52,12 @@ internal sealed class GrantIssuer
+     private readonly Guid instance;
+     private readonly ECDsa auditKey;
+     public const string Scope = "B53/F06/R33/synthetic";
++    public const string NativeScope = "B53/F06/R33/native-only";
++    private readonly string approvedScope;
+ 
+     public GrantIssuer(byte[] publicKey, string owner, string issuerSid, string observerSid,
+         string childSid, string manifest, string protectedLedger, ILaunchBoundary boundary,
+-        Func<long> trustedClock, Guid instance=default, ECDsa auditKey=null)
++        Func<long> trustedClock, Guid instance=default, ECDsa auditKey=null,string approvedScope=Scope)
+     {
+         if (String.IsNullOrWhiteSpace(owner) || String.IsNullOrWhiteSpace(issuerSid) ||
+             String.IsNullOrWhiteSpace(observerSid) || String.IsNullOrWhiteSpace(childSid) ||
+@@ -74,6 +76,8 @@ internal sealed class GrantIssuer
+         now = trustedClock;
+         this.instance=instance;
+         this.auditKey=auditKey;
++        if(approvedScope is not (Scope or NativeScope)) throw new ArgumentException("issuer scope");
++        this.approvedScope=approvedScope;
+     }
+ 
+     private static void Require(bool ok, string code)
+@@ -84,7 +88,7 @@ internal sealed class GrantIssuer
+     private Launch Verify(Approval approval, bool observer)
+     {
+         long time = now();
+-        Require(approval.Id != Guid.Empty && approval.Owner == owner && approval.Scope == Scope, "approval");
++        Require(approval.Id != Guid.Empty && approval.Owner == owner && approval.Scope == approvedScope, "approval");
+         Require(approval.From <= time && time < approval.Until, "time");
+         Require(approval.Manifest == manifest && boundary.MeasuredManifest() == manifest, "manifest");
+         Require(boundary.IssuerSid == issuerSid, "issuer");
+@@ -102,7 +106,7 @@ internal sealed class GrantIssuer
+     private void Record(Approval approval, string phase, string reportHash = "")
+     {
+         string file = Path.Combine(ledger, approval.Id.ToString("N") + "." + phase);
+-        byte[] entry = Encoding.UTF8.GetBytes(String.Join("\n", Scope, manifest, phase,
++        byte[] entry = Encoding.UTF8.GetBytes(String.Join("\n", approval.Scope, manifest, phase,
+             approval.Id.ToString("N"), owner, issuerSid, observerSid, launch.Observer.Pid,
+             launch.Observer.Created, childSid, launch.Child.Pid, launch.Child.Created, now(), reportHash, instance.ToString("N")));
+         if (auditKey!=null) {
+@@ -168,7 +172,7 @@ internal sealed class GrantIssuer
+             Approval approval = redeemed;
+             redeemed = null;
+             try {
+-                string hash = observe().Verify();
++                string hash = observe().Verify(approval.Scope);
+                 Record(approval, "verified", hash);
+             } catch {
+                 Record(approval,"failed");
+diff --git a/Development/Review/B53_F06_R33/ObservedRun.cs b/Development/Review/B53_F06_R33/ObservedRun.cs
+index a335af80b8c94b5892ade6669ef829dbd42b1aa8..de9f250e7e9719ef71d4772282ffeb2a72bba12e 100644
+--- a/Development/Review/B53_F06_R33/ObservedRun.cs
++++ b/Development/Review/B53_F06_R33/ObservedRun.cs
+@@ -11,7 +11,7 @@ namespace B53.R33;
+ public sealed record ObservedRun(int ObserverExit, int ControllerExit, bool TimedOut,
+     bool TreeEmpty, bool CleanupSucceeded, Stream LockedReport, string PublishedSha256)
+ {
+-    internal string Verify()
++    internal string Verify(string scope)
+     {
+         if (ObserverExit != 0 || ControllerExit != 0 || TimedOut || !TreeEmpty || !CleanupSucceeded)
+             throw new UnauthorizedAccessException("supervision");
+@@ -26,6 +26,14 @@ public sealed record ObservedRun(int ObserverExit, int ControllerExit, bool Time
+             throw new UnauthorizedAccessException("report integrity");
+         using var json = JsonDocument.Parse(bytes);
+         var r = json.RootElement;
++        if(scope==GrantIssuer.NativeScope) {
++            var binding=r.GetProperty("r33_binding").Deserialize<ReportBinding>(Bootstrap.Json);
++            if(binding?.Scope!=scope || !bytes.AsSpan().SequenceEqual(
++                ReviewedRoles.NativeReport(binding,ControllerExit,ReviewedRoles.NativePayload(binding))))
++                throw new UnauthorizedAccessException("native observer evidence");
++            return hash;
++        }
++        if(scope!=GrantIssuer.Scope) throw new UnauthorizedAccessException("unknown report scope");
+         // These fields are emitted only after the pinned R3.2 observer's
+         // Assert-RunEvidence, stream rehashes and canonical-governance checks.
+         if (r.GetProperty("status").GetString() != "SCOPED_CONTROLLER_AND_CHILD_VERIFIED_PENDING_OBSERVER_EXIT" ||
+diff --git a/Development/Review/B53_F06_R33/Release.cs b/Development/Review/B53_F06_R33/Release.cs
+index 4d050ea76ed87498f17017632166e72c999aff6a..d769cd669d81997a526d1881556b28d6d690e2b2 100644
+--- a/Development/Review/B53_F06_R33/Release.cs
++++ b/Development/Review/B53_F06_R33/Release.cs
+@@ -16,7 +16,7 @@ internal sealed record RootPolicy(string Owner,string OwnerSpki,string KeyId,int
+     string Issuer,string Observer,string Controller,string ObserverAccount,string ControllerAccount,string BuilderSpki=null);
+ internal sealed record Release(string Candidate,string CandidateTree,string Governance,string GovernanceTree,
+     string RegistryBlob,string RegistryVersion,int RegistryCount,string PolicyBinding,
+-    Dictionary<string,string> SourceHashes,Dictionary<string,string> Images, BuildProof Build=null);
++    Dictionary<string,string> SourceHashes,Dictionary<string,string> Images, BuildProof Build=null,string Scope=null);
+ internal sealed record BuildProof(byte[] Statement,byte[] Signature);
+ internal sealed record BuildStatement(string Candidate,string Tree,string Sdk,string Runtime,string Target,
+     string Recipe,string Toolchain,string Launcher,Dictionary<string,string> Images);
+@@ -50,6 +50,14 @@ internal static class BuildVerification
+ internal sealed record SignedApproval(Approval Approval,string Signature);
+ internal static class Bootstrap
+ {
++    // Offline pin for this reviewed candidate. Advancing policy is explicit.
++    internal const string ApprovedGovernance="807d6df69375632bccd2276227f101aa5903aeff";
++    internal static void VerifyScope(Release release,string requested)
++    {
++        Equal(release.Governance,ApprovedGovernance);
++        if(requested!=release.Scope || requested is not (GrantIssuer.Scope or GrantIssuer.NativeScope))
++            throw new UnauthorizedAccessException("release scope");
++    }
+     internal static readonly JsonSerializerOptions Json = new() { UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow };
+     internal static T Parse<T>(byte[] raw) => JsonSerializer.Deserialize<T>(raw,Json) ?? throw new InvalidDataException("empty record");
+     internal static string Hash(byte[] raw) => Convert.ToHexString(SHA256.HashData(raw));
+@@ -92,17 +100,21 @@ internal static class Bootstrap
+         var release=Parse<Release>(manifest);
+         Equal(PolicyDigest(p),release.PolicyBinding);
+         var approval=Parse<SignedApproval>(store.Read("approval.json"));
++        VerifyApproval(p,release,key,approval,DateTimeOffset.UtcNow.ToUnixTimeSeconds());
++        return (p,release,key,approval);
++    }
++    internal static void VerifyApproval(RootPolicy p,Release release,byte[] key,SignedApproval approval,long now)
++    {
+         Equal(approval.Approval.Manifest,p.ManifestHash);
+         Equal(approval.Approval.Owner,p.Owner);
+         // Authenticate scope and time again at issue/redemption.
+         using var verifier=ECDsa.Create();
+         verifier.ImportSubjectPublicKeyInfo(key,out _);
+         if (!verifier.VerifyData(approval.Approval.Payload(),Convert.FromBase64String(approval.Signature),HashAlgorithmName.SHA256)
+-            || approval.Approval.Scope!=GrantIssuer.Scope || approval.Approval.Id==Guid.Empty ||
+-            DateTimeOffset.UtcNow.ToUnixTimeSeconds()<approval.Approval.From ||
+-            DateTimeOffset.UtcNow.ToUnixTimeSeconds()>=approval.Approval.Until)
++            || approval.Approval.Id==Guid.Empty ||
++            now<approval.Approval.From || now>=approval.Approval.Until)
+             throw new UnauthorizedAccessException("approval before launch");
+-        return (p,release,key,approval);
++        VerifyScope(release,approval.Approval.Scope);
+     }
+ }
+ 
+@@ -119,7 +131,7 @@ internal sealed class GitSnapshot
+         "WindowsLauncher.cs","ReviewCases.cs","RoleMain.cs","ReviewedRoles.cs","Observe.ps1","Roles.csproj","global.json","Build-Roles.ps1"
+     };
+     internal static readonly string[] GovernanceFiles = {
+-        "AGENTS.md","TODOLIST.md","docs/INDEX.md","docs/LESSONS_LEARNED.md","docs/BASELINE_REGISTRY.json",
++        "PROJECT_CONTROL_CENTER.md","AGENTS.md","TODOLIST.md","docs/INDEX.md","docs/LESSONS_LEARNED.md","docs/BASELINE_REGISTRY.json",
+         "docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md","docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md",
+         "docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md","docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md",
+         "docs/product/BTWN_PROGRAM_SCOPE_POLICY.md","docs/product/BTWN_V1_0_RELEASE_SCOPE.md",
+@@ -183,9 +195,8 @@ internal sealed class GitSnapshot
+         var expected=Implementation.Select(name=>folder+name).Concat(GovernanceFiles).ToArray();
+         if(r.SourceHashes.Count!=expected.Length) throw new InvalidDataException("source set");
+         foreach(string path in expected) {
+-            string blob=Resolve(r.CandidateTree,path);
+-            if(!path.StartsWith(folder,StringComparison.Ordinal))
+-                Bootstrap.Equal(blob,Resolve(r.GovernanceTree,path));
++            string tree=path.StartsWith(folder,StringComparison.Ordinal)?r.CandidateTree:r.GovernanceTree;
++            string blob=Resolve(tree,path);
+             byte[] bytes=Object(blob,"blob");
+             Bootstrap.Equal(Bootstrap.Hash(bytes),r.SourceHashes[path]);
+             if(path=="docs/BASELINE_REGISTRY.json") {
+diff --git a/Development/Review/B53_F06_R33/ReviewCases.cs b/Development/Review/B53_F06_R33/ReviewCases.cs
+index 5efeaf627a404fb205567449e5c594f794bcc19d..15565d947effecf186171bb5a026fab0f8ba2c35 100644
+--- a/Development/Review/B53_F06_R33/ReviewCases.cs
++++ b/Development/Review/B53_F06_R33/ReviewCases.cs
+@@ -45,7 +45,6 @@ public static class ReviewCases
+     private sealed class Objects
+     {
+         internal readonly Dictionary<string,byte[]> Data=new();
+-        internal readonly Dictionary<string,string> Hashes=new();
+         internal string Add(string type,byte[] data)
+         {
+             byte[] raw=Encoding.ASCII.GetBytes(type+" "+data.Length+"\0").Concat(data).ToArray();
+@@ -55,16 +54,16 @@ public static class ReviewCases
+             Data[id]=output.ToArray();
+             return id;
+         }
+-        internal string Tree(Dictionary<string,byte[]> files,string prefix="")
++        internal string Tree(Dictionary<string,byte[]> files)
+         {
+             using var tree=new MemoryStream();
+             foreach(var group in files.GroupBy(pair=>pair.Key.Split('/')[0]).OrderBy(group=>group.Key,StringComparer.Ordinal)) {
+                 string name=group.Key,mode,id;
+                 if(group.First().Key==name) {
+                     byte[] data=group.Single().Value;
+-                    mode="100644"; id=Add("blob",data); Hashes[prefix+name]=Bootstrap.Hash(data);
++                    mode="100644"; id=Add("blob",data);
+                 } else {
+-                    mode="40000"; id=Tree(group.ToDictionary(p=>p.Key[(name.Length+1)..],p=>p.Value),prefix+name+"/");
++                    mode="40000"; id=Tree(group.ToDictionary(p=>p.Key[(name.Length+1)..],p=>p.Value));
+                 }
+                 tree.Write(Encoding.UTF8.GetBytes(mode+" "+name+"\0"));
+                 tree.Write(Convert.FromHexString(id));
+@@ -76,9 +75,16 @@ public static class ReviewCases
+             var files=GitSnapshot.GovernanceFiles.Concat(GitSnapshot.Implementation.Select(n=>"Development/Review/B53_F06_R33/"+n))
+                 .ToDictionary(n=>n,n=>Encoding.UTF8.GetBytes(n));
+             files["docs/BASELINE_REGISTRY.json"]=Encoding.UTF8.GetBytes("{\"version\":\"1.95\",\"records\":[1,2]}");
+-            string tree=Tree(files),commit=Add("commit",Encoding.ASCII.GetBytes("tree "+tree+"\n\nfixture\n"));
++            var hashes=files.ToDictionary(p=>p.Key,p=>Bootstrap.Hash(p.Value));
++            var technical=files.Where(p=>p.Key.StartsWith("Development/",StringComparison.Ordinal)).ToDictionary();
++            var governance=files.Where(p=>!technical.ContainsKey(p.Key)).ToDictionary();
++            technical["AGENTS.md"]="obsolete policy"u8.ToArray();
++            string implementation="Development/Review/B53_F06_R33/Release.cs";
++            governance[implementation]="unapproved technical source"u8.ToArray();
++            string tree=Tree(technical),govTree=Tree(governance);
++            string Commit(string id)=>Add("commit",Encoding.ASCII.GetBytes("tree "+id+"\n\nfixture\n"));
+             string blob=Add("blob",files["docs/BASELINE_REGISTRY.json"]);
+-            return new(commit,tree,commit,tree,blob,"1.95",2,"fixture",Hashes,new());
++            return new(Commit(tree),tree,Commit(govTree),govTree,blob,"1.95",2,"fixture",hashes,new());
+         }
+     }
+     public static void Run(int number)
+@@ -92,6 +98,7 @@ public static class ReviewCases
+             var p=new RootPolicy("owner",Convert.ToBase64String(pub),Bootstrap.Hash(pub),1,Bootstrap.Hash(manifest),"audit","I","O","C","obs","ctl");
+             byte[] sig=owner.SignData(manifest,HashAlgorithmName.SHA256);
+             Bootstrap.VerifyRoot(p,manifest,sig);
++            Reject(()=>Bootstrap.VerifyRoot(p,manifest,other.SignData(manifest,HashAlgorithmName.SHA256)),typeof(UnauthorizedAccessException));
+             Reject(()=>Bootstrap.VerifyRoot(p with {OwnerSpki=Convert.ToBase64String(other.ExportSubjectPublicKeyInfo())},manifest,
+                 other.SignData(manifest,HashAlgorithmName.SHA256)),typeof(InvalidDataException));
+             Reject(()=>Bootstrap.VerifyRoot(p,"stale"u8.ToArray(),sig),typeof(InvalidDataException));
+@@ -110,6 +117,13 @@ public static class ReviewCases
+                 var h=new Dictionary<string,string>(r.SourceHashes); h["Development/Review/B53_F06_R33/"+f]="wrong";
+                 Reject(()=>git.Verify(r with {SourceHashes=h}),typeof(InvalidDataException));
+             }
++            foreach(string path in GitSnapshot.GovernanceFiles) {
++                var changed=new Dictionary<string,string>(r.SourceHashes){[path]="wrong"};
++                Reject(()=>git.Verify(r with {SourceHashes=changed}),typeof(InvalidDataException));
++            }
++            var missing=new Dictionary<string,string>(r.SourceHashes);
++            missing.Remove("AGENTS.md");
++            Reject(()=>git.Verify(r with {SourceHashes=missing}),typeof(InvalidDataException));
+             objects.Data[r.RegistryBlob]=objects.Data[r.Candidate];
+             Reject(()=>git.Verify(r),typeof(InvalidDataException)); break;
+         }
+@@ -130,13 +144,13 @@ public static class ReviewCases
+             break;
+         }
+         case 23: {
+-            var b=new ReportBinding(Guid.NewGuid(),"manifest",Guid.NewGuid(),new Peer("observer",1,10),new Peer("child",2,20));
++            var b=new ReportBinding(Guid.NewGuid(),"manifest",Guid.NewGuid(),new Peer("observer",1,10),new Peer("child",2,20),GrantIssuer.Scope);
+             string evidence=Bootstrap.Hash("observed"u8.ToArray());
+             byte[] bytes=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b,r33_evidence_sha256=evidence}); var frame=new PublishedReport(b,bytes,Bootstrap.Hash(bytes));
+             WindowsGrantSession.AuthenticateReport(b,b.Observer,frame,evidence);
+             Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame,Bootstrap.Hash("other"u8.ToArray())),typeof(InvalidDataException));
+             foreach(var wrong in new[]{b with {Approval=Guid.NewGuid()},b with {Instance=Guid.NewGuid()},
+-                b with {Manifest="other"},b with {Observer=b.Observer with {Created=11}},b with {Controller=b.Controller with {Pid=3}}})
++                b with {Manifest="other"},b with {Scope=GrantIssuer.NativeScope},b with {Observer=b.Observer with {Created=11}},b with {Controller=b.Controller with {Pid=3}}})
+                 Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Binding=wrong},evidence),typeof(UnauthorizedAccessException));
+             Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Controller,frame,evidence),typeof(UnauthorizedAccessException));
+             byte[] stale=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b with {Instance=Guid.NewGuid()}});
+diff --git a/Development/Review/B53_F06_R33/ReviewedRoles.cs b/Development/Review/B53_F06_R33/ReviewedRoles.cs
+index 917e8b09baf17f8c5d1eaf26a747bddb500bc8f5..7d32cdc98fe6a909ae5905363546bc29bf285341 100644
+--- a/Development/Review/B53_F06_R33/ReviewedRoles.cs
++++ b/Development/Review/B53_F06_R33/ReviewedRoles.cs
+@@ -12,6 +12,23 @@ namespace B53.R33;
+ internal static class ReviewedRoles
+ {
+     internal const int MaxEvidence=64*1024*1024;
++    internal static int EvidenceLimit(string scope) => scope switch {
++        GrantIssuer.NativeScope => 4096, GrantIssuer.Scope => MaxEvidence,
++        _ => throw new UnauthorizedAccessException("unknown evidence scope")
++    };
++    internal static byte[] NativePayload(ReportBinding binding) =>
++        JsonSerializer.SerializeToUtf8Bytes(new {fixture="R33-NATIVE-IPC-1",binding});
++
++    internal static byte[] NativeReport(ReportBinding binding,int exit,byte[] evidence)
++    {
++        if(binding.Scope!=GrantIssuer.NativeScope || exit!=0 || evidence==null ||
++            !NativePayload(binding).AsSpan().SequenceEqual(evidence))
++            throw new UnauthorizedAccessException("native observation");
++        return JsonSerializer.SerializeToUtf8Bytes(new {
++            status="NATIVE_ONLY_FIXTURE_OBSERVED_PENDING_SUPERVISOR",scope=binding.Scope,
++            r33_binding=binding,r33_evidence_sha256=Bootstrap.Hash(evidence),controller_actual_exit=exit,
++            business_acceptance="NOT_EXECUTED",full_integration="BLOCKED",release_gate="V1_NO_GO"});
++    }
+     private const string Pwsh=@"C:\Program Files\PowerShell\7\pwsh.exe";
+     private const string PwshDigest="E94166ED9F376559C1359BAFB08BC49E463A494C330F67644EC1D9F1FFEB5EE5";
+     // Only the embedded adapter is evaluated. IPC data is a separate JSON value.
+@@ -42,6 +59,20 @@ internal static class ReviewedRoles
+         Bootstrap.VerifyRoot(policy,manifest,store.Read("manifest.sig",256));
+         Bootstrap.Equal(binding.Manifest,Bootstrap.Hash(manifest));
+         var release=Bootstrap.Parse<Release>(manifest);
++        return await Dispatch(release,role,binding,exit,evidence,store,ct);
++    }
++    internal static async Task<byte[]> Dispatch(Release release,string role,ReportBinding binding,int? exit,
++        byte[] evidence,ProtectedStore store,CancellationToken ct)
++    {
++        Bootstrap.VerifyScope(release,binding.Scope);
++        if(binding.Scope==GrantIssuer.NativeScope) {
++            ct.ThrowIfCancellationRequested();
++            return role switch {
++                "controller" when exit==null && evidence==null => NativePayload(binding),
++                "observer" when exit.HasValue => NativeReport(binding,exit.Value,evidence),
++                _ => throw new UnauthorizedAccessException("native role")
++            };
++        }
+         using var script=typeof(ReviewedRoles).Assembly.GetManifestResourceStream("B53.Observe.ps1")
+             ?? throw new InvalidDataException("missing embedded role adapter");
+         using var bytes=new MemoryStream();
+diff --git a/Development/Review/B53_F06_R33/Run-Synthetic.ps1 b/Development/Review/B53_F06_R33/Run-Synthetic.ps1
+index bf9aa59bafe5ef21bd21a2cd572f0d0f22003f1e..131ecea29d6282446c4e76a3635bcac0b658fef7 100644
+--- a/Development/Review/B53_F06_R33/Run-Synthetic.ps1
++++ b/Development/Review/B53_F06_R33/Run-Synthetic.ps1
+@@ -15,7 +15,8 @@ $names=@('valid grant and audit','foreign signer','signed field modification','o
+     'concurrent redemption','audit fault burns grant','protected root substitution and rotation',
+     'verified Git objects and complete source set','two-role Job policy','storage descriptor rejection',
+     'authenticated report and replay binding','signed audit tamper rejection','cross-process exclusive grant and restart','independent build statement and substituted images',
+-    'reviewed observer input and archived evidence checks')
++    'reviewed observer input and archived evidence checks','signed native-only dispatch, observation and replay',
++    'compile changed roles and verify signed build and image bindings')
+ function Test-ObserverEvidence {
+     $tokens=$null;$errors=$null
+     $ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot 'Observe.ps1'),[ref]$tokens,[ref]$errors)
+@@ -186,17 +187,20 @@ try {
+                     $codes=@($left.ExitCode,$right.ExitCode) | Sort-Object
+                     if(($codes -join ',') -ne '0,17' -or $later.ExitCode -ne 17){throw "contender outcomes $codes, restart $($later.ExitCode)"}
+                     Write-Output "Contenders $($left.ExitCode), $($right.ExitCode). Fresh process $($later.ExitCode)."
+-                } elseif($i -eq 26) {
+-                    foreach($build in @('build-a','build-b')){
++                } elseif($i -in @(26,29)) {
++                    $buildNames=if($i -eq 26){@('build-a','build-b')}else{@('build-a')}
++                    foreach($build in $buildNames){
+                         $dest=Join-Path $evidence $build
+                         & ([Environment]::ProcessPath) -NoProfile -NonInteractive -File (Join-Path $PSScriptRoot 'Build-Roles.ps1') -ExpectedHead $ExpectedHead -Output $dest
+                         if($LASTEXITCODE){throw "build failed in $build"}
+                         [B53.R33.ReviewCases]::VerifyBuiltRoles($dest,$ExpectedHead)
+                     }
+-                    if((Get-FileHash (Join-Path $evidence 'build-a/statement.json')).Hash -cne
+-                        (Get-FileHash (Join-Path $evidence 'build-b/statement.json')).Hash){throw 'independent build outputs differ'}
+-                } else {
++                    if($i -eq 26 -and ((Get-FileHash (Join-Path $evidence 'build-a/statement.json')).Hash -cne
++                        (Get-FileHash (Join-Path $evidence 'build-b/statement.json')).Hash)){throw 'independent build outputs differ'}
++                } elseif($i -eq 27) {
+                     Test-ObserverEvidence
++                } else {
++                    [B53.R33.SyntheticTests]::Run($i,$evidence)
+                 }
+             }
+             catch {$detail=$_.Exception.GetBaseException().Message}
+diff --git a/Development/Review/B53_F06_R33/SyntheticTests.cs b/Development/Review/B53_F06_R33/SyntheticTests.cs
+index de6c3e40657e44baf56f5cfab1cbf4048285d676..45d939b283d8f9d752644b20731f2108237d508f 100644
+--- a/Development/Review/B53_F06_R33/SyntheticTests.cs
++++ b/Development/Review/B53_F06_R33/SyntheticTests.cs
+@@ -30,6 +30,7 @@ public sealed class SyntheticTests : IDisposable
+     private long time = 150;
+     private readonly GrantIssuer issuer;
+     private readonly byte[] sig;
++    private readonly Release nativeRelease;
+     private static string Measure(string changed = "", string version = "1.95", int count = 713)
+     {
+         return Manifest.Digest("52dbf83421ed1de4021e38ce3dceb5d05bcada81",
+@@ -37,13 +38,17 @@ public sealed class SyntheticTests : IDisposable
+             path => new MemoryStream(Encoding.UTF8.GetBytes(path == changed ? "changed" : path)));
+     }
+     private GrantIssuer NewIssuer() => new(key.ExportSubjectPublicKeyInfo(), "owner", "issuer",
+-        "observer", "child", a.Manifest, dir, b, () => time);
+-    private SyntheticTests(string parent)
++        "observer", "child", a.Manifest, dir, b, () => time,approvedScope:a.Scope);
++    private SyntheticTests(string parent,string scope=GrantIssuer.Scope)
+     {
+         dir = Directory.CreateDirectory(Path.Combine(parent, Guid.NewGuid().ToString("N"))).FullName;
+-        b.ManifestHash = Measure();
++        if(scope==GrantIssuer.NativeScope) {
++            nativeRelease=new Release("candidate","tree",Bootstrap.ApprovedGovernance,"govtree","registry","version",
++                1,"fixture",new(),new(),Scope:scope);
++            b.ManifestHash=Bootstrap.Hash(System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(nativeRelease));
++        } else b.ManifestHash=Measure();
+         b.Peer = b.Observer;
+-        a = new Approval(Guid.NewGuid(), "owner", GrantIssuer.Scope, b.ManifestHash, 100, 200);
++        a = new Approval(Guid.NewGuid(), "owner", scope, b.ManifestHash, 100, 200);
+         issuer = NewIssuer();
+         sig = Sign(a);
+     }
+@@ -178,7 +183,7 @@ public sealed class SyntheticTests : IDisposable
+                 var completed = Outcome();
+                 foreach (var failed in new[]{completed with {TimedOut=true},completed with {TreeEmpty=false},
+                     completed with {CleanupSucceeded=false},completed with {ObserverExit=1},completed with {ControllerExit=1}})
+-                    Deny(() => failed.Verify(),"supervision");
++                    Deny(() => failed.Verify(a.Scope),"supervision");
+                 break;
+             case 14:
+                 byte[] altered = Ready();
+@@ -211,7 +216,7 @@ public sealed class SyntheticTests : IDisposable
+                 IoFault(() => issuer.Consume(interrupted));
+                 Deny(() => issuer.Consume(interrupted), "no grant");
+                 Deny(() => issuer.Complete(Outcome), "no redemption");
+-                Deny(() => (Outcome() with {PublishedSha256=new string('0',64)}).Verify(),"report integrity");
++                Deny(() => (Outcome() with {PublishedSha256=new string('0',64)}).Verify(a.Scope),"report integrity");
+                 using(var auditFailure=new SyntheticTests(dir)) {
+                     auditFailure.issuer.Consume(auditFailure.Ready());
+                     Deny(()=>auditFailure.issuer.Complete(()=>Outcome() with {ObserverExit=1}),"supervision");
+@@ -219,9 +224,58 @@ public sealed class SyntheticTests : IDisposable
+                     Deny(()=>auditFailure.issuer.Complete(Outcome),"no redemption");
+                 }
+                 break;
++            case 28:
++                NativeOnly();
++                break;
+             default: throw new ArgumentOutOfRangeException();
+         }
+     }
++    private void NativeOnly()
++    {
++        var other=a with {Scope=GrantIssuer.Scope};
++        Deny(()=>issuer.Issue(other,sig),"signature");
++        Deny(()=>issuer.Issue(other,Sign(other)),"approval");
++        issuer.Consume(Ready());
++        var binding=new ReportBinding(a.Id,a.Manifest,Guid.NewGuid(),b.Observer,b.Child,a.Scope);
++        var release=nativeRelease;
++        byte[] manifest=System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(release);
++        byte[] pub=key.ExportSubjectPublicKeyInfo(),signature=key.SignData(manifest,HashAlgorithmName.SHA256);
++        var policy=new RootPolicy(a.Owner,Convert.ToBase64String(pub),Bootstrap.Hash(pub),1,a.Manifest,"audit",
++            "issuer","observer","child","obs","ctl");
++        var signed=new SignedApproval(a,Convert.ToBase64String(sig));
++        var trusted=Bootstrap.VerifyRoot(policy,manifest,signature);
++        Bootstrap.VerifyApproval(policy,release,trusted,signed,time);
++        Deny(()=>Bootstrap.VerifyApproval(policy,release,trusted,new SignedApproval(other,Convert.ToBase64String(Sign(other))),time),"release scope");
++        byte[] Dispatch(Release r,ReportBinding bound,string role,int? exit,byte[] evidence) =>
++            ReviewedRoles.Dispatch(r,role,bound,exit,evidence,null,CancellationToken.None).GetAwaiter().GetResult();
++        foreach(string wrong in new[]{null,"",GrantIssuer.Scope,"unknown"})
++            Deny(()=>Dispatch(release with {Scope=wrong},binding,"controller",null,null),"release scope");
++        Deny(()=>Dispatch(release,binding with {Scope=GrantIssuer.Scope},"observer",0,null),"release scope");
++        try {
++            Bootstrap.VerifyScope(release with {Governance="obsolete"},a.Scope);
++            throw new Exception("obsolete governance accepted");
++        } catch(InvalidDataException) {}
++        byte[] fixture=Dispatch(release,binding,"controller",null,null);
++        Check(fixture.Length<=ReviewedRoles.EvidenceLimit(a.Scope));
++        Deny(()=>Dispatch(release,binding with {Instance=Guid.NewGuid()},"observer",0,fixture),"native observation");
++        Deny(()=>Dispatch(release,binding,"observer",1,fixture),"native observation");
++        Deny(()=>Dispatch(release,binding,"observer",0,"foreign"u8.ToArray()),"native observation");
++        byte[] report=Dispatch(release,binding,"observer",0,fixture);
++        var frame=new PublishedReport(binding,report,Bootstrap.Hash(report));
++        File.WriteAllBytes(Path.Combine(dir,"fixture.json"),fixture);
++        File.WriteAllBytes(Path.Combine(dir,"native-report.json"),report);
++        File.WriteAllBytes(Path.Combine(dir,"signed-approval.json"),System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(signed));
++        File.WriteAllBytes(Path.Combine(dir,"release.json"),manifest);
++        File.WriteAllBytes(Path.Combine(dir,"release.sig"),signature);
++        File.WriteAllBytes(Path.Combine(dir,"synthetic-public.spki"),pub);
++        var observed=WindowsGrantSession.AuthenticateReport(binding,b.Observer,frame,Bootstrap.Hash(fixture));
++        Deny(()=>observed.Verify(GrantIssuer.Scope),"observer evidence");
++        issuer.Complete(()=>observed);
++        Check(File.ReadAllText(Path.Combine(dir,a.Id.ToString("N")+".verified")).StartsWith(a.Scope+"\n"));
++        Deny(()=>issuer.Complete(()=>observed),"no redemption");
++        b.Peer=b.Observer;
++        IoFault(()=>NewIssuer().Issue(a,sig));
++    }
+     public void Dispose() => key.Dispose();
+     // Independent worker processes receive only the public synthetic approval.
+     public static void PrepareContenders(string evidence)
+@@ -250,7 +304,7 @@ public sealed class SyntheticTests : IDisposable
+     }
+     public static void Run(int index, string output)
+     {
+-        using var test = new SyntheticTests(output);
++        using var test = new SyntheticTests(output,index==28?GrantIssuer.NativeScope:GrantIssuer.Scope);
+         test.Cases(index);
+     }
+ }
+diff --git a/Development/Review/B53_F06_R33/WindowsGrantSession.cs b/Development/Review/B53_F06_R33/WindowsGrantSession.cs
+index 0a40c415a2f15ab3611ad162725865c9e5dfb6fb..67411c104f1ed71f6aa45c5ce9668ba3f7267a82 100644
+--- a/Development/Review/B53_F06_R33/WindowsGrantSession.cs
++++ b/Development/Review/B53_F06_R33/WindowsGrantSession.cs
+@@ -12,7 +12,7 @@ using System.Threading.Tasks;
+ 
+ namespace B53.R33;
+ 
+-public sealed record ReportBinding(Guid Approval,string Manifest,Guid Instance,Peer Observer,Peer Controller);
++public sealed record ReportBinding(Guid Approval,string Manifest,Guid Instance,Peer Observer,Peer Controller,string Scope);
+ internal sealed record PublishedReport(ReportBinding Binding,byte[] Bytes,string Sha256);
+ public static class WindowsGrantSession
+ {
+@@ -28,7 +28,7 @@ public static class WindowsGrantSession
+         store.CheckPackage();
+         var git=new GitSnapshot(id=>store.Read("objects/"+id[..2]+"/"+id[2..],32*1024*1024));
+         git.Verify(release);
+-        git.VerifyArchivedSources();
++        if(release.Scope==GrantIssuer.Scope) git.VerifyArchivedSources();
+         BuildVerification.Verify(policy,release,store.FileHash);
+         var start=new ProcessStartInfo(Path.Combine(ProtectedStore.Root,"issuer.exe")){
+             UseShellExecute=false,WorkingDirectory=ProtectedStore.Root
+@@ -147,10 +147,10 @@ public static class WindowsGrantSession
+         using var job=WindowsLauncher.Job(policy.Issuer);
+         try {
+             // Reserve before launch. A partial journal or crash requires a new approval.
+-            Audit(ProtectedStore.Ledger,prefix+".attempt",new {approval.Id,approval.Manifest,instance},audit);
++            Audit(ProtectedStore.Ledger,prefix+".attempt",new {approval.Id,approval.Manifest,approval.Scope,instance},audit);
+             var git=new GitSnapshot(id=>store.Read("objects/"+id[..2]+"/"+id[2..],32*1024*1024));
+             git.Verify(release);
+-            git.VerifyArchivedSources();
++            if(release.Scope==GrantIssuer.Scope) git.VerifyArchivedSources();
+             BuildVerification.Verify(policy,release,store.FileHash);
+             using var op=WindowsLauncher.Pipe(PipeName(instance,"observer"),policy.Issuer,policy.Observer);
+             using var cp=WindowsLauncher.Pipe(PipeName(instance,"controller"),policy.Issuer,policy.Controller);
+@@ -159,13 +159,13 @@ public static class WindowsGrantSession
+             NamedPipeServerStream active=op;
+             var boundary=new WindowsLaunchBoundary(observer,child,job,()=>active,()=>policy.ManifestHash);
+             var issuer=new GrantIssuer(ownerKey,policy.Owner,policy.Issuer,policy.Observer,policy.Controller,
+-                policy.ManifestHash,ProtectedStore.Ledger,boundary,Now,instance,audit);
++                policy.ManifestHash,ProtectedStore.Ledger,boundary,Now,instance,audit,release.Scope);
+             var channel=new GrantChannel(issuer);
+             await op.WaitForConnectionAsync(ct);
+             await Hello(op,1,ct);
+             channel.ObserverConnected(approval,Convert.FromBase64String(record.Signature));
+             var launch=boundary.HeldLaunch();
+-            var binding=new ReportBinding(approval.Id,approval.Manifest,instance,launch.Observer,launch.Child);
++            var binding=new ReportBinding(approval.Id,approval.Manifest,instance,launch.Observer,launch.Child,approval.Scope);
+             await SendFrame(op,JsonSerializer.SerializeToUtf8Bytes(binding),ct);
+             await Hello(op,1,ct);
+             active=cp;
+@@ -173,7 +173,7 @@ public static class WindowsGrantSession
+             await Hello(cp,2,ct);
+             await channel.ChildConnected(cp,ct);
+             await SendFrame(cp,JsonSerializer.SerializeToUtf8Bytes(binding),ct);
+-            byte[] evidence=await ReadFrame(cp,ReviewedRoles.MaxEvidence,ct);
++            byte[] evidence=await ReadFrame(cp,ReviewedRoles.EvidenceLimit(binding.Scope),ct);
+             if(boundary.ConnectedPeer()!=binding.Controller) throw new UnauthorizedAccessException("controller evidence sender");
+             await cp.WriteAsync(new byte[]{1},ct);
+             await cp.FlushAsync(ct);
+@@ -199,7 +199,7 @@ public static class WindowsGrantSession
+                 while(!(empty=WindowsLaunchBoundary.Empty(job)) && cleanup.Elapsed<TimeSpan.FromSeconds(5))
+                     await Task.Delay(25);
+             } finally {
+-                var failure=new {approval.Id,approval.Manifest,instance,error=error.GetType().Name,elapsedMs=watch.ElapsedMilliseconds,empty};
++                var failure=new {approval.Id,approval.Manifest,approval.Scope,instance,error=error.GetType().Name,elapsedMs=watch.ElapsedMilliseconds,empty};
+                 string name=prefix+"."+instance.ToString("N")+".failure";
+                 try { Audit(ProtectedStore.Ledger,name,failure,audit); }
+                 catch { Audit(ProtectedStore.FaultLedger,name,new {auditFault=true,failure},audit); }
+@@ -239,7 +239,7 @@ public static class WindowsGrantSession
+         // Retain the controller process object before it receives its grant.
+         await pipe.WriteAsync(new byte[]{1},ct.Token);
+         await pipe.FlushAsync(ct.Token);
+-        byte[] input=await ReadFrame(pipe,ReviewedRoles.MaxEvidence,ct.Token);
++        byte[] input=await ReadFrame(pipe,ReviewedRoles.EvidenceLimit(binding.Scope),ct.Token);
+         await child.WaitForExitAsync(ct.Token);
+         if(child.ExitCode!=0) throw new InvalidDataException("observed controller exit");
+         byte[] report=await ReviewedRoles.Observe(binding,child.ExitCode,input,store,ct.Token);

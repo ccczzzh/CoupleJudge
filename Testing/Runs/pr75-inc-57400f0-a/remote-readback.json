@@ -1,0 +1,133 @@
+{
+  "sources": [
+    {
+      "status": "MATCH",
+      "blob": "44e05ff09a1f09488e00b31fd8301e217dacff5b",
+      "byteCount": 7439,
+      "sha256": "7213ADE9881078187779FB1B9A4FF5878996C62A3607876E73A55D7A7505F0D1",
+      "file": "GrantIssuer.cs"
+    },
+    {
+      "status": "MATCH",
+      "blob": "3647adf41574b29b2b058728e2c0c27ce796b8e6",
+      "byteCount": 1664,
+      "sha256": "3CD7A46940F1F060ACF1C4E7C026E301530EFF624665367214169959313B7F15",
+      "file": "GrantChannel.cs"
+    },
+    {
+      "status": "MATCH",
+      "blob": "09d21b557601b901aa69f26f407d4d0981e038ff",
+      "byteCount": 2015,
+      "sha256": "4E0F242EC4F8810990977CF99B9886916C534D159DDF2301E59D9B729E9CB6EE",
+      "file": "Manifest.cs"
+    },
+    {
+      "status": "MATCH",
+      "blob": "a335af80b8c94b5892ade6669ef829dbd42b1aa8",
+      "byteCount": 2066,
+      "sha256": "25B7D78381E42CB676F36D887584A081BF13184747D41F99EA766E6AA02FAD54",
+      "file": "ObservedRun.cs"
+    },
+    {
+      "status": "MATCH",
+      "blob": "0a40c415a2f15ab3611ad162725865c9e5dfb6fb",
+      "byteCount": 15528,
+      "sha256": "94B67FB730E40E9025DD8FF28F5533CA853FF72FC81182D8496B250F6A646389",
+      "file": "WindowsGrantSession.cs"
+    },
+    {
+      "status": "MATCH",
+      "blob": "2f4761c8a8214bfea780df2fabfe24dff9cb704f",
+      "byteCount": 6691,
+      "sha256": "FCD0CBE6AF18557B5CFAA575A6B20D8F5694DD4731D53C7E4CE763491EC68845",
+      "file": "WindowsLaunchBoundary.cs"
+    },
+    {
+      "status": "MATCH",
+      "blob": "f8e88f840b3c474734eb4e92f6d5cc8a3c627bf0",
+      "byteCount": 6572,
+      "sha256": "C94418853A311BC7BD0FBBE890FF07E18AB7E5ED5C8C97ACDEE404EAE637BD7A",
+      "file": "ProtectedStore.cs"
+    },
+    {
+      "status": "MATCH",
+      "blob": "4d050ea76ed87498f17017632166e72c999aff6a",
+      "byteCount": 12277,
+      "sha256": "B26EFB1CB16DA962250C82DB69FB21E834120D156E27D55D050882A04F08657E",
+      "file": "Release.cs"
+    },
+    {
+      "status": "MATCH",
+      "blob": "57e1a24b9c669bc7a8c891435a5a40a36231463f",
+      "byteCount": 10550,
+      "sha256": "1314AB79013E4D4580240DA3764CA1A9DB838033B5455F9AAB37F5F798F80439",
+      "file": "WindowsLauncher.cs"
+    },
+    {
+      "status": "MATCH",
+      "blob": "de6c3e40657e44baf56f5cfab1cbf4048285d676",
+      "byteCount": 11286,
+      "sha256": "7D06E708B061E73D04759DE4391CFC67DA2F59686E87EEC53F4194B1EDA4E4AF",
+      "file": "SyntheticTests.cs"
+    },
+    {
+      "status": "MATCH",
+      "blob": "5efeaf627a404fb205567449e5c594f794bcc19d",
+      "byteCount": 10209,
+      "sha256": "76D9F05AC9A3154DFEC5D68268058B501E7D81B6BC7FC7E00A1938C37C4118DC",
+      "file": "ReviewCases.cs"
+    },
+    {
+      "status": "MATCH",
+      "blob": "917e8b09baf17f8c5d1eaf26a747bddb500bc8f5",
+      "byteCount": 4070,
+      "sha256": "B6A8E370CEDA35F6FF2C0BD848D8FDE60985013722D609BECF1AE7B43C8691B3",
+      "file": "ReviewedRoles.cs"
+    },
+    {
+      "status": "MATCH",
+      "blob": "bf9aa59bafe5ef21bd21a2cd572f0d0f22003f1e",
+      "byteCount": 14767,
+      "sha256": "C999576CE5554444F0DDCCE98D4B60FA50147376DC282C07EFE1C24F8E9574F3",
+      "file": "Run-Synthetic.ps1"
+    },
+    {
+      "status": "MATCH",
+      "blob": "9ba3a480be15432bc08ab99ef93ed11c75406038",
+      "byteCount": 5287,
+      "sha256": "3F082BF7F8C2B668F68EE19FB9E191E72CF5299C5743930FB4AF650861D3F2D3",
+      "file": "Build-Roles.ps1"
+    },
+    {
+      "status": "MATCH",
+      "blob": "bf5566a420096c44ee50cce9227822995143c220",
+      "byteCount": 941,
+      "sha256": "7B297F34495695F8ED996EE06574209A6949BFABBEDA1256A425A5073F3FBB35",
+      "file": "RoleMain.cs"
+    },
+    {
+      "status": "MATCH",
+      "blob": "27aeb1ad57929544668425d638db783368996c32",
+      "byteCount": 5656,
+      "sha256": "0D92A6B2F92F7622790B1EED0B95A01EE0D8A14530FFA32D21E52B94FC3A372B",
+      "file": "Observe.ps1"
+    },
+    {
+      "status": "MATCH",
+      "blob": "b20e273489325f856a9e1e42219e1fda603a2856",
+      "byteCount": 79,
+      "sha256": "289E45AAFD6EB59ADCC4B7DDA4D6FE5F1924065345AA8AB75BE4A0C2B9CB00DB",
+      "file": "global.json"
+    },
+    {
+      "status": "MATCH",
+      "blob": "0dd9f1920fb99c22412b812be2d18580b9bb3d02",
+      "byteCount": 1250,
+      "sha256": "7B9B3F3FFFD81928AFB299F2D51C4E97FCB3EC652B848D409CC0EA6EB356B5DC",
+      "file": "Roles.csproj"
+    }
+  ],
+  "head": "57400f0611ed6bf69059274602c61787cc791a41",
+  "main": "fc272adc3bda4c0e17c3ccaa7d1bc5f132e0bea0",
+  "branch": "ai/windows/b53-f06-r33"
+}

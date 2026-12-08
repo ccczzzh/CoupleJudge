@@ -1,0 +1,54 @@
+{
+  "head": "57400f0611ed6bf69059274602c61787cc791a41",
+  "scope": "Synthetic runner denial paths only",
+  "results": [
+    {
+      "exit": 1,
+      "status": "PASS",
+      "expected": "source HEAD differs",
+      "test": "wrong-head-parent"
+    },
+    {
+      "exit": 1,
+      "status": "PASS",
+      "expected": "already exists",
+      "test": "refuse-existing-run"
+    },
+    {
+      "exit": 1,
+      "status": "PASS",
+      "expected": "active-run",
+      "test": "worker-closed-run"
+    },
+    {
+      "exit": 1,
+      "status": "FAIL",
+      "expected": "ValidatePattern",
+      "test": "traversal"
+    },
+    {
+      "exit": 1,
+      "status": "PASS",
+      "expected": "source HEAD differs",
+      "test": "wrong-head-Worker"
+    },
+    {
+      "exit": 1,
+      "status": "PASS",
+      "expected": "source HEAD differs",
+      "test": "wrong-head-Contender"
+    },
+    {
+      "exit": 1,
+      "status": "PASS",
+      "expected": "evidence directory alias",
+      "test": "reparse-directory"
+    },
+    {
+      "exit": 1,
+      "status": "PASS",
+      "expected": "source differs from HEAD: ObservedRun.cs",
+      "test": "source-drift"
+    }
+  ]
+}

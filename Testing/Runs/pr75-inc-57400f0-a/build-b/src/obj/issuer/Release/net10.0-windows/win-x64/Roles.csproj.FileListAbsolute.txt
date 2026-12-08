@@ -1,0 +1,12 @@
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-57400f0-a\build-b\src\bin\Release\net10.0-windows\win-x64\issuer.exe
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-57400f0-a\build-b\src\bin\Release\net10.0-windows\win-x64\issuer.deps.json
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-57400f0-a\build-b\src\bin\Release\net10.0-windows\win-x64\issuer.runtimeconfig.json
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-57400f0-a\build-b\src\bin\Release\net10.0-windows\win-x64\issuer.dll
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-57400f0-a\build-b\src\obj\issuer\Release\net10.0-windows\win-x64\Roles.GeneratedMSBuildEditorConfig.editorconfig
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-57400f0-a\build-b\src\obj\issuer\Release\net10.0-windows\win-x64\Roles.AssemblyInfoInputs.cache
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-57400f0-a\build-b\src\obj\issuer\Release\net10.0-windows\win-x64\Roles.AssemblyInfo.cs
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-57400f0-a\build-b\src\obj\issuer\Release\net10.0-windows\win-x64\Roles.csproj.CoreCompileInputs.cache
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-57400f0-a\build-b\src\obj\issuer\Release\net10.0-windows\win-x64\issuer.dll
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-57400f0-a\build-b\src\obj\issuer\Release\net10.0-windows\win-x64\refint\issuer.dll
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-57400f0-a\build-b\src\obj\issuer\Release\net10.0-windows\win-x64\Roles.genruntimeconfig.cache
+E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-inc-57400f0-a\build-b\src\obj\issuer\Release\net10.0-windows\win-x64\ref\issuer.dll
