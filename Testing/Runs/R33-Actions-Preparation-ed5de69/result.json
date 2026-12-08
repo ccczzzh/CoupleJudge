@@ -1,0 +1,19 @@
+{
+  "scope": "F06 standalone Windows environment probe preparation",
+  "repository": "ccczzzh/CoupleJudge-Windows-Validation",
+  "github_cli": "not located in PATH, checked install locations or registered installations",
+  "connected_repository_lookup_http_status": 404,
+  "repository_privacy": "UNKNOWN",
+  "source_path": "Development/Stage/R33-Actions-Environment-20261208/.github/workflows/windows-environment-check.yml",
+  "local_commit": "ed5de69286dab67704cbb2b414f92cf17bcb90a3",
+  "blob": "b511d74f62981bebf735d3c8031c86c430fa66c1",
+  "bytes": 3421,
+  "sha256": "6FB1CCED0FD19272BE7D92766D94EB228B1D17F31E7B48EB18F4EB473EFA31D5",
+  "local_checks": ["PowerShell Parser.ParseInput: 0 errors", "git diff --cached --check: exit 0", "git ls-tree -r HEAD: one workflow file"],
+  "independent_static_review_request": "https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7533605928",
+  "request_and_source_readback": "MATCH",
+  "independent_static_review": "PENDING",
+  "verified_hard_stop": false,
+  "dispatches_by_this_task": 0,
+  "native_validation": "NOT_EXECUTED"
+}

@@ -1,0 +1,54 @@
+{
+  "task": "B5.3 F06 / R3.3 Registry increment",
+  "observed_utc": "2026-12-08T21:51:47Z",
+  "main": "bff9040bab625c2b0ea465e6e6e603f0afd02ba9",
+  "technical": "3402b8bdf365e2fcfb18b7312d307a09b1279229",
+  "parent": "0aba977789a7cc1e876374dd772050cd325e9daa",
+  "tree": "ae4a3d084355ebf9be6d29a93c75d644ba25b475",
+  "doc_commit": "4dbcfa4834b05dcd9de71661d1970240aeb2502b",
+  "remote_reads": {
+    "source_blobs": [
+      "3d91694c48f4bb1e8ba182b86560320649db7b1a",
+      "1457cb6be376f656ca9bb1934e08455488294f4c"
+    ],
+    "documentation_files": [
+      "TODOLIST.md",
+      "docs/LESSONS_LEARNED.md",
+      "docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md",
+      "docs/BASELINE_REGISTRY.json"
+    ],
+    "documentation_full_contents_match": true,
+    "archive_segments_match": true,
+    "review_request_matches": true
+  },
+  "commands": [
+    "git show -s --format=%H,%P,%T",
+    "git diff --binary 0aba977789a7cc1e876374dd772050cd325e9daa 3402b8bdf365e2fcfb18b7312d307a09b1279229",
+    "git diff --cached --name-only 3402b8b",
+    "git push https://github.com/ccczzzh/CoupleJudge.git 3402b8bdf365e2fcfb18b7312d307a09b1279229:refs/heads/ai/windows/b53-f06-r33",
+    "git ls-remote --heads origin main ai/windows/b53-f06-r33 docs/2026-12-08-pr75-native-preflight"
+  ],
+  "archive_bytes": 138220,
+  "archive_sha256": "5136638030A3FADFCB8C94CD866019838F76898FBEFD044D10FDFC19B96185FB",
+  "verification_script": "Testing/Scripts/Verify-PR75-3402b8b-Delivery.ps1",
+  "verification_script_sha256": "645226E24AC380D454573E6E5F710C4C610FD17E9CEEB5042C88E2DD321AC097",
+  "verification_parameters": "-Root <repository root>",
+  "verification_exit": 0,
+  "archive_segment_comment_ids": [
+    7532322677,
+    7532323214,
+    7532323683
+  ],
+  "review_request": 7532333858,
+  "doc_review_request": 7532386529,
+  "shared_main": "e7efc78301d5c7e650b6dcfc952d86fdbeca2ebf",
+  "execution_errors": [
+    "Initial sandbox Git HTTPS read failed; approved read succeeded.",
+    "An unquoted revision expression failed; literal commit identity check succeeded.",
+    "Metadata search encountered two access-denied historical directories; unrelated to selected evidence, left untouched."
+  ],
+  "independent_review": "PENDING",
+  "native_validation": "NOT_EXECUTED",
+  "business_acceptance": "NOT_EXECUTED",
+  "release": "NO-GO"
+}

@@ -1,0 +1,47 @@
+diff --git a/Development/Review/B53_F06_R33/Release.cs b/Development/Review/B53_F06_R33/Release.cs
+index d769cd66..3d91694c 100644
+--- a/Development/Review/B53_F06_R33/Release.cs
++++ b/Development/Review/B53_F06_R33/Release.cs
+@@ -203,7 +203,8 @@ internal sealed class GitSnapshot
+                 Bootstrap.Equal(blob,r.RegistryBlob);
+                 using var json=JsonDocument.Parse(bytes);
+                 Bootstrap.Equal(json.RootElement.GetProperty("version").GetString(),r.RegistryVersion);
+-                if(json.RootElement.GetProperty("records").GetArrayLength()!=r.RegistryCount) throw new InvalidDataException("registry count");
++                var records=json.RootElement.GetProperty("records");
++                if(records.ValueKind!=JsonValueKind.Object || records.EnumerateObject().Count()!=r.RegistryCount) throw new InvalidDataException("registry count");
+             }
+         }
+     }
+diff --git a/Development/Review/B53_F06_R33/ReviewCases.cs b/Development/Review/B53_F06_R33/ReviewCases.cs
+index 15565d94..1457cb6b 100644
+--- a/Development/Review/B53_F06_R33/ReviewCases.cs
++++ b/Development/Review/B53_F06_R33/ReviewCases.cs
+@@ -70,11 +70,11 @@ public static class ReviewCases
+             }
+             return Add("tree",tree.ToArray());
+         }
+-        internal Release Build()
++        internal Release Build(string registry = "{\"version\":\"1.95\",\"records\":{\"first\":{},\"second\":{}}}")
+         {
+             var files=GitSnapshot.GovernanceFiles.Concat(GitSnapshot.Implementation.Select(n=>"Development/Review/B53_F06_R33/"+n))
+                 .ToDictionary(n=>n,n=>Encoding.UTF8.GetBytes(n));
+-            files["docs/BASELINE_REGISTRY.json"]=Encoding.UTF8.GetBytes("{\"version\":\"1.95\",\"records\":[1,2]}");
++            files["docs/BASELINE_REGISTRY.json"]=Encoding.UTF8.GetBytes(registry);
+             var hashes=files.ToDictionary(p=>p.Key,p=>Bootstrap.Hash(p.Value));
+             var technical=files.Where(p=>p.Key.StartsWith("Development/",StringComparison.Ordinal)).ToDictionary();
+             var governance=files.Where(p=>!technical.ContainsKey(p.Key)).ToDictionary();
+@@ -110,6 +110,14 @@ public static class ReviewCases
+         }
+         case 20: {
+             var objects=new Objects(); var r=objects.Build(); var git=new GitSnapshot(id=>objects.Data[id]); git.Verify(r);
++            foreach(string invalidRegistry in new[]{
++                "{\"version\":\"1.95\",\"records\":[1,2]}",
++                "{\"version\":\"1.95\",\"records\":null}"}) {
++                var invalidObjects=new Objects();
++                var invalidRelease=invalidObjects.Build(invalidRegistry);
++                var invalidGit=new GitSnapshot(id=>invalidObjects.Data[id]);
++                Reject(()=>invalidGit.Verify(invalidRelease),typeof(InvalidDataException));
++            }
+             foreach(var changed in new[]{r with {CandidateTree=r.RegistryBlob},r with {GovernanceTree=r.RegistryBlob},
+                 r with {RegistryBlob=r.Candidate},r with {RegistryCount=3},r with {RegistryVersion="old"}})
+                 Reject(()=>git.Verify(changed),typeof(InvalidDataException));

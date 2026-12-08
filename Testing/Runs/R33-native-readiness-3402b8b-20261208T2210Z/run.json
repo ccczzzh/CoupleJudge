@@ -1,0 +1,9 @@
+{
+  "script": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\Read-R33NativeHostBoundary-3402b8b.ps1",
+  "sha256": "A89CC164515AAE842ED14BFBBF129D366CAA348BFE1A3B07A972B17C1FF53A82",
+  "command": "pwsh -NoProfile -NonInteractive -File Testing/Scripts/Read-R33NativeHostBoundary-3402b8b.ps1 -ProjectRoot <project root>",
+  "projectRoot": "E:\\Code\\Unity Hub\\Code\\CoupleJudge",
+  "exit": 0,
+  "stderrBytes": 0,
+  "stdoutSHA256": "8C7C10581C5AD3F5247DBC4716592C24E9BDA62402331E14D483FD6E4F7D8442"
+}

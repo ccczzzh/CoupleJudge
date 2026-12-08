@@ -1,0 +1,15 @@
+Add-Type compiled all candidate and synthetic C# sources.
+20 verified Git objects and complete source set PASS 
+  Determining projects to restore...
+  Restored E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-registry-df75ff50f3ec4c15\build-a\src\Roles.csproj (in 124 ms).
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-registry-df75ff50f3ec4c15\build-a\src\bin\Release\net10.0-windows\win-x64\issuer.dll
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-registry-df75ff50f3ec4c15\build-a\issuer\
+  Determining projects to restore...
+  Restored E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-registry-df75ff50f3ec4c15\build-a\src\Roles.csproj (in 106 ms).
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-registry-df75ff50f3ec4c15\build-a\src\bin\Release\net10.0-windows\win-x64\observer.dll
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-registry-df75ff50f3ec4c15\build-a\observer\
+  Determining projects to restore...
+  Restored E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-registry-df75ff50f3ec4c15\build-a\src\Roles.csproj (in 105 ms).
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-registry-df75ff50f3ec4c15\build-a\src\bin\Release\net10.0-windows\win-x64\controller.dll
+  Roles -> E:\Code\Unity Hub\Code\CoupleJudge\Testing\Runs\pr75-registry-df75ff50f3ec4c15\build-a\controller\
+29 compile changed roles and verify signed build and image bindings PASS 

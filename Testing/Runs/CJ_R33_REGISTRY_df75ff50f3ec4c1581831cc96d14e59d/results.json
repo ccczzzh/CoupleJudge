@@ -1,0 +1,43 @@
+{
+  "Status": "PASS_PENDING_INDEPENDENT_REVIEW",
+  "Base": "0aba977789a7cc1e876374dd772050cd325e9daa",
+  "Candidate": "3402b8bdf365e2fcfb18b7312d307a09b1279229",
+  "ChangedFiles": [
+    "Development/Review/B53_F06_R33/Release.cs",
+    "Development/Review/B53_F06_R33/ReviewCases.cs"
+  ],
+  "Worktree": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\R33_Registry_df75ff50f3ec4c1581831cc96d14e59d",
+  "TestRun": "pr75-registry-df75ff50f3ec4c15",
+  "TestEvidence": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\pr75-registry-df75ff50f3ec4c15",
+  "TestExitCode": 0,
+  "Tests": [
+    {
+      "id": 20,
+      "name": "verified Git objects and complete source set",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "id": 29,
+      "name": "compile changed roles and verify signed build and image bindings",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "PatchSHA256": "DA3E29D8CA7568DC78AAEFCD1B9442BC397F64E05A70D43D9B983C9ADB0F5931",
+  "ResultsSHA256": "A17864812D7554F0CCFC61EC984F67402F11B181DF6AE8AE45ADA11DF0570A83",
+  "BuildStatementSHA256": "DA673E0B686D81AB0718A32EEC46B0074B76512BAAB496C6D07B711547222D47",
+  "BuildImages": {
+    "issuer.exe": "3E4A8A01417059F904722CE58FAF777D1D7DADEDD34328A211DC99D446DAE11F",
+    "observer.exe": "614ABED2012393D697885586E4E3C791C311BF806D6C81E68BB4941E63748A19",
+    "controller.exe": "14BC620170045D653E5467D7BA3A46CC4B323C964876B77359F86B22095E06D6"
+  },
+  "RegistryVersion": "1.97",
+  "RegistryBlob": "9fa32057ea9a58061d442bf63bd12341dfd06772",
+  "LessonsLearnedVersion": "3.92",
+  "Failure": "",
+  "RemotePush": false,
+  "MainMerge": false,
+  "NativeValidation": "NOT_EXECUTED",
+  "SecurityPolicyModified": 0
+}

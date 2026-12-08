@@ -1,0 +1,9 @@
+{
+  "source": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\Read-R33PlanB-LocalInventory.ps1",
+  "sha256": "4E16BA773703B195396671EF12349693FD80C008F43E16B8D06116C3090F6F07",
+  "command": "pwsh -NoProfile -NonInteractive -File Testing/Scripts/Read-R33PlanB-LocalInventory.ps1 -ProjectRoot <workspace>",
+  "workspace": "E:\\Code\\Unity Hub\\Code\\CoupleJudge",
+  "exit": 0,
+  "stdoutSHA256": "EBD6C8C446A1F1296467F4367C74CA799AAFFE8E8105175D25AD728C64F715D4",
+  "stderrBytes": 0
+}

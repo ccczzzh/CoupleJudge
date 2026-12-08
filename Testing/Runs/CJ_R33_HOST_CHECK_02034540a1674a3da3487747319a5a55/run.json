@@ -1,0 +1,18 @@
+{
+  "RunId": "CJ_R33_HOST_CHECK_02034540a1674a3da3487747319a5a55",
+  "Timestamp": "2026-12-08T21:22:10.4672415+00:00",
+  "Source": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_R33_HOST_CHECK_02034540a1674a3da3487747319a5a55.ps1",
+  "SourceSHA256": "87402914B142CA85F122CD9F2EDE3A97E1C6AF61D35B612870098B946143AA00",
+  "SourceBytes": 2013,
+  "Provenance": "ChatGPT R33 read-only host diagnostic",
+  "Candidate": "0aba977789a7cc1e876374dd772050cd325e9daa",
+  "RecordedMain": "bff9040bab625c2b0ea465e6e6e603f0afd02ba9",
+  "ReviewedRegistryVersion": "1.97",
+  "PowerShell": "7.6.10",
+  "Authorization": "PR75 scoped native-only preparation",
+  "ExitCode": 0,
+  "Status": "INVENTORY_COLLECTED_REVIEW_REQUIRED",
+  "Stdout": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_R33_HOST_CHECK_02034540a1674a3da3487747319a5a55\\stdout.json",
+  "Stderr": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Runs\\CJ_R33_HOST_CHECK_02034540a1674a3da3487747319a5a55\\stderr.txt",
+  "Limitations": "Inventory only; isolation not established"
+}

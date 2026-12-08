@@ -1,0 +1,107 @@
+{
+  "utc": "2026-12-08T22:20:57.9374907Z",
+  "elevated": false,
+  "candidate": "3402b8bdf365e2fcfb18b7312d307a09b1279229",
+  "governed": "807d6df69375632bccd2276227f101aa5903aeff",
+  "powershell": "7.6.10",
+  "hostSha256": "E94166ED9F376559C1359BAFB08BC49E463A494C330F67644EC1D9F1FFEB5EE5",
+  "scriptSha256": "4E16BA773703B195396671EF12349693FD80C008F43E16B8D06116C3090F6F07",
+  "installRecords": [
+    {
+      "key": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+      "result": "READ",
+      "matches": []
+    },
+    {
+      "key": "HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+      "result": "READ",
+      "matches": []
+    },
+    {
+      "key": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+      "result": "READ",
+      "matches": []
+    }
+  ],
+  "standardExecutables": [
+    {
+      "file": "C:\\Program Files\\VMware\\VMware Workstation\\vmware.exe",
+      "present": false
+    },
+    {
+      "file": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmware.exe",
+      "present": false
+    },
+    {
+      "file": "C:\\Program Files\\VMware\\VMware Workstation\\vmrun.exe",
+      "present": false
+    },
+    {
+      "file": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmrun.exe",
+      "present": false
+    },
+    {
+      "file": "C:\\Program Files\\VMware\\VMware Player\\vmplayer.exe",
+      "present": false
+    },
+    {
+      "file": "C:\\Program Files (x86)\\VMware\\VMware Player\\vmplayer.exe",
+      "present": false
+    },
+    {
+      "file": "C:\\Program Files\\Oracle\\VirtualBox\\VBoxManage.exe",
+      "present": false
+    },
+    {
+      "file": "C:\\Program Files (x86)\\Oracle\\VirtualBox\\VBoxManage.exe",
+      "present": false
+    },
+    {
+      "file": "C:\\Program Files\\qemu\\qemu-system-x86_64.exe",
+      "present": false
+    },
+    {
+      "file": "C:\\Program Files (x86)\\qemu\\qemu-system-x86_64.exe",
+      "present": false
+    }
+  ],
+  "pathCommands": [],
+  "providerServices": [
+    {
+      "name": "VMAuthdService",
+      "registered": false
+    },
+    {
+      "name": "VMwareHostd",
+      "registered": false
+    },
+    {
+      "name": "VBoxSDS",
+      "registered": false
+    },
+    {
+      "name": "VBoxSup",
+      "registered": false
+    },
+    {
+      "name": "vmms",
+      "registered": false
+    }
+  ],
+  "edition": "Core",
+  "hypervisorPresent": "UNKNOWN (CimException)",
+  "vmConfigRegistries": [
+    {
+      "name": "VMware Workstation user",
+      "state": "NOT_FOUND_IN_CURRENT_CONTEXT"
+    },
+    {
+      "name": "VMware shared inventory",
+      "state": "NOT_FOUND_IN_CURRENT_CONTEXT"
+    },
+    {
+      "name": "VirtualBox user",
+      "state": "NOT_FOUND_IN_CURRENT_CONTEXT"
+    }
+  ]
+}

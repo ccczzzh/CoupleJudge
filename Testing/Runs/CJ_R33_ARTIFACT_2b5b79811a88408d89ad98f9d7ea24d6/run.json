@@ -1,0 +1,14 @@
+{
+  "RunId": "CJ_R33_ARTIFACT_2b5b79811a88408d89ad98f9d7ea24d6",
+  "Timestamp": "2026-12-08T21:33:16.2719130+00:00",
+  "Source": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Testing\\Scripts\\CJ_R33_ARTIFACT_2b5b79811a88408d89ad98f9d7ea24d6.ps1",
+  "SourceSHA256": "11243717C5944323547FF938239317001357F747518591AC3C4AA9B28F4AF06B",
+  "SourceBytes": 3691,
+  "Main": "bff9040bab625c2b0ea465e6e6e603f0afd02ba9",
+  "Candidate": "0aba977789a7cc1e876374dd772050cd325e9daa",
+  "RegistryVersion": "1.97",
+  "ExitCode": 0,
+  "Status": "PASS_SCOPED",
+  "ResultSHA256": "FC00F4BF9C0CD33899D83853889F748DC3CBAA8782FCAFBD645572064884F07C",
+  "Scope": "Artifact and toolchain byte verification only"
+}

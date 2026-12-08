@@ -1,0 +1,171 @@
+{
+  "InventoryStatus": "COLLECTED",
+  "HostIsolation": "REVIEW_REQUIRED",
+  "RunningRelevantServices": [
+    {
+      "Name": "GameInputRedistService",
+      "State": "Running"
+    },
+    {
+      "Name": "vmcompute",
+      "State": "Running"
+    },
+    {
+      "Name": "WSLService",
+      "State": "Running"
+    }
+  ],
+  "RunningRelevantProcesses": [
+    "GameInputRedistService",
+    "vmcompute",
+    "wslservice"
+  ],
+  "TCPListeners": [
+    {
+      "Process": "lsass",
+      "Port": 49664,
+      "Scope": "NonLoopback"
+    },
+    {
+      "Process": "MSI_Companion_Service",
+      "Port": 14630,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "MSI.CentralServer",
+      "Port": 32683,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "MSI.CentralServer",
+      "Port": 33683,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "MSI.TerminalServer",
+      "Port": 26822,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "OneDrive.Sync.Service",
+      "Port": 42050,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "services",
+      "Port": 1027,
+      "Scope": "NonLoopback"
+    },
+    {
+      "Process": "SGTool",
+      "Port": 5283,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "spoolsv",
+      "Port": 49668,
+      "Scope": "NonLoopback"
+    },
+    {
+      "Process": "steam",
+      "Port": 10978,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "steam",
+      "Port": 10979,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "steam",
+      "Port": 27036,
+      "Scope": "NonLoopback"
+    },
+    {
+      "Process": "steamwebhelper",
+      "Port": 8080,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "svchost",
+      "Port": 135,
+      "Scope": "NonLoopback"
+    },
+    {
+      "Process": "svchost",
+      "Port": 5040,
+      "Scope": "NonLoopback"
+    },
+    {
+      "Process": "svchost",
+      "Port": 49666,
+      "Scope": "NonLoopback"
+    },
+    {
+      "Process": "svchost",
+      "Port": 49667,
+      "Scope": "NonLoopback"
+    },
+    {
+      "Process": "System",
+      "Port": 139,
+      "Scope": "NonLoopback"
+    },
+    {
+      "Process": "System",
+      "Port": 445,
+      "Scope": "NonLoopback"
+    },
+    {
+      "Process": "System",
+      "Port": 1462,
+      "Scope": "NonLoopback"
+    },
+    {
+      "Process": "System",
+      "Port": 5357,
+      "Scope": "NonLoopback"
+    },
+    {
+      "Process": "System",
+      "Port": 13508,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "Weixin",
+      "Port": 14013,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "Weixin",
+      "Port": 14016,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "Weixin",
+      "Port": 14019,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "Weixin",
+      "Port": 14022,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "Weixin",
+      "Port": 14023,
+      "Scope": "Loopback"
+    },
+    {
+      "Process": "wininit",
+      "Port": 49665,
+      "Scope": "NonLoopback"
+    }
+  ],
+  "MachineAuditKeyExists": false,
+  "IssuerCredentialStore": "NOT_VERIFIED",
+  "IssuerUserAuditKey": "NOT_VERIFIED",
+  "IssuerProcessPrivileges": "NOT_VERIFIED",
+  "SystemResourceChanges": 0,
+  "BusinessTestsExecuted": 0
+}

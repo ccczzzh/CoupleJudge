@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-12-08T22:11:09.4041038Z",
+  "scope": "B53/F06/R33/native-only, read-only preparation",
+  "candidate": "3402b8bdf365e2fcfb18b7312d307a09b1279229",
+  "governance": "807d6df69375632bccd2276227f101aa5903aeff",
+  "powershell": "7.6.10",
+  "hostExecutable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+  "hostExecutableSha256": "E94166ED9F376559C1359BAFB08BC49E463A494C330F67644EC1D9F1FFEB5EE5",
+  "elevated": false,
+  "sourceSha256": "A89CC164515AAE842ED14BFBBF129D366CAA348BFE1A3B07A972B17C1FF53A82",
+  "assets": [
+    {
+      "path": ".",
+      "authenticatedUsersAllowModify": 1,
+      "applicableDenyAceCount": 0
+    },
+    {
+      "path": ".git",
+      "authenticatedUsersAllowModify": 1,
+      "applicableDenyAceCount": 2
+    },
+    {
+      "path": "Testing/Evidence",
+      "authenticatedUsersAllowModify": 1,
+      "applicableDenyAceCount": 0
+    },
+    {
+      "path": "Testing/Runs/pr75-registry-df75ff50f3ec4c15/build-a",
+      "authenticatedUsersAllowModify": 1,
+      "applicableDenyAceCount": 0
+    }
+  ],
+  "accounts": [
+    {
+      "name": "BTWN-R33-Issuer",
+      "state": "ABSENT"
+    },
+    {
+      "name": "BTWN-R33-Observer",
+      "state": "ABSENT"
+    },
+    {
+      "name": "BTWN-R33-Controller",
+      "state": "ABSENT"
+    }
+  ],
+  "roots": [
+    {
+      "name": "R33",
+      "exists": false
+    },
+    {
+      "name": "R33Trust",
+      "exists": false
+    },
+    {
+      "name": "R33Build",
+      "exists": false
+    }
+  ],
+  "priorInventoryStatus": "COLLECTED",
+  "priorHostIsolation": "REVIEW_REQUIRED",
+  "actualIssuerToken": "NOT_MEASURED",
+  "nativeValidation": "NOT_EXECUTED"
+}
