@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.92  
+**Version:** 3.93  
 **Created / updated:** 2026-12-08 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1349,3 +1349,10 @@
 - Final fixed-HEAD build exit0 and test exit0, empty overall stderr; 12/12 synthetic cases PASS and independently verified P-256 signature. Original ZIP SHA256 `eeb11543c2c9a37e40a5a0937b6d229206e0e5289d5904ccd935c00928bd0782` includes the prior failure. Prevent recurrence by checking synthetic fixture initialization before relying on downstream test execution, and retaining original failure diagnostics and exit status with exact source identity. This is scoped retest evidence, not native validation; no new test/operational authority.
 
 - Version history: 3.92 (2026-12-08): existing CJ-LL-070/073 scoped follow-up, CJ-LL-075 initial fixture failure and verified later scoped result; prior records retained, CJ-LL-051 remains OPEN. Registry candidate v1.97; no operational pins, scope, priorities or release gate change. Document review/Owner merge/readback pending for this update.
+
+#### CJ-LL-070 / CJ-LL-073 — 2026-12-08 native preflight governance and execution-scope blockers (OPEN / STATIC DIAGNOSED)
+
+- Owner reported Windows x64 read-only preflight completed, 7/13 governing files mismatch, historical success path reruns HTTP negatives and writes synthetic SQLite; roles and archived scripts absent locally; isolation/role identities not verified. Raw local report not independently retrieved. Coordinator independently verified 7/13 Git tree mismatch between `9943a79c5e7f6e3d5eff962f7c5f081ff751d872` and `807d6df69375632bccd2276227f101aa5903aeff` and the actual Release.cs equality check. This is a preflight refusal condition, not an observed native execution failure. No launcher invoked. [Diagnosis and continuation](https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7526046465).
+- Actual source trace: R3.3 Observe.ps1 calls pinned R3.2 Observer sections invoking Controller with -AuthorizeSyntheticMigration; observer requires HTTP negatives and SQLite migration evidence. Both original archived scripts found at `736bf0e596d92483593cd79ee99f501eb634c319`. No execution/restoration. Prevent unauthorized side effects by checking full success-path call graph and signed scope before provisioning. Retain exact governance and source verification; separate signed native-only report from full business evidence, never skip or fabricate existing acceptance. Prior 12/12 synthetic result retained; new correction/retest NOT_EXECUTED (Linux, no pwsh/.NET/C# compiler; local worktree/claim unverified). No root cause or runtime acceptance beyond source facts inferred.
+
+- Version history: 3.93 (2026-12-08): appended existing CJ-LL-070/073 diagnosis and prevention, prior entries preserved; CJ-LL-051 OPEN. Registry v1.97 unchanged (no new independently verified local pin). Documentation candidate pending independent review/Owner merge/readback; no new task, operational authorization or technical gate promotion.
