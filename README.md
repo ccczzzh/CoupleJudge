@@ -6,6 +6,8 @@
 <p align="center"><strong>让理解比输赢更重要</strong><br/>帮助伴侣独立表达、共同商量，并记录真正获得双方认可的日常决定。</p>
 <p align="center"><a href="./README.md">简体中文</a> · <a href="./README.en.md">English</a></p>
 
+> **中央项目入口：** [PROJECT_CONTROL_CENTER.md — Project Control Center](./PROJECT_CONTROL_CENTER.md)（所有 AI、开发、测试和审查工作从这里开始；按任务类型跳转到权威规则、流程和证据文件）。
+
 > **开发状态：2026-11-28（Europe/London）｜开发中，未发布。**  
 > **当前任务：`RECOVERY-R1.2-D6.1-A-R2` — 已准备，尚无实际备份通过证据。**  
 > **发布门禁：`V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN`。**  
