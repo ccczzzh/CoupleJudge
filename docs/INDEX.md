@@ -51,6 +51,7 @@
 | [Windows + Docker Daily Operating Procedure](standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md) | Windows 日常开机、Docker 检查、开发期间边界、关机/重启前停止条件及重启后核验 |
 | [Secure Development & Privacy Engineering Priority Policy](security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md) | 已批准安全隐私优先级及适用范围 |
 | [Security & Privacy Engineering Task Breakdown](security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md) | 现有安全隐私任务分解与历史状态快照；当前状态以 TODO 为准 |
+| [BTWN V1.0 Priority Classification Register](security-privacy/BTWN_V1_0_PRIORITY_CLASSIFICATION_REGISTER.md) | 中文 P0/P1/P2 任务分类汇总；仅作分类导航，当前状态以主 TODO 和最新证据为准 |
 
 ## 5. 历史和专题资料
 
