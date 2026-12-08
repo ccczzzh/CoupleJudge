@@ -52,10 +52,12 @@ internal sealed class GrantIssuer
     private readonly Guid instance;
     private readonly ECDsa auditKey;
     public const string Scope = "B53/F06/R33/synthetic";
+    public const string NativeScope = "B53/F06/R33/native-only";
+    private readonly string approvedScope;
 
     public GrantIssuer(byte[] publicKey, string owner, string issuerSid, string observerSid,
         string childSid, string manifest, string protectedLedger, ILaunchBoundary boundary,
-        Func<long> trustedClock, Guid instance=default, ECDsa auditKey=null)
+        Func<long> trustedClock, Guid instance=default, ECDsa auditKey=null,string approvedScope=Scope)
     {
         if (String.IsNullOrWhiteSpace(owner) || String.IsNullOrWhiteSpace(issuerSid) ||
             String.IsNullOrWhiteSpace(observerSid) || String.IsNullOrWhiteSpace(childSid) ||
@@ -74,6 +76,8 @@ internal sealed class GrantIssuer
         now = trustedClock;
         this.instance=instance;
         this.auditKey=auditKey;
+        if(approvedScope is not (Scope or NativeScope)) throw new ArgumentException("issuer scope");
+        this.approvedScope=approvedScope;
     }
 
     private static void Require(bool ok, string code)
@@ -84,7 +88,7 @@ internal sealed class GrantIssuer
     private Launch Verify(Approval approval, bool observer)
     {
         long time = now();
-        Require(approval.Id != Guid.Empty && approval.Owner == owner && approval.Scope == Scope, "approval");
+        Require(approval.Id != Guid.Empty && approval.Owner == owner && approval.Scope == approvedScope, "approval");
         Require(approval.From <= time && time < approval.Until, "time");
         Require(approval.Manifest == manifest && boundary.MeasuredManifest() == manifest, "manifest");
         Require(boundary.IssuerSid == issuerSid, "issuer");
@@ -102,7 +106,7 @@ internal sealed class GrantIssuer
     private void Record(Approval approval, string phase, string reportHash = "")
     {
         string file = Path.Combine(ledger, approval.Id.ToString("N") + "." + phase);
-        byte[] entry = Encoding.UTF8.GetBytes(String.Join("\n", Scope, manifest, phase,
+        byte[] entry = Encoding.UTF8.GetBytes(String.Join("\n", approval.Scope, manifest, phase,
             approval.Id.ToString("N"), owner, issuerSid, observerSid, launch.Observer.Pid,
             launch.Observer.Created, childSid, launch.Child.Pid, launch.Child.Created, now(), reportHash, instance.ToString("N")));
         if (auditKey!=null) {
@@ -168,7 +172,7 @@ internal sealed class GrantIssuer
             Approval approval = redeemed;
             redeemed = null;
             try {
-                string hash = observe().Verify();
+                string hash = observe().Verify(approval.Scope);
                 Record(approval, "verified", hash);
             } catch {
                 Record(approval,"failed");

@@ -45,7 +45,6 @@ public static class ReviewCases
     private sealed class Objects
     {
         internal readonly Dictionary<string,byte[]> Data=new();
-        internal readonly Dictionary<string,string> Hashes=new();
         internal string Add(string type,byte[] data)
         {
             byte[] raw=Encoding.ASCII.GetBytes(type+" "+data.Length+"\0").Concat(data).ToArray();
@@ -55,16 +54,16 @@ public static class ReviewCases
             Data[id]=output.ToArray();
             return id;
         }
-        internal string Tree(Dictionary<string,byte[]> files,string prefix="")
+        internal string Tree(Dictionary<string,byte[]> files)
         {
             using var tree=new MemoryStream();
             foreach(var group in files.GroupBy(pair=>pair.Key.Split('/')[0]).OrderBy(group=>group.Key,StringComparer.Ordinal)) {
                 string name=group.Key,mode,id;
                 if(group.First().Key==name) {
                     byte[] data=group.Single().Value;
-                    mode="100644"; id=Add("blob",data); Hashes[prefix+name]=Bootstrap.Hash(data);
+                    mode="100644"; id=Add("blob",data);
                 } else {
-                    mode="40000"; id=Tree(group.ToDictionary(p=>p.Key[(name.Length+1)..],p=>p.Value),prefix+name+"/");
+                    mode="40000"; id=Tree(group.ToDictionary(p=>p.Key[(name.Length+1)..],p=>p.Value));
                 }
                 tree.Write(Encoding.UTF8.GetBytes(mode+" "+name+"\0"));
                 tree.Write(Convert.FromHexString(id));
@@ -76,9 +75,16 @@ public static class ReviewCases
             var files=GitSnapshot.GovernanceFiles.Concat(GitSnapshot.Implementation.Select(n=>"Development/Review/B53_F06_R33/"+n))
                 .ToDictionary(n=>n,n=>Encoding.UTF8.GetBytes(n));
             files["docs/BASELINE_REGISTRY.json"]=Encoding.UTF8.GetBytes("{\"version\":\"1.95\",\"records\":[1,2]}");
-            string tree=Tree(files),commit=Add("commit",Encoding.ASCII.GetBytes("tree "+tree+"\n\nfixture\n"));
+            var hashes=files.ToDictionary(p=>p.Key,p=>Bootstrap.Hash(p.Value));
+            var technical=files.Where(p=>p.Key.StartsWith("Development/",StringComparison.Ordinal)).ToDictionary();
+            var governance=files.Where(p=>!technical.ContainsKey(p.Key)).ToDictionary();
+            technical["AGENTS.md"]="obsolete policy"u8.ToArray();
+            string implementation="Development/Review/B53_F06_R33/Release.cs";
+            governance[implementation]="unapproved technical source"u8.ToArray();
+            string tree=Tree(technical),govTree=Tree(governance);
+            string Commit(string id)=>Add("commit",Encoding.ASCII.GetBytes("tree "+id+"\n\nfixture\n"));
             string blob=Add("blob",files["docs/BASELINE_REGISTRY.json"]);
-            return new(commit,tree,commit,tree,blob,"1.95",2,"fixture",Hashes,new());
+            return new(Commit(tree),tree,Commit(govTree),govTree,blob,"1.95",2,"fixture",hashes,new());
         }
     }
     public static void Run(int number)
@@ -92,6 +98,7 @@ public static class ReviewCases
             var p=new RootPolicy("owner",Convert.ToBase64String(pub),Bootstrap.Hash(pub),1,Bootstrap.Hash(manifest),"audit","I","O","C","obs","ctl");
             byte[] sig=owner.SignData(manifest,HashAlgorithmName.SHA256);
             Bootstrap.VerifyRoot(p,manifest,sig);
+            Reject(()=>Bootstrap.VerifyRoot(p,manifest,other.SignData(manifest,HashAlgorithmName.SHA256)),typeof(UnauthorizedAccessException));
             Reject(()=>Bootstrap.VerifyRoot(p with {OwnerSpki=Convert.ToBase64String(other.ExportSubjectPublicKeyInfo())},manifest,
                 other.SignData(manifest,HashAlgorithmName.SHA256)),typeof(InvalidDataException));
             Reject(()=>Bootstrap.VerifyRoot(p,"stale"u8.ToArray(),sig),typeof(InvalidDataException));
@@ -110,6 +117,13 @@ public static class ReviewCases
                 var h=new Dictionary<string,string>(r.SourceHashes); h["Development/Review/B53_F06_R33/"+f]="wrong";
                 Reject(()=>git.Verify(r with {SourceHashes=h}),typeof(InvalidDataException));
             }
+            foreach(string path in GitSnapshot.GovernanceFiles) {
+                var changed=new Dictionary<string,string>(r.SourceHashes){[path]="wrong"};
+                Reject(()=>git.Verify(r with {SourceHashes=changed}),typeof(InvalidDataException));
+            }
+            var missing=new Dictionary<string,string>(r.SourceHashes);
+            missing.Remove("AGENTS.md");
+            Reject(()=>git.Verify(r with {SourceHashes=missing}),typeof(InvalidDataException));
             objects.Data[r.RegistryBlob]=objects.Data[r.Candidate];
             Reject(()=>git.Verify(r),typeof(InvalidDataException)); break;
         }
@@ -130,13 +144,13 @@ public static class ReviewCases
             break;
         }
         case 23: {
-            var b=new ReportBinding(Guid.NewGuid(),"manifest",Guid.NewGuid(),new Peer("observer",1,10),new Peer("child",2,20));
+            var b=new ReportBinding(Guid.NewGuid(),"manifest",Guid.NewGuid(),new Peer("observer",1,10),new Peer("child",2,20),GrantIssuer.Scope);
             string evidence=Bootstrap.Hash("observed"u8.ToArray());
             byte[] bytes=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b,r33_evidence_sha256=evidence}); var frame=new PublishedReport(b,bytes,Bootstrap.Hash(bytes));
             WindowsGrantSession.AuthenticateReport(b,b.Observer,frame,evidence);
             Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame,Bootstrap.Hash("other"u8.ToArray())),typeof(InvalidDataException));
             foreach(var wrong in new[]{b with {Approval=Guid.NewGuid()},b with {Instance=Guid.NewGuid()},
-                b with {Manifest="other"},b with {Observer=b.Observer with {Created=11}},b with {Controller=b.Controller with {Pid=3}}})
+                b with {Manifest="other"},b with {Scope=GrantIssuer.NativeScope},b with {Observer=b.Observer with {Created=11}},b with {Controller=b.Controller with {Pid=3}}})
                 Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Observer,frame with {Binding=wrong},evidence),typeof(UnauthorizedAccessException));
             Reject(()=>WindowsGrantSession.AuthenticateReport(b,b.Controller,frame,evidence),typeof(UnauthorizedAccessException));
             byte[] stale=JsonSerializer.SerializeToUtf8Bytes(new {r33_binding=b with {Instance=Guid.NewGuid()}});

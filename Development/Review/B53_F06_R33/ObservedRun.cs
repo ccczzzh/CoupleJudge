@@ -11,7 +11,7 @@ namespace B53.R33;
 public sealed record ObservedRun(int ObserverExit, int ControllerExit, bool TimedOut,
     bool TreeEmpty, bool CleanupSucceeded, Stream LockedReport, string PublishedSha256)
 {
-    internal string Verify()
+    internal string Verify(string scope)
     {
         if (ObserverExit != 0 || ControllerExit != 0 || TimedOut || !TreeEmpty || !CleanupSucceeded)
             throw new UnauthorizedAccessException("supervision");
@@ -26,6 +26,14 @@ public sealed record ObservedRun(int ObserverExit, int ControllerExit, bool Time
             throw new UnauthorizedAccessException("report integrity");
         using var json = JsonDocument.Parse(bytes);
         var r = json.RootElement;
+        if(scope==GrantIssuer.NativeScope) {
+            var binding=r.GetProperty("r33_binding").Deserialize<ReportBinding>(Bootstrap.Json);
+            if(binding?.Scope!=scope || !bytes.AsSpan().SequenceEqual(
+                ReviewedRoles.NativeReport(binding,ControllerExit,ReviewedRoles.NativePayload(binding))))
+                throw new UnauthorizedAccessException("native observer evidence");
+            return hash;
+        }
+        if(scope!=GrantIssuer.Scope) throw new UnauthorizedAccessException("unknown report scope");
         // These fields are emitted only after the pinned R3.2 observer's
         // Assert-RunEvidence, stream rehashes and canonical-governance checks.
         if (r.GetProperty("status").GetString() != "SCOPED_CONTROLLER_AND_CHILD_VERIFIED_PENDING_OBSERVER_EXIT" ||

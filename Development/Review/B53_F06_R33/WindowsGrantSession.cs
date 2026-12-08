@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace B53.R33;
 
-public sealed record ReportBinding(Guid Approval,string Manifest,Guid Instance,Peer Observer,Peer Controller);
+public sealed record ReportBinding(Guid Approval,string Manifest,Guid Instance,Peer Observer,Peer Controller,string Scope);
 internal sealed record PublishedReport(ReportBinding Binding,byte[] Bytes,string Sha256);
 public static class WindowsGrantSession
 {
@@ -28,7 +28,7 @@ public static class WindowsGrantSession
         store.CheckPackage();
         var git=new GitSnapshot(id=>store.Read("objects/"+id[..2]+"/"+id[2..],32*1024*1024));
         git.Verify(release);
-        git.VerifyArchivedSources();
+        if(release.Scope==GrantIssuer.Scope) git.VerifyArchivedSources();
         BuildVerification.Verify(policy,release,store.FileHash);
         var start=new ProcessStartInfo(Path.Combine(ProtectedStore.Root,"issuer.exe")){
             UseShellExecute=false,WorkingDirectory=ProtectedStore.Root
@@ -147,10 +147,10 @@ public static class WindowsGrantSession
         using var job=WindowsLauncher.Job(policy.Issuer);
         try {
             // Reserve before launch. A partial journal or crash requires a new approval.
-            Audit(ProtectedStore.Ledger,prefix+".attempt",new {approval.Id,approval.Manifest,instance},audit);
+            Audit(ProtectedStore.Ledger,prefix+".attempt",new {approval.Id,approval.Manifest,approval.Scope,instance},audit);
             var git=new GitSnapshot(id=>store.Read("objects/"+id[..2]+"/"+id[2..],32*1024*1024));
             git.Verify(release);
-            git.VerifyArchivedSources();
+            if(release.Scope==GrantIssuer.Scope) git.VerifyArchivedSources();
             BuildVerification.Verify(policy,release,store.FileHash);
             using var op=WindowsLauncher.Pipe(PipeName(instance,"observer"),policy.Issuer,policy.Observer);
             using var cp=WindowsLauncher.Pipe(PipeName(instance,"controller"),policy.Issuer,policy.Controller);
@@ -159,13 +159,13 @@ public static class WindowsGrantSession
             NamedPipeServerStream active=op;
             var boundary=new WindowsLaunchBoundary(observer,child,job,()=>active,()=>policy.ManifestHash);
             var issuer=new GrantIssuer(ownerKey,policy.Owner,policy.Issuer,policy.Observer,policy.Controller,
-                policy.ManifestHash,ProtectedStore.Ledger,boundary,Now,instance,audit);
+                policy.ManifestHash,ProtectedStore.Ledger,boundary,Now,instance,audit,release.Scope);
             var channel=new GrantChannel(issuer);
             await op.WaitForConnectionAsync(ct);
             await Hello(op,1,ct);
             channel.ObserverConnected(approval,Convert.FromBase64String(record.Signature));
             var launch=boundary.HeldLaunch();
-            var binding=new ReportBinding(approval.Id,approval.Manifest,instance,launch.Observer,launch.Child);
+            var binding=new ReportBinding(approval.Id,approval.Manifest,instance,launch.Observer,launch.Child,approval.Scope);
             await SendFrame(op,JsonSerializer.SerializeToUtf8Bytes(binding),ct);
             await Hello(op,1,ct);
             active=cp;
@@ -173,7 +173,7 @@ public static class WindowsGrantSession
             await Hello(cp,2,ct);
             await channel.ChildConnected(cp,ct);
             await SendFrame(cp,JsonSerializer.SerializeToUtf8Bytes(binding),ct);
-            byte[] evidence=await ReadFrame(cp,ReviewedRoles.MaxEvidence,ct);
+            byte[] evidence=await ReadFrame(cp,ReviewedRoles.EvidenceLimit(binding.Scope),ct);
             if(boundary.ConnectedPeer()!=binding.Controller) throw new UnauthorizedAccessException("controller evidence sender");
             await cp.WriteAsync(new byte[]{1},ct);
             await cp.FlushAsync(ct);
@@ -199,7 +199,7 @@ public static class WindowsGrantSession
                 while(!(empty=WindowsLaunchBoundary.Empty(job)) && cleanup.Elapsed<TimeSpan.FromSeconds(5))
                     await Task.Delay(25);
             } finally {
-                var failure=new {approval.Id,approval.Manifest,instance,error=error.GetType().Name,elapsedMs=watch.ElapsedMilliseconds,empty};
+                var failure=new {approval.Id,approval.Manifest,approval.Scope,instance,error=error.GetType().Name,elapsedMs=watch.ElapsedMilliseconds,empty};
                 string name=prefix+"."+instance.ToString("N")+".failure";
                 try { Audit(ProtectedStore.Ledger,name,failure,audit); }
                 catch { Audit(ProtectedStore.FaultLedger,name,new {auditFault=true,failure},audit); }
@@ -239,7 +239,7 @@ public static class WindowsGrantSession
         // Retain the controller process object before it receives its grant.
         await pipe.WriteAsync(new byte[]{1},ct.Token);
         await pipe.FlushAsync(ct.Token);
-        byte[] input=await ReadFrame(pipe,ReviewedRoles.MaxEvidence,ct.Token);
+        byte[] input=await ReadFrame(pipe,ReviewedRoles.EvidenceLimit(binding.Scope),ct.Token);
         await child.WaitForExitAsync(ct.Token);
         if(child.ExitCode!=0) throw new InvalidDataException("observed controller exit");
         byte[] report=await ReviewedRoles.Observe(binding,child.ExitCode,input,store,ct.Token);

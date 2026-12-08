@@ -12,6 +12,23 @@ namespace B53.R33;
 internal static class ReviewedRoles
 {
     internal const int MaxEvidence=64*1024*1024;
+    internal static int EvidenceLimit(string scope) => scope switch {
+        GrantIssuer.NativeScope => 4096, GrantIssuer.Scope => MaxEvidence,
+        _ => throw new UnauthorizedAccessException("unknown evidence scope")
+    };
+    internal static byte[] NativePayload(ReportBinding binding) =>
+        JsonSerializer.SerializeToUtf8Bytes(new {fixture="R33-NATIVE-IPC-1",binding});
+
+    internal static byte[] NativeReport(ReportBinding binding,int exit,byte[] evidence)
+    {
+        if(binding.Scope!=GrantIssuer.NativeScope || exit!=0 || evidence==null ||
+            !NativePayload(binding).AsSpan().SequenceEqual(evidence))
+            throw new UnauthorizedAccessException("native observation");
+        return JsonSerializer.SerializeToUtf8Bytes(new {
+            status="NATIVE_ONLY_FIXTURE_OBSERVED_PENDING_SUPERVISOR",scope=binding.Scope,
+            r33_binding=binding,r33_evidence_sha256=Bootstrap.Hash(evidence),controller_actual_exit=exit,
+            business_acceptance="NOT_EXECUTED",full_integration="BLOCKED",release_gate="V1_NO_GO"});
+    }
     private const string Pwsh=@"C:\Program Files\PowerShell\7\pwsh.exe";
     private const string PwshDigest="E94166ED9F376559C1359BAFB08BC49E463A494C330F67644EC1D9F1FFEB5EE5";
     // Only the embedded adapter is evaluated. IPC data is a separate JSON value.
@@ -42,6 +59,20 @@ internal static class ReviewedRoles
         Bootstrap.VerifyRoot(policy,manifest,store.Read("manifest.sig",256));
         Bootstrap.Equal(binding.Manifest,Bootstrap.Hash(manifest));
         var release=Bootstrap.Parse<Release>(manifest);
+        return await Dispatch(release,role,binding,exit,evidence,store,ct);
+    }
+    internal static async Task<byte[]> Dispatch(Release release,string role,ReportBinding binding,int? exit,
+        byte[] evidence,ProtectedStore store,CancellationToken ct)
+    {
+        Bootstrap.VerifyScope(release,binding.Scope);
+        if(binding.Scope==GrantIssuer.NativeScope) {
+            ct.ThrowIfCancellationRequested();
+            return role switch {
+                "controller" when exit==null && evidence==null => NativePayload(binding),
+                "observer" when exit.HasValue => NativeReport(binding,exit.Value,evidence),
+                _ => throw new UnauthorizedAccessException("native role")
+            };
+        }
         using var script=typeof(ReviewedRoles).Assembly.GetManifestResourceStream("B53.Observe.ps1")
             ?? throw new InvalidDataException("missing embedded role adapter");
         using var bytes=new MemoryStream();

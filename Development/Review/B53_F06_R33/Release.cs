@@ -16,7 +16,7 @@ internal sealed record RootPolicy(string Owner,string OwnerSpki,string KeyId,int
     string Issuer,string Observer,string Controller,string ObserverAccount,string ControllerAccount,string BuilderSpki=null);
 internal sealed record Release(string Candidate,string CandidateTree,string Governance,string GovernanceTree,
     string RegistryBlob,string RegistryVersion,int RegistryCount,string PolicyBinding,
-    Dictionary<string,string> SourceHashes,Dictionary<string,string> Images, BuildProof Build=null);
+    Dictionary<string,string> SourceHashes,Dictionary<string,string> Images, BuildProof Build=null,string Scope=null);
 internal sealed record BuildProof(byte[] Statement,byte[] Signature);
 internal sealed record BuildStatement(string Candidate,string Tree,string Sdk,string Runtime,string Target,
     string Recipe,string Toolchain,string Launcher,Dictionary<string,string> Images);
@@ -50,6 +50,14 @@ internal static class BuildVerification
 internal sealed record SignedApproval(Approval Approval,string Signature);
 internal static class Bootstrap
 {
+    // Offline pin for this reviewed candidate. Advancing policy is explicit.
+    internal const string ApprovedGovernance="807d6df69375632bccd2276227f101aa5903aeff";
+    internal static void VerifyScope(Release release,string requested)
+    {
+        Equal(release.Governance,ApprovedGovernance);
+        if(requested!=release.Scope || requested is not (GrantIssuer.Scope or GrantIssuer.NativeScope))
+            throw new UnauthorizedAccessException("release scope");
+    }
     internal static readonly JsonSerializerOptions Json = new() { UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow };
     internal static T Parse<T>(byte[] raw) => JsonSerializer.Deserialize<T>(raw,Json) ?? throw new InvalidDataException("empty record");
     internal static string Hash(byte[] raw) => Convert.ToHexString(SHA256.HashData(raw));
@@ -92,17 +100,21 @@ internal static class Bootstrap
         var release=Parse<Release>(manifest);
         Equal(PolicyDigest(p),release.PolicyBinding);
         var approval=Parse<SignedApproval>(store.Read("approval.json"));
+        VerifyApproval(p,release,key,approval,DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+        return (p,release,key,approval);
+    }
+    internal static void VerifyApproval(RootPolicy p,Release release,byte[] key,SignedApproval approval,long now)
+    {
         Equal(approval.Approval.Manifest,p.ManifestHash);
         Equal(approval.Approval.Owner,p.Owner);
         // Authenticate scope and time again at issue/redemption.
         using var verifier=ECDsa.Create();
         verifier.ImportSubjectPublicKeyInfo(key,out _);
         if (!verifier.VerifyData(approval.Approval.Payload(),Convert.FromBase64String(approval.Signature),HashAlgorithmName.SHA256)
-            || approval.Approval.Scope!=GrantIssuer.Scope || approval.Approval.Id==Guid.Empty ||
-            DateTimeOffset.UtcNow.ToUnixTimeSeconds()<approval.Approval.From ||
-            DateTimeOffset.UtcNow.ToUnixTimeSeconds()>=approval.Approval.Until)
+            || approval.Approval.Id==Guid.Empty ||
+            now<approval.Approval.From || now>=approval.Approval.Until)
             throw new UnauthorizedAccessException("approval before launch");
-        return (p,release,key,approval);
+        VerifyScope(release,approval.Approval.Scope);
     }
 }
 
@@ -119,7 +131,7 @@ internal sealed class GitSnapshot
         "WindowsLauncher.cs","ReviewCases.cs","RoleMain.cs","ReviewedRoles.cs","Observe.ps1","Roles.csproj","global.json","Build-Roles.ps1"
     };
     internal static readonly string[] GovernanceFiles = {
-        "AGENTS.md","TODOLIST.md","docs/INDEX.md","docs/LESSONS_LEARNED.md","docs/BASELINE_REGISTRY.json",
+        "PROJECT_CONTROL_CENTER.md","AGENTS.md","TODOLIST.md","docs/INDEX.md","docs/LESSONS_LEARNED.md","docs/BASELINE_REGISTRY.json",
         "docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md","docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md",
         "docs/standards/WINDOWS_DOCKER_DAILY_OPERATING_PROCEDURE.md","docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md",
         "docs/product/BTWN_PROGRAM_SCOPE_POLICY.md","docs/product/BTWN_V1_0_RELEASE_SCOPE.md",
@@ -183,9 +195,8 @@ internal sealed class GitSnapshot
         var expected=Implementation.Select(name=>folder+name).Concat(GovernanceFiles).ToArray();
         if(r.SourceHashes.Count!=expected.Length) throw new InvalidDataException("source set");
         foreach(string path in expected) {
-            string blob=Resolve(r.CandidateTree,path);
-            if(!path.StartsWith(folder,StringComparison.Ordinal))
-                Bootstrap.Equal(blob,Resolve(r.GovernanceTree,path));
+            string tree=path.StartsWith(folder,StringComparison.Ordinal)?r.CandidateTree:r.GovernanceTree;
+            string blob=Resolve(tree,path);
             byte[] bytes=Object(blob,"blob");
             Bootstrap.Equal(Bootstrap.Hash(bytes),r.SourceHashes[path]);
             if(path=="docs/BASELINE_REGISTRY.json") {

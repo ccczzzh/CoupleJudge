@@ -30,6 +30,7 @@ public sealed class SyntheticTests : IDisposable
     private long time = 150;
     private readonly GrantIssuer issuer;
     private readonly byte[] sig;
+    private readonly Release nativeRelease;
     private static string Measure(string changed = "", string version = "1.95", int count = 713)
     {
         return Manifest.Digest("52dbf83421ed1de4021e38ce3dceb5d05bcada81",
@@ -37,13 +38,17 @@ public sealed class SyntheticTests : IDisposable
             path => new MemoryStream(Encoding.UTF8.GetBytes(path == changed ? "changed" : path)));
     }
     private GrantIssuer NewIssuer() => new(key.ExportSubjectPublicKeyInfo(), "owner", "issuer",
-        "observer", "child", a.Manifest, dir, b, () => time);
-    private SyntheticTests(string parent)
+        "observer", "child", a.Manifest, dir, b, () => time,approvedScope:a.Scope);
+    private SyntheticTests(string parent,string scope=GrantIssuer.Scope)
     {
         dir = Directory.CreateDirectory(Path.Combine(parent, Guid.NewGuid().ToString("N"))).FullName;
-        b.ManifestHash = Measure();
+        if(scope==GrantIssuer.NativeScope) {
+            nativeRelease=new Release("candidate","tree",Bootstrap.ApprovedGovernance,"govtree","registry","version",
+                1,"fixture",new(),new(),Scope:scope);
+            b.ManifestHash=Bootstrap.Hash(System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(nativeRelease));
+        } else b.ManifestHash=Measure();
         b.Peer = b.Observer;
-        a = new Approval(Guid.NewGuid(), "owner", GrantIssuer.Scope, b.ManifestHash, 100, 200);
+        a = new Approval(Guid.NewGuid(), "owner", scope, b.ManifestHash, 100, 200);
         issuer = NewIssuer();
         sig = Sign(a);
     }
@@ -178,7 +183,7 @@ public sealed class SyntheticTests : IDisposable
                 var completed = Outcome();
                 foreach (var failed in new[]{completed with {TimedOut=true},completed with {TreeEmpty=false},
                     completed with {CleanupSucceeded=false},completed with {ObserverExit=1},completed with {ControllerExit=1}})
-                    Deny(() => failed.Verify(),"supervision");
+                    Deny(() => failed.Verify(a.Scope),"supervision");
                 break;
             case 14:
                 byte[] altered = Ready();
@@ -211,7 +216,7 @@ public sealed class SyntheticTests : IDisposable
                 IoFault(() => issuer.Consume(interrupted));
                 Deny(() => issuer.Consume(interrupted), "no grant");
                 Deny(() => issuer.Complete(Outcome), "no redemption");
-                Deny(() => (Outcome() with {PublishedSha256=new string('0',64)}).Verify(),"report integrity");
+                Deny(() => (Outcome() with {PublishedSha256=new string('0',64)}).Verify(a.Scope),"report integrity");
                 using(var auditFailure=new SyntheticTests(dir)) {
                     auditFailure.issuer.Consume(auditFailure.Ready());
                     Deny(()=>auditFailure.issuer.Complete(()=>Outcome() with {ObserverExit=1}),"supervision");
@@ -219,8 +224,57 @@ public sealed class SyntheticTests : IDisposable
                     Deny(()=>auditFailure.issuer.Complete(Outcome),"no redemption");
                 }
                 break;
+            case 28:
+                NativeOnly();
+                break;
             default: throw new ArgumentOutOfRangeException();
         }
+    }
+    private void NativeOnly()
+    {
+        var other=a with {Scope=GrantIssuer.Scope};
+        Deny(()=>issuer.Issue(other,sig),"signature");
+        Deny(()=>issuer.Issue(other,Sign(other)),"approval");
+        issuer.Consume(Ready());
+        var binding=new ReportBinding(a.Id,a.Manifest,Guid.NewGuid(),b.Observer,b.Child,a.Scope);
+        var release=nativeRelease;
+        byte[] manifest=System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(release);
+        byte[] pub=key.ExportSubjectPublicKeyInfo(),signature=key.SignData(manifest,HashAlgorithmName.SHA256);
+        var policy=new RootPolicy(a.Owner,Convert.ToBase64String(pub),Bootstrap.Hash(pub),1,a.Manifest,"audit",
+            "issuer","observer","child","obs","ctl");
+        var signed=new SignedApproval(a,Convert.ToBase64String(sig));
+        var trusted=Bootstrap.VerifyRoot(policy,manifest,signature);
+        Bootstrap.VerifyApproval(policy,release,trusted,signed,time);
+        Deny(()=>Bootstrap.VerifyApproval(policy,release,trusted,new SignedApproval(other,Convert.ToBase64String(Sign(other))),time),"release scope");
+        byte[] Dispatch(Release r,ReportBinding bound,string role,int? exit,byte[] evidence) =>
+            ReviewedRoles.Dispatch(r,role,bound,exit,evidence,null,CancellationToken.None).GetAwaiter().GetResult();
+        foreach(string wrong in new[]{null,"",GrantIssuer.Scope,"unknown"})
+            Deny(()=>Dispatch(release with {Scope=wrong},binding,"controller",null,null),"release scope");
+        Deny(()=>Dispatch(release,binding with {Scope=GrantIssuer.Scope},"observer",0,null),"release scope");
+        try {
+            Bootstrap.VerifyScope(release with {Governance="obsolete"},a.Scope);
+            throw new Exception("obsolete governance accepted");
+        } catch(InvalidDataException) {}
+        byte[] fixture=Dispatch(release,binding,"controller",null,null);
+        Check(fixture.Length<=ReviewedRoles.EvidenceLimit(a.Scope));
+        Deny(()=>Dispatch(release,binding with {Instance=Guid.NewGuid()},"observer",0,fixture),"native observation");
+        Deny(()=>Dispatch(release,binding,"observer",1,fixture),"native observation");
+        Deny(()=>Dispatch(release,binding,"observer",0,"foreign"u8.ToArray()),"native observation");
+        byte[] report=Dispatch(release,binding,"observer",0,fixture);
+        var frame=new PublishedReport(binding,report,Bootstrap.Hash(report));
+        File.WriteAllBytes(Path.Combine(dir,"fixture.json"),fixture);
+        File.WriteAllBytes(Path.Combine(dir,"native-report.json"),report);
+        File.WriteAllBytes(Path.Combine(dir,"signed-approval.json"),System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(signed));
+        File.WriteAllBytes(Path.Combine(dir,"release.json"),manifest);
+        File.WriteAllBytes(Path.Combine(dir,"release.sig"),signature);
+        File.WriteAllBytes(Path.Combine(dir,"synthetic-public.spki"),pub);
+        var observed=WindowsGrantSession.AuthenticateReport(binding,b.Observer,frame,Bootstrap.Hash(fixture));
+        Deny(()=>observed.Verify(GrantIssuer.Scope),"observer evidence");
+        issuer.Complete(()=>observed);
+        Check(File.ReadAllText(Path.Combine(dir,a.Id.ToString("N")+".verified")).StartsWith(a.Scope+"\n"));
+        Deny(()=>issuer.Complete(()=>observed),"no redemption");
+        b.Peer=b.Observer;
+        IoFault(()=>NewIssuer().Issue(a,sig));
     }
     public void Dispose() => key.Dispose();
     // Independent worker processes receive only the public synthetic approval.
@@ -250,7 +304,7 @@ public sealed class SyntheticTests : IDisposable
     }
     public static void Run(int index, string output)
     {
-        using var test = new SyntheticTests(output);
+        using var test = new SyntheticTests(output,index==28?GrantIssuer.NativeScope:GrantIssuer.Scope);
         test.Cases(index);
     }
 }

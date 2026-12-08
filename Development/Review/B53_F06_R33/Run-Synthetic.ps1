@@ -15,7 +15,8 @@ $names=@('valid grant and audit','foreign signer','signed field modification','o
     'concurrent redemption','audit fault burns grant','protected root substitution and rotation',
     'verified Git objects and complete source set','two-role Job policy','storage descriptor rejection',
     'authenticated report and replay binding','signed audit tamper rejection','cross-process exclusive grant and restart','independent build statement and substituted images',
-    'reviewed observer input and archived evidence checks')
+    'reviewed observer input and archived evidence checks','signed native-only dispatch, observation and replay',
+    'compile changed roles and verify signed build and image bindings')
 function Test-ObserverEvidence {
     $tokens=$null;$errors=$null
     $ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot 'Observe.ps1'),[ref]$tokens,[ref]$errors)
@@ -186,17 +187,20 @@ try {
                     $codes=@($left.ExitCode,$right.ExitCode) | Sort-Object
                     if(($codes -join ',') -ne '0,17' -or $later.ExitCode -ne 17){throw "contender outcomes $codes, restart $($later.ExitCode)"}
                     Write-Output "Contenders $($left.ExitCode), $($right.ExitCode). Fresh process $($later.ExitCode)."
-                } elseif($i -eq 26) {
-                    foreach($build in @('build-a','build-b')){
+                } elseif($i -in @(26,29)) {
+                    $buildNames=if($i -eq 26){@('build-a','build-b')}else{@('build-a')}
+                    foreach($build in $buildNames){
                         $dest=Join-Path $evidence $build
                         & ([Environment]::ProcessPath) -NoProfile -NonInteractive -File (Join-Path $PSScriptRoot 'Build-Roles.ps1') -ExpectedHead $ExpectedHead -Output $dest
                         if($LASTEXITCODE){throw "build failed in $build"}
                         [B53.R33.ReviewCases]::VerifyBuiltRoles($dest,$ExpectedHead)
                     }
-                    if((Get-FileHash (Join-Path $evidence 'build-a/statement.json')).Hash -cne
-                        (Get-FileHash (Join-Path $evidence 'build-b/statement.json')).Hash){throw 'independent build outputs differ'}
-                } else {
+                    if($i -eq 26 -and ((Get-FileHash (Join-Path $evidence 'build-a/statement.json')).Hash -cne
+                        (Get-FileHash (Join-Path $evidence 'build-b/statement.json')).Hash)){throw 'independent build outputs differ'}
+                } elseif($i -eq 27) {
                     Test-ObserverEvidence
+                } else {
+                    [B53.R33.SyntheticTests]::Run($i,$evidence)
                 }
             }
             catch {$detail=$_.Exception.GetBaseException().Message}
