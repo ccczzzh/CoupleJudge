@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.93  
+**Version:** 3.94  
 **Created / updated:** 2026-12-08 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1356,3 +1356,11 @@
 - Actual source trace: R3.3 Observe.ps1 calls pinned R3.2 Observer sections invoking Controller with -AuthorizeSyntheticMigration; observer requires HTTP negatives and SQLite migration evidence. Both original archived scripts found at `736bf0e596d92483593cd79ee99f501eb634c319`. No execution/restoration. Prevent unauthorized side effects by checking full success-path call graph and signed scope before provisioning. Retain exact governance and source verification; separate signed native-only report from full business evidence, never skip or fabricate existing acceptance. Prior 12/12 synthetic result retained; new correction/retest NOT_EXECUTED (Linux, no pwsh/.NET/C# compiler; local worktree/claim unverified). No root cause or runtime acceptance beyond source facts inferred.
 
 - Version history: 3.93 (2026-12-08): appended existing CJ-LL-070/073 diagnosis and prevention, prior entries preserved; CJ-LL-051 OPEN. Registry v1.97 unchanged (no new independently verified local pin). Documentation candidate pending independent review/Owner merge/readback; no new task, operational authorization or technical gate promotion.
+
+### CJ-LL-070/073 follow-up — Registry object fixture and Windows policy console (2026-12-08)
+
+The governed Registry blob `9fa32057ea9a58061d442bf63bd12341dfd06772` has 727 named properties in `records`. The old validator called `GetArrayLength()` and the array-shaped fixture let that mismatch pass synthetic testing. The correction checks Object, counts properties and rejects array/null, count, version and binding mismatches. Case 20/29 passed in the original synthetic run at `3402b8bdf365e2fcfb18b7312d307a09b1279229`, exit 0. Preserve production-shaped positive fixtures and wrong-type negative cases. Fixed-HEAD independent verdict pending. [PR75 evidence and independent review request](https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7532333858).
+
+On the current host the Windows edition ID is `Core` and System32/secpol.msc is absent. The Owner reported the prior policy export. Use scoped, read-only exported evidence to establish current assignments, then verify actual token scope and safe revocation at the native gate. The missing console alone establishes neither isolation nor effective privilege. No local policy was changed.
+
+- Version history 3.94 (2026-12-08). Added actual Registry diagnosis, fixture correction, scoped evidence and host console observation. Technical governance pin stays at LL 3.92.
