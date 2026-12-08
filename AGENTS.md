@@ -1,9 +1,12 @@
 # AI Development Rules — BTWN / CoupleJudge
 
-**Canonical rule entry:** this file (repository-root AGENTS.md).  
+**Central navigation entry:** [PROJECT_CONTROL_CENTER.md](PROJECT_CONTROL_CENTER.md) — read this first for project-wide routing and canonical links.  
+**Canonical execution rule entry:** this file (repository-root AGENTS.md); read it immediately after the Control Center.  
 **Rule:** Every AI assistant, coding agent, human developer, script runner and reviewer working in this repository must follow these instructions.
 
 ## 1. Mandatory preflight — read before doing work
+
+Before any task, first read the repository-root [PROJECT_CONTROL_CENTER.md](PROJECT_CONTROL_CENTER.md), then read this AGENTS.md in full. Use the Control Center to route to the relevant canonical sources; it does not replace the mandatory requirements below.
 
 Do not start implementation, tests, retries, database work, Docker operations, refactoring or release preparation until you have:
 
@@ -100,7 +103,7 @@ Do not say complete, safe, tested, backed up or released beyond the evidence act
 
 ## 9. Project navigation
 
-Start at [docs/INDEX.md](docs/INDEX.md). Key canonical sources:
+Start at the repository-root [PROJECT_CONTROL_CENTER.md](PROJECT_CONTROL_CENTER.md), then use [docs/INDEX.md](docs/INDEX.md) for the full document catalogue. Key canonical sources:
 
 - [Main TODO](TODOLIST.md)
 - [Latest Daily Handover directory](docs/) — select the newest committed dated handover.
