@@ -6,6 +6,8 @@
 <p align="center"><strong>让理解比输赢更重要</strong><br/>帮助伴侣独立表达、共同商量，并记录真正获得双方认可的日常决定。</p>
 <p align="center"><a href="./README.md">简体中文</a> · <a href="./README.en.md">English</a></p>
 
+> **中央项目入口：** [PROJECT_CONTROL_CENTER.md — Project Control Center](./PROJECT_CONTROL_CENTER.md)（所有 AI、开发、测试和审查工作从这里开始；按任务类型跳转到权威规则、流程和证据文件）。
+
 > **开发状态：2026-11-28（Europe/London）｜开发中，未发布。**  
 > **当前任务：`RECOVERY-R1.2-D6.1-A-R2` — 已准备，尚无实际备份通过证据。**  
 > **发布门禁：`V1_NO_GO | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN`。**  
@@ -209,7 +211,7 @@ These entry points require the AI to read the current [main TODO](./TODOLIST.md)
 
 **Important limitation:** repository instruction files improve automatic discovery but cannot force every third-party AI product or custom agent to load them. If an AI tool does not automatically read repository instructions, explicitly ask it to read the root AGENTS.md and all mandatory linked documents before it inspects, edits, runs or deploys anything.
 
-For work across AI accounts, devices and separate conversations/workspaces, follow the [Multi-Account AI Collaboration Policy](./docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) for the Owner-selected central team roles and single-writer coordination. GitHub is the canonical shared project workspace, not chat memory. The [Secure Development & Privacy Engineering Priority Policy](./docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md) and [security/privacy task breakdown](./docs/security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md) govern applicable approved security work; use the main TODO for current status.
+For work across AI accounts, devices and separate conversations/workspaces, follow the [Multi-Account AI Collaboration Policy](./docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) for the Owner-selected central team roles and single-writer coordination. GitHub is the canonical shared project workspace, not chat memory. The [Secure Development & Privacy Engineering Priority Policy](./docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md) and [security/privacy task breakdown](./docs/security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md) govern applicable approved security work; use the main TODO for current status. The [BTWN V1.0 P0/P1/P2 Priority Classification Register](./docs/security-privacy/BTWN_V1_0_PRIORITY_CLASSIFICATION_REGISTER.md) provides the consolidated Chinese task classification.
 
 
 **Current development entry:** [main TODO](./TODOLIST.md) and [newest dated EOD handover and continuation notes](./docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md). Windows path/claim checks reported complete; existing review/error-sync gates pending. No release or shutdown authorization. Choose the newest committed handover on future days; historical snapshots remain evidence.

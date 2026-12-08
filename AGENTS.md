@@ -1,9 +1,12 @@
 # AI Development Rules — BTWN / CoupleJudge
 
-**Canonical rule entry:** this file (repository-root AGENTS.md).  
+**Central navigation entry:** [PROJECT_CONTROL_CENTER.md](PROJECT_CONTROL_CENTER.md) — read this first for project-wide routing and canonical links.  
+**Canonical execution rule entry:** this file (repository-root AGENTS.md); read it immediately after the Control Center.  
 **Rule:** Every AI assistant, coding agent, human developer, script runner and reviewer working in this repository must follow these instructions.
 
 ## 1. Mandatory preflight — read before doing work
+
+Before any task, first read the repository-root [PROJECT_CONTROL_CENTER.md](PROJECT_CONTROL_CENTER.md), then read this AGENTS.md in full. Use the Control Center to route to the relevant canonical sources; it does not replace the mandatory requirements below.
 
 Do not start implementation, tests, retries, database work, Docker operations, refactoring or release preparation until you have:
 
@@ -75,6 +78,11 @@ If any required source is unavailable, stale, contradictory or cannot be verifie
 
 - Before editing, inspect the current main branch version and related documents. Do not overwrite newer owner changes with stale local or chat copies.
 - Every material decision or change must be reflected in the appropriate canonical document(s), including TODO, Daily Handover, Lessons Learned, Baseline Registry, scope/release files and standards as applicable.
+- **Continuous documentation synchronization is mandatory during reading as well as execution.** Whenever you discover a material status change, completed/blocked task, new lesson/error/root cause/prevention, changed baseline, missing or stale rule, or documentation/link change, update the appropriate canonical file within the current authorized scope; do not leave it only in chat or defer it without reason.
+- Route updates to the correct source: task status and evidence to `TODOLIST.md`; reusable lessons and error/root-cause/prevention records to `docs/LESSONS_LEARNED.md`; exact technical/environment identities to `docs/BASELINE_REGISTRY.json`; rules to the relevant standards/policies; scope and priority changes to the approved scope/priority documents; new or moved documents to `docs/INDEX.md` and relevant parent links.
+- Mark a task complete only when its defined acceptance criteria are met and the required evidence is recorded. Do not infer completion from code being present, a commit existing, or a partial test passing.
+- If the task is explicitly read-only, documentation writes are not authorized, evidence is insufficient, or an Owner decision is required, do not write or change status. Report the exact target file, proposed update, evidence gap/approval needed, and why it remains pending. This rule does not override scope, priority, approval, or least-privilege controls.
+- After each authorized update, read the remote file back and verify content, links, and resulting commit; check cross-document consistency before closeout.
 - New documents MUST be linked from docs/INDEX.md and from relevant parent/entry documents (normally root README.md and this AGENTS.md). Related documents should link back where useful. Never create an orphan document.
 - For work involving multiple accounts, devices, conversations/workspaces or concurrent AI contributors, follow the [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md); use one writer per task/file and the current canonical coordination record. GitHub is the shared source of truth, not chat memory.
 - Keep links relative and verify that every new or changed link resolves to the intended repository path.
@@ -100,7 +108,7 @@ Do not say complete, safe, tested, backed up or released beyond the evidence act
 
 ## 9. Project navigation
 
-Start at [docs/INDEX.md](docs/INDEX.md). Key canonical sources:
+Start at the repository-root [PROJECT_CONTROL_CENTER.md](PROJECT_CONTROL_CENTER.md), then use [docs/INDEX.md](docs/INDEX.md) for the full document catalogue. Key canonical sources:
 
 - [Main TODO](TODOLIST.md)
 - [Latest Daily Handover directory](docs/) — select the newest committed dated handover.
