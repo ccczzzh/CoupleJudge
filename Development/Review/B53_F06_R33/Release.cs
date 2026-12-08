@@ -203,7 +203,8 @@ internal sealed class GitSnapshot
                 Bootstrap.Equal(blob,r.RegistryBlob);
                 using var json=JsonDocument.Parse(bytes);
                 Bootstrap.Equal(json.RootElement.GetProperty("version").GetString(),r.RegistryVersion);
-                if(json.RootElement.GetProperty("records").GetArrayLength()!=r.RegistryCount) throw new InvalidDataException("registry count");
+                var records=json.RootElement.GetProperty("records");
+                if(records.ValueKind!=JsonValueKind.Object || records.EnumerateObject().Count()!=r.RegistryCount) throw new InvalidDataException("registry count");
             }
         }
     }
