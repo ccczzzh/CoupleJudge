@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.96",
-  "updated": "2026-12-06",
+  "version": "1.97",
+  "updated": "2026-12-08",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -32,17 +32,17 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 169,
+      "FILE_SHA256": 171,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 136,
-      "SCRIPT_SHA256": 171,
-      "MANIFEST_SHA256": 87,
+      "REPORT_SHA256": 137,
+      "SCRIPT_SHA256": 172,
+      "MANIFEST_SHA256": 88,
       "TOOL_SHA256": 8,
-      "ARCHIVE_SHA256": 54,
+      "ARCHIVE_SHA256": 55,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 20,
+      "GIT_COMMIT": 22,
       "GIT_TREE": 2,
       "GIT_BLOB": 28,
       "VOLUME_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 628,
-    "total_records": 719,
+    "file_sha256_count": 634,
+    "total_records": 727,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -106,9 +106,10 @@
       "2026-12-05 B5.3 integration resume R2 scoped actual owner report and rejected R3 original source: three new historical references, exact uploaded bytes rehashed, no new operational pins or independent Windows execution. Static findings F01–F06 OPEN; R3.1 not generated. Legacy scanned-document aggregate retained.",
       "2026-12-05 B5.3 R3.1 failed static review and exact recovered Migration 0010 review copy: seven new evidence references (five SHA256, one blob, one commit), prior 700 records unchanged, six historical and one observed unapproved; no new operational pins or Windows validation. Legacy scanned-document aggregate retained.",
       "2026-12-05 B5.3 R3.2 failed independent review, six historical references from exact prior uploaded artifacts and current fixed checkpoint blob/size readback, all 707 prior records unchanged, no operational pin or status promotions; no native or migration execution. Legacy scanned-document aggregate retained.",
-      "2026-12-06 PR75: six historical references only; rejected initial HEAD, current incremental HOLD HEAD, two developer-reported hashes without independently verified original bytes, two prior-coordinator verified evidence hashes. Preserve all 713 prior records and legacy scope aggregate. No operational pin, deployment acceptance or P0 status promotion."
+      "2026-12-06 PR75: six historical references only; rejected initial HEAD, current incremental HOLD HEAD, two developer-reported hashes without independently verified original bytes, two prior-coordinator verified evidence hashes. Preserve all 713 prior records and legacy scope aggregate. No operational pin, deployment acceptance or P0 status promotion.",
+      "2026-12-08 PR75 Bootstrap independent scoped review: eight historical references, two commits and six evidence hashes. Original 43,675-byte ZIP independently rehashed; 14/14 build inputs, 12/12 targeted cases and synthetic signature verified; real host/ACL/credentials/native behavior and SDK/runtime binary bytes not verified. All 719 prior record objects and legacy scanned-document aggregate retained. No operational pin or release gate promotion; eligibility to request separate native authorization only."
     ],
-    "distinct_64_hex_values_records_only": 594
+    "distinct_64_hex_values_records_only": 600
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -9174,6 +9175,143 @@
       "date": "2026-12-06",
       "size": 5867,
       "checkpoint_commit": "7f40f398ea216bc3dd3e8f3b181e1f9a3099bf32"
+    },
+    "CJ_B53_R33_PRE_BOOTSTRAP_HOLD_HEAD": {
+      "type": "GIT_COMMIT",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_GITHUB_HEAD_AND_INDEPENDENT_HOLD",
+      "object": "PR75 prior launcher trust HOLD HEAD",
+      "value": "57400f0611ed6bf69059274602c61787cc791a41",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-08 F06-2 pre-execution trust closure (scoped)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7497529019",
+      "reviewed_main_commit": "a8f0f37d71b4f3b1c9bf284b20f2f9c1ffbccdcc",
+      "date": "2026-12-08",
+      "checkpoint_commit": "57400f0611ed6bf69059274602c61787cc791a41"
+    },
+    "CJ_B53_R33_BOOTSTRAP_REVIEWED_HEAD": {
+      "type": "GIT_COMMIT",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "EXACT_GITHUB_HEAD_INDEPENDENT_SCOPED_REVIEW",
+      "object": "PR75 Bootstrap reviewed source candidate",
+      "value": "9943a79c5e7f6e3d5eff962f7c5f081ff751d872",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-08 F06-2 pre-execution trust closure (scoped)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6245287621",
+      "reviewed_main_commit": "a8f0f37d71b4f3b1c9bf284b20f2f9c1ffbccdcc",
+      "date": "2026-12-08",
+      "checkpoint_commit": "9943a79c5e7f6e3d5eff962f7c5f081ff751d872"
+    },
+    "CJ_B53_R33_BOOTSTRAP_EVIDENCE_ZIP": {
+      "type": "ARCHIVE_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "INDEPENDENT_REHASH_MATCH_SCOPED_SYNTHETIC",
+      "object": "PR75 original 43675-byte Bootstrap evidence ZIP",
+      "value": "eeb11543c2c9a37e40a5a0937b6d229206e0e5289d5904ccd935c00928bd0782",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-08 F06-2 pre-execution trust closure (scoped)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6245287621",
+      "reviewed_main_commit": "a8f0f37d71b4f3b1c9bf284b20f2f9c1ffbccdcc",
+      "date": "2026-12-08",
+      "size": 43675,
+      "checkpoint_commit": "9943a79c5e7f6e3d5eff962f7c5f081ff751d872"
+    },
+    "CJ_B53_R33_BOOTSTRAP_INCREMENT_PATCH": {
+      "type": "FILE_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "INDEPENDENT_REHASH_MATCH_SCOPED_SYNTHETIC",
+      "object": "PR75 Bootstrap increment.patch",
+      "value": "1684ce8ae4c63af5ac415d890b02be61a3da8a4c4ac41fcfcaa54b7e43b0a076",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-08 F06-2 pre-execution trust closure (scoped)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6245287621",
+      "reviewed_main_commit": "a8f0f37d71b4f3b1c9bf284b20f2f9c1ffbccdcc",
+      "date": "2026-12-08",
+      "checkpoint_commit": "9943a79c5e7f6e3d5eff962f7c5f081ff751d872"
+    },
+    "CJ_B53_R33_BOOTSTRAP_RESULTS": {
+      "type": "REPORT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "INDEPENDENT_REHASH_MATCH_SCOPED_SYNTHETIC",
+      "object": "PR75 Bootstrap tests/results.json",
+      "value": "9fab9d7506279581c1d7797fdeb560352f9f7bfeab0f27e0167d12d5ac124523",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-08 F06-2 pre-execution trust closure (scoped)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6245287621",
+      "reviewed_main_commit": "a8f0f37d71b4f3b1c9bf284b20f2f9c1ffbccdcc",
+      "date": "2026-12-08",
+      "checkpoint_commit": "9943a79c5e7f6e3d5eff962f7c5f081ff751d872"
+    },
+    "CJ_B53_R33_BOOTSTRAP_GENERATED_LAUNCHER": {
+      "type": "SCRIPT_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "INDEPENDENT_REHASH_MATCH_SCOPED_SYNTHETIC",
+      "object": "PR75 generated Start-VerifiedIssuer.ps1 test build",
+      "value": "024d8495664cbd425f4f66d3681cc9cd51cd3a4a23d34fede5a50fd1d4a8ff43",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-08 F06-2 pre-execution trust closure (scoped)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6245287621",
+      "reviewed_main_commit": "a8f0f37d71b4f3b1c9bf284b20f2f9c1ffbccdcc",
+      "date": "2026-12-08",
+      "checkpoint_commit": "9943a79c5e7f6e3d5eff962f7c5f081ff751d872"
+    },
+    "CJ_B53_R33_BOOTSTRAP_SYNTHETIC_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "INDEPENDENT_REHASH_MATCH_SCOPED_SYNTHETIC",
+      "object": "PR75 synthetic manifest",
+      "value": "6ee1a45325bc0fddda9645b32ea14ceae0ccdc2eb2510957b80488db4a2b7390",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-08 F06-2 pre-execution trust closure (scoped)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6245287621",
+      "reviewed_main_commit": "a8f0f37d71b4f3b1c9bf284b20f2f9c1ffbccdcc",
+      "date": "2026-12-08",
+      "checkpoint_commit": "9943a79c5e7f6e3d5eff962f7c5f081ff751d872"
+    },
+    "CJ_B53_R33_BOOTSTRAP_TOOLCHAIN_DESCRIPTOR": {
+      "type": "FILE_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "INDEPENDENT_REHASH_MATCH_DESCRIPTOR_ONLY",
+      "object": "PR75 toolchain descriptor (not actual SDK/runtime binaries)",
+      "value": "1fef8f8ce49b9721b4a6dc02e6b858b5009fe031448a56349c96c8bbacc31737",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-070 / CJ-LL-073 — 2026-12-08 F06-2 pre-execution trust closure (scoped)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6245287621",
+      "reviewed_main_commit": "a8f0f37d71b4f3b1c9bf284b20f2f9c1ffbccdcc",
+      "date": "2026-12-08",
+      "checkpoint_commit": "9943a79c5e7f6e3d5eff962f7c5f081ff751d872"
     }
   },
   "network_baseline": {
