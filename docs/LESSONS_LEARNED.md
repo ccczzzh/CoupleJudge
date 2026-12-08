@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.94  
+**Version:** 3.95  
 **Created / updated:** 2026-12-08 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1364,3 +1364,5 @@ The governed Registry blob `9fa32057ea9a58061d442bf63bd12341dfd06772` has 727 na
 On the current host the Windows edition ID is `Core` and System32/secpol.msc is absent. The Owner reported the prior policy export. Use scoped, read-only exported evidence to establish current assignments, then verify actual token scope and safe revocation at the native gate. The missing console alone establishes neither isolation nor effective privilege. No local policy was changed.
 
 - Version history 3.94 (2026-12-08). Added actual Registry diagnosis, fixture correction, scoped evidence and host console observation. Technical governance pin stays at LL 3.92.
+
+- Version history 3.95 (2026-12-08), CJ-LL-070/073 follow-up. The [independent review](https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6250368163) verified the Registry correction and supplied original synthetic evidence at the fixed HEAD; EVIDENCE_LIMIT CLOSED. Local native preflight found that ordinary authenticated identities have a Modify allow ACE on the live project and evidence directories, with no applicable deny ACE there. Check the boundary protecting existing assets as well as the installation ancestors before granting role rights. No account or permission was changed. See the current [TODO](../TODOLIST.md) for the read-only observation and native gate.
