@@ -7,6 +7,7 @@
 ## 1. 项目入口
 
 | 文档 | 用途 |
+| [PROJECT_CONTROL_CENTER.md — 中央项目控制中心](../PROJECT_CONTROL_CENTER.md) | 所有 AI/开发/测试/审查任务的唯一导航入口：权威文件职责、任务路由、预检、防重复、授权和结束同步流程 |
 |---|---|
 | [项目 README](../README.md) | 产品介绍、技术概览、当前状态和主要入口 |
 | [AGENTS.md — AI 开发总规则](../AGENTS.md) | 所有 AI 编程工具必须读取的统一规则入口 |
