@@ -2,8 +2,8 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.91  
-**Created / updated:** 2026-12-06 (Europe/London)  
+**Version:** 3.92  
+**Created / updated:** 2026-12-08 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
 
@@ -1337,3 +1337,15 @@
 - Correction: scoped braces for the affected case; do not claim broader compilation or Windows deployment acceptance. [Incremental developer evidence](https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7455483529) and [coordinator verification](https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7455766556) record Add-Type compiling 11 C# sources, 25/25 synthetic cases and process exit0, with prior failure preserved. The scoped later evidence resolves this compile blocker for that candidate only; original raw failure verification remains limited. Prevent recurrence with actual compiler execution and exact source/exit binding, not static parse alone. No new test or runtime authority.
 
 - Version history: 3.91 (2026-12-06): PR75 initial FAIL and incremental HOLD, existing evidence verification, CJ-LL-070/073 follow-up, CJ-LL-074 compile failure scoped resolution and unchanged CJ-LL-051 OPEN. No technical gate promoted or historical record removed. Registry candidate v1.96; documentation review/Owner merge/readback pending for this update.
+
+#### CJ-LL-070 / CJ-LL-073 — 2026-12-08 F06-2 pre-execution trust closure (scoped)
+
+- [Previous independent HOLD](https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7497529019) at `57400f0611ed6bf69059274602c61787cc791a41`: generated launcher recorded a hash but executed candidate Add-Type before external verification. A self-check after execution cannot establish initial trust. Keep previous failure and prior source/evidence limits.
+- Correction at fixed HEAD `9943a79c5e7f6e3d5eff962f7c5f081ff751d872`: independent externally pinned command/verifier checks Builder signature, approved bindings, launcher bytes before execution; returns the verified snapshot rather than reopening the replaceable path. [Source review](https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6245167546) A01 PASS, A02/A03 PASS_WITH_LIMITS, A04 PASS; original evidence-only HOLD retained as history. [Supplemental independent review](https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6245287621) A05/A06 PASS, A07 PASS_WITH_LIMITS: exact original ZIP, synthetic signature, 14/14 build inputs and 12/12 targeted cases verified, nine expected rejects without execution marker, post-verification replacement retains approved marker. Prevent recurrence by verifying externally anchored exact bytes before execution and testing rejection without candidate execution. Real protected Windows deployment, credentials, native process boundary and toolchain binary identities remain unverified; do not treat fixture success as native acceptance. CJ-LL-051 remains OPEN; no change to prior unrelated records.
+
+### CJ-LL-075 — R3.3 Bootstrap initial synthetic fixture failure (RESOLVED_SCOPED; exact failing call unestablished)
+
+- Date 2026-12-08 reconciliation; [independent raw evidence review](https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6245287621) records initial test exit1 with stderr `You cannot call a method on a null-valued expression.` in the initial synthetic fixture attempt. Developer reported P-256 fixture initialization correction; raw error lacks stack trace, so exact call/root cause is not independently established. Preserve original failed run rather than replacing it with the final success.
+- Final fixed-HEAD build exit0 and test exit0, empty overall stderr; 12/12 synthetic cases PASS and independently verified P-256 signature. Original ZIP SHA256 `eeb11543c2c9a37e40a5a0937b6d229206e0e5289d5904ccd935c00928bd0782` includes the prior failure. Prevent recurrence by checking synthetic fixture initialization before relying on downstream test execution, and retaining original failure diagnostics and exit status with exact source identity. This is scoped retest evidence, not native validation; no new test/operational authority.
+
+- Version history: 3.92 (2026-12-08): existing CJ-LL-070/073 scoped follow-up, CJ-LL-075 initial fixture failure and verified later scoped result; prior records retained, CJ-LL-051 remains OPEN. Registry candidate v1.97; no operational pins, scope, priorities or release gate change. Document review/Owner merge/readback pending for this update.
