@@ -1,5 +1,7 @@
 # 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
 
+> **优先级分类导航：** [BTWN V1.0 P0/P1/P2 优先级分类登记表](docs/security-privacy/BTWN_V1_0_PRIORITY_CLASSIFICATION_REGISTER.md)。该登记表只定义/汇总任务优先级，不维护当前实施状态；本文件仍是唯一主 TODO。P0 优先；P1 必须取得 Owner 对具体项目的明确批准；P2 不开发。具体规则见 [CJ-SEC-DEV-001](docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md) 和 [CJ-SEC-DEV-002](docs/security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md)。
+
 ## 2026-12-06 — Current P0 status: PR75 incremental source review HOLD; asset synchronization recorded
 
 - Canonical input main `1008ebebf4ab23909c1a8a274b18925fbd526b87`. PR74 merged at `52dbf83421ed1de4021e38ce3dceb5d05bcada81` after [independent fixed-HEAD review PASS](https://github.com/ccczzzh/CoupleJudge/pull/74#issuecomment-7454882862) and Owner-authorized merge recorded in the commit. PR71 review and the CJ-LL-051 recurrence registration are already present on main (LL v3.90); no repeated documentation review or error-sync prerequisite for these records. CJ-LL-051 remains OPEN, its prevention-control retest NOT_EXECUTED; do not infer closure. Prior Windows writer claim and scoped conflict check retained; reconcile only the affected source/governance binding before further work.
