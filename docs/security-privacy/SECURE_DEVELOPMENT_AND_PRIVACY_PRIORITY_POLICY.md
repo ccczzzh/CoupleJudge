@@ -29,6 +29,7 @@ This policy is a security/privacy engineering companion, not a replacement for p
 - [Step 09 API & Security Status](../technical/STEP09_API_SECURITY.md) records the current API/authentication implementation status.
 - [Approved pause/unlink data-access policy](../ss/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md) defines the approved historical-data access rules; its code status and open gaps must be checked separately.
 - [Security & Privacy Engineering Task Breakdown](SECURITY_PRIVACY_TASK_BREAKDOWN.md) — task-level P0/P1/P2 classification and acceptance criteria.
+- [BTWN V1.0 Priority Classification Register](BTWN_V1_0_PRIORITY_CLASSIFICATION_REGISTER.md) — consolidated Chinese P0/P1/P2 register derived from the weekly progress review; navigation/classification only, with current status still governed by Main TODO.
 - [CJ-STD-001 Development File Storage Standard](../standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) governs development evidence, repository workflow and change controls.
 - [Lessons Learned](../LESSONS_LEARNED.md) and the [Baseline Registry](../BASELINE_REGISTRY.json) remain mandatory pre-development references.
 
