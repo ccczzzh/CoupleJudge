@@ -47,6 +47,8 @@ jobs:
           $process = $null
           $probe = $null
           $exitCode = $null
+          $measurementError = $null
+          $cleanup = [ordered]@{process='NO_PROCESS_HANDLE'; account='NOT_CONFIRMED'; profile='NOT_CONFIRMED'}
           try {
               $account = New-LocalUser -Name $name -Password $password -Description 'Disposable F06 token measurement only'
               $sid = $account.SID.Value
@@ -89,55 +91,96 @@ jobs:
               $start.Environment.Clear()
               $start.Environment['SystemRoot'] = 'C:\Windows'
               $start.Environment['WINDIR'] = 'C:\Windows'
+              $start.RedirectStandardInput = $true
+              $start.StandardInputEncoding = [Text.UTF8Encoding]::new($false)
               $start.RedirectStandardOutput = $true
               $start.RedirectStandardError = $true
-              foreach ($arg in '-NoProfile','-NonInteractive','-EncodedCommand',([Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($child)))) {
+              # CreateProcessWithLogonW limits the command line to 1024 characters.
+              # Send only the fixed reviewed child via its private stdin pipe, not argv.
+              $bootstrap = '$ErrorActionPreference = ''Stop''; & ([ScriptBlock]::Create([Text.Encoding]::Unicode.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd()))))'
+              $payload = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($child))
+              if ($payload.Length -eq 0 -or $payload.Length -gt 8192) { throw 'Issuer script input exceeds bound' }
+              foreach ($arg in '-NoProfile','-NonInteractive','-EncodedCommand',([Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($bootstrap)))) {
                   $start.ArgumentList.Add($arg)
               }
+              $commandLine = '"' + $pwsh + '" ' + ($start.ArgumentList -join ' ')
+              if ($commandLine.Length -ge 1024) { throw 'Issuer command line exceeds credential launch bound' }
+              Write-Host ('ISSUER_LAUNCH_LENGTH ' + $commandLine.Length)
               $process = [Diagnostics.Process]::Start($start)
               if ($null -eq $process) { throw 'Issuer process not started' }
-              $stdout = $process.StandardOutput.ReadToEndAsync()
-              $stderr = $process.StandardError.ReadToEndAsync()
+              $outBuffer = [char[]]::new(8193)
+              $errBuffer = [char[]]::new(8193)
+              $stdout = $process.StandardOutput.ReadBlockAsync($outBuffer,0,$outBuffer.Length)
+              $stderr = $process.StandardError.ReadBlockAsync($errBuffer,0,$errBuffer.Length)
+              $write = $process.StandardInput.WriteAsync($payload)
+              if (!$write.Wait(5000)) { throw 'Issuer input write timeout' }
+              $flush = $process.StandardInput.FlushAsync()
+              if (!$flush.Wait(5000)) { throw 'Issuer input flush timeout' }
+              $process.StandardInput.Close()
               if (!$process.WaitForExit(30000)) { throw 'Issuer measurement timeout' }
               if (![Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]@($stdout,$stderr),5000)) {
                   throw 'Issuer output timeout'
               }
+              if ($stdout.Result -gt 8192 -or $stderr.Result -gt 8192) { throw 'Issuer output exceeds bound' }
               $exitCode = $process.ExitCode
-              if ($exitCode -ne 0 -or ![string]::IsNullOrWhiteSpace($stderr.Result)) { throw 'Issuer measurement child failed' }
-              $probe = $stdout.Result | ConvertFrom-Json -AsHashtable
+              $errorText = [string]::new($errBuffer,0,$stderr.Result)
+              if ($exitCode -ne 0 -or ![string]::IsNullOrWhiteSpace($errorText)) { throw 'Issuer measurement child failed' }
+              $probe = [string]::new($outBuffer,0,$stdout.Result) | ConvertFrom-Json -AsHashtable
               if ($probe.sid -cne $sid -or $probe.administrator -ne $false) { throw 'Issuer token identity mismatch' }
               foreach ($right in 'SeAssignPrimaryTokenPrivilege','SeIncreaseQuotaPrivilege') {
                   if ($probe.privileges[$right].present -isnot [bool]) { throw 'Invalid privilege evidence' }
               }
+          } catch {
+              $measurementError = $_
           } finally {
               try {
                   if ($null -ne $process) {
+                      $cleanup.process = 'FAILED'
                       try {
                           if (!$process.HasExited) {
                               $process.Kill($true)
                               if (!$process.WaitForExit(10000)) { throw 'Issuer cleanup timeout' }
                           }
-                      } finally { $process.Dispose() }
+                          $cleanup.process = 'EXIT_VERIFIED'
+                      } catch {
+                          $cleanup.process = 'FAILED'
+                      } finally {
+                          try { $process.Dispose() } catch { $cleanup.process = 'FAILED' }
+                      }
                   }
               } finally {
                   try {
                       if ($null -ne $account) {
-                          # Delete only the newly created SID and its exact temporary profile, if any.
-                          $profiles = @(Get-CimInstance -ClassName Win32_UserProfile -Filter "SID='$($account.SID.Value)'")
-                          foreach ($profile in $profiles) {
-                              if ($profile.Loaded -or $profile.Special) { throw 'Temporary issuer profile cannot be safely removed' }
-                              Remove-CimInstance -InputObject $profile
-                          }
-                          Remove-LocalUser -SID $account.SID
-                          if (@(Get-LocalUser | Where-Object { $_.SID.Value -ceq $account.SID.Value }).Count -ne 0) {
-                              throw 'Temporary issuer cleanup not verified'
-                          }
-                          if (@(Get-CimInstance -ClassName Win32_UserProfile -Filter "SID='$($account.SID.Value)'").Count -ne 0) {
-                              throw 'Temporary issuer profile cleanup not verified'
-                          }
+                          # Attempt each cleanup independently; never delete by an unbound account name.
+                          try {
+                              $profiles = @(Get-CimInstance -ClassName Win32_UserProfile -Filter "SID='$($account.SID.Value)'")
+                              foreach ($profile in $profiles) {
+                                  if ($profile.Loaded -or $profile.Special) { throw 'Temporary issuer profile cannot be safely removed' }
+                                  Remove-CimInstance -InputObject $profile
+                              }
+                              if (@(Get-CimInstance -ClassName Win32_UserProfile -Filter "SID='$($account.SID.Value)'").Count -ne 0) {
+                                  throw 'Temporary issuer profile cleanup not verified'
+                              }
+                              $cleanup.profile = 'ABSENCE_VERIFIED'
+                          } catch { $cleanup.profile = 'FAILED' }
+                          try {
+                              Remove-LocalUser -SID $account.SID
+                              if (@(Get-LocalUser | Where-Object { $_.SID.Value -ceq $account.SID.Value }).Count -ne 0) {
+                                  throw 'Temporary issuer account cleanup not verified'
+                              }
+                              $cleanup.account = 'ABSENCE_VERIFIED'
+                          } catch { $cleanup.account = 'FAILED' }
                       }
-                  } finally { $password.Dispose() }
+                  } finally {
+                      # Emit cleanup evidence even when measurement failed, without secrets or raw identity.
+                      Write-Host ('ISSUER_CLEANUP ' + ($cleanup | ConvertTo-Json -Compress))
+                      $password.Dispose()
+                  }
               }
+          }
+          if ($null -ne $measurementError) { throw $measurementError }
+          if ($cleanup.process -ne 'EXIT_VERIFIED' -or $cleanup.account -ne 'ABSENCE_VERIFIED' -or $cleanup.profile -ne 'ABSENCE_VERIFIED') {
+              throw 'Issuer cleanup not fully verified'
           }
           $present = $probe.privileges.SeAssignPrimaryTokenPrivilege.present -and $probe.privileges.SeIncreaseQuotaPrivilege.present
           [ordered]@{

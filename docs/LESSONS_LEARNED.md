@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.96  
+**Version:** 3.97  
 **Created / updated:** 2026-12-09 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1372,3 +1372,9 @@ On the current host the Windows edition ID is `Core` and System32/secpol.msc is 
 [PR80 independent review](https://github.com/ccczzzh/CoupleJudge/pull/80#pullrequestreview-6267678125) at `8bf89648ea65b5d4768b412426b7f4aeb1390528` identifies a missing dedicated issuer execution path; hosted job probe is not evidence of that issuer. Owner-reported interactive paste of launcher draft failed at parameter parsing, then local-host guard refused execution; saved draft parsed successfully but is not a reviewed runtime candidate. Later local personal-account token output lacked both rights, but is wrong-target evidence, not proof of hosted issuer rights. Preserve scope and failure, do not copy raw account identities or repeat local probing. Prevention candidate: manual hosted-only temporary issuer measurement with actual child identity, bounded execution, cleanup and no automatic rights assignment; save full source before execution, distinguish token measurement from native acceptance. Independent review and actual hosted retest NOT_EXECUTED; no source acceptance or existing gate closure inferred.
 
 - Version history 3.96 (2026-12-09): appended scoped issuer-context finding and owner-reported script delivery failure; candidate record only, main remains unchanged until approved integration. Technical governance pin unchanged.
+
+### CJ-LL-070/073 follow-up — hosted issuer R1 credential launch limit (2026-12-09)
+
+[Actual failed job](https://github.com/ccczzzh/CoupleJudge/actions/runs/48403276913/job/148658538286) and [diagnosis](https://github.com/ccczzzh/CoupleJudge/pull/80#issuecomment-7565641895) retained. R1 syntax PASS did not cover Windows credential-launch command length. Child payload 3080 Base64 chars plus 84 executable/flags = 3164, exceeding [CreateProcessWithLogonW](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithlogonw) 1024-char documented limit; [.NET source](https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.Diagnostics.Process/src/System/Diagnostics/Process.Windows.cs) uses that API for UserName. R2 short bootstrap computed 484 chars, bounded private stdin and stdout/stderr, independently logged cleanup with fail-closed result. Original measurement error preserved; no deletion by unbound name. Cause of any residual launch/pipe/desktop issue and R2 cleanup/runtime are NOT_EXECUTED. No retry until new reviewed/authorized candidate. Retain old failure and exact technical pin.
+
+- Version history 3.97 (2026-12-09): scoped R1 failed run and R2 static repair candidate, no historical error or operational baseline overwritten. Pending independent review/Owner merge/readback.

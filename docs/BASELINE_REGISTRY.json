@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.99",
-  "updated": "2026-12-08",
+  "version": "2.00",
+  "updated": "2026-12-09",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -9365,6 +9365,22 @@
       "date": "2026-12-08",
       "checkpoint_commit": "3402b8bdf365e2fcfb18b7312d307a09b1279229",
       "review_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6250368163"
+    },
+    "CJ_B53_F06_ISSUER_DIAGNOSTIC_R1_MAIN": {
+      "type": "GIT_COMMIT",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "REMOTE_READBACK_ACTUAL_RUN_FAILURE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-09 — F06 issuer token diagnostic R1 FAILED; R2 repair candidate"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/actions/runs/48403276913/job/148658538286",
+      "date": "2026-12-09",
+      "checkpoint_commit": "9be5327736440299b5ba161d7969f3107936d9d2",
+      "object": "PR80 integrated diagnostic R1 failed execution commit",
+      "value": "9be5327736440299b5ba161d7969f3107936d9d2"
     }
   },
   "network_baseline": {
@@ -10271,6 +10287,12 @@
       "version": "1.99",
       "change": "Updated verification status and review citation for the three existing Registry-fix delivery references. Values, count and historical status retained.",
       "prior_registry_blob": "d0782e543cc465451ff099c7a0c5f747b6242c20"
+    },
+    {
+      "date": "2026-12-09",
+      "version": "2.00",
+      "change": "Add one historical R1 failed diagnostic execution commit reference. No operational pin or fixed technical governance promotion; existing records retained.",
+      "prior_registry_blob": "d2688de95ee153740cdf42191b9f2d4a76607c3e"
     }
   ],
   "diagnostic_image_inventory": {
