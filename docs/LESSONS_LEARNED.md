@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.97  
+**Version:** 3.99  
 **Created / updated:** 2026-12-09 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1387,3 +1387,70 @@ On the current host the Windows edition ID is `Core` and System32/secpol.msc is 
 Post-merge workflow inspection confirms `confirm_zero_overage` is a required manual boolean default false, but it is only an attestation gate. The workflow does not inspect account billing, enforce an account-level spend cap, or prove available included minutes. Do not equate the checkbox with an effective zero-overage hard stop. Concurrency prevents overlapping runs, not sequential separate dispatches; `run_attempt == 1` prevents a rerun attempt, not a second workflow dispatch. Before the sole authorized run, retain Owner evidence of current included minutes and effective zero-overage billing controls, plus explicit authorization bound to integrated main/workflow SHA. If those facts cannot be verified, do not dispatch. One run only, <=5 minutes, temporary Issuer token prerequisite only; no retry, privilege grant, native role or release acceptance.
 
 - Version history 3.98 (2026-12-09): records PR81 scoped review/integration and separates workflow confirmation input from actual account billing enforcement; no prior failure overwritten and no runtime/baseline promotion.
+
+
+### CJ-LL-070/073 continuation — 2026-12-09 F06 error reconciliation / 当日错误、场景、解决及防复发
+
+Scope: errors and material deviations identified in today's F06 native-validation coordination thread, not an audit of every unrelated project or inaccessible conversation. Existing 3.96–3.98 records remain historical evidence; this reconciles their results without deleting failures. Owner-reported local observations are explicitly distinguished from remotely read logs/source and scoped independent findings. No new development task or operational authorization.
+
+#### 1. Git checkout ownership protection — RESOLVED_SCOPED (Owner-reported)
+- 场景 / Trigger: read-only inspection of the existing local Codex candidate checkout from another Windows identity; its .git owner differed from the current account.
+- 报错 / Error: Git `detected dubious ownership`.
+- 根因 / Cause: Git ownership trust check, not repository corruption or a failed source commit.
+- 处理 / Resolution: after verifying the specific checkout/path, use a one-command, exact-path `git -c safe.directory=<verified-checkout> ...` exception for the authorized read-only inspection; retain normal ownership protection. Owner reported clean candidate at the expected HEAD after that inspection.
+- 防复发 / Prevention: identify workspace, owner, branch and candidate SHA first; never set global wildcard safe.directory, change ownership/ACLs, clean/reset or delete worktrees merely to pass Git. No raw workstation path, local account identifier or SID retained. Evidence: Owner terminal report 2026-12-09; historical CJ-LL-051/local boundary still not closed.
+
+#### 2. Interactive PowerShell script delivery — RESOLVED_SCOPED (delivery only; no launcher runtime pass)
+- 场景: a file-style launcher draft containing a parameter block was pasted into an interactive PowerShell console instead of saved and invoked as one complete script.
+- 报错: Owner-reported parameter parse failures, including `Missing expression after ','` and unexpected closing parenthesis; unset-variable errors followed. Host guard also returned `Requires isolated GitHub-hosted Windows Runner` when the wrong local environment was used.
+- 根因: wrong delivery/execution context; host refusal is an intended safety control, not a defect to remove. Draft also had a potentially incompatible Start-Process parameter combination (-Credential with environment/profile options); that was a static compatibility concern, not a confirmed runtime cause.
+- 处理: save the entire draft as one .ps1 and use the native parser without executing it; Owner reported syntax PASS for discarded draft SHA256 F72A9A791D603BEC7670F28B657646DCE9B26628AE9D799ABD72DCCB8F94663B. Discarded draft was not approved or run. Reviewed PR80 workflow replaced that approach.
+- 防复发: give one complete, paste-safe wrapper only when appropriate; clearly distinguish save/parse from execution, use compatible parameter sets and check the actual target. Never remove hosted-only guard or run discarded drafts. Existing 3.96 entry and [PR80 initial review](https://github.com/ccczzzh/CoupleJudge/pull/80#pullrequestreview-6267678125) retained.
+
+#### 3. Wrong identity / missing execution context — OPEN for native acceptance
+- 场景: local personal-account token probe and prior hosted job token inventory were mistaken for the dedicated Issuer prerequisite. Actual local probe was a non-admin personal identity, not the disposable hosted Issuer.
+- 结果: local sample reported both SeAssignPrimaryTokenPrivilege and SeIncreaseQuotaPrivilege absent; [hosted job inventory](https://github.com/ccczzzh/CoupleJudge/actions/runs/48379995025/job/148575084394) reported quota privilege present and assign-primary-token privilege absent. PR80 initial independent review was BLOCKED because the entry required dedicated issuer SID and both existing rights, but did not establish that context. Exact SDK 10.0.401 and Microsoft.NETCore.App 10.0.12 were also absent from the earlier hosted inventory. Local project/evidence ACL blocker remains as in 3.95.
+- 根因: evidence target and required execution environment do not match; not proof of the actual dedicated Issuer's rights.
+- 处理: use isolated temporary hosted identity diagnostic; R1/R2 established launch/cleanup evidence only as below. No actual child SID/privilege evidence accepted yet. Exact toolchain and protected signed policy binding remain separate prerequisites.
+- 防复发: bind host, account SID, candidate, governance and purpose before measuring; do not repeat personal-host probes, grant privileges speculatively, or equate a job token/native API inventory with native role acceptance. Preserve [initial review](https://github.com/ccczzzh/CoupleJudge/pull/80#pullrequestreview-6267678125).
+
+#### 4. Hosted R1 credential-launch command length — RESOLVED_SCOPED by R2 observed launch
+- 场景: manual Windows hosted diagnostic on main 9be5327736440299b5ba161d7969f3107936d9d2, run 48403276913, attempt 1, job 148658538286, 12s, workflow blob b8790b8bb8200b3d969b7d4a472dc1844b694797.
+- 报错: `[Diagnostics.Process]::Start($start)`, line 74, `The parameter is incorrect.`, job exit 1; token not collected; explicit cleanup not confirmed.
+- 根因: verified static Windows API constraint violation: encoded child 3080 chars + 84 chars executable/flags = 3164 > CreateProcessWithLogonW documented 1024-character command-line bound. See [R1 logs](https://github.com/ccczzzh/CoupleJudge/actions/runs/48403276913/job/148658538286) and [diagnosis](https://github.com/ccczzzh/CoupleJudge/pull/80#issuecomment-7565641895). Syntax PASS did not test this runtime contract.
+- 处理: PR81 R2 shortened argv to 484 chars using fixed bootstrap plus bounded private stdin payload; retains non-admin identity/credentials/environment boundaries and adds independent cleanup evidence. R2 actual run emitted length 484 and reached child exit/output guard after Process.Start and input/output waits; no repeat of the original launch error. R2 measurement itself failed (item 6).
+- 防复发: check the applicable platform API limit using the actual final encoded command including executable/flags and terminator margin; add positive/boundary/negative tests for transport before hosted execution. Never assume parser PASS establishes Windows launch success.
+
+#### 5. R2 validation harness SafeGetValue failure — RESOLVED_SCOPED (parser only)
+- 场景: exact PR81 HEAD 4408fc38fd291d3b6a68886e9df86b68dcc77e71, local PowerShell 7.6.10 read-only AST verification; first six blob/hash/outer/child checks already PASS.
+- 报错: `$bootstrapNodes[0].Right.SafeGetValue()` threw `Cannot generate a PowerShell object for a ScriptBlock evaluating dynamic expressions.` The bootstrap checks were not reached. [Original partial PASS/failure](https://github.com/ccczzzh/CoupleJudge/pull/81#issuecomment-7566103644).
+- 根因: verification harness attempted SafeGetValue on the RHS statement AST; not a syntax failure in the candidate workflow.
+- 处理: extract exactly one pinned single-quoted literal as data, strip outer quotes, decode doubled apostrophes, verify SHA256, parse with Parser.ParseInput; never evaluate the bootstrap. Owner supplemental result 2026-12-09T21:25:42.6809756Z PASS_SCOPED_BOOTSTRAP, SHA256 55FA40C35495F1AE0C28677689B3C4E7DC52B2CFCFD07756DEC938187D6F3EA6, syntax PASS, length 484 PASS. Combined 9/9 scoped checks; no repeat of first six, no execution. [Retest](https://github.com/ccczzzh/CoupleJudge/pull/81#issuecomment-7566351835).
+- 防复发: verify AST node shape before accessing constant values; prefer safe literal extraction and parser-only APIs; test the validation harness itself on the exact shape. Keep separate harness errors, product/runtime errors and evidence availability.
+
+#### 6. Hosted R2 child result failure / missing diagnostics — OPEN (root cause unknown)
+- 场景: Owner-authorized unique R2 run 48413345883, attempt 1, job 148694644217, workflow_dispatch, integrated main 5a5384132a2359c4797b0c73c5e438ceceea6e36, workflow blob d35ca4691eaa340b6fdc28942dfb6114c9195288, 2026-12-09T21:48:55Z–21:49:07Z, total 12s. Complete remote decoded job log and run/job metadata read.
+- 报错: `Issuer measurement child failed`, generated script line 104, workflow exit 1. Guard rejects child ExitCode != 0 OR non-whitespace stderr before parsing JSON or verifying SID. Actual child exit code and stderr length/category/content not emitted; workflow exit 1 is not the child exit code.
+- 已确认事实: `ISSUER_LAUNCH_LENGTH 484`; execution reached result guard; `ISSUER_CLEANUP {"process":"EXIT_VERIFIED","account":"ABSENCE_VERIFIED","profile":"ABSENCE_VERIFIED"}`. This is observed scoped launch and cleanup evidence for this run. Actual child SID, non-admin identity and both privilege measurements NOT_COLLECTED; native NOT_EXECUTED. Do not infer identity from successful launch.
+- 根因: verified diagnostic evidence deficiency at the combined failure guard; underlying child failure cause NOT_ESTABLISHED. Possible bootstrap/child execution error or PowerShell progress/CLIXML stderr are hypotheses, not confirmed. [Actual log](https://github.com/ccczzzh/CoupleJudge/actions/runs/48413345883/job/148694644217), [failure analysis](https://github.com/ccczzzh/CoupleJudge/pull/81#issuecomment-7567011129).
+- 拟处理 (NOT_IMPLEMENTED): retain strict failure on nonzero exit or unexpected stderr; separate bootstrap/child/result stages, emit bounded redacted stage, actual numeric exit code, output lengths and allowlisted error identifier/category, preserve original error and separate cleanup evidence. Test synthetic exit!=0, nonblank stderr with exit0, malformed/missing JSON, identity mismatch, timeouts and cleanup failure using isolated fixtures before a separately approved hosted run. Do not expose raw stderr, credentials, account identifiers or untrusted GitHub log commands; do not blindly suppress stderr or weaken checks. No new R3 source/test/dispatch in this documentation task.
+- 防复发: design diagnostically actionable failure output before running an expensive or bounded test; separate child exit from job exit, and record measured values before fail-closed rejection. Both single-run authorizations consumed; no R1/R2 rerun.
+
+#### 7. Billing and exactly-once gate interpretation — RESOLVED_SCOPED for consumed runs, recheck before any new dispatch
+- 场景: independent review of manual workflow input `confirm_zero_overage`; prior evidence did not automatically apply to a new dispatch.
+- 缺陷: checkbox is attestation, not live billing or account spend enforcement; concurrency is not global exactly-once, run_attempt == 1 does not prohibit distinct new dispatches. Not an observed paid-charge incident.
+- 处理: reuse retained [prior cost review](https://github.com/ccczzzh/CoupleJudge/pull/80#issuecomment-7564957911) and current redacted Owner [R2 billing/authorization](https://github.com/ccczzzh/CoupleJudge/pull/81#issuecomment-7566894410): displayed Actions $0 hard stop/Usage blocked, metered usage and discount both $0.25, displayed net $0; allowance headroom inferred, not exact live Actions balance. Bind explicit one-run authorization to exact main/workflow; verify no duplicate run and stop on failure. R2 authorization consumed.
+- 防复发: retain dated account evidence rather than request identical screenshots by default; refresh material changes before paid-risk operation; never raise budget, enable payment, or treat a UI checkbox as enforcement. No new charge or post-run exact billing balance inferred.
+
+#### 8. Tool/environment access and verification limits — documented limitations, not product errors
+- 场景: ChatGPT connector could read run history/logs but did not expose first-dispatch capability or live billing; some workflow-list/rules/permission endpoints returned HTTP 400 INVALID_ARGUMENT. Local parser environment lacked pwsh/actionlint; earlier static check had a multiline-regex harness false negative and was corrected as a text assertion, not parser evidence. A temporary file read was reported unavailable before R2 YAML validation.
+- 处理: use supported exact GitHub file/metadata/job-log endpoints and complete paginated run inventory, Owner-side manual dispatch only after authorization, and actual local PowerShell parser output tied to fixed hashes. R2 YAML and PowerShell evidence subsequently recorded in [parser record](https://github.com/ccczzzh/CoupleJudge/pull/81#issuecomment-7566026185) and [final syntax record](https://github.com/ccczzzh/CoupleJudge/pull/81#issuecomment-7566351835); GitHub-specific actionlint remains unexecuted. [Connector handoff](https://github.com/ccczzzh/CoupleJudge/pull/80#issuecomment-7565404633). No false claims of environment/test coverage; no workaround that bypasses permissions.
+- 防复发: inspect tool capabilities once per relevant change, label unavailable interfaces and inferred/observed facts explicitly, prefer existing evidence and supported retrieval instead of repeated failed requests.
+
+#### 9. Documentation version header mismatch — corrected in this candidate
+- 场景: after PR81 documentation sync at 5a5384132a2359c4797b0c73c5e438ceceea6e36, Lessons Learned header remained 3.97 while latest history entry was 3.98.
+- 根因: append-only history increment did not synchronize the header. Also during inspection, an assistant helper attempted .slice() on Registry records, which is a JSON object, not an array; local inspection was corrected to Object.entries/Object.keys. No Registry data corruption.
+- 处理: synchronize header/history to 3.99 in this candidate; preserve all prior entries including 3.97/3.98. Registry historical R2 run reference only, no operational baseline promotion. Validate object shape and version consistency before writing.
+- 防复发: version header/history equality and Registry record shape/count assertions before commit; read back exact bytes. Ready-for-review is not merge approval (Owner accidental state transition on PR81 did not change source or merge); distinguish UI status from actual authorization.
+
+- Version history 3.99 (2026-12-09): reconciled today's F06 local/hosted/harness errors and gate limitations, retained all original records and links; R1 launch defect RESOLVED_SCOPED by observed R2 launch, R2 measured cleanup PASS_SCOPED, R2 measurement/root cause OPEN. Header version corrected; no product source, runtime, privilege, budget, release or fixed technical governance change. Documentation candidate pending approved review/integration.
