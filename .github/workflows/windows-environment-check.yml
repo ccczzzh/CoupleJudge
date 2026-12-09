@@ -1,0 +1,69 @@
+name: Windows environment check
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  environment:
+    runs-on: windows-2025
+    timeout-minutes: 3
+    steps:
+      - name: Read Windows runner capabilities
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $os = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+          $uac = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
+          $role = [Security.Principal.WindowsBuiltInRole]::Administrator
+          $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+          $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+          $accounts = @(Get-Module -ListAvailable Microsoft.PowerShell.LocalAccounts)
+          $sdk = @(dotnet --list-sdks)
+          if ($LASTEXITCODE -ne 0) { throw 'SDK inventory failed' }
+          $runtime = @(dotnet --list-runtimes)
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime inventory failed' }
+          $privileges = @(& "$env:SystemRoot\System32\whoami.exe" /priv /fo csv /nh)
+          if ($LASTEXITCODE -ne 0) { throw 'Token privilege inventory failed' }
+          $tokenSummary = [ordered]@{}
+          foreach ($name in 'SeIncreaseQuotaPrivilege','SeAssignPrimaryTokenPrivilege') {
+              $tokenSummary[$name] = [bool]($privileges -match ('^"' + $name + '",'))
+          }
+          $exports = [ordered]@{}
+          $libraries = @{
+              'advapi32.dll' = @('LogonUserW','CreateProcessAsUserW','CredReadW','LsaEnumerateAccountRights','ReportEventW')
+              'kernel32.dll' = @('CreateNamedPipeW','CreateJobObjectW','GetNamedPipeClientProcessId')
+              'ncrypt.dll' = @('NCryptOpenStorageProvider')
+          }
+          foreach ($library in $libraries.Keys) {
+              $handle = [IntPtr]::Zero
+              $loaded = [Runtime.InteropServices.NativeLibrary]::TryLoad((Join-Path ([Environment]::SystemDirectory) $library), [ref]$handle)
+              try {
+                  foreach ($symbol in $libraries[$library]) {
+                      $address = [IntPtr]::Zero
+                      $exports[$symbol] = $loaded -and [Runtime.InteropServices.NativeLibrary]::TryGetExport($handle, $symbol, [ref]$address)
+                  }
+              } finally {
+                  if ($loaded) { [Runtime.InteropServices.NativeLibrary]::Free($handle) }
+              }
+          }
+          [ordered]@{
+              edition = $os.EditionID
+              installationType = $os.InstallationType
+              build = "$($os.CurrentBuildNumber).$($os.UBR)"
+              architecture = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
+              administratorInCurrentToken = $principal.IsInRole($role)
+              enableLUA = $uac.EnableLUA
+              consentPromptBehaviorAdmin = $uac.ConsentPromptBehaviorAdmin
+              powershell = $PSVersionTable.PSVersion.ToString()
+              sdks = $sdk
+              runtimes = $runtime
+              localAccountsModuleVersions = @($accounts | ForEach-Object { $_.Version.ToString() })
+              tokenPrivilegePresence = $tokenSummary
+              nativeExports = $exports
+              imageOS = $env:ImageOS
+              imageVersion = $env:ImageVersion
+              workflowCommit = $env:GITHUB_WORKFLOW_SHA
+              eventCommit = $env:GITHUB_SHA
+          } | ConvertTo-Json -Depth 4
