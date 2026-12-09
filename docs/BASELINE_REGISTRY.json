@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "1.97",
+  "version": "1.99",
   "updated": "2026-12-08",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -38,12 +38,12 @@
       "SCRIPT_SHA256": 172,
       "MANIFEST_SHA256": 88,
       "TOOL_SHA256": 8,
-      "ARCHIVE_SHA256": 55,
+      "ARCHIVE_SHA256": 56,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 22,
-      "GIT_TREE": 2,
+      "GIT_COMMIT": 23,
+      "GIT_TREE": 3,
       "GIT_BLOB": 28,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 634,
-    "total_records": 727,
+    "file_sha256_count": 635,
+    "total_records": 730,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -107,9 +107,11 @@
       "2026-12-05 B5.3 R3.1 failed static review and exact recovered Migration 0010 review copy: seven new evidence references (five SHA256, one blob, one commit), prior 700 records unchanged, six historical and one observed unapproved; no new operational pins or Windows validation. Legacy scanned-document aggregate retained.",
       "2026-12-05 B5.3 R3.2 failed independent review, six historical references from exact prior uploaded artifacts and current fixed checkpoint blob/size readback, all 707 prior records unchanged, no operational pin or status promotions; no native or migration execution. Legacy scanned-document aggregate retained.",
       "2026-12-06 PR75: six historical references only; rejected initial HEAD, current incremental HOLD HEAD, two developer-reported hashes without independently verified original bytes, two prior-coordinator verified evidence hashes. Preserve all 713 prior records and legacy scope aggregate. No operational pin, deployment acceptance or P0 status promotion.",
-      "2026-12-08 PR75 Bootstrap independent scoped review: eight historical references, two commits and six evidence hashes. Original 43,675-byte ZIP independently rehashed; 14/14 build inputs, 12/12 targeted cases and synthetic signature verified; real host/ACL/credentials/native behavior and SDK/runtime binary bytes not verified. All 719 prior record objects and legacy scanned-document aggregate retained. No operational pin or release gate promotion; eligibility to request separate native authorization only."
+      "2026-12-08 PR75 Bootstrap independent scoped review: eight historical references, two commits and six evidence hashes. Original 43,675-byte ZIP independently rehashed; 14/14 build inputs, 12/12 targeted cases and synthetic signature verified; real host/ACL/credentials/native behavior and SDK/runtime binary bytes not verified. All 719 prior record objects and legacy scanned-document aggregate retained. No operational pin or release gate promotion; eligibility to request separate native authorization only.",
+      "PR75 Registry increment records are delivery references pending independent review. Preserve the approved governance commit 807d6df69375632bccd2276227f101aa5903aeff, Registry 1.97/727 and LL 3.92 for native validation. The archive manifest identifies individual artifacts.",
+      "2026-12-08 fixed-HEAD review supersedes pending-review qualification on the three Registry increment delivery references only. EVIDENCE_LIMIT CLOSED. The technical governance snapshot and operational pins remain unchanged."
     ],
-    "distinct_64_hex_values_records_only": 600
+    "distinct_64_hex_values_records_only": 601
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -9312,6 +9314,57 @@
       "reviewed_main_commit": "a8f0f37d71b4f3b1c9bf284b20f2f9c1ffbccdcc",
       "date": "2026-12-08",
       "checkpoint_commit": "9943a79c5e7f6e3d5eff962f7c5f081ff751d872"
+    },
+    "CJ_B53_R33_REGISTRY_FIX_CANDIDATE": {
+      "type": "GIT_COMMIT",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "INDEPENDENTLY_VERIFIED_SCOPED",
+      "object": "PR75 Registry increment CANDIDATE",
+      "value": "3402b8bdf365e2fcfb18b7312d307a09b1279229",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "Registry correction delivered, independent incremental review pending"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7532333858",
+      "date": "2026-12-08",
+      "checkpoint_commit": "3402b8bdf365e2fcfb18b7312d307a09b1279229",
+      "review_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6250368163"
+    },
+    "CJ_B53_R33_REGISTRY_FIX_TREE": {
+      "type": "GIT_TREE",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "INDEPENDENTLY_VERIFIED_SCOPED",
+      "object": "PR75 Registry increment TREE",
+      "value": "ae4a3d084355ebf9be6d29a93c75d644ba25b475",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "Registry correction delivered, independent incremental review pending"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7532333858",
+      "date": "2026-12-08",
+      "checkpoint_commit": "3402b8bdf365e2fcfb18b7312d307a09b1279229",
+      "review_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6250368163"
+    },
+    "CJ_B53_R33_REGISTRY_FIX_EVIDENCE_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "INDEPENDENTLY_VERIFIED_SCOPED",
+      "object": "PR75 Registry increment EVIDENCE_ARCHIVE",
+      "value": "5136638030a3fadfcb8c94cd866019838f76898fbefd044d10fdfc19b96185fb",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "Registry correction delivered, independent incremental review pending"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#issuecomment-7532333858",
+      "date": "2026-12-08",
+      "checkpoint_commit": "3402b8bdf365e2fcfb18b7312d307a09b1279229",
+      "review_url": "https://github.com/ccczzzh/CoupleJudge/pull/75#pullrequestreview-6250368163"
     }
   },
   "network_baseline": {
@@ -10205,6 +10258,19 @@
       "change": "PR75 R3.3 initial FAIL and incremental HOLD; six historical references only, all 713 prior records unchanged; no new operational pins.",
       "prior_registry_blob": "acb6b2ad8f5a7e1c9d5b81c7b9559b3005219828",
       "prior_main_commit": "1008ebebf4ab23909c1a8a274b18925fbd526b87"
+    },
+    {
+      "date": "2026-12-08",
+      "version": "1.98",
+      "change": "Record the delivered Registry-fix commit, tree and original evidence archive. No operational pin changed.",
+      "prior_registry_blob": "9fa32057ea9a58061d442bf63bd12341dfd06772",
+      "prior_main_commit": "bff9040bab625c2b0ea465e6e6e603f0afd02ba9"
+    },
+    {
+      "date": "2026-12-08",
+      "version": "1.99",
+      "change": "Updated verification status and review citation for the three existing Registry-fix delivery references. Values, count and historical status retained.",
+      "prior_registry_blob": "d0782e543cc465451ff099c7a0c5f747b6242c20"
     }
   ],
   "diagnostic_image_inventory": {
