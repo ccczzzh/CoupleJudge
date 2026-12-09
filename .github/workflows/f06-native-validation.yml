@@ -1,0 +1,160 @@
+# F06 native-only prerequisite: measure a disposable dedicated issuer token.
+# No signed package, policy, business code, role credential or native role is loaded.
+name: F06 native validation - issuer token precondition
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_zero_overage:
+        description: 'Owner confirms reviewed workflow, zero-overage hard stop and sufficient included minutes'
+        required: true
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: f06-issuer-token
+  cancel-in-progress: false
+jobs:
+  issuer-token:
+    if: github.repository == 'ccczzzh/CoupleJudge' && github.ref == 'refs/heads/main' && github.actor == 'ccczzzh' && github.triggering_actor == 'ccczzzh' && github.run_attempt == 1 && inputs.confirm_zero_overage
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Measure temporary non-administrator issuer and clean up
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-StrictMode -Version Latest
+          if (!$IsWindows -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows') {
+              throw 'Not a GitHub-hosted Windows runner'
+          }
+          $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+          try {
+              if (!([Security.Principal.WindowsPrincipal]::new($identity)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+                  throw 'Temporary account creation requires the authorized runner administrator'
+              }
+          } finally { $identity.Dispose() }
+          $name = 'BTWN-R33-Issuer'
+          $usersGroup = [Security.Principal.SecurityIdentifier]::new('S-1-5-32-545')
+          if (@(Get-LocalUser | Where-Object Name -CEQ $name).Count -ne 0) { throw 'Issuer account already exists; refuse reuse' }
+          $pwsh = 'C:\Program Files\PowerShell\7\pwsh.exe'
+          if (!(Test-Path -LiteralPath $pwsh -PathType Leaf)) { throw 'Absolute PowerShell executable unavailable' }
+
+          # Do not pass runner secrets, inherited environment, or passwords in command lines.
+          $random = [Security.Cryptography.RandomNumberGenerator]::GetBytes(32)
+          $password = ConvertTo-SecureString ('Aa1!' + [Convert]::ToBase64String($random)) -AsPlainText -Force
+          [Array]::Clear($random, 0, $random.Length)
+          $account = $null
+          $process = $null
+          $probe = $null
+          $exitCode = $null
+          try {
+              $account = New-LocalUser -Name $name -Password $password -Description 'Disposable F06 token measurement only'
+              $sid = $account.SID.Value
+              # Only ordinary Users membership; no user-rights or policy modification.
+              if (@(Get-LocalGroupMember -SID $usersGroup | Where-Object { $_.SID.Value -ceq $sid }).Count -eq 0) {
+                  Add-LocalGroupMember -SID $usersGroup -Member $account
+              }
+              $child = @'
+          $ErrorActionPreference = 'Stop'
+          Set-StrictMode -Version Latest
+          $id = [Security.Principal.WindowsIdentity]::GetCurrent()
+          try {
+              $principal = [Security.Principal.WindowsPrincipal]::new($id)
+              $admin = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) -or
+                  ($id.Groups.Value -contains 'S-1-5-32-544')
+              if ($admin) { throw 'Administrator token refused' }
+              $raw = & 'C:\Windows\System32\whoami.exe' /priv /fo csv /nh
+              if ($LASTEXITCODE -ne 0) { throw 'whoami failed' }
+              $rights = @($raw | ConvertFrom-Csv -Header Name,Description,State)
+              $measured = [ordered]@{}
+              foreach ($right in 'SeAssignPrimaryTokenPrivilege','SeIncreaseQuotaPrivilege') {
+                  $rows = @($rights | Where-Object Name -CEQ $right)
+                  if ($rows.Count -gt 1) { throw 'Ambiguous token privilege' }
+                  $measured[$right] = [ordered]@{
+                      present = ($rows.Count -eq 1)
+                      state = $(if ($rows.Count -eq 1) { $rows[0].State } else { 'Absent' })
+                  }
+              }
+              [ordered]@{sid=$id.User.Value; administrator=$admin; privileges=$measured} |
+                  ConvertTo-Json -Depth 5 -Compress
+          } finally { $id.Dispose() }
+          '@
+              $start = [Diagnostics.ProcessStartInfo]::new($pwsh)
+              $start.UseShellExecute = $false
+              $start.WorkingDirectory = 'C:\Windows\System32'
+              $start.UserName = $name
+              $start.Domain = $env:COMPUTERNAME
+              $start.Password = $password
+              $start.LoadUserProfile = $false
+              $start.Environment.Clear()
+              $start.Environment['SystemRoot'] = 'C:\Windows'
+              $start.Environment['WINDIR'] = 'C:\Windows'
+              $start.RedirectStandardOutput = $true
+              $start.RedirectStandardError = $true
+              foreach ($arg in '-NoProfile','-NonInteractive','-EncodedCommand',([Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($child)))) {
+                  $start.ArgumentList.Add($arg)
+              }
+              $process = [Diagnostics.Process]::Start($start)
+              if ($null -eq $process) { throw 'Issuer process not started' }
+              $stdout = $process.StandardOutput.ReadToEndAsync()
+              $stderr = $process.StandardError.ReadToEndAsync()
+              if (!$process.WaitForExit(30000)) { throw 'Issuer measurement timeout' }
+              if (![Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]@($stdout,$stderr),5000)) {
+                  throw 'Issuer output timeout'
+              }
+              $exitCode = $process.ExitCode
+              if ($exitCode -ne 0 -or ![string]::IsNullOrWhiteSpace($stderr.Result)) { throw 'Issuer measurement child failed' }
+              $probe = $stdout.Result | ConvertFrom-Json -AsHashtable
+              if ($probe.sid -cne $sid -or $probe.administrator -ne $false) { throw 'Issuer token identity mismatch' }
+              foreach ($right in 'SeAssignPrimaryTokenPrivilege','SeIncreaseQuotaPrivilege') {
+                  if ($probe.privileges[$right].present -isnot [bool]) { throw 'Invalid privilege evidence' }
+              }
+          } finally {
+              try {
+                  if ($null -ne $process) {
+                      try {
+                          if (!$process.HasExited) {
+                              $process.Kill($true)
+                              if (!$process.WaitForExit(10000)) { throw 'Issuer cleanup timeout' }
+                          }
+                      } finally { $process.Dispose() }
+                  }
+              } finally {
+                  try {
+                      if ($null -ne $account) {
+                          # Delete only the newly created SID and its exact temporary profile, if any.
+                          $profiles = @(Get-CimInstance -ClassName Win32_UserProfile -Filter "SID='$($account.SID.Value)'")
+                          foreach ($profile in $profiles) {
+                              if ($profile.Loaded -or $profile.Special) { throw 'Temporary issuer profile cannot be safely removed' }
+                              Remove-CimInstance -InputObject $profile
+                          }
+                          Remove-LocalUser -SID $account.SID
+                          if (@(Get-LocalUser | Where-Object { $_.SID.Value -ceq $account.SID.Value }).Count -ne 0) {
+                              throw 'Temporary issuer cleanup not verified'
+                          }
+                          if (@(Get-CimInstance -ClassName Win32_UserProfile -Filter "SID='$($account.SID.Value)'").Count -ne 0) {
+                              throw 'Temporary issuer profile cleanup not verified'
+                          }
+                      }
+                  } finally { $password.Dispose() }
+              }
+          }
+          $present = $probe.privileges.SeAssignPrimaryTokenPrivilege.present -and $probe.privileges.SeIncreaseQuotaPrivilege.present
+          [ordered]@{
+              result = 'TOKEN_EVIDENCE_COLLECTED'
+              scope = 'temporary issuer token only; no protected policy binding'
+              candidate = '3402b8bdf365e2fcfb18b7312d307a09b1279229'
+              governance = '807d6df69375632bccd2276227f101aa5903aeff'
+              workflowCommit = $env:GITHUB_WORKFLOW_SHA
+              eventCommit = $env:GITHUB_SHA
+              runId = $env:GITHUB_RUN_ID
+              runAttempt = $env:GITHUB_RUN_ATTEMPT
+              imageVersion = $env:ImageVersion
+              powershell = $PSVersionTable.PSVersion.ToString()
+              issuerToken = $probe
+              childExitCode = $exitCode
+              cleanup = 'ACCOUNT_AND_PROFILE_ABSENCE_VERIFIED'
+              requiredPrivilegesPresent = $present
+              nativeExecution = 'NOT_EXECUTED'
+              nativeReadiness = $(if ($present) { 'OTHER_PREREQUISITES_PENDING' } else { 'BLOCKED_MISSING_TOKEN_PRIVILEGE' })
+          } | ConvertTo-Json -Depth 8
