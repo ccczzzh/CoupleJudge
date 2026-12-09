@@ -1,5 +1,7 @@
 # BTWN / CoupleJudge — Daily Handover 2026-12-05 EOD
 
+**2026-12-09 continuation.** [Hosted environment check #1](https://github.com/ccczzzh/CoupleJudge/actions/runs/48379995025/job/148575084394) succeeded. Reuse these results. [Current F06 entry and execution conditions](../TODOLIST.md) record the pinned toolchain gap and the distinction between the measured job token and the dedicated issuer. Native execution and acceptance are pending.
+
 **Date:** 2026-12-05 (Europe/London). Owner ended today's development session.  
 **Scope:** Documentation-only handover candidate; not canonical until required review, owner-authorized merge and readback.  
 **DAILY_CLOSEOUT=INCOMPLETE; SHUTDOWN_AUTHORIZATION=NOT_ESTABLISHED; V1=NO-GO.** No background execution authorized.
