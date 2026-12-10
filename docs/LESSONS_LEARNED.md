@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.02  
+**Version:** 4.03  
 **Created / updated:** 2026-12-10 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1491,3 +1491,12 @@ PR82 review 6286356608, reviewed HEAD d80efd1cd78b363b9b6eda969c6c29361087e0ff, 
 - Documentation preparation helper initially stopped on nonunique Registry version string (header and history both contain 2.01), before any GitHub write. Corrected anchor to registry header only; validate original records and aggregate counts. No product/runtime failure or retry.
 
 - Version history 4.02 (2026-12-10): append R3 actual failure and bounded read-only diagnostic finding; no root-cause closure or runtime/technical pin promotion. Documentation review and Owner integration pending.
+
+### CJ-LL-076 — F06 environment diagnostic launcher Git metadata discovery (OPEN)
+
+- [PR84 integrated main/readback](https://github.com/ccczzzh/CoupleJudge/pull/84#issuecomment-7600120087) at `1d5422c0c6ebefb348581081b28dd13fb8fb8177`; [diagnostic delivery](https://github.com/ccczzzh/CoupleJudge/pull/84#issuecomment-7600206407), fixed source commit `63ca731a4fa0a27c6cc89bc32be5ef3cf4214609`, blob `d428eeaaf609cc08a3bf3d8e062988ef30a4cfca`. Registry 2.02 / 735 unchanged; LL precheck 4.02, reuse prior CJ-LL-070/073 unique ignore and raw byte extraction controls.
+- Owner-reported local launcher preflight: `Could not find item E:\Code\Unity Hub\Code\CoupleJudge\.git.`; `DIAGNOSTIC_EXIT=` blank, `LAUNCHER_RESULT=FAIL`, `HOSTED_EXECUTION=NOT_EXECUTED`, `NATIVE_EXECUTION=NOT_EXECUTED`, `ROOT_CAUSE=OPEN`. Failure occurs at Get-Item directory loop, before repository discovery, evidence run directory creation, source fetch/parser or diagnostic child launch. Actual interactive outer exit NOT_MEASURED; no A/B case executed. Original transcript retained in Owner conversation; no raw local file access. Static cause candidate: Get-Item lacks -Force for potentially hidden Windows .git; hardcoded .git directory also fails in linked worktrees. Actual local hidden attribute/layout NOT_VERIFIED. Do not infer repository deletion, change attributes or reclone.
+- Correction/prevention: Read-only verification: use Git to resolve the actual top-level, absolute Git directory and git-path info/exclude; inspect hidden attributes with Get-Item -Force and reject unexpected reparse points. If a valid repository is confirmed, correct only launcher path discovery/hidden item inspection; preserve exact unique local exclusion, raw blob bytes, source hash, parser, non-elevation, before/after working-tree and no-retry controls. Reuse fixed diagnostic source unchanged. A normal retry requires reviewed main error registration under CJ-STD-001 §9.2. No hosted dispatch or permissions/DB/Docker changes; no new P0/Batch. F06 PASS_WITH_LIMITS, R2/R3 cause OPEN, native NOT_EXECUTED, V1 NO-GO.
+- Status OPEN / retest NOT_EXECUTED. No historical results changed.
+
+- Version history 4.03 (2026-12-10): record new launcher preflight error; no runtime acceptance or baseline promotion.
