@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.01",
-  "updated": "2026-12-09",
+  "version": "2.02",
+  "updated": "2026-12-10",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -42,9 +42,9 @@
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 25,
+      "GIT_COMMIT": 26,
       "GIT_TREE": 3,
-      "GIT_BLOB": 28,
+      "GIT_BLOB": 30,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
@@ -52,7 +52,7 @@
       "LOCAL_PATH": 2
     },
     "file_sha256_count": 635,
-    "total_records": 732,
+    "total_records": 735,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -9397,6 +9397,54 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/actions/runs/48413345883/job/148694644217",
       "date": "2026-12-09",
       "checkpoint_commit": "5a5384132a2359c4797b0c73c5e438ceceea6e36"
+    },
+    "CJ_B53_F06_ISSUER_DIAGNOSTIC_R3_MAIN": {
+      "type": "GIT_COMMIT",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "REMOTE_READBACK_ACTUAL_RUN_FAILURE",
+      "object": "PR83 integrated R3 actual failed measurement / scoped diagnosis and cleanup",
+      "value": "d2d2b3bdb4a6428621c4829405306245723474e1",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — R3 hosted issuer measurement FAILED; diagnosis and cleanup PASS_SCOPED"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/actions/runs/48637943064/job/149479322395",
+      "date": "2026-12-10",
+      "checkpoint_commit": "d2d2b3bdb4a6428621c4829405306245723474e1"
+    },
+    "CJ_B53_F06_ISSUER_DIAGNOSTIC_R3_WORKFLOW": {
+      "type": "GIT_BLOB",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "REMOTE_READBACK_ACTUAL_RUN_FAILURE",
+      "object": ".github/workflows/f06-native-validation.yml at R3 execution",
+      "value": "fe04ffc4fa72ba1a93c35b70b489268dd1af4719",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — R3 hosted issuer measurement FAILED; diagnosis and cleanup PASS_SCOPED"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/actions/runs/48637943064/job/149479322395",
+      "date": "2026-12-10",
+      "checkpoint_commit": "d2d2b3bdb4a6428621c4829405306245723474e1"
+    },
+    "CJ_B53_F06_ISSUER_DIAGNOSTIC_R3_OFFLINE_FIXTURE": {
+      "type": "GIT_BLOB",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "REMOTE_SOURCE_READBACK_OWNER_REPORTED_OFFLINE_TEST",
+      "object": "Testing/Scripts/Test-F06IssuerDiagnosticR3.ps1 at integrated PR83",
+      "value": "ffeecc74331519be692e49de98782fda64a42f7c",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — R3 hosted issuer measurement FAILED; diagnosis and cleanup PASS_SCOPED"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/83#issuecomment-7599199471",
+      "date": "2026-12-10",
+      "checkpoint_commit": "d2d2b3bdb4a6428621c4829405306245723474e1"
     }
   },
   "network_baseline": {
@@ -10315,6 +10363,12 @@
       "version": "2.01",
       "change": "Add one historical R2 actual diagnostic failure commit reference; retain R1 and all prior records, no operational pin or fixed technical governance promotion.",
       "prior_registry_blob": "b2b29d6a8f19ecd3c6d71a1622ed7ab7bfba73b9"
+    },
+    {
+      "date": "2026-12-10",
+      "version": "2.02",
+      "change": "Add three historical R3 execution/source references; actual measurement failed, scoped diagnosis/cleanup only, offline test Owner-reported. Preserve all 732 prior records and technical governance/operational pins.",
+      "prior_registry_blob": "f7606b65dbdbddaa7ad8beeab6687ab530a8de81"
     }
   ],
   "diagnostic_image_inventory": {
