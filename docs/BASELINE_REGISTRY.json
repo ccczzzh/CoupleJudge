@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.03",
+  "version": "2.04",
   "updated": "2026-12-10",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,25 +34,25 @@
     "counts_by_type": {
       "FILE_SHA256": 171,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 138,
-      "SCRIPT_SHA256": 173,
+      "REPORT_SHA256": 139,
+      "SCRIPT_SHA256": 175,
       "MANIFEST_SHA256": 88,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 56,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 27,
+      "GIT_COMMIT": 28,
       "GIT_TREE": 3,
-      "GIT_BLOB": 31,
+      "GIT_BLOB": 33,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 637,
-    "total_records": 739,
+    "file_sha256_count": 640,
+    "total_records": 745,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -111,7 +111,7 @@
       "PR75 Registry increment records are delivery references pending independent review. Preserve the approved governance commit 807d6df69375632bccd2276227f101aa5903aeff, Registry 1.97/727 and LL 3.92 for native validation. The archive manifest identifies individual artifacts.",
       "2026-12-08 fixed-HEAD review supersedes pending-review qualification on the three Registry increment delivery references only. EVIDENCE_LIMIT CLOSED. The technical governance snapshot and operational pins remain unchanged."
     ],
-    "distinct_64_hex_values_records_only": 603
+    "distinct_64_hex_values_records_only": 606
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -9510,6 +9510,104 @@
       "verification": "OWNER_REPORTED_HASH_RAW_LOCAL_REPORT_NOT_INDEPENDENTLY_READ",
       "object": "Testing/Runs/F06-R3-ENV-20261210-212302-22faf120/result.json",
       "value": "6b38b55a8a99031bda2e90296f3332e66eaf4c24bab337ed079c7b8f065ddb92"
+    },
+    "CJ_B53_F06_R4_TESTED_COMMIT": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — F06 R4 offline 45/45 PASS_SCOPED; launcher final Git status gate FAIL"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/87",
+      "date": "2026-12-10",
+      "checkpoint_commit": "ab6ac47dae7ee9a86e65462f3803342c1231b106",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_SOURCE_READBACK_OWNER_REPORTED_SCOPED_TEST",
+      "object": "R4 tested fixed candidate commit",
+      "value": "ab6ac47dae7ee9a86e65462f3803342c1231b106"
+    },
+    "CJ_B53_F06_R4_WORKFLOW_BLOB": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — F06 R4 offline 45/45 PASS_SCOPED; launcher final Git status gate FAIL"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/87",
+      "date": "2026-12-10",
+      "checkpoint_commit": "ab6ac47dae7ee9a86e65462f3803342c1231b106",
+      "type": "GIT_BLOB",
+      "verification": "REMOTE_SOURCE_READBACK_OWNER_REPORTED_SCOPED_TEST",
+      "object": ".github/workflows/f06-native-validation.yml",
+      "value": "95e9bcabf47ef0fa3c7fe7de1281716a2f86b2c4"
+    },
+    "CJ_B53_F06_R4_FIXTURE_BLOB": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — F06 R4 offline 45/45 PASS_SCOPED; launcher final Git status gate FAIL"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/87",
+      "date": "2026-12-10",
+      "checkpoint_commit": "ab6ac47dae7ee9a86e65462f3803342c1231b106",
+      "type": "GIT_BLOB",
+      "verification": "REMOTE_SOURCE_READBACK_OWNER_REPORTED_SCOPED_TEST",
+      "object": "Testing/Scripts/Test-F06IssuerDiagnosticR3.ps1",
+      "value": "2725e1e9ec69ce1d5febbf95620c2e98b5fc1bfe"
+    },
+    "CJ_B53_F06_R4_WORKFLOW_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — F06 R4 offline 45/45 PASS_SCOPED; launcher final Git status gate FAIL"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/87",
+      "date": "2026-12-10",
+      "checkpoint_commit": "ab6ac47dae7ee9a86e65462f3803342c1231b106",
+      "type": "SCRIPT_SHA256",
+      "verification": "INDEPENDENT_REMOTE_SOURCE_REHASH_MATCH_OWNER_REPORTED_LOCAL_SOURCE",
+      "object": ".github/workflows/f06-native-validation.yml",
+      "value": "adcc88f42c57cf58554af539753a35a6d1a8986276727bd8672f6d53077676e9",
+      "size": 17257
+    },
+    "CJ_B53_F06_R4_FIXTURE_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — F06 R4 offline 45/45 PASS_SCOPED; launcher final Git status gate FAIL"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/87",
+      "date": "2026-12-10",
+      "checkpoint_commit": "ab6ac47dae7ee9a86e65462f3803342c1231b106",
+      "type": "SCRIPT_SHA256",
+      "verification": "INDEPENDENT_REMOTE_SOURCE_REHASH_MATCH_OWNER_REPORTED_LOCAL_SOURCE",
+      "object": "Testing/Scripts/Test-F06IssuerDiagnosticR3.ps1",
+      "value": "6b8a6537a7a318ebfd9348496c56314abecfce540cedeb25d5637cc959df3610",
+      "size": 13131
+    },
+    "CJ_B53_F06_R4_OFFLINE_REPORT_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — F06 R4 offline 45/45 PASS_SCOPED; launcher final Git status gate FAIL"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/87",
+      "date": "2026-12-10",
+      "checkpoint_commit": "ab6ac47dae7ee9a86e65462f3803342c1231b106",
+      "type": "REPORT_SHA256",
+      "verification": "OWNER_REPORTED_HASH_RAW_LOCAL_REPORT_NOT_INDEPENDENTLY_READ",
+      "object": "Testing/Runs/F06-R4-OFFLINE-20261210-214233-6bc22543/result.json",
+      "value": "c3d059a942f38b9bc3f279ac84ff0a6115e85def9ddbb42e4b21f02a6ef1dfb9"
     }
   },
   "network_baseline": {
@@ -10440,6 +10538,12 @@
       "version": "2.03",
       "change": "Four historical same-user environment diagnostic source/evidence references; source SHA256 independently recomputed, local report hash Owner-reported only. CJ-LL-076 scoped retest PASS; A/B NO_REPRODUCTION, underlying hosted cause OPEN. Preserve all 735 prior records and operational/technical pins.",
       "prior_registry_blob": "6168525d4aa395fd05fe02ccb5ff78e6f05e35d9"
+    },
+    {
+      "date": "2026-12-10",
+      "version": "2.04",
+      "change": "Six historical R4 fixed source and report references; 45/45 scoped offline PASS, final launcher Git status gate FAIL, CJ-LL-077 OPEN. Two source hashes independently recomputed; raw local report hash Owner-reported. Preserve 739 prior records and operational/technical pins.",
+      "prior_registry_blob": "d52b212a6b0094763db8cfd6d240c359ab726d22"
     }
   ],
   "diagnostic_image_inventory": {
