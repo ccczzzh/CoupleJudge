@@ -1,4 +1,4 @@
-# Offline parser and synthetic R3 diagnostic regression. Never runs the workflow or creates accounts.
+# Offline parser and synthetic diagnostic regression (R3 + R4). Never runs the workflow or creates accounts.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$WorkflowPath,
@@ -65,9 +65,9 @@ $secret = 'SYNTHETIC_ONLY_SECRET_MARKER'
 $valid = '{"sid":"S-1-5-21-111-222-333-1001","administrator":false,"privileges":{"SeAssignPrimaryTokenPrivilege":{"present":true,"state":"Enabled"},"SeIncreaseQuotaPrivilege":{"present":false,"state":"Absent"}}}'
 function Test-ResultFixture {
     param([string]$Name,[int]$Code,[string]$Out,[string]$Err,[string]$Stage,[string]$Category,
-        [string]$Phase='UNDETERMINED',[bool]$ExpectedOk=$false)
+        [string]$Phase='UNDETERMINED',[bool]$ExpectedOk=$false,[string]$ExpectedShape='AUTO')
     $diagnostic = [ordered]@{stage='OUTPUT_READ';category='STAGE_FAILURE';reportedChildPhase='UNDETERMINED';
-        childExitCode=$Code;stdoutCharsRead=$Out.Length;stderrCharsRead=$Err.Length;stderrNonblank=$null;outputLimit=8192}
+        childExitCode=$Code;stdoutCharsRead=$Out.Length;stderrCharsRead=$Err.Length;stderrNonblank=$null;stderrShape='UNDETERMINED';outputLimit=8192}
     $ok = $false
     $probe = $null
     try {
@@ -75,8 +75,12 @@ function Test-ResultFixture {
         $ok = $true
     } catch {}
     $json = $diagnostic | ConvertTo-Json -Compress
+    if ($ExpectedShape -ceq 'AUTO') {
+        $ExpectedShape = $(if ([string]::IsNullOrWhiteSpace($Err)) { 'EMPTY' } else { 'TEXT' })
+    }
     $matches = $ok -eq $ExpectedOk -and $diagnostic.stage -ceq $Stage -and
         $diagnostic.category -ceq $Category -and $diagnostic.reportedChildPhase -ceq $Phase -and
+        $diagnostic.stderrShape -ceq $ExpectedShape -and
         $diagnostic.stderrNonblank -eq (![string]::IsNullOrWhiteSpace($Err)) -and
         $diagnostic.childExitCode -eq $Code -and !$json.Contains($secret) -and !$json.Contains($sid)
     if ($ExpectedOk) { $matches = $matches -and $null -ne $probe -and $probe.sid -ceq $sid }
@@ -90,6 +94,19 @@ Test-ResultFixture 'exit and stderr' 7 '' $secret 'RESULT_GUARD' 'CHILD_EXIT_NON
 Test-ResultFixture 'bootstrap failure marker' 1 '' 'ISSUER_BOOTSTRAP_FAILED' 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR' 'BOOTSTRAP'
 Test-ResultFixture 'child failure marker' 1 '' 'ISSUER_CHILD_FAILED' 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR' 'CHILD_SCRIPT'
 Test-ResultFixture 'marker with exit zero is not phase evidence' 0 $valid 'ISSUER_CHILD_FAILED' 'RESULT_GUARD' 'CHILD_STDERR_NONBLANK'
+Test-ResultFixture 'identity phase marker' 1 '' 'ISSUER_CHILD_FAILED:IDENTITY' 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR' 'CHILD_IDENTITY'
+Test-ResultFixture 'privilege phase marker' 1 '' 'ISSUER_CHILD_FAILED:PRIVILEGES' 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR' 'CHILD_PRIVILEGES'
+Test-ResultFixture 'result phase marker' 1 '' 'ISSUER_CHILD_FAILED:RESULT' 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR' 'CHILD_RESULT'
+Test-ResultFixture 'mixed standalone marker redacted' 1 '' ($secret + [Environment]::NewLine + 'ISSUER_CHILD_FAILED:IDENTITY') 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR' 'CHILD_IDENTITY'
+Test-ResultFixture 'CLIXML header only is not a phase' 1 '' ('#< CLIXML' + [Environment]::NewLine + '<S>' + $secret + '</S>') 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR' 'UNDETERMINED' $false 'CLIXML_HEADER'
+Test-ResultFixture 'CLIXML header and standalone marker' 1 '' ('#< CLIXML' + [Environment]::NewLine + 'ISSUER_BOOTSTRAP_FAILED') 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR' 'BOOTSTRAP' $false 'CLIXML_HEADER'
+Test-ResultFixture 'marker substring not accepted' 1 '' ('prefix ISSUER_CHILD_FAILED:IDENTITY ' + $secret) 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR'
+Test-ResultFixture 'marker in XML text not accepted' 1 '' ('#< CLIXML' + [Environment]::NewLine + '<S>ISSUER_CHILD_FAILED:IDENTITY</S>') 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR' 'UNDETERMINED' $false 'CLIXML_HEADER'
+Test-ResultFixture 'duplicate markers not accepted' 1 '' ("ISSUER_CHILD_FAILED:IDENTITY`nISSUER_CHILD_FAILED:IDENTITY") 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR'
+Test-ResultFixture 'conflicting markers not accepted' 1 '' ("ISSUER_CHILD_FAILED:IDENTITY`nISSUER_CHILD_FAILED:RESULT") 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR'
+Test-ResultFixture 'case mismatch not accepted' 1 '' 'issuer_child_failed:identity' 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR'
+Test-ResultFixture 'staged marker exit zero still rejected' 0 $valid 'ISSUER_CHILD_FAILED:PRIVILEGES' 'RESULT_GUARD' 'CHILD_STDERR_NONBLANK'
+
 Test-ResultFixture 'malformed JSON redacted' 0 ('{' + $secret) '' 'RESULT_JSON' 'RESULT_JSON_INVALID'
 Test-ResultFixture 'missing JSON' 0 '' '' 'RESULT_JSON' 'RESULT_JSON_INVALID'
 Test-ResultFixture 'non-object JSON' 0 'null' '' 'RESULT_JSON' 'RESULT_JSON_INVALID'
