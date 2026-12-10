@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.04  
+**Version:** 4.05  
 **Created / updated:** 2026-12-10 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1514,3 +1514,8 @@ PR82 review 6286356608, reviewed HEAD d80efd1cd78b363b9b6eda969c6c29361087e0ff, 
 - Version history 4.04 (2026-12-10): actual Owner-reported launcher scoped closure and A/B NO_REPRODUCTION, remote source independently rehashed; original failures retained, no hosted/native acceptance or operational baseline promotion.
 
 - PR86 [incremental review finding](https://github.com/ccczzzh/CoupleJudge/pull/86#pullrequestreview-6288594533), 2026-12-10: CHANGES_REQUIRED on contradictory canonical CJ-LL-076 status in initial candidate. Corrected current heading and explicitly dated pre-retest history in LL, TODO and Handover; original failures, scope, test metrics and Registry 2.03 unchanged. No runtime retest needed for this documentation correction; new fixed-HEAD review pending.
+
+### CJ-LL-070/073 continuation — 2026-12-10 R4 diagnostic-only correction candidate after PR86 (FIX_PREPARED)
+
+- Actual R3 hosted run 48637943064/job149479322395 re-read: command length 860, RESULT_GUARD / CHILD_EXIT_NONZERO_AND_STDERR / UNDETERMINED, exit 1, stdout 0, stderr 277, all cleanup verified. Owner local A/B 2/2 NO_REPRODUCTION; no reason to repeat A/B. Source review: exact whole-stderr marker match loses any standalone marker in mixed output, and real child catch collapses identity/privilege/result faults into generic marker. These are confirmed observability gaps, not proof of the underlying hosted cause. R4 candidate preserves exact bootstrap, credentialed launch, two-variable environment, timeout/bounds, rejection of all nonzero/nonblank stderr, SID/admin/privilege checks and cleanup. Adds fixed stderr shape EMPTY/TEXT/CLIXML_HEADER (literal header only, not proof of XML validity), accepts one standalone allowlisted marker line only as reported phase on nonzero exit, refuses duplicate/conflicting/substrings, adds fixed child identity/privilege/result stage markers; no raw exception, stream or secret emitted. Real child measurement semantics unchanged. Existing offline fixture extended with 12 new synthetic cases; 10/10 static scope/source assertions PASS. PowerShell parser/fixtures NOT_EXECUTED by coordinator, Windows owner execution needed. No hosted/native execution or approval, no PR75/pin/rights/DB/Docker/budget change. R2/R3 cause OPEN, F06 PASS_WITH_LIMITS, V1 NO-GO; no new P0/Batch.
+- Version history 4.05 (2026-12-10): R4 diagnostic-only candidate and synthetic fixtures; no root-cause closure or operational promotion.

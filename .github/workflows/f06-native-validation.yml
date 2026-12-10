@@ -39,20 +39,38 @@ jobs:
           $pwsh = 'C:\Program Files\PowerShell\7\pwsh.exe'
           if (!(Test-Path -LiteralPath $pwsh -PathType Leaf)) { throw 'Absolute PowerShell executable unavailable' }
 
-          # R3: pure result validation; failure diagnostics contain fixed labels and counts only.
+          # R4: retain strict validation; add bounded reported-phase and stderr-shape labels only.
           function Read-IssuerResult {
               param([int]$ChildExitCode, [string]$OutputText, [string]$ErrorText,
                     [string]$ExpectedSid, [System.Collections.IDictionary]$Diagnostic)
               $Diagnostic.stage = 'RESULT_GUARD'
               $Diagnostic.stderrNonblank = ![string]::IsNullOrWhiteSpace($ErrorText)
+              $Diagnostic.stderrShape = 'EMPTY'
+              if ($Diagnostic.stderrNonblank) {
+                  $lines = @($ErrorText -split '\r?\n' | ForEach-Object { $_.Trim() })
+                  $firstNonblank = @($lines | Where-Object { $_ -cne '' })[0]
+                  $Diagnostic.stderrShape = $(if ($firstNonblank -ceq '#< CLIXML') { 'CLIXML_HEADER' } else { 'TEXT' })
+              }
               if ($ChildExitCode -ne 0 -or $Diagnostic.stderrNonblank) {
                   $Diagnostic.category = $(if ($ChildExitCode -ne 0 -and $Diagnostic.stderrNonblank) {
                       'CHILD_EXIT_NONZERO_AND_STDERR'
                   } elseif ($ChildExitCode -ne 0) { 'CHILD_EXIT_NONZERO' } else { 'CHILD_STDERR_NONBLANK' })
-                  # A fixed marker is a reported phase, not identity or root-cause evidence.
-                  if ($ChildExitCode -ne 0) {
-                      if ($ErrorText.Trim() -ceq 'ISSUER_BOOTSTRAP_FAILED') { $Diagnostic.reportedChildPhase = 'BOOTSTRAP' }
-                      elseif ($ErrorText.Trim() -ceq 'ISSUER_CHILD_FAILED') { $Diagnostic.reportedChildPhase = 'CHILD_SCRIPT' }
+                  # Only one standalone allowlisted line is a reported phase, never root-cause or identity proof.
+                  # Duplicate/conflicting markers and substrings remain UNDETERMINED; no raw text is emitted.
+                  if ($ChildExitCode -ne 0 -and $Diagnostic.stderrNonblank) {
+                      $markers = @($lines | Where-Object { $_ -cin @(
+                          'ISSUER_BOOTSTRAP_FAILED','ISSUER_CHILD_FAILED',
+                          'ISSUER_CHILD_FAILED:IDENTITY','ISSUER_CHILD_FAILED:PRIVILEGES','ISSUER_CHILD_FAILED:RESULT'
+                      ) })
+                      if ($markers.Count -eq 1) {
+                          switch -CaseSensitive ($markers[0]) {
+                              'ISSUER_BOOTSTRAP_FAILED' { $Diagnostic.reportedChildPhase = 'BOOTSTRAP' }
+                              'ISSUER_CHILD_FAILED' { $Diagnostic.reportedChildPhase = 'CHILD_SCRIPT' }
+                              'ISSUER_CHILD_FAILED:IDENTITY' { $Diagnostic.reportedChildPhase = 'CHILD_IDENTITY' }
+                              'ISSUER_CHILD_FAILED:PRIVILEGES' { $Diagnostic.reportedChildPhase = 'CHILD_PRIVILEGES' }
+                              'ISSUER_CHILD_FAILED:RESULT' { $Diagnostic.reportedChildPhase = 'CHILD_RESULT' }
+                          }
+                      }
                   }
                   throw 'Issuer measurement child failed'
               }
@@ -85,7 +103,7 @@ jobs:
           $diagnostic = [ordered]@{
               stage='ACCOUNT_SETUP'; category='STAGE_FAILURE'; reportedChildPhase='UNDETERMINED'
               childExitCode=$null; stdoutCharsRead=$null; stderrCharsRead=$null
-              stderrNonblank=$null; outputLimit=8192
+              stderrNonblank=$null; stderrShape='UNDETERMINED'; outputLimit=8192
           }
           $cleanup = [ordered]@{process='NO_PROCESS_HANDLE'; account='NOT_CONFIRMED'; profile='NOT_CONFIRMED'}
           try {
@@ -98,12 +116,15 @@ jobs:
               $child = @'
           $ErrorActionPreference = 'Stop'
           Set-StrictMode -Version Latest
-          $id = [Security.Principal.WindowsIdentity]::GetCurrent()
+          $id = $null
+          $phase = 'IDENTITY'
           try {
+              $id = [Security.Principal.WindowsIdentity]::GetCurrent()
               $principal = [Security.Principal.WindowsPrincipal]::new($id)
               $admin = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) -or
                   ($id.Groups.Value -contains 'S-1-5-32-544')
               if ($admin) { throw 'Administrator token refused' }
+              $phase = 'PRIVILEGES'
               $raw = & 'C:\Windows\System32\whoami.exe' /priv /fo csv /nh
               if ($LASTEXITCODE -ne 0) { throw 'whoami failed' }
               $rights = @($raw | ConvertFrom-Csv -Header Name,Description,State)
@@ -116,9 +137,14 @@ jobs:
                       state = $(if ($rows.Count -eq 1) { $rows[0].State } else { 'Absent' })
                   }
               }
+              $phase = 'RESULT'
               [ordered]@{sid=$id.User.Value; administrator=$admin; privileges=$measured} |
                   ConvertTo-Json -Depth 5 -Compress
-          } finally { $id.Dispose() }
+          } catch {
+              # phase is assigned only fixed literals above; never print the exception or identity.
+              [Console]::Error.WriteLine('ISSUER_CHILD_FAILED:' + $phase)
+              exit 1
+          } finally { if ($null -ne $id) { $id.Dispose() } }
           '@
               $diagnostic.stage = 'PROCESS_SETUP'
               $start = [Diagnostics.ProcessStartInfo]::new($pwsh)
