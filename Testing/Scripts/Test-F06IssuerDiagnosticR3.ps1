@@ -91,6 +91,8 @@ Test-ResultFixture 'bootstrap failure marker' 1 '' 'ISSUER_BOOTSTRAP_FAILED' 'RE
 Test-ResultFixture 'child failure marker' 1 '' 'ISSUER_CHILD_FAILED' 'RESULT_GUARD' 'CHILD_EXIT_NONZERO_AND_STDERR' 'CHILD_SCRIPT'
 Test-ResultFixture 'marker with exit zero is not phase evidence' 0 $valid 'ISSUER_CHILD_FAILED' 'RESULT_GUARD' 'CHILD_STDERR_NONBLANK'
 Test-ResultFixture 'malformed JSON redacted' 0 ('{' + $secret) '' 'RESULT_JSON' 'RESULT_JSON_INVALID'
+Test-ResultFixture 'missing JSON' 0 '' '' 'RESULT_JSON' 'RESULT_JSON_INVALID'
+Test-ResultFixture 'non-object JSON' 0 'null' '' 'RESULT_JSON' 'RESULT_JSON_INVALID'
 Test-ResultFixture 'SID mismatch' 0 ($valid.Replace($sid,'S-1-5-21-111-222-333-1002')) '' 'RESULT_IDENTITY' 'RESULT_IDENTITY_INVALID'
 Test-ResultFixture 'administrator mismatch' 0 ($valid.Replace('"administrator":false','"administrator":true')) '' 'RESULT_IDENTITY' 'RESULT_IDENTITY_INVALID'
 Test-ResultFixture 'invalid privilege type' 0 ($valid.Replace('"present":true','"present":"true"')) '' 'RESULT_PRIVILEGES' 'RESULT_PRIVILEGES_INVALID'

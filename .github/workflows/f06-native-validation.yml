@@ -59,6 +59,7 @@ jobs:
               $Diagnostic.stage = 'RESULT_JSON'
               $Diagnostic.category = 'RESULT_JSON_INVALID'
               $probe = $OutputText | ConvertFrom-Json -AsHashtable
+              if ($probe -isnot [System.Collections.IDictionary]) { throw 'Issuer result JSON object missing or invalid' }
               $Diagnostic.stage = 'RESULT_IDENTITY'
               $Diagnostic.category = 'RESULT_IDENTITY_INVALID'
               if ($probe.sid -cne $ExpectedSid -or $probe.administrator -ne $false) { throw 'Issuer token identity mismatch' }
