@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.02",
+  "version": "2.03",
   "updated": "2026-12-10",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,25 +34,25 @@
     "counts_by_type": {
       "FILE_SHA256": 171,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 137,
-      "SCRIPT_SHA256": 172,
+      "REPORT_SHA256": 138,
+      "SCRIPT_SHA256": 173,
       "MANIFEST_SHA256": 88,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 56,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 26,
+      "GIT_COMMIT": 27,
       "GIT_TREE": 3,
-      "GIT_BLOB": 30,
+      "GIT_BLOB": 31,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 635,
-    "total_records": 735,
+    "file_sha256_count": 637,
+    "total_records": 739,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -111,7 +111,7 @@
       "PR75 Registry increment records are delivery references pending independent review. Preserve the approved governance commit 807d6df69375632bccd2276227f101aa5903aeff, Registry 1.97/727 and LL 3.92 for native validation. The archive manifest identifies individual artifacts.",
       "2026-12-08 fixed-HEAD review supersedes pending-review qualification on the three Registry increment delivery references only. EVIDENCE_LIMIT CLOSED. The technical governance snapshot and operational pins remain unchanged."
     ],
-    "distinct_64_hex_values_records_only": 601
+    "distinct_64_hex_values_records_only": 603
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -9445,6 +9445,71 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/83#issuecomment-7599199471",
       "date": "2026-12-10",
       "checkpoint_commit": "d2d2b3bdb4a6428621c4829405306245723474e1"
+    },
+    "CJ_B53_F06_ENV_DIAGNOSTIC_SOURCE_COMMIT": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — F06 local A/B environment diagnostic NO_REPRODUCTION; launcher retest PASS_SCOPED"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/85#issuecomment-7600831051",
+      "date": "2026-12-10",
+      "checkpoint_commit": "63ca731a4fa0a27c6cc89bc32be5ef3cf4214609",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_SOURCE_READBACK_OWNER_REPORTED_LOCAL_EXECUTION",
+      "object": "Fixed same-user environment diagnostic source commit",
+      "value": "63ca731a4fa0a27c6cc89bc32be5ef3cf4214609"
+    },
+    "CJ_B53_F06_ENV_DIAGNOSTIC_SOURCE_BLOB": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — F06 local A/B environment diagnostic NO_REPRODUCTION; launcher retest PASS_SCOPED"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/85#issuecomment-7600831051",
+      "date": "2026-12-10",
+      "checkpoint_commit": "63ca731a4fa0a27c6cc89bc32be5ef3cf4214609",
+      "type": "GIT_BLOB",
+      "verification": "REMOTE_SOURCE_READBACK_OWNER_REPORTED_LOCAL_EXECUTION",
+      "object": "Testing/Scripts/Test-F06IssuerBootstrapEnvironment.ps1",
+      "value": "d428eeaaf609cc08a3bf3d8e062988ef30a4cfca"
+    },
+    "CJ_B53_F06_ENV_DIAGNOSTIC_SOURCE_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — F06 local A/B environment diagnostic NO_REPRODUCTION; launcher retest PASS_SCOPED"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/85#issuecomment-7600831051",
+      "date": "2026-12-10",
+      "checkpoint_commit": "63ca731a4fa0a27c6cc89bc32be5ef3cf4214609",
+      "type": "SCRIPT_SHA256",
+      "verification": "INDEPENDENT_REMOTE_SOURCE_REHASH_MATCH_OWNER_REPORTED_LOCAL_SOURCE",
+      "object": "Testing/Scripts/Test-F06IssuerBootstrapEnvironment.ps1",
+      "value": "e3452dad7545905d481e10cfa675255081926a3328e9075ed57416fcf3c08847",
+      "size": 9491
+    },
+    "CJ_B53_F06_ENV_DIAGNOSTIC_RESULTS_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — F06 local A/B environment diagnostic NO_REPRODUCTION; launcher retest PASS_SCOPED"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/85#issuecomment-7600831051",
+      "date": "2026-12-10",
+      "checkpoint_commit": "63ca731a4fa0a27c6cc89bc32be5ef3cf4214609",
+      "type": "REPORT_SHA256",
+      "verification": "OWNER_REPORTED_HASH_RAW_LOCAL_REPORT_NOT_INDEPENDENTLY_READ",
+      "object": "Testing/Runs/F06-R3-ENV-20261210-212302-22faf120/result.json",
+      "value": "6b38b55a8a99031bda2e90296f3332e66eaf4c24bab337ed079c7b8f065ddb92"
     }
   },
   "network_baseline": {
@@ -10369,6 +10434,12 @@
       "version": "2.02",
       "change": "Add three historical R3 execution/source references; actual measurement failed, scoped diagnosis/cleanup only, offline test Owner-reported. Preserve all 732 prior records and technical governance/operational pins.",
       "prior_registry_blob": "f7606b65dbdbddaa7ad8beeab6687ab530a8de81"
+    },
+    {
+      "date": "2026-12-10",
+      "version": "2.03",
+      "change": "Four historical same-user environment diagnostic source/evidence references; source SHA256 independently recomputed, local report hash Owner-reported only. CJ-LL-076 scoped retest PASS; A/B NO_REPRODUCTION, underlying hosted cause OPEN. Preserve all 735 prior records and operational/technical pins.",
+      "prior_registry_blob": "6168525d4aa395fd05fe02ccb5ff78e6f05e35d9"
     }
   ],
   "diagnostic_image_inventory": {
