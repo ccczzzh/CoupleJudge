@@ -39,6 +39,40 @@ jobs:
           $pwsh = 'C:\Program Files\PowerShell\7\pwsh.exe'
           if (!(Test-Path -LiteralPath $pwsh -PathType Leaf)) { throw 'Absolute PowerShell executable unavailable' }
 
+          # R3: pure result validation; failure diagnostics contain fixed labels and counts only.
+          function Read-IssuerResult {
+              param([int]$ChildExitCode, [string]$OutputText, [string]$ErrorText,
+                    [string]$ExpectedSid, [System.Collections.IDictionary]$Diagnostic)
+              $Diagnostic.stage = 'RESULT_GUARD'
+              $Diagnostic.stderrNonblank = ![string]::IsNullOrWhiteSpace($ErrorText)
+              if ($ChildExitCode -ne 0 -or $Diagnostic.stderrNonblank) {
+                  $Diagnostic.category = $(if ($ChildExitCode -ne 0 -and $Diagnostic.stderrNonblank) {
+                      'CHILD_EXIT_NONZERO_AND_STDERR'
+                  } elseif ($ChildExitCode -ne 0) { 'CHILD_EXIT_NONZERO' } else { 'CHILD_STDERR_NONBLANK' })
+                  # A fixed marker is a reported phase, not identity or root-cause evidence.
+                  if ($ChildExitCode -ne 0) {
+                      if ($ErrorText.Trim() -ceq 'ISSUER_BOOTSTRAP_FAILED') { $Diagnostic.reportedChildPhase = 'BOOTSTRAP' }
+                      elseif ($ErrorText.Trim() -ceq 'ISSUER_CHILD_FAILED') { $Diagnostic.reportedChildPhase = 'CHILD_SCRIPT' }
+                  }
+                  throw 'Issuer measurement child failed'
+              }
+              $Diagnostic.stage = 'RESULT_JSON'
+              $Diagnostic.category = 'RESULT_JSON_INVALID'
+              $probe = $OutputText | ConvertFrom-Json -AsHashtable
+              if ($probe -isnot [System.Collections.IDictionary]) { throw 'Issuer result JSON object missing or invalid' }
+              $Diagnostic.stage = 'RESULT_IDENTITY'
+              $Diagnostic.category = 'RESULT_IDENTITY_INVALID'
+              if ($probe.sid -cne $ExpectedSid -or $probe.administrator -ne $false) { throw 'Issuer token identity mismatch' }
+              $Diagnostic.stage = 'RESULT_PRIVILEGES'
+              $Diagnostic.category = 'RESULT_PRIVILEGES_INVALID'
+              foreach ($right in 'SeAssignPrimaryTokenPrivilege','SeIncreaseQuotaPrivilege') {
+                  if ($probe.privileges[$right].present -isnot [bool]) { throw 'Invalid privilege evidence' }
+              }
+              $Diagnostic.stage = 'RESULT_VERIFIED'
+              $Diagnostic.category = 'NONE'
+              return $probe
+          }
+
           # Do not pass runner secrets, inherited environment, or passwords in command lines.
           $random = [Security.Cryptography.RandomNumberGenerator]::GetBytes(32)
           $password = ConvertTo-SecureString ('Aa1!' + [Convert]::ToBase64String($random)) -AsPlainText -Force
@@ -47,7 +81,12 @@ jobs:
           $process = $null
           $probe = $null
           $exitCode = $null
-          $measurementError = $null
+          $measurementFailed = $false
+          $diagnostic = [ordered]@{
+              stage='ACCOUNT_SETUP'; category='STAGE_FAILURE'; reportedChildPhase='UNDETERMINED'
+              childExitCode=$null; stdoutCharsRead=$null; stderrCharsRead=$null
+              stderrNonblank=$null; outputLimit=8192
+          }
           $cleanup = [ordered]@{process='NO_PROCESS_HANDLE'; account='NOT_CONFIRMED'; profile='NOT_CONFIRMED'}
           try {
               $account = New-LocalUser -Name $name -Password $password -Description 'Disposable F06 token measurement only'
@@ -81,6 +120,7 @@ jobs:
                   ConvertTo-Json -Depth 5 -Compress
           } finally { $id.Dispose() }
           '@
+              $diagnostic.stage = 'PROCESS_SETUP'
               $start = [Diagnostics.ProcessStartInfo]::new($pwsh)
               $start.UseShellExecute = $false
               $start.WorkingDirectory = 'C:\Windows\System32'
@@ -97,7 +137,7 @@ jobs:
               $start.RedirectStandardError = $true
               # CreateProcessWithLogonW limits the command line to 1024 characters.
               # Send only the fixed reviewed child via its private stdin pipe, not argv.
-              $bootstrap = '$ErrorActionPreference = ''Stop''; & ([ScriptBlock]::Create([Text.Encoding]::Unicode.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd()))))'
+              $bootstrap = '$ErrorActionPreference=''Stop'';try{$s=[ScriptBlock]::Create([Text.Encoding]::Unicode.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd())))}catch{[Console]::Error.WriteLine(''ISSUER_BOOTSTRAP_FAILED'');exit 1};try{& $s}catch{[Console]::Error.WriteLine(''ISSUER_CHILD_FAILED'');exit 1}'
               $payload = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($child))
               if ($payload.Length -eq 0 -or $payload.Length -gt 8192) { throw 'Issuer script input exceeds bound' }
               foreach ($arg in '-NoProfile','-NonInteractive','-EncodedCommand',([Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($bootstrap)))) {
@@ -106,32 +146,42 @@ jobs:
               $commandLine = '"' + $pwsh + '" ' + ($start.ArgumentList -join ' ')
               if ($commandLine.Length -ge 1024) { throw 'Issuer command line exceeds credential launch bound' }
               Write-Host ('ISSUER_LAUNCH_LENGTH ' + $commandLine.Length)
+              $diagnostic.stage = 'CHILD_LAUNCH'
               $process = [Diagnostics.Process]::Start($start)
               if ($null -eq $process) { throw 'Issuer process not started' }
+              $diagnostic.stage = 'OUTPUT_SETUP'
               $outBuffer = [char[]]::new(8193)
               $errBuffer = [char[]]::new(8193)
               $stdout = $process.StandardOutput.ReadBlockAsync($outBuffer,0,$outBuffer.Length)
               $stderr = $process.StandardError.ReadBlockAsync($errBuffer,0,$errBuffer.Length)
+              $diagnostic.stage = 'INPUT_TRANSFER'
               $write = $process.StandardInput.WriteAsync($payload)
-              if (!$write.Wait(5000)) { throw 'Issuer input write timeout' }
+              if (!$write.Wait(5000)) { $diagnostic.category = 'INPUT_WRITE_TIMEOUT'; throw 'Issuer input write timeout' }
               $flush = $process.StandardInput.FlushAsync()
-              if (!$flush.Wait(5000)) { throw 'Issuer input flush timeout' }
+              if (!$flush.Wait(5000)) { $diagnostic.category = 'INPUT_FLUSH_TIMEOUT'; throw 'Issuer input flush timeout' }
               $process.StandardInput.Close()
-              if (!$process.WaitForExit(30000)) { throw 'Issuer measurement timeout' }
+              $diagnostic.stage = 'CHILD_WAIT'
+              if (!$process.WaitForExit(30000)) { $diagnostic.category = 'CHILD_WAIT_TIMEOUT'; throw 'Issuer measurement timeout' }
+              $exitCode = $process.ExitCode
+              $diagnostic.childExitCode = $exitCode
+              $diagnostic.stage = 'OUTPUT_READ'
               if (![Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]@($stdout,$stderr),5000)) {
+                  $diagnostic.category = 'OUTPUT_WAIT_TIMEOUT'
                   throw 'Issuer output timeout'
               }
-              if ($stdout.Result -gt 8192 -or $stderr.Result -gt 8192) { throw 'Issuer output exceeds bound' }
-              $exitCode = $process.ExitCode
-              $errorText = [string]::new($errBuffer,0,$stderr.Result)
-              if ($exitCode -ne 0 -or ![string]::IsNullOrWhiteSpace($errorText)) { throw 'Issuer measurement child failed' }
-              $probe = [string]::new($outBuffer,0,$stdout.Result) | ConvertFrom-Json -AsHashtable
-              if ($probe.sid -cne $sid -or $probe.administrator -ne $false) { throw 'Issuer token identity mismatch' }
-              foreach ($right in 'SeAssignPrimaryTokenPrivilege','SeIncreaseQuotaPrivilege') {
-                  if ($probe.privileges[$right].present -isnot [bool]) { throw 'Invalid privilege evidence' }
+              $diagnostic.stdoutCharsRead = $stdout.Result
+              $diagnostic.stderrCharsRead = $stderr.Result
+              if ($diagnostic.stdoutCharsRead -gt 8192 -or $diagnostic.stderrCharsRead -gt 8192) {
+                  $diagnostic.category = 'OUTPUT_LIMIT_EXCEEDED'
+                  throw 'Issuer output exceeds bound'
               }
+              $errorText = [string]::new($errBuffer,0,$stderr.Result)
+              $outputText = [string]::new($outBuffer,0,$stdout.Result)
+              $probe = Read-IssuerResult -ChildExitCode $exitCode -OutputText $outputText -ErrorText $errorText -ExpectedSid $sid -Diagnostic $diagnostic
           } catch {
-              $measurementError = $_
+              $measurementFailed = $true
+              # Do not re-emit raw exceptions, stdout, stderr, identities, credentials or untrusted log commands.
+              Write-Host ('ISSUER_DIAGNOSTIC ' + ($diagnostic | ConvertTo-Json -Compress))
           } finally {
               try {
                   if ($null -ne $process) {
@@ -178,7 +228,7 @@ jobs:
                   }
               }
           }
-          if ($null -ne $measurementError) { throw $measurementError }
+          if ($measurementFailed) { throw 'Issuer measurement failed; see ISSUER_DIAGNOSTIC' }
           if ($cleanup.process -ne 'EXIT_VERIFIED' -or $cleanup.account -ne 'ABSENCE_VERIFIED' -or $cleanup.profile -ne 'ABSENCE_VERIFIED') {
               throw 'Issuer cleanup not fully verified'
           }
