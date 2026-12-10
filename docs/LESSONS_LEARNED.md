@@ -2,8 +2,8 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 3.99  
-**Created / updated:** 2026-12-09 (Europe/London)  
+**Version:** 4.00  
+**Created / updated:** 2026-12-10 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
 
@@ -1454,3 +1454,10 @@ Scope: errors and material deviations identified in today's F06 native-validatio
 - 防复发: version header/history equality and Registry record shape/count assertions before commit; read back exact bytes. Ready-for-review is not merge approval (Owner accidental state transition on PR81 did not change source or merge); distinguish UI status from actual authorization.
 
 - Version history 3.99 (2026-12-09): reconciled today's F06 local/hosted/harness errors and gate limitations, retained all original records and links; R1 launch defect RESOLVED_SCOPED by observed R2 launch, R2 measured cleanup PASS_SCOPED, R2 measurement/root cause OPEN. Header version corrected; no product source, runtime, privilege, budget, release or fixed technical governance change. Documentation candidate pending approved review/integration.
+
+
+### CJ-LL-070/073 continuation — 2026-12-10 R3 diagnostic correction candidate (FIX_PREPARED)
+
+PR82 review 6286356608, reviewed HEAD d80efd1cd78b363b9b6eda969c6c29361087e0ff, Owner-authorized main integration d2864e9224f5d46679601b39e64c53a698139275 and six exact blob readbacks verified; Registry total and every type reconciled (732 records, 25 GIT_COMMIT; original records preserved). This does not promote the technical governance snapshot. R2 failure root cause remains OPEN. R3 candidate separates parent stages and child exit/stderr categories, reports fixed bootstrap/child markers only as reported phases, captures numeric exit and bounded character counts, preserves original nonzero/nonblank rejection and cleanup/identity/privilege checks; does not emit raw exception or stderr. Same existing F06 P0; no new Batch. Source-text assertions 17/17 PASS, command length 860 below 1024; exact PowerShell parser/synthetic fixtures NOT_EXECUTED because current environment lacks pwsh and official portable runtime retrieval failed DNS (no retry, no installation or host change). Use the pinned offline fixture script; do not claim runtime or Native Validation pass. No Actions or rights/budget changes; retain R1/R2 original evidence. Independent review and new run authorization remain required.
+
+- Version history 4.00 (2026-12-10): PR82 integration and R3 FIX_PREPARED continuation; scoped static evidence only; underlying root cause OPEN; no operational pin promotion.
