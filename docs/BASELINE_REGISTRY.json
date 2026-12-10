@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.01",
-  "updated": "2026-12-09",
+  "version": "2.02",
+  "updated": "2026-12-10",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -42,7 +42,7 @@
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 25,
+      "GIT_COMMIT": 26,
       "GIT_TREE": 3,
       "GIT_BLOB": 28,
       "VOLUME_NAME": 1,
@@ -52,7 +52,7 @@
       "LOCAL_PATH": 2
     },
     "file_sha256_count": 635,
-    "total_records": 732,
+    "total_records": 733,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -9397,6 +9397,22 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/actions/runs/48413345883/job/148694644217",
       "date": "2026-12-09",
       "checkpoint_commit": "5a5384132a2359c4797b0c73c5e438ceceea6e36"
+    },
+    "CJ_B53_F06_ISSUER_DIAGNOSTIC_R3_MAIN": {
+      "type": "GIT_COMMIT",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "REMOTE_READBACK_ACTUAL_RUN_FAILURE",
+      "object": "PR83 integrated R3 hosted issuer diagnostic failed measurement / scoped diagnostic and cleanup evidence",
+      "value": "d2d2b3bdb4a6428621c4829405306245723474e1",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-10 — R3 actual hosted issuer diagnostic FAILED; diagnostic and cleanup scoped PASS; no rerun"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/actions/runs/48637943064/job/149479322395",
+      "date": "2026-12-10",
+      "checkpoint_commit": "d2d2b3bdb4a6428621c4829405306245723474e1"
     }
   },
   "network_baseline": {
@@ -10315,6 +10331,12 @@
       "version": "2.01",
       "change": "Add one historical R2 actual diagnostic failure commit reference; retain R1 and all prior records, no operational pin or fixed technical governance promotion.",
       "prior_registry_blob": "b2b29d6a8f19ecd3c6d71a1622ed7ab7bfba73b9"
+    },
+    {
+      "date": "2026-12-10",
+      "version": "2.02",
+      "change": "Add one historical R3 actual diagnostic failure commit reference; retain all prior records, no operational pin or fixed technical governance promotion.",
+      "prior_registry_blob": "f7606b65dbdbddaa7ad8beeab6687ab530a8de81"
     }
   ],
   "diagnostic_image_inventory": {

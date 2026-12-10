@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.01  
+**Version:** 4.02  
 **Created / updated:** 2026-12-10 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1481,3 +1481,11 @@ PR82 review 6286356608, reviewed HEAD d80efd1cd78b363b9b6eda969c6c29361087e0ff, 
 - Status: both wrapper issues RESOLVED_SCOPED; R3 offline parser/synthetic fixtures PASS_SCOPED (Owner-reported), no R2 underlying failure closure, no actual issuer privilege or native-role execution. Independent review and Owner approval remain required; no new P0/Batch, no technical pin promotion. Earlier failures retained.
 
 - Version history 4.01 (2026-12-10): append actual Owner-reported R3 offline retest and scoped closure of two wrapper preflight errors; preserve 4.00 and original failures; no runtime/release promotion.
+
+
+#### 2026-12-10 — CJ-LL-070/073 continuation: R3 hosted child failure (OPEN)
+- [Actual run 48637943064 / job 149479322395](https://github.com/ccczzzh/CoupleJudge/actions/runs/48637943064/job/149479322395), attempt 1, workflow_dispatch by Owner ccczzzh (actor and triggering_actor), authorized main `d2d2b3bdb4a6428621c4829405306245723474e1`, workflow blob `fe04ffc4fa72ba1a93c35b70b489268dd1af4719`, 20:16:11Z–20:16:22Z, 11s, FAILURE. Actual emitted ISSUER_LAUNCH_LENGTH 860, ISSUER_DIAGNOSTIC stage RESULT_GUARD, category CHILD_EXIT_NONZERO_AND_STDERR, reportedChildPhase UNDETERMINED, childExitCode 1, stdoutCharsRead 0, stderrCharsRead 277, stderrNonblank true, outputLimit 8192; cleanup process EXIT_VERIFIED, account/profile ABSENCE_VERIFIED. Parent throws at generated script line 208, job exit 1. Runner 2.338.2, image windows-2025-vs2026 version 20261129.326.1. No accepted token identity/privilege result. [Authorization](https://github.com/ccczzzh/CoupleJudge/pull/83#issuecomment-7599129418) consumed; [actual log review](https://github.com/ccczzzh/CoupleJudge/pull/83#issuecomment-7599199471).
+- Diagnostic improvement verified in actual hosted failure: exit 1 plus nonblank stderr, no stdout, phase UNDETERMINED, original safety refusal and all three cleanup statuses preserved. Prior 33/33 offline PASS does not establish alternate-account startup behavior. No raw stderr emitted or recoverable from diagnostic fields; length alone is not a root-cause signature. Parent RESULT_GUARD and exact-marker mismatch do not prove failure before bootstrap. Do not infer privilege absence, CLIXML or environment defect as a fact. Root cause OPEN; previous failures retained.
+- Prevention/next: inspect exact startup, transport and phase-classification code, reproduce only relevant conditions offline without privileges or creating accounts, then propose smallest evidenced correction; no bypass of identity, error or cleanup gates, no full environment inheritance, no raw stderr. No retry or next hosted authorization; current post-run billing not independently verified. PR75 and technical pins unchanged; no Native Validation, new P0/Batch or release promotion.
+
+- Version history 4.02 (2026-12-10): record actual R3 hosted failure, scoped diagnostic and cleanup PASS, prior authorization consumed, underlying cause OPEN. No operational pin change.
