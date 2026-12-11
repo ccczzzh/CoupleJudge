@@ -6,7 +6,7 @@
 
 ## 1. Mandatory preflight — read before doing work
 
-Before any task, first read the repository-root [PROJECT_CONTROL_CENTER.md](PROJECT_CONTROL_CENTER.md), then read this AGENTS.md in full. Use the Control Center to route to the relevant canonical sources; it does not replace the mandatory requirements below.
+Before any task, first read the latest committed repository-root [PROJECT_CONTROL_CENTER.md](PROJECT_CONTROL_CENTER.md), then read this AGENTS.md in full. Follow its §0.1 unified execution trigger and task routing: an Owner request to read the central file or continue development starts all applicable checks and the next ready, already authorized P0, not a status-only stop. Explicit read-only, progress, review-role or scoped instructions remain bounded. This is not new authority and does not replace the mandatory requirements below.
 
 Do not start implementation, tests, retries, database work, Docker operations, refactoring or release preparation until you have:
 
@@ -19,7 +19,8 @@ Do not start implementation, tests, retries, database work, Docker operations, r
 7. Read the [Whole-Program Scope Policy](docs/product/BTWN_PROGRAM_SCOPE_POLICY.md) and [V1.0 Release Scope](docs/product/BTWN_V1_0_RELEASE_SCOPE.md) before proposing or implementing product features.
 8. Read relevant task-specific architecture, API, database, security, privacy, deployment and test documents linked from the [Documentation Index](docs/INDEX.md).
 9. When work spans accounts, devices, AI contributors or separate conversations/workspaces of the same account, read the [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md); use its existing task/claim records and default role assignments.
-10. Read the latest effective [shared development rules and ADGF](https://github.com/ccczzzh/Reusable-tools-and-code-files) (README, INDEX, CONTRIBUTING, STANDARD and applicable ADGF/assets) and the [Secure Development & Privacy Engineering Priority Policy](docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md). Apply approved P0-only scope, delivery-first execution and minimum necessary workflow; retain all project-specific mandatory gates.
+10. Read current [Reusable README](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/README.md) · [资产 INDEX](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md) · [CONTRIBUTING / RDC-STD-001](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/CONTRIBUTING.md) · [STANDARD / RDC-STD-002](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/STANDARD.md) · [ADGF v1.0](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/categories/project-management/candidate/ADGF/v1.0/ADGF_v1.0_Workflow.md) · [RDC-STD-003](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/standards/TEST_RUNNER_STANDARD.md), and the [Secure Development & Privacy Engineering Priority Policy](docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md). Apply Owner-adopted ADGF principles and [CJ-STD-001](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) §6.1; retain all project-specific mandatory gates. ADGF v1.0 candidate is not evidence of installed or tested automation.
+11. In the same preflight actively search the asset INDEX and Lessons Learned by task/feature, affected module, technology/platform, symptoms and error identifiers. Inspect applicable assets, actual code/callers, dependencies/config, prior commits, open branches/PRs, task claims and existing tests before writing. Record relevant asset/lesson IDs, version/commit, applicable controls and reuse decision in the existing task/report; if no match after actual search, record no applicable match. Never label inaccessible material as searched or compatible. Use the project's existing claim record and one writer per task/file.
 
 If any required source is unavailable, stale, contradictory or cannot be verified, state the gap and stop dependent normal implementation. Do not invent a replacement baseline, infer PASS, or silently continue.
 
@@ -64,14 +65,14 @@ If any required source is unavailable, stale, contradictory or cannot be verifie
 
 ## 6. Implementation and testing discipline
 
-- Inspect the existing architecture and code before editing. Prefer the smallest coherent change; do not rewrite or refactor unrelated areas.
+- Inspect the existing architecture and code before editing. Prefer existing project code, compatible validated reusable assets, native/standard library functions and installed dependencies before new code; implement the smallest complete delta. Verify provenance, license, input/output, platform/dependency and security compatibility and the actual tested scope; a reference or candidate is not an independently accepted tool. Do not rewrite or refactor unrelated areas.
 - Preserve module boundaries, API contracts, database ownership rules, naming conventions and existing approved technology decisions.
 - Separate production code, experiments, test fixtures, patches and evidence as required by CJ-STD-001.
 - Save complete executable source before running it. Record source path, version/hash, parameters, tool versions, inputs, outputs, exit status and evidence location as required by the standard.
 - Do not execute unreviewed scripts copied from chat or generated code blindly. Explain the effect and destructive potential before asking the owner to run commands.
-- Run relevant positive, negative, boundary, regression and security tests. Distinguish unit, isolated integration, staging and real two-account tests. A mock or isolated test is not production acceptance.
+- Run relevant positive, negative, boundary, regression and security tests. Reuse existing evidence only where requirements, affected source/dependencies/configuration/environment, fixtures and acceptance remain applicable; run necessary incremental and mandatory fresh checks. Distinguish unit, isolated integration, staging and real two-account tests. A mock or isolated test is not production acceptance. No claim of rerun for reused evidence.
 - Report exact commands, scope, results, failures, skipped tests and limitations. Never fabricate output, test evidence, hashes or PASS.
-- Preserve original failures; append new evidence rather than rewriting history.
+- Preserve original failures; append new evidence rather than rewriting history. Follow CJ-STD-001 §9 error registration and review before normal retry. Search related lessons again on failure; a repeated similar failure without new meaningful diagnostic evidence, a corrected hypothesis/input or actual scoped fix must stop mechanical retries. Reassess root cause, necessity and simpler safe alternatives; no bypass or unapproved architecture change.
 - Do not merge draft PRs, candidate branches or isolated test code into main or deploy them unless explicitly approved.
 
 ## 7. Documentation and Git discipline
@@ -85,7 +86,7 @@ If any required source is unavailable, stale, contradictory or cannot be verifie
 - After each authorized update, read the remote file back and verify content, links, and resulting commit; check cross-document consistency before closeout.
 - New documents MUST be linked from docs/INDEX.md and from relevant parent/entry documents (normally root README.md and this AGENTS.md). Related documents should link back where useful. Never create an orphan document.
 - For work involving multiple accounts, devices, conversations/workspaces or concurrent AI contributors, follow the [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md); use one writer per task/file and the current canonical coordination record. GitHub is the shared source of truth, not chat memory.
-- Keep links relative and verify that every new or changed link resolves to the intended repository path.
+- Keep same-repository links relative; use full GitHub URLs for cross-repository links. Verify every new or changed target/path and applicable heading anchor. Use current entry points for live rules, exact commits/run IDs for immutable historical evidence, and the newest committed dated handover discovered in the directory rather than a fixed historical 'latest' link.
 - Keep commits focused and descriptive. Do not force-push, rewrite history, delete branches or overwrite evidence without explicit approval.
 - Do not claim a GitHub update succeeded until the remote file is read back and the content/links are verified.
 
@@ -112,7 +113,7 @@ Start at the repository-root [PROJECT_CONTROL_CENTER.md](PROJECT_CONTROL_CENTER.
 
 - [Main TODO](TODOLIST.md)
 - [Latest Daily Handover directory](docs/) — select the newest committed dated handover.
-- [2026-12-05 EOD handover](docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) — R3.3 continuation; verify approval and latest main before use.
+- [2026-12-05 historical EOD handover](docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) — historical R3.3 evidence only; not the current handover.
 - [Lessons Learned](docs/LESSONS_LEARNED.md)
 - [Baseline Registry](docs/BASELINE_REGISTRY.json)
 - [CJ-STD-001 Development File Storage Standard](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)
@@ -122,4 +123,4 @@ Start at the repository-root [PROJECT_CONTROL_CENTER.md](PROJECT_CONTROL_CENTER.
 - [Secure Development & Privacy Engineering Priority Policy](docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md)
 - [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md)
 
-Reading this file is only the start. The mandatory preflight requires reading the current source documents and verifying their revisions before each task.
+Reading this file is only the start. Follow the Control Center's three-stage execution flow and CJ-STD-001 §6.1: combine checks and records, avoid unnecessary PR/batch splits, complete applicable tests and independent review, verify authorized remote updates, continue the next ready authorized P0 without duplicate confirmation, and stop normal development at final acceptance. Never bypass separate approval or repeat valid evidence merely because governance text changed.
