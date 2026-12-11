@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.04",
-  "updated": "2026-12-10",
+  "version": "2.05",
+  "updated": "2026-12-11",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -34,8 +34,8 @@
     "counts_by_type": {
       "FILE_SHA256": 171,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 139,
-      "SCRIPT_SHA256": 175,
+      "REPORT_SHA256": 140,
+      "SCRIPT_SHA256": 176,
       "MANIFEST_SHA256": 88,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 56,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 640,
-    "total_records": 745,
+    "file_sha256_count": 642,
+    "total_records": 747,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -109,9 +109,10 @@
       "2026-12-06 PR75: six historical references only; rejected initial HEAD, current incremental HOLD HEAD, two developer-reported hashes without independently verified original bytes, two prior-coordinator verified evidence hashes. Preserve all 713 prior records and legacy scope aggregate. No operational pin, deployment acceptance or P0 status promotion.",
       "2026-12-08 PR75 Bootstrap independent scoped review: eight historical references, two commits and six evidence hashes. Original 43,675-byte ZIP independently rehashed; 14/14 build inputs, 12/12 targeted cases and synthetic signature verified; real host/ACL/credentials/native behavior and SDK/runtime binary bytes not verified. All 719 prior record objects and legacy scanned-document aggregate retained. No operational pin or release gate promotion; eligibility to request separate native authorization only.",
       "PR75 Registry increment records are delivery references pending independent review. Preserve the approved governance commit 807d6df69375632bccd2276227f101aa5903aeff, Registry 1.97/727 and LL 3.92 for native validation. The archive manifest identifies individual artifacts.",
-      "2026-12-08 fixed-HEAD review supersedes pending-review qualification on the three Registry increment delivery references only. EVIDENCE_LIMIT CLOSED. The technical governance snapshot and operational pins remain unchanged."
+      "2026-12-08 fixed-HEAD review supersedes pending-review qualification on the three Registry increment delivery references only. EVIDENCE_LIMIT CLOSED. The technical governance snapshot and operational pins remain unchanged.",
+      "2026-12-11 CJ-LL-077 gate-only R4: two historical uploaded source/report hashes independently rehashed; all 745 previous records retained; no runtime pin promotion or independent Windows execution."
     ],
-    "distinct_64_hex_values_records_only": 606
+    "distinct_64_hex_values_records_only": 608
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -9608,6 +9609,38 @@
       "verification": "OWNER_REPORTED_HASH_RAW_LOCAL_REPORT_NOT_INDEPENDENTLY_READ",
       "object": "Testing/Runs/F06-R4-OFFLINE-20261210-214233-6bc22543/result.json",
       "value": "c3d059a942f38b9bc3f279ac84ff0a6115e85def9ddbb42e4b21f02a6ef1dfb9"
+    },
+    "CJ_B53_F06_LL077_GATE_R4_SOURCE_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-11 — CJ-LL-077 R4 gate-only PASS_SCOPED (historical cause OPEN)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/89#issuecomment-7617138897",
+      "date": "2026-12-11",
+      "checkpoint_commit": "c51357b02a8759b73798c00a0859ee8c66093249",
+      "type": "SCRIPT_SHA256",
+      "verification": "UPLOADED_ORIGINAL_BYTES_INDEPENDENTLY_REHASHED; WINDOWS_RUN_OWNER_REPORTED",
+      "object": "Testing/Runs/F06-R4-CJ-LL-077-Gate-R4.ps1",
+      "value": "913f4d733e472d867d9df764be50a9fbd97b6cd06fab3d2b8c71d1e7968a0436"
+    },
+    "CJ_B53_F06_LL077_GATE_R4_REPORT_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-11 — CJ-LL-077 R4 gate-only PASS_SCOPED (historical cause OPEN)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/89#issuecomment-7617138897",
+      "date": "2026-12-11",
+      "checkpoint_commit": "c51357b02a8759b73798c00a0859ee8c66093249",
+      "type": "REPORT_SHA256",
+      "verification": "UPLOADED_ORIGINAL_BYTES_INDEPENDENTLY_REHASHED; WINDOWS_RUN_OWNER_REPORTED",
+      "object": "Testing/Runs/F06-R4-CJ-LL-077-GATE-R4-20261211-101928-ff3dedc5e46742379afd2658977bec6a/gate-result.json",
+      "value": "5ceac745340d5c43eea337fb11e4e176572771acd571a550edfcc3bb6c214fe8"
     }
   },
   "network_baseline": {
@@ -10544,6 +10577,12 @@
       "version": "2.04",
       "change": "Six historical R4 fixed source and report references; 45/45 scoped offline PASS, final launcher Git status gate FAIL, CJ-LL-077 OPEN. Two source hashes independently recomputed; raw local report hash Owner-reported. Preserve 739 prior records and operational/technical pins.",
       "prior_registry_blob": "d52b212a6b0094763db8cfd6d240c359ab726d22"
+    },
+    {
+      "date": "2026-12-11",
+      "version": "2.05",
+      "change": "Two immutable historical CJ-LL-077 R4 gate-only source/report references; original failure and historical cause OPEN. No operational pin change.",
+      "prior_registry_blob": "7a4336e0ab5f8b3d73dc6459b355a13fee036aeb"
     }
   ],
   "diagnostic_image_inventory": {
