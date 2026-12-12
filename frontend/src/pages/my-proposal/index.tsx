@@ -440,7 +440,7 @@ function MyProposal({ guard }: PrivacyPageProps) {
             placeholder='为什么你倾向这个方案？说说你的想法和期待……' maxlength={500}
             value={reason} disabled={!inputsEnabled} onInput={e => setReason(e.detail.value)}
           />
-          <Text className='proposal-hint'>不用担心谁的方案更好，重要的是让另一半理解你的想法。</Text>
+          <Text className='proposal-hint'>不用担心谁的方案更好，重要的是让另一半理解你的想法。当前测试版中，已保存的方案、理由和条件可能被当前伴侣读取，请勿填写不希望对方看到的内容。</Text>
         </View>
 
         {/* 高级条件是主动选择的附加功能。收起时不显示大块表单。 */}
