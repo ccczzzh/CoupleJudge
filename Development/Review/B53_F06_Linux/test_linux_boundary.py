@@ -6,6 +6,7 @@ import os
 import select
 from pathlib import Path
 import socket
+import sys
 import tempfile
 import time
 import unittest
@@ -42,6 +43,11 @@ def worker(path, mode):
             lease = watchdog.arm(1.0)
             if mode != "incomplete":
                 watchdog.disarm(lease)
+        if mode == "descendant":
+            # Exec closes the watchdog descriptors. Leave the original
+            # session too, so process-group cleanup would be insufficient.
+            os.posix_spawn(sys.executable, [sys.executable, "-B", __file__, "--linger"],
+                           os.environ, setsid=True)
 
 
 def observer(channel, path, mode, fixture_scalar):
@@ -53,9 +59,30 @@ def observer(channel, path, mode, fixture_scalar):
         launch = data.startswith(b'["launch",')
         if mode == "no_audit" and not launch:
             os._exit(0)
+        if mode == "old_report" and not launch:
+            import json
+            data = f.encode(json.loads(data)[:2])
         return sign(key, data + (b"!" if mode == "tamper" and not launch else b""))
 
-    f.observe(watchdog.supervise, worker, (path, mode), channel, attest)
+    def supervise(*args, **kwargs):
+        result = watchdog.supervise(*args, **kwargs)
+        if mode == "descendant" and result == f.SUCCESS:
+            child, = Path("/proc/thread-self/children").read_text().split()
+            state = Path(f"/proc/{child}/stat").read_bytes().rsplit(b") ", 1)[1].split()[0]
+            if state in (b"R", b"S"):
+                (Path(path).parent / "survivor").write_text(child)
+        return result
+
+    if mode == "no_namespace":
+        # The old topology (ordinary observer and worker) has no PID 1.
+        channel.sendall(f"{os.getpid()} {os.getpid()}".encode())
+        channel.settimeout(3)
+        channel.recv(1)
+        return
+    try:
+        f.observe(supervise, worker, (path, mode), channel, attest)
+    except PermissionError:
+        os._exit(74)
     if mode == "cleanup_failed":
         os._exit(19)
 
@@ -156,6 +183,24 @@ class Boundary(unittest.TestCase):
             self.run_case("timeout")
         self.assertFalse(list(self.root.glob("*.consumed")))
 
+    def test_no_namespace_no_issue(self):
+        with self.assertRaises(PermissionError):
+            self.run_case("no_namespace")
+        self.assertFalse(list(self.root.glob("*.issued")))
+        self.assertFalse(list(self.root.glob("*.audit")))
+
+    def test_worker_exited_live_descendant(self):
+        with self.assertRaises(PermissionError):
+            self.run_case("descendant")
+        self.assertTrue(list(self.root.glob("*.consumed")))
+        self.assertFalse(list(self.root.glob("*.audit")))
+        pid = int((self.root / "survivor").read_text())
+        for _ in range(100):
+            if not Path(f"/proc/{pid}").exists():
+                break
+            time.sleep(.01)
+        self.assertFalse(Path(f"/proc/{pid}").exists())
+
     def test_parent_death(self):
         ctx = mp.get_context("spawn")
         reader, writer = ctx.Pipe(False)
@@ -212,7 +257,7 @@ class Boundary(unittest.TestCase):
             f.record(fd, self.approval, "issued", b"test")
 
     def test_failed_observation(self):
-        for mode in ("tamper", "crash", "no_lease", "incomplete", "no_audit"):
+        for mode in ("tamper", "crash", "no_lease", "incomplete", "no_audit", "old_report"):
             with self.subTest(mode=mode):
                 self.approval = replace(self.approval, ident=uuid.uuid4())
                 self.signature = sign(self.owner, self.approval.payload())
@@ -223,4 +268,7 @@ class Boundary(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--linger"]:
+        time.sleep(8)
+        sys.exit(0)
     unittest.main()

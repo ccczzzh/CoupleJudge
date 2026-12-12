@@ -5,10 +5,12 @@ Only a trusted observer may supply the launch channel and watchdog result.
 Same-UID fixtures cannot establish a protected host or distinct OS accounts.
 """
 import array
+import ctypes
 import hashlib
 import json
 import os
 import select
+import signal
 import socket
 import stat
 import struct
@@ -24,6 +26,7 @@ from cryptography.hazmat.primitives.asymmetric import ec, utils
 SCOPE = "B53/F06/R33/synthetic"
 CREDENTIALS = struct.Struct("iII")
 SUCCESS = dict(reason="child_exit", exitcode=0, worker_dead=True, armed=1, completed=1)
+EMPTY = "pidns-init/ECHILD/__WALL/v1"
 
 
 def require(ok):
@@ -117,6 +120,13 @@ def generation(pid):
     return int(fields[1]), int(fields[19])
 
 
+def pid_chain(pid):
+    for line in Path(f"/proc/{pid}/status").read_bytes().splitlines():
+        if line.startswith(b"NSpid:"):
+            return list(map(int, line.split()[1:]))
+    raise PermissionError("missing kernel namespace identity")
+
+
 @contextmanager
 def held(pid, parent, uid):
     fd = os.pidfd_open(pid)
@@ -187,19 +197,27 @@ def issue(policy, approval, signature, build_signature, read_snapshot, directory
         require(0 < timeout <= 10 and observer.is_alive())
         deadline = time.monotonic() + timeout
         check()
-        worker = int(receive())
-        with held(worker, observer.pid, policy.worker_uid) as (child_fd, child_start):
+        init, worker = map(int, receive().split())
+        with (held(init, observer.pid, policy.observer_uid) as (init_fd, init_start),
+              held(worker, init, policy.worker_uid) as (child_fd, child_start)):
+            # PID 1 is a direct child of the pinned observer in a new namespace.
+            # Its supervised child must share that namespace (no further nesting).
+            require(pid_chain(observer.pid) == [observer.pid])
+            require(pid_chain(init) == [init, 1])
+            chain = pid_chain(worker)
+            require(len(chain) == 2 and chain[0] == worker and chain[1] > 1)
             launch = [digest(approval.payload()), observer.pid, obs_start, worker, child_start,
-                      os.urandom(32).hex()]
+                      os.urandom(32).hex(), ["pidns", init, init_start, chain[1]]]
             channel.settimeout(remaining(deadline))
             channel.sendall(encode(launch))
             attestation = receive()
             verify(policy.observer_key, encode(["launch", launch]), attestation)
             check()
+            handles = [obs_fd, init_fd, child_fd]
+            require(not select.select(handles, [], [], 0)[0])
             record(directory, approval, "issued", encode([launch, attestation.hex()]))
             listener.settimeout(remaining(deadline))
             with listener.accept()[0] as conn:
-                handles = [obs_fd, child_fd]
                 redeem(conn, worker, policy.worker_uid, handles, deadline, os.urandom(32))
                 check()
                 record(directory, approval, "consumed", encode(launch))
@@ -209,9 +227,9 @@ def issue(policy, approval, signature, build_signature, read_snapshot, directory
                 conn.sendall(b"ok")
             proof = receive()
             require(select.select([child_fd], [], [], 0)[0])
-        observer.join(remaining(deadline))
-        require(observer.exitcode == 0)
-        report = encode([launch, SUCCESS])
+            observer.join(remaining(deadline))
+            require(observer.exitcode == 0 and select.select([init_fd], [], [], 0)[0])
+        report = encode([launch, SUCCESS, EMPTY])
         verify(policy.observer_key, report, proof)
         check()
         record(directory, approval, "audit", encode([report.hex(), proof.hex(),
@@ -221,7 +239,26 @@ def issue(policy, approval, signature, build_signature, read_snapshot, directory
 
 
 def observe(supervise, target, args, channel, sign):
-    """Observer process only. Supervisor owns and reaps the single worker."""
+    """Dedicated single-threaded observer. No host ID maps or fallback."""
+    outer = os.getpid()
+    os.unshare(os.CLONE_NEWUSER | os.CLONE_NEWPID)
+    init = os.fork()
+    if init:
+        require(os.waitpid(init, 0) == (init, 0))
+        return
+    try:
+        # The parent is outside this PID namespace (getppid() is zero).
+        # Check the parent through the original procfs after arming PDEATHSIG.
+        require(ctypes.CDLL(None).prctl(1, signal.SIGKILL, 0, 0, 0) == 0)
+        host = int(os.readlink("/proc/self"))
+        require(os.getpid() == 1 and generation(host)[0] == outer)
+        _inside_namespace(supervise, target, args, channel, sign, outer, host)
+    except BaseException:
+        os._exit(74)
+    os._exit(0)
+
+
+def _inside_namespace(supervise, target, args, channel, sign, outer, host):
     launch = None
 
     def started(pid):
@@ -229,16 +266,30 @@ def observe(supervise, target, args, channel, sign):
         worker_fd = os.pidfd_open(pid)
         stack.callback(os.close, worker_fd)
         channel.settimeout(5)
-        channel.sendall(str(pid).encode())
+        # This procfs is mounted in the issuer's namespace. Never take the
+        # host PID from a worker packet or confuse it with a namespace PID.
+        worker, = map(int, Path("/proc/thread-self/children").read_bytes().split())
+        require(pid_chain(worker) == [worker, pid])
+        channel.sendall(f"{host} {worker}".encode())
         packet = channel.recv(1024)
         if not packet:
             return
         launch = json.loads(packet)
-        require(launch[1:5] == [os.getpid(), generation(os.getpid())[1], pid, generation(pid)[1]])
+        require(launch[1:5] == [outer, generation(outer)[1], worker, generation(worker)[1]])
+        require(launch[6] == ["pidns", host, generation(host)[1], pid])
         require(not select.select([worker_fd], [], [], 0)[0])
         channel.sendall(sign(encode(["launch", launch])))
 
     with ExitStack() as stack:
         result = supervise(target, args, on_start=started, lifetime=6)
     if launch is not None:
-        channel.sendall(sign(encode([launch, result])))
+        # After Supervisor reaps the direct child, any surviving subtree
+        # has a root adopted by namespace init. Include non-SIGCHLD clones.
+        # A pending zombie or a live child (None) also denies success.
+        try:
+            os.waitid(os.P_ALL, 0, os.WEXITED | os.WNOHANG | os.WNOWAIT | 0x40000000)
+        except ChildProcessError:
+            channel.sendall(sign(encode([launch, result, EMPTY])))
+            return
+        # Exiting namespace PID 1 makes Linux kill and reap all survivors.
+        raise PermissionError("namespace not empty")
