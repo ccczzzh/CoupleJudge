@@ -15,9 +15,9 @@ class ConfirmationInput(BaseModel):
 class FeedbackInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     expected_revision: int | None = Field(default=None, ge=1, strict=True)
-    satisfaction_score: int = Field(ge=1, le=5)
+    satisfaction_score: int = Field(ge=1, le=5, strict=True)
     would_repeat: Literal["yes", "no", "maybe"] | None = None
-    resolved: bool | None = None
+    resolved: bool | None = Field(default=None, strict=True)
 
 
 class MyFeedback(BaseModel):

@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 class RevisionInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    expected_revision: int = Field(ge=1)
+    expected_revision: int = Field(ge=1, strict=True)
     final_choice: Literal["option_a", "option_b", "other", "undecided"]
     other_detail: str | None = Field(default=None, max_length=2000)
     reason: str = Field(min_length=1, max_length=1000)

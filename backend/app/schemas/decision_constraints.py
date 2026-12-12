@@ -15,11 +15,11 @@ Currency = Literal["CNY", "GBP", "USD", "EUR"]
 
 class ConstraintInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    budget_max_minor: int | None = Field(default=None, ge=0, le=1_000_000_000)
-    available_minutes: int | None = Field(default=None, ge=1, le=10_080)
+    budget_max_minor: int | None = Field(default=None, ge=0, le=1_000_000_000, strict=True)
+    available_minutes: int | None = Field(default=None, ge=1, le=10_080, strict=True)
     required_features: list[Feature] = Field(default_factory=list, max_length=7)
-    option_cost_minor: int | None = Field(default=None, ge=0, le=1_000_000_000)
-    option_minutes: int | None = Field(default=None, ge=1, le=10_080)
+    option_cost_minor: int | None = Field(default=None, ge=0, le=1_000_000_000, strict=True)
+    option_minutes: int | None = Field(default=None, ge=1, le=10_080, strict=True)
     offered_features: list[Feature] = Field(default_factory=list, max_length=7)
     currency: Currency | None = None
 
