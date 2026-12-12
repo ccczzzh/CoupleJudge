@@ -11,10 +11,24 @@ interface LoginResponse {
 
 // 避免多个页面同时重复发起微信登录
 let pendingLogin: Promise<void> | null = null
+// A declined declaration must not trigger repeated automatic prompts in this run.
+let adultDeclarationDeclined = false
 
 async function performWechatLogin(): Promise<void> {
   getAuthSession()
   const generation = authGeneration()
+  const declaration = await Taro.showModal({
+    title: '年龄确认',
+    content: '本产品仅面向年满18周岁的用户。请确认你已满18周岁，取消则不登录。',
+    confirmText: '已成年',
+    cancelText: '取消'
+  })
+  if (generation !== authGeneration()) throw new Error('登录状态已变化')
+  if (declaration.confirm !== true) {
+    adultDeclarationDeclined = true
+    throw new Error('未确认已满18周岁，未登录')
+  }
+  adultDeclarationDeclined = false
   const loginResult = await Taro.login()
   if (generation !== authGeneration()) throw new Error('登录状态已变化')
 
@@ -29,7 +43,8 @@ async function performWechatLogin(): Promise<void> {
       'content-type': 'application/json'
     },
     data: {
-      code: loginResult.code
+      code: loginResult.code,
+      adult_confirmed: true
     }
   })
 
@@ -57,8 +72,9 @@ if (
 }
 
 // 供应用启动、首页重试等场景调用
-export function loginWithWechat(): Promise<void> {
+export function loginWithWechat(interactive = false): Promise<void> {
   if (!pendingLogin) {
+    if (adultDeclarationDeclined && !interactive) return Promise.reject(new Error('请在个人页面主动重新登录'))
     pendingLogin = performWechatLogin().then(
       () => { pendingLogin = null },
       error => { pendingLogin = null; throw error }

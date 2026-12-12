@@ -275,7 +275,7 @@ function Profile({ guard }: PrivacyPageProps) {
         ) : status === 'signed_out' ? (
           <>
             <Text style={mutedStyle}>本应用会话已退出；需要时可重新登录。</Text>
-            <Button style={secondaryButtonStyle} onClick={() => guard.fire(async () => { try { await loginWithWechat() } catch { guard.fire(() => Taro.showToast({title:'登录失败，请重试',icon:'none'})) } })}>重新登录并查看</Button>
+            <Button style={secondaryButtonStyle} onClick={() => guard.fire(async () => { try { await loginWithWechat(true) } catch { guard.fire(() => Taro.showToast({title:'登录失败，请重试',icon:'none'})) } })}>重新登录并查看</Button>
           </>
         ) : (
           <>
