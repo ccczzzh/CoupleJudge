@@ -1,6 +1,6 @@
 # BTWN / CoupleJudge — Project Control Center
 
-> **唯一中央导航入口 / Single Project Navigation Gateway**  
+> **唯一中央开发执行入口 / Single Project Execution Gateway**  
 > 仓库：`ccczzzh/CoupleJudge` · 默认分支：`main`  
 > 本文件负责告诉所有 AI、开发人员、测试人员和独立审查员：先看什么、按任务类型再看什么、每份文件的权责是什么，以及如何避免重复工作。
 
@@ -15,6 +15,16 @@
 7. **读取过程中或执行过程中一旦发现权威信息有变化，必须及时同步更新对应文件**（例如新经验写入 Lessons Learned、任务状态变化写入 TODO、基线变化写入 Baseline Registry）；不得只在聊天中提及或留待下次处理。若当前任务明确限定为只读、没有写入授权或缺少必要证据，则不得越权修改，应在交付报告中列出待更新文件、建议内容和阻塞原因。
 
 **最小读取原则：** 本文件提供一站式入口，但不意味着所有任务只需读一个文件。执行数据库恢复、安全审查、部署或发布时，必须继续读取相应的具体规范、任务条款和证据。
+
+### 0.1 Owner 简短指令与三阶段执行
+
+Owner 发出“读取 GitHub 中央文件”“读取中央文件，继续开发”“继续开发”或等效指令时，从本文件最新已提交的 main 开始，按 [AGENTS.md](AGENTS.md) 和 [CJ-STD-001](docs/standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md)（尤其 §6.1、§9–11）执行当前已授权工作，而非只读后汇报。明确要求只读、进度查询、独立审查或指定范围时，遵守该限定及角色边界。此触发是对现有授权的执行指令，不是新增任务、操作权限、审批、自动后台运行或发布授权。
+
+- **PREPARE / 准备：** 合并 §3、§4、§5 的必要检查；确认当前 P0、范围、验收、停止条件、任务认领、实际源码/依赖、分支/PR、证据和基线。每次开发主动检索公共资产索引与相似错误，而不只是打开链接。
+- **EXECUTE / 执行：** 依 AGENTS §6 复用现有成果，最小完整改动，必要增量测试；保留失败、根因及所有适用强制门禁。
+- **COMPLETE / 完成：** 依 §8 更新实际受影响的既有记录，核验远程内容及链接；按 CJ-STD-001 §6.1 自动推进下一项无阻塞且已授权的 P0。全部 P0 完成即最终验收，停止正常开发。独立审查、合并、运行、数据、部署、发布等需另行授权的事项仍按现行规则停止等待。
+
+合并检查并复用仍有效的证据；不因进入新聊天而重复实施，不新增专用管理文件、治理 Batch 或为效率规则再创建治理项目。无法读取必要来源、权限不清、实际风险或必要门禁未通过时，仅暂停受影响工作；独立已授权 P0 仅在现行限制允许时继续。
 
 ## 1. 权威文件与职责边界
 
@@ -34,6 +44,7 @@
 | [V1.0 P0/P1/P2 分类登记表](docs/security-privacy/BTWN_V1_0_PRIORITY_CLASSIFICATION_REGISTER.md) | 任务分级目录、新增任务标签、额外 Step 和强制分级流程 | 不自动批准任务或改变状态 |
 | [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) | 多账号/多设备/多 AI 协作、角色、claim、单一写入者和交接 | 不替代 Owner 对范围/风险的批准 |
 | [Documentation Index](docs/INDEX.md) | 全仓库文档分类索引 | 不替代本中央入口和各文件权责 |
+| [Reusable README](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/README.md) · [资产 INDEX](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md) · [CONTRIBUTING / RDC-STD-001](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/CONTRIBUTING.md) · [STANDARD / RDC-STD-002](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/STANDARD.md) · [ADGF v1.0](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/categories/project-management/candidate/ADGF/v1.0/ADGF_v1.0_Workflow.md) · [RDC-STD-003](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/standards/TEST_RUNNER_STANDARD.md) | 公共开发规范、ADGF 与可复用资产的当前入口 | 不替代项目批准范围、资产适用性检查或独立验收 |
 
 ## 2. 任务状态、优先级和审批原则
 
@@ -57,7 +68,7 @@
 - [ ] 涉及产品功能时阅读 [Whole-Program Scope Policy](docs/product/BTWN_PROGRAM_SCOPE_POLICY.md) 和 [V1.0 Release Scope](docs/product/BTWN_V1_0_RELEASE_SCOPE.md)。
 - [ ] 涉及多 AI/账号/设备/会话协作时阅读 [Multi-Account AI Collaboration Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md)。
 - [ ] 涉及安全/隐私任务时阅读 [优先级政策](docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md)、[任务分解](docs/security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md) 和 [分类登记表](docs/security-privacy/BTWN_V1_0_PRIORITY_CLASSIFICATION_REGISTER.md)。
-- [ ] 阅读 [Reusable-tools shared rules / ADGF](https://github.com/ccczzzh/Reusable-tools-and-code-files) 当前有效版本及适用规则。
+- [ ] 读取 [Reusable README](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/README.md) · [资产 INDEX](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md) · [CONTRIBUTING / RDC-STD-001](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/CONTRIBUTING.md) · [STANDARD / RDC-STD-002](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/STANDARD.md) · [ADGF v1.0](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/categories/project-management/candidate/ADGF/v1.0/ADGF_v1.0_Workflow.md) · [RDC-STD-003](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/standards/TEST_RUNNER_STANDARD.md) 的当前有效内容；按 §5 主动查找可复用代码、工具、算法、测试及经验，检查来源、版本、许可、安全、兼容性和验收范围。ADGF v1.0 原件仍为候选；执行 Owner 已采用的原则和现行项目规范，不推定自动化已安装或运行验收通过。
 - [ ] 识别权限边界：只读、文档修改、代码修改、测试执行、数据库/Docker/部署/外部副作用；未获明确授权不得扩大范围。
 
 ## 4. 按任务类型快速路由
@@ -79,14 +90,16 @@
 
 ## 5. 防止重复工作：必须先查的来源
 
-开始任何重复性工作（开发、测试、脚本、复测、PR 审查、故障诊断）前，按相关性检查：
+每次开发任务开始或恢复、以及故障诊断/复测前，按相关性主动检索（只读审查按其范围适用）：
 
 1. [LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md)：相同/相似错误是否已有根因、修复、限制或禁止重试记录。
 2. [TODOLIST.md](TODOLIST.md)：任务是否已完成、部分完成、阻塞、取消或等待证据。
 3. 最新 [Daily Handover](docs/)：上一位执行者实际做到了哪一步、哪些资源仍在运行、哪些动作被禁止。
 4. [BASELINE_REGISTRY.json](docs/BASELINE_REGISTRY.json)：是否存在精确 Commit、环境、容器、镜像、Volume、数据库或工具版本基线。
 5. 相关 PR、Commit、测试报告、证据文件：核实范围、输入、输出、失败、跳过项和 SHA；不能只看总结。
-6. 多 AI 工作时，检查 [Multi-Account Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) 中的现有任务认领和单一写入者安排。
+6. 检查 [Multi-Account Policy](docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) 及现有 claim/PR/任务认领、相关源码、调用关系、依赖与配置；确认单一写入者及无冲突。
+7. [Reusable 资产 INDEX](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md)：按任务 ID、功能/模块、技术、平台和错误关键词检索，并打开命中资产实际内容/来源/验证证据。优先复用项目已有成果，其次经适用性核验的公共资产、平台原生功能/标准库及已装依赖，再考虑最小新代码。没有合适结果则简记原因；不可读取不等于无结果。
+8. 测试证据只在需求、受影响源码/依赖/配置/环境、输入与验收条件仍适用且没有强制新测试时复用；仅验证变化和必需门禁，不能将历史或合成 PASS 扩大为当前实际验收。
 
 **禁止：** 不查历史记录就重新跑同一脚本/测试；覆盖旧失败证据；把聊天摘要当成仓库事实；把“计划执行”写成“已执行”；没有新假设/新输入/修复依据时重复尝试。
 
@@ -95,7 +108,7 @@
 - 新增文档必须进入 [docs/INDEX.md](docs/INDEX.md)，并从相关父文件链接；必要时在 README/AGENTS 增加入口。
 - 保持一个事实来源：状态只写 TODO；交接只写 Handover；错误/防重复经验写 Lessons Learned；环境身份写 Baseline Registry；范围写 Release Scope；分级规则写 Priority Policy/Register。
 - 新增或额外 Step 按 Priority Register §7 标记，并记录 ID、分级理由、验收标准、证据来源、状态及 Owner 审批要求。
-- 任何链接修改后必须回读并验证目标路径；不要猜测路径或复用未经核验的链接。
+- 同仓库使用相对链接；跨仓库使用完整 GitHub URL。现行规则指向有效入口，历史证据使用固定 Commit/Run ID；最新 Handover 通过目录识别日期最新且已提交文件，不以旧固定链接冒充当前。新增/修改链接回读验证目标仓库、路径、必要章节锚点及引用范围；需要时更新父级及返回入口。不要猜测路径或复用未经核验的链接。
 - 不能只因本文件列出链接就声称已经阅读、验证或获准操作目标文件。
 
 ## 7. 冲突、授权与停止条件
@@ -152,4 +165,4 @@
 
 **维护原则：** 本文件只维护导航、职责、路由和流程入口。具体规则与状态仍由对应权威文件管理，避免多份副本漂移。
 
-**Last updated:** 2026-12-08 (Europe/London)
+**Last updated:** 2026-12-11 (Europe/London)

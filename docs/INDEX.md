@@ -7,14 +7,15 @@
 ## 1. 项目入口
 
 | 文档 | 用途 |
-| [PROJECT_CONTROL_CENTER.md — 中央项目控制中心](../PROJECT_CONTROL_CENTER.md) | 所有 AI/开发/测试/审查任务的唯一导航入口：权威文件职责、任务路由、预检、防重复、授权和结束同步流程 |
 |---|---|
+| [PROJECT_CONTROL_CENTER.md — 中央项目控制中心](../PROJECT_CONTROL_CENTER.md) | 唯一开发执行入口：简短指令触发、适用预检、任务路由、复用、授权、验收及连续推进 |
 | [项目 README](../README.md) | 产品介绍、技术概览、当前状态和主要入口 |
 | [AGENTS.md — AI 开发总规则](../AGENTS.md) | 所有 AI 编程工具必须读取的统一规则入口 |
 | [Claude Code instructions](../CLAUDE.md) · [Gemini instructions](../GEMINI.md) · [GitHub Copilot instructions](../.github/copilot-instructions.md) · [Cursor rule](../.cursor/rules/couplejudge.mdc) | 各 AI 工具的自动加载入口，均指向 AGENTS.md |
 | [主开发 TODO](../TODOLIST.md) | 唯一当前开发任务与证据状态 |
 | [Lessons Learned](LESSONS_LEARNED.md) | 故障、根因、修复、复测和预防措施 |
 | [Baseline Registry](BASELINE_REGISTRY.json) | 固定基线及版本记录 |
+| [Reusable README](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/README.md) · [资产 INDEX](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md) · [ADGF v1.0](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/categories/project-management/candidate/ADGF/v1.0/ADGF_v1.0_Workflow.md) | 公共规范及资产检索入口；完整适用规则由中央文件路由 |
 | [Multi-Account AI Collaboration Policy](standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) | 集中式 AI 团队职责、跨账号/会话协作、单一写入者、审查及交接 |
 
 ## 2. 产品范围与发行规划
