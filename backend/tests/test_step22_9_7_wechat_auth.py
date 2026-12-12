@@ -45,7 +45,7 @@ class TestWechatAuthentication(unittest.TestCase):
 
     def login(self, openid="openid-user-123"):
         with patch("app.api.auth.exchange_wechat_code", return_value=openid):
-            return self.client.post("/api/v1/auth/wechat/login", json={"code": "short-lived-wechat-code"})
+            return self.client.post("/api/v1/auth/wechat/login", json={"code": "short-lived-wechat-code", "adult_confirmed": True})
 
     def test_missing_bearer_returns_401_and_no_x_user_id(self):
         r = self.client.get("/api/v1/couples/me")
@@ -100,13 +100,13 @@ class TestWechatAuthentication(unittest.TestCase):
         self.assertEqual(self.client.get("/api/v1/couples/me", headers={"Authorization": "Bearer " + token}).status_code, 401)
 
     def test_invalid_payload_no_client_identifiers(self):
-        self.assertEqual(self.client.post("/api/v1/auth/wechat/login", json={"code": ""}).status_code, 422)
-        self.assertEqual(self.client.post("/api/v1/auth/wechat/login", json={"code": "test", "openid": "spoofed"}).status_code, 422)
-        self.assertEqual(self.client.post("/api/v1/auth/wechat/login", json={"code": "a b"}).status_code, 422)
+        self.assertEqual(self.client.post("/api/v1/auth/wechat/login", json={"code": "", "adult_confirmed": True}).status_code, 422)
+        self.assertEqual(self.client.post("/api/v1/auth/wechat/login", json={"code": "test", "adult_confirmed": True, "openid": "spoofed"}).status_code, 422)
+        self.assertEqual(self.client.post("/api/v1/auth/wechat/login", json={"code": "a b", "adult_confirmed": True}).status_code, 422)
 
     def test_failed_wechat_exchange_does_not_create_any_user(self):
         with patch("app.api.auth.exchange_wechat_code", side_effect=HTTPException(status_code=401, detail="无效的微信登录凭证")):
-            r = self.client.post("/api/v1/auth/wechat/login", json={"code": "invalid-code"})
+            r = self.client.post("/api/v1/auth/wechat/login", json={"code": "invalid-code", "adult_confirmed": True})
         self.assertEqual(r.status_code, 401)
         with _session_factory()() as db:
             self.assertEqual(len(db.scalars(select(User)).all()), 0)

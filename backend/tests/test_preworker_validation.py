@@ -25,6 +25,7 @@ EXIT = "/api/v1/couples/unlink/safety-exit"
 CREATE = "/api/v1/couples/invites"
 ACCEPT = CREATE + "/accept"
 CODE = b'{"code":"ABCDEFGHIJKL"}'
+LOGIN_CODE = b'{"code":"ABCDEFGHIJKL","adult_confirmed":true}'
 
 
 class _BoundaryCase(unittest.IsolatedAsyncioTestCase):
@@ -101,6 +102,20 @@ class PreworkerValidation(_BoundaryCase):
         await self.denied(AccountInviteBoundary, "POST", "/api/v1/couples/invites",
                           b'{"ttl_minutes":30,"inviter_id":"probe"}')
 
+    async def test_login_requires_explicit_adult_declaration_before_worker(self):
+        # The same parser/model is used by the real restricted login boundary.
+        model = account.ROUTES[LOGIN][1]
+        self.assertIs(parse_payload(LOGIN_CODE, model).adult_confirmed, True)
+        for raw in (b'{"code":"probe"}',
+                    b'{"code":"probe","adult_confirmed":false}',
+                    b'{"code":"probe","adult_confirmed":null}',
+                    b'{"code":"probe","adult_confirmed":1}',
+                    b'{"code":"probe","adult_confirmed":"true"}',
+                    b'{"code":"probe","adult_confirmed":true,"adult_confirmed":false}',
+                    b'{"code":"probe","adult_confirmed":true,"birth_date":"2000-01-01"}'):
+            with self.subTest(body=raw):
+                await self.denied(AccountInviteBoundary, "POST", LOGIN, raw)
+
     async def test_business_and_unlink_denials(self):
         await self.denied(BusinessWriteSafeSend, "PATCH", PROPOSAL,
                           b'{"option":"probe","created_by":"other"}')
@@ -142,15 +157,15 @@ class AttemptLimits(_BoundaryCase):
             with self.assertNoLogs(level="INFO"):
                 for i in range(10):
                     await self.denied(AccountInviteBoundary, "POST", LOGIN,
-                                      json.dumps({"code": f"fixture-{i}"}).encode(), status=401,
+                                      json.dumps({"code": f"fixture-{i}", "adult_confirmed": True}).encode(), status=401,
                                       extra=[(b"x-forwarded-for", str(i).encode())])
                 self.now += 9.99
                 with patch("anyio.to_thread.run_sync", side_effect=AssertionError("worker")):
-                    await self.denied(AccountInviteBoundary, "POST", LOGIN, CODE, status=429,
+                    await self.denied(AccountInviteBoundary, "POST", LOGIN, LOGIN_CODE, status=429,
                                       extra=[(b"forwarded", b"invalid"), (b"x-real-ip", b"other")])
                 self.assertEqual(exchange.call_count, 10)
                 self.now = 110.0
-                await self.denied(AccountInviteBoundary, "POST", LOGIN, CODE, status=401)
+                await self.denied(AccountInviteBoundary, "POST", LOGIN, LOGIN_CODE, status=401)
                 self.assertEqual(exchange.call_count, 11)
 
     async def test_verified_actor_not_token_or_forwarded_identity(self):
