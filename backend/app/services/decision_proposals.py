@@ -16,6 +16,20 @@ from app.models.couple import Couple
 from app.models.decision import Decision
 
 
+def proposal_is_complete(option: str | None, reason: str | None) -> bool:
+    return (isinstance(option, str) and bool(option.strip())
+            and isinstance(reason, str) and bool(reason.strip()))
+
+
+def proposals_revealed(decision: Decision) -> bool:
+    # Pending/declined or unknown invitations never reveal partner text.
+    # None is the existing pre-invitation legacy workflow.
+    if decision.invitation_status not in (None, "accepted"):
+        return False
+    return (proposal_is_complete(decision.option_a, decision.reason_a)
+            and proposal_is_complete(decision.option_b, decision.reason_b))
+
+
 def submit_partner_proposal(
     session: Session, *, case_id: UUID, actor_user_id: UUID, option: str, reason: str | None = None
 ) -> str:

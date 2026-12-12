@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from app.models import Couple, Decision
 from app.schemas.outcomes import OutcomeInput
 from app.services.decision_recommendations import safety_signal
+from app.services.decision_proposals import proposals_revealed
 
 
 def report_outcome(db: Session, *, case_id: UUID, actor: UUID, data: OutcomeInput) -> Decision:
@@ -32,8 +33,8 @@ def report_outcome(db: Session, *, case_id: UUID, actor: UUID, data: OutcomeInpu
         raise ValueError("另一半尚未接受邀请，不能提交决策结果")
     if decision.outcome_submitted or decision.status == "completed":
         raise ValueError("本次决策结果已提交，不允许重复覆盖")
-    if not (decision.option_a and decision.option_a.strip() and decision.option_b and decision.option_b.strip()):
-        raise ValueError("双方必须先分别提交 Option A 与 Option B")
+    if not proposals_revealed(decision):
+        raise ValueError("双方必须先分别提交完整的方案和理由")
     if decision.status not in {"created", "recommended", "awaiting_outcome"}:
         raise ValueError("当前决策状态不能提交结果")
 

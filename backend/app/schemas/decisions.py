@@ -42,6 +42,8 @@ class DecisionResult(BaseModel):
     reason_a: str | None
     option_b: str | None
     reason_b: str | None
+    my_proposal_submitted: bool
+    partner_proposal_submitted: bool
 
 
 class ProposalResult(BaseModel):

@@ -11,7 +11,18 @@ from app.models.couple import Couple
 from app.models.decision import Decision
 from app.models.compromise_record import CompromiseRecord  # noqa: F401
 from app.models.notification import Notification  # noqa: F401
-from app.services.decision_proposals import submit_partner_proposal
+from app.services.decision_proposals import submit_partner_proposal, proposals_revealed
+from app.api.decisions import read_decision
+from app.api.decision_invitations import get_pending_invitations
+from app.api.decision_constraints import get_constraints
+from app.api.recommendations import get_recommendation
+from app.services.decision_constraints import submit_constraints
+from app.services.decision_outcomes import report_outcome
+from app.services.outcome_revisions import revise_disputed_outcome
+from app.schemas.decision_constraints import ConstraintInput
+from app.schemas.outcomes import OutcomeInput
+from app.schemas.outcome_revisions import RevisionInput
+from fastapi import HTTPException
 
 
 class TestPartnerProposals(unittest.TestCase):
@@ -82,6 +93,129 @@ class TestPartnerProposals(unittest.TestCase):
             d.status='created'; couple.status='unlinked';s.flush()
             with self.assertRaises(ValueError):
                 submit_partner_proposal(s, case_id=d.case_id, actor_user_id=a.user_id, option='火锅')
+
+
+    def test_blind_proposal_both_submission_orders_and_edit(self):
+        for first_side in ("A", "B"):
+            with self.subTest(first_side=first_side), Session(self.engine) as s:
+                a, b, stranger, _, d = self.new_case(s)
+                d.invitation_status = "accepted"
+                first, second = (a, b) if first_side == "A" else (b, a)
+                first_key, second_key = first_side.lower(), "b" if first_side == "A" else "a"
+                submit_partner_proposal(s, case_id=d.case_id, actor_user_id=first.user_id,
+                                        option="first", reason="first reason")
+                own = read_decision(d.case_id, first.user_id, s).model_dump()
+                other = read_decision(d.case_id, second.user_id, s).model_dump()
+                self.assertEqual(own["option_" + first_key], "first")
+                self.assertEqual(own["reason_" + first_key], "first reason")
+                self.assertTrue(own["my_proposal_submitted"])
+                self.assertFalse(own["partner_proposal_submitted"])
+                self.assertIsNone(other["option_" + first_key])
+                self.assertIsNone(other["reason_" + first_key])
+                self.assertTrue(other["partner_proposal_submitted"])
+                self.assertFalse(other["my_proposal_submitted"])
+                with self.assertRaises(HTTPException) as error:
+                    read_decision(d.case_id, stranger.user_id, s)
+                self.assertEqual(error.exception.status_code, 404)
+                submit_partner_proposal(s, case_id=d.case_id, actor_user_id=second.user_id,
+                                        option="second", reason="second reason")
+                for member in (a, b):
+                    view = read_decision(d.case_id, member.user_id, s).model_dump()
+                    self.assertEqual(view["option_" + first_key], "first")
+                    self.assertEqual(view["reason_" + second_key], "second reason")
+                    self.assertTrue(view["my_proposal_submitted"])
+                    self.assertTrue(view["partner_proposal_submitted"])
+                submit_partner_proposal(s, case_id=d.case_id, actor_user_id=first.user_id,
+                                        option="edited", reason="edited reason")
+                self.assertEqual(read_decision(d.case_id, second.user_id, s).model_dump()
+                                 ["option_" + first_key], "edited")
+                self.assertEqual(getattr(d, "option_" + second_key), "second")
+                d.status = "recommended"
+                with self.assertRaises(ValueError):
+                    submit_partner_proposal(s, case_id=d.case_id, actor_user_id=first.user_id,
+                                            option="locked", reason="locked")
+
+    def test_pending_declined_and_incomplete_legacy_hide_text(self):
+        with Session(self.engine) as s:
+            a, b, _, couple, d = self.new_case(s)
+            d.option_a, d.reason_a = "private", "reason"
+            d.option_b, d.reason_b = "own", "own reason"
+            for status in ("pending", "declined"):
+                d.invitation_status = status
+                s.flush()
+                self.assertFalse(proposals_revealed(d))
+                self.assertIsNone(read_decision(d.case_id, b.user_id, s).option_a)
+                self.assertEqual(read_decision(d.case_id, b.user_id, s).option_b, "own")
+                if status == "pending":
+                    pending = get_pending_invitations(b.user_id, s, locked_couple_id=couple.couple_id)
+                    self.assertEqual(len(pending.invitations), 1)
+                    self.assertIsNone(pending.invitations[0].option_a)
+                    self.assertIsNone(pending.invitations[0].reason_a)
+            d.invitation_status, d.reason_b = None, "  "
+            self.assertFalse(proposals_revealed(d))
+            self.assertIsNone(read_decision(d.case_id, b.user_id, s).option_a)
+            self.assertEqual(read_decision(d.case_id, a.user_id, s).option_a, "private")
+            self.assertFalse(read_decision(d.case_id, a.user_id, s).partner_proposal_submitted)
+
+    def test_conditions_reveal_only_after_both_condition_saves(self):
+        for first_side in ("A", "B"):
+            with self.subTest(first_side=first_side), Session(self.engine) as s:
+                a, b, stranger, _, d = self.new_case(s)
+                d.invitation_status = "accepted"
+                for member in (a, b):
+                    submit_partner_proposal(s, case_id=d.case_id, actor_user_id=member.user_id,
+                                            option="option", reason="reason")
+                first, second = (a, b) if first_side == "A" else (b, a)
+                first_key = "partner_" + first_side.lower()
+                second_key = "partner_b" if first_side == "A" else "partner_a"
+                submit_constraints(s, case_id=d.case_id, actor=first.user_id,
+                                   payload=ConstraintInput(currency="GBP", budget_max_minor=100))
+                own = get_constraints(d.case_id, first.user_id, s).model_dump()
+                other = get_constraints(d.case_id, second.user_id, s).model_dump()
+                self.assertEqual(own[first_key]["budget_max_minor"], 100)
+                self.assertIsNone(other[first_key])
+                self.assertTrue(other[first_key + "_saved"])
+                self.assertFalse(other[second_key + "_saved"])
+                with self.assertRaises(HTTPException) as error:
+                    get_constraints(d.case_id, stranger.user_id, s)
+                self.assertEqual(error.exception.status_code, 404)
+                submit_constraints(s, case_id=d.case_id, actor=second.user_id,
+                                   payload=ConstraintInput(currency="GBP", budget_max_minor=200))
+                for member in (a, b):
+                    view = get_constraints(d.case_id, member.user_id, s).model_dump()
+                    self.assertEqual(view[first_key]["budget_max_minor"], 100)
+                    self.assertEqual(view[second_key]["budget_max_minor"], 200)
+                    self.assertTrue(view[first_key + "_saved"])
+                    self.assertTrue(view[second_key + "_saved"])
+                submit_constraints(s, case_id=d.case_id, actor=first.user_id,
+                                   payload=ConstraintInput(currency="GBP", budget_max_minor=300))
+                self.assertEqual(get_constraints(d.case_id, second.user_id, s).model_dump()
+                                 [first_key]["budget_max_minor"], 300)
+
+    def test_incomplete_legacy_derived_responses_fail_closed(self):
+        with Session(self.engine) as s:
+            a, b, _, _, d = self.new_case(s)
+            d.option_a, d.reason_a = "hidden", "private reason"
+            d.option_b, d.reason_b = "other", None
+            d.recommendation, d.recommendation_reason = "hidden", "private reason"
+            s.flush()
+            with self.assertRaises(HTTPException) as error:
+                get_recommendation(d.case_id, b.user_id, s)
+            self.assertEqual(error.exception.status_code, 404)
+            with self.assertRaises(ValueError):
+                report_outcome(s, case_id=d.case_id, actor=b.user_id,
+                               data=OutcomeInput(final_choice="option_a"))
+            self.assertFalse(d.outcome_submitted)
+            # Already shared historical outcome is not rewritten or deleted.
+            d.outcome_submitted, d.final_choice = True, "other"
+            d.final_decision, d.outcome_reported_by = "old shared result", b.user_id
+            d.status = "completed"
+            s.flush()
+            with self.assertRaises(ValueError):
+                revise_disputed_outcome(s, case_id=d.case_id, actor=b.user_id,
+                    data=RevisionInput(expected_revision=d.outcome_revision,
+                                       final_choice="option_a", reason="correction"))
+            self.assertEqual(d.final_decision, "old shared result")
 
 
 if __name__ == '__main__':

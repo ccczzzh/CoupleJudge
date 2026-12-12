@@ -1,6 +1,7 @@
 """Strict per-partner structured constraints; monetary values are minor units.
 
-Both partners can read each other's submitted constraints. No private feedback here.
+Only after both condition records are saved and both proposals complete may
+partners read each other's values. Submission flags remain visible.
 """
 from typing import Literal
 from uuid import UUID
@@ -46,4 +47,6 @@ class ConstraintsOverview(BaseModel):
     case_id: UUID
     partner_a: ConstraintResult | None
     partner_b: ConstraintResult | None
+    partner_a_saved: bool
+    partner_b_saved: bool
     editable: bool

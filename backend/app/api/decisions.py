@@ -14,7 +14,9 @@ from app.models import Couple, Decision
 from app.schemas.decisions import (
     DecisionCreate, DecisionResult, ProposalInput, ProposalResult,
 )
-from app.services.decision_proposals import submit_partner_proposal
+from app.services.decision_proposals import (
+    proposal_is_complete, proposals_revealed, submit_partner_proposal,
+)
 
 router = APIRouter(prefix="/decisions", tags=["decisions"])
 
@@ -30,14 +32,25 @@ def _get_authorised_decision(db: Session, case_id: UUID, actor: UUID) -> Decisio
     return decision
 
 
-def _result(decision: Decision) -> DecisionResult:
+def _result(decision: Decision, *, actor: UUID, db: Session) -> DecisionResult:
+    couple = db.get(Couple, decision.couple_id)
+    if couple is None or actor not in (couple.partner_a_id, couple.partner_b_id):
+        raise HTTPException(status_code=404, detail="决策不存在")
+    is_a = actor == couple.partner_a_id
+    reveal = proposals_revealed(decision)
+    a_submitted = proposal_is_complete(decision.option_a, decision.reason_a)
+    b_submitted = proposal_is_complete(decision.option_b, decision.reason_b)
     return DecisionResult(
         case_id=decision.case_id, couple_id=decision.couple_id,
         created_by=decision.created_by, title=decision.title,
         description=decision.description, status=decision.status,
         invitation_status=decision.invitation_status,
-        option_a=decision.option_a, reason_a=decision.reason_a,
-        option_b=decision.option_b, reason_b=decision.reason_b,
+        option_a=decision.option_a if is_a or reveal else None,
+        reason_a=decision.reason_a if is_a or reveal else None,
+        option_b=decision.option_b if not is_a or reveal else None,
+        reason_b=decision.reason_b if not is_a or reveal else None,
+        my_proposal_submitted=a_submitted if is_a else b_submitted,
+        partner_proposal_submitted=b_submitted if is_a else a_submitted,
     )
 
 
@@ -65,7 +78,7 @@ def create_decision(
         )
         db.add(decision)
         db.flush()
-        result = _result(decision)
+        result = _result(decision, actor=actor, db=db)
     return result
 
 
@@ -85,10 +98,6 @@ class DecisionListResult(BaseModel):
     decisions: list[DecisionListItem]
     has_more: bool
     next_offset: int | None
-
-
-def _has_complete_proposal(option: str | None, reason: str | None) -> bool:
-    return bool(option and option.strip() and reason and reason.strip())
 
 
 def list_my_decisions(
@@ -136,11 +145,11 @@ def list_my_decisions(
                 status=decision.status,
                 invitation_status=decision.invitation_status,
                 created_by_me=decision.created_by == actor,
-                my_proposal_submitted=_has_complete_proposal(
+                my_proposal_submitted=proposal_is_complete(
                     decision.option_a if mine_is_a else decision.option_b,
                     decision.reason_a if mine_is_a else decision.reason_b,
                 ),
-                partner_proposal_submitted=_has_complete_proposal(
+                partner_proposal_submitted=proposal_is_complete(
                     decision.option_b if mine_is_a else decision.option_a,
                     decision.reason_b if mine_is_a else decision.reason_a,
                 ),
@@ -158,7 +167,7 @@ def read_decision(
     actor: UUID = Depends(get_current_user_id),
     db: Session = Depends(get_db),
 ):
-    return _result(_get_authorised_decision(db, case_id, actor))
+    return _result(_get_authorised_decision(db, case_id, actor), actor=actor, db=db)
 
 
 def submit_proposal(
@@ -174,7 +183,7 @@ def submit_proposal(
                 db, case_id=case_id, actor_user_id=actor,
                 option=payload.option, reason=payload.reason,
             )
-            result = _result(db.get(Decision, case_id))
+            result = _result(db.get(Decision, case_id), actor=actor, db=db)
         return ProposalResult(side=side, decision=result)
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
