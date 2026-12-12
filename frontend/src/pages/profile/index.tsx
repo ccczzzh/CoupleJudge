@@ -295,12 +295,18 @@ function Profile({ guard }: PrivacyPageProps) {
       </View>
 
       <View style={cardStyle}>
-        <Text style={sectionTitleStyle}>隐私与数据说明</Text>
+        <Text style={sectionTitleStyle}>隐私与数据说明（开发测试版）</Text>
         <Text style={mutedStyle}>
-          双方方案与理由属于私人决策记录；只有双方共同认可后，符合条件的选择才会计入爱情银行。
+          小程序启动时可能自动发起微信登录。一次性登录凭证经服务器向微信验证，服务器保存微信身份标识、应用账户及会话摘要，本机保存登录令牌、账户编号和有效期。
         </Text>
         <Text style={{ ...mutedStyle, marginTop: '10px' }}>
-          个人反馈应仅对本人可见。自助解绑可在情侣关系中操作。账户删除与数据导出仍待开发和验收。
+          共同决策的标题、内容、方案与理由、主动填写的预算和时间等条件及结果，可能通过当前情侣关系内的接口被双方读取。请勿填写不希望伴侣看到的内容。只有双方共同认可后，符合条件的选择才会计入爱情银行。
+        </Text>
+        <Text style={{ ...mutedStyle, marginTop: '10px' }}>
+          个人反馈设计为仅本人可见，完整隔离仍待验收。自助解绑可在情侣关系中操作；退出登录或解绑不等于删除记录。
+        </Text>
+        <Text style={{ ...mutedStyle, marginTop: '10px' }}>
+          账户注销、数据删除与导出、保留期限、备份处理及隐私联系渠道尚待确认或验收。本版本仅供开发测试，请勿提交真实敏感信息。
         </Text>
       </View>
 
