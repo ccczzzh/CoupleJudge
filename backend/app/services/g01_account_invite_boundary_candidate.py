@@ -1,7 +1,9 @@
 """B4.6C1: isolated account and invitation boundary, not a release entrypoint."""
 import asyncio
 import time
+from collections import deque
 from hashlib import sha256
+from threading import Lock
 from uuid import UUID
 from anyio import from_thread, to_thread
 from fastapi import HTTPException
@@ -21,6 +23,49 @@ ROUTES={
  '/api/v1/couples/invites/accept':('accept',couples.InviteCode,200),
  '/api/v1/couples/invites/revoke':('revoke',couples.InviteCode,204),
 }
+
+
+class _AttemptLimits:
+    """One process, shared by ASGI and worker threads. No credential or IP keys."""
+
+    # Separate ten-second windows bound bursts before provider / session work.
+    # Login has a five-second upstream timeout; allow less backlog than invites.
+    _service = {"login": 10, "create": 20, "accept": 20}
+    # Creation replaces a long-lived invitation. Allow more retries for typing a code.
+    _per_minute = {"create": 3, "accept": 6}
+
+    def __init__(self, clock=time.monotonic):
+        self._clock = clock
+        self._lock = Lock()
+        self._requests = {mode: deque() for mode in self._service}
+        self._actors = {mode: deque() for mode in self._per_minute}
+
+    def admit(self, mode, actor=None):
+        rules = self._service if actor is None else self._per_minute
+        if mode not in rules:
+            return True  # Logout and revocation must remain available.
+        if actor is not None and not isinstance(actor, UUID):
+            return False
+        events = (self._requests if actor is None else self._actors)[mode]
+        with self._lock:
+            now = self._clock()
+            cutoff = now - (10 if actor is None else 60)
+            while events and events[0][0] <= cutoff:
+                events.popleft()
+            # 20 admissions per 10s normally yield at most 120 per minute.
+            # Bound delayed lookups too, without evicting a live actor's history.
+            if len(events) >= 256:
+                return False
+            count = len(events) if actor is None else sum(who == actor for _, who in events)
+            if count >= rules[mode]:
+                return False
+            events.append((now, actor))
+            return True
+
+
+_attempts = _AttemptLimits()
+
+
 def account_route(scope):
     p=scope.get('path')
     if scope.get('type')!='http' or scope.get('method')!='POST' or scope.get('root_path') or not isinstance(p,str) or not p.isascii() or scope.get('raw_path') not in (None,p.encode()):return None
@@ -69,6 +114,7 @@ class AccountInviteBoundary:
                 return None
             actor=db.scalar(select(AuthSession.user_id).where(AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()))
         if not isinstance(actor,UUID):return 401
+        if not _attempts.admit(mode, actor):return 429
         if mode=='logout':
             with self.factory() as db,db.begin():
                 updated=db.execute(update(AuthSession).where(AuthSession.user_id==actor,AuthSession.token_hash==digest,AuthSession.revoked_at.is_(None),AuthSession.expires_at>now()).values(revoked_at=now()))
@@ -112,6 +158,7 @@ class AccountInviteBoundary:
         if raw and (not types or types[0].split(b';',1)[0].strip().lower()!=b'application/json'):return await deny(415)
         try:payload=parse_payload(bytes(raw),route[1])
         except (ValueError,UnicodeError,RecursionError,ValidationError):return await deny(422)
+        if not _attempts.admit(route[0]):return await deny(429)
         abort=asyncio.Event()
         async def worker():return await to_thread.run_sync(self._forward,route,digest,payload,send,abort,abandon_on_cancel=False)
         task=asyncio.create_task(worker())
