@@ -1,5 +1,6 @@
 r"""Step 7 corrected: Partner A authors Option A, Partner B authors Option B."""
 import unittest
+from datetime import datetime, timezone
 from uuid import uuid4
 
 from sqlalchemy import create_engine, event, select
@@ -9,13 +10,14 @@ from app.models.base import Base
 from app.models.user import User
 from app.models.couple import Couple
 from app.models.decision import Decision
+from app.models.current_couple_membership import CurrentCoupleMembership
 from app.models.compromise_record import CompromiseRecord  # noqa: F401
 from app.models.notification import Notification  # noqa: F401
 from app.services.decision_proposals import submit_partner_proposal, proposals_revealed
 from app.api.decisions import read_decision
 from app.api.decision_invitations import get_pending_invitations
 from app.api.decision_constraints import get_constraints
-from app.api.recommendations import get_recommendation
+from app.api.recommendations import create_recommendation, get_recommendation
 from app.services.decision_constraints import submit_constraints
 from app.services.decision_outcomes import report_outcome
 from app.services.outcome_revisions import revise_disputed_outcome
@@ -216,6 +218,51 @@ class TestPartnerProposals(unittest.TestCase):
                     data=RevisionInput(expected_revision=d.outcome_revision,
                                        final_choice="option_a", reason="correction"))
             self.assertEqual(d.final_decision, "old shared result")
+
+
+    def test_recommendation_post_reveal_gate(self):
+        # The supervised HTTP entrypoint requires MySQL. Exercise its actual
+        # POST handler with the real SQLite write scope and current membership,
+        # not an unrestricted alternate production route or a mocked service.
+        for invitation_status in ("unknown", "pending", "declined", None, "accepted"):
+            with self.subTest(invitation_status=invitation_status):
+                with Session(self.engine) as s:
+                    a, b, _, couple, d = self.new_case(s)
+                    a.is_couple_linked = b.is_couple_linked = True
+                    now = datetime.now(timezone.utc).replace(tzinfo=None)
+                    s.add_all([
+                        CurrentCoupleMembership(user_id=a.user_id, couple_id=couple.couple_id,
+                                                side="A", created_at=now),
+                        CurrentCoupleMembership(user_id=b.user_id, couple_id=couple.couple_id,
+                                                side="B", created_at=now),
+                    ])
+                    d.invitation_status = invitation_status
+                    d.option_a, d.reason_a = "A private sentinel", "A reason"
+                    d.option_b, d.reason_b = "B option", "B reason"
+                    case_id, actor = d.case_id, b.user_id
+                    s.commit()
+                allowed = invitation_status in (None, "accepted")
+                with Session(self.engine) as s:
+                    if allowed:
+                        result = create_recommendation(case_id, actor=actor, db=s, payload=None)
+                        self.assertEqual(result.status, "recommended")
+                        self.assertTrue(result.recommendation)
+                    else:
+                        with self.assertRaises(HTTPException) as error:
+                            create_recommendation(case_id, actor=actor, db=s, payload=None)
+                        self.assertEqual(error.exception.status_code, 409)
+                        self.assertNotIn("A private sentinel", str(error.exception.detail))
+                with Session(self.engine) as s:
+                    stored = s.get(Decision, case_id)
+                    if allowed:
+                        self.assertEqual(stored.status, "recommended")
+                        self.assertEqual(stored.recommendation, result.recommendation)
+                    else:
+                        self.assertEqual(stored.status, "created")
+                        for field in ("recommendation", "recommendation_reason",
+                                      "recommendation_rule_version", "recommendation_strategy",
+                                      "recommendation_category"):
+                            self.assertIsNone(getattr(stored, field), field)
 
 
 if __name__ == '__main__':
