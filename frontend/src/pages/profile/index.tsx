@@ -6,7 +6,7 @@ import Taro from '@tarojs/taro'
 import { View, Text, Button, Image } from '@tarojs/components'
 
 import { getMyCouple } from '../../services/couple-api'
-import { getAuthSession, clearAuthSession } from '../../services/auth-session'
+import { getAuthSession, clearAuthSession, authGeneration } from '../../services/auth-session'
 import { loginWithWechat } from '../../services/wechat-login'
 import { API_BASE_URL } from '../../services/api-config'
 import logo from '../../assets/couplejudge-logo.png'
@@ -59,6 +59,7 @@ function Profile({ guard }: PrivacyPageProps) {
 
   const requestVersion = useRef(0)
   const logoutLock = useRef(false)
+  const closureLock = useRef(false)
 
   // 读取现有微信会话及服务端情侣关系，不在前端猜测绑定状态。
   const refresh = async () => {
@@ -131,7 +132,7 @@ function Profile({ guard }: PrivacyPageProps) {
     try {
     if (!guard.current()) return
 
-    if (logoutLock.current) return
+    if (logoutLock.current || closureLock.current) return
 
     const session = getAuthSession()
     if (!session) {
@@ -209,6 +210,62 @@ function Profile({ guard }: PrivacyPageProps) {
     } catch {
       if (guard.current()) guard.fire(() => Taro.showToast({title:'操作未确认，请刷新',icon:'none'}))
       return
+    }
+  }
+
+  // Independent identity check: works without a normal/18+ session.
+  const closeAccount = async () => {
+    if (!guard.current() || closureLock.current || logoutLock.current) return
+    closureLock.current = true
+    try {
+      getAuthSession()
+      const generation = authGeneration()
+      const current = () => guard.current() && authGeneration() === generation
+      const first = await Taro.login()
+      if (!current() || !first.code) return
+      const target = await Taro.request<{ user_id: string; status: 'active' | 'closed' }>({
+        url: `${API_BASE_URL}/api/v1/auth/account/closure-target`,
+        method: 'POST', header: { 'content-type': 'application/json' }, data: { code: first.code }
+      })
+      if (!current()) return
+      const row = target.data
+      if (target.statusCode !== 200 || !row || typeof row.user_id !== 'string'
+          || !/^[0-9a-f-]{36}$/i.test(row.user_id) || !['active','closed'].includes(row.status)) {
+        throw new Error('账户核验未通过')
+      }
+      const session = getAuthSession()
+      if (!current() || (session && session.userId !== row.user_id)) throw new Error('账户状态已变化')
+      if (row.status === 'active') {
+        const choice = await Taro.showModal({
+          title: '确认注销账户？',
+          content: '将关闭本人账户、撤销全部登录会话并解除当前情侣关系，无需另一半批准。不会立即删除历史记录或伴侣数据。重新注册不会恢复原权限。',
+          confirmText: '注销账户',
+          cancelText: '取消'
+        })
+        if (!current() || choice.confirm !== true) return
+        const second = await Taro.login()
+        if (!current() || !second.code) return
+        const result = await Taro.request<{user_id: string; status: string}>({
+          url: `${API_BASE_URL}/api/v1/auth/account/close`,
+          method: 'POST', header: { 'content-type': 'application/json' },
+          data: { code: second.code, target_user_id: row.user_id, confirm: true }
+        })
+        if (result.statusCode !== 200 || result.data?.user_id !== row.user_id || result.data?.status !== 'closed') {
+          throw new Error('注销结果尚未确认')
+        }
+      }
+      // A stale page must never clear a newly registered, different account.
+      const latest = getAuthSession()
+      if (guard.current()) void Taro.showToast({title:'账户已注销',icon:'none'})
+      if (!latest || latest.userId === row.user_id) clearAuthSession(true)
+    } catch {
+      if (guard.current()) void Taro.showModal({
+        title: '注销状态尚未确认',
+        content: '请重新核验账户状态。尚未确认前，不视为注销成功。',
+        showCancel: false
+      })
+    } finally {
+      closureLock.current = false
     }
   }
 
@@ -306,7 +363,7 @@ function Profile({ guard }: PrivacyPageProps) {
           个人反馈设计为仅本人可见，完整隔离仍待验收。自助解绑可在情侣关系中操作；退出登录或解绑不等于删除记录。
         </Text>
         <Text style={{ ...mutedStyle, marginTop: '10px' }}>
-          账户注销、数据删除与导出、保留期限、备份处理及隐私联系渠道尚待确认或验收。本版本仅供开发测试，请勿提交真实敏感信息。
+          账户注销提供独立微信身份核验入口（开发候选，尚待运行验收）；账户关闭不等于物理删除。数据删除与导出、保留期限、备份处理及隐私联系渠道尚待确认或验收。本版本仅供开发测试，请勿提交真实敏感信息。
         </Text>
       </View>
 
@@ -333,6 +390,7 @@ function Profile({ guard }: PrivacyPageProps) {
         >
           {loggingOut ? '正在退出…' : '退出当前登录'}
         </Button>
+        <Button style={secondaryButtonStyle} onClick={() => void closeAccount()}>核验身份并注销账户</Button>
       </View>
 
       <Text style={{ ...mutedStyle, textAlign: 'center', color: '#a3aaba', marginTop: '14px' }}>

@@ -13,12 +13,18 @@ from sqlalchemy import select, update
 from app.api import auth, couples
 from app.models import AuthSession, User, CoupleInvite
 from app.services.couple_linking import _eligible
+from app.schemas.auth import AccountIdentityInput, AccountCloseInput
+from app.services.g02_account_closure_candidate import closure_target, close_account
+from app.services.couple_access import G01MembershipConflict, G01RelationshipUnavailable
+from app.services.couple_unlink import G01Conflict
 from app.services.g01_business_write_safe_send_candidate import BusinessWriteSafeSend, parse_payload
 from app.services.g01_couple_me_safe_send_candidate import digest_bearer, now, managed_send
 
 ROUTES={
  '/api/v1/auth/wechat/login':('login',auth.WechatLoginInput,200),
  '/api/v1/auth/logout':('logout',None,204),
+ '/api/v1/auth/account/closure-target':('closure_target',AccountIdentityInput,200),
+ '/api/v1/auth/account/close':('close_account',AccountCloseInput,200),
  '/api/v1/couples/invites':('create',couples.InviteCreate,201),
  '/api/v1/couples/invites/accept':('accept',couples.InviteCode,200),
  '/api/v1/couples/invites/revoke':('revoke',couples.InviteCode,204),
@@ -30,7 +36,7 @@ class _AttemptLimits:
 
     # Separate ten-second windows bound bursts before provider / session work.
     # Login has a five-second upstream timeout; allow less backlog than invites.
-    _service = {"login": 10, "create": 20, "accept": 20}
+    _service = {"login": 10, "rights": 10, "create": 20, "accept": 20}
     # Creation replaces a long-lived invitation. Allow more retries for typing a code.
     _per_minute = {"create": 3, "accept": 6}
 
@@ -104,9 +110,21 @@ class AccountInviteBoundary:
         with self.factory() as db:
             if db.get_bind().dialect.name!='mysql':return 503
             if abort.is_set():return 503
+            if mode in ('closure_target','close_account'):
+                try:
+                    fn = closure_target if mode == 'closure_target' else close_account
+                    result = fn(payload, db)
+                except HTTPException as exc:
+                    return exc.status_code if exc.status_code in (401,404,409,422,502,503) else 503
+                except (G01MembershipConflict, G01RelationshipUnavailable, G01Conflict):
+                    return 409
+                if abort.is_set():return 503
+                # Minimal owner-only receipt, no bearer or partner content.
+                self._send(result,status,send,abort)
+                return None
             if mode=='login':
                 try:result=auth.wechat_login(payload=payload,db=db)
-                except HTTPException as exc:return exc.status_code if exc.status_code in (401,502,503) else 503
+                except HTTPException as exc:return exc.status_code if exc.status_code in (401,409,502,503) else 503
                 actor=result.user_id;issued=sha256(result.access_token.encode('ascii')).hexdigest()
                 with db.begin():
                     if not credential(db,actor,issued):return 401
@@ -143,9 +161,10 @@ class AccountInviteBoundary:
         route=account_route(scope)
         if route is None:return await deny(404)
         digest=digest_bearer(scope)
-        if route[0]!='login' and digest is None:return await deny(401)
+        proof_only = route[0] in ('login','closure_target','close_account')
+        if not proof_only and digest is None:return await deny(401)
         if scope.get('query_string',b''):return await deny(422)
-        if route[0]=='login' and any(k.lower()==b'authorization' for k,v in scope.get('headers',[])):return await deny(400)
+        if proof_only and any(k.lower()==b'authorization' for k,v in scope.get('headers',[])):return await deny(400)
         raw=bytearray();types=[v for k,v in scope.get('headers',[]) if k.lower()==b'content-type']
         if len(types)>1:return await deny(415)
         while True:
@@ -158,7 +177,8 @@ class AccountInviteBoundary:
         if raw and (not types or types[0].split(b';',1)[0].strip().lower()!=b'application/json'):return await deny(415)
         try:payload=parse_payload(bytes(raw),route[1])
         except (ValueError,UnicodeError,RecursionError,ValidationError):return await deny(422)
-        if not _attempts.admit(route[0]):return await deny(429)
+        mode = 'rights' if route[0] in ('closure_target','close_account') else route[0]
+        if not _attempts.admit(mode):return await deny(429)
         abort=asyncio.Event()
         async def worker():return await to_thread.run_sync(self._forward,route,digest,payload,send,abort,abandon_on_cancel=False)
         task=asyncio.create_task(worker())
