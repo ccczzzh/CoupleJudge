@@ -11,6 +11,7 @@ from sqlalchemy import update
 from sqlalchemy.orm import Session
 from app.models import Couple, Decision, OutcomeReview, OutcomeReviewArchive, OutcomeRevision
 from app.schemas.outcome_revisions import RevisionInput
+from app.services.decision_proposals import proposals_revealed
 
 
 def utc_now():
@@ -35,6 +36,9 @@ def revise_disputed_outcome(db: Session, *, case_id: UUID, actor: UUID, data: Re
 
     active_ids = {couple.partner_a_id, couple.partner_b_id}
     other_id = couple.partner_b_id if actor == couple.partner_a_id else couple.partner_a_id
+    # Preserve old shared outcomes, but do not create a new snapshot of hidden text.
+    if data.final_choice in ("option_a", "option_b") and not proposals_revealed(decision):
+        raise ValueError("双方必须先分别提交完整的方案和理由")
     new_decision = {"option_a": decision.option_a, "option_b": decision.option_b,
                     "other": data.other_detail, "undecided": None}[data.final_choice]
     if (decision.final_choice, decision.final_decision) == (data.final_choice, new_decision):

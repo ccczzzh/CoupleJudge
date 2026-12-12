@@ -8,6 +8,7 @@ from app.services.couple_business_write import business_write_scope
 from app.database import get_db
 from app.dependencies import get_current_user_id
 from app.schemas.recommendations import RecommendationResult
+from app.services.decision_proposals import proposals_revealed
 from app.services.decision_recommendations import (
     detect_category, safety_signal, generate_recommendation,
     require_recommendable_decision,
@@ -51,7 +52,8 @@ def get_recommendation(
 ):
     try:
         decision = require_recommendable_decision(db, case_id=case_id, actor=actor)
-        if decision.recommendation is None or decision.recommendation_reason is None:
+        # A persisted suggestion may contain proposal text; never reveal it early.
+        if not proposals_revealed(decision) or decision.recommendation is None or decision.recommendation_reason is None:
             raise HTTPException(status_code=404, detail="尚未生成建议")
         # Persisted V2/V1 metadata must be replayed verbatim. Legacy V1 has no
         # metadata, so only for legacy fallback do we infer display-only labels.

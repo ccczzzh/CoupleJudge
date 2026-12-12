@@ -38,6 +38,8 @@ interface ConditionsOverview {
   case_id: string
   partner_a: ConditionRow | null
   partner_b: ConditionRow | null
+  partner_a_saved: boolean
+  partner_b_saved: boolean
   editable: boolean
 }
 
@@ -186,9 +188,8 @@ function MyProposal({ guard }: PrivacyPageProps) {
         const overview = await guard.run(() => readConditions(caseId))
         if (version !== requestVersion.current) return
         const ownRow = side === 'A' ? overview.partner_a : overview.partner_b
-        const partnerRow = side === 'A' ? overview.partner_b : overview.partner_a
         setMyConditionsSaved(Boolean(ownRow))
-        setPartnerConditionsSaved(Boolean(partnerRow))
+        setPartnerConditionsSaved(side === 'A' ? overview.partner_b_saved : overview.partner_a_saved)
         setConditionsEditable(overview.editable)
         setConditionsLoaded(true)
         setStructuredEnabled(Boolean(ownRow))
@@ -440,7 +441,7 @@ function MyProposal({ guard }: PrivacyPageProps) {
             placeholder='为什么你倾向这个方案？说说你的想法和期待……' maxlength={500}
             value={reason} disabled={!inputsEnabled} onInput={e => setReason(e.detail.value)}
           />
-          <Text className='proposal-hint'>不用担心谁的方案更好，重要的是让另一半理解你的想法。当前测试版中，已保存的方案、理由和条件可能被当前伴侣读取，请勿填写不希望对方看到的内容。</Text>
+          <Text className='proposal-hint'>不用担心谁的方案更好，重要的是让另一半理解你的想法。双方均提交完整方案和理由后才互相可见；双方均保存附加条件后才互相可见条件。公开后至生成建议前仍可修改，请勿填写不希望对方看到的内容。</Text>
         </View>
 
         {/* 高级条件是主动选择的附加功能。收起时不显示大块表单。 */}

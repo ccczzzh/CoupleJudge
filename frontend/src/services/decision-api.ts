@@ -17,6 +17,8 @@ export interface DecisionResult {
   reason_a: string | null
   option_b: string | null
   reason_b: string | null
+  my_proposal_submitted: boolean
+  partner_proposal_submitted: boolean
 }
 
 // 创建决策邀请的返回数据
