@@ -23,7 +23,7 @@ This policy is a security/privacy engineering companion, not a replacement for p
 
 - [AI Development Rules — AGENTS.md](../../AGENTS.md) is the mandatory instruction entry point for all contributors.
 - [Documentation Index](../INDEX.md) is the repository navigation entry point.
-- [Main TODO](../../TODOLIST.md) remains the single source of truth for implementation status and open tasks.
+- [Main TODO](../../TODOLIST.md) remains the single source of truth for P0 implementation status and open tasks. [Deferred Development](../../DEFERRED_DEVELOPMENT.md) maintains non-P0 items; classification and approval rules remain unchanged.
 - [V1.0 Release Scope](../product/BTWN_V1_0_RELEASE_SCOPE.md) defines release MUST/SHOULD/OPTIONAL/OUT OF SCOPE gates.
 - [Whole-Program Scope Policy](../product/BTWN_PROGRAM_SCOPE_POLICY.md) defines enduring product scope and default exclusions.
 - [Step 09 API & Security Status](../technical/STEP09_API_SECURITY.md) records the current API/authentication implementation status.

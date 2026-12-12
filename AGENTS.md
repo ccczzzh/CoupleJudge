@@ -10,7 +10,7 @@ Before any task, first read the latest committed repository-root [PROJECT_CONTRO
 
 Do not start implementation, tests, retries, database work, Docker operations, refactoring or release preparation until you have:
 
-1. Read the current root [TODO](TODOLIST.md). It is the single source of truth for current task status; do not rely on README snapshots, chat history or memory.
+1. Read the current root [TODO](TODOLIST.md). It is the single source of truth for current P0 task status; do not rely on README snapshots, chat history or memory.
 2. Identified and read the newest committed Daily Handover in docs/. Determine its date, commit and active restrictions. Do not assume a historical handover is current.
 3. Read the current [Lessons Learned & Error Register](docs/LESSONS_LEARNED.md), including applicable open records. Review it before every task/script/test/retry and update it when an error or material deviation occurs.
 4. Read the [Baseline Registry](docs/BASELINE_REGISTRY.json). Verify applicable identities and pins against the actual environment before using them. Registry entries are recorded references, not live verification or permission.
@@ -27,7 +27,7 @@ If any required source is unavailable, stale, contradictory or cannot be verifie
 ## 2. Authority and conflict resolution
 
 - Actual current source code and current reproducible test evidence determine what is implemented and tested.
-- Root TODOLIST.md is the sole current development-status record.
+- Root TODOLIST.md is the sole current P0 development-status record. [延迟开发内容 / Deferred Development](DEFERRED_DEVELOPMENT.md) is the sole maintained list for non-P0 items (P1 deferred, P2 prohibited, optional future work and unclassified proposals). Record them there, not in TODO; do not link that list from TODO. Existing approvals, scope and release gates are unchanged.
 - The newest committed Daily Handover records the last known operational state, restrictions and next step.
 - Current approved scope/release documents govern product boundaries and release gates.
 - CJ-STD-001, Lessons Learned and Baseline Registry govern development controls, error closure and technical identity.
@@ -80,7 +80,7 @@ If any required source is unavailable, stale, contradictory or cannot be verifie
 - Before editing, inspect the current main branch version and related documents. Do not overwrite newer owner changes with stale local or chat copies.
 - Every material decision or change must be reflected in the appropriate canonical document(s), including TODO, Daily Handover, Lessons Learned, Baseline Registry, scope/release files and standards as applicable.
 - **Continuous documentation synchronization is mandatory during reading as well as execution.** Whenever you discover a material status change, completed/blocked task, new lesson/error/root cause/prevention, changed baseline, missing or stale rule, or documentation/link change, update the appropriate canonical file within the current authorized scope; do not leave it only in chat or defer it without reason.
-- Route updates to the correct source: task status and evidence to `TODOLIST.md`; reusable lessons and error/root-cause/prevention records to `docs/LESSONS_LEARNED.md`; exact technical/environment identities to `docs/BASELINE_REGISTRY.json`; rules to the relevant standards/policies; scope and priority changes to the approved scope/priority documents; new or moved documents to `docs/INDEX.md` and relevant parent links.
+- Route updates to the correct source: P0 task status and evidence to `TODOLIST.md`; non-P0 items and their status to `DEFERRED_DEVELOPMENT.md`; reusable lessons and error/root-cause/prevention records to `docs/LESSONS_LEARNED.md`; exact technical/environment identities to `docs/BASELINE_REGISTRY.json`; rules to the relevant standards/policies; scope and priority changes to the approved scope/priority documents; new or moved documents to `docs/INDEX.md` and relevant parent links.
 - Mark a task complete only when its defined acceptance criteria are met and the required evidence is recorded. Do not infer completion from code being present, a commit existing, or a partial test passing.
 - If the task is explicitly read-only, documentation writes are not authorized, evidence is insufficient, or an Owner decision is required, do not write or change status. Report the exact target file, proposed update, evidence gap/approval needed, and why it remains pending. This rule does not override scope, priority, approval, or least-privilege controls.
 - After each authorized update, read the remote file back and verify content, links, and resulting commit; check cross-document consistency before closeout.
@@ -112,6 +112,7 @@ Do not say complete, safe, tested, backed up or released beyond the evidence act
 Start at the repository-root [PROJECT_CONTROL_CENTER.md](PROJECT_CONTROL_CENTER.md), then use [docs/INDEX.md](docs/INDEX.md) for the full document catalogue. Key canonical sources:
 
 - [Main TODO](TODOLIST.md)
+- [Deferred Development](DEFERRED_DEVELOPMENT.md) (non-P0; consult when classifying or revisiting deferred work)
 - [Latest Daily Handover directory](docs/) — select the newest committed dated handover.
 - [2026-12-05 historical EOD handover](docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) — historical R3.3 evidence only; not the current handover.
 - [Lessons Learned](docs/LESSONS_LEARNED.md)

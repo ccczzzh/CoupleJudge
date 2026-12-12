@@ -28,7 +28,7 @@ This policy supplements and does not replace the repository-root [AGENTS.md](../
 Use the following priority:
 
 1. Current source code and reproducible test evidence for implementation facts.
-2. Root [TODOLIST.md](../../TODOLIST.md) for current task status.
+2. Root [TODOLIST.md](../../TODOLIST.md) for current P0 task status; [Deferred Development](../../DEFERRED_DEVELOPMENT.md) for non-P0 classification and status when relevant.
 3. The newest committed dated Daily Handover for last-known operational state, active restrictions and next steps.
 4. [AGENTS.md](../../AGENTS.md), this policy and applicable development/security standards for working rules.
 5. Approved product scope and release documents for product boundaries and release decisions.
@@ -87,7 +87,7 @@ For a tiny owner-approved documentation correction, a direct commit may be expli
 - If two accounts produce competing implementations or decisions, do not combine them automatically. Compare requirements, diffs, tests and risks; ask the owner to decide unresolved architectural or product conflicts.
 - If a file changes after it was read, fetch it again and reconcile before writing. Never overwrite a newer blob using stale content.
 - If an account discovers that another account has changed the same area, pause and coordinate rather than racing to commit.
-- Record rejected alternatives only when they materially affect future work; do not clutter TODO with duplicate or speculative tasks.
+- Record rejected alternatives only when they materially affect future work; maintain non-P0 alternatives in Deferred Development, not TODO. Do not clutter TODO with duplicate or speculative tasks.
 - Apply the same one-writer and conflict-check rules to separate conversations/workspaces within one account. Use the existing TODO or approved claim/PR record with task, session/role label, branch/base, permitted file paths and status; record handover/reassignment when needed. These records are coordination metadata, not a technical lock or authorization. Do not invent workspace identities or maintain a duplicate task/file registry. The optional CJ-AIMS registry proposal in [PR56](https://github.com/ccczzzh/CoupleJudge/pull/56) remains a deferred candidate, not an active requirement.
 
 ## 7. Safety and permission boundaries

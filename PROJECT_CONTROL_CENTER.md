@@ -31,7 +31,8 @@ Owner 发出“读取 GitHub 中央文件”“读取中央文件，继续开发
 | 文件 / 入口 | 唯一职责 / 权威范围 | 不负责什么 |
 |---|---|---|
 | [AGENTS.md](AGENTS.md) | 所有 AI/开发人员必须遵守的执行规则、预检、权限和安全边界 | 不记录当前任务完成状态 |
-| [TODOLIST.md](TODOLIST.md) | **当前开发状态唯一事实来源**：任务、状态、阻塞、证据和下一步 | 不替代技术规范或发布范围 |
+| [TODOLIST.md](TODOLIST.md) | **当前 P0 开发状态唯一事实来源**：任务、状态、阻塞、证据和下一步 | 不替代技术规范或发布范围 |
+| [延迟开发内容](DEFERRED_DEVELOPMENT.md) | 非 P0 事项唯一维护清单：P1 延期、P2 禁止、后续版本及待分级事项 | 不自动授权开发，不在主 TODO 引用 |
 | [最新 Daily Handover](docs/) | 最近一次交接时的状态、限制、精确基线和下一步；必须选择 main 上日期最新的已提交文件 | 旧交接不覆盖新 TODO/证据 |
 | [LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md) | 错误、根因、修复、复测和防止重复犯错的记录 | 不作为当前任务状态总表 |
 | [BASELINE_REGISTRY.json](docs/BASELINE_REGISTRY.json) | 环境、代码、工具、资源等基线身份与固定版本登记 | 登记不代表现场实时验证或操作授权 |
@@ -48,9 +49,9 @@ Owner 发出“读取 GitHub 中央文件”“读取中央文件，继续开发
 
 ## 2. 任务状态、优先级和审批原则
 
-- 当前任务状态只以 [TODOLIST.md](TODOLIST.md) 和对应精确证据为准；README、聊天记录、历史周报和旧 Handover 不得覆盖。
+- 当前 P0 任务状态只以 [TODOLIST.md](TODOLIST.md) 和对应精确证据为准；README、聊天记录、历史周报和旧 Handover 不得覆盖。
 - P0/P1/P2 定义以 [安全隐私优先级政策](docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md)、[分类登记表](docs/security-privacy/BTWN_V1_0_PRIORITY_CLASSIFICATION_REGISTER.md) 及已批准 Release Scope 为准。
-- 发现新增任务时，先按分类登记表 §7.4 完成证据化分级；未完成判断标记为 `UNCLASSIFIED — OWNER REVIEW REQUIRED`，不得开始实施。
+- 发现新增任务时，先按分类登记表 §7.4 完成证据化分级；只将 P0 写入 TODO，其他事项写入延迟开发内容；未完成判断标记为 `UNCLASSIFIED — OWNER REVIEW REQUIRED`，不得开始实施。
 - 新增任务/额外步骤/范围变更必须使用玫红色粗体标签：`🩷 **[NEW · P0/P1/P2]**`、`🩷 **[EXTRA STEP · P0/P1/P2]**` 或 `🩷 **[UPDATED · P等级]**`。
 - P1 必须得到 Owner 对具体任务和范围的单项批准；P2 未经 Owner 正式改级不得开发；不得把 P1/P2 拆分伪装成 P0。
 - 优先级不等于完成状态。代码存在、局部测试 PASS、Mock/合成测试 PASS、历史 PASS 均不得扩大解释为完整集成或生产验收。
@@ -106,7 +107,7 @@ Owner 发出“读取 GitHub 中央文件”“读取中央文件，继续开发
 ## 6. 文件、证据与链接管理
 
 - 新增文档必须进入 [docs/INDEX.md](docs/INDEX.md)，并从相关父文件链接；必要时在 README/AGENTS 增加入口。
-- 保持一个事实来源：状态只写 TODO；交接只写 Handover；错误/防重复经验写 Lessons Learned；环境身份写 Baseline Registry；范围写 Release Scope；分级规则写 Priority Policy/Register。
+- 保持一个事实来源：P0 状态只写 TODO；非 P0 状态只写延迟开发内容；交接只写 Handover；错误/防重复经验写 Lessons Learned；环境身份写 Baseline Registry；范围写 Release Scope；分级规则写 Priority Policy/Register。
 - 新增或额外 Step 按 Priority Register §7 标记，并记录 ID、分级理由、验收标准、证据来源、状态及 Owner 审批要求。
 - 同仓库使用相对链接；跨仓库使用完整 GitHub URL。现行规则指向有效入口，历史证据使用固定 Commit/Run ID；最新 Handover 通过目录识别日期最新且已提交文件，不以旧固定链接冒充当前。新增/修改链接回读验证目标仓库、路径、必要章节锚点及引用范围；需要时更新父级及返回入口。不要猜测路径或复用未经核验的链接。
 - 不能只因本文件列出链接就声称已经阅读、验证或获准操作目标文件。
@@ -142,7 +143,7 @@ Owner 发出“读取 GitHub 中央文件”“读取中央文件，继续开发
 - **读取时检查更新：** 每次读取 TODO、Lessons Learned、Baseline Registry、Daily Handover、Scope、标准或其他权威文件时，检查本次工作是否发现其中的信息已变化、遗漏、过期或需要补充。
 - **发现即分类：** 判断变化属于哪个事实来源，更新对应文件，不把所有变化集中写进 TODO 或本中央文件。
   - 新的可复用经验、错误、根因、修复、防复发措施、重复工作教训 → `docs/LESSONS_LEARNED.md`。
-  - 任务开始、进展、完成、验收、阻塞、取消、状态纠正及下一步 → `TODOLIST.md`；完成状态必须有对应验收证据，不得仅凭口头声称或代码已提交标记完成。
+  - P0 任务开始、进展、完成、验收、阻塞、取消、状态纠正及下一步 → `TODOLIST.md`；非 P0 事项 → `DEFERRED_DEVELOPMENT.md`；完成状态必须有对应验收证据，不得仅凭口头声称或代码已提交标记完成。
   - 代码/环境/工具/容器/数据库/测试基线的精确身份或版本变化 → `docs/BASELINE_REGISTRY.json`，并附可核验依据。
   - 新的操作规则、开发标准、审批门禁或安全要求 → 对应标准/政策文件。
   - 产品范围、优先级或发布门禁变化 → 对应 Scope、Priority Register/Policy 或 Release 文件，并遵循 Owner 审批要求。

@@ -193,3 +193,7 @@ Preserve [PR75](https://github.com/ccczzzh/CoupleJudge/pull/75) fixed HEAD `3402
 
 **Next action:** Codex remains the sole source writer. Skip optional VM work; proceed directly with the next already-authorized independent P0 if one is genuinely ready under current dependency/safety gates. Reuse existing PR75/PR94 and historical evidence; do not initiate another repeated environment comparison, candidate rewrite or Hosted Issuer retry. If no independent ready P0 exists, report the exact remaining F06 acceptance blocker and stop affected implementation. No formal gate substitution, privileged configuration, runtime wiring, database/Docker, hosted dispatch, deployment or release without applicable authority. No claim of formal or daily closeout acceptance.
 
+
+## 2026-12-12 — Owner-approved task record separation
+
+Current P0 execution status is maintained in [main TODO](../TODOLIST.md); non-P0 decisions and tasks are maintained only in [延迟开发内容](../DEFERRED_DEVELOPMENT.md). The preceding PR96 record remains historical evidence of the deferral; this routing change does not reopen it. No formal gate, scope, technical pin or approval changes. PR97 remains a pending independent-review source candidate at `9908f9a88b4b7c50dab16049842fbf99c67eab17`, not accepted or merged.

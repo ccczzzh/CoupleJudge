@@ -1,8 +1,8 @@
 # BTWN V1.0 — P0 / P1 / P2 优先级分类登记表
 
 **Document ID:** BTWN-PRI-REG-001  
-**Version:** 1.0  
-**Date:** 2026-12-08 (Europe/London)  
+**Version:** 1.1  
+**Date:** 2026-12-12 (Europe/London)  
 **Status:** Owner-requested classification register  
 **Applies to:** CoupleJudge / BTWN V1.0  
 **Parent policy:** [CJ-SEC-DEV-001 — Secure Development & Privacy Engineering Priority Policy](SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md)  
@@ -18,7 +18,7 @@
 - **P1 — Owner approval required:** AI 和开发人员可以分析、估算和提出建议，但未获得 Owner 对具体条目的明确批准前，不得编码、原型开发、增加依赖或建设基础设施。
 - **P2 — Do not develop:** 当前 V1.0 范围内禁止实现、脚手架、原型、增加依赖或投入开发/测试资源；除非 Owner 明确修改分类。
 
-**状态与优先级必须分开：** P0 不代表已完成。每项当前实施状态、测试结果和发布门禁，以 [根目录 TODOLIST.md](../../TODOLIST.md)、精确代码、当前测试输出及固定发布候选证据为准。本登记表不创建新的完成声明，也不授权数据库、Docker、部署或生产操作。
+**状态与优先级必须分开：** P0 不代表已完成。每项 P0 当前实施状态、测试结果和发布门禁，以 [根目录 TODOLIST.md](../../TODOLIST.md)、精确代码、当前测试输出及固定发布候选证据为准。非 P0 事项及状态以 [延迟开发内容](../../DEFERRED_DEVELOPMENT.md) 为准。本登记表不创建新的完成声明，也不授权数据库、Docker、部署或生产操作。
 
 ### 1.1 状态判定
 
@@ -82,52 +82,13 @@
 3. P0-37 的真实用户内测/最终 GO 门禁来自 V1.0 Release Scope，不是新增安全/隐私开发范围。
 4. 本登记表没有授权任何数据库恢复、Docker 资源变更、生产部署、微信平台提交或真实用户数据操作。
 
-## 3. P1 — 必须获得 Owner 单项批准
+## 3. P1 — 延期事项
 
-以下项目不是当前默认 V1.0 最低发布要求。未取得 Owner 对**具体条目和范围**的明确批准前，不得实施。
+具体条目与当前延期状态统一维护于 [延迟开发内容](../../DEFERRED_DEVELOPMENT.md)，保留原 P1-01–P1-12 编号及 Owner 单项批准规则。
 
-| ID | 事项 | 对应规范 | 当前处理 |
-|---|---|---|---|
-| P1-01 | 高级设备/Session 管理中心、多设备清单和逐设备远程注销 | SEC-01.8 | OWNER APPROVAL REQUIRED |
-| P1-02 | 独立通用 Policy Engine / 复杂 ABAC 框架 | SEC-02.8 | OWNER APPROVAL REQUIRED |
-| P1-03 | 超出基线平台/数据库/备份保护的应用字段级加密 | SEC-03.7 | OWNER APPROVAL REQUIRED |
-| P1-04 | 超出批准解绑政策范围的高级关系历史管理 UI | SEC-04.9 | OWNER APPROVAL REQUIRED |
-| P1-05 | 大规模负载、长时间 Soak 和容量基准测试 | SEC-05.6 / QA-02.5 | OWNER APPROVAL REQUIRED |
-| P1-06 | 扩展静态分析、依赖扫描平台或 CI Dashboard | SEC-06.10 | OWNER APPROVAL REQUIRED |
-| P1-07 | 高级 WAF / Bot Management 订阅 | SEC-06.11 | OWNER APPROVAL REQUIRED |
-| P1-08 | 超出必要用户权利流程的高级 Privacy Dashboard | PRI-01.8 | OWNER APPROVAL REQUIRED |
-| P1-09 | 额外导出格式、定时/周期性导出 | PRI-02.9 | OWNER APPROVAL REQUIRED |
-| P1-10 | Crypto-shredding / 每记录独立密钥销毁架构 | PRI-02.10 | OWNER APPROVAL REQUIRED |
-| P1-11 | 高级安全仪表盘、告警关联和集中式日志分析 | PRI-03.9 | OWNER APPROVAL REQUIRED |
-| P1-12 | 超出最低发布范围的 DAST、Fuzzing、第三方渗透测试 | QA-02.4 | OWNER APPROVAL REQUIRED |
+## 4. P2 — 禁止开发事项
 
-**P1 升级规则：** 如果 P1 检查发现具体、可利用且影响 V1.0 的漏洞，漏洞修复和必要验证应按已批准政策重新评估为 P0；这不代表可以自动批准整个 P1 工具或平台建设。
-
-## 4. P2 — V1.0 禁止开发
-
-除非 Owner 明确在相关项目文件中修改分类，否则不得实施、搭建原型、预留脚手架或增加依赖。
-
-| ID | 排除事项 | 对应规范 |
-|---|---|---|
-| P2-01 | 无实测需求的微服务架构 | SEC-06.12 |
-| P2-02 | Kubernetes 集群 | SEC-06.12 |
-| P2-03 | Service Mesh | SEC-06.12 |
-| P2-04 | 无明确需求的多区域编排/部署 | SEC-06.12 |
-| P2-05 | 企业级 SIEM / SOC | PRI-03.8 |
-| P2-06 | 24/7 专业安全运营中心 | PRI-03.8 |
-| P2-07 | 无明确密钥管理需求的 HSM/专用密码硬件 | SEC-DEV-001 §6 |
-| P2-08 | 改变当前服务端决策工作流的全面 E2EE 重构 | SEC-03.8 |
-| P2-09 | 无威胁依据的所有数据库字段逐字段加密 | SEC-DEV-001 §6 |
-| P2-10 | 推测性规模需求下的 Kafka / Elasticsearch | SEC-DEV-001 §6 |
-| P2-11 | 推测性规模需求下的 Redis 集群/独立数据仓库 | SEC-DEV-001 §6 |
-| P2-12 | 自建 AI 安全/隐私分析平台 | SEC-DEV-001 §6 |
-| P2-13 | 无明确威胁依据、重复微信身份模型的自定义用户 MFA | SEC-01.9 |
-| P2-14 | 行为追踪、点击流画像及情侣关系评分 | PRI-01.7 |
-| P2-15 | 解绑时自动删除全部共同记录 | SEC-04.10 |
-| P2-16 | 无具体要求的企业级认证和合规工具链 | QA-02.6 / SEC-DEV-001 §6 |
-| P2-17 | 无测量需求的企业级分布式安全/基础设施扩展及重复性平台建设 | SEC-DEV-001 §6 |
-
-P2 排除不取消基本控制：HTTPS、安全 Session、数据库访问限制、受保护备份、最小化日志及用户数据权利仍按适用 P0 要求执行。
+具体排除条目统一维护于 [延迟开发内容](../../DEFERRED_DEVELOPMENT.md)，保留原 P2-01–P2-17 编号及禁止开发规则；不得自动恢复或提升优先级。
 
 ## 5. 与现有 GitHub 文件的关系
 
@@ -136,7 +97,8 @@ P2 排除不取消基本控制：HTTPS、安全 Session、数据库访问限制�
 | [Secure Development & Privacy Engineering Priority Policy](SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md) | P0/P1/P2 的最高层安全隐私优先级规则 |
 | [Security & Privacy Engineering Task Breakdown](SECURITY_PRIVACY_TASK_BREAKDOWN.md) | 具体 SEC/PRI/QA 子任务、验收标准和历史实施状态快照 |
 | [V1.0 Release Scope](../product/BTWN_V1_0_RELEASE_SCOPE.md) | 产品 MUST/SHOULD/OPTIONAL/OUT OF SCOPE 和最终发布门禁 |
-| [Main TODO](../../TODOLIST.md) | 唯一当前任务状态、阻塞项和证据入口 |
+| [Main TODO](../../TODOLIST.md) | 唯一当前 P0 任务状态、阻塞项和证据入口 |
+| [延迟开发内容](../../DEFERRED_DEVELOPMENT.md) | 非 P0 事项的唯一维护清单；不构成执行授权 |
 | [Documentation Index](../INDEX.md) | 仓库文档导航 |
 | [Latest Daily Handover](../BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) | 最近交接快照；更新状态时应选择 main 上日期最新的已提交交接 |
 
@@ -154,7 +116,7 @@ P2 排除不取消基本控制：HTTPS、安全 Session、数据库访问限制�
 ---
 
 **Owner direction:** P0 first; ask before any P1 implementation; do not develop P2.  
-**Document role:** Priority classification register only; Main TODO remains the single source of truth for current status.
+**Document role:** Priority classification register only; Main TODO remains the single source of truth for current P0 status; non-P0 items are maintained in DEFERRED_DEVELOPMENT.md.
 
 ## 7. 新增任务与额外 Step 的醒目标记规范
 
@@ -195,7 +157,7 @@ GitHub Markdown 对文字颜色的渲染支持不完全统一，因此采用稳�
 
 ### 7.4 新增任务的强制分级流程
 
-任何 AI、开发人员或审查员发现新增任务时，必须先完成分级评估，再将任务纳入本登记表或开始相关工作。**不得仅凭任务名称、个人偏好或“看起来重要”直接指定优先级。**
+任何 AI、开发人员或审查员发现新增任务时，必须先完成分级评估，再将 P0 纳入主 TODO/分类登记表、将其他事项纳入延迟开发内容，或在取得适用授权后开始相关工作。**不得仅凭任务名称、个人偏好或“看起来重要”直接指定优先级。**
 
 #### A. 分级判断顺序
 

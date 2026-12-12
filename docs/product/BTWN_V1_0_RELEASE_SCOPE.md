@@ -277,3 +277,5 @@ These are dated repository records, not a fresh execution or independent retest 
 ---
 
 **Release principle:** V1.0 should be small in features, but strict in identity security, privacy, data integrity, recoverability, and evidence.
+
+**Task-record routing (2026-12-12):** The scope classifications and release-quality risk approval requirements above remain authoritative. Maintain current non-P0 tasks in [Deferred Development](../../DEFERRED_DEVELOPMENT.md), and P0 execution in [Main TODO](../../TODOLIST.md). This routing does not reclassify MUST items, waive SHOULD risk signoff, or authorize post-launch work.
