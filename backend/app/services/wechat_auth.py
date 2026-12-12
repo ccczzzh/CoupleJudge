@@ -1,10 +1,21 @@
 """One-time WeChat code exchange; secrets are read ONLY from server environment."""
+import logging
 import os
 
 import httpx
 from fastapi import HTTPException
 
 WX_CODE_SESSION_URL = "https://api.weixin.qq.com/sns/jscode2session"
+
+
+def _exclude_code_exchange(record: logging.LogRecord) -> bool:
+    # HTTPX logs the full request URL at INFO before raise_for_status().
+    # Drop the record itself so structured handlers never receive its URL args.
+    return WX_CODE_SESSION_URL not in record.getMessage()
+
+
+# Install once, without toggling global log levels during concurrent requests.
+logging.getLogger("httpx").addFilter(_exclude_code_exchange)
 
 
 def exchange_wechat_code(code: str) -> str:

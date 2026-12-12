@@ -15,9 +15,9 @@ class OutcomeInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     final_choice: Choice
     other_detail: str | None = Field(default=None, max_length=2000)
-    satisfaction_score: int | None = Field(default=None, ge=1, le=5)
+    satisfaction_score: int | None = Field(default=None, ge=1, le=5, strict=True)
     would_repeat: RepeatIntent | None = None
-    resolved: bool | None = None
+    resolved: bool | None = Field(default=None, strict=True)
 
     @model_validator(mode="after")
     def check_other_detail(self):
