@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.14",
+  "version": "2.15",
   "updated": "2026-12-13",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,7 +34,7 @@
     "counts_by_type": {
       "FILE_SHA256": 177,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 166,
+      "REPORT_SHA256": 168,
       "SCRIPT_SHA256": 192,
       "MANIFEST_SHA256": 88,
       "TOOL_SHA256": 8,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 695,
-    "total_records": 830,
+    "file_sha256_count": 697,
+    "total_records": 832,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -122,7 +122,7 @@
       "2026-12-13 R4 actual creation/stop and R5 candidate: 11 new observation/evidence references, 800 original records unchanged; no operational pin promotion, no Windows correction/runtime acceptance.",
       "2026-12-13 R5 actual start/stop and partial read-only diagnosis, R6 candidate: 14 new observation/evidence references, all 811 prior records unchanged; no operational pin promotion, no Windows R6 runtime acceptance."
     ],
-    "distinct_64_hex_values_records_only": 671
+    "distinct_64_hex_values_records_only": 672
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -10905,7 +10905,7 @@
       "value": "a35f0dc1896ccbc73c7efb1b1ba688b497189d56dd76268221a864014b085940",
       "object": "stage_resume_r7.py",
       "status": "OBSERVED_UNAPPROVED",
-      "verification": "REMOTE_SOURCE_SHA256_VERIFIED; extracted affected functions 20/20 synthetic; full R7 compile/regression and independent review NOT_EXECUTED",
+      "verification": "REMOTE_SOURCE_SHA256_VERIFIED; complete R7 offline compile, 33/33 reused synthetic regression and 20/20 focused checks PASS_SCOPED; independent review and actual Windows NOT_EXECUTED",
       "source_refs": [
         {
           "path": "TODOLIST.md",
@@ -10969,7 +10969,7 @@
       "value": "c53fa9a0ccd689c9be6cef5e0b1d1c0d2aeb9d01b34a328eef6e22725a242437",
       "object": "stage_resume_r7_checks.py",
       "status": "OBSERVED_UNAPPROVED",
-      "verification": "REUSED R6 suite with R7 import target; actual R7 full regression NOT_EXECUTED",
+      "verification": "REUSED R6 suite with R7 import target; complete exact R7 executed offline Python 3.13.5 33/33 PASS; no Docker/API; see full verification report",
       "source_refs": [
         {
           "path": "TODOLIST.md",
@@ -10979,6 +10979,38 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/2869b20668357e17d1683d0fbebbed60db89b8e2/Development/Review/G02_R7_20261213/stage_resume_r7_checks.py",
       "date": "2026-12-13",
       "checkpoint_commit": "2869b20668357e17d1683d0fbebbed60db89b8e2"
+    },
+    "CJ_G02_RESUME7_FULL_VERIFICATION_OUTPUT": {
+      "type": "REPORT_SHA256",
+      "value": "0195b93f0e1039673c77b6da221e3aca2fb6dc0675788200b9958b805e7269f7",
+      "object": "stage_resume_r7_full_verification_result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "SANDBOX_EXECUTED full exact candidate; compile exit0; 33/33 regression, 20/20 focused synthetic; 26 R6 AST-identical functions; no real Docker/API/DB",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/cdbc9594c44d86a1e5471273ff8a4214f1e16519/Development/Review/G02_R7_20261213/stage_resume_r7_full_verification_result.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "cdbc9594c44d86a1e5471273ff8a4214f1e16519"
+    },
+    "CJ_G02_RESUME7_FULL_VERIFICATION_STDERR": {
+      "type": "REPORT_SHA256",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "stage_resume_r7_full_verification_stderr.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "SANDBOX_EXECUTED; actual stderr 0 bytes, all required scoped commands exit0",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/cdbc9594c44d86a1e5471273ff8a4214f1e16519/Development/Review/G02_R7_20261213/stage_resume_r7_full_verification_stderr.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "cdbc9594c44d86a1e5471273ff8a4214f1e16519"
     }
   },
   "network_baseline": {
@@ -11975,6 +12007,12 @@
       "version": "2.14",
       "change": "CJ-LL-096 R6 independent HOLD and R7 exact default bridge pin correction; 825 prior records unchanged plus five candidate/scoped test references; 830 total. Full R7 compile/regression and independent review pending; no operational pin change.",
       "prior_registry_blob": "8e4c9d9865d365879eb6eb769485f27975a81573"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.15",
+      "change": "CJ-LL-096 complete exact R7 offline verification: compile exit0, 33/33 reused regression and 20/20 focused synthetic checks; append stdout/stderr references, update two interim R7 verification descriptions, preserve prior 825 pre-R7 records and 2.14 checkpoint; 832 records; no operational pin change.",
+      "prior_registry_blob": "c1262695fed2affba7d1aa038133e88c7a973c6e"
     }
   ],
   "diagnostic_image_inventory": {
