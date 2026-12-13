@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.14  
+**Version:** 4.15  
 **Created / updated:** 2026-12-13 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -117,6 +117,8 @@
 | [CJ-LL-089](#cj-ll-089) | 2026-12-13 | G02 root worktree status incomplete | OPEN |
 
 | [CJ-LL-090](#cj-ll-090) | 2026-12-13 | G02 Docker event query format incompatibility | RESOLVED_SCOPED |
+| [CJ-LL-091](#cj-ll-091) | 2026-12-13 | G02 internal bridge actual MySQL host mapping absent | OPEN |
+| [CJ-LL-092](#cj-ll-092) | 2026-12-13 | G02 synthetic tmpfs candidate unexpected exit 255 | OPEN |
 
 ## 3. Detailed records / 详细记录
 
@@ -1682,3 +1684,20 @@ R2 scoped source review retained but independent raw evidence access initially b
 - [Owner-supplied report](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7671766088): initial event query incompatible format field; corrected to Actor.ID and query succeeded, zero reported today container start events in available engine history. Exact original field/command, exit codes and stderr not supplied; root cause limited to reported format incompatibility, no independent rerun. Preserve failure and corrected result, use supported event field and capture command/exit/redacted stderr locally; event history coverage not established. RESOLVED_SCOPED for reported query only, not full historical lifecycle proof or database acceptance. No new retry justified.
 
 - 4.14 candidate continuation: scoped endpoint retest, existing bridge recurrence and event format error added before review. Registry 2.09 candidate adds one observed unapproved network ID only; no existing record or operational pin changed. Current resource creation authority absent; no business code/test execution.
+
+### CJ-LL-015 continuation — G02 12:07–13:36 observed transitions (2026-12-13)
+
+[12:15 handoff](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7672009461) · [12:18 repair precheck](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7672064684) · [13:24 exit/transition](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673213055) · [13:36 network guard stop](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673298921). Owner/operator reported a384368e132da299803f97ccda4474d9e636c60ab60b3eb218aac730e136cb11 (12:07:29.683887904Z), matching December 1 D1 comparable fields including Options and IPAM, subnet 172.17.0.0/16 and gateway 172.17.0.1; CJ-NET-CANON-1 config digest a6f0d68a3e605d9f6843e4b7254a6b88a4c893e346c48d06394636e73b8546f0. Historical approved November full configuration equivalence NOT_TESTED; one-operation field reference only. After old candidate exit, new default 24e8a9b5eab4658d9450d86e72d7f76330a36914489c8285a028b23e7ef36973 (13:24:43.376268368Z), then a5f8b47ad57b62a5003a0b70bf79ef63be608313899384257c2831621e0868bf (13:36:47.807581228Z) preceding creation of dedicated network at 13:36:48.196244467Z. stage.py exit1 at after-create guard; among captured default inspect fields only Id and Created differ; other preexisting network records, all 18 container state projections, image IDs and volume list matched before snapshot. Retain empty dedicated network, both old resources and gate-result.json SHA256 24593ed74dba14fb56640caa207f5c08eb70cd7d4ddefe19435560363fb55c11 (reported). Cause UNKNOWN; ordering is not causation, transient events not established, no blanket exemption or promotion, no repetition without exact authorized scoped reference and fresh necessary guards. CJ-LL-015/018 OPEN; actual corrective retest NOT_EXECUTED.
+
+<a id="cj-ll-091"></a>
+### CJ-LL-091 — G02 internal bridge actual MySQL host mapping absent (OPEN)
+
+- 2026-12-13: [initialization](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7672009461) and [repair precheck](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7672064684). Expected one actual host 127.0.0.1 mapping required by fixed R2 guard; HostConfig 127.0.0.1::3306 accepted, runtime NetworkSettings.Ports["3306/tcp"]=[] and docker port empty. In-container socket synthetic login/empty schema succeeded, not host connectivity; no migration. Repeated read-only observation, no internal bridge retry. Initial after-start.json SHA256 0fdc6036d580bda4d4760ed90eb689c9d2d7672aa833648a806e11535cbafb5e, initialization.json a9a2419d5fa6f59d5a9b3964d43d2248734421380dacb2ce999744a501ec2e6b, repair precheck 83b245f8128efda8c29296efb343280893c6218bd106b9fdc90b8b58723363f1 (operator-reported only).
+- [Follow-up](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673213055): Moby discussion 53256 supports similar symptom, not confirmed local cause. Ordinary NAT bridge loopback publication does not prove egress deny; Hyper-V default outbound Allow reported, no external probe. Candidate-only network namespace control proposed; offline nft dependency package from verified local ISO, 13 x86-64 ELF files, package SHA256 d3fc83435594d911b71a9aa9d4aca5a709cf89c22c98ccd48b7f35735775fccf, runtime compatibility NOT_TESTED. [After-create stop](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673298921): only dedicated network created; no replacement main/helper, no nft rule installation or egress/host test. Prevent: prove actual loopback endpoint and namespace isolation, default-deny candidate egress with permitted reply traffic, controlled local negative probes including IPv4/IPv6/DNS and gates before releasing wait entry, no extra privilege in main, no global firewall changes or guard bypass. Existing source unchanged. Local root cause UNKNOWN; LL_RETEST=NOT_EXECUTED for repair; OPEN.
+
+<a id="cj-ll-092"></a>
+### CJ-LL-092 — G02 synthetic tmpfs candidate unexpected exit 255 (OPEN)
+
+- [13:24 operator report](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673213055): previously running owned candidate 4606867dea9831ebf45ef040e5cf0d1ad9dd21da5448ad0c11baed7095fe4e8a exited 255 at 13:24:42.757665122Z, OOMKilled=false, RestartCount=0. Initiator UNKNOWN; no demonstrated cause or relationship to bridge changes. Internal network now zero endpoints. Earlier UUID, empty schema and probe session settings are historical only; tmpfs not a durable backup. [13:36 report](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673298921) confirms old candidate remains exited. Preserve stopped resource and failed evidence, no restart/reuse of historical database; use separately scoped replacement candidate after verified gates. No new database data recovery claim, no root-cause proof or corrective runtime retest. OPEN; no additional diagnostic task unless necessary for P0 safety.
+
+- Version history 4.15 (2026-12-13): CJ-LL-015 continuation plus distinct CJ-LL-091/092 OPEN; retain original failures and all prior statuses. Registry 2.10 adds 12 observation/evidence references only; no active pin promotion. No actual runtime test, production source change or release acceptance. Pending independent documentation review and authorized merge/readback.
