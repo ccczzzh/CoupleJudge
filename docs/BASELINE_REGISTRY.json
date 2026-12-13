@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.10",
+  "version": "2.11",
   "updated": "2026-12-13",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,13 +34,13 @@
     "counts_by_type": {
       "FILE_SHA256": 174,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 148,
-      "SCRIPT_SHA256": 179,
+      "REPORT_SHA256": 150,
+      "SCRIPT_SHA256": 183,
       "MANIFEST_SHA256": 88,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 60,
       "CONTAINER_ID": 4,
-      "NETWORK_ID": 20,
+      "NETWORK_ID": 21,
       "IMAGE_ID": 5,
       "GIT_COMMIT": 46,
       "GIT_TREE": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 661,
-    "total_records": 793,
+    "file_sha256_count": 667,
+    "total_records": 800,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -115,9 +115,12 @@
       "2026-12-13 PR98 reconciliation: 19 historical references (7 fixed merged candidates, 7 merges, PR105 unmerged R1, PR105 evidence archive and 3 PR103 evidence hashes); all 753 prior record objects unchanged. Prior independent evidence checks reused, not new execution or new local measurement; original missing scan outputs not reconstructed. No operational pin promotion.",
       "2026-12-13 PR105 R2: eight historical candidate/source/evidence references, 772 prior records unchanged. Reused independent scoped source/transport review; developer full ZIP/log readback, no rerun or independent real MySQL acceptance. No operational pins or approval changes.",
       "2026-12-13 G02 host: one owner-reported bridge ID OBSERVED_UNAPPROVED, 780 prior records unchanged; no normalized config equivalence or approved pin transition; no new runtime target authority.",
-      "2026-12-13 G02 handoffs: 12 owner-reported resource/evidence references, 781 prior records unchanged; no local raw-byte or runtime independent verification, no permanent bridge promotion or current approved target; historical scope aggregates retained."
+      "2026-12-13 G02 handoffs: 12 owner-reported resource/evidence references, 781 prior records unchanged; no local raw-byte or runtime independent verification, no permanent bridge promotion or current approved target; historical scope aggregates retained.",
+      "2026-12-13 G02 resume failed before creation: 5 new observation/evidence references; all 793 prior records and network_baseline unchanged; proposed scoped policy not approved; no runtime acceptance.",
+      "2026-12-13 unmerged 2.11 R3 increment: retain 798 candidate records including R2 HOLD artifact; add one unapproved source hash only; no independent R3 review or runtime acceptance.",
+      "2026-12-13 unmerged 2.11 R4 increment: retain 799 candidate records including R3 HOLD; add one unapproved source hash; Owner R3 attestation not R4 operation approval; no independent R4 review or runtime acceptance."
     ],
-    "distinct_64_hex_values_records_only": 634
+    "distinct_64_hex_values_records_only": 641
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -10382,6 +10385,118 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673213055",
       "date": "2026-12-13",
       "checkpoint_commit": "12bb7651fd2541f5cdfe3152ee6365212cc4ecf9"
+    },
+    "NETWORK_G02_20261213_OBSERVED_BRIDGE_1359": {
+      "type": "NETWORK_ID",
+      "value": "9958bb363f0771f3373f77361fc8d978019b35c727712ddfe388f648565bdee6",
+      "object": "bridge",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED; only Id/Created differ in saved snapshot comparison; no permanent pin or approved new operation",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 resume stopped before container creation (CJ-LL-015)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673692057",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME1_BEFORE_SNAPSHOT": {
+      "type": "REPORT_SHA256",
+      "value": "6f9db0788f0ce0c7b36c57fe857822294416e6abf8e297b9bc0d93434f375b96",
+      "object": "before-resume.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently accessed",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 resume stopped before container creation (CJ-LL-015)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673692057",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME1_FAILURE": {
+      "type": "REPORT_SHA256",
+      "value": "9b403118db6104354eb5e46563a4eb4541934b5d802e128da4ea64f7581f3679",
+      "object": "failure.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently accessed",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 resume stopped before container creation (CJ-LL-015)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673692057",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME1_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "55e2d1328f54a9c3d01c3da2cf35b5626f409b79bb292b1695b519d40504b03b",
+      "object": "stage_resume.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "DELIVERED_SOURCE_REHASHED; OWNER_REPORTED local copy hash and failure",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 resume stopped before container creation (CJ-LL-015)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673692057",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME2_CANDIDATE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "75bc070bcdf2d6da99fba2a682c0cdc5cb2ae3c958721c416e92f0b4162fba4f",
+      "object": "stage_resume_r2.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "ASSISTANT_SANDBOX_SOURCE_HASH; compile and 19 synthetic comparison checks; independent review and Windows NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 resume stopped before container creation (CJ-LL-015)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673692057",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME3_CANDIDATE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "424fb8b810785e36c83158f25552685814791e7178c34265e8c0a6d80fd98500",
+      "object": "stage_resume_r3.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "ASSISTANT_SANDBOX_SOURCE_HASH; compile, 19 comparison and 23 targeted synthetic checks; independent review and Windows NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R2 resume source review HOLD; R3 prepared (not authorized)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/109#issuecomment-7673856563",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME4_CANDIDATE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "f48cc6c5002ac9cc0681cb24b32536f157fcb00f5b4568b5e5a993b144cc62c1",
+      "object": "stage_resume_r4.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "ASSISTANT_SANDBOX_SOURCE_HASH; compile, 31 targeted mocked authorization checks, 17 unrelated functions AST-unchanged; independent R4 review and Windows NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R3 identity HOLD; R4 Owner-attestation binding prepared (not authorized)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/109#issuecomment-7673996906",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
     }
   },
   "network_baseline": {
@@ -11354,6 +11469,12 @@
       "version": "2.10",
       "change": "G02 four operator handoffs; 793 records (781 unchanged + 12 observations/evidence refs); no active pin or approval change.",
       "prior_registry_blob": "5b9b4d1f1daa0ff39254c1a0f553261292bad05f"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.11",
+      "change": "G02 manual resume failure before creation and R2/R3 source HOLD/R4 proposed; 800 records, 793 main records unchanged + 7 references; no operational pin promotion.",
+      "prior_registry_blob": "fe514e9f2853face14e608a34c0daa0984861257"
     }
   ],
   "diagnostic_image_inventory": {
