@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.12",
+  "version": "2.13",
   "updated": "2026-12-13",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -32,15 +32,15 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 174,
+      "FILE_SHA256": 177,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 158,
-      "SCRIPT_SHA256": 185,
+      "REPORT_SHA256": 165,
+      "SCRIPT_SHA256": 188,
       "MANIFEST_SHA256": 88,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 60,
       "CONTAINER_ID": 5,
-      "NETWORK_ID": 21,
+      "NETWORK_ID": 22,
       "IMAGE_ID": 5,
       "GIT_COMMIT": 46,
       "GIT_TREE": 3,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 677,
-    "total_records": 811,
+    "file_sha256_count": 690,
+    "total_records": 825,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -119,9 +119,10 @@
       "2026-12-13 G02 resume failed before creation: 5 new observation/evidence references; all 793 prior records and network_baseline unchanged; proposed scoped policy not approved; no runtime acceptance.",
       "2026-12-13 unmerged 2.11 R3 increment: retain 798 candidate records including R2 HOLD artifact; add one unapproved source hash only; no independent R3 review or runtime acceptance.",
       "2026-12-13 unmerged 2.11 R4 increment: retain 799 candidate records including R3 HOLD; add one unapproved source hash; Owner R3 attestation not R4 operation approval; no independent R4 review or runtime acceptance.",
-      "2026-12-13 R4 actual creation/stop and R5 candidate: 11 new observation/evidence references, 800 original records unchanged; no operational pin promotion, no Windows correction/runtime acceptance."
+      "2026-12-13 R4 actual creation/stop and R5 candidate: 11 new observation/evidence references, 800 original records unchanged; no operational pin promotion, no Windows correction/runtime acceptance.",
+      "2026-12-13 R5 actual start/stop and partial read-only diagnosis, R6 candidate: 14 new observation/evidence references, all 811 prior records unchanged; no operational pin promotion, no Windows R6 runtime acceptance."
     ],
-    "distinct_64_hex_values_records_only": 652
+    "distinct_64_hex_values_records_only": 666
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -10674,6 +10675,230 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
       "date": "2026-12-13",
       "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME5_AFTER_MAIN_START": {
+      "type": "REPORT_SHA256",
+      "value": "1821a49dd744941e3b12aa76169efb0992763692e51898be718f95a0d58e9ac0",
+      "object": "resume-753312439ace453c84ccfdfa8f449479/after-main-start.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_BEFORE_RESUME_BRIDGE": {
+      "type": "REPORT_SHA256",
+      "value": "bc439e1f8401d33af7129ff18875a2eaa057d22ad608f6600bc18ef13fcac693",
+      "object": "resume-753312439ace453c84ccfdfa8f449479/before-resume-bridge.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_BEFORE_RESUME": {
+      "type": "REPORT_SHA256",
+      "value": "70e4a658230430506678bdb1bd6e3e850cae10e66ea19253ac53d239257e3fd6",
+      "object": "resume-753312439ace453c84ccfdfa8f449479/before-resume.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_COMMAND_INTENT": {
+      "type": "REPORT_SHA256",
+      "value": "65f11c2e6cdb81a5c1213534e9e791e49dd0e20b15c7ebc7f3dc392ba973e165",
+      "object": "resume-753312439ace453c84ccfdfa8f449479/command-intent-ec10258f075b49349bbe5bed2eb3adce.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_FAILURE": {
+      "type": "REPORT_SHA256",
+      "value": "02a6b640d8c63ef2676bd5f6782be941c82fe932c6c7da046dba423d84e7139b",
+      "object": "resume-753312439ace453c84ccfdfa8f449479/failure.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_MARKER_R1_OBSERVED": {
+      "type": "FILE_SHA256",
+      "value": "8b7c7b2fe545794962c5367fb501f462bbcd59b2043885af7b76badb21b632e0",
+      "object": "resume-execution.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_MARKER_R4_OBSERVED": {
+      "type": "FILE_SHA256",
+      "value": "d59a822f67c704726a1f36a402313028c922c23b61ad0a0e4649ff9ba15712b7",
+      "object": "resume-execution-r2.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_MARKER_R5_OBSERVED": {
+      "type": "FILE_SHA256",
+      "value": "e11692af76163a611b86af477e9c612f67598ea9ea4ae63ac0d178b3434dea32",
+      "object": "resume-execution-after-main.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_OBSERVED_BRIDGE": {
+      "type": "NETWORK_ID",
+      "value": "13255c6a2a045bae7290d485ba244398e25f29b26488eb3dcce8f784dcabcd61",
+      "object": "default bridge R5 snapshot",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED; stable across before/after/live R5 snapshots; no permanent pin approval",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_DIAGNOSTIC_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "0a5aa3d8019556237a28d23667d7b2cc25011e38246f8d4ee3374a4b8f4f8ddc",
+      "object": "g02_r5_network_diagnostic.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_SANDBOX_SOURCE_HASH; owner run partial failure",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_DIAGNOSTIC_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "f7f39c177cef55457bb671e390a4bb18cae291bbf336f54d6696a2d6fb7003c5",
+      "object": "diagnostic-r5-9fe98fb7f68c460b94f45464434e55db/report.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; partial diagnosis exit1; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME6_CANDIDATE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "1d316f605bc77418a83cc70c06e448a364f69fe1dae137b3c215400d6be5a794",
+      "object": "stage_resume_r6.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "ASSISTANT_SANDBOX_SOURCE_HASH; compile and 33 synthetic checks; independent R6 review and actual Windows NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME6_SYNTHETIC_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "1e54e03e3d85fdb5f09d7ff7752f9c5d143519c6634b512458fcc8c327c4701d",
+      "object": "stage_resume_r6_checks.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_SANDBOX_EXECUTED; synthetic/mock only",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME6_SYNTHETIC_OUTPUT": {
+      "type": "REPORT_SHA256",
+      "value": "887aa746d2a166541c780aa6a74e9896d446997bfc34a70dfadeab3649853b29",
+      "object": "stage_resume_r6_checks_result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_SANDBOX_EXECUTED; 33/33 synthetic checks; no actual Docker",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
     }
   },
   "network_baseline": {
@@ -11658,6 +11883,12 @@
       "version": "2.12",
       "change": "CJ-LL-093 capability representation diagnosis and exact existing-main R5 continuation candidate; 811 records, 800 unchanged + 11 references; no operational pin change.",
       "prior_registry_blob": "35a36664949d9f8b2a24881282248dd550120990"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.13",
+      "change": "CJ-LL-093 scoped actual retest, CJ-LL-094 IPAM accounting diagnosis, CJ-LL-095 diagnostic top failure and R6 pinned-running-main candidate; 825 records, 811 unchanged +14 references; no operational pin change.",
+      "prior_registry_blob": "47fb9eea11c6a0ca80877868ae4c24e1a553296f"
     }
   ],
   "diagnostic_image_inventory": {

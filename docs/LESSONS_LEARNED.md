@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.17  
+**Version:** 4.18  
 **Created / updated:** 2026-12-13 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1721,3 +1721,17 @@ R2 scoped source review retained but independent raw evidence access initially b
 **Status:** DIAGNOSED; actual corrective runtime NOT_EXECUTED. [R4 actual failure](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674445570); [Owner read-only diagnosis and R5 correction](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051). Scope P0-26/G02. R4 passed scoped preflight and created exact main 5638e6ef9c0e9b0448a95b2c0b20b4a509c7295b192cf8359ccb6f0f95dc9651; stopped at source main identity/capability guard before start or helper creation. Owner diagnosis proves only CAPADD_EXACT_MATCH false, normalized exact set true, no extra/missing; main never started, helper absent. Root cause: string representation mismatch between Docker 29.10.1 inspect CAP_* entries and bare allowlist names; not a proved runtime capability violation. R4 failure.json SHA256 1fa1f52a18ebb141df34530279cab0b5465911ef920c37f228c5a799e68600bc reproduced from schema/values with CRLF; other local evidence bytes Owner-reported. R5 exact source SHA256 a9ce050ae3e5a8a0587c89e89d0d3d03902e879dc609b8647afef9728579697c: normalize only one CAP_ prefix for main/helper, reject duplicates/unknown/missing, retain exact runtime CapEff/CapBnd. Reuse existing never-started main only after exact checkpoint/identity/command and current inventory checks; preserve historical markers and all 8 R4 files; no main create, one remaining helper slot. 33/33 synthetic checks (four mocked post-create flows), compile PASS; independent review/authorized canonical merge and actual retest pending. No MySQL release or permanent pin change. See TODO/Handover for current gate. 
 
 - Version history 4.17 (2026-12-13): CJ-LL-093 diagnosis and corrective candidate; Registry 2.12 adds 11 immutable observation/evidence references; no change to prior 800 records or operational network baseline.
+
+### CJ-LL-093 actual scoped retest (2026-12-13)
+
+R5 actual configured capability check passed and existing main started ([failure](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674844979), [diagnosis](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460)). RESOLVED_SCOPED for CAP_ representation only; runtime capabilities not yet verified. Preserve R4 failure and subsequent R5 failure.
+
+### CJ-LL-094 — dedicated network runtime IPAM accounting mistaken for configuration drift (2026-12-13)
+
+**Status:** DIAGNOSED; corrective runtime NOT_EXECUTED. R5 exit1 after start. [Owner-reported saved/live comparisons](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460) show exactly Containers and Status changed: one owned endpoint and IPAM subnet 172.26.0.0/16 IPsInUse 3->4, DynamicIPsAvailable 65533->65532; static config and unrelated resource comparisons match. Live main running, port mapping 127.0.0.1:11987; runtime masks and FIFO not verified. Root cause: prior comparator treated dynamic Status as immutable config. R6 SHA256 1d316f605bc77418a83cc70c06e448a364f69fe1dae137b3c215400d6be5a794 proves exact transition from pinned saved evidence, then freezes full post-start snapshot (including Status/endpoint), no global field exclusion. Reuse exact running main without starting or creating it; verify historical evidence, current lifecycle, FIFO/PID1, runtime masks and port before helper-only continuation. Compile and 33/33 synthetic tests PASS, independent review and actual retest pending.
+
+### CJ-LL-095 — read-only process listing diagnostic stopped (2026-12-13)
+
+**Status:** OPEN; cause UNKNOWN. Same [diagnosis](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460), report SHA256 f7f39c177cef55457bb671e390a4bb18cae291bbf336f54d6696a2d6fb7003c5, exit1 at docker top -eo comm, stderr65 bytes (raw error not captured). Seven earlier read-only commands exit0, saved/live comparison retained; process listing NOT_VERIFIED. Do not mechanically repeat top or infer PID1/FIFO proof from inspect metadata. Existing R5/R6 direct read-only in-container FIFO/PID1 and exact CapEff/CapBnd checks required before helper creation. No runtime/network/DB acceptance inferred.
+
+- Version history 4.18 (2026-12-13): CJ-LL-093 scoped retest, CJ-LL-094 diagnosis, CJ-LL-095 diagnostic limitation and R6 corrective candidate; Registry 2.13 adds 14 observation/evidence references, all 811 prior records unchanged; no operational network baseline change.
