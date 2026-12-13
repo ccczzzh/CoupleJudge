@@ -1,0 +1,66 @@
+{
+  "task": "P0-26/G02 R7",
+  "main_commit": "37f4475c085894aafec4b4d69200ac38b391d775",
+  "candidate": "549f0ff32048ef40fc92bb15fdf82fa3732a9db8",
+  "delivery": "cdbc9594c44d86a1e5471273ff8a4214f1e16519",
+  "review_id": 6320851402,
+  "owner_confirmation_id": 7675869120,
+  "start_utc": "2026-12-13T16:25:58.918513+00:00",
+  "end_utc": "2026-12-13T16:26:07.727442+00:00",
+  "exit_code": 0,
+  "preflight": "PASS_SCOPED",
+  "result": "GATED_CONTAINERS_READY",
+  "main_id": "5638e6ef9c0e9b0448a95b2c0b20b4a509c7295b192cf8359ccb6f0f95dc9651",
+  "helper_id": "3e4419565b992248a9fdef5307947927ed4bb39cf9dff8f4fd48a83e9a68e5ac",
+  "namespace": "net:[4026532388]",
+  "ports": {
+    "3306/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "11987"
+      }
+    ]
+  },
+  "main_effective_and_bounding": {
+    "CapEff:": 2818835963,
+    "CapBnd:": 2818835963
+  },
+  "helper_effective_and_bounding": {
+    "CapEff:": 4096,
+    "CapBnd:": 4096
+  },
+  "pinned_bridge": "13255c6a2a045bae7290d485ba244398e25f29b26488eb3dcce8f784dcabcd61",
+  "pinned_created": "2026-12-13T15:15:14.166250709Z",
+  "matched_stages": [
+    "preflight",
+    "before-resume",
+    "before-helper-create",
+    "after-helper-create",
+    "after-tool-copy",
+    "after-helper-start",
+    "final"
+  ],
+  "helper_actions": [
+    "create",
+    "cp",
+    "start"
+  ],
+  "evidence_directory": "resume-1eb8cf2dcc0f42a299fb3c9a7b165e54",
+  "hashes_sha256": {
+    "stage_resume.py": "a35f0dc1896ccbc73c7efb1b1ba688b497189d56dd76268221a864014b085940",
+    "result.json": "993ce10943828cc048b90dd02de10b8d49b7cdc1138e9f3fc86d8a8f9382f425",
+    "final.json": "49c137d49ef3e9d64e61dbcf8faba9d4b38fc8005df92905d406683d12efe804",
+    "binding.json": "b5c07f611f603b908a4c57919ceb3f864071f55e83e46e87324c6f58a5ef864c",
+    "main-runtime-caps.json": "749884610fcfec38aa784da7dd07908aac4908f4516c65d71c4847a0d7d1d9bc",
+    "resume-execution-after-start.json": "6cda7f00d9a169e407717ccae0e317751581b3f50a13e6ee6c23a14fde4f1d3e",
+    "execution.json": "a05fb1df0257ceab1a2894f603fa3a25d028eaaad9711ca122a768cd4baf0c9b",
+    "stdout.txt": "c7099eb082bd830b54e065266d4e520e973465ab53d287c4f437305daedbac3e",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mysql_gate": "NOT_RELEASED",
+  "network_rules": "NOT_EXECUTED",
+  "database": "NOT_EXECUTED",
+  "mysql_host_connection": "NOT_TESTED",
+  "g02": "BLOCKED",
+  "synthetic_suites": "Prior 33/33 and 20/20 results reused; no rerun"
+}
