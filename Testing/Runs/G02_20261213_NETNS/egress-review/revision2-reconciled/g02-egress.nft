@@ -1,7 +1,0 @@
-create table inet btwn_g02
-add chain inet btwn_g02 outbound { type filter hook output priority filter; policy drop; }
-add rule inet btwn_g02 outbound meta nfproto ipv4 tcp sport 3306 ct direction reply ct state established counter accept
-add rule inet btwn_g02 outbound meta nfproto ipv4 counter drop
-add rule inet btwn_g02 outbound meta nfproto ipv6 counter drop
-add chain inet btwn_g02 transit { type filter hook forward priority filter; policy drop; }
-add rule inet btwn_g02 transit counter drop
