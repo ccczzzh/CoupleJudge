@@ -1,0 +1,2 @@
+TARGETED_CHECKS=33/33 PASS (synthetic only; no external calls)
+UNCHANGED_AST_FUNCTIONS=21
