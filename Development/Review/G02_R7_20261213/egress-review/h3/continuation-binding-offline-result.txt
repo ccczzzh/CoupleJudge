@@ -1,0 +1,11 @@
+test_after_binding_drift (__main__.Offline.test_after_binding_drift) ... ok
+test_docs_negative (__main__.Offline.test_docs_negative) ... ok
+test_docs_positive (__main__.Offline.test_docs_positive) ... ok
+test_no_implicit_storage_allowance (__main__.Offline.test_no_implicit_storage_allowance) ... ok
+test_storage_negative (__main__.Offline.test_storage_negative) ... ok
+test_storage_positive (__main__.Offline.test_storage_positive) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.024s
+
+OK
