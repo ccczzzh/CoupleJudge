@@ -14,7 +14,7 @@ from sqlalchemy import or_, select, update
 from app.models import AuthSession, Couple, CoupleInvite, CurrentCoupleMembership, User
 from app.schemas.auth import AccountClosureResult, AccountClosureTarget
 from app.services import g01_recent_auth as recent
-from app.services.couple_access import lock_g01_sqlite_transaction
+from app.services.couple_access import G01RelationshipUnavailable, lock_g01_sqlite_transaction
 from app.services.couple_unlink import safety_exit
 from app.services.g01_mysql_unlink_scope_stage_v1 import mysql_unlink_write_scope
 
@@ -60,7 +60,7 @@ def closure_target(payload, db):
     return result
 
 
-def _close_locked(db, target, proof, paired):
+def _close_locked(db, target, proof, paired, *, receipt_only=False):
     user = db.scalar(select(User).where(User.user_id == target)
                      .with_for_update().execution_options(populate_existing=True))
     require_account_identity(user, proof, "account_close")
@@ -82,6 +82,8 @@ def _close_locked(db, target, proof, paired):
                 AuthSession.user_id == target, AuthSession.revoked_at.is_(None)).limit(1)) is not None:
             raise HTTPException(status_code=409, detail="账户会话状态异常")
         return AccountClosureResult(user_id=target)
+    if receipt_only:
+        raise HTTPException(status_code=409, detail="关系状态已变化，请重新核验")
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     if paired:
         # Same transaction: reuse existing unilateral unlink, including pending
@@ -127,9 +129,18 @@ def close_account(payload, db):
     db.expunge_all()
     if paired:
         # Same sorted user/pair lock order as existing relationship writes.
-        with mysql_unlink_write_scope(db, target):
-            return _close_locked(db, target, proof, True)
+        entered = False
+        try:
+            with mysql_unlink_write_scope(db, target):
+                entered = True
+                return _close_locked(db, target, proof, True)
+        except G01RelationshipUnavailable:
+            if entered:
+                raise
+            # Scope entry rolled back. Re-lock only the original target in a
+            # fresh transaction; never close an active account on this path.
+            db.expunge_all()
     with db.begin():
         if db.connection().get_isolation_level().upper() != "READ COMMITTED":
             raise HTTPException(status_code=503, detail="账户操作暂不可用")
-        return _close_locked(db, target, proof, False)
+        return _close_locked(db, target, proof, False, receipt_only=paired)
