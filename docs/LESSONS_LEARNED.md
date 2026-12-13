@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.15  
+**Version:** 4.16  
 **Created / updated:** 2026-12-13 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1701,3 +1701,9 @@ R2 scoped source review retained but independent raw evidence access initially b
 - [13:24 operator report](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673213055): previously running owned candidate 4606867dea9831ebf45ef040e5cf0d1ad9dd21da5448ad0c11baed7095fe4e8a exited 255 at 13:24:42.757665122Z, OOMKilled=false, RestartCount=0. Initiator UNKNOWN; no demonstrated cause or relationship to bridge changes. Internal network now zero endpoints. Earlier UUID, empty schema and probe session settings are historical only; tmpfs not a durable backup. [13:36 report](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673298921) confirms old candidate remains exited. Preserve stopped resource and failed evidence, no restart/reuse of historical database; use separately scoped replacement candidate after verified gates. No new database data recovery claim, no root-cause proof or corrective runtime retest. OPEN; no additional diagnostic task unless necessary for P0 safety.
 
 - Version history 4.15 (2026-12-13): CJ-LL-015 continuation plus distinct CJ-LL-091/092 OPEN; retain original failures and all prior statuses. Registry 2.10 adds 12 observation/evidence references only; no active pin promotion. No actual runtime test, production source change or release acceptance. Pending independent documentation review and authorized merge/readback.
+
+### CJ-LL-015 continuation — G02 manual resume exact bridge guard (2026-12-13)
+
+[Owner-reported failure and saved snapshot diagnosis](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673692057). Initial preflight passed, subsequent before-resume guard rejected Id/Created change only. Original source SHA256 55e2d1328f54a9c3d01c3da2cf35b5626f409b79bb292b1695b519d40504b03b; failure directory resume-413b0ab8d7b940dda88a0bd4fae5211a; before-resume.json SHA256 6f9db0788f0ce0c7b36c57fe857822294416e6abf8e297b9bc0d93434f375b96; failure.json SHA256 9b403118db6104354eb5e46563a4eb4541934b5d802e128da4ea64f7581f3679. Owner-reported actual default ID 9958bb363f0771f3373f77361fc8d978019b35c727712ddfe388f648565bdee6; Options/IPAM and all other protected snapshot fields matched; dedicated network empty, main/helper IDs null. No resource creation or database operation. Original marker remains; no mechanical retry. Raw local JSON not independently inspected; root cause UNKNOWN. Proposed single-operation exact-config policy and candidate script described in TODO, not approved or runtime validated; compile/19 comparison fixtures only. Preserve original baseline and LL-015/018 OPEN. No new task; actual retest NOT_EXECUTED.
+
+- Version history 4.16 (2026-12-13): append CJ-LL-015 recurrence and bounded corrective proposal; Registry 2.11 observation/evidence references only; no change to existing operational pin or approvals. Pending independent review and authorized merge/readback.
