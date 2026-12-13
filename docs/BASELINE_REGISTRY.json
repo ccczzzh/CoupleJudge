@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.16",
+  "version": "2.19",
   "updated": "2026-12-13",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -32,17 +32,17 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 180,
+      "FILE_SHA256": 183,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 173,
-      "SCRIPT_SHA256": 198,
-      "MANIFEST_SHA256": 90,
+      "REPORT_SHA256": 176,
+      "SCRIPT_SHA256": 204,
+      "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 60,
       "CONTAINER_ID": 6,
       "NETWORK_ID": 22,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 50,
+      "GIT_COMMIT": 54,
       "GIT_TREE": 3,
       "GIT_BLOB": 35,
       "VOLUME_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 713,
-    "total_records": 853,
+    "file_sha256_count": 728,
+    "total_records": 872,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -122,7 +122,7 @@
       "2026-12-13 R4 actual creation/stop and R5 candidate: 11 new observation/evidence references, 800 original records unchanged; no operational pin promotion, no Windows correction/runtime acceptance.",
       "2026-12-13 R5 actual start/stop and partial read-only diagnosis, R6 candidate: 14 new observation/evidence references, all 811 prior records unchanged; no operational pin promotion, no Windows R6 runtime acceptance."
     ],
-    "distinct_64_hex_values_records_only": 689
+    "distinct_64_hex_values_records_only": 704
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -11347,6 +11347,310 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/01bbd529ff32df452e748d2985fdf31e2299c7a8/Development/Review/G02_R7_20261213/egress-review/revision2/SHA256SUMS",
       "date": "2026-12-13",
       "checkpoint_commit": "01bbd529ff32df452e748d2985fdf31e2299c7a8"
+    },
+    "CJ_G02_EGRESS_PR112_MERGE": {
+      "type": "GIT_COMMIT",
+      "value": "9160cd70f9eb14637f9d6c0927348a67c8f2530b",
+      "object": "Prior PR112 approved merge and fixed PR113 base",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Previously approved documentation merge; exact current main independently rechecked before draft preparation. Historical Owner install-only authorization #7676868972 remains unedited; not authority for new delivery.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/112#issuecomment-7676844772",
+      "date": "2026-12-13",
+      "checkpoint_commit": "9160cd70f9eb14637f9d6c0927348a67c8f2530b"
+    },
+    "CJ_G02_EGRESS_PR113_BINDING_DELIVERY": {
+      "type": "GIT_COMMIT",
+      "value": "a3e8a1c1afac55d2161632a86cd73ef042bc7457",
+      "object": "PR113 binding-only review delivery",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "8/8 remote blob identities match reconstructed/tested exact local source or unchanged historical blobs; pending independent review and Owner authorization.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/a3e8a1c1afac55d2161632a86cd73ef042bc7457",
+      "date": "2026-12-13",
+      "checkpoint_commit": "a3e8a1c1afac55d2161632a86cd73ef042bc7457"
+    },
+    "CJ_G02_EGRESS_PR113_BINDING_INSTALLER": {
+      "type": "SCRIPT_SHA256",
+      "value": "584c656c975a1c844b273d2502e7ebfbfacba1d856a8c146a2c1742f72f9620f",
+      "object": "install.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact prior source hash matched, only BASE and six PR literals changed; full compile and scoped mock authorization test PASS; remote blob equals tested bytes. Pending independent review and Owner authorization.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/a3e8a1c1afac55d2161632a86cd73ef042bc7457/Development/Review/G02_R7_20261213/egress-review/revision2/install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "a3e8a1c1afac55d2161632a86cd73ef042bc7457"
+    },
+    "CJ_G02_EGRESS_PR113_BINDING_TESTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "d2db97347b20ddd65bc9aa6bc55b9a8bb17eba9ebf6c5990126b772cdfe6b627",
+      "object": "test_install.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Full compile; one authorization method 28 synthetic subcases PASS; five additional prior-binding rejection fixtures. No operational test.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/a3e8a1c1afac55d2161632a86cd73ef042bc7457/Development/Review/G02_R7_20261213/egress-review/revision2/test_install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "a3e8a1c1afac55d2161632a86cd73ef042bc7457"
+    },
+    "CJ_G02_EGRESS_PR113_BINDING_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "bb4396f22f6833b39f228265e39734db99254f66696c07221eced849ede2e56d",
+      "object": "binding-reconciliation-result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Actual isolated Python 3.13.5 test output recorded; remote blob matches local bytes. No independent review or runtime acceptance.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/a3e8a1c1afac55d2161632a86cd73ef042bc7457/Development/Review/G02_R7_20261213/egress-review/revision2/binding-reconciliation-result.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "a3e8a1c1afac55d2161632a86cd73ef042bc7457"
+    },
+    "CJ_G02_EGRESS_PR113_BINDING_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "833e76ad62746dddcf0e067c82d4a979a6b66edaf219eaa17f13484c9c0e0098",
+      "object": "SHA256SUMS",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Manifest covers seven files; exact remote manifest blob and all eight folder entries checked against tested or unchanged historical blobs.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/a3e8a1c1afac55d2161632a86cd73ef042bc7457/Development/Review/G02_R7_20261213/egress-review/revision2/SHA256SUMS",
+      "date": "2026-12-13",
+      "checkpoint_commit": "a3e8a1c1afac55d2161632a86cd73ef042bc7457"
+    },
+    "CJ_G02_EGRESS_PR113_ACCEPTANCE_PLAN": {
+      "type": "FILE_SHA256",
+      "value": "37a23a87c1e2a09b901417cd1b0c0ffd73cc25de77cd8049ab32fff2b4889e87",
+      "object": "acceptance.md",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Only install directory and exact PR113 authorization paragraphs changed; controlled observation plan unchanged and NOT_EXECUTED.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/a3e8a1c1afac55d2161632a86cd73ef042bc7457/Development/Review/G02_R7_20261213/egress-review/revision2/acceptance.md",
+      "date": "2026-12-13",
+      "checkpoint_commit": "a3e8a1c1afac55d2161632a86cd73ef042bc7457"
+    },
+    "CJ_G02_EGRESS_PR113_IDENTITY_DELIVERY": {
+      "type": "GIT_COMMIT",
+      "value": "dd70215659a3178c8d84226cf5d2f072366c5e70",
+      "object": "Identity-only review delivery",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact remote Git blobs match locally tested source or evidence; scoped mocked authorization method 35 cases PASS, prior same-Owner and same-PR-author acceptance reproduced and now rejected at identity gate. Independent review pending; not operational authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/dd70215659a3178c8d84226cf5d2f072366c5e70",
+      "date": "2026-12-13",
+      "checkpoint_commit": "dd70215659a3178c8d84226cf5d2f072366c5e70"
+    },
+    "CJ_G02_EGRESS_PR113_IDENTITY_INSTALLER": {
+      "type": "SCRIPT_SHA256",
+      "value": "edfdc5d9480371127262b3d85ffe885a571b99cdbda7016e71853a9ba5a5a896",
+      "object": "install.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact remote Git blobs match locally tested source or evidence; scoped mocked authorization method 35 cases PASS, prior same-Owner and same-PR-author acceptance reproduced and now rejected at identity gate. Independent review pending; not operational authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/dd70215659a3178c8d84226cf5d2f072366c5e70/Development/Review/G02_R7_20261213/egress-review/revision2/install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "dd70215659a3178c8d84226cf5d2f072366c5e70"
+    },
+    "CJ_G02_EGRESS_PR113_IDENTITY_TESTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "6a7042941f81beb75c2035465b494aa0174ea4d514f91ebcd0b2f31edd8449a7",
+      "object": "test_install.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote Git blobs match locally tested source or evidence; scoped mocked authorization method 35 cases PASS, prior same-Owner and same-PR-author acceptance reproduced and now rejected at identity gate. Independent review pending; not operational authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/dd70215659a3178c8d84226cf5d2f072366c5e70/Development/Review/G02_R7_20261213/egress-review/revision2/test_install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "dd70215659a3178c8d84226cf5d2f072366c5e70"
+    },
+    "CJ_G02_EGRESS_PR113_IDENTITY_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "ef3d4c4fc8bd34f64756e15f89a3e09ae367fd18a1298b83aaf20f92a39aa656",
+      "object": "identity-review-result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote Git blobs match locally tested source or evidence; scoped mocked authorization method 35 cases PASS, prior same-Owner and same-PR-author acceptance reproduced and now rejected at identity gate. Independent review pending; not operational authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/dd70215659a3178c8d84226cf5d2f072366c5e70/Development/Review/G02_R7_20261213/egress-review/revision2/identity-review-result.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "dd70215659a3178c8d84226cf5d2f072366c5e70"
+    },
+    "CJ_G02_EGRESS_PR113_IDENTITY_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "e4165d748b69a9d250df384b37d80b989cac43db09eaf9dda53808da44e6b7eb",
+      "object": "SHA256SUMS",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote Git blobs match locally tested source or evidence; scoped mocked authorization method 35 cases PASS, prior same-Owner and same-PR-author acceptance reproduced and now rejected at identity gate. Independent review pending; not operational authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/dd70215659a3178c8d84226cf5d2f072366c5e70/Development/Review/G02_R7_20261213/egress-review/revision2/SHA256SUMS",
+      "date": "2026-12-13",
+      "checkpoint_commit": "dd70215659a3178c8d84226cf5d2f072366c5e70"
+    },
+    "CJ_G02_EGRESS_PR113_IDENTITY_ACCEPTANCE_PLAN": {
+      "type": "FILE_SHA256",
+      "value": "c0d615e45497cbe52581df8e9fc82125a79f4a9b2150f0800fd270d153d7b346",
+      "object": "acceptance.md",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote Git blobs match locally tested source or evidence; scoped mocked authorization method 35 cases PASS, prior same-Owner and same-PR-author acceptance reproduced and now rejected at identity gate. Independent review pending; not operational authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/dd70215659a3178c8d84226cf5d2f072366c5e70/Development/Review/G02_R7_20261213/egress-review/revision2/acceptance.md",
+      "date": "2026-12-13",
+      "checkpoint_commit": "dd70215659a3178c8d84226cf5d2f072366c5e70"
+    },
+    "CJ_G02_EGRESS_PR113_SHARED_ACCOUNT_DELIVERY": {
+      "type": "GIT_COMMIT",
+      "value": "5b8542950217a458ce13fba6555e37773101c25d",
+      "object": "Scoped single-account attestation delivery",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact remote blob matches tested/reconstructed or preserved bytes. Scoped mocked authorization method 41 cases PASS. Owner-approved same-account procedural attestation model, independent review pending; not proof of separate session identity, runtime acceptance or install authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/5b8542950217a458ce13fba6555e37773101c25d",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
+    },
+    "CJ_G02_EGRESS_PR113_SHARED_ACCOUNT_INSTALLER": {
+      "type": "SCRIPT_SHA256",
+      "value": "2629104dc00c224e7f1a68080b330af4be976e9dda77a1a1665ec82aef8f46ca",
+      "object": "install.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact remote blob matches tested/reconstructed or preserved bytes. Scoped mocked authorization method 41 cases PASS. Owner-approved same-account procedural attestation model, independent review pending; not proof of separate session identity, runtime acceptance or install authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/5b8542950217a458ce13fba6555e37773101c25d/Development/Review/G02_R7_20261213/egress-review/revision2/install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
+    },
+    "CJ_G02_EGRESS_PR113_SHARED_ACCOUNT_TESTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "ef40914fc3abd18ac086d86b77821a6d674325d44b08c6c5c67b9478c7fb024a",
+      "object": "test_install.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote blob matches tested/reconstructed or preserved bytes. Scoped mocked authorization method 41 cases PASS. Owner-approved same-account procedural attestation model, independent review pending; not proof of separate session identity, runtime acceptance or install authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/5b8542950217a458ce13fba6555e37773101c25d/Development/Review/G02_R7_20261213/egress-review/revision2/test_install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
+    },
+    "CJ_G02_EGRESS_PR113_SHARED_ACCOUNT_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "fccfa686d63999921ccd669d5889b5d4b867ce9672014781027ac5237818e7ec",
+      "object": "same-account-review-result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote blob matches tested/reconstructed or preserved bytes. Scoped mocked authorization method 41 cases PASS. Owner-approved same-account procedural attestation model, independent review pending; not proof of separate session identity, runtime acceptance or install authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/5b8542950217a458ce13fba6555e37773101c25d/Development/Review/G02_R7_20261213/egress-review/revision2/same-account-review-result.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
+    },
+    "CJ_G02_EGRESS_PR113_SHARED_ACCOUNT_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "ae8cf0d94510c937bd459ea6fa6675e087ce0aff50948223b9a5a0990db82dd9",
+      "object": "SHA256SUMS",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote blob matches tested/reconstructed or preserved bytes. Scoped mocked authorization method 41 cases PASS. Owner-approved same-account procedural attestation model, independent review pending; not proof of separate session identity, runtime acceptance or install authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/5b8542950217a458ce13fba6555e37773101c25d/Development/Review/G02_R7_20261213/egress-review/revision2/SHA256SUMS",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
+    },
+    "CJ_G02_EGRESS_PR113_SHARED_ACCOUNT_ACCEPTANCE_PLAN": {
+      "type": "FILE_SHA256",
+      "value": "2d08265a142159d0a9e59d22e2c6a5411b1adba4323aea883212ec1d7b196713",
+      "object": "acceptance.md",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote blob matches tested/reconstructed or preserved bytes. Scoped mocked authorization method 41 cases PASS. Owner-approved same-account procedural attestation model, independent review pending; not proof of separate session identity, runtime acceptance or install authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/5b8542950217a458ce13fba6555e37773101c25d/Development/Review/G02_R7_20261213/egress-review/revision2/acceptance.md",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
     }
   },
   "network_baseline": {
@@ -12361,6 +12665,24 @@
       "version": "2.16",
       "change": "Same unmerged PR112 candidate increment: five immutable binding-only references; prior 848 records unchanged, 853 total; unchanged rule reference reused; no operational pin change, review or runtime approval.",
       "prior_registry_blob": "b4db2fb770821e8d3cb77dbb7b6c93b8feb0052d"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.17",
+      "change": "CJ-LL-102 path diagnosis / CJ-LL-101 recurrence: seven historical or unapproved delivery references; all 853 prior record objects unchanged; 28 scoped mock authorization subcases PASS, no operational pin change, independent PR113 review and new exact Owner binding pending.",
+      "prior_registry_blob": "a49b1f66c727fa9175a630242f8feb18257b7ad8"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.18",
+      "change": "CJ-LL-103 identity-only HOLD correction in existing PR113; six additional immutable references; all 860 prior candidate records preserved (853 original main records); 35 mock authorization cases PASS; no operational pin change; independent incremental review pending.",
+      "prior_registry_blob": "d9f49084955dfb8c55a56636e8c75d0bafc5f5c3"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.19",
+      "change": "CJ-LL-103 follow-up: Owner-approved shared-account procedural independent-session attestation model, six immutable candidate references, all 866 prior candidate records retained (853 original main records), 41 mock authorization cases PASS, no operational pin change; independent review and new exact Owner attestation pending.",
+      "prior_registry_blob": "6eee0ba8c74778d72cb49781b6ec2b526c75d96f"
     }
   ],
   "diagnostic_image_inventory": {
