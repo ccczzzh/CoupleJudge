@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.06",
-  "updated": "2026-12-12",
+  "version": "2.07",
+  "updated": "2026-12-13",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -34,15 +34,15 @@
     "counts_by_type": {
       "FILE_SHA256": 173,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 141,
-      "SCRIPT_SHA256": 177,
+      "REPORT_SHA256": 143,
+      "SCRIPT_SHA256": 178,
       "MANIFEST_SHA256": 88,
       "TOOL_SHA256": 8,
-      "ARCHIVE_SHA256": 56,
+      "ARCHIVE_SHA256": 57,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 30,
+      "GIT_COMMIT": 45,
       "GIT_TREE": 3,
       "GIT_BLOB": 33,
       "VOLUME_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 646,
-    "total_records": 753,
+    "file_sha256_count": 650,
+    "total_records": 772,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -111,9 +111,10 @@
       "PR75 Registry increment records are delivery references pending independent review. Preserve the approved governance commit 807d6df69375632bccd2276227f101aa5903aeff, Registry 1.97/727 and LL 3.92 for native validation. The archive manifest identifies individual artifacts.",
       "2026-12-08 fixed-HEAD review supersedes pending-review qualification on the three Registry increment delivery references only. EVIDENCE_LIMIT CLOSED. The technical governance snapshot and operational pins remain unchanged.",
       "2026-12-11 CJ-LL-077 gate-only R4: two historical uploaded source/report hashes independently rehashed; all 745 previous records retained; no runtime pin promotion or independent Windows execution.",
-      "2026-12-12 PR94: 6 immutable historical candidate/merge/source/test evidence references; independent source and original-output hash checks match; actual 14/14 WSL execution developer-reported, not independent execution. No operational pin, trusted-host or Native acceptance promotion."
+      "2026-12-12 PR94: 6 immutable historical candidate/merge/source/test evidence references; independent source and original-output hash checks match; actual 14/14 WSL execution developer-reported, not independent execution. No operational pin, trusted-host or Native acceptance promotion.",
+      "2026-12-13 PR98 reconciliation: 19 historical references (7 fixed merged candidates, 7 merges, PR105 unmerged R1, PR105 evidence archive and 3 PR103 evidence hashes); all 753 prior record objects unchanged. Prior independent evidence checks reused, not new execution or new local measurement; original missing scan outputs not reconstructed. No operational pin promotion."
     ],
-    "distinct_64_hex_values_records_only": 612
+    "distinct_64_hex_values_records_only": 616
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -9738,6 +9739,310 @@
       "verification": "REMOTE_BASE64_DECODED_AND_REHASHED; DEVELOPER_EXECUTION_NOT_INDEPENDENTLY_RERUN",
       "object": "PR94 recovered result.txt (1423 bytes; ASCII/LF)",
       "value": "c272d0c3b6b9642ee3b73592b192297bc2fc452722979724c71be0ed3110fd2f"
+    },
+    "CJ_PR97_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/97#issuecomment-7657404941",
+      "date": "2026-12-13",
+      "checkpoint_commit": "9908f9a88b4b7c50dab16049842fbf99c67eab17",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR97 reviewed source candidate",
+      "value": "9908f9a88b4b7c50dab16049842fbf99c67eab17"
+    },
+    "CJ_PR97_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/97#issuecomment-7657404941",
+      "date": "2026-12-13",
+      "checkpoint_commit": "9908f9a88b4b7c50dab16049842fbf99c67eab17",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR97 integration commit (historical, not moving main)",
+      "value": "9d697ba31f1d20989b1600fa132e5d00b3ee446f"
+    },
+    "CJ_PR99_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/99#issuecomment-7657747746",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2e5d9a3d2f19dcd3b14982d29ee357dd1b4086c3",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR99 reviewed source candidate",
+      "value": "2e5d9a3d2f19dcd3b14982d29ee357dd1b4086c3"
+    },
+    "CJ_PR99_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/99#issuecomment-7657747746",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2e5d9a3d2f19dcd3b14982d29ee357dd1b4086c3",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR99 integration commit (historical, not moving main)",
+      "value": "7aff53ceb718a5279e07dc423525654ef9899bad"
+    },
+    "CJ_PR100_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/100#issuecomment-7658267382",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5c60d223a36b0a79677f19408bd1200a8a9a3976",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR100 reviewed source candidate",
+      "value": "5c60d223a36b0a79677f19408bd1200a8a9a3976"
+    },
+    "CJ_PR100_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/100#issuecomment-7658267382",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5c60d223a36b0a79677f19408bd1200a8a9a3976",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR100 integration commit (historical, not moving main)",
+      "value": "0a8a8ae99ac24b29482a30715928c65fd0f87aef"
+    },
+    "CJ_PR101_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/101#issuecomment-7658757204",
+      "date": "2026-12-13",
+      "checkpoint_commit": "b749626e3a2a421cb18e544b3198689cb635340c",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR101 reviewed source candidate",
+      "value": "b749626e3a2a421cb18e544b3198689cb635340c"
+    },
+    "CJ_PR101_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/101#issuecomment-7658757204",
+      "date": "2026-12-13",
+      "checkpoint_commit": "b749626e3a2a421cb18e544b3198689cb635340c",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR101 integration commit (historical, not moving main)",
+      "value": "b791adf3939309bd6c478be3ad712d2bd040bffc"
+    },
+    "CJ_PR102_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/102#issuecomment-7659031864",
+      "date": "2026-12-13",
+      "checkpoint_commit": "36eb340168178262b4034aba2a9c581864e85816",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR102 reviewed source candidate",
+      "value": "36eb340168178262b4034aba2a9c581864e85816"
+    },
+    "CJ_PR102_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/102#issuecomment-7659031864",
+      "date": "2026-12-13",
+      "checkpoint_commit": "36eb340168178262b4034aba2a9c581864e85816",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR102 integration commit (historical, not moving main)",
+      "value": "1e230cc98abfc2c0fe69fbb5a5a903536d16404b"
+    },
+    "CJ_PR103_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7660840153",
+      "date": "2026-12-13",
+      "checkpoint_commit": "c0e2401f1d7a6e9ae704ff829df6c3ba94bdffc5",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR103 reviewed source candidate",
+      "value": "c0e2401f1d7a6e9ae704ff829df6c3ba94bdffc5"
+    },
+    "CJ_PR103_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7660840153",
+      "date": "2026-12-13",
+      "checkpoint_commit": "c0e2401f1d7a6e9ae704ff829df6c3ba94bdffc5",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR103 integration commit (historical, not moving main)",
+      "value": "d0640a8e09c5a42d2790aff9ebdc6eb134e4e0ee"
+    },
+    "CJ_PR104_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/104#issuecomment-7661143647",
+      "date": "2026-12-13",
+      "checkpoint_commit": "9f50658c809294b88eef209b2168cfa544a5bad0",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR104 reviewed source candidate",
+      "value": "9f50658c809294b88eef209b2168cfa544a5bad0"
+    },
+    "CJ_PR104_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/104#issuecomment-7661143647",
+      "date": "2026-12-13",
+      "checkpoint_commit": "9f50658c809294b88eef209b2168cfa544a5bad0",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR104 integration commit (historical, not moving main)",
+      "value": "774fa0d291d2fba0e0d63ce6e24d128146470be6"
+    },
+    "CJ_PR105_R1_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7661505590",
+      "date": "2026-12-13",
+      "checkpoint_commit": "0f9efbe21d7f8276a28ede0fd3972f93cffe78ab",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_PR_HEAD_VERIFIED; PRIOR_SCOPED_REVIEW_WITH_FINDING",
+      "object": "PR105 R1 draft; merge blocked",
+      "value": "0f9efbe21d7f8276a28ede0fd3972f93cffe78ab"
+    },
+    "CJ_PR105_R1_EVIDENCE_ARCHIVE_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7661505590",
+      "date": "2026-12-13",
+      "checkpoint_commit": "0f9efbe21d7f8276a28ede0fd3972f93cffe78ab",
+      "type": "ARCHIVE_SHA256",
+      "verification": "PRIOR_INDEPENDENT_ARCHIVE_HASH_MATCH; NO_NEW_REHASH_OR_EXECUTION",
+      "object": "PR105 original isolated evidence ZIP 35239 bytes",
+      "value": "97eec9e5053103cc226e7e8a279d62e91c332e84cce205750bfa5930075278b2"
+    },
+    "CJ_PR103_R1_REPRODUCTION_LOG_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7660809184",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4ad8de2282d78e375aa1a09be7aaf9bf8f850393",
+      "type": "REPORT_SHA256",
+      "verification": "PRIOR_INDEPENDENT_ORIGINAL_EVIDENCE_VERIFIED; NO_NEW_EXECUTION",
+      "object": "PR103 R1 synthetic failure log",
+      "value": "3a6bebd6460e56c1f72a0c15b53cec5d7068b12c21d3ba8e99d3cc9bd84d09c0"
+    },
+    "CJ_PR103_R2_REGRESSION_LOG_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7660809184",
+      "date": "2026-12-13",
+      "checkpoint_commit": "c0e2401f1d7a6e9ae704ff829df6c3ba94bdffc5",
+      "type": "REPORT_SHA256",
+      "verification": "PRIOR_INDEPENDENT_ORIGINAL_EVIDENCE_VERIFIED; NO_NEW_EXECUTION",
+      "object": "PR103 R2 synthetic regression log",
+      "value": "d26bb9a7689685367ae10eea719f949c6f6818bd011e6b7fdab54fdf86d5aa8e"
+    },
+    "CJ_PR103_REGRESSION_SCRIPT_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7660809184",
+      "date": "2026-12-13",
+      "checkpoint_commit": "c0e2401f1d7a6e9ae704ff829df6c3ba94bdffc5",
+      "type": "SCRIPT_SHA256",
+      "verification": "PRIOR_INDEPENDENT_ORIGINAL_EVIDENCE_VERIFIED; NO_NEW_EXECUTION",
+      "object": "PR103 scoped recommendation regression harness",
+      "value": "0f0bccbc1039d9684a604942cae998ca34c873e18c3120f27ce9c96d61497a0e"
     }
   },
   "network_baseline": {
@@ -10686,6 +10991,12 @@
       "version": "2.06",
       "change": "PR94 isolated Linux candidate integrated; 6 historical references only. Prior 747 records unchanged; CJ-LL-078/079 scoped resolutions; no operational pin or gate change.",
       "prior_registry_blob": "4e6546802cfef78667ede16c8c4e939485d09a25"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.07",
+      "change": "PR97–PR105 scoped reconciliation; 19 historical refs, 753 prior records unchanged, 772 total; LL4.12, PR105 merge blocker retained. No runtime or gate promotion.",
+      "prior_registry_blob": "de534f41ac971cbc87da8da78e48d9964b35c27d"
     }
   ],
   "diagnostic_image_inventory": {

@@ -12,7 +12,8 @@
 | [项目 README](../README.md) | 产品介绍、技术概览、当前状态和主要入口 |
 | [AGENTS.md — AI 开发总规则](../AGENTS.md) | 所有 AI 编程工具必须读取的统一规则入口 |
 | [Claude Code instructions](../CLAUDE.md) · [Gemini instructions](../GEMINI.md) · [GitHub Copilot instructions](../.github/copilot-instructions.md) · [Cursor rule](../.cursor/rules/couplejudge.mdc) | 各 AI 工具的自动加载入口，均指向 AGENTS.md |
-| [主开发 TODO](../TODOLIST.md) | 唯一当前开发任务与证据状态 |
+| [主开发 TODO](../TODOLIST.md) | 唯一当前 P0 开发任务与证据状态 |
+| [延迟开发内容](../DEFERRED_DEVELOPMENT.md) | P1、P2、后续版本及待分级事项唯一维护清单 |
 | [Lessons Learned](LESSONS_LEARNED.md) | 故障、根因、修复、复测和预防措施 |
 | [Baseline Registry](BASELINE_REGISTRY.json) | 固定基线及版本记录 |
 | [Reusable README](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/README.md) · [资产 INDEX](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md) · [ADGF v1.0](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/categories/project-management/candidate/ADGF/v1.0/ADGF_v1.0_Workflow.md) | 公共规范及资产检索入口；完整适用规则由中央文件路由 |
@@ -37,7 +38,7 @@
 | [2026-12-09 EOD](BTWN_V1_0_Daily_Handover_2026-12-09_EOD.md) | F06 R1/R2 scoped evidence, R3 resume, existing V1.0 P0 roadmap and incomplete closeout; current state in main TODO |
 | [2026-12-05 EOD](BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) | R3.3 continuation with Dec 6 update; current status in main TODO; closeout incomplete |
 | [2026-12-04 EOD](BTWN_V1_0_Daily_Handover_2026-12-04_EOD.md) | F1 / R2 closeout evidence; incomplete closeout |
-| [Main TODO release section](../TODOLIST.md) | 当前 P0/P1 风险和发行状态 |
+| [Main TODO release section](../TODOLIST.md) | 当前 P0 风险和发行状态 |
 | [B5.3 创建决策防重 R1 — DELIVERY_STATUS](development/B53_CREATE_IDEMPOTENCY_R1_20261205/DELIVERY_STATUS.md) | 2026-12-05 候选交付快照；限定测试与未验收风险，非正式集成或发行通过 |
 | [V1.0 Release Scope](product/BTWN_V1_0_RELEASE_SCOPE.md) | V1.0 总体发行验收清单 |
 
@@ -69,7 +70,7 @@
 当文档内容不一致时，按以下原则判断：
 
 1. **实际代码和当前测试证据**决定某项功能是否已实现、是否通过测试。
-2. **根目录 TODOLIST.md** 是当前开发进度和任务状态的唯一主记录。
+2. **根目录 TODOLIST.md** 是当前 P0 开发进度和任务状态的唯一主记录；非 P0 事项以延迟开发内容为准。
 3. **最新 Daily Handover** 记录最近一次开发结束时的状态、风险和下一步。
 4. **已批准的 Scope Freeze / Release Scope** 定义产品边界和发行门槛，不证明功能已经完成。
 5. **Product Roadmap / Ideas** 是规划资料，不自动构成开发承诺。

@@ -1,16 +1,25 @@
-# 之间 · BTWN / CoupleJudge — V1.0 主开发 TODO 与发行路线
+# 之间 · BTWN / CoupleJudge — V1.0 P0 主开发 TODO 与发行路线
 
-> **优先级分类导航：** [BTWN V1.0 P0/P1/P2 优先级分类登记表](docs/security-privacy/BTWN_V1_0_PRIORITY_CLASSIFICATION_REGISTER.md)。该登记表只定义/汇总任务优先级，不维护当前实施状态；本文件仍是唯一主 TODO。P0 优先；P1 必须取得 Owner 对具体项目的明确批准；P2 不开发。具体规则见 [CJ-SEC-DEV-001](docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md) 和 [CJ-SEC-DEV-002](docs/security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md)。
+> **本清单仅记录 P0：** 当前必须完成的开发任务、必要验收、阻塞、证据及下一步。P0 不等于已完成；以实际代码及精确证据为准。历史阶段编号及已发生的失败、修复和交接证据保持原样，不构成新增任务或授权。
 
-## 2026-12-12 — Owner decision: defer optional Windows VM construction (existing F06 / P0-18)
+## 2026-12-13 — P0 continuation / PR97–PR105 reconciliation
 
-🩷 **[UPDATED · P1]** VMware Workstation Pro installation and a dedicated Windows x64 VM are an optional environment route, not a standalone P0 product requirement. Owner directs recording and skipping this route for now. Status: **DEFERRED — NOT AUTHORIZED TO CONTINUE**. Do not download/install VMware or a guest OS for this route, create a VM, purchase hardware, or repeat its installation preflight unless later specifically approved and necessity established. No new task ID, P0, Batch, or dependency; the existing P0-18 classification is unchanged.
+Reviewed main `774fa0d291d2fba0e0d63ce6e24d128146470be6` (PR104 integration); shared governance `0fc3aaccfcbb502398257014559a8f62551f0d30`; preceding main LL 4.11 / Registry 2.06 (753 records). The seven intervening source integrations below are verified by their actual Git commit parent pairs; prior independent scoped evidence is reused, not rerun. This documentation candidate is not operational acceptance.
 
-Codex-reported read-only assessment: local main synchronized at `35826df8e87e99b887f95c11a645cf344debf4ae`; Windows 11 Home x64 Build 26300.10248, 15.93 GiB physical RAM, 3.24/3.72 GiB available, no qualified existing Windows VM found in inspected locations, exact VMware/Hypervisor/VBS compatibility and installer/ISO integrity not established. Stopped before installation; no VM, account/key/ACL changes, reboot or fees. Local observations are developer-reported, not independently remeasured by the coordinator. Prior host ACL risk and Native acceptance gaps remain open under CJ-LL-070/073. No new install/test failure or operational baseline claimed.
+| PR / integration receipt | Existing scope | Fixed candidate → actual merge | Scoped status / evidence limits |
+|---|---|---|---|
+| [PR97](https://github.com/ccczzzh/CoupleJudge/pull/97#issuecomment-7657404941) | P0-21/22 SEC-06.1/06.5 | `9908f9a88b4b7c50dab16049842fbf99c67eab17` → `9d697ba31f1d20989b1600fa132e5d00b3ee446f` | MERGED / COMPLETE_SCOPED; Strict decision inputs and pre-handler HTTPX exchange log filter; developer 5 methods + 1 method/4 scenarios PASS; before failures preserved; independent after-output hashes, not original before bytes. No deployment/proxy log acceptance. |
+| [PR99](https://github.com/ccczzzh/CoupleJudge/pull/99#issuecomment-7657747746) | P0-21/22 SEC-06.1–06.5 | `2e5d9a3d2f19dcd3b14982d29ee357dd1b4086c3` → `7aff53ceb718a5279e07dc423525654ef9899bad` | MERGED / COMPLETE_SCOPED; Pre-worker invalid input paths 6 methods; SQL diagnostic 1 method/2 constructors; hide_parameters=True on both engine constructors. Synthetic exception/AST evidence; no real engine or complete SQL injection/error/log acceptance. |
+| [PR100](https://github.com/ccczzzh/CoupleJudge/pull/100#issuecomment-7658267382) | P0-22 SEC-06.8 | `5c60d223a36b0a79677f19408bd1200a8a9a3976` → `0a8a8ae99ac24b29482a30715928c65fd0f87aef` | MERGED / COMPLETE_SCOPED; 12 scoped methods; single-process login/invite limits. Shared exhaustion, restarts, multiple instances, trusted edge, production threshold and exit behavior remain open. |
+| [PR101](https://github.com/ccczzzh/CoupleJudge/pull/101#issuecomment-7658757204) | P0-22 SEC-06.9 | `b749626e3a2a421cb18e544b3198689cb635340c` → `b791adf3939309bd6c478be3ad712d2bd040bffc` | MERGED / COMPLETE_SCOPED; certifi>=2026.10.19 declaration only. Original scan recovery 0/4, three read errors; new lock-only evidence 22/22 reported package-version pairs present. lodash-es 4.17.21 affected, V1 reachability unproven. Actual install/CA provenance/image and release bundle pending. |
+| [PR102](https://github.com/ccczzzh/CoupleJudge/pull/102#issuecomment-7659031864) | P0-24 PRI-01.3 | `36eb340168178262b4034aba2a9c581864e85816` → `1e230cc98abfc2c0fe69fbb5a5a903536d16404b` | MERGED / COMPLETE_SCOPED; Development-test disclosure only, fragment JSX checks 2/2; not formal privacy notice or build/runtime acceptance. |
+| [PR103](https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7660840153) | P0-24 PRI-01.4 | `c0e2401f1d7a6e9ae704ff829df6c3ba94bdffc5` → `d0640a8e09c5a42d2790aff9ebdc6eb134e4e0ee` | MERGED / COMPLETE_SCOPED; Blind proposals and separate condition reveal; R1 10/10 scoped plus later reproduced generation-time leak (exit1); R2 6/6 scoped exit0; independent raw evidence gate closed. Actual restricted auth/MySQL/full repository/Taro/device untested. |
+| [PR104](https://github.com/ccczzzh/CoupleJudge/pull/104#issuecomment-7661143647) | P0-25 PRI-01.6 | `9f50658c809294b88eef209b2168cfa544a5bad0` → `774fa0d291d2fba0e0d63ce6e24d128146470be6` | MERGED / COMPLETE_SCOPED; Explicit affirmative 18+ self-declaration, no DOB/ID or age persistence. Backend 2/2 methods (8 invalid subcases), frontend first 5 PASS, harness failure then 3 corrected selected PASS. Existing sessions expire naturally; no legal basis or operational age/rights acceptance. |
+| [PR105](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7661505590) | P0-26 / G02 | `0f9efbe21d7f8276a28ede0fd3972f93cffe78ab` | OPEN / DRAFT / UNMERGED. 30/30 synthetic/SQLite/mock cases, independent ZIP integrity and limited source review; MySQL duplicate-close idempotent receipt finding BLOCKS merge. No actual MySQL/DDL, full repository, supervised HTTP/WeChat, Taro/device or two-account acceptance. |
 
-Preserve [PR75](https://github.com/ccczzzh/CoupleJudge/pull/75) fixed HEAD `3402b8bdf365e2fcfb18b7312d307a09b1279229`, its fixed technical governance snapshot, [PR94](https://github.com/ccczzzh/CoupleJudge/pull/94) and independently verified scoped evidence, and [PR95](https://github.com/ccczzzh/CoupleJudge/pull/95) canonical synchronization. LL 4.11 / Registry 2.06 (753 records) unchanged. F06 PASS_WITH_LIMITS; Native NOT_EXECUTED; SEC-05.1–05.3 / P0-18 OPEN; F05/F02/FULL_INTEGRATION BLOCKED; R1.2 PAUSED; V1 NO-GO. Deferral applies only to the optional VM route, not any mandatory safety or acceptance requirement.
+**Current P0 and gates:** P0-21/22 remain OPEN (scoped source increments only); P0-23 production HTTPS/domain/database restriction awaits approved environment evidence; P0-24 PARTIAL (data inventory/minimisation, disclosure and full isolation remain subject to actual validation); P0-25 PARTIAL, PRI-01.5 conditional legal basis unresolved; P0-26 OPEN, R2 correction pending canonical error reconciliation; P0-27 G03 export and P0-28 G04/G05 deletion/anonymisation/retention/backup lifecycle OPEN. Account closure is not erasure; retained OpenID is still personal data. F06 PASS_WITH_LIMITS, Native NOT_EXECUTED, P0-18/SEC-05.1–05.3 OPEN, F05/F02/FULL_INTEGRATION BLOCKED, R1.2 PAUSED, V1 NO-GO. PR75 fixed `3402b8bdf365e2fcfb18b7312d307a09b1279229` unchanged; PR94 evidence retained. Prior technical/operational pins and protected resource restrictions unchanged.
 
-**Next action:** Codex remains the sole source writer. Skip optional VM work; proceed directly with the next already-authorized independent P0 if one is genuinely ready under current dependency/safety gates. Reuse existing PR75/PR94 and historical evidence; do not initiate another repeated environment comparison, candidate rewrite or Hosted Issuer retry. If no independent ready P0 exists, report the exact remaining F06 acceptance blocker and stop affected implementation. No formal gate substitution, privileged configuration, runtime wiring, database/Docker, hosted dispatch, deployment or release without applicable authority. No claim of formal or daily closeout acceptance.
+**Next existing authorized action:** [Owner authorization](https://github.com/ccczzzh/CoupleJudge/pull/98#issuecomment-7670246969) permits PR98 reconciliation, independent fixed-candidate review, then conditional merge/readback. After that gate, paid ChatGPT remains temporary sole source writer of PR105 R2 (Codex paused for the existing assignment; no permanent role-policy change); independent free ChatGPT review, Owner separate product-source merge authority. Fix only the MySQL scope-entry relationship disappearance race: after rollback, fresh READ COMMITTED lock of original UUID, fresh proof/identity recheck and receipt only if already closed, unlinked and all own sessions revoked; fail closed otherwise. No shared-lock rewrite, no conversion of body/commit/protocol errors to success. Necessary incremental tests only; actual isolated MySQL lock/migration/runtime gates need their own authority. Reuse R1 evidence within scope. See [R2 handoff](https://github.com/ccczzzh/CoupleJudge/pull/98#issuecomment-7670220713) and [Lessons Learned](docs/LESSONS_LEARNED.md). No new task/Batch, no DB/Docker/native/hosted dispatch, deployment or release; daily closeout remains INCOMPLETE.
 
 ## 2026-12-12 — B5.3 F06 / P0-18: PR94 isolated Linux candidate integrated (PASS_SCOPED)
 
@@ -1003,7 +1012,7 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](archive/ha
 
 ## 8. 距离 V1.0 发行仍需做什么（既有阶段不重编号）
 
-下列为可执行验收/开发设计拆解。P0 = 发布阻塞；P1 = 发布前质量/运维事项，未经风险签核不能擅自延期；V2+ 不纳入。部分任务已有候选或历史测试，不代表需要从零重写；先审查最终代码及证据，再决定修改范围。
+下列为 P0 可执行验收/开发设计拆解。P0 = 发布阻塞。部分任务已有候选或历史测试，不代表需要从零重写；先审查最终代码及证据，再决定修改范围。
 
 ### P0 — B5.2 剩余闭环：E5C → E5D → E5E
 
@@ -1219,11 +1228,11 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](archive/ha
 - [ ] 最终 MySQL schema/约束、READ COMMITTED、Alembic/migration CLI、镜像及运行模式审查；0009 迁移启用必须单独批准，确认旧保护和正式 API 注册状态。真实数据迁移适用时 SQLite→MySQL，记录数/哈希/约束校验、停写及流量隔离、恢复/回滚计划、备份加密及实际灾备演练。
 - [ ] 发行版本与候选环境一一对应，生产等价 staging 真实 HTTPS 全量回归；生产变更审批前不得接触正式数据库；发布后最小健康检查、故障回滚与数据不丢失演练。
 - [ ] 微信平台资质/备案（适用时）、隐私及合规审查、合法测试账号、真实审核、内测/灰度、版本号与发布说明、客服/投诉及安全事件渠道；审批与运行手册。
-- [ ] 最终 GO/NO-GO：全部 P0 关闭，精确 commit/build/migration/配置/测试清单、剩余 P1 风险明确签核、恢复与回滚可执行、发布责任人批准。未满足任何 P0 一律 NO-GO。
+- [ ] 最终 GO/NO-GO：全部 P0 关闭，精确 commit/build/migration/配置/测试清单、所有适用发布质量风险按已批准 Release Scope 明确签核、恢复与回滚可执行、发布责任人批准。未满足任何 P0 一律 NO-GO。
 
 ## 9. 发行范围与优先级
 
-V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全优先。优先处理 P0 真实权限隔离 → E5D/E5E → B5.3 → B5.4–B5.8 → B5.9 → B5.10 / 生产及平台门禁；可并行准备设计，不提前改动当前冻结测试环境。P1 产品体验、文案、无障碍、运维和可维护性按最终风险签核安排。猫咪法庭、挑战、情侣空间、照片墙、订阅/买断均 V2+，不为 V1 追加范围。
+V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全优先。优先处理 P0 真实权限隔离 → E5D/E5E → B5.3 → B5.4–B5.8 → B5.9 → B5.10 / 生产及平台门禁；可并行准备设计，不提前改动当前冻结测试环境。
 
 ## 10. 证据管理与同步
 

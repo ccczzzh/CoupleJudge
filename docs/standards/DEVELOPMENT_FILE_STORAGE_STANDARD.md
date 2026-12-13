@@ -110,7 +110,7 @@ Effective 2026-12-01, as confirmed by the project owner, every development day M
 
 | No. | Required action | Acceptance evidence |
 | --- | --- | --- |
-| 1 | 更新主 TODOLIST | 当日完成/失败/待办、实际验收范围、未关闭风险及下一步；核对 main 回读内容和 commit |
+| 1 | 更新主 TODOLIST（仅 P0；非 P0 事项变化同步 [延迟开发内容](../../DEFERRED_DEVELOPMENT.md)） | 当日完成/失败/待办、实际验收范围、未关闭风险及下一步；核对 main 回读内容和 commit |
 | 2 | 生成 Daily Handover | 日期、阶段、实际结果、重要文件/证据索引、精确恢复入口、下一条命令及必要环境条件；提交并回读，保留旧交接 |
 | 3 | 将通过审核的新增开发源码和脚本保存到 GitHub 独立 checkpoint 分支 | 本地增量清单、逐文件内容审阅、秘密及隐私检查、明确排除清单、分支/commit、远端内容核验；未审核项不得上传 |
 | 4 | Verify E-drive assets and GitHub checkpoint recovery | Reviewed file inventory, size and SHA256 verification, remote commit and isolated restore results; local-only assets and recovery limitations explicitly recorded |
