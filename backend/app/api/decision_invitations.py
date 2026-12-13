@@ -26,7 +26,7 @@ def get_pending_invitations(actor: UUID = Depends(get_current_user_id),
         .where(Decision.invitation_status == "pending")
         .order_by(Decision.created_at.desc(), Decision.case_id.desc())
     ).all()
-    return PendingInvitations(invitations=[_result(item) for item in rows])
+    return PendingInvitations(invitations=[_result(item, actor=actor, db=db) for item in rows])
 
 
 def respond_to_invitation(case_id: UUID, payload: InvitationRespond,

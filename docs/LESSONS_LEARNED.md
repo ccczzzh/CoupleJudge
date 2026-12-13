@@ -2,8 +2,8 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.11  
-**Created / updated:** 2026-12-12 (Europe/London)  
+**Version:** 4.12  
+**Created / updated:** 2026-12-13 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
 
@@ -103,6 +103,15 @@
 | [CJ-LL-064](#cj-ll-064) | 2026-12-04 | PR54 documentation review findings G54-B01-B04 | OPEN / DIAGNOSED |
 | [CJ-LL-065](#cj-ll-065) | 2026-12-04 | Governance R3 CRLF corruption of Git tree paths | OPEN / DIAGNOSED |
 | [CJ-LL-066](#cj-ll-066) | 2026-12-05 | Preflight blank inventory category console summary | OPEN / PARTIALLY_DIAGNOSED |
+
+| [CJ-LL-080](#cj-ll-080) | 2026-12-12 | PR97 strict input coercion | RESOLVED_SCOPED |
+| [CJ-LL-081](#cj-ll-081) | 2026-12-12 | PR97 WeChat HTTPX exchange URL log exposure | RESOLVED_SCOPED |
+| [CJ-LL-082](#cj-ll-082) | 2026-12-12 | PR99 SQLAlchemy exception bound parameter exposure | RESOLVED_SCOPED |
+| [CJ-LL-083](#cj-ll-083) | 2026-12-12 | PR101 original scanner evidence unrecovered | OPEN |
+| [CJ-LL-084](#cj-ll-084) | 2026-12-12 | PR103 recommendation generation privacy gap | RESOLVED_SCOPED |
+| [CJ-LL-085](#cj-ll-085) | 2026-12-12 | PR104 frontend fixture scheduling handshake | RESOLVED_SCOPED |
+| [CJ-LL-086](#cj-ll-086) | 2026-12-12 | PR105 evidence packaging writable-path deviation | RESOLVED_SCOPED |
+| [CJ-LL-087](#cj-ll-087) | 2026-12-12 | PR105 MySQL concurrent duplicate-close receipt | OPEN / STATIC DIAGNOSED |
 
 ## 3. Detailed records / 详细记录
 
@@ -1587,3 +1596,53 @@ Owner accepted stopping further Issuer revisions and bounded read-only necessity
 - Developer recovered original 1423-byte ASCII/LF result (19 LF, no CR/BOM) and supplied reversible Base64 in [supplement](https://github.com/ccczzzh/CoupleJudge/pull/94#issuecomment-7656011888). Coordinator and [independent reviewer](https://github.com/ccczzzh/CoupleJudge/pull/94#pullrequestreview-6314206110) decoded and recomputed original output SHA256 and matched exact old-comment extraction byte-for-byte, source hashes 3/3 match. Reviewer confirms prior mismatch was from reviewer-side extraction/hash attempt; exact earlier bytes and cause not available. Do not mislabel as changed log or independent execution. Prevention: separate digest lines from raw stdout/stderr, retain byte-preserving encoding, explicit extraction bounds, final newline/encoding and hash, independently recompute before claiming discrepancy. Original comment and reviews preserved.
 
 - Version history 4.11 (2026-12-12): CJ-LL-078/079 scoped corrective evidence, PR94 integrated; existing CJ-LL-070/073/077 historical risks unchanged. Registry 2.06 historical references only; no native/release or operational pin change.
+
+### CJ-LL-033 / CJ-LL-052 continuation — connector delivery and preflight deviations (2026-12-12/13)
+
+[PR103 coordination event](https://github.com/ccczzzh/CoupleJudge/pull/98#issuecomment-7659149242): connector tool-count limit after immutable tree/commit creation; ref update had not executed. Encoded slash branch read returned 400. Recovered by compare, exact parent/tree/path readback and guarded fast-forward, no repeated commit or force push. Existing CJ-LL-033 tool-budget and CJ-LL-052 schema/transport controls apply; keep earlier status, split calls and inspect actual remote state before resuming. [R2 record](https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7659615514) also preserves same-login formal review 422 limitation; separate reviewer session comment is not GitHub APPROVED. [PR105 handoff](https://github.com/ccczzzh/CoupleJudge/pull/98#issuecomment-7670220713): prior comment request rejected schema validation (repository_full_name instead of repo_full_name) before remote mutation; corrected exact schema and successful comment readback. No product test/command exit fabricated; no change to independent-review or permission boundaries.
+
+### CJ-LL-079 continuation — PR103 original evidence access (2026-12-12)
+
+R2 scoped source review retained but independent raw evidence access initially blocked. [Independent supplement](https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7660809184) verifies recovered lossless original evidence, closing the access blocker; no rerun. Separate from R1 privacy failure CJ-LL-084. Reuse exact bytes, extraction bounds and independent digest checks; retain original HOLD, no production acceptance.
+
+<a id="cj-ll-080"></a>
+### CJ-LL-080 — PR97 strict input coercion (RESOLVED_SCOPED)
+
+- 2026-12-12: [Original evidence / review](https://github.com/ccczzzh/CoupleJudge/pull/97#issuecomment-7657404941). Before: 29 subtest failures exit1 (including bool-as-integer / numeric flags); schema accepted coercion. Strict Pydantic fields reused; after 5 methods OK exit0. Independent after-output hash matched; original before bytes not independently read. Preserve JSON strictness, bounds and negative input coverage; broader SEC-06.1 remains partial.
+
+<a id="cj-ll-081"></a>
+### CJ-LL-081 — PR97 WeChat HTTPX exchange URL log exposure (RESOLVED_SCOPED)
+
+- 2026-12-12: [Original evidence / review](https://github.com/ccczzzh/CoupleJudge/pull/97#issuecomment-7657404941). Synthetic transport before: all four scenarios failed exit1; INFO record carried exchange query before status handling. Filter matching record before handlers; after 1 method / 4 scenarios OK exit0, unrelated log retained. After-output hash independently matched, original before bytes not independently read. No actual credential incident or external proxy/tracing/deployment acceptance.
+
+<a id="cj-ll-082"></a>
+### CJ-LL-082 — PR99 SQLAlchemy exception bound parameter exposure (RESOLVED_SCOPED)
+
+- 2026-12-12: [Original evidence / review](https://github.com/ccczzzh/CoupleJudge/pull/99#issuecomment-7657747746). Both constructor options omitted hide_parameters; synthetic StatementError exposed marker. Set hide_parameters=True on both; one diagnostic method / two constructor subtests plus six preworker methods pass. Original unsanitized before bytes not independently verified; sanitized derivative only. No real engine/driver/sink or production acceptance. Preserve bound-value exclusion; never upload real SQL secrets.
+
+<a id="cj-ll-083"></a>
+### CJ-LL-083 — PR101 original scanner evidence unrecovered (OPEN)
+
+- 2026-12-12: [Original evidence / review](https://github.com/ccczzzh/CoupleJudge/pull/101#issuecomment-7658659694). Original independent HOLD retained; Owner recovery helper ROOTS_CHECKED=3 READ_ERRORS=3 EXACT_MATCHES=0/4 LOCAL_ARCHIVE=NONE. Not a product test failure, no proof files absent everywhere. Fresh exact lock-only inventory 1593 versioned paths, 1242 names, 1464 name/version pairs, 22/22 reported combinations found; not recovered originals or full scanner/installed/release coverage. Scoped certifi declaration later accepted; original scan totals unverified. No repeat without new known location; preserve byte-bound original reports before handoff.
+
+<a id="cj-ll-084"></a>
+### CJ-LL-084 — PR103 recommendation generation privacy gap (RESOLVED_SCOPED)
+
+- 2026-12-12: [Original evidence / review](https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7659615514). R1 fixed 4ad8de2282d78e375aa1a09be7aaf9bf8f850393: independent HOLD; synthetic actual POST/controlled draft fixture unknown invitation state returned HTTP201, persisted recommended, private sentinel exposed, exit1. R2 c0e2401f1d7a6e9ae704ff829df6c3ba94bdffc5 reuses proposals_revealed before drafting/constraint read/CAS; 6/6 scoped regression exit0 incl. unknown/pending/declined/incomplete rejected, no draft/write/private output, accepted/legacy positive. Independent original evidence gate closed; full auth/MySQL/project not executed. Enforce visibility at generation as well as serialization; do not infer real incident.
+
+<a id="cj-ll-085"></a>
+### CJ-LL-085 — PR104 frontend fixture scheduling handshake (RESOLVED_SCOPED)
+
+- 2026-12-12: [Original evidence / review](https://github.com/ccczzzh/CoupleJudge/pull/104#issuecomment-7660972435). Fixed 9f50658c809294b88eef209b2168cfa544a5bad0. First five frontend cases PASS, sixth assert.ok(resolve) failed exit1 before generation change because microtask yields did not establish login stub entry. Await explicit entry handshake; affected and remaining selected cases 6–8 PASS exit0, no source change; backend 2/2 methods. Harness issue only, not established product failure. Retain initial failure and use deterministic synchronization; full runtime/device pending.
+
+<a id="cj-ll-086"></a>
+### CJ-LL-086 — PR105 evidence packaging writable-path deviation (RESOLVED_SCOPED)
+
+- 2026-12-12: [Original evidence / review](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7661380477). Developer initial packaging attempted manifest write to read-only fixture directory, PermissionError; corrected by writing manifest directly to ZIP in writable output. No source/test rerun; prior independent archive CRC 30/30 and 29/29 non-manifest hashes match, 35239 bytes SHA256 97eec9e5053103cc226e7e8a279d62e91c332e84cce205750bfa5930075278b2. Preserve original packaging deviation; verify writable output and exact archive before claiming transfer. No product test failure.
+
+<a id="cj-ll-087"></a>
+### CJ-LL-087 — PR105 MySQL concurrent duplicate-close receipt (OPEN / STATIC DIAGNOSED)
+
+- 2026-12-12: [Original evidence / review](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7661505590). R1 fixed 0f9efbe21d7f8276a28ede0fd3972f93cffe78ab: discovery paired=True in initial transaction, later mysql_unlink_write_scope/lock_current_pair may raise G01RelationshipUnavailable before yield after concurrent close removed relationship; boundary HTTP409 rather than idempotent receipt. Static control-flow finding, real MySQL NOT_REPRODUCED/NOT_EXECUTED; fail-closed, no confirmed unauthorized disclosure. 30/30 synthetic/SQLite/mock R1 not coverage of MySQL race. R2 proposed only: catch scope-entry relationship-unavailable, exit failed transaction, fresh READ COMMITTED lock/revalidate original target and proof; return original receipt only if already closed, no current/competing relation, flag consistent and all own sessions revoked. No fallback active close or replacement mutation; preserve body/commit/protocol failures. Required incremental positive/negative tests and separately authorized actual MySQL race/lock-order and migration gates. MERGE_GATE BLOCKED; no fix/retest yet.
+
+- Version history 4.12 (2026-12-13): PR97–PR105 scoped reconciliation; CJ-LL-080–087 plus existing 033/052/079 continuations. Historical failures retained; no operational pin, native, release or product-P0 closure. Pending independent PR98 review/authorized merge/readback.
