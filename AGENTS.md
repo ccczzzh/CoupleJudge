@@ -10,7 +10,7 @@ Before any task, first read the latest committed repository-root [PROJECT_CONTRO
 
 Do not start implementation, tests, retries, database work, Docker operations, refactoring or release preparation until you have:
 
-1. Read the current root [TODO](TODOLIST.md). It is the single source of truth for current P0 task status; do not rely on README snapshots, chat history or memory.
+1. Read the current root [TODO](TODOLIST.md). It is the single source of truth for current P0 task status; do not rely on README snapshots, chat history or memory. Read [Remaining Release Effort](RELEASE_EFFORT_ESTIMATE.md) in the same preflight; update it on each substantive delivery, acceptance change or blocker as specified there, through the existing single-writer/authorized synchronization process. Report current forecast in each development delivery; no fabricated time, duplicate PR or fixed-runtime baseline change. Future handovers link this file without copying its figures.
 2. Identified and read the newest committed Daily Handover in docs/. Determine its date, commit and active restrictions. Do not assume a historical handover is current.
 3. Read the current [Lessons Learned & Error Register](docs/LESSONS_LEARNED.md), including applicable open records. Review it before every task/script/test/retry and update it when an error or material deviation occurs.
 4. Read the [Baseline Registry](docs/BASELINE_REGISTRY.json). Verify applicable identities and pins against the actual environment before using them. Registry entries are recorded references, not live verification or permission.

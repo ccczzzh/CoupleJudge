@@ -2,6 +2,8 @@
 
 > **本清单仅记录 P0：** 当前必须完成的开发任务、必要验收、阻塞、证据及下一步。P0 不等于已完成；以实际代码及精确证据为准。历史阶段编号及已发生的失败、修复和交接证据保持原样，不构成新增任务或授权。
 
+> **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
+
 ## 2026-12-13 — G02 installation path diagnosis and binding reconciliation
 
 Owner-reported PowerShell invocation from `C:\Users\Cui` failed before Python loaded `install.py` (`[Errno 2] No such file or directory`; numeric exit not captured). The coordinator supplied a relative invocation; initial Development search found no installer, then Development/TEMP/Downloads search returned 0 matches and four unclassified scan errors, missing Testing/Runs. The corrected exact-path read-only check in `Testing/Runs/G02_20261213_NETNS` reports all five directories present and all seven pinned file digests matched (field summary, stage resume, final snapshot, result, live guard, installer, rule); previous installation attempt directory absent. [Evidence and diagnosis](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7676938439). This is Owner-reported scoped local verification, not independent raw-byte access, full manifest verification or live acceptance. No installer execution or ruleset/FIFO/SQL operation resulted from the failed command. Local HEAD `774fa0d291d2fba0e0d63ce6e24d128146470be6` remains historically behind remote `9160cd70f9eb14637f9d6c0927348a67c8f2530b`; no root checkout/pull needed for the original evidence directory. Preserve all evidence; use exact absolute paths and no retries on uncertain transaction outcome.
