@@ -1,0 +1,60 @@
+test_drift_after (__main__.Integration.test_drift_after) ... ok
+test_drift_before (__main__.Integration.test_drift_before) ... ok
+test_exact_tuple (__main__.Integration.test_exact_tuple) ... ok
+test_foreign_marker_on_release (__main__.Integration.test_foreign_marker_on_release) ... ok
+test_invalid_or_stale (__main__.Integration.test_invalid_or_stale) ... ok
+test_live_change_before_entry (__main__.Integration.test_live_change_before_entry) ... ok
+test_live_guard_failure (__main__.Integration.test_live_guard_failure) ... ok
+test_original_success_releases (__main__.Integration.test_original_success_releases) ... ok
+test_original_wins_after_retry_precheck (__main__.Integration.test_original_wins_after_retry_precheck) ... ok
+test_pins (__main__.Integration.test_pins) ... ok
+test_receipt_change_before_lock (__main__.Integration.test_receipt_change_before_lock) ... ok
+test_records (__main__.Integration.test_records) ... ok
+test_retry_wins_original_contends (__main__.Integration.test_retry_wins_original_contends) ... ok
+test_scope_and_active (__main__.Integration.test_scope_and_active) ... ok
+test_setup_failure (__main__.Integration.test_setup_failure) ... ok
+test_success_and_no_replay (__main__.Integration.test_success_and_no_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.579s
+
+OK
+test_two_retries_one_exclusive_create (__main__.Integration.test_two_retries_one_exclusive_create) ... ok
+test_record_failure_retains_lock (__main__.Integration.test_record_failure_retains_lock) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.088s
+
+OK
+
+P0-26 / PR111 #7681868092 HOLD, #7681895718 repair | designated writer Codex
+Parent 5baa10e5db36199e569ca8a32b4638c140cfd308 | main a2ba30c7179bbe9f4698c477e52cea1d8cbe1dc9
+ADGF v1.0 / RDC-STD-003 at 0fc3aaccfcbb502398257014559a8f62551f0d30.
+No matching shared marker / exact review binder in asset INDEX. CJ-LL-101/103/104/105.
+Reused immutable transition validator, installer, receipt, preflight, Host and ELF.
+Old evidence unchanged. Original seven caller tests affected by signature and mutex changes.
+Windows Python 3.13.15 from project .venv/Scripts/python.exe, Git 2.55.0.windows.4.
+From egress-review/h3, both exit 0. Streams captured with Tee-Object, second appended.
+& $python -I -B test_stage_tcp4.py
+& $python -I -B test_stage_tcp4.py Integration.test_two_retries_one_exclusive_create Integration.test_record_failure_retains_lock
+First 16 test source SHA256 72a9563b3d0a3b1d5359274402130eecc35b287a72c0a5bfe9e3fba07baef795
+Second invocation only ran the two added methods. Production sources identical in both runs.
+Final SHA256
+b8ed737e6ab431b533c5ee8541fffe48d375cfa6e884684322b669065d59c571  stage_tcp4.py
+750819333f884e035016a68b1c695b3d1650125e17c71419e1a3cab1ec024bff  tcp4_continuation.py
+99160f523d0fa91805f7cfed29c8f357e37e96a11e02912a18d0c62c03721adf  test_stage_tcp4.py
+
+HOLD findings and prevention, pending independent review
+1. Absence checks allowed simultaneous original and retry windows. Exclusive create on
+the shared active marker now gates both, with identity and token checks before release.
+Failure retains acquired marker and existing evidence. Barrier tests use real temporary
+files, original run_case and retry paths. No subprocess or network activity in tests.
+2. Earlier authorization covered transitions only. The original exact Owner comment is
+still mandatory. A separate later Owner comment binds both the new PR111 review and
+that transition authorization by ID, user and full body SHA256, plus the candidate pins,
+main and local digest. Review precedes both. Exact first line and final body grammar
+are in approval(). Local digest includes receipt inputs and live report excluding utc.
+Synthetic API, receipt, installer, live guard, clock and collection. No field approval,
+installation, Docker, SQL, FIFO, rebuild, UDP rerun or release. G02 BLOCKED / V1 NO-GO.
+PR114 remains separately owned. Both findings belong to existing H3 work pending
+independent delta review and separately authorized field validation. Actual hours unknown.

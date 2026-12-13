@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import os
 import secrets
 import time
 import types
@@ -25,8 +26,62 @@ def pinned(path, digest):
     return module
 
 
-def retry(case, owner_id):
-    if case != 'tcp4' or type(owner_id) is not int or owner_id <= 7681660452:
+BASE = '5baa10e5db36199e569ca8a32b4638c140cfd308'
+HEAD = 'commits/review%2Fg02-r7-source-delivery-20261213'
+
+
+def approval(api, binding, transition_id, review_id, owner_id):
+    """Additional PR111 approval. Never rewrite or project the old Owner comment."""
+    require = binding.require
+    candidate = api(HEAD)
+    commit, tree = candidate['sha'], candidate['commit']['tree']['sha']
+    require(binding.oid(commit) and binding.oid(tree)
+            and [p['sha'] for p in candidate['parents']] == [BASE], 'repair candidate')
+    folder = binding.PATH.rsplit('/', 1)[0]
+    sources = {}
+    for name in ('stage_tcp4.py', 'tcp4_continuation.py', 'fixture/host.py', 'continuation_binding.py'):
+        raw = binding.blob(api, folder + '/' + name, commit)
+        require(raw == (HERE / name).read_bytes(), 'candidate source drift')
+        sources[name] = binding.sha(raw)
+    require(list(sources.values()) == [STAGE_SHA, CALLER_SHA, HOST, BINDING], 'loaded pins')
+    pins = ' '.join([commit, tree, *sources.values(), ELF])
+
+    def comment(number):
+        row = api(f'issues/comments/{number}')
+        require(row['id'] == number and row['created_at'] == row['updated_at']
+                and row['issue_url'] == f'https://api.github.com/repos/{binding.REPO}/issues/111'
+                and binding.positive(row['user']['id']), 'PR111 comment identity')
+        return row
+
+    review, transition, owner = map(comment, (review_id, transition_id, owner_id))
+    reviewer = review['user']['id']
+    require(review['body'].splitlines()[0] == 'PASS_SCOPED G02_TCP4_RETRY ' + pins
+            and review['created_at'] < transition['created_at'] < owner['created_at'],
+            'independent retry review')
+    refs = ' '.join(f'{r["id"]}:{r["user"]["id"]}:{binding.sha(r["body"].encode())}'
+                    for r in (review, transition))
+    expected = f'AUTHORIZE_G02_TCP4_ONLY {pins} {FINAL} {refs} INDEPENDENT_SESSION_CONFIRMED'
+    if reviewer == binding.OWNER:
+        expected += ' SAME_ACCOUNT_REVIEW_NO_DEVELOPMENT_ATTESTED'
+    prefix, _, local = owner['body'].rpartition(' ')
+    require(owner['author_association'] == 'OWNER' and owner['user']['id'] == binding.OWNER
+            and owner['user']['login'] == 'ccczzzh' and prefix == expected + ' NO_FIFO'
+            and len(local) == 64 and all(c in '0123456789abcdef' for c in local),
+            'exact Owner retry authorization')
+    return pins, local, sources, transition
+
+
+def local_digest(binding, guard, prior, installed, report):
+    # Only the guard's observation timestamp varies between identical snapshots.
+    state = [guard['MERGE'], guard['INSTALL_SHA'], guard['RULE_SHA'], binding.sha(prior),
+             binding.sha(installed), {k: v for k, v in report.items() if k != 'utc'}]
+    return binding.sha(json.dumps(state, sort_keys=True, separators=(',', ':')).encode())
+
+
+def retry(case, transition_id, review_id, owner_id):
+    ids = (transition_id, review_id, owner_id)
+    if (case != 'tcp4' or any(type(i) is not int or i <= 7681895718 for i in ids)
+            or len(set(ids)) != 3):
         raise ValueError('expected tcp4 and a future Owner comment')
     host = pinned(HERE / 'fixture' / 'host.py', HOST)
     binding = pinned(HERE / 'continuation_binding.py', BINDING)
@@ -39,21 +94,34 @@ def retry(case, owner_id):
     require(not active.exists() and not run.exists(), 'active or existing window')
     installer, prior, installed = guard['receipt'](root)
     mod = pinned(installer, guard['INSTALL_SHA'])
-    check = binding.authorize(mod.api, DELIVERY, 7681214469, owner_id, 117, 7681378360)
+    pins, local, sources, transition = approval(mod.api, binding, *ids)
+    check = binding.authorize(mod.api, DELIVERY, 7681214469, transition_id, 117, 7681378360)
+    require(mod.api(f'issues/comments/{transition_id}') == transition, 'transition drift')
+
+    def prerequisites():
+        require(guard['receipt'](root) == (installer, prior, installed), 'receipt drift')
+        require(all(binding.sha((HERE / name).read_bytes()) == digest
+                    for name, digest in sources.items()), 'staging drift')
+        host.read_guard()
+        require(local_digest(binding, guard, prior, installed, mod.live_guard()) == local,
+                'local prerequisite drift')
+
+    def owned():
+        require(os.path.samestat(identity, active.lstat())
+                and active.read_bytes() == token.encode(), 'shared lock ownership')
 
     def current():
         require(check() == FINAL, 'unexpected transition')
-        require(not active.exists(), 'active window')
+        owned()
 
     def observe():
-        require(guard['receipt'](root) == (installer, prior, installed), 'receipt drift')
         current()
         mod.verify(prior, installed)
-        mod.live_guard()
+        prerequisites()
         raw = mod.nft(guard['LIST'])
         mod.verify(prior, raw)
         compare(installed, raw)
-        mod.live_guard()
+        prerequisites()
         return raw
 
     def capture(name, reader):
@@ -68,8 +136,14 @@ def retry(case, owner_id):
     token = secrets.token_hex(16)
     log = dict(case=case, token=token, elf=ELF, host=HOST, owner=owner_id,
                delivery=DELIVERY, main=FINAL, binding=BINDING, status='STOPPED',
-               caller=binding.sha(Path(__file__).read_bytes()))
-    current()
+               caller=CALLER_SHA, pins=pins, review=review_id, transition=transition_id, local=local)
+    require(check() == FINAL and mod.api(HEAD)['sha'] == pins.split()[0], 'unexpected transition')
+    prerequisites()
+    active.parent.mkdir(exist_ok=True)
+    with active.open('x') as marker:
+        identity = os.fstat(marker.fileno())
+        marker.write(token)
+    owned()
     run.mkdir()  # Exclusive, retained even on failure. No automatic replay.
     try:
         quiet = capture('quiet.json', observe)
@@ -77,9 +151,12 @@ def retry(case, owner_id):
             return mod.nft(guard['LIST'])
 
         current()
+        prerequisites()
+        owned()
         start = capture('start.json', immediate)
         mod.verify(prior, start)
         require(compare(quiet, start) == compare(installed, quiet), 'background activity')
+        owned()
         log['before'] = time.monotonic_ns()
         host._collect(run, case, token, log)
         log['after'] = time.monotonic_ns()
@@ -103,4 +180,6 @@ def retry(case, owner_id):
         log['files'] = {p.name: binding.sha(p.read_bytes()) for p in run.iterdir()}
         with (run / 'record.json').open('x') as output:
             json.dump(log, output, indent=2)
+    owned()
+    active.unlink()
     return run

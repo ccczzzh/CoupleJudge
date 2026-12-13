@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import types
 
-CALLER = '1266f6d600093e51ced51ac8690f952bb4c9ff5e72ac3631985db94ba0ef2cfe'
+CALLER = '750819333f884e035016a68b1c695b3d1650125e17c71419e1a3cab1ec024bff'
 
 
 def stage():
@@ -15,11 +15,13 @@ def stage():
     module = types.ModuleType(path.stem)
     module.__file__ = str(path)
     exec(compile(source, str(path), 'exec'), module.__dict__)
+    module.STAGE_SHA = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    module.CALLER_SHA = CALLER
     return module
 
 
 if __name__ == '__main__':
     if not (sys.flags.isolated and sys.dont_write_bytecode and not sys.flags.optimize
-            and len(sys.argv) == 3 and sys.argv[1] == 'tcp4' and sys.argv[2].isdecimal()):
-        raise SystemExit('requires isolated -I -B, tcp4 and exact Owner comment ID')
-    stage().retry(sys.argv[1], int(sys.argv[2]))
+            and len(sys.argv) == 5 and sys.argv[1] == 'tcp4' and all(i.isdecimal() for i in sys.argv[2:])):
+        raise SystemExit('requires isolated -I -B, tcp4, transition Owner, review and final Owner IDs')
+    stage().retry(sys.argv[1], *map(int, sys.argv[2:]))
