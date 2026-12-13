@@ -112,6 +112,13 @@ class Offline(unittest.TestCase):
         tree = dict(tree=dict(sha="4"*40))
         cases = {
             "exact": (0, {}),
+            "reviewer is Owner": (4, dict(user=dict(id=28344912))),
+            "reviewer is PR author": (4, dict(user=dict(id=98))),
+            "reviewer zero": (4, dict(user=dict(id=0))),
+            "reviewer bool": (4, dict(user=dict(id=True))),
+            "author zero": (0, dict(user=dict(id=0))),
+            "author bool": (0, dict(user=dict(id=True))),
+            "Owner-authored PR, distinct reviewer": (0, dict(user=dict(id=28344912))),
             "unmerged": (0, dict(merged=False)),
             "prior PR112": (0, dict(number=112)),
             "prior PR112 parent": (1, dict(parents=[dict(sha="37f4475c085894aafec4b4d69200ac38b391d775"),dict(sha=head)])),
@@ -143,14 +150,23 @@ class Offline(unittest.TestCase):
         for name, (index, change) in cases.items():
             replies = [
                 dict(number=113, state="closed", merged=True, merged_at="7.5", merge_commit_sha=merge,
-                     base=dict(ref="main",repo=repo), head=dict(sha=head,repo=repo)),
+                     base=dict(ref="main",repo=repo), head=dict(sha=head,repo=repo), user=dict(id=98)),
                 dict(sha=merge,parents=parents,commit=tree), dict(sha=head,commit=tree),
                 dict(merge_base_commit=dict(sha=mod.BASE),status="ahead",files=files),
                 comment(7,review,dict(id=99),113), blob(source), blob(policy),
                 comment(8,owner,dict(login="ccczzzh",id=28344912),111), dict(sha=merge)]
             replies[index].update(change)
-            with self.subTest(case=name), patch.object(mod,"api",side_effect=replies):
-                if name=="exact":
+            identity_cases = {"reviewer is Owner", "reviewer is PR author", "reviewer zero", "reviewer bool",
+                              "author zero", "author bool"}
+            if name in identity_cases:
+                # Keep the Owner attestation coherent with the actual reviewer ID.
+                replies[7]["body"] = owner.replace(" 7 99 ", f" 7 {replies[4]['user']['id']} ")
+            with self.subTest(case=name), patch.object(mod,"api",side_effect=replies) as mocked_api:
+                if name in identity_cases:
+                    with self.assertRaisesRegex(RuntimeError, "^independent reviewer identity$"):
+                        mod.authorize(commit,"7","8",source,policy)
+                    self.assertEqual(mocked_api.call_count,5)
+                elif name in ("exact", "Owner-authored PR, distinct reviewer"):
                     self.assertEqual(mod.authorize(commit,"7","8",source,policy),
                                      dict(base=mod.BASE,head=head,merge=merge))
                 else:

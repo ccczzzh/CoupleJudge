@@ -63,6 +63,9 @@ def reviewed_baseline(review_id):
             and review["issue_url"] == "https://api.github.com/"+REPO+"/issues/113"
             and review["created_at"] == review["updated_at"]
             and review["created_at"] <= pr["merged_at"], "PR113 review binding")
+    reviewer, author = review["user"]["id"], pr["user"]["id"]
+    require(type(reviewer) is int and reviewer > 0 and type(author) is int and author > 0
+            and reviewer not in (28344912, author), "independent reviewer identity")
     return head, merge, review, pr["merged_at"]
 
 
