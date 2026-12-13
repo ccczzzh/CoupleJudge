@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.19",
+  "version": "2.20",
   "updated": "2026-12-13",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -35,7 +35,7 @@
       "FILE_SHA256": 183,
       "GATE_SHA256": 4,
       "REPORT_SHA256": 176,
-      "SCRIPT_SHA256": 204,
+      "SCRIPT_SHA256": 205,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 60,
@@ -43,7 +43,7 @@
       "NETWORK_ID": 22,
       "IMAGE_ID": 5,
       "GIT_COMMIT": 54,
-      "GIT_TREE": 3,
+      "GIT_TREE": 4,
       "GIT_BLOB": 35,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 728,
-    "total_records": 872,
+    "file_sha256_count": 729,
+    "total_records": 874,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -122,7 +122,7 @@
       "2026-12-13 R4 actual creation/stop and R5 candidate: 11 new observation/evidence references, 800 original records unchanged; no operational pin promotion, no Windows correction/runtime acceptance.",
       "2026-12-13 R5 actual start/stop and partial read-only diagnosis, R6 candidate: 14 new observation/evidence references, all 811 prior records unchanged; no operational pin promotion, no Windows R6 runtime acceptance."
     ],
-    "distinct_64_hex_values_records_only": 704
+    "distinct_64_hex_values_records_only": 705
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -11651,6 +11651,36 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/5b8542950217a458ce13fba6555e37773101c25d/Development/Review/G02_R7_20261213/egress-review/revision2/acceptance.md",
       "date": "2026-12-13",
       "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
+    },
+    "CJ_TRACKING_R1_PRIVATE_GIT_TREE": {
+      "type": "GIT_TREE",
+      "value": "83b06799e53239e01d5472a39ad0aa2cf6e6cea5",
+      "object": "Testing/Runs/CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a/PRIVATE_GIT",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact GitHub subtree metadata readback at fixed main: 1108 regular numbered stream entries, nontruncated. No private bytes accessed. Local index/count and actual candidate retest pending.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-104"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/tree/101f2470ec1a7eb450fa9c43e7eeaed96184ef4e/Testing/Runs/CJ_L3_P1F_R2_CHECKPOINT_R3_OWNER_20261204_104232_f89b24c7ef9a/PRIVATE_GIT",
+      "date": "2026-12-13",
+      "checkpoint_commit": "101f2470ec1a7eb450fa9c43e7eeaed96184ef4e"
+    },
+    "CJ_TRACKING_R1_DELIVERED_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "f8365869232f8ab9d9dbb469b2cac3eb30c883eb7428762cfc1935349cf121b0",
+      "object": "CoupleJudge-TrackingScope-R1.ps1 (7305-byte delivered artifact)",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Delivered source independently hashed; Owner-executed copy not independently hashed. Actual Windows result BLOCKED at count assertion; preserve source/failure. Not an approved retry pin.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-104"
+        }
+      ],
+      "date": "2026-12-13"
     }
   },
   "network_baseline": {
@@ -12683,6 +12713,12 @@
       "version": "2.19",
       "change": "CJ-LL-103 follow-up: Owner-approved shared-account procedural independent-session attestation model, six immutable candidate references, all 866 prior candidate records retained (853 original main records), 41 mock authorization cases PASS, no operational pin change; independent review and new exact Owner attestation pending.",
       "prior_registry_blob": "6eee0ba8c74778d72cb49781b6ec2b526c75d96f"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.20",
+      "change": "CJ-LL-104: exact private stream subtree metadata and delivered R1 source hash, 872 prior record objects retained, actual Windows R1 BLOCKED, no operational pin change or retry acceptance.",
+      "prior_registry_blob": "41d64787ddc9530bbebad48ff4914f468c714e94"
     }
   ],
   "diagnostic_image_inventory": {
