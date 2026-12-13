@@ -11,7 +11,7 @@ import types
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-BASE = "37f4475c085894aafec4b4d69200ac38b391d775"
+BASE = "9160cd70f9eb14637f9d6c0927348a67c8f2530b"
 DOCS = {"TODOLIST.md", "docs/BASELINE_REGISTRY.json", "docs/LESSONS_LEARNED.md",
         "docs/BTWN_V1_0_Daily_Handover_2026-12-09_EOD.md"}
 REPO = "repos/ccczzzh/CoupleJudge"
@@ -39,12 +39,12 @@ def api(endpoint):
 
 
 def reviewed_baseline(review_id):
-    pr = api("pulls/112")
+    pr = api("pulls/113")
     head, merge = pr["head"]["sha"], pr["merge_commit_sha"]
-    require(pr["number"] == 112 and pr["merged"] is True and pr["state"] == "closed"
+    require(pr["number"] == 113 and pr["merged"] is True and pr["state"] == "closed"
             and pr["base"]["ref"] == "main" and pr["base"]["repo"]["full_name"] == REPO[6:]
             and pr["head"]["repo"]["full_name"] == REPO[6:]
-            and all(re.fullmatch("[0-9a-f]{40}", s) for s in (head, merge)), "PR112 identity")
+            and all(re.fullmatch("[0-9a-f]{40}", s) for s in (head, merge)), "PR113 identity")
     current = api("commits/main")
     require(current["sha"] == merge and [p["sha"] for p in current["parents"]] == [BASE, head],
             "main or merge parents drift")
@@ -60,9 +60,9 @@ def reviewed_baseline(review_id):
     # binds the exact reviewed head, before its merge SHA can be known.
     review = api("issues/comments/"+review_id)
     require(str(review["id"]) == review_id
-            and review["issue_url"] == "https://api.github.com/"+REPO+"/issues/112"
+            and review["issue_url"] == "https://api.github.com/"+REPO+"/issues/113"
             and review["created_at"] == review["updated_at"]
-            and review["created_at"] <= pr["merged_at"], "PR112 review binding")
+            and review["created_at"] <= pr["merged_at"], "PR113 review binding")
     return head, merge, review, pr["merged_at"]
 
 
@@ -76,7 +76,7 @@ def authorize(commit, review_id, owner_id, source, rules):
     owner = api("issues/comments/"+owner_id)
     require(owner["issue_url"]=="https://api.github.com/"+REPO+"/issues/111"
             and str(owner["id"])==owner_id and owner["created_at"]==owner["updated_at"],"comment binding")
-    binding = f"G02_EGRESS {commit} {sha(source)} {RULE_HASH} PR112 {BASE} {head}"
+    binding = f"G02_EGRESS {commit} {sha(source)} {RULE_HASH} PR113 {BASE} {head}"
     require(review["body"].splitlines()[0]=="PASS_SCOPED "+binding and review["user"]["id"]>0,
             "independent review missing")
     expected = (f"AUTHORIZE_INSTALL_ONLY {binding} {merge} {review_id} {review['user']['id']} "

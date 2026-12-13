@@ -94,7 +94,7 @@ class Offline(unittest.TestCase):
 
     def test_authorization(self):
         commit, head, merge = "1"*40, "2"*40, "3"*40
-        binding = f"G02_EGRESS {commit} {mod.sha(source)} {mod.RULE_HASH} PR112 {mod.BASE} {head}"
+        binding = f"G02_EGRESS {commit} {mod.sha(source)} {mod.RULE_HASH} PR113 {mod.BASE} {head}"
         review = "PASS_SCOPED "+binding
         owner = (f"AUTHORIZE_INSTALL_ONLY {binding} {merge} 7 99 {mod.sha(review.encode())} "
                  "INDEPENDENT_SESSION_CONFIRMED NO_FIFO")
@@ -113,6 +113,11 @@ class Offline(unittest.TestCase):
         cases = {
             "exact": (0, {}),
             "unmerged": (0, dict(merged=False)),
+            "prior PR112": (0, dict(number=112)),
+            "prior PR112 parent": (1, dict(parents=[dict(sha="37f4475c085894aafec4b4d69200ac38b391d775"),dict(sha=head)])),
+            "prior review thread": (4, dict(issue_url="https://api.github.com/repos/ccczzzh/CoupleJudge/issues/112")),
+            "prior review binding": (4, dict(body=review.replace("PR113", "PR112"))),
+            "prior Owner binding": (7, dict(body=owner.replace("PR113", "PR112"))),
             "wrong branch": (0, dict(base=dict(ref="other",repo=repo))),
             "old main": (1, dict(sha=mod.BASE)),
             "wrong parents": (1, dict(parents=parents[::-1])),
@@ -137,11 +142,11 @@ class Offline(unittest.TestCase):
         }
         for name, (index, change) in cases.items():
             replies = [
-                dict(number=112, state="closed", merged=True, merged_at="7.5", merge_commit_sha=merge,
+                dict(number=113, state="closed", merged=True, merged_at="7.5", merge_commit_sha=merge,
                      base=dict(ref="main",repo=repo), head=dict(sha=head,repo=repo)),
                 dict(sha=merge,parents=parents,commit=tree), dict(sha=head,commit=tree),
                 dict(merge_base_commit=dict(sha=mod.BASE),status="ahead",files=files),
-                comment(7,review,dict(id=99),112), blob(source), blob(policy),
+                comment(7,review,dict(id=99),113), blob(source), blob(policy),
                 comment(8,owner,dict(login="ccczzzh",id=28344912),111), dict(sha=merge)]
             replies[index].update(change)
             with self.subTest(case=name), patch.object(mod,"api",side_effect=replies):
