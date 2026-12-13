@@ -1,0 +1,8 @@
+{
+  "status": "FAIL_STOPPED",
+  "reason": "main identity/capability guard",
+  "main": "5638e6ef9c0e9b0448a95b2c0b20b4a509c7295b192cf8359ccb6f0f95dc9651",
+  "helper": null,
+  "mysql_gate": "NOT_RELEASED",
+  "docker_outcome": "RECHECK_REQUIRED_NO_RETRY"
+}

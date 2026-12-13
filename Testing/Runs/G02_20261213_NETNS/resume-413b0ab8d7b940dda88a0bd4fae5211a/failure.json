@@ -1,0 +1,7 @@
+{
+  "status": "FAIL_STOPPED",
+  "reason": "protected resource drift (including default bridge)",
+  "main": null,
+  "helper": null,
+  "mysql_gate": "NOT_RELEASED"
+}

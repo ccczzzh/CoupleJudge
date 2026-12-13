@@ -1,0 +1,54 @@
+{
+  "case": "dns-udp4",
+  "token": "97fa2308be4cfc294b6b1062c031888d",
+  "elf": "defdb7daed29bcea6c8eab779b9ae57cf0b3c7707e0679c9baeb81e7d789f410",
+  "status": "SCOPED_WINDOW_ONLY",
+  "host": "1a0ccaf79fe76ed862825a0ea45ae1b7ec20512f924bc6881888c077aba81667",
+  "quiet.json_start": 21029887913600,
+  "quiet.json_end": 21033977949200,
+  "start.json_start": 21033978333300,
+  "start.json_end": 21034083061900,
+  "before": 21034085211600,
+  "receiver_pid": 14696,
+  "ready": 21034194574600,
+  "send_start": 21034194577700,
+  "sender_pid": 23732,
+  "send_exit": 0,
+  "send_end": 21034307514200,
+  "receive_exit": 0,
+  "complete": 21038207011300,
+  "peer": null,
+  "after": 21038207277000,
+  "end.json_start": 21038207285400,
+  "end.json_end": 21038309620600,
+  "delta": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      86
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "tail.json_start": 21038313620100,
+  "tail.json_end": 21042364285100,
+  "files": {
+    "end.json": "615c291cfdb80af56217650587557035d8491a0220a777e504cdc3a67b3cce34",
+    "quiet.json": "40e856ad21c92aef926cc6fb589b54ec92b9a7bd3064bbd8ef89a42b55fbe9a7",
+    "receive.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receive.out": "7beca17a464c02fe29572e40fe61d97a58706f4c91bf7ada93f0f34de881449a",
+    "send.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "send.out": "13c7ace610e1254297c203c03d91a4327586d5829d0df543a2508f40799c892c",
+    "start.json": "40e856ad21c92aef926cc6fb589b54ec92b9a7bd3064bbd8ef89a42b55fbe9a7",
+    "tail.json": "615c291cfdb80af56217650587557035d8491a0220a777e504cdc3a67b3cce34"
+  }
+}

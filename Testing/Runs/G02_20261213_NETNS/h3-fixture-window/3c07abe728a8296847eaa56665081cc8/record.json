@@ -1,0 +1,54 @@
+{
+  "case": "tcp4",
+  "token": "3c07abe728a8296847eaa56665081cc8",
+  "elf": "defdb7daed29bcea6c8eab779b9ae57cf0b3c7707e0679c9baeb81e7d789f410",
+  "status": "SCOPED_WINDOW_ONLY",
+  "host": "1a0ccaf79fe76ed862825a0ea45ae1b7ec20512f924bc6881888c077aba81667",
+  "quiet.json_start": 21055728712600,
+  "quiet.json_end": 21059772807400,
+  "start.json_start": 21059773139600,
+  "start.json_end": 21059872557900,
+  "before": 21059874328600,
+  "receiver_pid": 28000,
+  "ready": 21059984307000,
+  "send_start": 21059984310000,
+  "sender_pid": 15516,
+  "send_exit": 0,
+  "send_end": 21061126134700,
+  "receive_exit": 0,
+  "complete": 21063993775400,
+  "peer": null,
+  "after": 21063994010200,
+  "end.json_start": 21063994018900,
+  "end.json_end": 21064097645100,
+  "delta": [
+    [
+      0,
+      0
+    ],
+    [
+      2,
+      120
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "tail.json_start": 21064101488600,
+  "tail.json_end": 21068381847900,
+  "files": {
+    "end.json": "1f9e1557f8d06c3f04c1e90a09c059a4b8664815fdcf6ebb6a292c87cba2d738",
+    "quiet.json": "14aee7127584bc463e1e9add09d42bbf92bee655a24aa7e4cb440586fd20728d",
+    "receive.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receive.out": "09ca5ef35e03ca89d968aa0aee61d6ed08009b2292defbdbc39e3c75d9f0e9e1",
+    "send.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "send.out": "02ad6fa9bc76f3c3e7fef422429112641109879a884883f4328caa159bf5352f",
+    "start.json": "14aee7127584bc463e1e9add09d42bbf92bee655a24aa7e4cb440586fd20728d",
+    "tail.json": "1f9e1557f8d06c3f04c1e90a09c059a4b8664815fdcf6ebb6a292c87cba2d738"
+  }
+}

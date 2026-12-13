@@ -1,0 +1,19 @@
+{
+  "start": "2026-12-13T16:25:58.918513+00:00",
+  "end": "2026-12-13T16:26:07.727442+00:00",
+  "argv": [
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\.venv\\Scripts\\python.exe",
+    "stage_resume_r7.py",
+    "--execute",
+    "--approved-policy",
+    "G02_ONE_OPERATION_CONFIG_EQUIVALENT_BRIDGE",
+    "--reviewed-main",
+    "37f4475c085894aafec4b4d69200ac38b391d775",
+    "--review-id",
+    "6320851402",
+    "--owner-confirmation-id",
+    "7675869120"
+  ],
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "exit": 0
+}

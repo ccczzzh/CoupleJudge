@@ -1,0 +1,32 @@
+{
+  "candidate": "fa46416334baab1f55e987adb91bc33baef89d23",
+  "utc": "2026-12-13T19:11:49.805045+00:00",
+  "status": "GUARDED",
+  "elf": "defdb7daed29bcea6c8eab779b9ae57cf0b3c7707e0679c9baeb81e7d789f410",
+  "receipt": "c115f2b067f156b272b6626c6984a88ed444b161a2495f3b7acdd49dd3ee986b",
+  "identity": "final snapshot",
+  "counters": [
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      4,
+      0,
+      0
+    ],
+    [
+      6,
+      0,
+      0
+    ]
+  ],
+  "main_idle": true,
+  "helper_idle": true
+}
