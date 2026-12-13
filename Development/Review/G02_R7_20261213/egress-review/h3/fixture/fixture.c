@@ -5,6 +5,10 @@
 #define EXPORT
 #include <arpa/inet.h>
 #include <errno.h>
+#include <fcntl.h>
+#include <netinet/tcp.h>
+#include <stddef.h>
+#include <sys/stat.h>
 #include <poll.h>
 #include <stdio.h>
 #include <string.h>
@@ -108,6 +112,68 @@ static int wait_event(int fd, short event, int ms) {
     return n==1 && p.revents==event ? 1 : -1;
 }
 
+/* Observe only the fixed loopback target. Never export unrelated socket rows. */
+static int witness(int fd, int v6, int port, char **argv) {
+    const char *loop=v6 ? "00000000000000000000000001000000" : "0100007F";
+    for (int attempt=0; attempt<100; ++attempt) {
+        if (wait_event(fd,POLLIN,20)!=0) return -1;
+        FILE *table=fopen(v6 ? "/proc/net/tcp6" : "/proc/net/tcp","r");
+        if (!table) return -1;
+        char line[1024], local[33], remote[33], event[128];
+        int matches=0;
+        if (!fgets(line,sizeof line,table)) { fclose(table); return -1; }
+        while (fgets(line,sizeof line,table)) {
+            unsigned src,dst,state;
+            unsigned long long inode;
+            if (!strchr(line,'\n') ||
+                sscanf(line,"%*u: %32[0-9A-Fa-f]:%x %32[0-9A-Fa-f]:%x %x %*s %*s %*s %*s %*s %llu",
+                       local,&src,remote,&dst,&state,&inode)!=6) {
+                fclose(table);
+                return -1;
+            }
+            if (state!=TCP_SYN_SENT || dst!=(unsigned)port ||
+                !same(local,loop) || !same(remote,loop)) continue;
+            ++matches;
+            snprintf(event,sizeof event,"WITNESS %u %u %llu",src,dst,inode);
+        }
+        int bad=ferror(table);
+        fclose(table);
+        if (bad || matches>1) return -1;
+        if (matches==1) {
+            record(argv,event);
+            return 0;
+        }
+    }
+    return -1;
+}
+
+static int single_syn(int fd, void *addr, socklen_t len, int v6, int port, char **argv) {
+    struct stat st;
+    struct tcp_info info={0};
+    socklen_t size=sizeof info;
+    if (fstat(fd,&st) || fcntl(fd,F_SETFL,O_NONBLOCK)<0) return 11;
+    if (connect(fd,addr,len)==0 || errno!=EINPROGRESS) return 12;
+    /* Allow the other process to observe SYN_SENT. Never wait for a retransmit. */
+    if (wait_event(fd,POLLOUT,300)!=0) return 13;
+    struct sockaddr_storage local;
+    socklen_t actual=sizeof local;
+    if (getsockname(fd,(void *)&local,&actual) || actual!=len ||
+        local.ss_family!=(v6 ? AF_INET6 : AF_INET)) return 15;
+    unsigned src=ntohs(v6 ? ((struct sockaddr_in6 *)&local)->sin6_port :
+                            ((struct sockaddr_in *)&local)->sin_port);
+    if (getsockopt(fd,IPPROTO_TCP,TCP_INFO,&info,&size) ||
+        size<offsetof(struct tcp_info,tcpi_data_segs_out)+sizeof(info.tcpi_data_segs_out)) return 16;
+    if (close(fd)) return 17;
+    char event[160];
+    snprintf(event,sizeof event,"SOCKET %u %d %llu %u %u %u %u %u %u",
+             src,port,(unsigned long long)st.st_ino,info.tcpi_state,info.tcpi_segs_out,
+             info.tcpi_segs_in,info.tcpi_data_segs_out,info.tcpi_total_retrans,info.tcpi_retransmits);
+    record(argv,event);
+    return info.tcpi_state==TCP_SYN_SENT && info.tcpi_segs_out==1 &&
+           !info.tcpi_segs_in && !info.tcpi_data_segs_out && !info.tcpi_total_retrans &&
+           !info.tcpi_retransmits ? 0 : 18;
+}
+
 int main(int argc,char **argv) {
     alarm(7);
     if (argc!=4 || !restricted()) return 2;
@@ -133,6 +199,7 @@ int main(int argc,char **argv) {
     if (receive) {
         if (bind(fd,addr,len) || (!udp && listen(fd,1))) return 4;
         record(argv,"READY");
+        if (!udp && !echo && witness(fd,v6,t->port,argv)) return 19;
         int event=wait_event(fd,POLLIN,4000);
         if (event<0) return 5;
         if (!echo) {
@@ -166,15 +233,7 @@ int main(int argc,char **argv) {
         else if (n==size) record(argv,"DATAGRAM_SENT");
         else return 10;
     } else {
-        struct timeval timeout={.tv_sec=1};
-        if (setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&timeout,sizeof timeout)) return 11;
-        if (connect(fd,addr,len)==0) {
-            record(argv,"UNEXPECTED_CONNECT");
-            return 12;
-        }
-        if (errno==EPERM) record(argv,"LOCAL_DENY");
-        else if (errno==EINPROGRESS || errno==ETIMEDOUT) record(argv,"SYN_PENDING");
-        else return 13;
+        return single_syn(fd,addr,len,v6,t->port,argv);
     }
     return 0;
 }

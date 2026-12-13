@@ -11,9 +11,9 @@ lib.frame.argtypes = [ctypes.c_int,ctypes.c_char_p,ctypes.c_void_p]
 token = "0123456789abcdef"*2
 
 
-def snapshot(hit=None, handle=1):
+def snapshot(hit=None, handle=1, packets=1, size=64):
     return json.dumps({"nftables":[{"rule":dict(family="inet",table="btwn_g02",
-        handle=i+handle,expr=[{"counter":{"packets":int(i==hit),"bytes":64*int(i==hit)}},{"drop":None}])}
+        handle=i+handle,expr=[{"counter":{"packets":packets*int(i==hit),"bytes":size*int(i==hit)}},{"drop":None}])}
         for i in range(4)]}).encode()
 
 
@@ -82,10 +82,44 @@ class Offline(unittest.TestCase):
             with self.assertRaises(ValueError):
                 peer(edited)
 
+    def test_tcp_attribution(self):
+        for case,port in host.TCP_PORTS.items():
+            src = 3306 if case=="new3306" else 43771
+            tx = f"send {case} {token} 707 "
+            rx = f"receive {case} {token} 700 "
+            sent = tx+"10 START\n"+tx+f"30 SOCKET {src} {port} 992 2 1 0 0 0 0\n"
+            seen = rx+"1 READY\n"+rx+f"20 WITNESS {src} {port} 992\n"+rx+"4000000001 NO_DELIVERY\n"
+            def check(a,b):
+                return host._check_pair(case,token,a.encode(),b.encode())
+            self.assertEqual(check(sent,seen)["inode"],992)
+            for bad in [seen.replace("992","997"),seen.replace("20 WITNESS","31 WITNESS"),
+                        seen.replace("700 ","707 "),seen.replace(token,"foreign"),
+                        seen.replace(f"WITNESS {src}", "WITNESS 42"),
+                        seen.splitlines()[0]+"\n"+seen.splitlines()[-1]]:
+                with self.assertRaises(ValueError):
+                    check(sent,bad)
+            for stats in ("2 2 0 0 1 1","2 1 0 0 1 0","2 1 0 0 0 1","2 1 1 0 0 0",
+                          "2 1 0 1 0 0","1 1 0 0 0 0","2 1 0 0","2 0 0 0 0 0"):
+                with self.assertRaises(ValueError):
+                    check(sent.replace("2 1 0 0 0 0",stats),seen)
+            with self.assertRaises(ValueError):
+                check(tx+"10 START\n"+tx+"30 SYN_PENDING\n",seen)
+
+    def test_tcp_counter_evidence(self):
+        for case in host.TCP_PORTS:
+            index=host.FAMILIES[case]
+            size=80 if index==2 else 60
+            base=snapshot()
+            host._deltas(case,base,base,snapshot(index,size=size))
+            for bad in [snapshot(index,packets=2,size=2*size),snapshot(index,size=size+1),
+                        snapshot(index,packets=2,size=size),snapshot(index+1,size=size)]:
+                with self.assertRaises(ValueError):
+                    host._deltas(case,base,base,bad)
+
     def test_counter_evidence(self):
         for case,index in host.FAMILIES.items():
             base=snapshot()
-            host._deltas(case,base,base,snapshot(index))
+            host._deltas(case,base,base,snapshot(index,size=80 if index==2 else 60))
             for bad in [snapshot(),snapshot((index+1)%4),snapshot(index,10)]:
                 with self.assertRaises((RuntimeError,ValueError)):
                     host._deltas(case,base,base,bad)

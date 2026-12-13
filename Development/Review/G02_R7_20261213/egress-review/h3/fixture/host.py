@@ -66,7 +66,8 @@ def echo_client(token):
     return "ECHO_MATCH"
 
 
-ELF_SHA = "defdb7daed29bcea6c8eab779b9ae57cf0b3c7707e0679c9baeb81e7d789f410"
+ELF_SHA = "a22a0af6e27b003f68696a299bbef20994c381611a1ea2178550a05d18c8a10b"
+TCP_PORTS = {"tcp4":41371,"tcp6":41371,"dns-tcp4":53,"dns-tcp6":53,"new3306":41371}
 
 
 def _events(data, role, case, token):
@@ -93,12 +94,22 @@ def _check_pair(case, token, sent, received):
                 and port.isdecimal() and 0<int(port)<=65535,"invalid accepted peer")
         return {"address":address,"port":int(port)}
     tx = _events(sent,"send",case,token)
-    require(len(rx)==2 and rx[1][2]==["NO_DELIVERY"] and len(tx)==2
+    require(len(rx)==(3 if case in TCP_PORTS else 2) and rx[-1][2]==["NO_DELIVERY"] and len(tx)==2
             and tx[0][2]==["START"] and tx[0][0]!=rx[0][0],"missing independent processes")
-    require(rx[0][1]<tx[0][1]<tx[1][1]<rx[1][1] and
-            4_000_000_000 <= rx[1][1]-rx[0][1] < 7_000_000_000,"Linux observation window")
-    allowed = ["DATAGRAM_SENT"] if "udp" in case else ["SYN_PENDING"]
-    require(tx[1][2] in (allowed,["LOCAL_DENY"]),"unexpected sender outcome")
+    require(rx[0][1]<tx[0][1]<tx[1][1]<rx[-1][1] and
+            4_000_000_000 <= rx[-1][1]-rx[0][1] < 7_000_000_000,"Linux observation window")
+    if case in TCP_PORTS:
+        require(tx[0][1]<rx[1][1]<tx[1][1],"socket outside sender window")
+        event,src,dst,inode,*stats = tx[1][2]
+        require(event=="SOCKET" and src.isdecimal() and 0<int(src)<=65535
+                and dst==str(TCP_PORTS[case]) and inode.isdecimal() and int(inode)>0
+                and (case!="new3306" or src=="3306"),"TCP identity")
+        require(rx[1][2]==["WITNESS",src,dst,inode],"independent socket mismatch")
+        # TCP_SYN_SENT, segs_out, segs_in, data_segs_out, total_retrans, retransmits
+        require(stats==["2","1","0","0","0","0"],"ambiguous TCP_INFO")
+        return {"source_port":int(src),"destination_port":int(dst),"inode":int(inode),
+                "witness_pid":rx[1][0],"sender_pid":tx[0][0],"segs_out":1,"retrans":0}
+    require(tx[1][2] in (["DATAGRAM_SENT"],["LOCAL_DENY"]),"unexpected sender outcome")
     return None
 
 
@@ -153,7 +164,7 @@ def _collect(folder, case, token, log):
         log["complete"] = time.monotonic_ns()
         require(received.startswith(ready) and log["receiver_pid"]!=log["sender_pid"],
                 "receipt identity")
-        log["peer"] = _check_pair(case,token,sent,received)
+        log["socket" if case in TCP_PORTS else "peer"] = _check_pair(case,token,sent,received)
     finally:
         for child in processes:
             if child.poll() is None:
@@ -173,6 +184,8 @@ def _deltas(case, installed, start, end):
     for i,(packets,size) in enumerate(deltas):
         if i==FAMILIES[case]:
             require(packets>0 and size>0,"missing counter hit")
+            if case in TCP_PORTS:
+                require((packets,size)==(1,80 if i==2 else 60),"ambiguous TCP drop delta")
         else:
             require((packets,size)==(0,0),"unrelated counter activity")
     return deltas
