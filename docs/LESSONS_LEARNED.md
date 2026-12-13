@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.20  
+**Version:** 4.21  
 **Created / updated:** 2026-12-13 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1749,3 +1749,21 @@ Developer scoped evidence: Python 3.13.5 offline test of exact 15,000-byte extra
 - Version history 4.19 (2026-12-13): CJ-LL-096 source-review finding and R7 correction; Registry 2.14 adds five references, all 825 previous records preserved; no operational pin change.
 
 - Version history 4.20 (2026-12-13): CJ-LL-096 exact full-source offline compile, 33/33 reused regression and 20/20 focused verification; retain interim scoped evidence and original HOLD; Registry 2.15 adds two evidence references; no operational pin change or runtime acceptance.
+
+## 2026-12-13 — G02 field and egress review reconciliation
+
+**CJ-LL-096 follow-up:** [R7 field report](https://github.com/ccczzzh/CoupleJudge/blob/eb244ab301e9ab2197922d7922b339dfc86e2075/Development/Review/G02_R7_20261213/field-execution.json) reports exit 0, GATED_CONTAINERS_READY and seven scoped bridge checks. Remote report hash matched; local raw bytes not read. Scoped field evidence only; no historical CJ-LL-015/092/095 closure or permanent pin change. Retain R6 HOLD, R5 failure and markers; helper slot consumed.
+
+### CJ-LL-097 — Egress FORWARD path absent
+**Status:** FIX_REVIEWED_SCOPED; live verification NOT_EXECUTED. [Initial HOLD](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7676106319) found missing forward hook, not proof forwarding was enabled. [Revision 2 rule](https://github.com/ccczzzh/CoupleJudge/blob/aaaccc70590cb3af01328fc682241e9f8ff84fdc/Development/Review/G02_R7_20261213/egress-review/revision2/g02-egress.nft) adds forward default drop/counter. Developer synthetic test groups pass; independent [PASS_SCOPED](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7676381414). Prevention: verify both hooks and controlled counter/receiver evidence; no timeout-only PASS or unauthorized fixture.
+
+### CJ-LL-098 — Missing reviewed actual egress install/readback path
+**Status:** FIX_REVIEWED_SCOPED; runtime NOT_EXECUTED. [Initial HOLD](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7676106319) identifies check-only executor without actual install/complete ruleset verification. [Revision 2 installer](https://github.com/ccczzzh/CoupleJudge/blob/aaaccc70590cb3af01328fc682241e9f8ff84fdc/Development/Review/G02_R7_20261213/egress-review/revision2/install.py) provides exact source/review/Owner binding, pinned live guard, single transaction, full readback and fail-stop; four developer offline unittest methods pass, independent [PASS_SCOPED](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7676381414). Actual kernel JSON unverified. Prevention: no retry/cleanup on uncertainty; reconcile exact main pin with approved documentation transition before operation, never weaken it.
+
+### CJ-LL-099 — False-positive conntrack expression review finding
+**Status:** RESOLVED_SCOPED (review interpretation only). [HOLD](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7676283074) alleged arbitrary state acceptance. Actual full-dict comparison requires exact established; final ordered comparison mandatory. [Coordinator discrepancy](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7676333053), [independent correction](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7676381414) retain original HOLD. Current actual isolated Python 3.13.5 exact-excerpt check: require/match/verify SHA256 `4c1c0848b9d515d8b588030675f3574f14701baa4570f1c5127c1927610e91ff`, fixture SHA256 `118a8c08cc89215fc78055185f47e18d52c6a103c422fc11ff19c200342247c9`, 16/16 PASS; exact scalar established accepted, new/related/invalid/list/set deviations rejected in both encodings. No operational import or runtime claim. Prevention: read complete predicate and reproduce reported defect before changing valid source. Real nft encoding remains unverified and fail-closed.
+
+### CJ-LL-100 — Coordinator documentation preparation validation and call budget
+**Status:** diagnosed in preparation; no remote mutation in failed attempts. First registry preparation stopped at hash format assertion before write (specific offending key not captured; cause of invalid value not established). Second preparation re-read twelve exact remote files, recalculated hashes, verified manifest and 848-record candidate preserving 832 prior entries; connector stopped at maximum tool-call budget before candidate creation. Subsequent remote query confirmed no matching branch/PR and unchanged main. Prevention: use machine-derived hashes, include key in assertion, separate read/compute from bounded write and remote readback calls; no operational retry. This is a documentation workflow issue, not a new development task or runtime failure.
+
+- Version history 4.21 (2026-12-13): R7 field follow-up, CJ-LL-097–100; Registry 2.16 observations only; no operational pin or release gate change.
