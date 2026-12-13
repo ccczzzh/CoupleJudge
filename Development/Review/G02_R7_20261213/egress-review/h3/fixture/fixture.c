@@ -10,6 +10,7 @@
 #include <string.h>
 #include <sys/prctl.h>
 #include <sys/socket.h>
+#include <time.h>
 #include <unistd.h>
 #endif
 
@@ -59,6 +60,21 @@ EXPORT int frame(int index, const char *token, unsigned char *out) {
     return pos;
 }
 
+/* Require each Linux capability field exactly once, including inheritable. */
+EXPORT int cap_line(int seen, const char *line) {
+    static const char *fields[]={"CapEff:", "CapPrm:", "CapInh:", "CapAmb:"};
+    for (int i=0; i<4; ++i) {
+        const char *p=line, *key=fields[i];
+        while (*key && *key==*p) { ++key; ++p; }
+        if (*key) continue;
+        if (seen & (1<<i)) return -1;
+        while (*p==' ' || *p=='\t') ++p;
+        if (!same(p,"0000000000000000\n")) return -1;
+        return seen | (1<<i);
+    }
+    return seen;
+}
+
 #ifndef OFFLINE
 static int restricted(void) {
     char ns[64]={0}, line[128];
@@ -67,17 +83,22 @@ static int restricted(void) {
         readlink("/proc/self/ns/net",ns,sizeof ns-1)<0 || !same(ns,"net:[4026532388]")) return 0;
     FILE *status=fopen("/proc/self/status","r");
     if (!status) return 0;
-    int zero=0;
+    int seen=0;
     while (fgets(line,sizeof line,status)) {
-        unsigned long long mask;
-        if (sscanf(line,"CapEff: %llx",&mask)==1 || sscanf(line,"CapPrm: %llx",&mask)==1 ||
-            sscanf(line,"CapAmb: %llx",&mask)==1) {
-            if (mask) return 0;
-            ++zero;
-        }
+        seen=cap_line(seen,line);
+        if (seen<0) break;
     }
+    int ok=seen==15 && !ferror(status);
     fclose(status);
-    return zero==3;
+    return ok;
+}
+
+static void record(char **argv, const char *event) {
+    struct timespec now;
+    if (clock_gettime(CLOCK_MONOTONIC,&now) ||
+        printf("%s %s %s %d %lld %s\n",argv[1],argv[2],argv[3],(int)getpid(),
+               (long long)now.tv_sec*1000000000LL+now.tv_nsec,event)<0 ||
+        fflush(stdout)) _exit(14);
 }
 
 static int wait_event(int fd, short event, int ms) {
@@ -111,20 +132,26 @@ int main(int argc,char **argv) {
     if (fd<0) return 3;
     if (receive) {
         if (bind(fd,addr,len) || (!udp && listen(fd,1))) return 4;
-        puts("READY");
-        fflush(stdout);
+        record(argv,"READY");
         int event=wait_event(fd,POLLIN,4000);
         if (event<0) return 5;
         if (!echo) {
-            puts(event ? "UNEXPECTED_DELIVERY" : "NO_DELIVERY");
+            record(argv,event ? "UNEXPECTED_DELIVERY" : "NO_DELIVERY");
             return event ? 6 : 0;
         }
         if (!event) return 7;
-        int peer=accept(fd,NULL,NULL);
+        struct sockaddr_in remote={0};
+        socklen_t remote_size=sizeof remote;
+        int peer=accept(fd,(struct sockaddr *)&remote,&remote_size);
+        char ip[INET_ADDRSTRLEN], accepted[64];
+        if (peer<0 || remote_size!=sizeof remote || remote.sin_family!=AF_INET ||
+            !remote.sin_port || !inet_ntop(AF_INET,&remote.sin_addr,ip,sizeof ip)) return 8;
+        snprintf(accepted,sizeof accepted,"ACCEPTED %s %u",ip,(unsigned)ntohs(remote.sin_port));
+        record(argv,accepted);
         unsigned char got[32];
-        if (peer<0 || recv(peer,got,sizeof got,MSG_WAITALL)!=32 || memcmp(got,data,32) ||
+        if (recv(peer,got,sizeof got,MSG_WAITALL)!=32 || memcmp(got,data,32) ||
             send(peer,data,32,MSG_NOSIGNAL)!=32) return 8;
-        puts("CHALLENGE_ECHOED");
+        record(argv,"CHALLENGE_ECHOED");
         return 0;
     }
     if (t->mode==SOURCE_3306) {
@@ -132,20 +159,21 @@ int main(int argc,char **argv) {
         local.sin_port=htons(3306);
         if (bind(fd,(void *)&local,sizeof local)) return 9;
     }
+    record(argv,"START");
     if (udp) {
         ssize_t n=sendto(fd,data,size,MSG_DONTWAIT,addr,len);
-        if (n<0 && errno==EPERM) puts("LOCAL_DENY");
-        else if (n==size) puts("DATAGRAM_SENT");
+        if (n<0 && errno==EPERM) record(argv,"LOCAL_DENY");
+        else if (n==size) record(argv,"DATAGRAM_SENT");
         else return 10;
     } else {
         struct timeval timeout={.tv_sec=1};
         if (setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&timeout,sizeof timeout)) return 11;
         if (connect(fd,addr,len)==0) {
-            puts("UNEXPECTED_CONNECT");
+            record(argv,"UNEXPECTED_CONNECT");
             return 12;
         }
-        if (errno==EPERM) puts("LOCAL_DENY");
-        else if (errno==EINPROGRESS || errno==ETIMEDOUT) puts("SYN_PENDING");
+        if (errno==EPERM) record(argv,"LOCAL_DENY");
+        else if (errno==EINPROGRESS || errno==ETIMEDOUT) record(argv,"SYN_PENDING");
         else return 13;
     }
     return 0;

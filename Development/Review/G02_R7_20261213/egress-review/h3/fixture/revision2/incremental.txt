@@ -1,0 +1,11 @@
+Python 3.13.15 -B test_offline.py Offline.test_four_capabilities Offline.test_receipts Offline.test_counter_evidence Offline.test_supervised_windows
+test_four_capabilities (__main__.Offline.test_four_capabilities) ... ok
+test_receipts (__main__.Offline.test_receipts) ... ok
+test_counter_evidence (__main__.Offline.test_counter_evidence) ... ok
+test_supervised_windows (__main__.Offline.test_supervised_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.639s
+
+OK
+exit=0

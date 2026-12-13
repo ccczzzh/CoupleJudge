@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 import host
 
-lib = ctypes.CDLL(str(Path(__file__).resolve().with_name("offline.dll")))
+lib = ctypes.CDLL(str(Path(__file__).resolve().parent/"revision2"/"offline.dll"))
 lib.lookup.argtypes = [ctypes.c_char_p]
 lib.frame.argtypes = [ctypes.c_int,ctypes.c_char_p,ctypes.c_void_p]
 token = "0123456789abcdef"*2
@@ -15,15 +15,6 @@ def snapshot(hit=None, handle=1):
     return json.dumps({"nftables":[{"rule":dict(family="inet",table="btwn_g02",
         handle=i+handle,expr=[{"counter":{"packets":int(i==hit),"bytes":64*int(i==hit)}},{"drop":None}])}
         for i in range(4)]}).encode()
-
-
-def evidence(case):
-    row = dict(case=case,token=token,exit=0,stderr="",end_ns=5)
-    event = "ECHO_MATCH" if case=="echo" else "DATAGRAM_SENT" if "udp" in case else "SYN_PENDING"
-    sender = dict(row,id="client",start_ns=2,event=event)
-    receiver = dict(row,id="listener",ready=True,ready_ns=1,
-                    event="CHALLENGE_ECHOED" if case=="echo" else "NO_DELIVERY")
-    return sender,receiver
 
 
 class Offline(unittest.TestCase):
@@ -62,19 +53,110 @@ class Offline(unittest.TestCase):
             self.assertEqual(lib.frame(0,value,packet),-1)
         self.assertEqual(lib.frame(-1,token.encode(),packet),-1)
 
+    def test_four_capabilities(self):
+        lib.cap_line.argtypes=[ctypes.c_int,ctypes.c_char_p]
+        fields=["CapEff","CapPrm","CapInh","CapAmb"]
+        def check(names, value="0000000000000000"):
+            seen=0
+            for name in names:
+                mask=value if name=="CapInh" else "0000000000000000"
+                seen=lib.cap_line(seen,f"{name}:\t{mask}\n".encode())
+                if seen<0:
+                    return False
+            return seen==15
+        self.assertTrue(check(fields))
+        for name in fields:
+            self.assertFalse(check([x for x in fields if x!=name]))
+            self.assertFalse(check(fields+[name]))
+        for value in ("0000000000000001","8000000000000000","000","", "000000000000000x"):
+            self.assertFalse(check(fields,value))
+
+    def test_receipts(self):
+        rx=f"receive echo {token} 12 1 READY\nreceive echo {token} 12 2 ACCEPTED 172.26.0.1 43210\nreceive echo {token} 12 3 CHALLENGE_ECHOED\n"
+        def peer(data):
+            return host._check_pair("echo",token,"ECHO_MATCH",data.encode())
+        self.assertEqual(peer(rx),dict(address="172.26.0.1",port=43210))
+        for edited in (rx.replace("43210","0"),rx.replace("43210","65536"),
+                       rx.replace("172.26.0.1","invalid"),rx.replace("12 3","13 3"),
+                       rx.replace("12 3","12 1"),rx.replace(token,"x"),rx.splitlines()[0]):
+            with self.assertRaises(ValueError):
+                peer(edited)
+
     def test_counter_evidence(self):
-        for case, index in host.FAMILIES.items():
-            sender,receiver = evidence(case)
+        for case,index in host.FAMILIES.items():
             base=snapshot()
-            host.evaluate(case,token,sender,receiver,base,base,snapshot(index))
+            host._deltas(case,base,base,snapshot(index))
             for bad in [snapshot(),snapshot((index+1)%4),snapshot(index,10)]:
                 with self.assertRaises((RuntimeError,ValueError)):
-                    host.evaluate(case,token,sender,receiver,base,base,bad)
-            for change in [dict(id="client"),dict(ready=False),dict(ready_ns=3),
-                           dict(event="UNEXPECTED_DELIVERY"),dict(exit=1),dict(token="0"*32)]:
-                with self.assertRaises(ValueError):
-                    host.evaluate(case,token,sender,dict(receiver,**change),base,base,snapshot(index))
+                    host._deltas(case,base,base,bad)
 
+    def test_supervised_windows(self):
+        import tempfile
+        from unittest.mock import Mock
+        guard=host.read_guard()
+        for fault in ("ok","echo","stale","early","pid","stderr","exit","background",
+                      "trailing","clock","drift","missing","unrelated","timeout"):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as tmp:
+                case="echo" if fault=="echo" else "udp4"
+                base=snapshot()
+                end=snapshot(0 if case=="echo" else 1)
+                first=end if fault=="background" else base
+                last={"drift":snapshot(1,3),"missing":base,"unrelated":snapshot(3)}.get(fault,end)
+                tail=snapshot(3) if fault=="trailing" else end
+                guard.update(ROOT=Path(tmp),receipt=Mock(return_value=("stub",b"prior",base)))
+                nft=Mock(side_effect=[first,last])
+                mod=dict(nft=nft,verify=Mock())
+                def launch(folder,role,name,nonce):
+                    child=Mock(pid=101 if role=="receive" else 102)
+                    child.poll.return_value=None
+                    child.wait.return_value=1 if fault=="exit" else 0
+                    if fault=="timeout":
+                        child.wait.side_effect=TimeoutError
+                    out=folder/(role+".out")
+                    (folder/(role+".err")).write_bytes(b"bad" if fault=="stderr" else b"")
+                    prefix=f"receive {name} {nonce} 11 "
+                    if role=="receive":
+                        out.write_text(prefix+"1 READY\n")
+                    else:
+                        pid=11 if fault=="pid" else 22
+                        tx=f"send {name} {nonce} {pid} "
+                        data=tx+"2 START\n"+tx+"3 DATAGRAM_SENT\n"
+                        if fault=="stale":
+                            data=data.replace(nonce,"0")
+                        out.write_text(data)
+                        stamp=2 if fault=="early" else 4000000001
+                        with (folder/"receive.out").open("a") as f:
+                            f.write(prefix+f"{stamp} NO_DELIVERY\n")
+                    return child
+
+                def echo(nonce):
+                    path=Path(tmp)/"h3-fixture-window"/nonce/"receive.out"
+                    prefix=f"receive echo {nonce} 11 "
+                    with path.open("a") as f:
+                        f.write(prefix+"2 ACCEPTED 172.26.0.1 55555\n"+prefix+"3 CHALLENGE_ECHOED\n")
+                    return "ECHO_MATCH"
+
+                tick=iter(range(0,200_000_000_000,2_000_000_000 if fault=="clock" else 1000))
+                with patch.object(host,"read_guard",return_value=guard), \
+                     patch.object(host.runpy,"run_path",return_value=mod), \
+                     patch.object(host,"_launch",side_effect=launch), \
+                     patch.object(host,"echo_client",side_effect=echo), \
+                     patch.object(host.time,"monotonic_ns",side_effect=lambda:next(tick)), \
+                     patch.object(host,"observe",side_effect=[(base,base),(base,tail)]):
+                    if fault in ("ok","echo"):
+                        folder=host.run_case(case)
+                        record=json.loads((folder/"record.json").read_bytes())
+                        self.assertEqual(record["status"],"SCOPED_WINDOW_ONLY")
+                        self.assertIn("end.json",record["files"])
+                        if fault=="echo":
+                            self.assertEqual(record["peer"]["port"],55555)
+                    else:
+                        with self.assertRaises((ValueError,RuntimeError,TimeoutError)):
+                            host.run_case(case)
+                        with self.assertRaises(FileExistsError):
+                            host.run_case(case)
+                        failed=next(Path(tmp).rglob("record.json"))
+                        self.assertEqual(json.loads(failed.read_bytes())["status"],"STOPPED")
     @patch("host.socket.socket")
     def test_windows_echo(self, factory):
         conn=factory.return_value.__enter__.return_value

@@ -1,0 +1,14 @@
+H3 fixture incremental review. Parent f0de4f7a786b25a0ee3ed528d9e7cba31aec673e.
+Historical build-evidence.txt and offline-result.txt refer to parent only. No live execution.
+Same Windows x86-64 NDK 28.2.13676358 clang 19.0.1 and LLD as parent.
+From fixture directory with an empty revision2 output directory:
+clang.exe --target=x86_64-linux-android28 -std=gnu11 -O2 -Wall -Wextra -Werror -static -fstack-protector-strong '-Wl,-z,noexecstack' -o revision2/h3-fixture.elf fixture.c
+llvm-readelf.exe -hlWd revision2/h3-fixture.elf
+clang.exe --target=x86_64-pc-windows-msvc -DOFFLINE -ffreestanding -O2 -c fixture.c -o revision2/offline.obj
+ld.lld.exe -flavor link /dll /noentry /nodefaultlib /out:revision2/offline.dll revision2/offline.obj
+Both builds exit 0. ELF x86-64 EXEC, GNU_STACK RW, no INTERP or NEEDED. Local binary hashes:
+defdb7daed29bcea6c8eab779b9ae57cf0b3c7707e0679c9baeb81e7d789f410  revision2/h3-fixture.elf
+3cc39440054504442ad0c5c2ca804dc99c61823171aaf312acf85fc6c56f2a14  revision2/offline.dll
+Synthetic increment only. Capabilities checked in native Windows OFFLINE DLL. Linux process, accept() and sockets never executed. Fake process streams and counter snapshots drive the supervisor. No runtime acceptance.
+For later independent field authorization only: run_case requires reviewed ELF previously staged at fixed /tmp/h3-fixture, matching sha256sum in main. No staging here. It serializes cases under an exclusive marker. Negative pairs must have distinct Linux PIDs and overlapping monotonic intervals. Windows echo requires challenge agreement, a receiver peer record and independent Windows completion. The accepted address is the kernel-observed peer, potentially translated. Local raw stream files and snapshots are hashed in record.json. Preserve them privately. A failed window retains active. No retries.
+Quiet brackets detect observed background traffic. A shared nft counter alone cannot uniquely identify a simultaneous same-rule packet. Reject ambiguous activity during field review. Existing H3 limits remain.
