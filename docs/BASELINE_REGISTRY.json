@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.11",
+  "version": "2.12",
   "updated": "2026-12-13",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,12 +34,12 @@
     "counts_by_type": {
       "FILE_SHA256": 174,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 150,
-      "SCRIPT_SHA256": 183,
+      "REPORT_SHA256": 158,
+      "SCRIPT_SHA256": 185,
       "MANIFEST_SHA256": 88,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 60,
-      "CONTAINER_ID": 4,
+      "CONTAINER_ID": 5,
       "NETWORK_ID": 21,
       "IMAGE_ID": 5,
       "GIT_COMMIT": 46,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 667,
-    "total_records": 800,
+    "file_sha256_count": 677,
+    "total_records": 811,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -118,9 +118,10 @@
       "2026-12-13 G02 handoffs: 12 owner-reported resource/evidence references, 781 prior records unchanged; no local raw-byte or runtime independent verification, no permanent bridge promotion or current approved target; historical scope aggregates retained.",
       "2026-12-13 G02 resume failed before creation: 5 new observation/evidence references; all 793 prior records and network_baseline unchanged; proposed scoped policy not approved; no runtime acceptance.",
       "2026-12-13 unmerged 2.11 R3 increment: retain 798 candidate records including R2 HOLD artifact; add one unapproved source hash only; no independent R3 review or runtime acceptance.",
-      "2026-12-13 unmerged 2.11 R4 increment: retain 799 candidate records including R3 HOLD; add one unapproved source hash; Owner R3 attestation not R4 operation approval; no independent R4 review or runtime acceptance."
+      "2026-12-13 unmerged 2.11 R4 increment: retain 799 candidate records including R3 HOLD; add one unapproved source hash; Owner R3 attestation not R4 operation approval; no independent R4 review or runtime acceptance.",
+      "2026-12-13 R4 actual creation/stop and R5 candidate: 11 new observation/evidence references, 800 original records unchanged; no operational pin promotion, no Windows correction/runtime acceptance."
     ],
-    "distinct_64_hex_values_records_only": 641
+    "distinct_64_hex_values_records_only": 652
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -10497,6 +10498,182 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/109#issuecomment-7673996906",
       "date": "2026-12-13",
       "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME4_MAIN_CREATED": {
+      "type": "CONTAINER_ID",
+      "value": "5638e6ef9c0e9b0448a95b2c0b20b4a509c7295b192cf8359ccb6f0f95dc9651",
+      "object": "btwn-b4-ccc34a7a34ea4d",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED; created, never started; resource-specific continuation requires explicit approval and fresh check",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_AFTER_MAIN_CREATE_BRIDGE": {
+      "type": "REPORT_SHA256",
+      "value": "8865dc6371a112fe29ae095f80de1eef92706224b92534874903548bd8653648",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/after-main-create-bridge.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_AFTER_MAIN_CREATE": {
+      "type": "REPORT_SHA256",
+      "value": "f81627a855e5b5491b0f7f8fa74264313dace3d3435c27ce22964d72995f2a2a",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/after-main-create.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_BEFORE_RESUME_BRIDGE": {
+      "type": "REPORT_SHA256",
+      "value": "af036e03da4dfa6b2250b4d593e0dc274b6acc16dae881fb2526452bc0d495c9",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/before-resume-bridge.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_BEFORE_RESUME": {
+      "type": "REPORT_SHA256",
+      "value": "f52763778b31d05941b66440ad7501828ee43b1d91f58ef5865e2be6afb4a31d",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/before-resume.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_COMMAND_INTENT": {
+      "type": "REPORT_SHA256",
+      "value": "1ac3814b9f02784732c78eb04db137f3eaf23bf833550fd9ae67986a343c52d8",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/command-intent-40fa1a9814e0438c9f90564dc4600867.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_FAILURE": {
+      "type": "REPORT_SHA256",
+      "value": "1fa1f52a18ebb141df34530279cab0b5465911ef920c37f228c5a799e68600bc",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/failure.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; exact failure content CRLF reconstruction matches SHA; original raw local file not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_MAIN_ID_FILE": {
+      "type": "REPORT_SHA256",
+      "value": "f24504eb94cb39fb05face6688a3106aaabc22f470a427e4915aa051cbbf2157",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/main.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME5_CANDIDATE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "a9ce050ae3e5a8a0587c89e89d0d3d03902e879dc609b8647afef9728579697c",
+      "object": "stage_resume_r5.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "ASSISTANT_SANDBOX_SOURCE_HASH; compile and 33 synthetic checks; independent R5 review and actual Windows NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME5_SYNTHETIC_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "7766c86a0e197bda3b00ed567ae30321d62fc8968bfb730ee008069616af1c1e",
+      "object": "stage_resume_r5_checks.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_SANDBOX_EXECUTED; synthetic/mock only",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME5_SYNTHETIC_OUTPUT": {
+      "type": "REPORT_SHA256",
+      "value": "d8bac8cdb06d6a5f6098d901815e3a0c3a602e137f08b7e38b5440acb21610fc",
+      "object": "stage_resume_r5_checks_result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_SANDBOX_EXECUTED; 33/33 synthetic checks; no actual Docker",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
     }
   },
   "network_baseline": {
@@ -11475,6 +11652,12 @@
       "version": "2.11",
       "change": "G02 manual resume failure before creation and R2/R3 source HOLD/R4 proposed; 800 records, 793 main records unchanged + 7 references; no operational pin promotion.",
       "prior_registry_blob": "fe514e9f2853face14e608a34c0daa0984861257"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.12",
+      "change": "CJ-LL-093 capability representation diagnosis and exact existing-main R5 continuation candidate; 811 records, 800 unchanged + 11 references; no operational pin change.",
+      "prior_registry_blob": "35a36664949d9f8b2a24881282248dd550120990"
     }
   ],
   "diagnostic_image_inventory": {

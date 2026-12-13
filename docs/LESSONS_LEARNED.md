@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.16  
+**Version:** 4.17  
 **Created / updated:** 2026-12-13 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1715,3 +1715,9 @@ R2 scoped source review retained but independent raw evidence access initially b
 ### CJ-LL-015 corrective-candidate authorization continuation (2026-12-13)
 
 [Independent R3 HOLD](https://github.com/ccczzzh/CoupleJudge/pull/109#pullrequestreview-6320313639) remains preserved. [Owner attestation and R4 preparation record](https://github.com/ccczzzh/CoupleJudge/pull/109#issuecomment-7673996906): Owner confirms independent R3 review session only and authorizes necessary binding correction/review, not operation. R4 SHA256 f48cc6c5002ac9cc0681cb24b32536f157fcb00f5b4568b5e5a993b144cc62c1; compile/31 targeted mocked authorization fixtures PASS, 17 unrelated functions unchanged by AST, no actual runtime retry. Exact final Owner-authored comment plus actual candidate-bound PASS_SCOPED and merged main required; shared login alone does not prove or disprove independent sessions. No automated session authentication claim, no developer self-approval. R4 pending review; CJ-LL-015/018 OPEN. Registry 2.11 candidate now 800 records, 793 original main records and operational network baseline preserved.
+
+### CJ-LL-093 — configured Docker capability names use CAP_ prefix (2026-12-13)
+
+**Status:** DIAGNOSED; actual corrective runtime NOT_EXECUTED. [R4 actual failure](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674445570); [Owner read-only diagnosis and R5 correction](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051). Scope P0-26/G02. R4 passed scoped preflight and created exact main 5638e6ef9c0e9b0448a95b2c0b20b4a509c7295b192cf8359ccb6f0f95dc9651; stopped at source main identity/capability guard before start or helper creation. Owner diagnosis proves only CAPADD_EXACT_MATCH false, normalized exact set true, no extra/missing; main never started, helper absent. Root cause: string representation mismatch between Docker 29.10.1 inspect CAP_* entries and bare allowlist names; not a proved runtime capability violation. R4 failure.json SHA256 1fa1f52a18ebb141df34530279cab0b5465911ef920c37f228c5a799e68600bc reproduced from schema/values with CRLF; other local evidence bytes Owner-reported. R5 exact source SHA256 a9ce050ae3e5a8a0587c89e89d0d3d03902e879dc609b8647afef9728579697c: normalize only one CAP_ prefix for main/helper, reject duplicates/unknown/missing, retain exact runtime CapEff/CapBnd. Reuse existing never-started main only after exact checkpoint/identity/command and current inventory checks; preserve historical markers and all 8 R4 files; no main create, one remaining helper slot. 33/33 synthetic checks (four mocked post-create flows), compile PASS; independent review/authorized canonical merge and actual retest pending. No MySQL release or permanent pin change. See TODO/Handover for current gate. 
+
+- Version history 4.17 (2026-12-13): CJ-LL-093 diagnosis and corrective candidate; Registry 2.12 adds 11 immutable observation/evidence references; no change to prior 800 records or operational network baseline.
