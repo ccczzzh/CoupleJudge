@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.13  
+**Version:** 4.14  
 **Created / updated:** 2026-12-13 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -112,6 +112,9 @@
 | [CJ-LL-085](#cj-ll-085) | 2026-12-12 | PR104 frontend fixture scheduling handshake | RESOLVED_SCOPED |
 | [CJ-LL-086](#cj-ll-086) | 2026-12-12 | PR105 evidence packaging writable-path deviation | RESOLVED_SCOPED |
 | [CJ-LL-087](#cj-ll-087) | 2026-12-12 | PR105 MySQL concurrent duplicate-close receipt | OPEN / STATIC DIAGNOSED |
+
+| [CJ-LL-088](#cj-ll-088) | 2026-12-13 | G02 Windows Docker Engine endpoint unavailable | OPEN |
+| [CJ-LL-089](#cj-ll-089) | 2026-12-13 | G02 root worktree status incomplete | OPEN |
 
 ## 3. Detailed records / 详细记录
 
@@ -1650,3 +1653,15 @@ R2 scoped source review retained but independent raw evidence access initially b
 - Version history 4.12 (2026-12-13): PR97–PR105 scoped reconciliation; CJ-LL-080–087 plus existing 033/052/079 continuations. Historical failures retained; no operational pin, native, release or product-P0 closure. Pending independent PR98 review/authorized merge/readback.
 
 - Version history 4.13 (2026-12-13): CJ-LL-087 dated corrective evidence appended, original OPEN status and historical record preserved; actual MySQL/migration/runtime not executed. Pending independent documentation review/authorized merge/readback.
+
+<a id="cj-ll-088"></a>
+### CJ-LL-088 — G02 Windows Docker Engine endpoint unavailable (OPEN)
+
+- 2026-12-13: [Owner-supplied local Codex report](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670913378). P0-26 actual host read-only preflight: CLI 29.10.1, context desktop-linux, `docker version` client reports version but server pipe `//./pipe/dockerDesktopLinuxEngine` absent. Container/image/volume/network queries yielded no inventory. Actual numeric exits and raw stderr not supplied; coordinator did not reproduce locally. Endpoint unavailable confirmed by report, underlying cause UNKNOWN (not proof Docker installation broken, not proof protected resources absent). Related CJ-LL-027 historical inspect issue retained; no common root established. Impact: no exact approved disposable target, UUID, image, mount/network or backup/recovery verification; actual migration and concurrency NOT_EXECUTED. No startup/restart/service mutation reported. Prevention: preserve actual command exits and redacted stderr locally; obtain explicit lifecycle authority if protected auto-resume possible; no reset/reinstall/repeated retries. If startup cannot safely be authorized, use separately approved isolated environment. After canonical sync and applicable permission, read-only inventory then target/migration gate; no protected/real data use. LL_RETEST=NOT_EXECUTED, OPEN.
+
+<a id="cj-ll-089"></a>
+### CJ-LL-089 — G02 root worktree status incomplete (OPEN)
+
+- 2026-12-13: [Same owner-supplied preflight](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670913378). Root main 774fa0d291d2fba0e0d63ce6e24d128146470be6 versus independently read remote main 343a87df68433b80679932c711d1dab590fda45e; `git status` reports access errors for two historical evidence directories, exact paths/exit/raw output not supplied; R2 37bdfe4634e8944b3a49af6b7ea14a83594a882a not present in local object store. Root access failure cause UNKNOWN; neither clean state nor missing remote source established. Prior CJ-LL-034/040/051/077 controls apply, no assumption same root. Operator used temporary bare repository for remote readback, no project edits, ref switch, commit or remote write reported. R2 historical B4.3B2 ZIP remote blob matches operator-reported local blob; not a migration acceptance result. Impact: do not execute candidate from stale root. Prefer disjoint exact candidate checkout after approved path/conflict precheck; no recursive history enumeration, ACL changes, reset, clean, stash or root switch to force a clean result. Preserve original error and actual command/exit evidence locally; LL_RETEST=NOT_EXECUTED, OPEN. No separate source fix or operational pin needed.
+
+- Version history 4.14 (2026-12-13): record distinct reported Windows endpoint and root inventory failures, retain prior records including CJ-LL-087 OPEN; no baseline promotion, Registry2.08 unchanged. Pending independent document review and authorized merge/readback.
