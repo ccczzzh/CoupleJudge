@@ -1,0 +1,14 @@
+P0-26/G02 PR113 — Owner-approved same-account review attestation, scoped offline verification
+Prior strict identity candidate dd70215659a3178c8d84226cf5d2f072366c5e70 retained. Exact local prior installer/test/rule/acceptance/report and manifest SHA256 matched fixed GitHub manifest. Previous HOLD was an account-model conflict; not a new runtime defect.
+Only reviewed_baseline and authorize AST changed. Reverse byte comparison recovers prior installer exactly; full compile of both Python sources passed. Positive exact integer identity checks retained. Only fixed Owner reviewer + fixed Owner PR author may use same-account exception, with separate exact Owner token SAME_ACCOUNT_REVIEW_NO_DEVELOPMENT_ATTESTED in addition to INDEPENDENT_SESSION_CONFIRMED. Non-Owner same-author and Owner reviewing another author's PR remain rejected. No self-approval: attestation is procedural, not cryptographic proof of independent session.
+Python 3.13.5
+Command: python -B test_install.py Offline.test_authorization
+Actual combined output:
+test_authorization (__main__.Offline.test_authorization) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+OK
+Authorization cases passed: 41
+Exit code: 0. 35 previous cases plus six: coherent same-Owner success with explicit attestation, missing specific attestation, missing independent-session confirmation, wrong review digest, HOLD, and duplicate comment ID rejected. Previous other-author Owner-review and same non-Owner author negative tests retained. No other test groups rerun. Mock API only; no real gh, Docker, nft, SQL, FIFO or operational entrypoint. Independent review and actual installation/readback pending.

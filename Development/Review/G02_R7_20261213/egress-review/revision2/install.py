@@ -65,7 +65,8 @@ def reviewed_baseline(review_id):
             and review["created_at"] <= pr["merged_at"], "PR113 review binding")
     reviewer, author = review["user"]["id"], pr["user"]["id"]
     require(type(reviewer) is int and reviewer > 0 and type(author) is int and author > 0
-            and reviewer not in (28344912, author), "independent reviewer identity")
+            and (reviewer not in (28344912, author) or reviewer == author == 28344912),
+            "independent reviewer identity")
     return head, merge, review, pr["merged_at"]
 
 
@@ -84,6 +85,8 @@ def authorize(commit, review_id, owner_id, source, rules):
             "independent review missing")
     expected = (f"AUTHORIZE_INSTALL_ONLY {binding} {merge} {review_id} {review['user']['id']} "
                 f"{sha(review['body'].encode())} INDEPENDENT_SESSION_CONFIRMED NO_FIFO")
+    if review["user"]["id"] == 28344912:
+        expected = expected.replace(" NO_FIFO", " SAME_ACCOUNT_REVIEW_NO_DEVELOPMENT_ATTESTED NO_FIFO")
     require(owner["author_association"]=="OWNER" and owner["user"]["id"]==28344912
             and owner["user"]["login"]=="ccczzzh" and owner["created_at"]>merged_at
             and owner["body"].strip()==expected,"Owner authorization missing")

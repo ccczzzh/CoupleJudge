@@ -119,6 +119,12 @@ class Offline(unittest.TestCase):
             "author zero": (0, dict(user=dict(id=0))),
             "author bool": (0, dict(user=dict(id=True))),
             "Owner-authored PR, distinct reviewer": (0, dict(user=dict(id=28344912))),
+            "same Owner account, explicit attestation": (0, dict(user=dict(id=28344912))),
+            "same Owner account, missing specific attestation": (0, dict(user=dict(id=28344912))),
+            "same Owner account, missing session confirmation": (0, dict(user=dict(id=28344912))),
+            "same Owner account, wrong review digest": (0, dict(user=dict(id=28344912))),
+            "same Owner account, HOLD": (0, dict(user=dict(id=28344912))),
+            "same comment ID": (0, {}),
             "unmerged": (0, dict(merged=False)),
             "prior PR112": (0, dict(number=112)),
             "prior PR112 parent": (1, dict(parents=[dict(sha="37f4475c085894aafec4b4d69200ac38b391d775"),dict(sha=head)])),
@@ -161,12 +167,35 @@ class Offline(unittest.TestCase):
             if name in identity_cases:
                 # Keep the Owner attestation coherent with the actual reviewer ID.
                 replies[7]["body"] = owner.replace(" 7 99 ", f" 7 {replies[4]['user']['id']} ")
+            if name.startswith("same Owner account,"):
+                replies[4]["user"]["id"] = 28344912
+                if name.endswith("HOLD"):
+                    replies[4]["body"] = "HOLD"
+                replies[7]["body"] = owner.replace(" 7 99 ", " 7 28344912 ").replace(
+                    mod.sha(review.encode()), mod.sha(replies[4]["body"].encode()))
+                if not name.endswith("missing specific attestation"):
+                    replies[7]["body"] = replies[7]["body"].replace(
+                        " NO_FIFO", " SAME_ACCOUNT_REVIEW_NO_DEVELOPMENT_ATTESTED NO_FIFO")
+                if name.endswith("missing session confirmation"):
+                    replies[7]["body"] = replies[7]["body"].replace("INDEPENDENT_SESSION_CONFIRMED ", "")
+                if name.endswith("wrong review digest"):
+                    replies[7]["body"] = replies[7]["body"].replace(mod.sha(review.encode()), "0"*64)
             with self.subTest(case=name), patch.object(mod,"api",side_effect=replies) as mocked_api:
                 if name in identity_cases:
                     with self.assertRaisesRegex(RuntimeError, "^independent reviewer identity$"):
                         mod.authorize(commit,"7","8",source,policy)
                     self.assertEqual(mocked_api.call_count,5)
-                elif name in ("exact", "Owner-authored PR, distinct reviewer"):
+                elif name == "same comment ID":
+                    with self.assertRaisesRegex(RuntimeError, "^invalid binding$"):
+                        mod.authorize(commit,"7","7",source,policy)
+                    self.assertEqual(mocked_api.call_count,0)
+                elif name.startswith("same Owner account,") and name.endswith("HOLD"):
+                    with self.assertRaisesRegex(RuntimeError, "^independent review missing$"):
+                        mod.authorize(commit,"7","8",source,policy)
+                elif name.startswith("same Owner account,") and not name.endswith("explicit attestation"):
+                    with self.assertRaisesRegex(RuntimeError, "^Owner authorization missing$"):
+                        mod.authorize(commit,"7","8",source,policy)
+                elif name in ("exact", "Owner-authored PR, distinct reviewer", "same Owner account, explicit attestation"):
                     self.assertEqual(mod.authorize(commit,"7","8",source,policy),
                                      dict(base=mod.BASE,head=head,merge=merge))
                 else:
