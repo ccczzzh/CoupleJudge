@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.13",
+  "version": "2.14",
   "updated": "2026-12-13",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,8 +34,8 @@
     "counts_by_type": {
       "FILE_SHA256": 177,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 165,
-      "SCRIPT_SHA256": 188,
+      "REPORT_SHA256": 166,
+      "SCRIPT_SHA256": 192,
       "MANIFEST_SHA256": 88,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 60,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 690,
-    "total_records": 825,
+    "file_sha256_count": 695,
+    "total_records": 830,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -122,7 +122,7 @@
       "2026-12-13 R4 actual creation/stop and R5 candidate: 11 new observation/evidence references, 800 original records unchanged; no operational pin promotion, no Windows correction/runtime acceptance.",
       "2026-12-13 R5 actual start/stop and partial read-only diagnosis, R6 candidate: 14 new observation/evidence references, all 811 prior records unchanged; no operational pin promotion, no Windows R6 runtime acceptance."
     ],
-    "distinct_64_hex_values_records_only": 666
+    "distinct_64_hex_values_records_only": 671
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -10899,6 +10899,86 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
       "date": "2026-12-13",
       "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME7_CANDIDATE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "a35f0dc1896ccbc73c7efb1b1ba688b497189d56dd76268221a864014b085940",
+      "object": "stage_resume_r7.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "REMOTE_SOURCE_SHA256_VERIFIED; extracted affected functions 20/20 synthetic; full R7 compile/regression and independent review NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/2869b20668357e17d1683d0fbebbed60db89b8e2/Development/Review/G02_R7_20261213/stage_resume_r7.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2869b20668357e17d1683d0fbebbed60db89b8e2"
+    },
+    "CJ_G02_RESUME7_FOCUSED_EXCERPTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "170618c89d3b398528b083e0f7149400d8f7a97ef7ce53bb6c387af83a792072",
+      "object": "bridge_excerpts.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "SANDBOX_EXTRACT_COMPILE_PASS; exact text extraction matched full R7; test fixture only",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/2869b20668357e17d1683d0fbebbed60db89b8e2/Development/Review/G02_R7_20261213/bridge_excerpts.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2869b20668357e17d1683d0fbebbed60db89b8e2"
+    },
+    "CJ_G02_RESUME7_FOCUSED_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "09085d80fc80f19e597486c852bd24a2ae5805437ca0f2aba8d34faf560a4efd",
+      "object": "stage_resume_r7_bridge_checks.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "SANDBOX_EXECUTED against exact extracted functions only; no live calls",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/2869b20668357e17d1683d0fbebbed60db89b8e2/Development/Review/G02_R7_20261213/stage_resume_r7_bridge_checks.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2869b20668357e17d1683d0fbebbed60db89b8e2"
+    },
+    "CJ_G02_RESUME7_FOCUSED_OUTPUT": {
+      "type": "REPORT_SHA256",
+      "value": "027d2d6ae102a38d3d73cb45ef08e2a0b0e536f153bf0d94fb0083ac4af740dd",
+      "object": "stage_resume_r7_bridge_checks_result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "SANDBOX_EXECUTED Python 3.13.5; 20/20 scoped synthetic incl 10 mocked execute flows; full candidate regression NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/2869b20668357e17d1683d0fbebbed60db89b8e2/Development/Review/G02_R7_20261213/stage_resume_r7_bridge_checks_result.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2869b20668357e17d1683d0fbebbed60db89b8e2"
+    },
+    "CJ_G02_RESUME7_FULL_REGRESSION_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "c53fa9a0ccd689c9be6cef5e0b1d1c0d2aeb9d01b34a328eef6e22725a242437",
+      "object": "stage_resume_r7_checks.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "REUSED R6 suite with R7 import target; actual R7 full regression NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/2869b20668357e17d1683d0fbebbed60db89b8e2/Development/Review/G02_R7_20261213/stage_resume_r7_checks.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2869b20668357e17d1683d0fbebbed60db89b8e2"
     }
   },
   "network_baseline": {
@@ -11889,6 +11969,12 @@
       "version": "2.13",
       "change": "CJ-LL-093 scoped actual retest, CJ-LL-094 IPAM accounting diagnosis, CJ-LL-095 diagnostic top failure and R6 pinned-running-main candidate; 825 records, 811 unchanged +14 references; no operational pin change.",
       "prior_registry_blob": "47fb9eea11c6a0ca80877868ae4c24e1a553296f"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.14",
+      "change": "CJ-LL-096 R6 independent HOLD and R7 exact default bridge pin correction; 825 prior records unchanged plus five candidate/scoped test references; 830 total. Full R7 compile/regression and independent review pending; no operational pin change.",
+      "prior_registry_blob": "8e4c9d9865d365879eb6eb769485f27975a81573"
     }
   ],
   "diagnostic_image_inventory": {
