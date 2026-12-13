@@ -1,0 +1,13 @@
+Python 3.13.15
+python -B test_install.py
+test_authorization (__main__.Offline.test_authorization) ... ok
+test_corruption (__main__.Offline.test_corruption) ... ok
+test_flow (__main__.Offline.test_flow) ... ok
+test_policy (__main__.Offline.test_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.074s
+
+OK
+exit=0
+Synthetic fixtures only. Docker, nft, network probes and SQL NOT_EXECUTED.
