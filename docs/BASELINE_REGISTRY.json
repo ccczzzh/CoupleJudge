@@ -35,7 +35,7 @@
       "FILE_SHA256": 174,
       "GATE_SHA256": 4,
       "REPORT_SHA256": 150,
-      "SCRIPT_SHA256": 181,
+      "SCRIPT_SHA256": 182,
       "MANIFEST_SHA256": 88,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 60,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 665,
-    "total_records": 798,
+    "file_sha256_count": 666,
+    "total_records": 799,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -116,9 +116,10 @@
       "2026-12-13 PR105 R2: eight historical candidate/source/evidence references, 772 prior records unchanged. Reused independent scoped source/transport review; developer full ZIP/log readback, no rerun or independent real MySQL acceptance. No operational pins or approval changes.",
       "2026-12-13 G02 host: one owner-reported bridge ID OBSERVED_UNAPPROVED, 780 prior records unchanged; no normalized config equivalence or approved pin transition; no new runtime target authority.",
       "2026-12-13 G02 handoffs: 12 owner-reported resource/evidence references, 781 prior records unchanged; no local raw-byte or runtime independent verification, no permanent bridge promotion or current approved target; historical scope aggregates retained.",
-      "2026-12-13 G02 resume failed before creation: 5 new observation/evidence references; all 793 prior records and network_baseline unchanged; proposed scoped policy not approved; no runtime acceptance."
+      "2026-12-13 G02 resume failed before creation: 5 new observation/evidence references; all 793 prior records and network_baseline unchanged; proposed scoped policy not approved; no runtime acceptance.",
+      "2026-12-13 unmerged 2.11 R3 increment: retain 798 candidate records including R2 HOLD artifact; add one unapproved source hash only; no independent R3 review or runtime acceptance."
     ],
-    "distinct_64_hex_values_records_only": 639
+    "distinct_64_hex_values_records_only": 640
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -10463,6 +10464,22 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673692057",
       "date": "2026-12-13",
       "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME3_CANDIDATE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "424fb8b810785e36c83158f25552685814791e7178c34265e8c0a6d80fd98500",
+      "object": "stage_resume_r3.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "ASSISTANT_SANDBOX_SOURCE_HASH; compile, 19 comparison and 23 targeted synthetic checks; independent review and Windows NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R2 resume source review HOLD; R3 prepared (not authorized)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/109#issuecomment-7673856563",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
     }
   },
   "network_baseline": {
@@ -11439,7 +11456,7 @@
     {
       "date": "2026-12-13",
       "version": "2.11",
-      "change": "G02 manual resume failure before creation; 798 records, 793 unchanged + 5 references; no operational pin promotion.",
+      "change": "G02 manual resume failure before creation and R2 source HOLD/R3 proposed; 799 records, 793 main records unchanged + 6 references; no operational pin promotion.",
       "prior_registry_blob": "fe514e9f2853face14e608a34c0daa0984861257"
     }
   ],
