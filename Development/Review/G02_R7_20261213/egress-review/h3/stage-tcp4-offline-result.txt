@@ -1,0 +1,29 @@
+test_drift_after (__main__.Integration.test_drift_after) ... ok
+test_drift_before (__main__.Integration.test_drift_before) ... ok
+test_invalid_or_stale (__main__.Integration.test_invalid_or_stale) ... ok
+test_live_guard_failure (__main__.Integration.test_live_guard_failure) ... ok
+test_pins (__main__.Integration.test_pins) ... ok
+test_scope_and_active (__main__.Integration.test_scope_and_active) ... ok
+test_success_and_no_replay (__main__.Integration.test_success_and_no_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.145s
+
+OK
+
+exit=0 | Windows Python 3.13.15 | from egress-review/h3
+& $python -I -B test_stage_tcp4.py 2>&1 | Tee-Object -FilePath stage-tcp4-offline-result.txt
+$python resolved from project .venv/Scripts/python.exe. Git 2.55.0.windows.4.
+P0-26 / PR111 #7681660452 | parent 9c470c1c8bc5bebd184148fa8d79b34d0e692f50
+main a2ba30c7179bbe9f4698c477e52cea1d8cbe1dc9 | reviews 7681214469, 7681378360
+Reusable 0fc3aaccfcbb502398257014559a8f62551f0d30 ADGF v1.0 / RDC-STD-003:
+no matching G02 continuation caller in INDEX. Reuse pinned binding, fixture host,
+preflight, previous binding and tcp-attribution evidence. CJ-LL-101/104/105:
+historical receipt unchanged, exact transition, original TCP checks, separate output.
+Synthetic API, receipt, installer, live checks, clock and collection only.
+No actual Owner authorization, installation, network window, Docker, SQL or FIFO.
+Independent review pending. G02 BLOCKED / FIFO NOT_RELEASED / V1 NO-GO.
+SHA256
+f8fdf796399ee2f8d5cb8cc868957a17f801d126266fbcd473266e8348fb019c  stage_tcp4.py
+1266f6d600093e51ced51ac8690f952bb4c9ff5e72ac3631985db94ba0ef2cfe  tcp4_continuation.py
+e4e68ac70a71b5e3d51be9be43e7f5101657882edba03ba15e0dccb89ce16c79  test_stage_tcp4.py
