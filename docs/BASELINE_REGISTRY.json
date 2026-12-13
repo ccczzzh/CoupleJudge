@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.19",
+  "version": "2.21",
   "updated": "2026-12-13",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -32,18 +32,18 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 183,
+      "FILE_SHA256": 185,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 176,
-      "SCRIPT_SHA256": 204,
+      "REPORT_SHA256": 184,
+      "SCRIPT_SHA256": 207,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
-      "ARCHIVE_SHA256": 60,
+      "ARCHIVE_SHA256": 61,
       "CONTAINER_ID": 6,
       "NETWORK_ID": 22,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 54,
-      "GIT_TREE": 3,
+      "GIT_COMMIT": 58,
+      "GIT_TREE": 4,
       "GIT_BLOB": 35,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 728,
-    "total_records": 872,
+    "file_sha256_count": 742,
+    "total_records": 891,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -120,9 +120,10 @@
       "2026-12-13 unmerged 2.11 R3 increment: retain 798 candidate records including R2 HOLD artifact; add one unapproved source hash only; no independent R3 review or runtime acceptance.",
       "2026-12-13 unmerged 2.11 R4 increment: retain 799 candidate records including R3 HOLD; add one unapproved source hash; Owner R3 attestation not R4 operation approval; no independent R4 review or runtime acceptance.",
       "2026-12-13 R4 actual creation/stop and R5 candidate: 11 new observation/evidence references, 800 original records unchanged; no operational pin promotion, no Windows correction/runtime acceptance.",
-      "2026-12-13 R5 actual start/stop and partial read-only diagnosis, R6 candidate: 14 new observation/evidence references, all 811 prior records unchanged; no operational pin promotion, no Windows R6 runtime acceptance."
+      "2026-12-13 R5 actual start/stop and partial read-only diagnosis, R6 candidate: 14 new observation/evidence references, all 811 prior records unchanged; no operational pin promotion, no Windows R6 runtime acceptance.",
+      "2026-12-13 H3 observed synchronization: 7 new references; 7 remote LF report hashes differ from Windows pins, all match on explicit CRLF projection; 40 associated hashes match patch reconstruction. All original 872 records and prior 884 candidate objects preserved. Archive and ELF byte checks not approval of unreviewed run-tree inclusion; operational baseline unchanged."
     ],
-    "distinct_64_hex_values_records_only": 704
+    "distinct_64_hex_values_records_only": 717
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -11651,6 +11652,307 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/5b8542950217a458ce13fba6555e37773101c25d/Development/Review/G02_R7_20261213/egress-review/revision2/acceptance.md",
       "date": "2026-12-13",
       "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
+    },
+    "CJ_G02_H3_FIELD_FIXTURE_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "fa46416334baab1f55e987adb91bc33baef89d23",
+      "object": "Original field fixture",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Fixed original candidate; reported field use only.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/fa46416334baab1f55e987adb91bc33baef89d23",
+      "date": "2026-12-13",
+      "checkpoint_commit": "fa46416334baab1f55e987adb91bc33baef89d23"
+    },
+    "CJ_G02_H3_FIELD_ELF": {
+      "type": "FILE_SHA256",
+      "value": "defdb7daed29bcea6c8eab779b9ae57cf0b3c7707e0679c9baeb81e7d789f410",
+      "object": "revision2/h3-fixture.elf",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Operator/developer-reported local artifact hash, raw bytes not independently available; historical evidence only; not an operational pin.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7678556657",
+      "date": "2026-12-13",
+      "checkpoint_commit": "fa46416334baab1f55e987adb91bc33baef89d23"
+    },
+    "CJ_G02_H3_FIELD_GUARD_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "59c14b0d489b74c882a54a47299ff69d5d7c10291ba2f396623046481ae8e237",
+      "object": "h3-field-fa464163/guard.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Operator/developer-reported local artifact hash, raw bytes not independently available; historical evidence only; not an operational pin.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7678556657",
+      "date": "2026-12-13"
+    },
+    "CJ_G02_H3_FIELD_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "6fd59ec89f76edef446c979454449cb6e6450f911a134f5889359b760cc455b1",
+      "object": "h3-field-fa464163/field.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Operator/developer-reported local artifact hash, raw bytes not independently available; historical evidence only; not an operational pin.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7678556657",
+      "date": "2026-12-13"
+    },
+    "CJ_G02_H3_FIELD_TCP4_RECORD": {
+      "type": "REPORT_SHA256",
+      "value": "77d09d62a68349295cd34b6ad76bf0d065f195ecc4564c88a4c139e20584a139",
+      "object": "tcp4 record.json (private local)",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Operator/developer-reported local artifact hash, raw bytes not independently available; historical evidence only; not an operational pin.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7678556657",
+      "date": "2026-12-13"
+    },
+    "CJ_G02_H3_TCP_ATTRIBUTION_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "390e2a05de1ca267cdc8ad0131faee37c9620641",
+      "object": "TCP attribution candidate",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote exact six-file candidate and nine manifest entries verified; no field execution.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/390e2a05de1ca267cdc8ad0131faee37c9620641",
+      "date": "2026-12-13",
+      "checkpoint_commit": "390e2a05de1ca267cdc8ad0131faee37c9620641"
+    },
+    "CJ_G02_H3_TCP_ATTRIBUTION_C": {
+      "type": "SCRIPT_SHA256",
+      "value": "b975bd7d22e49b0717bd43645e424834b5422b834828f50cfd6f20f0f778a0ff",
+      "object": "fixture.c",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote manifest entry independently rehashed in source review, not runtime acceptance or execution permission.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/390e2a05de1ca267cdc8ad0131faee37c9620641/Development/Review/G02_R7_20261213/egress-review/h3/fixture/fixture.c",
+      "date": "2026-12-13",
+      "checkpoint_commit": "390e2a05de1ca267cdc8ad0131faee37c9620641"
+    },
+    "CJ_G02_H3_TCP_ATTRIBUTION_HOST": {
+      "type": "SCRIPT_SHA256",
+      "value": "767c59d80a7655bc93e6a66e2be500a4700c0a49d9b5888636736941cca8b2af",
+      "object": "host.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote manifest entry independently rehashed in source review, not runtime acceptance or execution permission.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/390e2a05de1ca267cdc8ad0131faee37c9620641/Development/Review/G02_R7_20261213/egress-review/h3/fixture/host.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "390e2a05de1ca267cdc8ad0131faee37c9620641"
+    },
+    "CJ_G02_H3_TCP_ATTRIBUTION_TEST": {
+      "type": "SCRIPT_SHA256",
+      "value": "907663b451e50886a39f2bf8786bb42c3f51112ea144f9d9d1fb998d9b62364f",
+      "object": "test_offline.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote manifest entry independently rehashed in source review, not runtime acceptance or execution permission.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/390e2a05de1ca267cdc8ad0131faee37c9620641/Development/Review/G02_R7_20261213/egress-review/h3/fixture/test_offline.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "390e2a05de1ca267cdc8ad0131faee37c9620641"
+    },
+    "CJ_G02_H3_TCP_ATTRIBUTION_ANALYSIS": {
+      "type": "REPORT_SHA256",
+      "value": "e42cecc08bfe6e16dc6992c104f438a4ac6c2088ff5df3ccebb26ec63c89c2d9",
+      "object": "tcp-attribution/analysis.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote manifest entry independently rehashed in source review, not runtime acceptance or execution permission.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/390e2a05de1ca267cdc8ad0131faee37c9620641/Development/Review/G02_R7_20261213/egress-review/h3/fixture/tcp-attribution/analysis.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "390e2a05de1ca267cdc8ad0131faee37c9620641"
+    },
+    "CJ_G02_H3_TCP_ATTRIBUTION_RESULT": {
+      "type": "REPORT_SHA256",
+      "value": "0d77c8a680b3805ee66a6ed217cb5f970a31953f430725363855b2caed4256d6",
+      "object": "tcp-attribution/results.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote manifest entry independently rehashed in source review, not runtime acceptance or execution permission.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/390e2a05de1ca267cdc8ad0131faee37c9620641/Development/Review/G02_R7_20261213/egress-review/h3/fixture/tcp-attribution/results.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "390e2a05de1ca267cdc8ad0131faee37c9620641"
+    },
+    "CJ_G02_H3_TCP_ATTRIBUTION_ELF": {
+      "type": "FILE_SHA256",
+      "value": "a22a0af6e27b003f68696a299bbef20994c381611a1ea2178550a05d18c8a10b",
+      "object": "tcp-attribution/h3-fixture.elf",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Operator/developer-reported local artifact hash, raw bytes not independently available; historical evidence only; not an operational pin.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7678645916",
+      "date": "2026-12-13",
+      "checkpoint_commit": "390e2a05de1ca267cdc8ad0131faee37c9620641"
+    },
+    "CJ_G02_H3_SYNC_ORIGIN_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "9bb191ae3a020c8b6eec31909735d6d370ef6bae",
+      "object": "Observed local-origin synchronization commit",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote metadata and added paths verified; not evidence of authorization or individual actor.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 H3 local synchronization drift and data-protection reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/9bb191ae3a020c8b6eec31909735d6d370ef6bae",
+      "date": "2026-12-13",
+      "checkpoint_commit": "9bb191ae3a020c8b6eec31909735d6d370ef6bae"
+    },
+    "CJ_G02_H3_SYNC_OBSERVED_MAIN": {
+      "type": "GIT_COMMIT",
+      "value": "101f2470ec1a7eb450fa9c43e7eeaed96184ef4e",
+      "object": "Observed main after local sync",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact commit and ordered parents verified; storage disposition and operational pin not approved.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 H3 local synchronization drift and data-protection reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/101f2470ec1a7eb450fa9c43e7eeaed96184ef4e",
+      "date": "2026-12-13",
+      "checkpoint_commit": "101f2470ec1a7eb450fa9c43e7eeaed96184ef4e"
+    },
+    "CJ_G02_H3_SYNC_RUN_TREE": {
+      "type": "GIT_TREE",
+      "value": "dcade7a7e37083156dd24ea0d387aa456da25672",
+      "object": "Observed complete run subtree",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "207 entries, 146 unique blobs, nontruncated tree; not approved recovery checkpoint.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 H3 local synchronization drift and data-protection reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/tree/101f2470ec1a7eb450fa9c43e7eeaed96184ef4e/Testing/Runs/G02_20261213_NETNS",
+      "date": "2026-12-13",
+      "checkpoint_commit": "101f2470ec1a7eb450fa9c43e7eeaed96184ef4e"
+    },
+    "CJ_G02_H3_SYNC_OFFLINE_TAR": {
+      "type": "ARCHIVE_SHA256",
+      "value": "d3fc83435594d911b71a9aa9d4aca5a709cf89c22c98ccd48b7f35735775fccf",
+      "object": "offline.tar (observed remote artifact)",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact remote bytes hashed; 13 archive member hashes matched tools.json; not trusted-tool approval or authority to retain archive.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 H3 local synchronization drift and data-protection reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/101f2470ec1a7eb450fa9c43e7eeaed96184ef4e/Testing/Runs/G02_20261213_NETNS/offline.tar",
+      "date": "2026-12-13",
+      "checkpoint_commit": "101f2470ec1a7eb450fa9c43e7eeaed96184ef4e"
+    },
+    "CJ_G02_H3_SYNC_REMOTE_LF_FIELD": {
+      "type": "REPORT_SHA256",
+      "value": "e2a5a63e542891439f10327a7a7605cdf051cff9b88bf76149e9440b3237d35c",
+      "object": "h3-field-fa464163/field.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote LF hash; explicit CRLF projection matches Windows-reported pin; no local byte claim.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 H3 local synchronization drift and data-protection reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/101f2470ec1a7eb450fa9c43e7eeaed96184ef4e/Testing/Runs/G02_20261213_NETNS/h3-field-fa464163/field.json",
+      "date": "2026-12-13",
+      "checkpoint_commit": "101f2470ec1a7eb450fa9c43e7eeaed96184ef4e"
+    },
+    "CJ_G02_H3_SYNC_REMOTE_LF_GUARD": {
+      "type": "REPORT_SHA256",
+      "value": "06a3abb5d8fd904701dc8902351951e6aaacfb8c34c15f28f42de6b7f3c5614a",
+      "object": "h3-field-fa464163/guard.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote LF hash; explicit CRLF projection matches Windows-reported pin; no local byte claim.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 H3 local synchronization drift and data-protection reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/101f2470ec1a7eb450fa9c43e7eeaed96184ef4e/Testing/Runs/G02_20261213_NETNS/h3-field-fa464163/guard.json",
+      "date": "2026-12-13",
+      "checkpoint_commit": "101f2470ec1a7eb450fa9c43e7eeaed96184ef4e"
+    },
+    "CJ_G02_H3_SYNC_REMOTE_LF_TCP4": {
+      "type": "REPORT_SHA256",
+      "value": "0da1c40dae0fffde3e606e9d7eb27ca4fa0ef532c5d5bc85249f1b9017722495",
+      "object": "tcp4 record.json (observed remote LF)",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote LF hash; CRLF projection matches original pin; INCONCLUSIVE.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 H3 local synchronization drift and data-protection reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/tree/101f2470ec1a7eb450fa9c43e7eeaed96184ef4e/Testing/Runs/G02_20261213_NETNS/h3-fixture-window",
+      "date": "2026-12-13",
+      "checkpoint_commit": "101f2470ec1a7eb450fa9c43e7eeaed96184ef4e"
     }
   },
   "network_baseline": {
@@ -12683,6 +12985,18 @@
       "version": "2.19",
       "change": "CJ-LL-103 follow-up: Owner-approved shared-account procedural independent-session attestation model, six immutable candidate references, all 866 prior candidate records retained (853 original main records), 41 mock authorization cases PASS, no operational pin change; independent review and new exact Owner attestation pending.",
       "prior_registry_blob": "6eee0ba8c74778d72cb49781b6ec2b526c75d96f"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.20",
+      "change": "CJ-LL-104 H3 field attribution and fix reconciliation: 12 historical references, all 872 prior records retained, no operational pin change; new ELF field retry NOT_EXECUTED.",
+      "prior_registry_blob": "41d64787ddc9530bbebad48ff4914f468c714e94"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.21",
+      "change": "CJ-LL-105 observed main drift and limited read-only run-tree screening; 7 added references, all 884 prior candidate records unchanged, no operational pin or storage approval.",
+      "prior_registry_blob": "926cb52d8ae178579b800cfe12810b0780eaa828"
     }
   ],
   "diagnostic_image_inventory": {
