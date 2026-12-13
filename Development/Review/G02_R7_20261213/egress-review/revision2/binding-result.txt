@@ -1,0 +1,10 @@
+Python 3.13.15 | python -B test_install.py Offline.test_authorization
+Authorization cases passed: 23
+test_authorization (__main__.Offline.test_authorization) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK
+exit=0
+Unchanged nft bytes and existing functions except authorize verified against aaaccc70. Only reviewed_baseline added. Synthetic GitHub fixtures only. No runtime operations.

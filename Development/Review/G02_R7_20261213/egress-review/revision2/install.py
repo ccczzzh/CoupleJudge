@@ -11,7 +11,9 @@ import types
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-MAIN = "37f4475c085894aafec4b4d69200ac38b391d775"
+BASE = "37f4475c085894aafec4b4d69200ac38b391d775"
+DOCS = {"TODOLIST.md", "docs/BASELINE_REGISTRY.json", "docs/LESSONS_LEARNED.md",
+        "docs/BTWN_V1_0_Daily_Handover_2026-12-09_EOD.md"}
 REPO = "repos/ccczzzh/CoupleJudge"
 PATH = "Development/Review/G02_R7_20261213/egress-review/revision2"
 RULE_HASH = "e9fbb13b948c7c79a18f1eb7d8b0404ed89c46015fe47455c9336edbce44cf33"
@@ -36,25 +38,54 @@ def api(endpoint):
     return json.loads(raw)
 
 
+def reviewed_baseline(review_id):
+    pr = api("pulls/112")
+    head, merge = pr["head"]["sha"], pr["merge_commit_sha"]
+    require(pr["number"] == 112 and pr["merged"] is True and pr["state"] == "closed"
+            and pr["base"]["ref"] == "main" and pr["base"]["repo"]["full_name"] == REPO[6:]
+            and pr["head"]["repo"]["full_name"] == REPO[6:]
+            and all(re.fullmatch("[0-9a-f]{40}", s) for s in (head, merge)), "PR112 identity")
+    current = api("commits/main")
+    require(current["sha"] == merge and [p["sha"] for p in current["parents"]] == [BASE, head],
+            "main or merge parents drift")
+    candidate = api("commits/"+head)
+    require(candidate["sha"] == head and candidate["commit"]["tree"]["sha"] == current["commit"]["tree"]["sha"],
+            "merge tree differs from reviewed candidate")
+    diff = api(f"compare/{BASE}...{head}")
+    files = diff["files"]
+    require(diff["merge_base_commit"]["sha"] == BASE and diff["status"] == "ahead"
+            and len(files) == len(DOCS) and {f["filename"] for f in files} == DOCS
+            and all(f["status"] == "modified" for f in files), "unexpected documentation delta")
+    # Keep the original immutable comment contract. The signed-off first line
+    # binds the exact reviewed head, before its merge SHA can be known.
+    review = api("issues/comments/"+review_id)
+    require(str(review["id"]) == review_id
+            and review["issue_url"] == "https://api.github.com/"+REPO+"/issues/112"
+            and review["created_at"] == review["updated_at"]
+            and review["created_at"] <= pr["merged_at"], "PR112 review binding")
+    return head, merge, review, pr["merged_at"]
+
+
 def authorize(commit, review_id, owner_id, source, rules):
     require(re.fullmatch("[0-9a-f]{40}",commit) and review_id.isdecimal()
             and owner_id.isdecimal() and review_id != owner_id, "invalid binding")
-    require(api("commits/main")["sha"] == MAIN, "main drift")
+    head, merge, review, merged_at = reviewed_baseline(review_id)
     for name, data in [("install.py",source), ("g02-egress.nft",rules)]:
         blob = api(f"contents/{PATH}/{name}?ref={commit}")
         require(blob["encoding"]=="base64" and base64.b64decode(blob["content"])==data,"delivery drift")
-    review, owner = [api("issues/comments/"+i) for i in (review_id,owner_id)]
-    for obj, ident in [(review,review_id),(owner,owner_id)]:
-        require(obj["issue_url"]=="https://api.github.com/"+REPO+"/issues/111"
-                and str(obj["id"])==ident and obj["created_at"]==obj["updated_at"],"comment binding")
-    binding = f"G02_EGRESS {commit} {sha(source)} {RULE_HASH}"
+    owner = api("issues/comments/"+owner_id)
+    require(owner["issue_url"]=="https://api.github.com/"+REPO+"/issues/111"
+            and str(owner["id"])==owner_id and owner["created_at"]==owner["updated_at"],"comment binding")
+    binding = f"G02_EGRESS {commit} {sha(source)} {RULE_HASH} PR112 {BASE} {head}"
     require(review["body"].splitlines()[0]=="PASS_SCOPED "+binding and review["user"]["id"]>0,
             "independent review missing")
-    expected = (f"AUTHORIZE_INSTALL_ONLY {binding} {review_id} {review['user']['id']} "
+    expected = (f"AUTHORIZE_INSTALL_ONLY {binding} {merge} {review_id} {review['user']['id']} "
                 f"{sha(review['body'].encode())} INDEPENDENT_SESSION_CONFIRMED NO_FIFO")
     require(owner["author_association"]=="OWNER" and owner["user"]["id"]==28344912
-            and owner["user"]["login"]=="ccczzzh" and owner["created_at"]>review["created_at"]
+            and owner["user"]["login"]=="ccczzzh" and owner["created_at"]>merged_at
             and owner["body"].strip()==expected,"Owner authorization missing")
+    require(api("commits/main")["sha"] == merge, "main drift during authorization")
+    return {"base":BASE,"head":head,"merge":merge}
 
 
 def match(left, right, op="=="):
@@ -171,11 +202,11 @@ if __name__=="__main__":
     require(Path(__file__).resolve()==HERE/"install.py","installer path")
     source = Path(__file__).read_bytes()
     policy = HERE.joinpath("g02-egress.nft").read_bytes()
-    authorize(*sys.argv[1:],source,policy)
+    baseline = authorize(*sys.argv[1:],source,policy)
     target = ROOT/"g02-egress-install"
     require(not target.exists(),"existing attempt")
     try:
-        install(target,policy,{"review":sys.argv[1:],"source":sha(source),"rules":sha(policy)})
+        install(target,policy,{"review":sys.argv[1:],"source":sha(source),"rules":sha(policy),"baseline":baseline})
     except Exception as error:
         if target.is_dir() and not isinstance(error,FileExistsError):
             save(target/"failure.json",json.dumps({"error":type(error).__name__,

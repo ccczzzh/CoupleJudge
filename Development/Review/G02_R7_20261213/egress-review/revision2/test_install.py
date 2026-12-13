@@ -93,26 +93,65 @@ class Offline(unittest.TestCase):
                     self.assertEqual(calls.count("transaction"),int(fault in ("ok","transaction","readback","post")))
 
     def test_authorization(self):
-        commit="1"*40
-        binding=f"G02_EGRESS {commit} {mod.sha(source)} {mod.RULE_HASH}"
-        review="PASS_SCOPED "+binding
-        owner=f"AUTHORIZE_INSTALL_ONLY {binding} 7 99 {mod.sha(review.encode())} INDEPENDENT_SESSION_CONFIRMED NO_FIFO"
-        def comment(i,body,user):
-            return dict(id=i,body=body,user=user,created_at=str(i),updated_at=str(i),
-                        issue_url="https://api.github.com/repos/ccczzzh/CoupleJudge/issues/111",author_association="OWNER")
+        commit, head, merge = "1"*40, "2"*40, "3"*40
+        binding = f"G02_EGRESS {commit} {mod.sha(source)} {mod.RULE_HASH} PR112 {mod.BASE} {head}"
+        review = "PASS_SCOPED "+binding
+        owner = (f"AUTHORIZE_INSTALL_ONLY {binding} {merge} 7 99 {mod.sha(review.encode())} "
+                 "INDEPENDENT_SESSION_CONFIRMED NO_FIFO")
+        def comment(i, body, user, number):
+            return dict(id=i, body=body, user=user, created_at=str(i), updated_at=str(i),
+                        issue_url=f"https://api.github.com/repos/ccczzzh/CoupleJudge/issues/{number}",
+                        author_association="OWNER")
+
         def blob(data):
-            return dict(encoding="base64",content=base64.b64encode(data))
-        for i in range(6):
-            replies=[dict(sha=mod.MAIN),blob(source),blob(policy),comment(7,review,dict(id=99)),
-                     comment(8,owner,dict(login="ccczzzh",id=28344912))]
-            if i:
-                replies[i-1].update(sha="bad",content=b"",body="HOLD")
-            with patch.object(mod,"api",side_effect=replies):
-                if i:
+            return dict(encoding="base64", content=base64.b64encode(data))
+
+        repo = dict(full_name="ccczzzh/CoupleJudge")
+        files = [dict(filename=p, status="modified") for p in sorted(mod.DOCS)]
+        parents = [dict(sha=mod.BASE), dict(sha=head)]
+        tree = dict(tree=dict(sha="4"*40))
+        cases = {
+            "exact": (0, {}),
+            "unmerged": (0, dict(merged=False)),
+            "wrong branch": (0, dict(base=dict(ref="other",repo=repo))),
+            "old main": (1, dict(sha=mod.BASE)),
+            "wrong parents": (1, dict(parents=parents[::-1])),
+            "extra parent": (1, dict(parents=parents+[dict(sha=commit)])),
+            "unreviewed tree": (2, dict(commit=dict(tree=dict(sha="9"*40)))),
+            "unrelated base": (3, dict(merge_base_commit=dict(sha=merge))),
+            "code change": (3, dict(files=files+[dict(filename="backend/app.py",status="modified")])),
+            "rename": (3, dict(files=files[:-1]+[dict(files[-1],status="renamed")])),
+            "wrong thread": (4, dict(issue_url="https://api.github.com/repos/ccczzzh/CoupleJudge/issues/111")),
+            "edited review": (4, dict(updated_at="8")),
+            "late review": (4, dict(created_at="9", updated_at="9")),
+            "stale review": (4, dict(body=review.replace(head,commit))),
+            "HOLD": (4, dict(body="HOLD")),
+            "installer bytes": (5, blob(b"wrong")),
+            "rule bytes": (6, blob(b"wrong")),
+            "wrong merge": (7, dict(body=owner.replace(merge,head))),
+            "wrong owner": (7, dict(user=dict(login="other",id=1))),
+            "edited owner": (7, dict(updated_at="9")),
+            "early owner": (7, dict(created_at="7", updated_at="7")),
+            "review digest": (7, dict(body=owner.replace(mod.sha(review.encode()),"0"*64))),
+            "late main drift": (8, dict(sha=head)),
+        }
+        for name, (index, change) in cases.items():
+            replies = [
+                dict(number=112, state="closed", merged=True, merged_at="7.5", merge_commit_sha=merge,
+                     base=dict(ref="main",repo=repo), head=dict(sha=head,repo=repo)),
+                dict(sha=merge,parents=parents,commit=tree), dict(sha=head,commit=tree),
+                dict(merge_base_commit=dict(sha=mod.BASE),status="ahead",files=files),
+                comment(7,review,dict(id=99),112), blob(source), blob(policy),
+                comment(8,owner,dict(login="ccczzzh",id=28344912),111), dict(sha=merge)]
+            replies[index].update(change)
+            with self.subTest(case=name), patch.object(mod,"api",side_effect=replies):
+                if name=="exact":
+                    self.assertEqual(mod.authorize(commit,"7","8",source,policy),
+                                     dict(base=mod.BASE,head=head,merge=merge))
+                else:
                     with self.assertRaises(RuntimeError):
                         mod.authorize(commit,"7","8",source,policy)
-                else:
-                    mod.authorize(commit,"7","8",source,policy)
+        print(f"Authorization cases passed: {len(cases)}")
 
 
 if __name__=="__main__":
