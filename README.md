@@ -215,3 +215,5 @@ For work across AI accounts, devices and separate conversations/workspaces, foll
 
 
 **Current development entry:** [Project Control Center](./PROJECT_CONTROL_CENTER.md), [main TODO](./TODOLIST.md) and the [handover directory](./docs/) (select the newest committed dated file, then check later TODO evidence). The [2026-12-05 EOD handover](./docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) is historical evidence only. No release or shutdown authorization is implied.
+
+**任务清单分工（2026-12-12）：** [主 TODO](./TODOLIST.md) 仅维护 P0；[延迟开发内容](./DEFERRED_DEVELOPMENT.md) 统一维护非 P0 事项，未经适用授权不得恢复实施。

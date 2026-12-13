@@ -215,3 +215,5 @@ If documents disagree about current implementation status, use the latest verifi
 ---
 
 **Policy summary:** Build the smallest complete, private, reliable joint-decision product. Store necessary business data and minimal operational/security records. Do not build behavioural surveillance or disproportionate infrastructure by default.
+
+**Task-record routing (2026-12-12):** Optional capabilities and exclusions above are scope policy, not an execution backlog. [Deferred Development](../../DEFERRED_DEVELOPMENT.md) is the sole maintained non-P0 task list. Scope and approval requirements remain unchanged.

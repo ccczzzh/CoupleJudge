@@ -451,3 +451,5 @@ This section records the implementation status of **every classified subtask**, 
 For the Chinese consolidated list of outstanding/relevant V1.0 work grouped into P0 (required), P1 (Owner approval required) and P2 (do not develop), see the [BTWN V1.0 Priority Classification Register](BTWN_V1_0_PRIORITY_CLASSIFICATION_REGISTER.md).
 
 The register is a classification and navigation aid. It does not replace the priority definitions or task acceptance criteria in this document, does not create implementation authority, and does not replace the [Main TODO](../../TODOLIST.md) as the single source of truth for current implementation status. Where status differs, use the latest Main TODO and exact current code/test evidence.
+
+**Task-record routing (2026-12-12):** The task breakdown and its historical status snapshot remain technical references, not a second live task list. Current P0 status is maintained in [Main TODO](../../TODOLIST.md); non-P0 items and their disposition are maintained in [Deferred Development](../../DEFERRED_DEVELOPMENT.md). Existing acceptance criteria and approval gates are unchanged.

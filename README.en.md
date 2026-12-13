@@ -180,3 +180,5 @@ This is an overview of historically implemented endpoints, **not** a declaration
 - **Safety:** No unapproved modifications to Review, business candidates, production data or historical containers; no unlocking migration `0009`, enabling unapproved G01 draft routes, committing credentials, tokens, private content, SQL or sensitive logs, or deploying/releasing.
 
 **As of 28 November 2026: `D6_1_A_R2_PREPARED_NOT_VERIFIED | DAILY_CLOSEOUT_INCOMPLETE | R1_2_FORMAL_GATE_BLOCKED | G02_S2_P0_OPEN | F5C2_READ_TIMING_RISK_OPEN | V1_NO_GO`.**
+
+**Task record routing (2026-12-12):** [Main TODO](./TODOLIST.md) tracks P0 only. [Deferred Development](./DEFERRED_DEVELOPMENT.md) is the sole maintained list for non-P0 items; no automatic implementation authority.

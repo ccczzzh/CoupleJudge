@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.06",
-  "updated": "2026-12-12",
+  "version": "2.19",
+  "updated": "2026-12-13",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -32,27 +32,27 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 173,
-      "GATE_SHA256": 3,
-      "REPORT_SHA256": 141,
-      "SCRIPT_SHA256": 177,
-      "MANIFEST_SHA256": 88,
+      "FILE_SHA256": 183,
+      "GATE_SHA256": 4,
+      "REPORT_SHA256": 176,
+      "SCRIPT_SHA256": 204,
+      "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
-      "ARCHIVE_SHA256": 56,
-      "CONTAINER_ID": 3,
-      "NETWORK_ID": 14,
+      "ARCHIVE_SHA256": 60,
+      "CONTAINER_ID": 6,
+      "NETWORK_ID": 22,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 30,
+      "GIT_COMMIT": 54,
       "GIT_TREE": 3,
-      "GIT_BLOB": 33,
+      "GIT_BLOB": 35,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 646,
-    "total_records": 753,
+    "file_sha256_count": 728,
+    "total_records": 872,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -111,9 +111,18 @@
       "PR75 Registry increment records are delivery references pending independent review. Preserve the approved governance commit 807d6df69375632bccd2276227f101aa5903aeff, Registry 1.97/727 and LL 3.92 for native validation. The archive manifest identifies individual artifacts.",
       "2026-12-08 fixed-HEAD review supersedes pending-review qualification on the three Registry increment delivery references only. EVIDENCE_LIMIT CLOSED. The technical governance snapshot and operational pins remain unchanged.",
       "2026-12-11 CJ-LL-077 gate-only R4: two historical uploaded source/report hashes independently rehashed; all 745 previous records retained; no runtime pin promotion or independent Windows execution.",
-      "2026-12-12 PR94: 6 immutable historical candidate/merge/source/test evidence references; independent source and original-output hash checks match; actual 14/14 WSL execution developer-reported, not independent execution. No operational pin, trusted-host or Native acceptance promotion."
+      "2026-12-12 PR94: 6 immutable historical candidate/merge/source/test evidence references; independent source and original-output hash checks match; actual 14/14 WSL execution developer-reported, not independent execution. No operational pin, trusted-host or Native acceptance promotion.",
+      "2026-12-13 PR98 reconciliation: 19 historical references (7 fixed merged candidates, 7 merges, PR105 unmerged R1, PR105 evidence archive and 3 PR103 evidence hashes); all 753 prior record objects unchanged. Prior independent evidence checks reused, not new execution or new local measurement; original missing scan outputs not reconstructed. No operational pin promotion.",
+      "2026-12-13 PR105 R2: eight historical candidate/source/evidence references, 772 prior records unchanged. Reused independent scoped source/transport review; developer full ZIP/log readback, no rerun or independent real MySQL acceptance. No operational pins or approval changes.",
+      "2026-12-13 G02 host: one owner-reported bridge ID OBSERVED_UNAPPROVED, 780 prior records unchanged; no normalized config equivalence or approved pin transition; no new runtime target authority.",
+      "2026-12-13 G02 handoffs: 12 owner-reported resource/evidence references, 781 prior records unchanged; no local raw-byte or runtime independent verification, no permanent bridge promotion or current approved target; historical scope aggregates retained.",
+      "2026-12-13 G02 resume failed before creation: 5 new observation/evidence references; all 793 prior records and network_baseline unchanged; proposed scoped policy not approved; no runtime acceptance.",
+      "2026-12-13 unmerged 2.11 R3 increment: retain 798 candidate records including R2 HOLD artifact; add one unapproved source hash only; no independent R3 review or runtime acceptance.",
+      "2026-12-13 unmerged 2.11 R4 increment: retain 799 candidate records including R3 HOLD; add one unapproved source hash; Owner R3 attestation not R4 operation approval; no independent R4 review or runtime acceptance.",
+      "2026-12-13 R4 actual creation/stop and R5 candidate: 11 new observation/evidence references, 800 original records unchanged; no operational pin promotion, no Windows correction/runtime acceptance.",
+      "2026-12-13 R5 actual start/stop and partial read-only diagnosis, R6 candidate: 14 new observation/evidence references, all 811 prior records unchanged; no operational pin promotion, no Windows R6 runtime acceptance."
     ],
-    "distinct_64_hex_values_records_only": 612
+    "distinct_64_hex_values_records_only": 704
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -9738,6 +9747,1910 @@
       "verification": "REMOTE_BASE64_DECODED_AND_REHASHED; DEVELOPER_EXECUTION_NOT_INDEPENDENTLY_RERUN",
       "object": "PR94 recovered result.txt (1423 bytes; ASCII/LF)",
       "value": "c272d0c3b6b9642ee3b73592b192297bc2fc452722979724c71be0ed3110fd2f"
+    },
+    "CJ_PR97_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/97#issuecomment-7657404941",
+      "date": "2026-12-13",
+      "checkpoint_commit": "9908f9a88b4b7c50dab16049842fbf99c67eab17",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR97 reviewed source candidate",
+      "value": "9908f9a88b4b7c50dab16049842fbf99c67eab17"
+    },
+    "CJ_PR97_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/97#issuecomment-7657404941",
+      "date": "2026-12-13",
+      "checkpoint_commit": "9908f9a88b4b7c50dab16049842fbf99c67eab17",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR97 integration commit (historical, not moving main)",
+      "value": "9d697ba31f1d20989b1600fa132e5d00b3ee446f"
+    },
+    "CJ_PR99_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/99#issuecomment-7657747746",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2e5d9a3d2f19dcd3b14982d29ee357dd1b4086c3",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR99 reviewed source candidate",
+      "value": "2e5d9a3d2f19dcd3b14982d29ee357dd1b4086c3"
+    },
+    "CJ_PR99_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/99#issuecomment-7657747746",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2e5d9a3d2f19dcd3b14982d29ee357dd1b4086c3",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR99 integration commit (historical, not moving main)",
+      "value": "7aff53ceb718a5279e07dc423525654ef9899bad"
+    },
+    "CJ_PR100_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/100#issuecomment-7658267382",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5c60d223a36b0a79677f19408bd1200a8a9a3976",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR100 reviewed source candidate",
+      "value": "5c60d223a36b0a79677f19408bd1200a8a9a3976"
+    },
+    "CJ_PR100_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/100#issuecomment-7658267382",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5c60d223a36b0a79677f19408bd1200a8a9a3976",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR100 integration commit (historical, not moving main)",
+      "value": "0a8a8ae99ac24b29482a30715928c65fd0f87aef"
+    },
+    "CJ_PR101_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/101#issuecomment-7658757204",
+      "date": "2026-12-13",
+      "checkpoint_commit": "b749626e3a2a421cb18e544b3198689cb635340c",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR101 reviewed source candidate",
+      "value": "b749626e3a2a421cb18e544b3198689cb635340c"
+    },
+    "CJ_PR101_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/101#issuecomment-7658757204",
+      "date": "2026-12-13",
+      "checkpoint_commit": "b749626e3a2a421cb18e544b3198689cb635340c",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR101 integration commit (historical, not moving main)",
+      "value": "b791adf3939309bd6c478be3ad712d2bd040bffc"
+    },
+    "CJ_PR102_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/102#issuecomment-7659031864",
+      "date": "2026-12-13",
+      "checkpoint_commit": "36eb340168178262b4034aba2a9c581864e85816",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR102 reviewed source candidate",
+      "value": "36eb340168178262b4034aba2a9c581864e85816"
+    },
+    "CJ_PR102_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/102#issuecomment-7659031864",
+      "date": "2026-12-13",
+      "checkpoint_commit": "36eb340168178262b4034aba2a9c581864e85816",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR102 integration commit (historical, not moving main)",
+      "value": "1e230cc98abfc2c0fe69fbb5a5a903536d16404b"
+    },
+    "CJ_PR103_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7660840153",
+      "date": "2026-12-13",
+      "checkpoint_commit": "c0e2401f1d7a6e9ae704ff829df6c3ba94bdffc5",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR103 reviewed source candidate",
+      "value": "c0e2401f1d7a6e9ae704ff829df6c3ba94bdffc5"
+    },
+    "CJ_PR103_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7660840153",
+      "date": "2026-12-13",
+      "checkpoint_commit": "c0e2401f1d7a6e9ae704ff829df6c3ba94bdffc5",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR103 integration commit (historical, not moving main)",
+      "value": "d0640a8e09c5a42d2790aff9ebdc6eb134e4e0ee"
+    },
+    "CJ_PR104_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/104#issuecomment-7661143647",
+      "date": "2026-12-13",
+      "checkpoint_commit": "9f50658c809294b88eef209b2168cfa544a5bad0",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENT_VERIFIED; PRIOR_SCOPED_REVIEW",
+      "object": "PR104 reviewed source candidate",
+      "value": "9f50658c809294b88eef209b2168cfa544a5bad0"
+    },
+    "CJ_PR104_MERGE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/104#issuecomment-7661143647",
+      "date": "2026-12-13",
+      "checkpoint_commit": "9f50658c809294b88eef209b2168cfa544a5bad0",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_MERGE_PARENTS_VERIFIED",
+      "object": "PR104 integration commit (historical, not moving main)",
+      "value": "774fa0d291d2fba0e0d63ce6e24d128146470be6"
+    },
+    "CJ_PR105_R1_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7661505590",
+      "date": "2026-12-13",
+      "checkpoint_commit": "0f9efbe21d7f8276a28ede0fd3972f93cffe78ab",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_PR_HEAD_VERIFIED; PRIOR_SCOPED_REVIEW_WITH_FINDING",
+      "object": "PR105 R1 draft; merge blocked",
+      "value": "0f9efbe21d7f8276a28ede0fd3972f93cffe78ab"
+    },
+    "CJ_PR105_R1_EVIDENCE_ARCHIVE_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7661505590",
+      "date": "2026-12-13",
+      "checkpoint_commit": "0f9efbe21d7f8276a28ede0fd3972f93cffe78ab",
+      "type": "ARCHIVE_SHA256",
+      "verification": "PRIOR_INDEPENDENT_ARCHIVE_HASH_MATCH; NO_NEW_REHASH_OR_EXECUTION",
+      "object": "PR105 original isolated evidence ZIP 35239 bytes",
+      "value": "97eec9e5053103cc226e7e8a279d62e91c332e84cce205750bfa5930075278b2"
+    },
+    "CJ_PR103_R1_REPRODUCTION_LOG_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7660809184",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4ad8de2282d78e375aa1a09be7aaf9bf8f850393",
+      "type": "REPORT_SHA256",
+      "verification": "PRIOR_INDEPENDENT_ORIGINAL_EVIDENCE_VERIFIED; NO_NEW_EXECUTION",
+      "object": "PR103 R1 synthetic failure log",
+      "value": "3a6bebd6460e56c1f72a0c15b53cec5d7068b12c21d3ba8e99d3cc9bd84d09c0"
+    },
+    "CJ_PR103_R2_REGRESSION_LOG_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7660809184",
+      "date": "2026-12-13",
+      "checkpoint_commit": "c0e2401f1d7a6e9ae704ff829df6c3ba94bdffc5",
+      "type": "REPORT_SHA256",
+      "verification": "PRIOR_INDEPENDENT_ORIGINAL_EVIDENCE_VERIFIED; NO_NEW_EXECUTION",
+      "object": "PR103 R2 synthetic regression log",
+      "value": "d26bb9a7689685367ae10eea719f949c6f6818bd011e6b7fdab54fdf86d5aa8e"
+    },
+    "CJ_PR103_REGRESSION_SCRIPT_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0 continuation / PR97–PR105 reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/103#issuecomment-7660809184",
+      "date": "2026-12-13",
+      "checkpoint_commit": "c0e2401f1d7a6e9ae704ff829df6c3ba94bdffc5",
+      "type": "SCRIPT_SHA256",
+      "verification": "PRIOR_INDEPENDENT_ORIGINAL_EVIDENCE_VERIFIED; NO_NEW_EXECUTION",
+      "object": "PR103 scoped recommendation regression harness",
+      "value": "0f0bccbc1039d9684a604942cae998ca34c873e18c3120f27ce9c96d61497a0e"
+    },
+    "CJ_PR105_R2_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_HEAD_AND_PRIOR_SCOPED_REVIEW",
+      "object": "PR105 R2 fixed unmerged candidate",
+      "value": "37bdfe4634e8944b3a49af6b7ea14a83594a882a"
+    },
+    "CJ_PR105_R2_SERVICE_BLOB": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "GIT_BLOB",
+      "verification": "SOURCE_BLOB_AND_ARCHIVE_MEMBER_MATCH",
+      "object": "backend/app/services/g02_account_closure_candidate.py",
+      "value": "222860368a97b1336ec3b60e58af650f618cf87a"
+    },
+    "CJ_PR105_R2_TEST_BLOB": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "GIT_BLOB",
+      "verification": "PRIOR_REMOTE_AND_INDEPENDENT_REVIEW_MATCH",
+      "object": "backend/tests/test_account_closure.py",
+      "value": "2b45b88d9f1667fa3c7d138ca90bb7d91885a6a5"
+    },
+    "CJ_PR105_R2_FULL_ARCHIVE_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "ARCHIVE_SHA256",
+      "verification": "DEVELOPER_READBACK_CRC_8_8_MANIFEST_7_7",
+      "object": "PR105 R2 full 10799-byte ZIP",
+      "value": "2d2337bc4c5a78aea5236dbdd4917f22a70f4a9283e14548ad2d79c49050dfa8"
+    },
+    "CJ_PR105_R2_COMPACT_ARCHIVE_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "ARCHIVE_SHA256",
+      "verification": "PRIOR_INDEPENDENT_TRANSPORT_HASH_MATCH",
+      "object": "PR105 R2 compact 3355-byte evidence ZIP",
+      "value": "7932bf06760a3d7b7085830e389511ee55901803790c5cb1ad773ee7d207030d"
+    },
+    "CJ_PR105_R2_R1_REPRODUCTION_LOG_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "REPORT_SHA256",
+      "verification": "DEVELOPER_ARCHIVE_MEMBER_HASH_AND_LOG_READBACK",
+      "object": "PR105 R1 simulated scope-entry failure log",
+      "value": "e0fc1db20157018b6f8ca846df966fad01cffddc2b2e14b020cf5cc3967f8935"
+    },
+    "CJ_PR105_R2_REGRESSION_LOG_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "REPORT_SHA256",
+      "verification": "DEVELOPER_ARCHIVE_MEMBER_HASH_AND_LOG_READBACK",
+      "object": "PR105 R2 eight-method synthetic regression log",
+      "value": "69b6922b7343552ced8274fe674372f70c5cd273c1b024d2fe2c2b999c3d8ca4"
+    },
+    "CJ_PR105_R2_HARNESS_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "SCRIPT_SHA256",
+      "verification": "DEVELOPER_ARCHIVE_MEMBER_HASH_MATCH",
+      "object": "PR105 R2 original synthetic harness run_receipt.py",
+      "value": "66828233e0ce3eeacef8011fd6ff082ce8e5f8f735b0fd74f1c8bb46c9dca79b"
+    },
+    "NETWORK_G02_20261213_OBSERVED_BRIDGE": {
+      "type": "NETWORK_ID",
+      "value": "ede10f567b64c7dbb178b11b6cf27eccb925790ead5a0da6da06149ffa5fbe39",
+      "object": "bridge",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED_2026-12-13_11:55_UTC; 10 networks, 9 IDs match, zero active endpoints; exact config/Options/IPAM NOT_VERIFIED; no approved transition",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — Host engine restored, target missing (11:55 UTC operator observation)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7671766088",
+      "date": "2026-12-13",
+      "checkpoint_commit": "343a87df68433b80679932c711d1dab590fda45e"
+    },
+    "NETWORK_G02_20261213_OBSERVED_BRIDGE_1207": {
+      "type": "NETWORK_ID",
+      "value": "a384368e132da299803f97ccda4474d9e636c60ab60b3eb218aac730e136cb11",
+      "object": "bridge",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED; prior scoped reference only; historical full equivalence NOT_TESTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 local execution continuation (BLOCKED)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7672009461",
+      "date": "2026-12-13",
+      "checkpoint_commit": "12bb7651fd2541f5cdfe3152ee6365212cc4ecf9"
+    },
+    "NETWORK_G02_20261213_OBSERVED_BRIDGE_1324": {
+      "type": "NETWORK_ID",
+      "value": "24e8a9b5eab4658d9450d86e72d7f76330a36914489c8285a028b23e7ef36973",
+      "object": "bridge",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED; prior scoped reference only; superseded at after-create guard",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 local execution continuation (BLOCKED)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673298921",
+      "date": "2026-12-13",
+      "checkpoint_commit": "12bb7651fd2541f5cdfe3152ee6365212cc4ecf9"
+    },
+    "NETWORK_G02_20261213_OBSERVED_BRIDGE_1336": {
+      "type": "NETWORK_ID",
+      "value": "a5f8b47ad57b62a5003a0b70bf79ef63be608313899384257c2831621e0868bf",
+      "object": "bridge",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED; captured fields differ only Id/Created; scoped authority pending; no historical full equivalence",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 local execution continuation (BLOCKED)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673298921",
+      "date": "2026-12-13",
+      "checkpoint_commit": "12bb7651fd2541f5cdfe3152ee6365212cc4ecf9"
+    },
+    "NETWORK_G02_20261213_INTERNAL_HISTORICAL": {
+      "type": "NETWORK_ID",
+      "value": "33bc6adff3220ad08243192e48f242b79a1840340e91c0e2c40435c406a702ac",
+      "object": "btwn-g02-7a1310bd84ce4a-net",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; zero active endpoints after exit; retained; no restart authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 local execution continuation (BLOCKED)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673213055",
+      "date": "2026-12-13",
+      "checkpoint_commit": "12bb7651fd2541f5cdfe3152ee6365212cc4ecf9"
+    },
+    "NETWORK_G02_20261213_DEDICATED_OBSERVED": {
+      "type": "NETWORK_ID",
+      "value": "a16f1513e6afda797f263e55882e8a7d982936d93df90c9fdd24b00be67e2f8c",
+      "object": "btwn-g02-ccc34a7a34ea4d-net",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED; created authorized dedicated network; empty, Internal=false IPv6=false ICC=false; current recheck and execution gate required",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 local execution continuation (BLOCKED)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673298921",
+      "date": "2026-12-13",
+      "checkpoint_commit": "12bb7651fd2541f5cdfe3152ee6365212cc4ecf9"
+    },
+    "CONTAINER_G02_20261213_EXITED_HISTORICAL": {
+      "type": "CONTAINER_ID",
+      "value": "4606867dea9831ebf45ef040e5cf0d1ad9dd21da5448ad0c11baed7095fe4e8a",
+      "object": "btwn-b4-7a1310bd84ce4a",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; exited255, OOMKilled=false, RestartCount=0, tmpfs; prior DB state historical; no restart authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 local execution continuation (BLOCKED)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673213055",
+      "date": "2026-12-13",
+      "checkpoint_commit": "12bb7651fd2541f5cdfe3152ee6365212cc4ecf9"
+    },
+    "CJ_G02_20261213_AFTER_START": {
+      "type": "REPORT_SHA256",
+      "value": "0fdc6036d580bda4d4760ed90eb689c9d2d7672aa833648a806e11535cbafb5e",
+      "object": "after-start.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; historical evidence hash reported, original raw bytes not independently accessed; no execution authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 local execution continuation (BLOCKED)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7672009461",
+      "date": "2026-12-13",
+      "checkpoint_commit": "12bb7651fd2541f5cdfe3152ee6365212cc4ecf9"
+    },
+    "CJ_G02_20261213_INITIALIZATION": {
+      "type": "REPORT_SHA256",
+      "value": "a9a2419d5fa6f59d5a9b3964d43d2248734421380dacb2ce999744a501ec2e6b",
+      "object": "initialization.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; historical evidence hash reported, original raw bytes not independently accessed; no execution authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 local execution continuation (BLOCKED)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7672009461",
+      "date": "2026-12-13",
+      "checkpoint_commit": "12bb7651fd2541f5cdfe3152ee6365212cc4ecf9"
+    },
+    "CJ_G02_20261213_PORT_REPAIR_PRECHECK": {
+      "type": "REPORT_SHA256",
+      "value": "83b245f8128efda8c29296efb343280893c6218bd106b9fdc90b8b58723363f1",
+      "object": "port-repair-precheck.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; historical evidence hash reported, original raw bytes not independently accessed; no execution authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 local execution continuation (BLOCKED)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7672064684",
+      "date": "2026-12-13",
+      "checkpoint_commit": "12bb7651fd2541f5cdfe3152ee6365212cc4ecf9"
+    },
+    "CJ_G02_20261213_NETNS_GATE_RESULT": {
+      "type": "GATE_SHA256",
+      "value": "24593ed74dba14fb56640caa207f5c08eb70cd7d4ddefe19435560363fb55c11",
+      "object": "gate-result.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; historical evidence hash reported, original raw bytes not independently accessed; no execution authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 local execution continuation (BLOCKED)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673298921",
+      "date": "2026-12-13",
+      "checkpoint_commit": "12bb7651fd2541f5cdfe3152ee6365212cc4ecf9"
+    },
+    "CJ_G02_20261213_OFFLINE_TAR": {
+      "type": "ARCHIVE_SHA256",
+      "value": "d3fc83435594d911b71a9aa9d4aca5a709cf89c22c98ccd48b7f35735775fccf",
+      "object": "offline.tar",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; historical evidence hash reported, original raw bytes not independently accessed; no execution authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 local execution continuation (BLOCKED)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673298921",
+      "date": "2026-12-13",
+      "checkpoint_commit": "12bb7651fd2541f5cdfe3152ee6365212cc4ecf9"
+    },
+    "CJ_G02_20261213_DESKTOP_ISO": {
+      "type": "FILE_SHA256",
+      "value": "09b902ec756a7c697b2be55d71ba672e30c50d5f2a32c28a0bd1eab819437a02",
+      "object": "docker-desktop.iso",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; historical evidence hash reported, original raw bytes not independently accessed; no execution authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 local execution continuation (BLOCKED)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673213055",
+      "date": "2026-12-13",
+      "checkpoint_commit": "12bb7651fd2541f5cdfe3152ee6365212cc4ecf9"
+    },
+    "NETWORK_G02_20261213_OBSERVED_BRIDGE_1359": {
+      "type": "NETWORK_ID",
+      "value": "9958bb363f0771f3373f77361fc8d978019b35c727712ddfe388f648565bdee6",
+      "object": "bridge",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED; only Id/Created differ in saved snapshot comparison; no permanent pin or approved new operation",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 resume stopped before container creation (CJ-LL-015)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673692057",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME1_BEFORE_SNAPSHOT": {
+      "type": "REPORT_SHA256",
+      "value": "6f9db0788f0ce0c7b36c57fe857822294416e6abf8e297b9bc0d93434f375b96",
+      "object": "before-resume.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently accessed",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 resume stopped before container creation (CJ-LL-015)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673692057",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME1_FAILURE": {
+      "type": "REPORT_SHA256",
+      "value": "9b403118db6104354eb5e46563a4eb4541934b5d802e128da4ea64f7581f3679",
+      "object": "failure.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently accessed",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 resume stopped before container creation (CJ-LL-015)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673692057",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME1_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "55e2d1328f54a9c3d01c3da2cf35b5626f409b79bb292b1695b519d40504b03b",
+      "object": "stage_resume.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "DELIVERED_SOURCE_REHASHED; OWNER_REPORTED local copy hash and failure",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 resume stopped before container creation (CJ-LL-015)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673692057",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME2_CANDIDATE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "75bc070bcdf2d6da99fba2a682c0cdc5cb2ae3c958721c416e92f0b4162fba4f",
+      "object": "stage_resume_r2.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "ASSISTANT_SANDBOX_SOURCE_HASH; compile and 19 synthetic comparison checks; independent review and Windows NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 resume stopped before container creation (CJ-LL-015)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7673692057",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME3_CANDIDATE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "424fb8b810785e36c83158f25552685814791e7178c34265e8c0a6d80fd98500",
+      "object": "stage_resume_r3.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "ASSISTANT_SANDBOX_SOURCE_HASH; compile, 19 comparison and 23 targeted synthetic checks; independent review and Windows NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R2 resume source review HOLD; R3 prepared (not authorized)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/109#issuecomment-7673856563",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME4_CANDIDATE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "f48cc6c5002ac9cc0681cb24b32536f157fcb00f5b4568b5e5a993b144cc62c1",
+      "object": "stage_resume_r4.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "ASSISTANT_SANDBOX_SOURCE_HASH; compile, 31 targeted mocked authorization checks, 17 unrelated functions AST-unchanged; independent R4 review and Windows NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R3 identity HOLD; R4 Owner-attestation binding prepared (not authorized)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/109#issuecomment-7673996906",
+      "date": "2026-12-13",
+      "checkpoint_commit": "4da98951eddc3d74f0f78f1b1976ff2c05b28142"
+    },
+    "CJ_G02_RESUME4_MAIN_CREATED": {
+      "type": "CONTAINER_ID",
+      "value": "5638e6ef9c0e9b0448a95b2c0b20b4a509c7295b192cf8359ccb6f0f95dc9651",
+      "object": "btwn-b4-ccc34a7a34ea4d",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED; created, never started; resource-specific continuation requires explicit approval and fresh check",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_AFTER_MAIN_CREATE_BRIDGE": {
+      "type": "REPORT_SHA256",
+      "value": "8865dc6371a112fe29ae095f80de1eef92706224b92534874903548bd8653648",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/after-main-create-bridge.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_AFTER_MAIN_CREATE": {
+      "type": "REPORT_SHA256",
+      "value": "f81627a855e5b5491b0f7f8fa74264313dace3d3435c27ce22964d72995f2a2a",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/after-main-create.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_BEFORE_RESUME_BRIDGE": {
+      "type": "REPORT_SHA256",
+      "value": "af036e03da4dfa6b2250b4d593e0dc274b6acc16dae881fb2526452bc0d495c9",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/before-resume-bridge.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_BEFORE_RESUME": {
+      "type": "REPORT_SHA256",
+      "value": "f52763778b31d05941b66440ad7501828ee43b1d91f58ef5865e2be6afb4a31d",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/before-resume.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_COMMAND_INTENT": {
+      "type": "REPORT_SHA256",
+      "value": "1ac3814b9f02784732c78eb04db137f3eaf23bf833550fd9ae67986a343c52d8",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/command-intent-40fa1a9814e0438c9f90564dc4600867.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_FAILURE": {
+      "type": "REPORT_SHA256",
+      "value": "1fa1f52a18ebb141df34530279cab0b5465911ef920c37f228c5a799e68600bc",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/failure.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; exact failure content CRLF reconstruction matches SHA; original raw local file not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME4_MAIN_ID_FILE": {
+      "type": "REPORT_SHA256",
+      "value": "f24504eb94cb39fb05face6688a3106aaabc22f470a427e4915aa051cbbf2157",
+      "object": "resume-c4e890dd9469403b97d7c55568446a53/main.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME5_CANDIDATE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "a9ce050ae3e5a8a0587c89e89d0d3d03902e879dc609b8647afef9728579697c",
+      "object": "stage_resume_r5.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "ASSISTANT_SANDBOX_SOURCE_HASH; compile and 33 synthetic checks; independent R5 review and actual Windows NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME5_SYNTHETIC_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "7766c86a0e197bda3b00ed567ae30321d62fc8968bfb730ee008069616af1c1e",
+      "object": "stage_resume_r5_checks.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_SANDBOX_EXECUTED; synthetic/mock only",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME5_SYNTHETIC_OUTPUT": {
+      "type": "REPORT_SHA256",
+      "value": "d8bac8cdb06d6a5f6098d901815e3a0c3a602e137f08b7e38b5440acb21610fc",
+      "object": "stage_resume_r5_checks_result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_SANDBOX_EXECUTED; 33/33 synthetic checks; no actual Docker",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R4 created main; capability representation mismatch (CJ-LL-093)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674504051",
+      "date": "2026-12-13",
+      "checkpoint_commit": "d6a0cf793a2c670c572e2fd226dc6a79aa28899f"
+    },
+    "CJ_G02_RESUME5_AFTER_MAIN_START": {
+      "type": "REPORT_SHA256",
+      "value": "1821a49dd744941e3b12aa76169efb0992763692e51898be718f95a0d58e9ac0",
+      "object": "resume-753312439ace453c84ccfdfa8f449479/after-main-start.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_BEFORE_RESUME_BRIDGE": {
+      "type": "REPORT_SHA256",
+      "value": "bc439e1f8401d33af7129ff18875a2eaa057d22ad608f6600bc18ef13fcac693",
+      "object": "resume-753312439ace453c84ccfdfa8f449479/before-resume-bridge.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_BEFORE_RESUME": {
+      "type": "REPORT_SHA256",
+      "value": "70e4a658230430506678bdb1bd6e3e850cae10e66ea19253ac53d239257e3fd6",
+      "object": "resume-753312439ace453c84ccfdfa8f449479/before-resume.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_COMMAND_INTENT": {
+      "type": "REPORT_SHA256",
+      "value": "65f11c2e6cdb81a5c1213534e9e791e49dd0e20b15c7ebc7f3dc392ba973e165",
+      "object": "resume-753312439ace453c84ccfdfa8f449479/command-intent-ec10258f075b49349bbe5bed2eb3adce.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_FAILURE": {
+      "type": "REPORT_SHA256",
+      "value": "02a6b640d8c63ef2676bd5f6782be941c82fe932c6c7da046dba423d84e7139b",
+      "object": "resume-753312439ace453c84ccfdfa8f449479/failure.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_MARKER_R1_OBSERVED": {
+      "type": "FILE_SHA256",
+      "value": "8b7c7b2fe545794962c5367fb501f462bbcd59b2043885af7b76badb21b632e0",
+      "object": "resume-execution.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_MARKER_R4_OBSERVED": {
+      "type": "FILE_SHA256",
+      "value": "d59a822f67c704726a1f36a402313028c922c23b61ad0a0e4649ff9ba15712b7",
+      "object": "resume-execution-r2.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_MARKER_R5_OBSERVED": {
+      "type": "FILE_SHA256",
+      "value": "e11692af76163a611b86af477e9c612f67598ea9ea4ae63ac0d178b3434dea32",
+      "object": "resume-execution-after-main.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_OBSERVED_BRIDGE": {
+      "type": "NETWORK_ID",
+      "value": "13255c6a2a045bae7290d485ba244398e25f29b26488eb3dcce8f784dcabcd61",
+      "object": "default bridge R5 snapshot",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED; stable across before/after/live R5 snapshots; no permanent pin approval",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_DIAGNOSTIC_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "0a5aa3d8019556237a28d23667d7b2cc25011e38246f8d4ee3374a4b8f4f8ddc",
+      "object": "g02_r5_network_diagnostic.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_SANDBOX_SOURCE_HASH; owner run partial failure",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME5_DIAGNOSTIC_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "f7f39c177cef55457bb671e390a4bb18cae291bbf336f54d6696a2d6fb7003c5",
+      "object": "diagnostic-r5-9fe98fb7f68c460b94f45464434e55db/report.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "OWNER_REPORTED; partial diagnosis exit1; raw local bytes not independently read",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME6_CANDIDATE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "1d316f605bc77418a83cc70c06e448a364f69fe1dae137b3c215400d6be5a794",
+      "object": "stage_resume_r6.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "ASSISTANT_SANDBOX_SOURCE_HASH; compile and 33 synthetic checks; independent R6 review and actual Windows NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME6_SYNTHETIC_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "1e54e03e3d85fdb5f09d7ff7752f9c5d143519c6634b512458fcc8c327c4701d",
+      "object": "stage_resume_r6_checks.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_SANDBOX_EXECUTED; synthetic/mock only",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME6_SYNTHETIC_OUTPUT": {
+      "type": "REPORT_SHA256",
+      "value": "887aa746d2a166541c780aa6a74e9896d446997bfc34a70dfadeab3649853b29",
+      "object": "stage_resume_r6_checks_result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "ASSISTANT_SANDBOX_EXECUTED; 33/33 synthetic checks; no actual Docker",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R5 started existing main; IPAM accounting delta (CJ-LL-094)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7674913460",
+      "date": "2026-12-13",
+      "checkpoint_commit": "755bd1ee9bd0ae4a930507dd14093860a78fdc57"
+    },
+    "CJ_G02_RESUME7_CANDIDATE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "a35f0dc1896ccbc73c7efb1b1ba688b497189d56dd76268221a864014b085940",
+      "object": "stage_resume_r7.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "REMOTE_SOURCE_SHA256_VERIFIED; complete R7 offline compile, 33/33 reused synthetic regression and 20/20 focused checks PASS_SCOPED; independent review and actual Windows NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/2869b20668357e17d1683d0fbebbed60db89b8e2/Development/Review/G02_R7_20261213/stage_resume_r7.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2869b20668357e17d1683d0fbebbed60db89b8e2"
+    },
+    "CJ_G02_RESUME7_FOCUSED_EXCERPTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "170618c89d3b398528b083e0f7149400d8f7a97ef7ce53bb6c387af83a792072",
+      "object": "bridge_excerpts.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "SANDBOX_EXTRACT_COMPILE_PASS; exact text extraction matched full R7; test fixture only",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/2869b20668357e17d1683d0fbebbed60db89b8e2/Development/Review/G02_R7_20261213/bridge_excerpts.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2869b20668357e17d1683d0fbebbed60db89b8e2"
+    },
+    "CJ_G02_RESUME7_FOCUSED_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "09085d80fc80f19e597486c852bd24a2ae5805437ca0f2aba8d34faf560a4efd",
+      "object": "stage_resume_r7_bridge_checks.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "SANDBOX_EXECUTED against exact extracted functions only; no live calls",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/2869b20668357e17d1683d0fbebbed60db89b8e2/Development/Review/G02_R7_20261213/stage_resume_r7_bridge_checks.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2869b20668357e17d1683d0fbebbed60db89b8e2"
+    },
+    "CJ_G02_RESUME7_FOCUSED_OUTPUT": {
+      "type": "REPORT_SHA256",
+      "value": "027d2d6ae102a38d3d73cb45ef08e2a0b0e536f153bf0d94fb0083ac4af740dd",
+      "object": "stage_resume_r7_bridge_checks_result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "SANDBOX_EXECUTED Python 3.13.5; 20/20 scoped synthetic incl 10 mocked execute flows; full candidate regression NOT_EXECUTED",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/2869b20668357e17d1683d0fbebbed60db89b8e2/Development/Review/G02_R7_20261213/stage_resume_r7_bridge_checks_result.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2869b20668357e17d1683d0fbebbed60db89b8e2"
+    },
+    "CJ_G02_RESUME7_FULL_REGRESSION_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "c53fa9a0ccd689c9be6cef5e0b1d1c0d2aeb9d01b34a328eef6e22725a242437",
+      "object": "stage_resume_r7_checks.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "REUSED R6 suite with R7 import target; complete exact R7 executed offline Python 3.13.5 33/33 PASS; no Docker/API; see full verification report",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/2869b20668357e17d1683d0fbebbed60db89b8e2/Development/Review/G02_R7_20261213/stage_resume_r7_checks.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "2869b20668357e17d1683d0fbebbed60db89b8e2"
+    },
+    "CJ_G02_RESUME7_FULL_VERIFICATION_OUTPUT": {
+      "type": "REPORT_SHA256",
+      "value": "0195b93f0e1039673c77b6da221e3aca2fb6dc0675788200b9958b805e7269f7",
+      "object": "stage_resume_r7_full_verification_result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "SANDBOX_EXECUTED full exact candidate; compile exit0; 33/33 regression, 20/20 focused synthetic; 26 R6 AST-identical functions; no real Docker/API/DB",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/cdbc9594c44d86a1e5471273ff8a4214f1e16519/Development/Review/G02_R7_20261213/stage_resume_r7_full_verification_result.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "cdbc9594c44d86a1e5471273ff8a4214f1e16519"
+    },
+    "CJ_G02_RESUME7_FULL_VERIFICATION_STDERR": {
+      "type": "REPORT_SHA256",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "stage_resume_r7_full_verification_stderr.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "SANDBOX_EXECUTED; actual stderr 0 bytes, all required scoped commands exit0",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R6 HOLD; R7 exact default bridge pin (CJ-LL-096)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/cdbc9594c44d86a1e5471273ff8a4214f1e16519/Development/Review/G02_R7_20261213/stage_resume_r7_full_verification_stderr.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "cdbc9594c44d86a1e5471273ff8a4214f1e16519"
+    },
+    "CJ_G02_R7_FIELD_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "74580c5b1f4635039d4494960c32839586eaf00784e8b442f4cba5dd4e4790eb",
+      "object": "field-execution.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote bytes matched; Windows field report, raw local evidence not accessed",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/eb244ab301e9ab2197922d7922b339dfc86e2075/Development/Review/G02_R7_20261213/field-execution.json",
+      "date": "2026-12-13",
+      "checkpoint_commit": "eb244ab301e9ab2197922d7922b339dfc86e2075"
+    },
+    "CJ_G02_EGRESS_INITIAL_RULE": {
+      "type": "FILE_SHA256",
+      "value": "dc6a60e7dbb895f4133b17d064f2161f52de349f1a5326f5484c4467a18d7e63",
+      "object": "g02-egress.nft",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote bytes matched; initial check-only/hold evidence",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/52942eaecb79286b2f90a5ecf81776a74e84c109/Development/Review/G02_R7_20261213/egress-review/g02-egress.nft",
+      "date": "2026-12-13",
+      "checkpoint_commit": "52942eaecb79286b2f90a5ecf81776a74e84c109"
+    },
+    "CJ_G02_EGRESS_INITIAL_LIVE_GUARD": {
+      "type": "SCRIPT_SHA256",
+      "value": "5fc7716e0c901a3faf268fc9be8c7d2d20decb47c987e3f918c76220c001d51b",
+      "object": "check_live.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote bytes matched; initial check-only/hold evidence",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/52942eaecb79286b2f90a5ecf81776a74e84c109/Development/Review/G02_R7_20261213/egress-review/check_live.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "52942eaecb79286b2f90a5ecf81776a74e84c109"
+    },
+    "CJ_G02_EGRESS_INITIAL_DRY_GUARD": {
+      "type": "SCRIPT_SHA256",
+      "value": "a31ffbb6554dbbbcc36be883190b771339f15db5957ebba0fa56181d45557afc",
+      "object": "check_rules.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote bytes matched; initial check-only/hold evidence",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/52942eaecb79286b2f90a5ecf81776a74e84c109/Development/Review/G02_R7_20261213/egress-review/check_rules.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "52942eaecb79286b2f90a5ecf81776a74e84c109"
+    },
+    "CJ_G02_EGRESS_INITIAL_DRY_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "01b3dba0ce3d7c802d426ff14760400c58368c8ae64885cdc862c1009d7aad1c",
+      "object": "dry-run.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote bytes matched; initial check-only/hold evidence",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/52942eaecb79286b2f90a5ecf81776a74e84c109/Development/Review/G02_R7_20261213/egress-review/dry-run.json",
+      "date": "2026-12-13",
+      "checkpoint_commit": "52942eaecb79286b2f90a5ecf81776a74e84c109"
+    },
+    "CJ_G02_EGRESS_INITIAL_LIVE_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "7341f29710e9dd247107c116fd993f9a0eba7511e840ee4b4a6371680b62f28c",
+      "object": "live.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote bytes matched; initial check-only/hold evidence",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/52942eaecb79286b2f90a5ecf81776a74e84c109/Development/Review/G02_R7_20261213/egress-review/live.json",
+      "date": "2026-12-13",
+      "checkpoint_commit": "52942eaecb79286b2f90a5ecf81776a74e84c109"
+    },
+    "CJ_G02_EGRESS_R2_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "2e503f0eabacdb852c1bca1c003a5ea8ee947ebbdb56114e863d7c96c394f7f0",
+      "object": "SHA256SUMS",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote bytes matched; independent scoped review only; no actual nft or field acceptance",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/aaaccc70590cb3af01328fc682241e9f8ff84fdc/Development/Review/G02_R7_20261213/egress-review/revision2/SHA256SUMS",
+      "date": "2026-12-13",
+      "checkpoint_commit": "aaaccc70590cb3af01328fc682241e9f8ff84fdc"
+    },
+    "CJ_G02_EGRESS_R2_RULE": {
+      "type": "FILE_SHA256",
+      "value": "e9fbb13b948c7c79a18f1eb7d8b0404ed89c46015fe47455c9336edbce44cf33",
+      "object": "g02-egress.nft",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Remote bytes matched; independent scoped review only; no actual nft or field acceptance",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/aaaccc70590cb3af01328fc682241e9f8ff84fdc/Development/Review/G02_R7_20261213/egress-review/revision2/g02-egress.nft",
+      "date": "2026-12-13",
+      "checkpoint_commit": "aaaccc70590cb3af01328fc682241e9f8ff84fdc"
+    },
+    "CJ_G02_EGRESS_R2_INSTALLER": {
+      "type": "SCRIPT_SHA256",
+      "value": "b87e2c46dd3d40dc718ebb2e4fb41101df72500ce510dd41a6edf201ec8f1c8f",
+      "object": "install.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Remote bytes matched; independent scoped review only; no actual nft or field acceptance",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/aaaccc70590cb3af01328fc682241e9f8ff84fdc/Development/Review/G02_R7_20261213/egress-review/revision2/install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "aaaccc70590cb3af01328fc682241e9f8ff84fdc"
+    },
+    "CJ_G02_EGRESS_R2_TESTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "d84900052d21f53b618d79deab729ea8d5acb050ec81961c3ff190ba9860d007",
+      "object": "test_install.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote bytes matched; independent scoped review only; no actual nft or field acceptance",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/aaaccc70590cb3af01328fc682241e9f8ff84fdc/Development/Review/G02_R7_20261213/egress-review/revision2/test_install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "aaaccc70590cb3af01328fc682241e9f8ff84fdc"
+    },
+    "CJ_G02_EGRESS_R2_OUTPUT": {
+      "type": "REPORT_SHA256",
+      "value": "722baa5f3529e164ab5d8f1952e62f843ee4f4ba9770996ecb4a1e86de0bdb4c",
+      "object": "offline-result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote bytes matched; independent scoped review only; no actual nft or field acceptance",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/aaaccc70590cb3af01328fc682241e9f8ff84fdc/Development/Review/G02_R7_20261213/egress-review/revision2/offline-result.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "aaaccc70590cb3af01328fc682241e9f8ff84fdc"
+    },
+    "CJ_G02_EGRESS_R2_PLAN": {
+      "type": "FILE_SHA256",
+      "value": "0ec21b62adafa73cbe8d25876860946eebf8e9f6d85458cb9d24b5b3cc8fdd6e",
+      "object": "acceptance.md",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote bytes matched; independent scoped review only; no actual nft or field acceptance",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/aaaccc70590cb3af01328fc682241e9f8ff84fdc/Development/Review/G02_R7_20261213/egress-review/revision2/acceptance.md",
+      "date": "2026-12-13",
+      "checkpoint_commit": "aaaccc70590cb3af01328fc682241e9f8ff84fdc"
+    },
+    "CJ_G02_R7_FIELD_DELIVERY": {
+      "type": "GIT_COMMIT",
+      "value": "eb244ab301e9ab2197922d7922b339dfc86e2075",
+      "object": "R7_FIELD_DELIVERY",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Fixed review evidence delivery; not operational authorization",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/eb244ab301e9ab2197922d7922b339dfc86e2075",
+      "date": "2026-12-13",
+      "checkpoint_commit": "eb244ab301e9ab2197922d7922b339dfc86e2075"
+    },
+    "CJ_G02_EGRESS_INITIAL_DELIVERY": {
+      "type": "GIT_COMMIT",
+      "value": "52942eaecb79286b2f90a5ecf81776a74e84c109",
+      "object": "EGRESS_INITIAL_DELIVERY",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Fixed review evidence delivery; not operational authorization",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/52942eaecb79286b2f90a5ecf81776a74e84c109",
+      "date": "2026-12-13",
+      "checkpoint_commit": "52942eaecb79286b2f90a5ecf81776a74e84c109"
+    },
+    "CJ_G02_EGRESS_R2_DELIVERY": {
+      "type": "GIT_COMMIT",
+      "value": "aaaccc70590cb3af01328fc682241e9f8ff84fdc",
+      "object": "EGRESS_R2_DELIVERY",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Fixed review evidence delivery; not operational authorization",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/aaaccc70590cb3af01328fc682241e9f8ff84fdc",
+      "date": "2026-12-13",
+      "checkpoint_commit": "aaaccc70590cb3af01328fc682241e9f8ff84fdc"
+    },
+    "CJ_G02_R7_HELPER_OBSERVED": {
+      "type": "CONTAINER_ID",
+      "value": "3e4419565b992248a9fdef5307947927ed4bb39cf9dff8f4fd48a83e9a68e5ac",
+      "object": "R7 helper",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Windows reported one create/cp/start; fresh recheck required; no restart/new helper authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/eb244ab301e9ab2197922d7922b339dfc86e2075/Development/Review/G02_R7_20261213/field-execution.json",
+      "date": "2026-12-13",
+      "checkpoint_commit": "eb244ab301e9ab2197922d7922b339dfc86e2075"
+    },
+    "CJ_G02_EGRESS_R2_BINDING_DELIVERY": {
+      "type": "GIT_COMMIT",
+      "value": "01bbd529ff32df452e748d2985fdf31e2299c7a8",
+      "object": "binding-only delivery",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Remote exact bytes/hash matched; developer 23 synthetic authorization cases PASS; independent review pending; no live install authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/01bbd529ff32df452e748d2985fdf31e2299c7a8",
+      "date": "2026-12-13",
+      "checkpoint_commit": "01bbd529ff32df452e748d2985fdf31e2299c7a8"
+    },
+    "CJ_G02_EGRESS_R2_BINDING_INSTALLER": {
+      "type": "SCRIPT_SHA256",
+      "value": "d476ca85d90e1b3f61feedf12e964fed7a1c25774393e295661b1cd423ca9e4f",
+      "object": "install.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Remote exact bytes/hash matched; developer 23 synthetic authorization cases PASS; independent review pending; no live install authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/01bbd529ff32df452e748d2985fdf31e2299c7a8/Development/Review/G02_R7_20261213/egress-review/revision2/install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "01bbd529ff32df452e748d2985fdf31e2299c7a8"
+    },
+    "CJ_G02_EGRESS_R2_BINDING_TESTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "d12da98ed836bfafdb516c0645b40aa5de8bf8ece4c501dda768f4cf97098928",
+      "object": "test_install.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote exact bytes/hash matched; developer 23 synthetic authorization cases PASS; independent review pending; no live install authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/01bbd529ff32df452e748d2985fdf31e2299c7a8/Development/Review/G02_R7_20261213/egress-review/revision2/test_install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "01bbd529ff32df452e748d2985fdf31e2299c7a8"
+    },
+    "CJ_G02_EGRESS_R2_BINDING_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "1f3b6ee92b93eebd94c30154cd099eb45fa241c67b937b577654fc68d33f812a",
+      "object": "binding-result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote exact bytes/hash matched; developer 23 synthetic authorization cases PASS; independent review pending; no live install authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/01bbd529ff32df452e748d2985fdf31e2299c7a8/Development/Review/G02_R7_20261213/egress-review/revision2/binding-result.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "01bbd529ff32df452e748d2985fdf31e2299c7a8"
+    },
+    "CJ_G02_EGRESS_R2_BINDING_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "d86680ab048f6d2b38898ea3bb672e2e2e1edcf2ab65398207fe75f9c0285ea2",
+      "object": "SHA256SUMS",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote exact bytes/hash matched; developer 23 synthetic authorization cases PASS; independent review pending; no live install authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/01bbd529ff32df452e748d2985fdf31e2299c7a8/Development/Review/G02_R7_20261213/egress-review/revision2/SHA256SUMS",
+      "date": "2026-12-13",
+      "checkpoint_commit": "01bbd529ff32df452e748d2985fdf31e2299c7a8"
+    },
+    "CJ_G02_EGRESS_PR112_MERGE": {
+      "type": "GIT_COMMIT",
+      "value": "9160cd70f9eb14637f9d6c0927348a67c8f2530b",
+      "object": "Prior PR112 approved merge and fixed PR113 base",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Previously approved documentation merge; exact current main independently rechecked before draft preparation. Historical Owner install-only authorization #7676868972 remains unedited; not authority for new delivery.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/112#issuecomment-7676844772",
+      "date": "2026-12-13",
+      "checkpoint_commit": "9160cd70f9eb14637f9d6c0927348a67c8f2530b"
+    },
+    "CJ_G02_EGRESS_PR113_BINDING_DELIVERY": {
+      "type": "GIT_COMMIT",
+      "value": "a3e8a1c1afac55d2161632a86cd73ef042bc7457",
+      "object": "PR113 binding-only review delivery",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "8/8 remote blob identities match reconstructed/tested exact local source or unchanged historical blobs; pending independent review and Owner authorization.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/a3e8a1c1afac55d2161632a86cd73ef042bc7457",
+      "date": "2026-12-13",
+      "checkpoint_commit": "a3e8a1c1afac55d2161632a86cd73ef042bc7457"
+    },
+    "CJ_G02_EGRESS_PR113_BINDING_INSTALLER": {
+      "type": "SCRIPT_SHA256",
+      "value": "584c656c975a1c844b273d2502e7ebfbfacba1d856a8c146a2c1742f72f9620f",
+      "object": "install.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact prior source hash matched, only BASE and six PR literals changed; full compile and scoped mock authorization test PASS; remote blob equals tested bytes. Pending independent review and Owner authorization.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/a3e8a1c1afac55d2161632a86cd73ef042bc7457/Development/Review/G02_R7_20261213/egress-review/revision2/install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "a3e8a1c1afac55d2161632a86cd73ef042bc7457"
+    },
+    "CJ_G02_EGRESS_PR113_BINDING_TESTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "d2db97347b20ddd65bc9aa6bc55b9a8bb17eba9ebf6c5990126b772cdfe6b627",
+      "object": "test_install.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Full compile; one authorization method 28 synthetic subcases PASS; five additional prior-binding rejection fixtures. No operational test.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/a3e8a1c1afac55d2161632a86cd73ef042bc7457/Development/Review/G02_R7_20261213/egress-review/revision2/test_install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "a3e8a1c1afac55d2161632a86cd73ef042bc7457"
+    },
+    "CJ_G02_EGRESS_PR113_BINDING_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "bb4396f22f6833b39f228265e39734db99254f66696c07221eced849ede2e56d",
+      "object": "binding-reconciliation-result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Actual isolated Python 3.13.5 test output recorded; remote blob matches local bytes. No independent review or runtime acceptance.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/a3e8a1c1afac55d2161632a86cd73ef042bc7457/Development/Review/G02_R7_20261213/egress-review/revision2/binding-reconciliation-result.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "a3e8a1c1afac55d2161632a86cd73ef042bc7457"
+    },
+    "CJ_G02_EGRESS_PR113_BINDING_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "833e76ad62746dddcf0e067c82d4a979a6b66edaf219eaa17f13484c9c0e0098",
+      "object": "SHA256SUMS",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Manifest covers seven files; exact remote manifest blob and all eight folder entries checked against tested or unchanged historical blobs.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/a3e8a1c1afac55d2161632a86cd73ef042bc7457/Development/Review/G02_R7_20261213/egress-review/revision2/SHA256SUMS",
+      "date": "2026-12-13",
+      "checkpoint_commit": "a3e8a1c1afac55d2161632a86cd73ef042bc7457"
+    },
+    "CJ_G02_EGRESS_PR113_ACCEPTANCE_PLAN": {
+      "type": "FILE_SHA256",
+      "value": "37a23a87c1e2a09b901417cd1b0c0ffd73cc25de77cd8049ab32fff2b4889e87",
+      "object": "acceptance.md",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Only install directory and exact PR113 authorization paragraphs changed; controlled observation plan unchanged and NOT_EXECUTED.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/a3e8a1c1afac55d2161632a86cd73ef042bc7457/Development/Review/G02_R7_20261213/egress-review/revision2/acceptance.md",
+      "date": "2026-12-13",
+      "checkpoint_commit": "a3e8a1c1afac55d2161632a86cd73ef042bc7457"
+    },
+    "CJ_G02_EGRESS_PR113_IDENTITY_DELIVERY": {
+      "type": "GIT_COMMIT",
+      "value": "dd70215659a3178c8d84226cf5d2f072366c5e70",
+      "object": "Identity-only review delivery",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact remote Git blobs match locally tested source or evidence; scoped mocked authorization method 35 cases PASS, prior same-Owner and same-PR-author acceptance reproduced and now rejected at identity gate. Independent review pending; not operational authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/dd70215659a3178c8d84226cf5d2f072366c5e70",
+      "date": "2026-12-13",
+      "checkpoint_commit": "dd70215659a3178c8d84226cf5d2f072366c5e70"
+    },
+    "CJ_G02_EGRESS_PR113_IDENTITY_INSTALLER": {
+      "type": "SCRIPT_SHA256",
+      "value": "edfdc5d9480371127262b3d85ffe885a571b99cdbda7016e71853a9ba5a5a896",
+      "object": "install.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact remote Git blobs match locally tested source or evidence; scoped mocked authorization method 35 cases PASS, prior same-Owner and same-PR-author acceptance reproduced and now rejected at identity gate. Independent review pending; not operational authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/dd70215659a3178c8d84226cf5d2f072366c5e70/Development/Review/G02_R7_20261213/egress-review/revision2/install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "dd70215659a3178c8d84226cf5d2f072366c5e70"
+    },
+    "CJ_G02_EGRESS_PR113_IDENTITY_TESTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "6a7042941f81beb75c2035465b494aa0174ea4d514f91ebcd0b2f31edd8449a7",
+      "object": "test_install.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote Git blobs match locally tested source or evidence; scoped mocked authorization method 35 cases PASS, prior same-Owner and same-PR-author acceptance reproduced and now rejected at identity gate. Independent review pending; not operational authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/dd70215659a3178c8d84226cf5d2f072366c5e70/Development/Review/G02_R7_20261213/egress-review/revision2/test_install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "dd70215659a3178c8d84226cf5d2f072366c5e70"
+    },
+    "CJ_G02_EGRESS_PR113_IDENTITY_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "ef3d4c4fc8bd34f64756e15f89a3e09ae367fd18a1298b83aaf20f92a39aa656",
+      "object": "identity-review-result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote Git blobs match locally tested source or evidence; scoped mocked authorization method 35 cases PASS, prior same-Owner and same-PR-author acceptance reproduced and now rejected at identity gate. Independent review pending; not operational authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/dd70215659a3178c8d84226cf5d2f072366c5e70/Development/Review/G02_R7_20261213/egress-review/revision2/identity-review-result.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "dd70215659a3178c8d84226cf5d2f072366c5e70"
+    },
+    "CJ_G02_EGRESS_PR113_IDENTITY_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "e4165d748b69a9d250df384b37d80b989cac43db09eaf9dda53808da44e6b7eb",
+      "object": "SHA256SUMS",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote Git blobs match locally tested source or evidence; scoped mocked authorization method 35 cases PASS, prior same-Owner and same-PR-author acceptance reproduced and now rejected at identity gate. Independent review pending; not operational authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/dd70215659a3178c8d84226cf5d2f072366c5e70/Development/Review/G02_R7_20261213/egress-review/revision2/SHA256SUMS",
+      "date": "2026-12-13",
+      "checkpoint_commit": "dd70215659a3178c8d84226cf5d2f072366c5e70"
+    },
+    "CJ_G02_EGRESS_PR113_IDENTITY_ACCEPTANCE_PLAN": {
+      "type": "FILE_SHA256",
+      "value": "c0d615e45497cbe52581df8e9fc82125a79f4a9b2150f0800fd270d153d7b346",
+      "object": "acceptance.md",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote Git blobs match locally tested source or evidence; scoped mocked authorization method 35 cases PASS, prior same-Owner and same-PR-author acceptance reproduced and now rejected at identity gate. Independent review pending; not operational authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/dd70215659a3178c8d84226cf5d2f072366c5e70/Development/Review/G02_R7_20261213/egress-review/revision2/acceptance.md",
+      "date": "2026-12-13",
+      "checkpoint_commit": "dd70215659a3178c8d84226cf5d2f072366c5e70"
+    },
+    "CJ_G02_EGRESS_PR113_SHARED_ACCOUNT_DELIVERY": {
+      "type": "GIT_COMMIT",
+      "value": "5b8542950217a458ce13fba6555e37773101c25d",
+      "object": "Scoped single-account attestation delivery",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact remote blob matches tested/reconstructed or preserved bytes. Scoped mocked authorization method 41 cases PASS. Owner-approved same-account procedural attestation model, independent review pending; not proof of separate session identity, runtime acceptance or install authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/5b8542950217a458ce13fba6555e37773101c25d",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
+    },
+    "CJ_G02_EGRESS_PR113_SHARED_ACCOUNT_INSTALLER": {
+      "type": "SCRIPT_SHA256",
+      "value": "2629104dc00c224e7f1a68080b330af4be976e9dda77a1a1665ec82aef8f46ca",
+      "object": "install.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact remote blob matches tested/reconstructed or preserved bytes. Scoped mocked authorization method 41 cases PASS. Owner-approved same-account procedural attestation model, independent review pending; not proof of separate session identity, runtime acceptance or install authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/5b8542950217a458ce13fba6555e37773101c25d/Development/Review/G02_R7_20261213/egress-review/revision2/install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
+    },
+    "CJ_G02_EGRESS_PR113_SHARED_ACCOUNT_TESTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "ef40914fc3abd18ac086d86b77821a6d674325d44b08c6c5c67b9478c7fb024a",
+      "object": "test_install.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote blob matches tested/reconstructed or preserved bytes. Scoped mocked authorization method 41 cases PASS. Owner-approved same-account procedural attestation model, independent review pending; not proof of separate session identity, runtime acceptance or install authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/5b8542950217a458ce13fba6555e37773101c25d/Development/Review/G02_R7_20261213/egress-review/revision2/test_install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
+    },
+    "CJ_G02_EGRESS_PR113_SHARED_ACCOUNT_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "fccfa686d63999921ccd669d5889b5d4b867ce9672014781027ac5237818e7ec",
+      "object": "same-account-review-result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote blob matches tested/reconstructed or preserved bytes. Scoped mocked authorization method 41 cases PASS. Owner-approved same-account procedural attestation model, independent review pending; not proof of separate session identity, runtime acceptance or install authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/5b8542950217a458ce13fba6555e37773101c25d/Development/Review/G02_R7_20261213/egress-review/revision2/same-account-review-result.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
+    },
+    "CJ_G02_EGRESS_PR113_SHARED_ACCOUNT_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "ae8cf0d94510c937bd459ea6fa6675e087ce0aff50948223b9a5a0990db82dd9",
+      "object": "SHA256SUMS",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote blob matches tested/reconstructed or preserved bytes. Scoped mocked authorization method 41 cases PASS. Owner-approved same-account procedural attestation model, independent review pending; not proof of separate session identity, runtime acceptance or install authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/5b8542950217a458ce13fba6555e37773101c25d/Development/Review/G02_R7_20261213/egress-review/revision2/SHA256SUMS",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
+    },
+    "CJ_G02_EGRESS_PR113_SHARED_ACCOUNT_ACCEPTANCE_PLAN": {
+      "type": "FILE_SHA256",
+      "value": "2d08265a142159d0a9e59d22e2c6a5411b1adba4323aea883212ec1d7b196713",
+      "object": "acceptance.md",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Exact remote blob matches tested/reconstructed or preserved bytes. Scoped mocked authorization method 41 cases PASS. Owner-approved same-account procedural attestation model, independent review pending; not proof of separate session identity, runtime acceptance or install authority.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 installation path diagnosis and binding reconciliation"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/5b8542950217a458ce13fba6555e37773101c25d/Development/Review/G02_R7_20261213/egress-review/revision2/acceptance.md",
+      "date": "2026-12-13",
+      "checkpoint_commit": "5b8542950217a458ce13fba6555e37773101c25d"
     }
   },
   "network_baseline": {
@@ -10686,6 +12599,90 @@
       "version": "2.06",
       "change": "PR94 isolated Linux candidate integrated; 6 historical references only. Prior 747 records unchanged; CJ-LL-078/079 scoped resolutions; no operational pin or gate change.",
       "prior_registry_blob": "4e6546802cfef78667ede16c8c4e939485d09a25"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.07",
+      "change": "PR97–PR105 scoped reconciliation; 19 historical refs, 753 prior records unchanged, 772 total; LL4.12, PR105 merge blocker retained. No runtime or gate promotion.",
+      "prior_registry_blob": "de534f41ac971cbc87da8da78e48d9964b35c27d"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.08",
+      "change": "PR105 R2 scoped review and corrective evidence; 8 historical refs, 780 records; CJ-LL-087 remains OPEN; no operational pin promotion.",
+      "prior_registry_blob": "8bb6b93f2224189b9142d56ccc7191187f2a341a"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.09",
+      "change": "G02 host inventory observed bridge only; 781 records; 780 originals unchanged; no operational pin promotion.",
+      "prior_registry_blob": "ba7d54b5b33394f90bd647bdca08975f17255894"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.10",
+      "change": "G02 four operator handoffs; 793 records (781 unchanged + 12 observations/evidence refs); no active pin or approval change.",
+      "prior_registry_blob": "5b9b4d1f1daa0ff39254c1a0f553261292bad05f"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.11",
+      "change": "G02 manual resume failure before creation and R2/R3 source HOLD/R4 proposed; 800 records, 793 main records unchanged + 7 references; no operational pin promotion.",
+      "prior_registry_blob": "fe514e9f2853face14e608a34c0daa0984861257"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.12",
+      "change": "CJ-LL-093 capability representation diagnosis and exact existing-main R5 continuation candidate; 811 records, 800 unchanged + 11 references; no operational pin change.",
+      "prior_registry_blob": "35a36664949d9f8b2a24881282248dd550120990"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.13",
+      "change": "CJ-LL-093 scoped actual retest, CJ-LL-094 IPAM accounting diagnosis, CJ-LL-095 diagnostic top failure and R6 pinned-running-main candidate; 825 records, 811 unchanged +14 references; no operational pin change.",
+      "prior_registry_blob": "47fb9eea11c6a0ca80877868ae4c24e1a553296f"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.14",
+      "change": "CJ-LL-096 R6 independent HOLD and R7 exact default bridge pin correction; 825 prior records unchanged plus five candidate/scoped test references; 830 total. Full R7 compile/regression and independent review pending; no operational pin change.",
+      "prior_registry_blob": "8e4c9d9865d365879eb6eb769485f27975a81573"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.15",
+      "change": "CJ-LL-096 complete exact R7 offline verification: compile exit0, 33/33 reused regression and 20/20 focused synthetic checks; append stdout/stderr references, update two interim R7 verification descriptions, preserve prior 825 pre-R7 records and 2.14 checkpoint; 832 records; no operational pin change.",
+      "prior_registry_blob": "c1262695fed2affba7d1aa038133e88c7a973c6e"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.16",
+      "change": "R7 field and egress initial/Revision 2 observations; 16 new references; all 832 prior record objects unchanged; no operational baseline promotion or field isolation acceptance.",
+      "prior_registry_blob": "f4f9e244b7fe787aebbd25c4920f20798a3f2d0a"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.16",
+      "change": "Same unmerged PR112 candidate increment: five immutable binding-only references; prior 848 records unchanged, 853 total; unchanged rule reference reused; no operational pin change, review or runtime approval.",
+      "prior_registry_blob": "b4db2fb770821e8d3cb77dbb7b6c93b8feb0052d"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.17",
+      "change": "CJ-LL-102 path diagnosis / CJ-LL-101 recurrence: seven historical or unapproved delivery references; all 853 prior record objects unchanged; 28 scoped mock authorization subcases PASS, no operational pin change, independent PR113 review and new exact Owner binding pending.",
+      "prior_registry_blob": "a49b1f66c727fa9175a630242f8feb18257b7ad8"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.18",
+      "change": "CJ-LL-103 identity-only HOLD correction in existing PR113; six additional immutable references; all 860 prior candidate records preserved (853 original main records); 35 mock authorization cases PASS; no operational pin change; independent incremental review pending.",
+      "prior_registry_blob": "d9f49084955dfb8c55a56636e8c75d0bafc5f5c3"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.19",
+      "change": "CJ-LL-103 follow-up: Owner-approved shared-account procedural independent-session attestation model, six immutable candidate references, all 866 prior candidate records retained (853 original main records), 41 mock authorization cases PASS, no operational pin change; independent review and new exact Owner attestation pending.",
+      "prior_registry_blob": "6eee0ba8c74778d72cb49781b6ec2b526c75d96f"
     }
   ],
   "diagnostic_image_inventory": {
