@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import types
 
-CALLER = '750819333f884e035016a68b1c695b3d1650125e17c71419e1a3cab1ec024bff'
+CALLER = '6a56672ba930fbf656d4310ee8834a462ab69b813fcfed1e97dc40af31685578'
 
 
 def stage():
@@ -20,8 +20,20 @@ def stage():
     return module
 
 
+def main(args):
+    if not (sys.flags.isolated and sys.dont_write_bytecode and not sys.flags.optimize):
+        raise SystemExit('requires isolated -I -B')
+    if len(args) == 2 and args[0] == 'measure' and args[1].isdecimal():
+        try:
+            digest = stage().measure(int(args[1]))
+        except Exception:
+            raise SystemExit('measurement stopped') from None
+        print(digest)
+    elif len(args) == 3 and args[0] == 'tcp4' and all(i.isdecimal() for i in args[1:]):
+        stage().retry('tcp4', *map(int, args[1:]))
+    else:
+        raise SystemExit('expected measure REVIEW or tcp4 REVIEW OWNER')
+
+
 if __name__ == '__main__':
-    if not (sys.flags.isolated and sys.dont_write_bytecode and not sys.flags.optimize
-            and len(sys.argv) == 5 and sys.argv[1] == 'tcp4' and all(i.isdecimal() for i in sys.argv[2:])):
-        raise SystemExit('requires isolated -I -B, tcp4, transition Owner, review and final Owner IDs')
-    stage().retry(sys.argv[1], *map(int, sys.argv[2:]))
+    main(sys.argv[1:])

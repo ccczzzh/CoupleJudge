@@ -2,6 +2,8 @@
 import base64
 from concurrent.futures import ThreadPoolExecutor
 import json
+import io
+import os
 from threading import Barrier
 from pathlib import Path
 import sys
@@ -14,7 +16,7 @@ import stage_tcp4
 import test_continuation_binding as fixtures
 
 REVIEW, OWNER_COMMENT, EXACT = 7999999999, 8000000000, 8000000001
-IDS = (OWNER_COMMENT, REVIEW, EXACT)
+IDS = (REVIEW, EXACT)
 
 
 class Integration(unittest.TestCase):
@@ -65,12 +67,13 @@ class Integration(unittest.TestCase):
         self.review = dict(self.owner, id=REVIEW, created_at=date, updated_at=date,
                            body='PASS_SCOPED G02_TCP4_RETRY ' + pins)
         self.data[f'issues/comments/{REVIEW}'] = self.review
-        refs = ' '.join(f'{r["id"]}:{c.OWNER}:{c.sha(r["body"].encode())}'
-                        for r in (self.review, self.owner))
+        refs = ' '.join(f'{r["id"]}:{r["user"]["id"]}:{c.sha(r["body"].encode())}'
+                        for r in (self.data['issues/comments/7681214469'],
+                                  self.data['issues/comments/7681378360'], self.review))
         local = app.local_digest(c, guard, b'prior', zero, self.mod.live_guard.return_value)
         date = '2026-12-13T21:06:00Z'
         self.exact = dict(self.owner, id=EXACT, created_at=date, updated_at=date,
-            body=f'AUTHORIZE_G02_TCP4_ONLY {pins} {app.FINAL} {refs} INDEPENDENT_SESSION_CONFIRMED '
+            body=f'AUTHORIZE_G02_TCP4_ONLY {pins} {app.DELIVERY} {app.FINAL} {refs} INDEPENDENT_SESSION_CONFIRMED '
                  f'SAME_ACCOUNT_REVIEW_NO_DEVELOPMENT_ATTESTED NO_FIFO {local}')
         self.data[f'issues/comments/{EXACT}'] = self.exact
         self.mod.api.side_effect = self.data.__getitem__
@@ -109,7 +112,7 @@ class Integration(unittest.TestCase):
     def test_invalid_or_stale(self):
         for change in [dict(body='wrong'), dict(created_at='2026-12-13T21:04:00Z',
                                                 updated_at='2026-12-13T21:04:00Z')]:
-            with patch.dict(self.owner, change), self.assertRaisesRegex(RuntimeError, 'Owner retry|retry review'):
+            with patch.dict(self.exact, change), self.assertRaisesRegex(RuntimeError, 'Owner retry|retry review'):
                 self.retry()
         self.assertFalse(self.window.exists())
         self.mod.nft.assert_not_called()
@@ -162,7 +165,7 @@ class Integration(unittest.TestCase):
     def test_exact_tuple(self):
         words = self.exact['body'].split()
         for i, field in enumerate(('scope', 'commit', 'tree', 'stage', 'caller', 'host', 'binding',
-                                   'elf', 'main', 'review', 'transition', 'session', 'attestation',
+                                   'elf', 'delivery', 'main', 'docs', 'storage', 'review', 'session', 'attestation',
                                    'fifo', 'prerequisites')):
             altered = words.copy()
             altered[i] = '0' * len(words[i])
@@ -173,7 +176,7 @@ class Integration(unittest.TestCase):
         for row in (self.review, self.exact):
             for change in (dict(id=1), dict(issue_url='wrong'), dict(updated_at='edited'),
                            dict(user=dict(id=42, login='other')), dict(body='HOLD'),
-                           dict(created_at='2026-12-13T21:05:00Z', updated_at='2026-12-13T21:05:00Z')):
+                           dict(created_at='2026-12-13T21:04:00Z', updated_at='2026-12-13T21:04:00Z')):
                 with self.subTest(row=row['id'], change=change), patch.dict(row, change):
                     self.assert_blocked()
         with patch.dict(self.exact, author_association='MEMBER'):
@@ -212,14 +215,96 @@ class Integration(unittest.TestCase):
         self.host._collect.assert_not_called()
 
     def test_foreign_marker_on_release(self):
-        dump = json.dump
-        def replace(*args, **kwargs):
-            dump(*args, **kwargs)
-            self.active.unlink()
-            self.active.write_bytes(b'foreign')
-        with patch.object(json, 'dump', replace), self.assertRaisesRegex(ValueError, 'ownership'):
+        foreign = self.root / 'foreign'
+        foreign.write_bytes(b'foreign')
+        release = self.app.release
+
+        def contend(marker):
+            # After the final ownership check, immediately before disposition.
+            with self.assertRaises(PermissionError):
+                foreign.replace(self.active)
+            with self.assertRaises(PermissionError):
+                self.active.unlink()
+            release(marker)
+
+        with patch.object(self.app, 'release', side_effect=contend) as attempt:
             self.retry()
-        self.assertEqual(self.active.read_bytes(), b'foreign')
+        attempt.assert_called_once()
+        self.assertFalse(self.active.exists())
+        self.assertEqual(foreign.read_bytes(), b'foreign')
+
+    def test_release_error_retains_marker(self):
+        with patch.object(self.app, 'release', side_effect=OSError('disposition')):
+            with self.assertRaisesRegex(OSError, 'disposition'):
+                self.retry()
+        self.assertEqual(len(self.active.read_bytes()), 32)
+
+    def test_one_grant_only(self):
+        # The rejected caller uses exactly this immutable verifier and argument set.
+        with self.assertRaisesRegex(RuntimeError, 'Owner retry authorization'):
+            fixtures.c.authorize(self.mod.api, self.app.DELIVERY, 7681214469, EXACT, 117, 7681378360)
+        with self.assertRaisesRegex(RuntimeError, 'Owner retry authorization'):
+            self.app.retry('tcp4', REVIEW, OWNER_COMMENT)
+        with self.assertRaises(KeyError):
+            self.app.retry('tcp4', REVIEW, EXACT + 1)
+        for args in (['tcp4', str(EXACT)], ['tcp4', str(OWNER_COMMENT), *map(str, IDS)]):
+            with self.assertRaises(SystemExit):
+                stage_tcp4.main(args)
+        self.assertFalse(self.active.exists() or self.window.exists())
+        self.host._collect.assert_not_called()
+        del self.data[f'issues/comments/{OWNER_COMMENT}']
+        self.assertEqual(self.retry(), self.window)
+
+    def test_rejected_caller_offline(self):
+        # Read only the sha256-pinned 5baa source exported by the offline runner.
+        path = Path(os.environ['G02_REJECTED_SOURCE'])
+        old = self.app.pinned(path, '1266f6d600093e51ced51ac8690f952bb4c9ff5e72ac3631985db94ba0ef2cfe')
+        old.HERE, old.pinned = self.app.HERE, self.app.pinned
+        with self.assertRaisesRegex(RuntimeError, 'Owner retry authorization'):
+            old.retry('tcp4', EXACT)
+        self.assertFalse(self.active.exists() or self.window.exists())
+        self.host._collect.assert_not_called()
+        self.mod.live_guard.assert_not_called()
+        self.mod.nft.assert_not_called()
+
+    def test_measurement(self):
+        del self.data[f'issues/comments/{EXACT}']
+        del self.data[f'issues/comments/{OWNER_COMMENT}']
+        self.mod.live_guard.return_value['utc'] = 'different'
+        with patch.object(stage_tcp4, 'stage', return_value=self.app), \
+                patch('sys.stdout', new_callable=io.StringIO) as output, \
+                patch.object(self.app, 'acquire', side_effect=AssertionError):
+            stage_tcp4.main(['measure', str(REVIEW)])
+        self.assertEqual(output.getvalue(), self.exact['body'].split()[-1] + '\n')
+        self.assertFalse(self.active.parent.exists() or self.window.exists())
+        self.host._collect.assert_not_called()
+        self.mod.nft.assert_not_called()
+        self.data[f'issues/comments/{EXACT}'] = self.exact
+        self.mod.live_guard.return_value['states'] = {'main': 'changed'}
+        self.assertNotEqual(self.app.measure(REVIEW), output.getvalue().strip())
+        self.assert_blocked()
+
+    def test_measurement_failure_closed(self):
+        self.mod.live_guard.side_effect = RuntimeError('private report')
+        with patch.object(stage_tcp4, 'stage', return_value=self.app), \
+                patch('sys.stdout', new_callable=io.StringIO) as output, \
+                self.assertRaisesRegex(SystemExit, '^measurement stopped$'):
+            stage_tcp4.main(['measure', str(REVIEW)])
+        self.assertEqual(output.getvalue(), '')
+        self.assertFalse(self.active.parent.exists() or self.window.exists())
+
+    def test_transition_regressions(self):
+        for key, change in [
+            ('issues/comments/7681214469', dict(updated_at='edited')),
+            ('issues/comments/7681378360', dict(body='HOLD')),
+            ('pulls/117', dict(merged_at='2026-12-13T21:04:31Z')),
+            ('commits/' + fixtures.STORAGE_HEAD, dict(parents=[])),
+            ('git/trees/' + fixtures.c.RUN_TREE + '?recursive=1', dict(truncated=True)),
+            ('contents/.gitignore?ref=' + fixtures.STORAGE_HEAD, dict(sha='0'*40)),
+            ('contents/' + fixtures.c.PATH + '?ref=' + self.app.DELIVERY, dict(sha='0'*40)),
+        ]:
+            with self.subTest(key=key), patch.dict(self.data[key], change):
+                self.assert_blocked()
 
     def test_original_wins_after_retry_precheck(self):
         barrier = Barrier(2, timeout=10)
@@ -253,10 +338,10 @@ class Integration(unittest.TestCase):
         with ThreadPoolExecutor(1) as pool:
             retry = pool.submit(self.retry)
             barrier.wait()
-            token = self.active.read_bytes()
+            self.assertTrue(self.active.exists())
             with self.assertRaises(FileExistsError):
                 self.host.run_case('tcp4')
-            self.assertEqual(token, self.active.read_bytes())
+            self.assertTrue(self.active.exists())
             barrier.wait()
             self.assertEqual(retry.result(), self.window)
         self.assertFalse(self.active.exists())
@@ -264,16 +349,16 @@ class Integration(unittest.TestCase):
 
     def test_two_retries_one_exclusive_create(self):
         barrier = Barrier(2, timeout=10)
-        original = Path.open
-        def synchronized(path, mode='r', *args, **kwargs):
-            if path == self.active and mode == 'x':
+        original = self.app.acquire
+
+        def synchronized(path):
+            self.assertEqual(path, self.active)
+            barrier.wait()
+            try:
+                return original(path)
+            finally:
                 barrier.wait()
-                try:
-                    return original(path, mode, *args, **kwargs)
-                finally:
-                    barrier.wait()
-            return original(path, mode, *args, **kwargs)
-        with patch.object(Path, 'open', synchronized), ThreadPoolExecutor(2) as pool:
+        with patch.object(self.app, 'acquire', synchronized), ThreadPoolExecutor(2) as pool:
             futures = [pool.submit(self.retry) for _ in range(2)]
             self.assertCountEqual([type(f.exception()) for f in futures], [type(None), FileExistsError])
         self.host._collect.assert_called_once()
