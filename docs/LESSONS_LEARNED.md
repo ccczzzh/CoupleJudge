@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.21  
+**Version:** 4.22  
 **Created / updated:** 2026-12-13 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1767,3 +1767,10 @@ Developer scoped evidence: Python 3.13.5 offline test of exact 15,000-byte extra
 **Status:** diagnosed in preparation; no remote mutation in failed attempts. First registry preparation stopped at hash format assertion before write (specific offending key not captured; cause of invalid value not established). Second preparation re-read twelve exact remote files, recalculated hashes, verified manifest and 848-record candidate preserving 832 prior entries; connector stopped at maximum tool-call budget before candidate creation. Subsequent remote query confirmed no matching branch/PR and unchanged main. Prevention: use machine-derived hashes, include key in assertion, separate read/compute from bounded write and remote readback calls; no operational retry. This is a documentation workflow issue, not a new development task or runtime failure.
 
 - Version history 4.21 (2026-12-13): R7 field follow-up, CJ-LL-097–100; Registry 2.16 observations only; no operational pin or release gate change.
+
+**CJ-LL-100 follow-up:** first binding-document preparation stopped before write at manifest hash format assertion; manually transcribed hash had 62 instead of 64 characters. Corrective preparation derives manifest digest from remote bytes and other hashes from verified manifest, checks branch/main identity and format before any write. No runtime operation or prior evidence overwrite.
+
+### CJ-LL-101 — Exact main binding conflicts with required canonical record reconciliation (2026-12-13)
+**Status:** FIX_PREPARED, independent review and runtime NOT_EXECUTED. Revision 2 authorize() pins original main `37f4475c085894aafec4b4d69200ac38b391d775`; required document merge would fail exact-main check. Confirmed source-level dependency conflict, not an observed failed installation. [Binding-only correction](https://github.com/ccczzzh/CoupleJudge/commit/01bbd529ff32df452e748d2985fdf31e2299c7a8) / [handoff](https://github.com/ccczzzh/CoupleJudge/pull/112#issuecomment-7676608163): fixed Base retained, exact PR112 final reviewed HEAD and actual merge SHA/ordered parents/tree verified by candidate logic, four existing docs only; immutable independent review and later exact Owner install-only authorization preserved. [Incremental test report](https://github.com/ccczzzh/CoupleJudge/blob/01bbd529ff32df452e748d2985fdf31e2299c7a8/Development/Review/G02_R7_20261213/egress-review/revision2/binding-result.txt) SHA256 `1f3b6ee92b93eebd94c30154cd099eb45fa241c67b937b577654fc68d33f812a`: developer-reported 23/23 synthetic authorization cases within one unittest method, exit 0. Coordinator remote hashes and function comparison matched, not an independent review or rerun. Rule and existing verify/install/live guard functions unchanged. Prevention: bind approved documentation transition and exact final merge instead of relaxing main checks or repeatedly hardcoding new commits; never infer authorization from review. Real nft compatibility, all field probes, FIFO and DB operations pending. Historical Revision 2 PASS_SCOPED remains limited to exact bytes.
+
+- Version history 4.22 (2026-12-13): CJ-LL-101 binding-only candidate, same PR112 record workflow; Registry 2.16 candidate updated with five immutable references; no operational baseline promotion.

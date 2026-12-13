@@ -34,15 +34,15 @@
     "counts_by_type": {
       "FILE_SHA256": 180,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 172,
-      "SCRIPT_SHA256": 196,
-      "MANIFEST_SHA256": 89,
+      "REPORT_SHA256": 173,
+      "SCRIPT_SHA256": 198,
+      "MANIFEST_SHA256": 90,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 60,
       "CONTAINER_ID": 6,
       "NETWORK_ID": 22,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 49,
+      "GIT_COMMIT": 50,
       "GIT_TREE": 3,
       "GIT_BLOB": 35,
       "VOLUME_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 709,
-    "total_records": 848,
+    "file_sha256_count": 713,
+    "total_records": 853,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -122,7 +122,7 @@
       "2026-12-13 R4 actual creation/stop and R5 candidate: 11 new observation/evidence references, 800 original records unchanged; no operational pin promotion, no Windows correction/runtime acceptance.",
       "2026-12-13 R5 actual start/stop and partial read-only diagnosis, R6 candidate: 14 new observation/evidence references, all 811 prior records unchanged; no operational pin promotion, no Windows R6 runtime acceptance."
     ],
-    "distinct_64_hex_values_records_only": 685
+    "distinct_64_hex_values_records_only": 689
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -11267,6 +11267,86 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/eb244ab301e9ab2197922d7922b339dfc86e2075/Development/Review/G02_R7_20261213/field-execution.json",
       "date": "2026-12-13",
       "checkpoint_commit": "eb244ab301e9ab2197922d7922b339dfc86e2075"
+    },
+    "CJ_G02_EGRESS_R2_BINDING_DELIVERY": {
+      "type": "GIT_COMMIT",
+      "value": "01bbd529ff32df452e748d2985fdf31e2299c7a8",
+      "object": "binding-only delivery",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Remote exact bytes/hash matched; developer 23 synthetic authorization cases PASS; independent review pending; no live install authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/01bbd529ff32df452e748d2985fdf31e2299c7a8",
+      "date": "2026-12-13",
+      "checkpoint_commit": "01bbd529ff32df452e748d2985fdf31e2299c7a8"
+    },
+    "CJ_G02_EGRESS_R2_BINDING_INSTALLER": {
+      "type": "SCRIPT_SHA256",
+      "value": "d476ca85d90e1b3f61feedf12e964fed7a1c25774393e295661b1cd423ca9e4f",
+      "object": "install.py",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Remote exact bytes/hash matched; developer 23 synthetic authorization cases PASS; independent review pending; no live install authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/01bbd529ff32df452e748d2985fdf31e2299c7a8/Development/Review/G02_R7_20261213/egress-review/revision2/install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "01bbd529ff32df452e748d2985fdf31e2299c7a8"
+    },
+    "CJ_G02_EGRESS_R2_BINDING_TESTS": {
+      "type": "SCRIPT_SHA256",
+      "value": "d12da98ed836bfafdb516c0645b40aa5de8bf8ece4c501dda768f4cf97098928",
+      "object": "test_install.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote exact bytes/hash matched; developer 23 synthetic authorization cases PASS; independent review pending; no live install authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/01bbd529ff32df452e748d2985fdf31e2299c7a8/Development/Review/G02_R7_20261213/egress-review/revision2/test_install.py",
+      "date": "2026-12-13",
+      "checkpoint_commit": "01bbd529ff32df452e748d2985fdf31e2299c7a8"
+    },
+    "CJ_G02_EGRESS_R2_BINDING_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "1f3b6ee92b93eebd94c30154cd099eb45fa241c67b937b577654fc68d33f812a",
+      "object": "binding-result.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote exact bytes/hash matched; developer 23 synthetic authorization cases PASS; independent review pending; no live install authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/01bbd529ff32df452e748d2985fdf31e2299c7a8/Development/Review/G02_R7_20261213/egress-review/revision2/binding-result.txt",
+      "date": "2026-12-13",
+      "checkpoint_commit": "01bbd529ff32df452e748d2985fdf31e2299c7a8"
+    },
+    "CJ_G02_EGRESS_R2_BINDING_MANIFEST": {
+      "type": "MANIFEST_SHA256",
+      "value": "d86680ab048f6d2b38898ea3bb672e2e2e1edcf2ab65398207fe75f9c0285ea2",
+      "object": "SHA256SUMS",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Remote exact bytes/hash matched; developer 23 synthetic authorization cases PASS; independent review pending; no live install authority",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — G02 R7 live preparation and egress Revision 2 scoped review"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/01bbd529ff32df452e748d2985fdf31e2299c7a8/Development/Review/G02_R7_20261213/egress-review/revision2/SHA256SUMS",
+      "date": "2026-12-13",
+      "checkpoint_commit": "01bbd529ff32df452e748d2985fdf31e2299c7a8"
     }
   },
   "network_baseline": {
@@ -12275,6 +12355,12 @@
       "version": "2.16",
       "change": "R7 field and egress initial/Revision 2 observations; 16 new references; all 832 prior record objects unchanged; no operational baseline promotion or field isolation acceptance.",
       "prior_registry_blob": "f4f9e244b7fe787aebbd25c4920f20798a3f2d0a"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.16",
+      "change": "Same unmerged PR112 candidate increment: five immutable binding-only references; prior 848 records unchanged, 853 total; unchanged rule reference reused; no operational pin change, review or runtime approval.",
+      "prior_registry_blob": "b4db2fb770821e8d3cb77dbb7b6c93b8feb0052d"
     }
   ],
   "diagnostic_image_inventory": {
