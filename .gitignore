@@ -13,3 +13,4 @@ backend/instance/
 *.sqlite3-journal
 *.sqlite3-wal
 *.sqlite3-shm
+/Testing/Runs/G02_20261213_NETNS/
