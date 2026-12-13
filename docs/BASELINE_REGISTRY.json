@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.08",
+  "version": "2.09",
   "updated": "2026-12-13",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -40,7 +40,7 @@
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 59,
       "CONTAINER_ID": 3,
-      "NETWORK_ID": 14,
+      "NETWORK_ID": 15,
       "IMAGE_ID": 5,
       "GIT_COMMIT": 46,
       "GIT_TREE": 3,
@@ -52,7 +52,7 @@
       "LOCAL_PATH": 2
     },
     "file_sha256_count": 655,
-    "total_records": 780,
+    "total_records": 781,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -113,9 +113,10 @@
       "2026-12-11 CJ-LL-077 gate-only R4: two historical uploaded source/report hashes independently rehashed; all 745 previous records retained; no runtime pin promotion or independent Windows execution.",
       "2026-12-12 PR94: 6 immutable historical candidate/merge/source/test evidence references; independent source and original-output hash checks match; actual 14/14 WSL execution developer-reported, not independent execution. No operational pin, trusted-host or Native acceptance promotion.",
       "2026-12-13 PR98 reconciliation: 19 historical references (7 fixed merged candidates, 7 merges, PR105 unmerged R1, PR105 evidence archive and 3 PR103 evidence hashes); all 753 prior record objects unchanged. Prior independent evidence checks reused, not new execution or new local measurement; original missing scan outputs not reconstructed. No operational pin promotion.",
-      "2026-12-13 PR105 R2: eight historical candidate/source/evidence references, 772 prior records unchanged. Reused independent scoped source/transport review; developer full ZIP/log readback, no rerun or independent real MySQL acceptance. No operational pins or approval changes."
+      "2026-12-13 PR105 R2: eight historical candidate/source/evidence references, 772 prior records unchanged. Reused independent scoped source/transport review; developer full ZIP/log readback, no rerun or independent real MySQL acceptance. No operational pins or approval changes.",
+      "2026-12-13 G02 host: one owner-reported bridge ID OBSERVED_UNAPPROVED, 780 prior records unchanged; no normalized config equivalence or approved pin transition; no new runtime target authority."
     ],
-    "distinct_64_hex_values_records_only": 621
+    "distinct_64_hex_values_records_only": 622
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -10172,6 +10173,22 @@
       "verification": "DEVELOPER_ARCHIVE_MEMBER_HASH_MATCH",
       "object": "PR105 R2 original synthetic harness run_receipt.py",
       "value": "66828233e0ce3eeacef8011fd6ff082ce8e5f8f735b0fd74f1c8bb46c9dca79b"
+    },
+    "NETWORK_G02_20261213_OBSERVED_BRIDGE": {
+      "type": "NETWORK_ID",
+      "value": "ede10f567b64c7dbb178b11b6cf27eccb925790ead5a0da6da06149ffa5fbe39",
+      "object": "bridge",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "OWNER_REPORTED_2026-12-13_11:55_UTC; 10 networks, 9 IDs match, zero active endpoints; exact config/Options/IPAM NOT_VERIFIED; no approved transition",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — Host engine restored, target missing (11:55 UTC operator observation)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7671766088",
+      "date": "2026-12-13",
+      "checkpoint_commit": "343a87df68433b80679932c711d1dab590fda45e"
     }
   },
   "network_baseline": {
@@ -11132,6 +11149,12 @@
       "version": "2.08",
       "change": "PR105 R2 scoped review and corrective evidence; 8 historical refs, 780 records; CJ-LL-087 remains OPEN; no operational pin promotion.",
       "prior_registry_blob": "8bb6b93f2224189b9142d56ccc7191187f2a341a"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.09",
+      "change": "G02 host inventory observed bridge only; 781 records; 780 originals unchanged; no operational pin promotion.",
+      "prior_registry_blob": "ba7d54b5b33394f90bd647bdca08975f17255894"
     }
   ],
   "diagnostic_image_inventory": {
