@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.07",
+  "version": "2.08",
   "updated": "2026-12-13",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,25 +34,25 @@
     "counts_by_type": {
       "FILE_SHA256": 173,
       "GATE_SHA256": 3,
-      "REPORT_SHA256": 143,
-      "SCRIPT_SHA256": 178,
+      "REPORT_SHA256": 145,
+      "SCRIPT_SHA256": 179,
       "MANIFEST_SHA256": 88,
       "TOOL_SHA256": 8,
-      "ARCHIVE_SHA256": 57,
+      "ARCHIVE_SHA256": 59,
       "CONTAINER_ID": 3,
       "NETWORK_ID": 14,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 45,
+      "GIT_COMMIT": 46,
       "GIT_TREE": 3,
-      "GIT_BLOB": 33,
+      "GIT_BLOB": 35,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 650,
-    "total_records": 772,
+    "file_sha256_count": 655,
+    "total_records": 780,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -112,9 +112,10 @@
       "2026-12-08 fixed-HEAD review supersedes pending-review qualification on the three Registry increment delivery references only. EVIDENCE_LIMIT CLOSED. The technical governance snapshot and operational pins remain unchanged.",
       "2026-12-11 CJ-LL-077 gate-only R4: two historical uploaded source/report hashes independently rehashed; all 745 previous records retained; no runtime pin promotion or independent Windows execution.",
       "2026-12-12 PR94: 6 immutable historical candidate/merge/source/test evidence references; independent source and original-output hash checks match; actual 14/14 WSL execution developer-reported, not independent execution. No operational pin, trusted-host or Native acceptance promotion.",
-      "2026-12-13 PR98 reconciliation: 19 historical references (7 fixed merged candidates, 7 merges, PR105 unmerged R1, PR105 evidence archive and 3 PR103 evidence hashes); all 753 prior record objects unchanged. Prior independent evidence checks reused, not new execution or new local measurement; original missing scan outputs not reconstructed. No operational pin promotion."
+      "2026-12-13 PR98 reconciliation: 19 historical references (7 fixed merged candidates, 7 merges, PR105 unmerged R1, PR105 evidence archive and 3 PR103 evidence hashes); all 753 prior record objects unchanged. Prior independent evidence checks reused, not new execution or new local measurement; original missing scan outputs not reconstructed. No operational pin promotion.",
+      "2026-12-13 PR105 R2: eight historical candidate/source/evidence references, 772 prior records unchanged. Reused independent scoped source/transport review; developer full ZIP/log readback, no rerun or independent real MySQL acceptance. No operational pins or approval changes."
     ],
-    "distinct_64_hex_values_records_only": 616
+    "distinct_64_hex_values_records_only": 621
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -10043,6 +10044,134 @@
       "verification": "PRIOR_INDEPENDENT_ORIGINAL_EVIDENCE_VERIFIED; NO_NEW_EXECUTION",
       "object": "PR103 scoped recommendation regression harness",
       "value": "0f0bccbc1039d9684a604942cae998ca34c873e18c3120f27ce9c96d61497a0e"
+    },
+    "CJ_PR105_R2_FIXED_CANDIDATE": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "GIT_COMMIT",
+      "verification": "REMOTE_HEAD_AND_PRIOR_SCOPED_REVIEW",
+      "object": "PR105 R2 fixed unmerged candidate",
+      "value": "37bdfe4634e8944b3a49af6b7ea14a83594a882a"
+    },
+    "CJ_PR105_R2_SERVICE_BLOB": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "GIT_BLOB",
+      "verification": "SOURCE_BLOB_AND_ARCHIVE_MEMBER_MATCH",
+      "object": "backend/app/services/g02_account_closure_candidate.py",
+      "value": "222860368a97b1336ec3b60e58af650f618cf87a"
+    },
+    "CJ_PR105_R2_TEST_BLOB": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "GIT_BLOB",
+      "verification": "PRIOR_REMOTE_AND_INDEPENDENT_REVIEW_MATCH",
+      "object": "backend/tests/test_account_closure.py",
+      "value": "2b45b88d9f1667fa3c7d138ca90bb7d91885a6a5"
+    },
+    "CJ_PR105_R2_FULL_ARCHIVE_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "ARCHIVE_SHA256",
+      "verification": "DEVELOPER_READBACK_CRC_8_8_MANIFEST_7_7",
+      "object": "PR105 R2 full 10799-byte ZIP",
+      "value": "2d2337bc4c5a78aea5236dbdd4917f22a70f4a9283e14548ad2d79c49050dfa8"
+    },
+    "CJ_PR105_R2_COMPACT_ARCHIVE_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "ARCHIVE_SHA256",
+      "verification": "PRIOR_INDEPENDENT_TRANSPORT_HASH_MATCH",
+      "object": "PR105 R2 compact 3355-byte evidence ZIP",
+      "value": "7932bf06760a3d7b7085830e389511ee55901803790c5cb1ad773ee7d207030d"
+    },
+    "CJ_PR105_R2_R1_REPRODUCTION_LOG_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "REPORT_SHA256",
+      "verification": "DEVELOPER_ARCHIVE_MEMBER_HASH_AND_LOG_READBACK",
+      "object": "PR105 R1 simulated scope-entry failure log",
+      "value": "e0fc1db20157018b6f8ca846df966fad01cffddc2b2e14b020cf5cc3967f8935"
+    },
+    "CJ_PR105_R2_REGRESSION_LOG_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "REPORT_SHA256",
+      "verification": "DEVELOPER_ARCHIVE_MEMBER_HASH_AND_LOG_READBACK",
+      "object": "PR105 R2 eight-method synthetic regression log",
+      "value": "69b6922b7343552ced8274fe674372f70c5cd273c1b024d2fe2c2b999c3d8ca4"
+    },
+    "CJ_PR105_R2_HARNESS_SHA256": {
+      "status": "HISTORICAL_REFERENCE",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — P0-26 / G02 R2 reviewed; isolated MySQL acceptance authorized"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7670709633",
+      "date": "2026-12-13",
+      "checkpoint_commit": "37bdfe4634e8944b3a49af6b7ea14a83594a882a",
+      "type": "SCRIPT_SHA256",
+      "verification": "DEVELOPER_ARCHIVE_MEMBER_HASH_MATCH",
+      "object": "PR105 R2 original synthetic harness run_receipt.py",
+      "value": "66828233e0ce3eeacef8011fd6ff082ce8e5f8f735b0fd74f1c8bb46c9dca79b"
     }
   },
   "network_baseline": {
@@ -10997,6 +11126,12 @@
       "version": "2.07",
       "change": "PR97–PR105 scoped reconciliation; 19 historical refs, 753 prior records unchanged, 772 total; LL4.12, PR105 merge blocker retained. No runtime or gate promotion.",
       "prior_registry_blob": "de534f41ac971cbc87da8da78e48d9964b35c27d"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "2.08",
+      "change": "PR105 R2 scoped review and corrective evidence; 8 historical refs, 780 records; CJ-LL-087 remains OPEN; no operational pin promotion.",
+      "prior_registry_blob": "8bb6b93f2224189b9142d56ccc7191187f2a341a"
     }
   ],
   "diagnostic_image_inventory": {
