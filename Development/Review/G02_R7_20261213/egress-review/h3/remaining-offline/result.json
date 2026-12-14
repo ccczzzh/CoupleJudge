@@ -1,0 +1,33 @@
+{
+  "start": "2026-12-14T18:41:31.1379017Z",
+  "end": "2026-12-14T18:41:31.6317947Z",
+  "command": ".venv/Scripts/python.exe -I -B Development/Stage/G02-7709805061/Development/Review/G02_R7_20261213/egress-review/h3/test_remaining_window.py",
+  "exit": 0,
+  "parent": "3db575d79448ec46365a7201479c8307703cf9a6",
+  "main": "39d16731ad3a379c611b4b3e5aa894384b0e0f8d",
+  "LL": "4.28",
+  "registry": "2.22",
+  "tools": "Windows Python 3.13.15",
+  "scope": "G02 negative sequence only, synthetic in-memory events, counters and guard callbacks. No live authority, adapter, measurement, Echo, DB or runtime test.",
+  "files": [
+    {
+      "name": "remaining_window.py",
+      "sha256": "52ED54A634FD972007420BF4A7BAABCD21205C4B8516FD1BE40B8C84983C104B"
+    },
+    {
+      "name": "test_remaining_window.py",
+      "sha256": "CF66522C3A82D52AAA969A802DD49F01FF6D4EC69A2C09D54C6C1A2F6EEFB68D"
+    },
+    {
+      "name": "host.py",
+      "sha256": "767C59D80A7655BC93E6A66E2BE500A4700C0A49D9B5888636736941CCA8B2AF"
+    },
+    {
+      "name": "h3_preflight.py",
+      "sha256": "A2CCA437EEF2A701C8E695568F7AAB67BADCD096ED71467F5C89C37F7015FE9B"
+    }
+  ],
+  "unchanged": true,
+  "stdout": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+  "stderr": "CE86C54EFE963A82FDC7C63CBBA57091F0AD58E8E6AB40318057745EF727B704"
+}
