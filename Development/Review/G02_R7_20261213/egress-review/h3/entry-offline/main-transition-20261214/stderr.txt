@@ -1,0 +1,14 @@
+test_actual_graph (builtins.Transition.test_actual_graph) ... ok
+test_wrong_joint_merge (builtins.Transition.test_wrong_joint_merge) ... ok
+test_reordered_parents_120 (builtins.Transition.test_reordered_parents_120) ... ok
+test_reordered_joint_candidate_parents (builtins.Transition.test_reordered_joint_candidate_parents) ... ok
+test_wrong_joint_tree_or_main (builtins.Transition.test_wrong_joint_tree_or_main) ... ok
+test_wrong_joint_path_status_blob (builtins.Transition.test_wrong_joint_path_status_blob) ... ok
+test_wrong_joint_review (builtins.Transition.test_wrong_joint_review) ... ok
+test_stale_live_main_and_predecessor (builtins.Transition.test_stale_live_main_and_predecessor) ... ok
+test_premerge_review_not_reusable (builtins.Transition.test_premerge_review_not_reusable) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK

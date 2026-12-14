@@ -1,0 +1,20 @@
+{
+  "scope": "Incremental PR120 exact graph, source parent and old review rejection only",
+  "prior": "d56c1a9a97b5f3d560d606fa9770605cbb0669dd",
+  "main": "bba25393c68d2e105fe1032b90cda017c3719878",
+  "main_tree": "b7f6d84bd9a1a54523b545ca4442af7448cc3146",
+  "review": 7715919662,
+  "environment": "Linux x86_64 Python 3.13.5",
+  "command": "python -I -B run_binding_delta.py (copy runner into isolated directory beside exact stage_remaining.py, test_stage_remaining.py and continuation_binding.py)",
+  "compile": "2/2 PASS (entire changed source and test)",
+  "tests": "9/9 PASS, 0.002 s, exit 0",
+  "sha256": {
+    "stage_remaining": "f915ce7077981d8d4ebc4e95a79724d391ac977a3c03c33b700c12fa996cc3b4",
+    "test_stage_remaining": "815d96d70e998a16e2de967333ef3f1a00cdc2eb7a385da8656237b7c4e9506e",
+    "continuation_binding": "eb1a5b7b49d13ded1bed99fb9d0fc74a00b5918510e77df94e249527421a4139",
+    "runner": "a3f4dec98813db3461795aa8afac1a332da505db72512d2b2c56cc2a35ac7221",
+    "stdout": "7dd864fd7073b35c4f05ee56bba6d0a12951ea8cde80d0868859202adc1fd230",
+    "stderr": "f7fa08e06b8d0b5e9ec2140defc9463e8676d068b95bec0977ef3bd1d7ce03c0"
+  },
+  "limits": "Actual pinned continuation_binding loaded, exact Transition class selectively executed from full test file; previous PR116/117 transitions mocked as in existing fixture, no old unaffected tests rerun, no full test suite, Windows native lock, live resources, field or DB operations. Audit guard denies socket and subprocess. No new authority."
+}

@@ -16,13 +16,30 @@ from pathlib import Path
 from types import ModuleType
 
 HERE = Path(__file__).resolve().parent
-BASE = 'daae944bfae5dcc13631b372209be72ed5bec2dd'
-BASE_TREE = 'aa5d711e74651e04fd71c01d22bcf24d1c599eab'
+BASE = 'd56c1a9a97b5f3d560d606fa9770605cbb0669dd'
+BASE_TREE = '93154b02d49216dba458e9175e8ced0e97ba6013'
 PR118 = '39d16731ad3a379c611b4b3e5aa894384b0e0f8d'
 DOC = 'b320b201142783b359af98a0e5a29fd59bc90426'
-TREE = '60837d44b00af519e03ca1a15dc7389a29f9eabe'
+PR119_TREE = '60837d44b00af519e03ca1a15dc7389a29f9eabe'
+PR119_MAIN = '32146f7db268c17ae3eae092d06f589a5bb813b0'
+PR120_HEAD = '918cd09cdad8b059ecc096052cb4681b1ee12209'
+PR120_PARENTS = ('e72f91a0bbd46498e57eea23217cb0bdb0cf4a7e',
+                 '0eb6ca54556e987e151e3e39dc99954b97bd39e5')
+TREE = 'b7f6d84bd9a1a54523b545ca4442af7448cc3146'
 PLAN = '063fb28e588847a2de8d980031d2355ed410c74d'
-MAIN = '32146f7db268c17ae3eae092d06f589a5bb813b0'
+MAIN = 'bba25393c68d2e105fe1032b90cda017c3719878'
+PR120_FILES = {
+    ('AGENTS.md', 'modified', '24caf80dd7787e4b22c5dc6d0d300c1f38768ac2'),
+    ('PROJECT_CONTROL_CENTER.md', 'modified', '0efbce34c38ca52ea799829f8db4557c7450e703'),
+    ('README.en.md', 'modified', '8131687c69f04ece4eb84e8d41a969f1b1ff2a37'),
+    ('README.md', 'modified', '8baf5eef9be72354a6e590fdf4c74ac41d5013ae'),
+    ('RELEASE_EFFORT_ESTIMATE.md', 'added', '4313c94f16a565fb635a3509e83a6a20f3844716'),
+    ('TODOLIST.md', 'modified', '37e018775be35fc0305aa131e52d06e8d0995683'),
+    ('docs/BASELINE_REGISTRY.json', 'modified', '69dbbb51a5f80753e277ad0e21c7278c335cbeab'),
+    ('docs/BTWN_V1_0_Daily_Handover_2026-12-14_EOD.md', 'added', 'ef454d4d469e752ce10c524bd969666380a64e4b'),
+    ('docs/INDEX.md', 'modified', '7fd880c42fb63e26b5291489b578da7fac1109ef'),
+    ('docs/LESSONS_LEARNED.md', 'modified', 'd1d84e35fd4185781d3e36af7b248675b14c4c18'),
+}
 BRANCH = 'commits/review/g02-negative-entry-32146f7'
 DEPS = {
     'tcp4_continuation.py': '6a56672ba930fbf656d4310ee8834a462ab69b813fcfed1e97dc40af31685578',
@@ -77,11 +94,19 @@ def transition(api, b, old):
             and len(files) == 1 and files[0]['filename'] == 'TODOLIST.md'
             and files[0]['sha'] == '63f0997b66b6e022c861fdc3efda9f22e98801d1'
             and files[0]['status'] == 'modified', 'reuse transition')
-    pr, _, _, main, files, _ = b.merged(api, 119, PR118, DOC, TREE)
-    require(main == MAIN and len(files) == 3 and {f['filename'] for f in files} == {
+    pr, _, _, main, files, _ = b.merged(api, 119, PR118, DOC, PR119_TREE)
+    require(main == PR119_MAIN and len(files) == 3 and {f['filename'] for f in files} == {
         'TODOLIST.md', 'docs/LESSONS_LEARNED.md', 'docs/BASELINE_REGISTRY.json'}
         and all(f['status'] == 'modified' for f in files), 'record transition')
-    return main, pr['merged_at']
+    joint, _, _, final, files, candidate = b.merged(api, 120, PR119_MAIN, PR120_HEAD, TREE)
+    require(final == MAIN and joint['merged_at'] > pr['merged_at']
+            and tuple(x['sha'] for x in candidate['parents']) == PR120_PARENTS
+            and len(files) == len(PR120_FILES)
+            and {(f['filename'], f['status'], f['sha']) for f in files} == PR120_FILES,
+            'joint document transition')
+    b.review(api, 7715919662, joint,
+             f'PASS_SCOPED PR120_JOINT_TEN_PATH {PR120_HEAD} {TREE} {PR119_MAIN} {PR119_TREE}')
+    return final, joint['merged_at']
 
 
 def exact(api, ref, sha, tree):

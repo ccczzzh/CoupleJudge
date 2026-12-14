@@ -155,13 +155,47 @@ class Transition(unittest.TestCase):
 }''')
         self.old = NS(FINAL=legacy.FINAL, transitions=Mock())
         self.previous = self.rows['commits/' + e.PR118]
-        self.current = self.rows['commits/' + e.MAIN]
+        self.current = self.rows['commits/' + e.PR119_MAIN]
+        # PR120 reduced immutable readback after the one actual Main merge.
+        old_main = '32146f7db268c17ae3eae092d06f589a5bb813b0'
+        head = '918cd09cdad8b059ecc096052cb4681b1ee12209'
+        final = 'bba25393c68d2e105fe1032b90cda017c3719878'
+        tree = 'b7f6d84bd9a1a54523b545ca4442af7448cc3146'
+        repo = dict(full_name='ccczzzh/CoupleJudge')
+        def commit(sha, parents):
+            return dict(sha=sha, commit=dict(tree=dict(sha=tree)),
+                        parents=[dict(sha=p) for p in parents])
+        self.rows['pulls/120'] = dict(number=120, merged=True, state='closed',
+            merge_commit_sha=final, merged_at='2026-12-14T22:26:35Z',
+            base=dict(ref='main', repo=repo), head=dict(sha=head, repo=repo), user=dict(id=28344912))
+        self.joint = self.rows['commits/' + head] = commit(head, (
+            'e72f91a0bbd46498e57eea23217cb0bdb0cf4a7e', '0eb6ca54556e987e151e3e39dc99954b97bd39e5'))
+        self.final = self.rows['commits/' + final] = commit(final, (old_main, head))
+        paths = (
+            ('AGENTS.md', 'modified', '24caf80dd7787e4b22c5dc6d0d300c1f38768ac2'),
+            ('PROJECT_CONTROL_CENTER.md', 'modified', '0efbce34c38ca52ea799829f8db4557c7450e703'),
+            ('README.en.md', 'modified', '8131687c69f04ece4eb84e8d41a969f1b1ff2a37'),
+            ('README.md', 'modified', '8baf5eef9be72354a6e590fdf4c74ac41d5013ae'),
+            ('RELEASE_EFFORT_ESTIMATE.md', 'added', '4313c94f16a565fb635a3509e83a6a20f3844716'),
+            ('TODOLIST.md', 'modified', '37e018775be35fc0305aa131e52d06e8d0995683'),
+            ('docs/BASELINE_REGISTRY.json', 'modified', '69dbbb51a5f80753e277ad0e21c7278c335cbeab'),
+            ('docs/BTWN_V1_0_Daily_Handover_2026-12-14_EOD.md', 'added', 'ef454d4d469e752ce10c524bd969666380a64e4b'),
+            ('docs/INDEX.md', 'modified', '7fd880c42fb63e26b5291489b578da7fac1109ef'),
+            ('docs/LESSONS_LEARNED.md', 'modified', 'd1d84e35fd4185781d3e36af7b248675b14c4c18'),
+        )
+        self.files = [dict(filename=p, status=s, sha=h) for p, s, h in paths]
+        self.rows[f'compare/{old_main}...{head}'] = dict(merge_base_commit=dict(sha=old_main),
+            status='ahead', behind_by=0, files=self.files)
+        self.review120 = self.rows['issues/comments/7715919662'] = dict(id=7715919662,
+            issue_url='https://api.github.com/repos/ccczzzh/CoupleJudge/issues/120',
+            created_at='2026-12-14T22:24:11Z', updated_at='2026-12-14T22:24:11Z', user=dict(id=28344912),
+            body=f'PASS_SCOPED PR120_JOINT_TEN_PATH {head} {tree} {old_main} 60837d44b00af519e03ca1a15dc7389a29f9eabe')
 
     def verify(self):
         return e.transition(self.rows.__getitem__, b, self.old)
 
     def test_actual_graph(self):
-        self.assertEqual(self.verify(), (e.MAIN, '2026-12-14T20:07:19Z'))
+        self.assertEqual(self.verify(), ('bba25393c68d2e105fe1032b90cda017c3719878', '2026-12-14T22:26:35Z'))
         self.old.transitions.assert_called_once()
 
     def test_wrong_parent_count_118(self):
@@ -190,6 +224,68 @@ class Transition(unittest.TestCase):
         self.rows['compare/' + e.PR118 + '...' + e.DOC]['files'].append(
             dict(filename='extra', status='modified'))
         self.assertRaises(RuntimeError, self.verify)
+
+
+    def test_wrong_joint_merge(self):
+        self.rows['pulls/120']['merged'] = False
+        self.assertRaises(RuntimeError, self.verify)
+
+    def test_reordered_parents_120(self):
+        self.final['parents'].reverse()
+        self.assertRaises(RuntimeError, self.verify)
+
+    def test_reordered_joint_candidate_parents(self):
+        self.joint['parents'].reverse()
+        self.assertRaises(RuntimeError, self.verify)
+
+    def test_wrong_joint_tree_or_main(self):
+        tree = self.final['commit']['tree']
+        saved = tree['sha']
+        tree['sha'] = 'a'*40
+        self.assertRaises(RuntimeError, self.verify)
+        tree['sha'] = saved
+        other = 'c'*40
+        self.rows['pulls/120']['merge_commit_sha'] = self.final['sha'] = other
+        self.rows['commits/' + other] = self.final
+        self.assertRaises(RuntimeError, self.verify)
+
+    def test_wrong_joint_path_status_blob(self):
+        for key, value in (('filename', 'extra'), ('status', 'removed'), ('sha', 'a'*40)):
+            with self.subTest(key=key):
+                saved = self.files[0][key]
+                self.files[0][key] = value
+                self.assertRaises(RuntimeError, self.verify)
+                self.files[0][key] = saved
+        self.files.append(dict(self.files[0]))
+        self.assertRaises(RuntimeError, self.verify)
+
+    def test_wrong_joint_review(self):
+        self.review120['updated_at'] = '2026-12-14T22:25:00Z'
+        self.assertRaises(RuntimeError, self.verify)
+        self.review120['updated_at'] = self.review120['created_at']
+        self.review120['body'] = 'PASS_SCOPED different pins'
+        self.assertRaises(RuntimeError, self.verify)
+
+    def test_stale_live_main_and_predecessor(self):
+        self.rows['commits/main'] = self.current
+        self.assertRaisesRegex(RuntimeError, 'ref drift', e.identity,
+                               self.rows.__getitem__, b, self.old, e.BASE)
+        self.rows['commits/main'] = self.final
+        self.rows['commits/' + e.BASE] = dict(sha=e.BASE, commit=dict(tree=dict(sha=e.BASE_TREE)))
+        self.rows[e.BRANCH] = dict(sha=e.BASE, commit=dict(tree=dict(sha=e.BASE_TREE)),
+                                   parents=[dict(sha='daae944bfae5dcc13631b372209be72ed5bec2dd')])
+        self.assertRaisesRegex(RuntimeError, 'source parent', e.identity,
+                               self.rows.__getitem__, b, self.old, e.BASE)
+
+    def test_premerge_review_not_reusable(self):
+        _, new_merge = self.verify()
+        old_review = dict(id=7715489916, created_at='2026-12-14T22:00:00Z',
+            updated_at='2026-12-14T22:00:00Z', user=dict(id=28344912),
+            issue_url='https://api.github.com/repos/ccczzzh/CoupleJudge/issues/111',
+            body='PASS_SCOPED G02_NEGATIVE_ENTRY synthetic')
+        self.rows['issues/comments/7715489916'] = old_review
+        self.assertRaisesRegex(RuntimeError, 'entry review', e.authorize,
+            self.rows.__getitem__, b, 'measure', 'synthetic', new_merge, 7715489916, 8000000002)
 
 
 class Binding(unittest.TestCase):
