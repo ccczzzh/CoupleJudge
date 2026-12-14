@@ -2,8 +2,8 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.28  
-**Created / updated:** 2026-12-13 (Europe/London)  
+**Version:** 4.29  
+**Created / updated:** 2026-12-14 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
 
@@ -119,8 +119,9 @@
 | [CJ-LL-090](#cj-ll-090) | 2026-12-13 | G02 Docker event query format incompatibility | RESOLVED_SCOPED |
 | [CJ-LL-091](#cj-ll-091) | 2026-12-13 | G02 internal bridge actual MySQL host mapping absent | OPEN |
 | [CJ-LL-092](#cj-ll-092) | 2026-12-13 | G02 synthetic tmpfs candidate unexpected exit 255 | OPEN |
-| [CJ-LL-104](#cj-ll-104) | 2026-12-13 | G02 H3 TCP aggregate counter attribution insufficient | FIX_PREPARED |
+| [CJ-LL-104](#cj-ll-104) | 2026-12-13 | G02 H3 TCP aggregate counter attribution insufficient | RESOLVED_SCOPED |
 | [CJ-LL-105](#cj-ll-105) | 2026-12-13 | G02 main drift and bulk local run-tree Git inclusion | OPEN |
+| [CJ-LL-107](#cj-ll-107) | 2026-12-14 | PR105 stale close receipt and storage read failure | FIX_PREPARED |
 
 ## 3. Detailed records / 详细记录
 
@@ -1799,9 +1800,12 @@ Prevention: distinguish immutable comment IDs from account IDs, test coherent sa
 
 - Version history 4.25 (2026-12-13): same-account session-attestation correction in existing PR113, six new Registry references and no operational pin change. Historical strict identity HOLD remains preserved.
 
+<a id="cj-ll-104"></a>
 ### CJ-LL-104 — G02 H3 TCP aggregate counter attribution insufficient (2026-12-13)
 
-**Status:** FIX_PREPARED; original actual tcp4 INCONCLUSIVE, new field retest NOT_EXECUTED. - [Field report](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7678556657): Owner/operator-reported 2026-12-13 19:12:37–19:13:46 UTC, original fixture fa46416334baab1f55e987adb91bc33baef89d23, installed receipt SHA256 c115f2b067f156b272b6626c6984a88ed444b161a2495f3b7acdd49dd3ee986b, guard exit 0. Original ELF defdb7daed29bcea6c8eab779b9ae57cf0b3c7707e0679c9baeb81e7d789f410 ran as 65534:65534. Four retained PASS_SCOPED_REPORTED windows: udp4 +1/60, udp6 +1/80, local dns-udp4 +1/86, local dns-udp6 +1/106 (packets/bytes); distinct processes, LOCAL_DENY/NO_DELIVERY reported. No actual embedded DNS or non-loopback IPv6 acceptance. tcp4 exit 1, INCONCLUSIVE; sender one connect, receiver no delivery, IPv4 drop +2/120, other counters unchanged. Do not reinterpret as either successful egress or proven retransmission. Preserve old raw evidence and external stop record, no automatic retry.
+**Status:** RESOLVED_SCOPED for the single TCP4 retry only. [Independent evidence review](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7707833193) verified post-staging authorization, record and 8/8 files, socket witness, single segment with no retransmission, +1/60 only, quiet brackets and release. Preserve aggregate attribution limits, consumed grant, original HOLD and INCONCLUSIVE. Require independent evidence before interpreting aggregate drops. No broader H3 acceptance.
+
+**2026-12-13 historical status:** FIX_PREPARED; original actual tcp4 INCONCLUSIVE, new field retest NOT_EXECUTED. - [Field report](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7678556657): Owner/operator-reported 2026-12-13 19:12:37–19:13:46 UTC, original fixture fa46416334baab1f55e987adb91bc33baef89d23, installed receipt SHA256 c115f2b067f156b272b6626c6984a88ed444b161a2495f3b7acdd49dd3ee986b, guard exit 0. Original ELF defdb7daed29bcea6c8eab779b9ae57cf0b3c7707e0679c9baeb81e7d789f410 ran as 65534:65534. Four retained PASS_SCOPED_REPORTED windows: udp4 +1/60, udp6 +1/80, local dns-udp4 +1/86, local dns-udp6 +1/106 (packets/bytes); distinct processes, LOCAL_DENY/NO_DELIVERY reported. No actual embedded DNS or non-loopback IPv6 acceptance. tcp4 exit 1, INCONCLUSIVE; sender one connect, receiver no delivery, IPv4 drop +2/120, other counters unchanged. Do not reinterpret as either successful egress or proven retransmission. Preserve old raw evidence and external stop record, no automatic retry.
 - [Diagnosis and fixed candidate](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7678645916) / [source and evidence](https://github.com/ccczzzh/CoupleJudge/tree/390e2a05de1ca267cdc8ad0131faee37c9620641/Development/Review/G02_R7_20261213/egress-review/h3/fixture): developer reports field.json, five records and 40 linked raw file hashes match. Original records lack per-socket identity/segment statistics; retransmission is a hypothesis. Candidate 390e2a05de1ca267cdc8ad0131faee37c9620641, ELF SHA256 a22a0af6e27b003f68696a299bbef20994c381611a1ea2178550a05d18c8a10b, one nonblocking connect, socket inode/port witness and TCP_INFO, reject ambiguity; reported cross-build and 3/3 incremental offline methods exit 0, original record and +2/+120 replay rejected. [Scoped source review/continuation](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7678763871): nine manifest hashes independently matched; actual new ELF and private local raw files not independently executed/read. New ELF NOT_EXECUTED. Shared counter remains aggregate; reject uncertain concurrent attribution. Prior UDP results apply only to original effective environment/fixture scope, reuse unless affected.
 - CJ-LL-104 records attribution gap; CJ-LL-101 remains relevant for exact-main binding. Current main a5f953914652909af4cd4d3f84e455c3f45d45cc; original receipt and historical installer pins must not be rewritten. Required reviewed documentation transition and independently reviewed continuation guard before field retry. Codex paused; Windows PowerShell/local Owner execution, paid ChatGPT coordination, separate implementation/review responsibilities. No automatic source writer reassignment; PR114 estimate-only draft must not be merged or silently overwritten by this reconciliation.
 - Minimal binding design for separate implementation/review: preserve hash-bound original h3_preflight.py, installer, receipt, and historical MERGE for receipt validation. Verify exact reviewed documentation-only HEAD/tree and actual two-parent merge from a5f953914652909af4cd4d3f84e455c3f45d45cc; compare exactly these four existing canonical files, all modified, no other paths. Bind immutable independent review and distinct explicit Owner retry authorization to the fixed continuation source and exact merged main; check current main before/after each window, retain original live guard/rules/receipt checks. No broad ancestry allowance, no mutable receipt, no arbitrary main override. Prepare isolated continuation source and offline positive/negative tests (wrong base/head/tree, unexpected paths, drift, missing or stale review/authorization) before requesting merge; avoid a self-referential candidate hash in canonical docs by recording later exact delivery in PR111 Conversation. Separate reviewed staging path/hash for new ELF and new evidence window; do not overwrite old ELF, old window or stop evidence, do not replay field.py. No deployment or probe authorization in this document.
@@ -1836,3 +1840,12 @@ Prevention: distinguish immutable comment IDs from account IDs, test coherent sa
 **Reconciliation provenance:** PR115 original draft CJ-LL-104 at `dd2793b9d3f38bcf4beb8c533db4e00499ebc224` retained as historical evidence; this distinct error is renumbered CJ-LL-106 to preserve G02 CJ-LL-104 and CJ-LL-105. [Fixed reviewed source and projection](https://github.com/ccczzzh/CoupleJudge/pull/115#issuecomment-7679478381); [independent static review](https://github.com/ccczzzh/CoupleJudge/pull/115#pullrequestreview-6321943126); [single-writer handoff](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7679751562). The additional 207 G02 run-tree files remain a separate CJ-LL-105 storage-disposition issue, outside this tracking R2 scope. No private raw transcript uploaded, local copy/index verification or R2 execution; no approved operational baseline change.
 
 - Version history 4.28 (2026-12-13): reconcile the existing PR115 static reviewed tracking error as CJ-LL-106; retain G02 CJ-LL-104/105 and all prior records, two historical references added, no operational pin change; independent reconciliation review and canonical synchronization pending.
+
+<a id="cj-ll-107"></a>
+### CJ-LL-107 — PR105 late closure receipt and replacement session (2026-12-14)
+
+**FIX_PREPARED / independent review pending.** On R2 `37bdfe4634e8944b3a49af6b7ea14a83594a882a`, a new login during the close request followed by a storage read error made the old callback interpret null as permission to remove the replacement session. Synthetic Profile callback with real auth-session and privacy lease reproduced one unintended removal. No server-side cross-account mutation established.
+
+Check the auth generation before reading storage, distinguish a different owner and retain same-owner cleanup. Initial candidate skipped same-owner cleanup after a read error. Preserve that run. Final Profile blob `79944ea6b4eba2c800cd928da249904e48902195` passed 5/5 incremental mocked-platform checks including replacement storage fault and hidden owner. See `Testing/Runs/G02_7708065658/profile` and `profile-final` locally. Review against the same PR105 source and verify on two accounts and device. No runtime acceptance inferred.
+
+- Version history 4.29 (2026-12-14): append scoped CJ-LL-104 disposition and CJ-LL-107 candidate finding. CJ-LL-087 and CJ-LL-105 remain open.

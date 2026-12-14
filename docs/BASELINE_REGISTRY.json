@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.22",
-  "updated": "2026-12-13",
+  "version": "2.23",
+  "updated": "2026-12-14",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -34,7 +34,7 @@
     "counts_by_type": {
       "FILE_SHA256": 185,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 184,
+      "REPORT_SHA256": 185,
       "SCRIPT_SHA256": 208,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
@@ -42,7 +42,7 @@
       "CONTAINER_ID": 6,
       "NETWORK_ID": 22,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 58,
+      "GIT_COMMIT": 59,
       "GIT_TREE": 5,
       "GIT_BLOB": 35,
       "VOLUME_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 743,
-    "total_records": 893,
+    "file_sha256_count": 744,
+    "total_records": 895,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -124,7 +124,7 @@
       "2026-12-13 H3 observed synchronization: 7 new references; 7 remote LF report hashes differ from Windows pins, all match on explicit CRLF projection; 40 associated hashes match patch reconstruction. All original 872 records and prior 884 candidate objects preserved. Archive and ELF byte checks not approval of unreviewed run-tree inclusion; operational baseline unchanged.",
       "2026-12-13 PR115 reconciliation: retain all 891 G02 candidate records, add two historical tracking R1 references with LL section CJ-LL-106. Delivered-source static review PASS_SCOPED; raw transcript provenance and Owner-executed copy not independently verified. Windows retest pending. No operational pin or storage approval."
     ],
-    "distinct_64_hex_values_records_only": 718
+    "distinct_64_hex_values_records_only": 719
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -11984,6 +11984,36 @@
         }
       ],
       "date": "2026-12-13"
+    },
+    "CJ_G02_H3_TCP4_RETRY_CANDIDATE": {
+      "type": "GIT_COMMIT",
+      "value": "3db575d79448ec46365a7201479c8307703cf9a6",
+      "object": "Reviewed TCP4 candidate",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Independent PASS_SCOPED for the observed historical TCP4 window only. Grant consumed. No runtime pin promotion.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7707833193",
+      "date": "2026-12-14"
+    },
+    "CJ_G02_H3_TCP4_RETRY_RECORD": {
+      "type": "REPORT_SHA256",
+      "value": "d4eb31f5adfa8b9c0a7aa9a1acf2d2d8f36a75767839755bcda58d15cb64a6b0",
+      "object": "TCP4 retry record.json (private local)",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Independent PASS_SCOPED for the observed historical TCP4 window only. Grant consumed. No runtime pin promotion.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-13 — H3 TCP attribution reconciliation (P0-26 / G02)"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7707833193",
+      "date": "2026-12-14"
     }
   },
   "network_baseline": {
@@ -13034,6 +13064,12 @@
       "version": "2.22",
       "change": "CJ-LL-106: reconcile PR115 dd2793b9d3f38bcf4beb8c533db4e00499ebc224 with G02 candidate 453e4ea6e88d69237a39da60692439b9e1a7d6a1; 891 prior record objects unchanged, two historical references with renumbered section; static review https://github.com/ccczzzh/CoupleJudge/pull/115#pullrequestreview-6321943126, fixed evidence https://github.com/ccczzzh/CoupleJudge/pull/115#issuecomment-7679478381; no operational pin promotion or runtime acceptance.",
       "prior_registry_blob": "91aa48f360a6766cb74def7b60c3be4edd3dfc9f"
+    },
+    {
+      "date": "2026-12-14",
+      "version": "2.23",
+      "change": "CJ-LL-104 scoped TCP4 evidence. Append two historical references, retain all 893 existing records and all operational pins.",
+      "prior_registry_blob": "5352c39205a8c9543e13b4c805f164b55edf0f1e"
     }
   ],
   "diagnostic_image_inventory": {
