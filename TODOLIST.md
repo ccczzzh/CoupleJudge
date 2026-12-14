@@ -2,6 +2,8 @@
 
 > **本清单仅记录 P0：** 当前必须完成的开发任务、必要验收、阻塞、证据及下一步。P0 不等于已完成；以实际代码及精确证据为准。历史阶段编号及已发生的失败、修复和交接证据保持原样，不构成新增任务或授权。
 
+> **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
+
 
 ## 2026-12-14 EOD — P0-26 / G02 current stop and next authorized gate
 

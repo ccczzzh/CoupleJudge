@@ -13,6 +13,7 @@
 | [AGENTS.md — AI 开发总规则](../AGENTS.md) | 所有 AI 编程工具必须读取的统一规则入口 |
 | [Claude Code instructions](../CLAUDE.md) · [Gemini instructions](../GEMINI.md) · [GitHub Copilot instructions](../.github/copilot-instructions.md) · [Cursor rule](../.cursor/rules/couplejudge.mdc) | 各 AI 工具的自动加载入口，均指向 AGENTS.md |
 | [主开发 TODO](../TODOLIST.md) | 唯一当前 P0 开发任务与证据状态 |
+| [剩余发行工时估算](../RELEASE_EFFORT_ESTIMATE.md) | 当前剩余工时预测、预算及开发进展更新规则，不替代 TODO 或验收 |
 | [延迟开发内容](../DEFERRED_DEVELOPMENT.md) | P1、P2、后续版本及待分级事项唯一维护清单 |
 | [Lessons Learned](LESSONS_LEARNED.md) | 故障、根因、修复、复测和预防措施 |
 | [Baseline Registry](BASELINE_REGISTRY.json) | 固定基线及版本记录 |
