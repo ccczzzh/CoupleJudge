@@ -254,10 +254,13 @@ function Profile({ guard }: PrivacyPageProps) {
           throw new Error('注销结果尚未确认')
         }
       }
-      // A stale page must never clear a newly registered, different account.
+      // A later login owns its own storage, even if a storage read would fail.
+      if (generation !== authGeneration()) return
       const latest = getAuthSession()
-      if (guard.current()) void Taro.showToast({title:'账户已注销',icon:'none'})
-      if (!latest || latest.userId === row.user_id) clearAuthSession(true)
+      if (latest && latest.userId !== row.user_id) return
+      if (!session && !latest && !current()) return
+      if (current()) void Taro.showToast({title:'账户已注销',icon:'none'})
+      clearAuthSession(true)
     } catch {
       if (guard.current()) void Taro.showModal({
         title: '注销状态尚未确认',
