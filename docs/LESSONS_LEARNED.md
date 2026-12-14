@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.29  
+**Version:** 4.30  
 **Created / updated:** 2026-12-14 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -121,7 +121,7 @@
 | [CJ-LL-092](#cj-ll-092) | 2026-12-13 | G02 synthetic tmpfs candidate unexpected exit 255 | OPEN |
 | [CJ-LL-104](#cj-ll-104) | 2026-12-13 | G02 H3 TCP aggregate counter attribution insufficient | RESOLVED_SCOPED |
 | [CJ-LL-105](#cj-ll-105) | 2026-12-13 | G02 main drift and bulk local run-tree Git inclusion | OPEN |
-| [CJ-LL-107](#cj-ll-107) | 2026-12-14 | PR105 stale close receipt and storage read failure | FIX_PREPARED |
+| [CJ-LL-107](#cj-ll-107) | 2026-12-14 | PR105 stale close receipt and storage read failure | PASS_SCOPED (Profile callback only) |
 
 ## 3. Detailed records / 详细记录
 
@@ -1844,8 +1844,9 @@ Prevention: distinguish immutable comment IDs from account IDs, test coherent sa
 <a id="cj-ll-107"></a>
 ### CJ-LL-107 — PR105 late closure receipt and replacement session (2026-12-14)
 
-**FIX_PREPARED / independent review pending.** On R2 `37bdfe4634e8944b3a49af6b7ea14a83594a882a`, a new login during the close request followed by a storage read error made the old callback interpret null as permission to remove the replacement session. Synthetic Profile callback with real auth-session and privacy lease reproduced one unintended removal. No server-side cross-account mutation established.
+**PASS_SCOPED — offline Profile callback only** per [limited independent review](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7709297926). On R2 `37bdfe4634e8944b3a49af6b7ea14a83594a882a`, a new login during the close request followed by a storage read error made the old callback interpret null as permission to remove the replacement session. Synthetic Profile callback with real auth-session and privacy lease reproduced one unintended removal. No server-side cross-account mutation established.
 
-Check the auth generation before reading storage, distinguish a different owner and retain same-owner cleanup. Initial candidate skipped same-owner cleanup after a read error. Preserve that run. Final Profile blob `79944ea6b4eba2c800cd928da249904e48902195` passed 5/5 incremental mocked-platform checks including replacement storage fault and hidden owner. See `Testing/Runs/G02_7708065658/profile` and `profile-final` locally. Review against the same PR105 source and verify on two accounts and device. No runtime acceptance inferred.
+Check the auth generation before reading storage, distinguish a different owner and retain same-owner cleanup. Initial candidate skipped same-owner cleanup after a read error. Preserve that run. Final Profile blob `79944ea6b4eba2c800cd928da249904e48902195` passed 5/5 incremental mocked-platform checks including replacement storage fault and hidden owner. See `Testing/Runs/G02_7708065658/profile` and `profile-final` locally. Integration, two-account and device checks remain open. No runtime acceptance inferred.
 
 - Version history 4.29 (2026-12-14): append scoped CJ-LL-104 disposition and CJ-LL-107 candidate finding. CJ-LL-087 and CJ-LL-105 remain open.
+- Version history 4.30 (2026-12-14): CJ-LL-107 scoped Profile source and synthetic evidence accepted. No database or runtime acceptance.
