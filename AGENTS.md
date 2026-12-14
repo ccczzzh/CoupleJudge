@@ -10,7 +10,7 @@ Before any task, first read the latest committed repository-root [PROJECT_CONTRO
 
 Do not start implementation, tests, retries, database work, Docker operations, refactoring or release preparation until you have:
 
-1. Read the current root [TODO](TODOLIST.md). It is the single source of truth for current P0 task status; do not rely on README snapshots, chat history or memory.
+1. Read the current root [TODO](TODOLIST.md). It is the single source of truth for current P0 task status; do not rely on README snapshots, chat history or memory. Read [Remaining Release Effort](RELEASE_EFFORT_ESTIMATE.md) in the same preflight; update it on each substantive delivery, acceptance change or blocker as specified there, through the existing single-writer/authorized synchronization process. Report current forecast in each development delivery; no fabricated time, duplicate PR or fixed-runtime baseline change. Future handovers link this file without copying its figures.
 2. Identified and read the newest committed Daily Handover in docs/. Determine its date, commit and active restrictions. Do not assume a historical handover is current.
 3. Read the current [Lessons Learned & Error Register](docs/LESSONS_LEARNED.md), including applicable open records. Review it before every task/script/test/retry and update it when an error or material deviation occurs.
 4. Read the [Baseline Registry](docs/BASELINE_REGISTRY.json). Verify applicable identities and pins against the actual environment before using them. Registry entries are recorded references, not live verification or permission.
@@ -114,6 +114,7 @@ Start at the repository-root [PROJECT_CONTROL_CENTER.md](PROJECT_CONTROL_CENTER.
 - [Main TODO](TODOLIST.md)
 - [Deferred Development](DEFERRED_DEVELOPMENT.md) (non-P0; consult when classifying or revisiting deferred work)
 - [Latest Daily Handover directory](docs/) — select the newest committed dated handover.
+- [2026-12-14 EOD handover](docs/BTWN_V1_0_Daily_Handover_2026-12-14_EOD.md) — dated checkpoint; verify current TODO and later committed handovers before acting.
 - [2026-12-05 historical EOD handover](docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) — historical R3.3 evidence only; not the current handover.
 - [Lessons Learned](docs/LESSONS_LEARNED.md)
 - [Baseline Registry](docs/BASELINE_REGISTRY.json)

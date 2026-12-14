@@ -13,6 +13,7 @@
 | [AGENTS.md — AI 开发总规则](../AGENTS.md) | 所有 AI 编程工具必须读取的统一规则入口 |
 | [Claude Code instructions](../CLAUDE.md) · [Gemini instructions](../GEMINI.md) · [GitHub Copilot instructions](../.github/copilot-instructions.md) · [Cursor rule](../.cursor/rules/couplejudge.mdc) | 各 AI 工具的自动加载入口，均指向 AGENTS.md |
 | [主开发 TODO](../TODOLIST.md) | 唯一当前 P0 开发任务与证据状态 |
+| [剩余发行工时估算](../RELEASE_EFFORT_ESTIMATE.md) | 当前剩余工时预测、预算及开发进展更新规则，不替代 TODO 或验收 |
 | [延迟开发内容](../DEFERRED_DEVELOPMENT.md) | P1、P2、后续版本及待分级事项唯一维护清单 |
 | [Lessons Learned](LESSONS_LEARNED.md) | 故障、根因、修复、复测和预防措施 |
 | [Baseline Registry](BASELINE_REGISTRY.json) | 固定基线及版本记录 |
@@ -35,6 +36,7 @@
 |---|---|
 | [G01 / B54 Go-NoGo Matrix](BTWN_G01_B54_Go_NoGo_Matrix_20261121.md) | 指定 G01/B54 范围的发布门禁矩阵 |
 | [Latest Daily Handover](.) | 最新日终交接目录；选择日期最新且已提交的文件 |
+| [2026-12-14 EOD](BTWN_V1_0_Daily_Handover_2026-12-14_EOD.md) | P0-26 / G02 latest stop, exact candidate, authorization HOLD correction, independent review and four closeout gates; no field or release authority |
 | [2026-12-09 EOD](BTWN_V1_0_Daily_Handover_2026-12-09_EOD.md) | F06 R1/R2 scoped evidence, R3 resume, existing V1.0 P0 roadmap and incomplete closeout; current state in main TODO |
 | [2026-12-05 EOD](BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) | R3.3 continuation with Dec 6 update; current status in main TODO; closeout incomplete |
 | [2026-12-04 EOD](BTWN_V1_0_Daily_Handover_2026-12-04_EOD.md) | F1 / R2 closeout evidence; incomplete closeout |
@@ -80,4 +82,4 @@
 
 ---
 
-**Last updated:** 2026-12-09 (Europe/London)
+**Last updated:** 2026-12-14 (Europe/London)

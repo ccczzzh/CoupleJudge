@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.30  
+**Version:** 4.31  
 **Created / updated:** 2026-12-14 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1850,3 +1850,23 @@ Check the auth generation before reading storage, distinguish a different owner 
 
 - Version history 4.29 (2026-12-14): append scoped CJ-LL-104 disposition and CJ-LL-107 candidate finding. CJ-LL-087 and CJ-LL-105 remain open.
 - Version history 4.30 (2026-12-14): CJ-LL-107 scoped Profile source and synthetic evidence accepted. No database or runtime acceptance.
+
+
+<a id="cj-ll-108"></a>
+### CJ-LL-108 — G02 PR118 transition graph mock masked actual single-parent commit (2026-12-14)
+
+Status: FIX_PREPARED / scoped transition evidence PASS; canonical reconciliation candidate. [Delivery and historical result](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7712401224), [independent exact graph verification](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7712628984). Initial 10/10 synthetic caller results used a transition mock that concealed actual PR118 single-parent shape. First adapter `f3a27aa17ca67f3f63c24bc4d29bf66664c6c405` would fail closed against real graph; no actual field failure. Preserve first adapter and initial receipt. Correction verifies PR118 exact parent and TODO blob, PR119 two ordered parents and exact three paths/tree, plus exact Main even for same-tree drift. Corrected `daae944bfae5dcc13631b372209be72ed5bec2dd`: Windows Python 3.13.15 Transition-only 7/7, exit 0, reduced real metadata; [receipt](https://github.com/ccczzzh/CoupleJudge/blob/daae944bfae5dcc13631b372209be72ed5bec2dd/Development/Review/G02_R7_20261213/egress-review/h3/entry-offline/main/result.json). Keep nine unaffected assertions, not original transition mock; no rerun or operational acceptance. Prevention: distinguish actual single-parent versus two-parent integration, bind exact PR metadata, tree and path delta; synthetic graph must model actual graph. Recheck only affected bindings after an authorized future Main transition. Related CJ-LL-101 remains applicable.
+
+<a id="cj-ll-109"></a>
+### CJ-LL-109 — G02 negative entry omitted historical measurement grant authentication (2026-12-14)
+
+Status at preparation: FIX_PREPARED / INDEPENDENT_REVIEW_PENDING. Current: PASS_SCOPED for exact source correction per [PR111 scoped source review](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916); original HOLD retained, no operational acceptance. [HOLD](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7712628984), [Owner transfer](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7712745581), [exact successor and evidence](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7712962372). Fixed predecessor `daae944bfae5dcc13631b372209be72ed5bec2dd` validated current negative grant and receipt digest but did not independently fetch/authenticate prior measurement grant, its digest, exact grammar or completion-time validity. Numeric ID ordering cannot establish provenance. This is a source-review defect, not a live exploit or failed field run.
+
+Successor `d56c1a9a97b5f3d560d606fa9770605cbb0669dd`, tree `93154b02d49216dba458e9175e8ced0e97ba6013`, caller blob `1249758ab3ddf2e204cb9380e92a1cc04170bbb2`, SHA256 `c740f5f858c82a281bec5f9da9d01d7c33695713c661fb649fbdccf9c60383ee`. Reuses comment()/authorize() to authenticate prior immutable Owner grant before lock/dispatch; compare actual body digest, review/pins/scope/folder/expiry, grant order and recorded completion inside original grant window and before negative issuance; check verified receipt against pre-release projection; require post-release completion and clock checks around save. Do not require old grant to be current now. Retain failure, active/consumed, current grant and live guards. [Test receipt](https://github.com/ccczzzh/CoupleJudge/blob/d56c1a9a97b5f3d560d606fa9770605cbb0669dd/Development/Review/G02_R7_20261213/egress-review/h3/entry-offline/measurement-auth/result.json): Linux x86_64 Python 3.13.5, compile 2/2 PASS, python -I -B test_measurement_authorization.py 9/9 PASS, exit 0, 0.043 s, synthetic inputs and external audit blocking. Historical tests not rerun; no Windows native lock, live authorization, actual measurement or runtime acceptance. The independent reviewer verified the exact successor and time/receipt linkage per #7715489916; no new test was run by the reviewer. Local clock and receipt are not a trusted third-party execution attestation; independent field evidence remains required. Prevention: verify each stage's original immutable grant and temporal bounds, reject malformed/fabricated receipts before dispatch, do not silently extend authority across candidate or Main revisions. G02 BLOCKED.
+
+<a id="cj-ll-110"></a>
+### CJ-LL-110 — G02 patch-construction assertion indentation mismatch (2026-12-14)
+
+Status: RESOLVED_SCOPED for preparation only, source candidate independent review was pending at preparation; exact d56 now PASS_SCOPED per #7715489916, no runtime acceptance. [Original preparation failure recorded in receipt](https://github.com/ccczzzh/CoupleJudge/blob/d56c1a9a97b5f3d560d606fa9770605cbb0669dd/Development/Review/G02_R7_20261213/egress-review/h3/entry-offline/measurement-auth/result.json). First exact replacement assertion failed because expected indentation of the not-Owner clause did not match. Corrected replacement string before writing the candidate; no candidate or test run existed at that point, no numeric exit captured. Subsequent candidate compile 2/2 and 9/9 targeted methods PASS; not a rerun of a field operation. Prevention: verify original source digest and exact replacement anchors/indentation before writing, fail closed on unmatched replacement. No runtime failure or scope expansion.
+
+- Version history 4.31 (2026-12-14): candidate records CJ-LL-108/109/110, prior HOLD and first mock preserved. Main remains 4.30 until independent documentation review, approved exact integration and readback; no runtime or operational pin promotion.

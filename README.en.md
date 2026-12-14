@@ -15,6 +15,8 @@
 
 ## 1. Product vision and principles
 
+> **Remaining release effort and updates:** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md). Forecast only; the master TODO and acceptance evidence remain authoritative.
+
 **之间 · BTWN** (historical repository/code name: `CoupleJudge`) helps partners navigate **low-risk everyday decisions**. Each person can independently describe a proposal, reasons, and constraints. A keyword-weighted random recommendation is a prompt for discussion, **not an AI verdict on who is right**. The partners themselves report and confirm the final outcome.
 
 - **Equal voice:** Partner labels **A/B** denote membership roles, not gender, correctness, or who spoke first.

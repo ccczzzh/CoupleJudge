@@ -17,6 +17,8 @@
 
 ## 1. 项目是什么
 
+> **剩余发行工时及实时更新：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。该文件维护预测，不替代主 TODO 或发布验收。
+
 **「之间 · BTWN」**（仓库历史代码名 `CoupleJudge`）面向伴侣的**低风险日常共同决策**。每个人先独立提出建议、理由或限制条件，再利用关键词规则与随机推荐辅助讨论；最终结果由双方共同确认，而不是让 AI 判定谁对谁错。
 
 产品原则：
@@ -213,6 +215,8 @@ These entry points require the AI to read the current [main TODO](./TODOLIST.md)
 
 For work across AI accounts, devices and separate conversations/workspaces, follow the [Multi-Account AI Collaboration Policy](./docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) for the Owner-selected central team roles and single-writer coordination. GitHub is the canonical shared project workspace, not chat memory. The [Secure Development & Privacy Engineering Priority Policy](./docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md) and [security/privacy task breakdown](./docs/security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md) govern applicable approved security work; use the main TODO for current status. The [BTWN V1.0 P0/P1/P2 Priority Classification Register](./docs/security-privacy/BTWN_V1_0_PRIORITY_CLASSIFICATION_REGISTER.md) provides the consolidated Chinese task classification.
 
+
+**2026-12-14 EOD:** [Daily Handover](./docs/BTWN_V1_0_Daily_Handover_2026-12-14_EOD.md) — G02 remains BLOCKED; d56 source review PASS_SCOPED, exact transition review/approval pending; V1 NO-GO.
 
 **Current development entry:** [Project Control Center](./PROJECT_CONTROL_CENTER.md), [main TODO](./TODOLIST.md) and the [handover directory](./docs/) (select the newest committed dated file, then check later TODO evidence). The [2026-12-05 EOD handover](./docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) is historical evidence only. No release or shutdown authorization is implied.
 

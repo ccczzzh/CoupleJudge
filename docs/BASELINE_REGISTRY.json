@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.23",
+  "version": "2.24",
   "updated": "2026-12-14",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,25 +34,25 @@
     "counts_by_type": {
       "FILE_SHA256": 185,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 185,
-      "SCRIPT_SHA256": 208,
+      "REPORT_SHA256": 186,
+      "SCRIPT_SHA256": 210,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 61,
       "CONTAINER_ID": 6,
       "NETWORK_ID": 22,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 59,
-      "GIT_TREE": 5,
-      "GIT_BLOB": 35,
+      "GIT_COMMIT": 61,
+      "GIT_TREE": 6,
+      "GIT_BLOB": 36,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 744,
-    "total_records": 895,
+    "file_sha256_count": 747,
+    "total_records": 902,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -124,7 +124,7 @@
       "2026-12-13 H3 observed synchronization: 7 new references; 7 remote LF report hashes differ from Windows pins, all match on explicit CRLF projection; 40 associated hashes match patch reconstruction. All original 872 records and prior 884 candidate objects preserved. Archive and ELF byte checks not approval of unreviewed run-tree inclusion; operational baseline unchanged.",
       "2026-12-13 PR115 reconciliation: retain all 891 G02 candidate records, add two historical tracking R1 references with LL section CJ-LL-106. Delivered-source static review PASS_SCOPED; raw transcript provenance and Owner-executed copy not independently verified. Windows retest pending. No operational pin or storage approval."
     ],
-    "distinct_64_hex_values_records_only": 719
+    "distinct_64_hex_values_records_only": 722
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -12014,6 +12014,118 @@
       ],
       "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7707833193",
       "date": "2026-12-14"
+    },
+    "CJ_G02_H3_NEGATIVE_ENTRY_HOLD": {
+      "type": "GIT_COMMIT",
+      "value": "daae944bfae5dcc13631b372209be72ed5bec2dd",
+      "object": "Superseded field caller / prior HOLD",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-109"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7712628984",
+      "date": "2026-12-14",
+      "checkpoint_commit": "daae944bfae5dcc13631b372209be72ed5bec2dd"
+    },
+    "CJ_G02_H3_MEASURE_AUTH_CANDIDATE": {
+      "type": "GIT_COMMIT",
+      "value": "d56c1a9a97b5f3d560d606fa9770605cbb0669dd",
+      "object": "Measurement authorization correction candidate, independent review pending at preparation; later PASS_SCOPED",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-109"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7712962372",
+      "date": "2026-12-14",
+      "checkpoint_commit": "d56c1a9a97b5f3d560d606fa9770605cbb0669dd"
+    },
+    "CJ_G02_H3_MEASURE_AUTH_TREE": {
+      "type": "GIT_TREE",
+      "value": "93154b02d49216dba458e9175e8ced0e97ba6013",
+      "object": "Exact successor candidate tree",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-109"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7712962372",
+      "date": "2026-12-14",
+      "checkpoint_commit": "d56c1a9a97b5f3d560d606fa9770605cbb0669dd"
+    },
+    "CJ_G02_H3_MEASURE_AUTH_CALLER_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "1249758ab3ddf2e204cb9380e92a1cc04170bbb2",
+      "object": "stage_remaining.py candidate blob",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-109"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/d56c1a9a97b5f3d560d606fa9770605cbb0669dd/Development/Review/G02_R7_20261213/egress-review/h3/stage_remaining.py",
+      "date": "2026-12-14",
+      "checkpoint_commit": "d56c1a9a97b5f3d560d606fa9770605cbb0669dd"
+    },
+    "CJ_G02_H3_MEASURE_AUTH_CALLER": {
+      "type": "SCRIPT_SHA256",
+      "value": "c740f5f858c82a281bec5f9da9d01d7c33695713c661fb649fbdccf9c60383ee",
+      "object": "stage_remaining.py candidate SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-109"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/d56c1a9a97b5f3d560d606fa9770605cbb0669dd/Development/Review/G02_R7_20261213/egress-review/h3/stage_remaining.py",
+      "date": "2026-12-14",
+      "checkpoint_commit": "d56c1a9a97b5f3d560d606fa9770605cbb0669dd"
+    },
+    "CJ_G02_H3_MEASURE_AUTH_TEST": {
+      "type": "SCRIPT_SHA256",
+      "value": "6e49cc2a92426932e246d603568611eea801837b7032434c60ff28274b85f14a",
+      "object": "test_measurement_authorization.py exact SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-109"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/d56c1a9a97b5f3d560d606fa9770605cbb0669dd/Development/Review/G02_R7_20261213/egress-review/h3/test_measurement_authorization.py",
+      "date": "2026-12-14",
+      "checkpoint_commit": "d56c1a9a97b5f3d560d606fa9770605cbb0669dd"
+    },
+    "CJ_G02_H3_MEASURE_AUTH_STDERR": {
+      "type": "REPORT_SHA256",
+      "value": "078d1aed95266f5ef3f7f21ef712e24e3a1bc231ba7c30a5578bd79416dc0542",
+      "object": "9/9 offline unittest stderr SHA256",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-109"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/d56c1a9a97b5f3d560d606fa9770605cbb0669dd/Development/Review/G02_R7_20261213/egress-review/h3/entry-offline/measurement-auth/stderr.txt",
+      "date": "2026-12-14",
+      "checkpoint_commit": "d56c1a9a97b5f3d560d606fa9770605cbb0669dd"
     }
   },
   "network_baseline": {
@@ -13070,6 +13182,12 @@
       "version": "2.23",
       "change": "CJ-LL-104 scoped TCP4 evidence. Append two historical references, retain all 893 existing records and all operational pins.",
       "prior_registry_blob": "5352c39205a8c9543e13b4c805f164b55edf0f1e"
+    },
+    {
+      "date": "2026-12-14",
+      "version": "2.24",
+      "change": "EOD candidate: seven immutable historical references for G02 predecessor HOLD, successor and targeted offline evidence, all 895 prior record objects and network baseline unchanged. Independent review pending; no approved runtime pin, field operation or release. Main base 32146f7db268c17ae3eae092d06f589a5bb813b0.",
+      "prior_registry_blob": "7183b809ac7c713966056ebca8de218b584ede55"
     }
   ],
   "diagnostic_image_inventory": {
