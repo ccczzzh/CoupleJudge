@@ -16,8 +16,8 @@ from pathlib import Path
 from types import ModuleType
 
 HERE = Path(__file__).resolve().parent
-BASE = 'f3a27aa17ca67f3f63c24bc4d29bf66664c6c405'
-BASE_TREE = 'cd4d8653d31261a98d95cac58da69ffac7112178'
+BASE = 'daae944bfae5dcc13631b372209be72ed5bec2dd'
+BASE_TREE = 'aa5d711e74651e04fd71c01d22bcf24d1c599eab'
 PR118 = '39d16731ad3a379c611b4b3e5aa894384b0e0f8d'
 DOC = 'b320b201142783b359af98a0e5a29fd59bc90426'
 TREE = '60837d44b00af519e03ca1a15dc7389a29f9eabe'
@@ -119,8 +119,10 @@ def comment(api, b, number):
     return row
 
 
-def authorize(api, b, mode, pins, merged, review_id, grant_id):
-    require(mode in ('measure', 'negative') and grant_id > review_id > 7710313145,
+def authorize(api, b, mode, pins, merged, review_id, grant_id, *, valid_at=None, before=None):
+    require(mode in ('measure', 'negative') and grant_id > review_id > 7710313145
+            and ((valid_at is None and before is None) or
+                 (mode == 'measure' and valid_at is not None and before is not None)),
             'wrong operation or chronology')
     review = comment(api, b, review_id)
     require(review['created_at'] > merged and review['body'].splitlines()[0] ==
@@ -128,7 +130,8 @@ def authorize(api, b, mode, pins, merged, review_id, grant_id):
     grant = comment(api, b, grant_id)
     require(grant['author_association'] == 'OWNER' and grant['user']['id'] == b.OWNER
             and grant['user']['login'] == 'ccczzzh'
-            and grant['created_at'] > review['created_at'], 'not Owner')
+            and grant['created_at'] > review['created_at']
+            and (before is None or grant['created_at'] < before), 'not Owner or chronology')
     who = review['user']['id']
     ref = f"{review_id}:{who}:{digest(review['body'].encode())}"
     suffix = 'INDEPENDENT_SESSION_CONFIRMED'
@@ -143,10 +146,30 @@ def authorize(api, b, mode, pins, merged, review_id, grant_id):
     expiry, local = int(match[1]), match[2]
     issued = datetime.strptime(grant['created_at'], '%Y-%m-%dT%H:%M:%SZ').replace(
         tzinfo=timezone.utc).timestamp()
-    now = time.time()
+    now = time.time() if valid_at is None else valid_at
     require(issued <= now < expiry <= issued + 1800
             and (local == '-') == (mode == 'measure'), 'expiry or missing measurement')
     return expiry, local, digest(grant['body'].encode()), ref
+
+
+def verify_measurement(api, b, pins, merged, review_id, grant_id, prior, ref):
+    # The historical grant must have been valid at release, not necessarily now.
+    previous = prior.get('grant')
+    completed = prior.get('completed_at')
+    require(b.positive(previous) and review_id < previous < grant_id
+            and prior.get('review') == review_id
+            and prior.get('scope') == 'READ_ONLY_PREREQUISITES'
+            and prior.get('folder') == RUN + '-measure'
+            and type(prior.get('expires')) is int
+            and type(completed) in (int, float), 'measurement provenance')
+    negative = comment(api, b, grant_id)
+    issued = datetime.strptime(negative['created_at'], '%Y-%m-%dT%H:%M:%SZ').replace(
+        tzinfo=timezone.utc).timestamp()
+    require(completed <= issued, 'measurement completed after negative grant')
+    expected = authorize(api, b, 'measure', pins, merged, review_id, previous,
+                         valid_at=completed, before=negative['created_at'])
+    require(expected == (prior['expires'], '-', prior.get('grant_sha256'), ref),
+            'measurement grant binding')
 
 
 def operator():
@@ -218,7 +241,7 @@ def collect(folder, host, mod, guard, prior, installed, current, clock, case, to
 
 
 def execute(mode, pins, review_id, grant_id, auth, root, legacy, plan, mod,
-            recheck, snapshot, collect_one):
+            recheck, snapshot, collect_one, *, verify_prior):
     expiry, local, grant_hash, ref = auth
     active = root / 'h3-fixture-window' / 'active'
     measurement = root / (RUN + '-measure')
@@ -230,8 +253,12 @@ def execute(mode, pins, review_id, grant_id, auth, root, legacy, plan, mod,
         require(digest(raw) == local and prior['status'] == 'MEASURED'
                 and prior['released'] is True and prior['mode'] == 'measure'
                 and prior['pins'] == pins and prior['review_ref'] == ref
-                and review_id < prior['grant'] < grant_id
                 and not (measurement / 'failure.json').exists(), 'measurement receipt')
+        verify_prior(prior)
+        verified = dict(prior, status='VERIFIED_BEFORE_RELEASE')
+        del verified['released'], verified['completed_at']
+        require((measurement / 'verified.json').read_bytes() == encode(verified),
+                'measurement verification receipt')
         local = prior['measured']
     require(not active.exists() and not folder.exists(), 'active or consumed')
     limit = time.monotonic() + expiry - time.time()
@@ -282,8 +309,12 @@ def execute(mode, pins, review_id, grant_id, auth, root, legacy, plan, mod,
         owned_check = None
         require(not active.exists(), 'release unconfirmed')
         clock()
+        if mode == 'measure':
+            info['completed_at'] = time.time()
+            clock()
         mod.save(folder / 'released.json', encode(dict(info, released=True,
                  status='MEASURED' if mode == 'measure' else 'FOUR_WINDOWS_PENDING_REVIEW')))
+        clock()
         return digest((folder / 'released.json').read_bytes())
     except BaseException as exc:
         mod.save(folder / 'failure.json', encode(dict(info, failure=type(exc).__name__,
@@ -353,8 +384,11 @@ def main(args):
         tail = files['tail.json']
         return record, files
 
+    def verify_prior(previous):
+        verify_measurement(api, b, pins, merged, review_id, grant_id, previous, auth[3])
+
     result = execute(mode, pins, review_id, grant_id, auth, root, old, series,
-                     mod, recheck, snapshot, one)
+                     mod, recheck, snapshot, one, verify_prior=verify_prior)
     if mode == 'measure':
         print(result)
 

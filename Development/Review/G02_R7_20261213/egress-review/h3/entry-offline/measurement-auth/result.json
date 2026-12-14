@@ -1,0 +1,50 @@
+{
+  "task": "P0-26/G02",
+  "parent": "daae944bfae5dcc13631b372209be72ed5bec2dd",
+  "main": "32146f7db268c17ae3eae092d06f589a5bb813b0",
+  "review_hold": 7712628984,
+  "claim": 7712745581,
+  "environment": "Linux x86_64 Python 3.13.5",
+  "commands": [
+    "python -I -B -c \"from pathlib import Path; [compile(p.read_bytes(), str(p), 'exec') for p in Path('.').glob('*.py')]; print('compile 2/2 PASS')\"",
+    "python -I -B test_measurement_authorization.py"
+  ],
+  "exit": 0,
+  "methods": 9,
+  "elapsed_unittest_seconds": 0.043,
+  "compile": "2/2 PASS",
+  "scope": "Full exact candidate caller loaded without CLI; synthetic PR comment API, clock, marker, snapshot, plan and collector; audit hook denies subprocess/socket/exec; no Windows lock/native integration, live authorization, network, Docker, DB, FIFO, restore or migration. Historical tests not rerun.",
+  "preparation_failure": "First local patch-construction assertion failed on indentation of the exact not Owner clause; corrected the replacement string before writing the candidate. No source candidate or test run existed at that failure.",
+  "files": [
+    {
+      "path": "candidate/stage_remaining.py",
+      "sha256": "c740f5f858c82a281bec5f9da9d01d7c33695713c661fb649fbdccf9c60383ee",
+      "git_blob": "1249758ab3ddf2e204cb9380e92a1cc04170bbb2",
+      "bytes": 17910
+    },
+    {
+      "path": "candidate/test_measurement_authorization.py",
+      "sha256": "6e49cc2a92426932e246d603568611eea801837b7032434c60ff28274b85f14a",
+      "git_blob": "b073af46dd2cb341cecd591295c01ca8caf1ba86",
+      "bytes": 9499
+    },
+    {
+      "path": "compile.txt",
+      "sha256": "33c019619f332cc1b027f3b7cadc0b6fc062561dedd3bb6d1dd323d62a26baa9",
+      "git_blob": "6a3a979166152fcb9b92b10f470d347154064290",
+      "bytes": 17
+    },
+    {
+      "path": "stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0
+    },
+    {
+      "path": "stderr.txt",
+      "sha256": "078d1aed95266f5ef3f7f21ef712e24e3a1bc231ba7c30a5578bd79416dc0542",
+      "git_blob": "53aa5c3cee4633410aeba0ab46297f108069dd1c",
+      "bytes": 1381
+    }
+  ]
+}

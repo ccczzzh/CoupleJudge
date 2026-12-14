@@ -259,8 +259,11 @@ class Entry(unittest.TestCase):
     def invoke(self, receipt='-', recheck=lambda: None):
         mode = 'measure' if receipt == '-' else 'negative'
         auth = (time.time()+300, receipt, 'grant-hash', 'ref')
+        # Historical downstream mechanics use a mocked authorization boundary;
+        # the real chain is covered by test_measurement_authorization.py.
         return e.execute(mode,pins,review,grant+int(mode=='negative'),auth,self.root,
-                         legacy,self.series,self.mod,recheck,self.snapshot,self.one)
+                         legacy,self.series,self.mod,recheck,self.snapshot,self.one,
+                         verify_prior=Mock())
 
     def series(self, current, one):
         for case in e.ORDER:
