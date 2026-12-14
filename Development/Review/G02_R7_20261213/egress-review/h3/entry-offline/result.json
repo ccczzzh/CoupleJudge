@@ -1,0 +1,45 @@
+{
+  "start": "2026-12-14T20:05:09.246523Z",
+  "end": "2026-12-14T20:05:09.735014Z",
+  "command": ".venv/Scripts/python.exe -I -B Development/Stage/G02-7710313145/Development/Review/G02_R7_20261213/egress-review/h3/test_stage_remaining.py",
+  "exit": 0,
+  "parent": "a97ef9b82f38581104d99584fa150444422122ea",
+  "main": "39d16731ad3a379c611b4b3e5aa894384b0e0f8d",
+  "LL": "4.28",
+  "registry": "2.22",
+  "tools": "Windows Python 3.13.15",
+  "scope": "New entry only. Synthetic grants, transitions, state, child and counter callbacks. Real shared marker in temporary directories. External commands and sockets blocked. No field activity.",
+  "files": [
+    {
+      "name": "stage_remaining.py",
+      "sha256": "CEC70F4DFF94CF3CD2018DB97E269AFA526529EC1A68F4D28EB599D8DD3E90C6"
+    },
+    {
+      "name": "tcp4_continuation.py",
+      "sha256": "6A56672BA930FBF656D4310EE8834A462AB69B813FCFED1E97DC40AF31685578"
+    },
+    {
+      "name": "continuation_binding.py",
+      "sha256": "EB1A5B7B49D13DED1BED99FB9D0FC74A00B5918510E77DF94E249527421A4139"
+    },
+    {
+      "name": "remaining_window.py",
+      "sha256": "52ED54A634FD972007420BF4A7BAABCD21205C4B8516FD1BE40B8C84983C104B"
+    },
+    {
+      "name": "test_stage_remaining.py",
+      "sha256": "1F2C6889DC765DA4F43F65D74DC5415C9765F090F149F780BB6A42F17F1BC1DC"
+    },
+    {
+      "name": "host.py",
+      "sha256": "767C59D80A7655BC93E6A66E2BE500A4700C0A49D9B5888636736941CCA8B2AF"
+    },
+    {
+      "name": "h3_preflight.py",
+      "sha256": "A2CCA437EEF2A701C8E695568F7AAB67BADCD096ED71467F5C89C37F7015FE9B"
+    }
+  ],
+  "unchanged": true,
+  "stdout": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+  "stderr": "6DADD85B998BF6C082DF7695595DA051C41BDCC4F572BCBDA01A4B2365801907"
+}

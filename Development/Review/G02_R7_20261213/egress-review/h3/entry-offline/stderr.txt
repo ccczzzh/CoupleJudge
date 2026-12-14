@@ -1,0 +1,15 @@
+test_authority_and_expiry (__main__.Binding.test_authority_and_expiry) ... ok
+test_cli_rejects_out_of_scope (__main__.Binding.test_cli_rejects_out_of_scope) ... ok
+test_distinct_grants (__main__.Binding.test_distinct_grants) ... ok
+test_transition_requires_both_exact_merges (__main__.Binding.test_transition_requires_both_exact_merges) ... ok
+test_existing_lock_not_removed (__main__.Entry.test_existing_lock_not_removed) ... ok
+test_quiet_violation_no_dispatch (__main__.Entry.test_quiet_violation_no_dispatch) ... ok
+test_receipt_release_and_one_use (__main__.Entry.test_receipt_release_and_one_use) ... ok
+test_revocation_and_lock (__main__.Entry.test_revocation_and_lock) ... ok
+test_state_change_retains_marker (__main__.Entry.test_state_change_retains_marker) ... ok
+test_trailing_activity_no_next_case (__main__.Entry.test_trailing_activity_no_next_case) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.129s
+
+OK
