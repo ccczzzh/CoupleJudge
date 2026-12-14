@@ -2,6 +2,63 @@
 
 > **本清单仅记录 P0：** 当前必须完成的开发任务、必要验收、阻塞、证据及下一步。P0 不等于已完成；以实际代码及精确证据为准。历史阶段编号及已发生的失败、修复和交接证据保持原样，不构成新增任务或授权。
 
+
+## Historical Evidence & Test Reuse — mandatory P0 control
+
+**Purpose:** prevent repeat execution of tests and diagnostics that already have valid, scope-matched evidence. This register is part of the existing TODO; it creates no new P0, Batch, approval, release gate or separate management file.
+
+### Required record for every active P0 sub-step
+
+Before running a test, add/update the following fields under that sub-step (or its existing workstream entry). Do not leave a generic "tests passed" statement.
+
+| Field | Required content |
+|---|---|
+| Reuse status | `REUSE`, `GAP TEST ONLY`, `FRESH TEST REQUIRED`, `BLOCKED`, or `NOT ASSESSED` |
+| Test / acceptance item | Exact assertion, behaviour, boundary or gate being verified |
+| Historical evidence | Exact PR/commit, run/evidence ID, report or this TODO subsection |
+| Historical result | Exact count/result and scope; distinguish PASS, PASS_SCOPED, PASS_WITH_LIMITS, FAIL, INCONCLUSIVE and user-reported evidence |
+| Source identity | Exact source commit/blob or candidate SHA256; if absent, write `NOT RECORDED — VERIFY BEFORE REUSE` |
+| Environment / fixtures | OS, runtime, database, container/image, test account/device and fixture identity where relevant |
+| Reuse condition | What must remain unchanged for the evidence to remain applicable |
+| Current action | Reuse without rerun, run only named gap tests, or run the full fresh test and why |
+| Remaining gap / owner gate | Untested boundary, independent review, real service/device, environment or explicit approval still required |
+
+**Status meanings**
+
+- `REUSE` — historical evidence remains applicable to the exact unchanged source, dependencies, configuration, environment, fixtures and acceptance criteria. Do not rerun it merely because a new chat, agent or PR exists.
+- `GAP TEST ONLY` — reuse the valid historical portion and execute only the specifically identified missing or changed assertions.
+- `FRESH TEST REQUIRED` — a relevant source/dependency/configuration/environment/fixture/acceptance change invalidates prior evidence, or a mandatory current-candidate test has not been performed.
+- `BLOCKED` — the test is required but a verified environment, prerequisite, authorization or safety gate is unavailable. Do not substitute a mock or another environment.
+- `NOT ASSESSED` — applicability has not yet been checked. This is not permission to rerun; complete the evidence comparison first.
+
+**Mandatory reuse decision:** compare the exact requirement and acceptance criteria, affected source/callers, dependencies/configuration, runtime/environment, fixtures/data and test level. If all remain equivalent and no rule requires a fresh run, reuse the historical evidence and record the exact immutable reference. If only part changed, run only that delta plus mandatory regression. If a gate is production/real-MySQL/real-WeChat/two-account/native/device acceptance, unit, mock, SQLite, synthetic, isolated or user-reported evidence cannot replace it. Never describe reused evidence as rerun or independently reproduced. Preserve historical failures and superseded attempts; a later scoped PASS does not erase them.
+
+### Existing P0 evidence map — initial reuse decisions
+
+This is a routing/index, not a new test plan. The detailed evidence remains in the linked PR receipts and existing TODO entries. Recheck the immutable candidate and current acceptance criteria before each reuse decision.
+
+| Existing P0 / sub-step | Historical evidence eligible for reuse | Initial reuse decision and limits |
+|---|---|---|
+| **B5.2 E5A–E5B** | Existing E5A real-device UI 10/10 user-reported PASS; E5B-R2 Pending 10/10, Scope 24/24 and 42 R2 checks PASS; see the existing E5A–E5B section below. | `GAP TEST ONLY` for still-open reject/expiry/terminal-idempotency and any changed flow. Verify exact source/environment pins before reusing; user-reported UI evidence is not independent raw capture. Preserve the original E5B failure. |
+| **B5.2 E5C** | E5C DB-R2 29/29; A/B authenticated extended GET 36/36; UI-FINAL 8/8 user-reported; final gate `PASS_WITH_EXPLICIT_LIMITS`; existing evidence/run IDs are recorded in §6 and §7 below. | `REUSE` only for unchanged E5C assertions and exact frozen contract. Do not rerun the 29/29, 36/36 or 8/8 merely to begin E5D/E5E. Full route/authentication, device and remaining privacy gaps remain separate. |
+| **B5.2 E5D.1–E5D.5** | Pre-rebind baseline 7/7; post-rebind DB-R2 27/27; A/B GET 42/42; async-isolation mock 14/14; PAGE-CACHE audit static 6/6; PAGE-UI 16/16 user-reported; storage-key check 2/2 user-reported; isolation gate `PASS_WITH_EXPLICIT_LIMITS`. Exact run IDs, hashes and limits remain in the E5D entries below. | `REUSE` for unchanged sub-assertions only. Do not replay the 42 GET, 14 mock, 16 UI or 2 storage checks unless source/contract/environment changed. Mock/static/UI evidence does not prove dynamic cache, memory/native-cache absence or real delayed-response behaviour. |
+| **B5.2 E5D.6–E5E** | Earlier E5D.1–E5D.5 evidence is prerequisite/history only. | `FRESH TEST REQUIRED` for new relationship identity/data isolation, new/old Case and invite behaviour, Love Bank, stale async responses/cache, account/session/device transitions, full state-machine regression and BUG-001/OBS-001 dispositions. Reuse only unchanged precondition evidence; do not mark the open items complete. |
+| **B5.3 F06 / P0-18 / SEC-05.1–05.3** | PR94 merged candidate aed54f3a66fbf769f4c6c95838ce5ba775696fbf, merge d3822d928bc6155c78d39b4a125004509a516270; Linux isolated synthetic suite 14/14 (developer-reported), prior 12/12 and source hash checks 3/3 in the recorded scope. See 2026-12-12 PR94 entry. | `REUSE` for unchanged Linux boundary/source assertions only. `GAP TEST ONLY` for the remaining SEC-05.1–05.3 requirements, including F5C2 read timing, request-state isolation and current authorization across the full 11 GET / 9 write boundary. Native NOT_EXECUTED; F05/F02/full integration remain blocked. |
+| **P0-21/22 SEC-06.1–06.9** | PR97, PR99, PR100 and PR101 merged at their exact commits and scoped receipts in the 2026-12-13 PR97–PR105 reconciliation table. | `REUSE` each accepted narrow source/test scope. `GAP TEST ONLY` for proxy/deployment log acceptance, real SQL/engine behaviour, shared multi-process/multi-instance rate limits, production thresholds/edge behaviour, install/CA provenance and release-bundle checks. Do not replay the merged PR test suites without a relevant delta. |
+| **P0-23 production HTTPS / domain / database restriction** | No current accepted production-environment evidence identified in the current P0 summary. | `BLOCKED` pending approved and verifiable environment/architecture and exact operational authority. Synthetic/unit checks cannot substitute for deployed HTTPS, network restriction or production-equivalent verification. |
+| **P0-24 PRI-01.3 / PRI-01.4** | PR102 merged scoped disclosure checks (fragment JSX 2/2); PR103 merged blind-proposal/separate-condition-reveal scope (R1 10/10, R2 6/6) and independent evidence gate, all exact commits/receipts in the PR97–PR105 table. | `REUSE` for unchanged tested UI/source assertions. `GAP TEST ONLY` for restricted authorization, real MySQL, complete repository, Taro and device validation. A development-test disclosure is not a formal privacy notice or runtime/build acceptance. |
+| **P0-25 PRI-01.6** | PR104 merged; backend 2/2 methods (8 invalid subcases), frontend first five checks plus three corrected selected checks, exact commit/receipt in the PR97–PR105 table. | `REUSE` for unchanged affirmative 18+ self-declaration logic only. `GAP TEST ONLY` for legal-basis decision and operational age/rights acceptance; do not infer legal compliance from implementation tests. |
+| **P0-26 G02 / PR105** | PR105 R1 synthetic 30/30; R2 targeted 8/8 methods; ZIP integrity/manifest and limited source review; G02 R7/UDP/TCP attribution and exact evidence windows are documented in the 2026-12-13 entries above. | `GAP TEST ONLY` for changed candidate/source and missing gates. Actual MySQL/InnoDB migration/concurrency, verified isolated target, backup/independent restore, network/FIFO and remaining egress cases are not replaced by synthetic/SQLite/mock or prior UDP evidence. Do not replay valid UDP windows or rebuild fixed ELF; preserve TCP INCONCLUSIVE and all original failures. PR105 remains draft/unmerged and is not production acceptance. |
+| **P0-27 G03 / P0-28 G04–G05** | No completed current-candidate acceptance evidence identified in the current P0 summary. | `NOT ASSESSED` until each sub-step is matched to exact prior evidence and current scope. Fresh export/deletion/anonymisation/retention/privacy-policy acceptance remains required wherever no valid exact evidence exists. |
+
+### Execution rule for future P0 entries
+
+For each active P0 sub-step, place a compact `Historical Evidence & Test Reuse` record directly under the existing task item using the fields above. Update the decision when source, environment, fixtures or acceptance changes. The matrix above is the current routing index; it does not replace task-level records, source review, independent review, actual test reports or the release gate. Do not create another reuse spreadsheet, registry, governance Batch or standalone management document.
+
+### Current source-of-truth and handover caveat
+
+The newest dated handover file currently present in `docs/` is [2026-12-09 EOD](docs/BTWN_V1_0_Daily_Handover_2026-12-09_EOD.md). It predates the 2026-12-13 TODO updates and is historical context only; use the later current-main TODO entries and exact PR/commit evidence for current G02/P0 status. No newer dated handover was present in the current `docs/` directory listing at this update.
+
 ## 2026-12-13 — G02 H3 local synchronization drift and data-protection reconciliation
 
 **Current gate (supersedes prior fixed-base assumption):** Owner reported a recent GitHub update and requested continuation. [Observed synchronization delta](https://github.com/ccczzzh/CoupleJudge/compare/a5f953914652909af4cd4d3f84e455c3f45d45cc...101f2470ec1a7eb450fa9c43e7eeaed96184ef4e) / [prior stop report](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7678893799). Remote main changed from a5f953914652909af4cd4d3f84e455c3f45d45cc to 101f2470ec1a7eb450fa9c43e7eeaed96184ef4e; ordered parents 9bb191ae3a020c8b6eec31909735d6d370ef6bae and a5f953914652909af4cd4d3f84e455c3f45d45cc; both commits associated with ccczzzh, timestamps 19:30:56 and 19:31:02 UTC. Local commands and individual actor not independently established. All 207 added paths fall under Testing/Runs/G02_20261213_NETNS; no prior files modified or removed in this comparison. Four canonical file blobs unchanged from old main; no business-source drift observed. New main is an observed documentation-preparation base, NOT an approved operational baseline.
