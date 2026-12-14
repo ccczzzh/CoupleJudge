@@ -12020,7 +12020,7 @@
       "value": "daae944bfae5dcc13631b372209be72ed5bec2dd",
       "object": "Superseded field caller / prior HOLD",
       "status": "HISTORICAL_REFERENCE",
-      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending. Offline evidence only, no operational pin or field permission.",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
       "source_refs": [
         {
           "path": "docs/LESSONS_LEARNED.md",
@@ -12034,9 +12034,9 @@
     "CJ_G02_H3_MEASURE_AUTH_CANDIDATE": {
       "type": "GIT_COMMIT",
       "value": "d56c1a9a97b5f3d560d606fa9770605cbb0669dd",
-      "object": "Measurement authorization correction candidate, independent review pending",
+      "object": "Measurement authorization correction candidate, independent review pending at preparation; later PASS_SCOPED",
       "status": "HISTORICAL_REFERENCE",
-      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending. Offline evidence only, no operational pin or field permission.",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
       "source_refs": [
         {
           "path": "docs/LESSONS_LEARNED.md",
@@ -12052,7 +12052,7 @@
       "value": "93154b02d49216dba458e9175e8ced0e97ba6013",
       "object": "Exact successor candidate tree",
       "status": "HISTORICAL_REFERENCE",
-      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending. Offline evidence only, no operational pin or field permission.",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
       "source_refs": [
         {
           "path": "docs/LESSONS_LEARNED.md",
@@ -12068,7 +12068,7 @@
       "value": "1249758ab3ddf2e204cb9380e92a1cc04170bbb2",
       "object": "stage_remaining.py candidate blob",
       "status": "HISTORICAL_REFERENCE",
-      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending. Offline evidence only, no operational pin or field permission.",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
       "source_refs": [
         {
           "path": "docs/LESSONS_LEARNED.md",
@@ -12084,7 +12084,7 @@
       "value": "c740f5f858c82a281bec5f9da9d01d7c33695713c661fb649fbdccf9c60383ee",
       "object": "stage_remaining.py candidate SHA256",
       "status": "HISTORICAL_REFERENCE",
-      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending. Offline evidence only, no operational pin or field permission.",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
       "source_refs": [
         {
           "path": "docs/LESSONS_LEARNED.md",
@@ -12100,7 +12100,7 @@
       "value": "6e49cc2a92426932e246d603568611eea801837b7032434c60ff28274b85f14a",
       "object": "test_measurement_authorization.py exact SHA256",
       "status": "HISTORICAL_REFERENCE",
-      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending. Offline evidence only, no operational pin or field permission.",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
       "source_refs": [
         {
           "path": "docs/LESSONS_LEARNED.md",
@@ -12116,7 +12116,7 @@
       "value": "078d1aed95266f5ef3f7f21ef712e24e3a1bc231ba7c30a5578bd79416dc0542",
       "object": "9/9 offline unittest stderr SHA256",
       "status": "HISTORICAL_REFERENCE",
-      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending. Offline evidence only, no operational pin or field permission.",
+      "verification": "Immutable delivery/receipt reference only; predecessor HOLD retained, successor independent review pending at preparation; later PASS_SCOPED for exact d56 source correction and existing 9/9 synthetic methods (https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916). Offline evidence only, no operational pin or field permission.",
       "source_refs": [
         {
           "path": "docs/LESSONS_LEARNED.md",

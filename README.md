@@ -214,7 +214,7 @@ These entry points require the AI to read the current [main TODO](./TODOLIST.md)
 For work across AI accounts, devices and separate conversations/workspaces, follow the [Multi-Account AI Collaboration Policy](./docs/standards/MULTI_ACCOUNT_AI_COLLABORATION_POLICY.md) for the Owner-selected central team roles and single-writer coordination. GitHub is the canonical shared project workspace, not chat memory. The [Secure Development & Privacy Engineering Priority Policy](./docs/security-privacy/SECURE_DEVELOPMENT_AND_PRIVACY_PRIORITY_POLICY.md) and [security/privacy task breakdown](./docs/security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md) govern applicable approved security work; use the main TODO for current status. The [BTWN V1.0 P0/P1/P2 Priority Classification Register](./docs/security-privacy/BTWN_V1_0_PRIORITY_CLASSIFICATION_REGISTER.md) provides the consolidated Chinese task classification.
 
 
-**2026-12-14 EOD:** [Daily Handover](./docs/BTWN_V1_0_Daily_Handover_2026-12-14_EOD.md) — G02 remains BLOCKED, independent review and approved exact transition pending; V1 NO-GO.
+**2026-12-14 EOD:** [Daily Handover](./docs/BTWN_V1_0_Daily_Handover_2026-12-14_EOD.md) — G02 remains BLOCKED; d56 source review PASS_SCOPED, exact transition review/approval pending; V1 NO-GO.
 
 **Current development entry:** [Project Control Center](./PROJECT_CONTROL_CENTER.md), [main TODO](./TODOLIST.md) and the [handover directory](./docs/) (select the newest committed dated file, then check later TODO evidence). The [2026-12-05 EOD handover](./docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) is historical evidence only. No release or shutdown authorization is implied.
 
