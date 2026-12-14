@@ -1,0 +1,12 @@
+test_actual_graph (__main__.Transition.test_actual_graph) ... ok
+test_extra_path (__main__.Transition.test_extra_path) ... ok
+test_missing_merge_119 (__main__.Transition.test_missing_merge_119) ... ok
+test_reordered_parents_119 (__main__.Transition.test_reordered_parents_119) ... ok
+test_same_tree_different_main (__main__.Transition.test_same_tree_different_main) ... ok
+test_wrong_blob_118 (__main__.Transition.test_wrong_blob_118) ... ok
+test_wrong_parent_count_118 (__main__.Transition.test_wrong_parent_count_118) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK

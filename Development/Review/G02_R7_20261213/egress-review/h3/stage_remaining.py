@@ -16,13 +16,14 @@ from pathlib import Path
 from types import ModuleType
 
 HERE = Path(__file__).resolve().parent
-BASE = 'a97ef9b82f38581104d99584fa150444422122ea'
-BASE_TREE = '1874918fcd92569c6d9300af7ef799a92538fd4f'
+BASE = 'f3a27aa17ca67f3f63c24bc4d29bf66664c6c405'
+BASE_TREE = 'cd4d8653d31261a98d95cac58da69ffac7112178'
 PR118 = '39d16731ad3a379c611b4b3e5aa894384b0e0f8d'
 DOC = 'b320b201142783b359af98a0e5a29fd59bc90426'
 TREE = '60837d44b00af519e03ca1a15dc7389a29f9eabe'
 PLAN = '063fb28e588847a2de8d980031d2355ed410c74d'
-BRANCH = 'commits/review%2Fg02-negative-entry-7710313145'
+MAIN = '32146f7db268c17ae3eae092d06f589a5bb813b0'
+BRANCH = 'commits/review/g02-negative-entry-32146f7'
 DEPS = {
     'tcp4_continuation.py': '6a56672ba930fbf656d4310ee8834a462ab69b813fcfed1e97dc40af31685578',
     'continuation_binding.py': 'eb1a5b7b49d13ded1bed99fb9d0fc74a00b5918510e77df94e249527421a4139',
@@ -61,13 +62,23 @@ def pinned(name):
 
 def transition(api, b, old):
     old.transitions(api, b)
-    _, _, _, previous, files, _ = b.merged(
-        api, 118, old.FINAL, '16cd9d1f9cd024677b886949f7c4b795a16d2e8f',
-        '638c09c24f223174e9933d624981d1f3898d0e15')
-    require(previous == PR118 and len(files) == 1 and files[0]['filename'] == 'TODOLIST.md'
+    # PR118 landed as a single-parent commit, unlike PR116/117/119.
+    reuse = api('pulls/118')
+    head = '16cd9d1f9cd024677b886949f7c4b795a16d2e8f'
+    tree = '638c09c24f223174e9933d624981d1f3898d0e15'
+    require(reuse['number'] == 118 and reuse['merged'] is True and reuse['state'] == 'closed'
+            and reuse['base']['ref'] == 'main' and reuse['head']['sha'] == head
+            and all(reuse[k]['repo']['full_name'] == b.REPO for k in ('base', 'head'))
+            and reuse['merge_commit_sha'] == PR118, 'reuse PR')
+    exact(api, 'commits/' + head, head, tree)
+    previous = exact(api, 'commits/' + PR118, PR118, tree)
+    files = previous['files']
+    require([p['sha'] for p in previous['parents']] == [old.FINAL]
+            and len(files) == 1 and files[0]['filename'] == 'TODOLIST.md'
+            and files[0]['sha'] == '63f0997b66b6e022c861fdc3efda9f22e98801d1'
             and files[0]['status'] == 'modified', 'reuse transition')
     pr, _, _, main, files, _ = b.merged(api, 119, PR118, DOC, TREE)
-    require(len(files) == 3 and {f['filename'] for f in files} == {
+    require(main == MAIN and len(files) == 3 and {f['filename'] for f in files} == {
         'TODOLIST.md', 'docs/LESSONS_LEARNED.md', 'docs/BASELINE_REGISTRY.json'}
         and all(f['status'] == 'modified' for f in files), 'record transition')
     return main, pr['merged_at']

@@ -1,0 +1,45 @@
+{
+  "start": "2026-12-14T20:09:58.8102234Z",
+  "end": "2026-12-14T20:09:59.1434268Z",
+  "command": ".venv/Scripts/python.exe -I -B Development/Stage/G02-7710313145-main/Development/Review/G02_R7_20261213/egress-review/h3/test_stage_remaining.py Transition",
+  "exit": 0,
+  "parent": "f3a27aa17ca67f3f63c24bc4d29bf66664c6c405",
+  "main": "32146f7db268c17ae3eae092d06f589a5bb813b0",
+  "LL": "4.30",
+  "registry": "2.23",
+  "tools": "Windows Python 3.13.15",
+  "scope": "New Main transition only. Reduced GitHub readback of PR118 and PR119 with real binding.merged for PR119. Prior transitions stubbed. No live action.",
+  "files": [
+    {
+      "name": "stage_remaining.py",
+      "sha256": "6DA5E079060AE15246ABFDFCCCE87BCE05296512DC963FC9E8E1ABE5ABFC8191"
+    },
+    {
+      "name": "tcp4_continuation.py",
+      "sha256": "6A56672BA930FBF656D4310EE8834A462AB69B813FCFED1E97DC40AF31685578"
+    },
+    {
+      "name": "continuation_binding.py",
+      "sha256": "EB1A5B7B49D13DED1BED99FB9D0FC74A00B5918510E77DF94E249527421A4139"
+    },
+    {
+      "name": "remaining_window.py",
+      "sha256": "52ED54A634FD972007420BF4A7BAABCD21205C4B8516FD1BE40B8C84983C104B"
+    },
+    {
+      "name": "test_stage_remaining.py",
+      "sha256": "30C4A40832F21691D28B9D451F1E014314EFE28280CCBB4FDBB7AC46443E17C5"
+    },
+    {
+      "name": "host.py",
+      "sha256": "767C59D80A7655BC93E6A66E2BE500A4700C0A49D9B5888636736941CCA8B2AF"
+    },
+    {
+      "name": "h3_preflight.py",
+      "sha256": "A2CCA437EEF2A701C8E695568F7AAB67BADCD096ED71467F5C89C37F7015FE9B"
+    }
+  ],
+  "unchanged": true,
+  "stdout": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+  "stderr": "146C59729D528EFBFA2EA438B128FE8E0C4748AFB42EEE934E20DDE1C04B7D84"
+}

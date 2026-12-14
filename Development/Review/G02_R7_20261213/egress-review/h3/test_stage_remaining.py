@@ -1,4 +1,5 @@
 """Incremental entry tests. No external commands, sockets or live paths."""
+import json
 import runpy
 import sys
 import tempfile
@@ -24,6 +25,171 @@ host = e.pinned('fixture/host.py')
 review, grant = 8000000001, 8000000002
 pins = 'synthetic'
 merged = '2026-01-01T00:00:00Z'
+
+
+class Transition(unittest.TestCase):
+    def setUp(self):
+        # Reduced GitHub readback, no raw comments, credentials or runtime records.
+        self.rows = json.loads(r'''{
+  "pulls/118": {
+    "number": 118,
+    "state": "closed",
+    "merged": true,
+    "merge_commit_sha": "39d16731ad3a379c611b4b3e5aa894384b0e0f8d",
+    "merged_at": "2026-12-14T10:11:26Z",
+    "base": {
+      "ref": "main",
+      "repo": {
+        "full_name": "ccczzzh/CoupleJudge"
+      }
+    },
+    "head": {
+      "sha": "16cd9d1f9cd024677b886949f7c4b795a16d2e8f",
+      "repo": {
+        "full_name": "ccczzzh/CoupleJudge"
+      }
+    }
+  },
+  "commits/16cd9d1f9cd024677b886949f7c4b795a16d2e8f": {
+    "sha": "16cd9d1f9cd024677b886949f7c4b795a16d2e8f",
+    "commit": {
+      "tree": {
+        "sha": "638c09c24f223174e9933d624981d1f3898d0e15"
+      }
+    },
+    "parents": [
+      {
+        "sha": "e01fc1320326d0125800985248347388ed90d413"
+      }
+    ]
+  },
+  "commits/39d16731ad3a379c611b4b3e5aa894384b0e0f8d": {
+    "sha": "39d16731ad3a379c611b4b3e5aa894384b0e0f8d",
+    "commit": {
+      "tree": {
+        "sha": "638c09c24f223174e9933d624981d1f3898d0e15"
+      }
+    },
+    "parents": [
+      {
+        "sha": "a2ba30c7179bbe9f4698c477e52cea1d8cbe1dc9"
+      }
+    ],
+    "files": [
+      {
+        "filename": "TODOLIST.md",
+        "status": "modified",
+        "sha": "63f0997b66b6e022c861fdc3efda9f22e98801d1"
+      }
+    ]
+  },
+  "pulls/119": {
+    "number": 119,
+    "state": "closed",
+    "merged": true,
+    "merge_commit_sha": "32146f7db268c17ae3eae092d06f589a5bb813b0",
+    "merged_at": "2026-12-14T20:07:19Z",
+    "base": {
+      "ref": "main",
+      "repo": {
+        "full_name": "ccczzzh/CoupleJudge"
+      }
+    },
+    "head": {
+      "sha": "b320b201142783b359af98a0e5a29fd59bc90426",
+      "repo": {
+        "full_name": "ccczzzh/CoupleJudge"
+      }
+    }
+  },
+  "commits/b320b201142783b359af98a0e5a29fd59bc90426": {
+    "sha": "b320b201142783b359af98a0e5a29fd59bc90426",
+    "commit": {
+      "tree": {
+        "sha": "60837d44b00af519e03ca1a15dc7389a29f9eabe"
+      }
+    },
+    "parents": [
+      {
+        "sha": "b4460a5b333e5c65a091c929519df70a2ced05ff"
+      }
+    ]
+  },
+  "commits/32146f7db268c17ae3eae092d06f589a5bb813b0": {
+    "sha": "32146f7db268c17ae3eae092d06f589a5bb813b0",
+    "commit": {
+      "tree": {
+        "sha": "60837d44b00af519e03ca1a15dc7389a29f9eabe"
+      }
+    },
+    "parents": [
+      {
+        "sha": "39d16731ad3a379c611b4b3e5aa894384b0e0f8d"
+      },
+      {
+        "sha": "b320b201142783b359af98a0e5a29fd59bc90426"
+      }
+    ]
+  },
+  "compare/39d16731ad3a379c611b4b3e5aa894384b0e0f8d...b320b201142783b359af98a0e5a29fd59bc90426": {
+    "merge_base_commit": {
+      "sha": "39d16731ad3a379c611b4b3e5aa894384b0e0f8d"
+    },
+    "status": "ahead",
+    "behind_by": 0,
+    "files": [
+      {
+        "filename": "TODOLIST.md",
+        "status": "modified"
+      },
+      {
+        "filename": "docs/BASELINE_REGISTRY.json",
+        "status": "modified"
+      },
+      {
+        "filename": "docs/LESSONS_LEARNED.md",
+        "status": "modified"
+      }
+    ]
+  }
+}''')
+        self.old = NS(FINAL=legacy.FINAL, transitions=Mock())
+        self.previous = self.rows['commits/' + e.PR118]
+        self.current = self.rows['commits/' + e.MAIN]
+
+    def verify(self):
+        return e.transition(self.rows.__getitem__, b, self.old)
+
+    def test_actual_graph(self):
+        self.assertEqual(self.verify(), (e.MAIN, '2026-12-14T20:07:19Z'))
+        self.old.transitions.assert_called_once()
+
+    def test_wrong_parent_count_118(self):
+        self.previous['parents'].append(self.rows['pulls/118']['head'])
+        self.assertRaises(RuntimeError, self.verify)
+
+    def test_wrong_blob_118(self):
+        self.previous['files'][0]['sha'] = 'a'*40
+        self.assertRaises(RuntimeError, self.verify)
+
+    def test_missing_merge_119(self):
+        self.rows['pulls/119']['merged'] = False
+        self.assertRaises(RuntimeError, self.verify)
+
+    def test_reordered_parents_119(self):
+        self.current['parents'].reverse()
+        self.assertRaises(RuntimeError, self.verify)
+
+    def test_same_tree_different_main(self):
+        other = 'c'*40
+        self.rows['pulls/119']['merge_commit_sha'] = self.current['sha'] = other
+        self.rows['commits/' + other] = self.current
+        self.assertRaises(RuntimeError, self.verify)
+
+    def test_extra_path(self):
+        self.rows['compare/' + e.PR118 + '...' + e.DOC]['files'].append(
+            dict(filename='extra', status='modified'))
+        self.assertRaises(RuntimeError, self.verify)
 
 
 class Binding(unittest.TestCase):
@@ -65,24 +231,6 @@ class Binding(unittest.TestCase):
         self.g['user']['id'] = b.OWNER
         self.r['updated_at'] = merged
         self.assertRaises(RuntimeError, self.auth)
-
-    def test_transition_requires_both_exact_merges(self):
-        def rows(extra=False):
-            files = [dict(filename=f, status='modified') for f in
-                     ['TODOLIST.md','docs/LESSONS_LEARNED.md','docs/BASELINE_REGISTRY.json']]
-            return [(None,None,None,e.PR118,files[:1],None),
-                    (dict(merged_at=merged),None,None,'m',files + files[:int(extra)],None)]
-        binding = Mock()
-        binding.merged.side_effect = rows()
-        self.assertEqual(e.transition(None, binding, Mock()), ('m', merged))
-        binding.merged.assert_called_with(None,119,e.PR118,e.DOC,e.TREE)
-        binding.merged.side_effect = rows(True)
-        self.assertRaises(RuntimeError, e.transition, None, binding, Mock())
-        binding.merged.side_effect = rows()[:1] + [RuntimeError('not merged')]
-        self.assertRaises(RuntimeError, e.transition, None, binding, Mock())
-        api = lambda _: dict(sha='m', commit=dict(tree=dict(sha=e.TREE)))
-        self.assertRaises(RuntimeError, e.exact, api, 'main', 'other', e.TREE)
-        self.assertRaises(RuntimeError, e.exact, api, 'main', 'm', 'other')
 
     def test_cli_rejects_out_of_scope(self):
         for op in ('echo','tcp4','udp','retry',''):
