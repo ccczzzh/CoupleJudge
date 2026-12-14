@@ -64,6 +64,63 @@ This is a routing/index, not a new test plan. The detailed evidence remains in t
 | **P0-26 G02 / PR105** | PR105 R1 synthetic 30/30; R2 targeted 8/8 methods; ZIP integrity/manifest and limited source review; G02 R7/UDP/TCP attribution and exact evidence windows are documented in the 2026-12-13 entries above. | `GAP TEST ONLY` for changed candidate/source and missing gates. Actual MySQL/InnoDB migration/concurrency, verified isolated target, backup/independent restore, network/FIFO and remaining egress cases are not replaced by synthetic/SQLite/mock or prior UDP evidence. Do not replay valid UDP windows or rebuild fixed ELF; preserve TCP INCONCLUSIVE and all original failures. PR105 remains draft/unmerged and is not production acceptance. |
 | **P0-27 G03 / P0-28 G04–G05** | No completed current-candidate acceptance evidence identified in the current P0 summary. | `NOT ASSESSED` until each sub-step is matched to exact prior evidence and current scope. Fresh export/deletion/anonymisation/retention/privacy-policy acceptance remains required wherever no valid exact evidence exists. |
 
+### 2026-12-14 — 历史业务成果对账（Owner-approved documentation scope; 20 existing P0）
+
+本轮对照根目录 ss/、docs/、docs/ss/ 的历史交接、已迁移的 archive/handover 原文及公共资产库 C3 报告。只更新现有任务的已实现/已测范围、证据与恢复点；不是新的 P0/Batch、源码交付、当前候选复测或发布验收。37 个既有 P0 保留；本轮 20 个 P0 补充证据，0 个整体 P0 因历史测试直接关闭。目录盘点为 18/45/90 个直接条目（含文件与子目录，docs/ss 属于 docs）；未穷尽递归目录、ZIP/截图及本机原始报告。未查到证据不等于未测试。
+
+**历史证据定位（固定文档版本，不等于当年实际运行的源码版本）：**
+
+- H21 — [10-22 交接，10-21 双手机实测，Steps 6.71–6.80.15](https://github.com/ccczzzh/CoupleJudge/blob/32146f7db268c17ae3eae092d06f589a5bb813b0/ss/CoupleJudge_DEV_HANDOFF%20%282%29.md#L52-L74)；H23 — [10-23 交接，6.80.19–27](https://github.com/ccczzzh/CoupleJudge/blob/32146f7db268c17ae3eae092d06f589a5bb813b0/docs/ss/CoupleJudge_DEV_HANDOFF_20261023.md#L19-L40)；H24 — [10-24 交接](https://github.com/ccczzzh/CoupleJudge/blob/32146f7db268c17ae3eae092d06f589a5bb813b0/docs/ss/CoupleJudge_DEV_HANDOFF_20261024.md)；H25 — [10-25 交接，6.80.39–54](https://github.com/ccczzzh/CoupleJudge/blob/32146f7db268c17ae3eae092d06f589a5bb813b0/docs/ss/CoupleJudge_DEV_HANDOFF_20261025.md#L22-L47)。
+- H08 — [11-08 6.80.64 限定收尾](https://github.com/ccczzzh/CoupleJudge/blob/32146f7db268c17ae3eae092d06f589a5bb813b0/docs/ss/BTWN_Step_6.80.64_PASS_WITH_KNOWN_RISK_Closure_2026-11-08.md)；H28 — [11-12 Step28B，双真机与数据库审计](https://github.com/ccczzzh/CoupleJudge/blob/32146f7db268c17ae3eae092d06f589a5bb813b0/docs/ss/BTWN_Step28B_Handover_2026-11-12.md)；H29 — [11-13 Step29，双账号 UI](https://github.com/ccczzzh/CoupleJudge/blob/32146f7db268c17ae3eae092d06f589a5bb813b0/docs/ss/BTWN_Step29_Handover_2026-11-13.md#L158-L181)；H30 — [11-14 Step30.6F，SQLite 独立恢复](https://github.com/ccczzzh/CoupleJudge/blob/32146f7db268c17ae3eae092d06f589a5bb813b0/docs/ss/BTWN_Step30_6F_Handover_2026-11-14.md)。
+- H04 — [11-15 STEP04，143/143 受控 HTTP](https://github.com/ccczzzh/CoupleJudge/blob/32146f7db268c17ae3eae092d06f589a5bb813b0/docs/ss/BTWN_V1_0_Step04_Authenticated_IDOR_Acceptance_2026-11-15.md)；H26 — [11-26 交接，C3.8 未关闭](https://github.com/ccczzzh/CoupleJudge/blob/32146f7db268c17ae3eae092d06f589a5bb813b0/archive/handover/BTWN_V1_0_Daily_Handover_2026-11-26.md)；C3 — [固定公共资产 C3.2–C3.8 七份报告](https://github.com/ccczzzh/Reusable-tools-and-code-files/tree/0fc3aaccfcbb502398257014559a8f62551f0d30/categories/testing/candidate/CoupleJudge/C3_REAL_DECISION_WORKFLOW)；H27 — [11-27 EOD，E1–E5D](https://github.com/ccczzzh/CoupleJudge/blob/32146f7db268c17ae3eae092d06f589a5bb813b0/archive/handover/BTWN_V1_0_Daily_Handover_2026-11-27_EOD.md)；G01-M — [历史 G01/B54 矩阵](https://github.com/ccczzzh/CoupleJudge/blob/32146f7db268c17ae3eae092d06f589a5bb813b0/docs/BTWN_G01_B54_Go_NoGo_Matrix_20261121.md)。
+- 证据等级：H21/H23/H24/H25、H28/H29、C3 是历史用户实际操作/报告（部分为 DevTools 或隔离后端），并非本轮独立原始抓包；H04 是隔离 SQLite/合成认证真实 loopback HTTP；H08 为 DevTools+Mock；H27 区分真实 A=电脑 DevTools、B=OnePlus AppService、只读 DB 与模拟/静态测试。原运行源码/环境/fixture pin 未记载的子项标为 `NOT RECORDED — VERIFY BEFORE REUSE`，不得把固定文档提交当作运行源 pin。当前实际源码/依赖/环境/契约等价性尚未逐项验证，以下是复用路由；不免除精确 RC 强制验收。
+
+**产品功能与历史真实业务证据**（编号按 [11-15 功能冻结](https://github.com/ccczzzh/CoupleJudge/blob/32146f7db268c17ae3eae092d06f589a5bb813b0/docs/ss/BTWN_V1_0_Function_Scope_Freeze_2026-11-15.md#L22-L37)；产品 F02/F05/F06 与 B5.3 内部安全工作流同名编号不可混用）：
+
+| 产品编号 | 历史已测试范围（不是当前 RC PASS） | 恢复点 / 必要缺口 |
+|---|---|---|
+| F01 | H21/H23/H24 双真实账号登录、退出/重登；H27 E4A 撤销/轮换 | E4C 真实账号切换、被撤销旧 Token 的受控 HTTP/HTTPS 与三项 POST，PR104 新 18+、当前身份/会话增量 |
+| F02 | H23 真实情侣绑定；H26 C2；H27 E3B-R4、E5D.2 重绑 10/10 UI | 拒绝/过期/重复、E5D.6–E5E、当前边界；不重新实现已走通路径 |
+| F03 | H23 6.80.20 全局邀请/接受/拒绝；C3.2 9/9；H27 E3E 两条 accepted Case | 新关系 Case、写入所有权、重复/并发 |
+| F04 | H21/H23 独立方案理由；C3.3 9/9 | PR103 后盲提交契约与真实字段授权增量，不把旧 UI 当成新策略 PASS |
+| F05 | H23 高级预算/时间/标签和快速模式；C3.7 15/15 | 结构化条件新揭示契约、C3.8 提醒显示及异常字段/读写 |
+| F06 | H21 6.80.6–11 双真机持久化推荐；H23 快速/高级；C3.4 10/10 | C3.8 原 10 PASS/1 N/A/1 FAIL；H26 parser 修复后仅本地模拟器 Structured 7/7、Quick 8/8；精确修复候选双真机及冲突提醒仍待证，核查 B4 整合 |
+| F07 | H23 安全警告页面用户操作；H25 隔离 API 绕过 4/4 | 当前服务端入口/异常及绕过增量，不把历史页面通过当完整防护 |
+| F08 | H21/H25 双方认可/异议；C3.5 13/13 独立 1/2→2/2 | 当前最终状态、异常/并发；不把 completed 当 mutually_confirmed |
+| F09 | H21 V1→V2；H25 6.80.52–53 实际取消/修订/再确认 | 当前 CAS/过期版本/并发增量 |
+| F10 | H21/H25 私人反馈；H28/H29 双设备只读；C3.6 12/12 | 当前字段级 API 读写、修订及弱网增量；UI 不等于 payload 无泄露 |
+| F11 | H25 6.80.54 双账号历史 3→4、V2 仅一条；H28 真实库审计及 H27 旧 Love Bank 拒绝 | 新关系 Case、当前统计/权限/幂等，非空计数无需从零重做 |
+| F12 | H21/H25 历史跳转和 GET 断网恢复；H28/H29 真实历史/详情；H27 旧 Case 拒绝 | 分页/排序、当前会话恢复和未覆盖异常，不把 GET 恢复等同 POST 丢回执 |
+
+**20 个 P0 历史证据增量**（任务定义与优先级保持原登记；当前状态以本 TODO 为准；以下全部不关闭父 P0）：
+
+| P0 | 已有证据 / 历史已验范围 | 复用决策及真正缺口 |
+|---|---|---|
+| P0-01 | H21/H23/H26 C1/H27 E1–E4C 真实微信登录 | GAP TEST ONLY：当前真实凭证链、PR104 新入口、生产等效验收 |
+| P0-02 | H23 6.80.27 A/B 归属；H27 错误 expected-user 401 | GAP TEST ONLY：hint 是一致性控制非认证，补全部相关读写伪造身份边界 |
+| P0-04 | H24 登出专项 3/3；H27 E4A 会话撤销/重登/轮换 | GAP TEST ONLY：真实账号切换及安全受控旧 Token 重放、会话并发 |
+| P0-07 | H04 受控所有权/跨情侣 HTTP；H27 E5C/E5D 真实访问拒绝 | GAP TEST ONLY：补未覆盖资源、写入、当前授权及状态 |
+| P0-08 | H04 143/143 受控 HTTP；H27 E5C 36/36、E5D 42/42 真实会话 GET（重叠不可累加为独立路由数） | GAP TEST ONLY：旧登记“真实双账号负向证据缺失”不再适用于这些已测范围；补全对象/写/会话状态和精确 RC |
+| P0-09 | H21/H23/H25；C3.3 9/9、C3.6 12/12、C3.7 15/15 | GAP TEST ONLY：PR103 新盲提交/条件揭示、全部字段级服务端矩阵 |
+| P0-11 | H28/H29、C3.6 双真机各自反馈显示 | GAP TEST ONLY：未证明全部私人字段 API payload/读写及非法身份 |
+| P0-12 | H27 E5A/E5B/E5C 发起、取消、双方接受解绑，UI10/10，DB29/29；G01-M 历史专项 | GAP TEST ONLY：保留已实测路径；拒绝/过期/安全退出/终态及当前集成 |
+| P0-13 | H27 E5C authenticated extended GET36/36、UI8/8，限定 gate | GAP TEST ONLY：未覆盖写入及真正响应时序/并发，不声称已送达数据可撤回 |
+| P0-14 | 本 TODO D3 历史 pause6/6，G01-M 限定服务策略 | GAP TEST ONLY：无真实账号 paused 全路径证据，补批准只读/禁止写/私人反馈 |
+| P0-15 | H27 E5C 旧 Case/Love Bank 404、unbound probe204、错误 hint401 | GAP TEST ONLY：历史 Session、写入、未覆盖资源、真正时序及当前版本 |
+| P0-16 | H27 E5D.2 UI10/10、DB27/27、GET42/42、UI16/16、storage-key2/2；mock14/14/static6/6 | BLOCKED：E5D.6A 旧 epoch 不可直接续用，先受控持久化基线；新 Case、E5D.7、真实迟到响应/动态缓存/内存仍缺 |
+| P0-17 | G01-M 111 G01 合成 + 50 选定旧回归（与 190/190 批次重叠）；H27 正常解绑/重绑 | GAP TEST ONLY：真实 MySQL 并发及其他终态，旧正常路径不是竞态证据 |
+| P0-19 | H25 CAS 2/2 隔离 SQLite/TestClient；H27 DB29/29、27/27 正常状态 | GAP TEST ONLY：真实 InnoDB READ COMMITTED 锁顺序/事务竞争及回滚 |
+| P0-20 | H25 防重/修订去重及 CAS；H08 Mock 丢回执/版本隔离；H28 12/12 隔离、21/21 DB审计 | GAP TEST ONLY：18766 根因仍未知，真实弱网 POST/ACK、所有适用写入及 MySQL；GET 恢复不替代 POST |
+| P0-23 | H26 私有 HTTPS 隔离设备联调、H27 实际 authenticated GET | BLOCKED：已有开发环境通路证据，不是生产域名/TLS/DB 网络限制验收 |
+| P0-24 | H28/H29、C3.3/6/7；既有 PR102/103 scoped 增量 | GAP TEST ONLY：新策略真实权限/数据目录/最小化、正式披露与实际一致 |
+| P0-31 | H21–H29、C3.2–7 及 H27 覆盖产品 F01–F12、G01 的历史实际子场景 | GAP TEST ONLY：不能把跨版本/环境子场景拼成当前完整 E2E PASS；补 C3.8、G01、G02–G05、真实账号/双设备最终 RC 门禁 |
+| P0-32 | H25 215/215 历史完整后端，H04 143/143，C3/H27 实际子场景及 G01-M | GAP TEST ONLY：依据源码/契约/环境差异复用；保留所有强制当前回归 |
+| P0-36 | H30 历史独立 SQLite 恢复 11/11 ORM、TestClient5/5、当时自动备份；非真实切换 | BLOCKED：现行持久化 MySQL 独立恢复、实际回滚/灾备及安全门禁；旧 F 盘日常要求已取消，不等于备份恢复取消 |
+
+**调度与恢复点：** 保留 PR105/PR111 已交付 G02 源码及网络证据、PR114 估算单一写入者和最新独立审查请求，不自动释放 FIFO 或改变资源。先完成正在等待的最小独立审查与文档精确绑定对账；再按依赖选择现有 P0：核查可复用持久化隔离 MySQL 与必要 B5.3 安全前置（内部 F02/F05/F06，PR75/PR94），优先关闭 G01 E5D.6A → E5D.6/7 → E5E 和未覆盖终态，按真实变化增量复验 C3.8/新隐私契约；不从 E5A 或旧恢复方案重做。G02 后续业务验收必须确认 G01/共享安全依赖，保留现有独立安全收口与所有 H3/迁移/恢复授权门禁；后续 G03/G04/G05 按已批准范围核对现有实现后补缺口，最终 RC 集成及发布。不自动执行此路线中的任何未授权运行、数据库、网络或合并。当前 F06 PASS_WITH_LIMITS / Native NOT_EXECUTED、F05/F02/FULL_INTEGRATION BLOCKED、R1.2 PAUSED、G02 BLOCKED、V1 NO-GO 不变。未重新测算工时，PR114 不修改。
+
+**历史未勾选记录处理：** 下文 9 处附 `2026-12-14 对账` 标记，保留原 checkbox 与原文/失败历史。原始 84 个未勾选是历史文本计数，不是当前任务数量；不因部分覆盖而擅自关掉剩余验收。现行 F 盘政策以 CJ-STD-001 v1.5 起的四项日终规则为准。
+
 ### Execution rule for future P0 entries
 
 For each active P0 sub-step, place a compact `Historical Evidence & Test Reuse` record directly under the existing task item using the fields above. Update the decision when source, environment, fixtures or acceptance changes. The matrix above is the current routing index; it does not replace task-level records, source review, independent review, actual test reports or the release gate. Do not create another reuse spreadsheet, registry, governance Batch or standalone management document.
@@ -1176,12 +1233,12 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](archive/ha
 - [x] ACCESS-CONTRACT-DIAG PASS：冻结客户端 api-client.ts 第 38 行发送 X-CJ-Relationship-Probe: 1；后端仅对符合条件的已认证 /me probe 返回 204 + X-CJ-Relationship-Status: unbound + 空响应体；不带 probe 的 404 不能当成新契约通过。R4 遗漏专用请求头。继承 DB/预检 PASS。
 - [x] DEVICE-PREP-R5 实测 PASS，冻结契约哈希、两条旧 Case 哈希、origin、会话键一致，DB_WRITES NO，exit 0。R5 保留 204 标准，增加 unbound 回执/空体检查及旧 Case 响应头检查。
 - [x] R5 A 真实开发者工具会话，B OnePlus 真实手机 AppService 会话，分别 3/3 核心 GET PASS（共 6/6）；当前关系 204、unboundReceipt/emptyBody true；两条旧 Case 各 404、noRelationMetadata true；列表各 404，pass null（观察，不计正式 PASS）。本地身份 LOCAL_STORED_ACCOUNT_MATCH；error null；GET_ONLY true。B 通过 PromiseResult 返回报告，未改变请求/断言。
-- [ ] R5 仅覆盖上述四个 GET/账户；完整服务端身份核验、拒绝响应体无泄露、列表契约和其他私密 GET 尚未签核。
+- [ ] R5 仅覆盖上述四个 GET/账户；完整服务端身份核验、拒绝响应体无泄露、列表契约和其他私密 GET 尚未签核。 **2026-12-14 对账：PARTIAL_COVERED：后续 EXTENDED 36/36 与 E5C FINAL-GATE 已覆盖对应 GET/拒绝体/no-store/列表范围；完整当前身份、写入、时序和未覆盖边界继续 OPEN。**
 - [x] EXTENDED-CONTRACT 实测 PASS：冻结 12 类私密 GET；Bearer 解析为权威身份，单一 expected-user UUID 必须与 actor 一致；正确 hint + /me probe 返回 204 + unbound + 空体；错误 hint 401；通用拒绝 JSON 仅 detail=Unavailable；no-store，无 X-CJ 元数据，401 Bearer challenge。诊断无真实账户请求。
 - [x] EXTENDED-PREP 实测 PASS：两条旧 Case、旧关系目标、冻结 origin/common.js、存储键和源契约已核对；每账户计划 18 GET，本地 JS 生成，DB_WRITES NO、exit 0。
 - [x] A（Windows 开发者工具）与 B（OnePlus 真机）完整脱敏 PromiseResult：各 18/18、总 36/36 PASS；各 1 个 204、16 个 404、1 个 401；每账户覆盖当前关系、列表、两个 pending、两条旧 Case 各五路由、旧 Love Bank 三路由、错误 expected-user。36/36 no-store，34/34 通用拒绝体及无 X-CJ 元数据，2/2 204 unbound 空体、2/2 401 Bearer challenge；GET_ONLY true、error null、formalGate NOT_FINALIZED。身份一致性为 Bearer 与已冻结账号 hint 正反控制，不等于另行身份认证；仅客户端解码响应，非原始字节或时序侧信道审计。
-- [ ] A 初次提交日志及截断报告不能单独签核；之后已收到完整 A 报告。仅保留脱敏证据，不上传原始 Console URL/ID/凭证。本次 36 项与 R5 核心测试重叠，不计为 42 个独立接口。
-- [ ] 若 B 手机无法使用调试工具，设计受控可重复的设备测试方案；不擅自读取或导出 Token、不以假身份或模拟账户冒充真实测试。只记录状态码、结构/无泄露断言、身份匹配布尔及脱敏摘要；拒绝响应不得泄露旧 ID/标题/私人信息。
+- [ ] A 初次提交日志及截断报告不能单独签核；之后已收到完整 A 报告。仅保留脱敏证据，不上传原始 Console URL/ID/凭证。本次 36 项与 R5 核心测试重叠，不计为 42 个独立接口。 **2026-12-14 对账：SUPERSEDED_SCOPED：后续完整 A/B PromiseResult 36/36 与证据冻结已记录；不重复索取初次日志，仍非原始抓包。**
+- [ ] 若 B 手机无法使用调试工具，设计受控可重复的设备测试方案；不擅自读取或导出 Token、不以假身份或模拟账户冒充真实测试。只记录状态码、结构/无泄露断言、身份匹配布尔及脱敏摘要；拒绝响应不得泄露旧 ID/标题/私人信息。 **2026-12-14 对账：CONTINGENCY_SATISFIED：历史 B 已用 AppService PromiseResult 回传完整结果；无需重建该备用方案，保留后续实际设备验收与脱敏限制。**
 - [x] 扩展 GET 后最终 ACCESS-API-PRECHECK-R2 实测 PASS，29/29 DB、Session/Case projection、D1 140/140、frozen payload 56/56、D5C 109/109、running source 73/73、containers/Serve unchanged、exit 0；匿名 401 2/2；该脚本自身不执行真实 A/B GET，不否定独立 36/36 证据。E5B predecessor 为读取旧 PASS，不重新验收。
 - [x] EVIDENCE-FREEZE 实测 PASS（21:54）：A/B 各 18/18；最终 preservation PASS_RECORDED_LOCAL_REPORT；3 个源报告与 3 个冻结文件 SHA256 记录；来源 USER_SUBMITTED_COMPLETE_PROMISE_RESULTS_TRANSCRIBED_NOT_RAW_CAPTURE；本地文件归档，无 DB 写入、网络请求或业务代码变更，exit 0。UI_SCOPE PARTIALLY_CONFIRMED_REMAINDER_OPEN，FORMAL_E5C_GATE_CREATED NO。
 - [x] UI-FINAL 用户报告 8/8 PASS，A/B 各个人中心未绑定、Case 与 Love Bank 无旧数据、无异常加载/持续加载/崩溃。原检查中不存在的旧入口仍 N/A；不把补充检查当作原清单逐项重跑。异常备注未填写。
@@ -1296,13 +1353,13 @@ B4 证据及 R6–R11 的历史审计修正保留在 [11-27 Handover](archive/ha
 - [x] RECOVERY-R0.5-INCREMENTAL-R2（用户报告）：STATUS PASS，7z实测64位SHA256复核一致，独立USB及R3原包SHA PASS。`Daily/RECOVERY_INCREMENTAL_20261128_200618_f56b60a6/CoupleJudge_Incremental.7z` 15081911 bytes，SHA256 `e9bfa7b6cc259bb2278b834c9b96c4bc27e9e3f3815cb480a39f6fb3be5bf981`；manifest `ad7a453cf077f07f917ed1c5c016a1c666cb94c8cca236513d9622b696115e17`，payload6/18528895 bytes，五新增资产5/5，bundle18120873 bytes SHA256 `59cc676410a3763e2215670b18b8c8dceb2d6eb8ae07b84e0dd0c915d493849e`；archive create/test/no encryption PASS、恢复6/6及manifest PASS，missing0 extra0 changed0；隔离D bare repo离线恢复 main `4ab1206b51deddf98153f7590a97c14ad1437551` 与 checkpoint `52d694849384cc740f868f6a16a3930a21b33e3e`、git fsck、9/9 checkpoint原字节均PASS。原5/5再核验PASS，19.26s，INCREMENTAL_VERIFICATION.json已保存；无DB备份/写入/旧文件删除或覆盖/上传/merge/旧脚本执行。此次Git bundle固定到上述main，不含随后生成的本次交接文档；后者在GitHub保留并纳入下一次本地增量。
 - [x] RECOVERY-R0.2C-2B-1：固定最新远端 main commit，以 git fetch 精确提交（只增 Git 对象、不 pull/merge/checkout、不改工作树或暂存区）或已存在对象为基线；复核202项初筛清单 pin 与文件 hash，对140候选按相对路径、原始字节/仅 CRLF 归一化、不同/新增分类。完整38项命中路径、差异路径及61脚本待审清单仅输出元数据，不公开代码片段、凭证值或原始证据。后续实际内容审阅、最小 allowlist 与冻结 pin 验证后才可 checkpoint；非标准文本/二进制及清单不自动上传。若 fetch/读取失败不猜测，不修改工作树。新增审核报告待增量备份。
 - [x] RECOVERY-R0.2C-2A：对冻结 B5 候选与已保全61脚本先做本地只读指纹与内容安全预筛，输出相对路径、分类及命中计数，不输出秘密或原始业务数据；后续实际逐文件内容审阅、明确 allowlist、对比 main，才可 R0.3 独立 checkpoint。预筛不能替代人工/语义审阅；不 stage/upload 或执行恢复脚本。R0.4/5 文件快照已通过，不重复全量备份，后续新增资产另行增量保存。
-- [ ] RECOVERY-R0.4/5-R2（历史方案，已被 R3 替代，不再执行）：以 D: 唯一受控本地暂存目录复制全部普通文件（含 .git）、目录及清单，验证源路径/唯一 junction/真实目标目录；不跟随联接打包，目标普通文件在 Testing 中保留一次。F: 7z AES/文件名加密，仅交互输入正式密码；错误密码拒绝、正确密码完整性测试、解压至独立 D: 目录，核验所有文件大小/SHA256、目录清单及加密 manifest hash，再在恢复副本中重建唯一 junction 并核验目标映射到 D:，重扫原项目确认未变化。D 暂存及恢复副本为明文本地数据，不是独立备份，需保护并保留待另行清理批准；不删除原项目或旧证据、不改 DB、不上传、不保证 ACL/ADS/外部依赖或旧数据库恢复。实际 Windows 待执行。
+- [ ] RECOVERY-R0.4/5-R2（历史方案，已被 R3 替代，不再执行）：以 D: 唯一受控本地暂存目录复制全部普通文件（含 .git）、目录及清单，验证源路径/唯一 junction/真实目标目录；不跟随联接打包，目标普通文件在 Testing 中保留一次。F: 7z AES/文件名加密，仅交互输入正式密码；错误密码拒绝、正确密码完整性测试、解压至独立 D: 目录，核验所有文件大小/SHA256、目录清单及加密 manifest hash，再在恢复副本中重建唯一 junction 并核验目标映射到 D:，重扫原项目确认未变化。D 暂存及恢复副本为明文本地数据，不是独立备份，需保护并保留待另行清理批准；不删除原项目或旧证据、不改 DB、不上传、不保证 ACL/ADS/外部依赖或旧数据库恢复。实际 Windows 待执行。 **2026-12-14 对账：SUPERSEDED：R3 已替代，不再作为执行项；保留原失败/方案及实际恢复边界。**
 - [x] RECOVERY-R0.4A：只读枚举项目根内 reparse point，使用 lstat/不跟随目标、不递归进入链接，报告相对路径、标签、链接目标（仅本地脱敏）、扫描错误及截断情况，统一 FINAL REPORT。根据实际路径分类决定受控备份策略；禁止直接忽略所有链接、跟随外部目标、删除链接或将排除项冒充完整恢复。必要时保留链接元数据及可重建依赖说明，关键源码/证据不得无依据排除。
-- [ ] RECOVERY-R0.4/5 历史加密方案（已被 R3 替代，不再执行）：在已批准 F: 独立盘创建唯一日期/版本的加密本地项目全量文件快照（含 .git、正式源、Development、Testing、Documentation、Tools、已保全61脚本等），源清单 SHA256/大小、7z AES/文件名加密，真实密码仅在 7z 交互输入，不入命令参数/日志/聊天；检查盘身份及空间、文件读取失败及 reparse point 失败即停，不覆盖/删除。验证错误密码拒绝、正确密码 archive test，并在独立 D: 目录解压比对全部文件清单及 SHA256（D 仍同物理主盘，仅用于恢复测试，非独立备份）；清单随加密包保护，归档外仅摘要和包指纹。保留恢复副本，后续清理由用户另批。当前旧B5业务表0，无旧DB可备份；不宣称数据库恢复或生产可恢复；项目外未保全的依赖/其他盘云备份另核对。R0.2C-2 内容安全审核及 R0.3 checkpoint 仍须执行，未审阅不得上传。
+- [ ] RECOVERY-R0.4/5 历史加密方案（已被 R3 替代，不再执行）：在已批准 F: 独立盘创建唯一日期/版本的加密本地项目全量文件快照（含 .git、正式源、Development、Testing、Documentation、Tools、已保全61脚本等），源清单 SHA256/大小、7z AES/文件名加密，真实密码仅在 7z 交互输入，不入命令参数/日志/聊天；检查盘身份及空间、文件读取失败及 reparse point 失败即停，不覆盖/删除。验证错误密码拒绝、正确密码 archive test，并在独立 D: 目录解压比对全部文件清单及 SHA256（D 仍同物理主盘，仅用于恢复测试，非独立备份）；清单随加密包保护，归档外仅摘要和包指纹。保留恢复副本，后续清理由用户另批。当前旧B5业务表0，无旧DB可备份；不宣称数据库恢复或生产可恢复；项目外未保全的依赖/其他盘云备份另核对。R0.2C-2 内容安全审核及 R0.3 checkpoint 仍须执行，未审阅不得上传。 **2026-12-14 对账：SUPERSEDED：R3 已替代，不再作为执行项；不等于数据库备份恢复完成。**
 - [x] RECOVERY-R0.2C-1B-R2：仅重新执行合成测试，使用局部 ErrorActionPreference Continue 捕获 native stdout/stderr 及退出码，显式验证错误密码拒绝和文件名不可见、正确密码 integrity/AES、独立恢复 SHA256 与大小；唯一新目录，不复用或覆盖失败归档。报告失败阶段/退出码，不输出密码。正式备份密码不得通过命令行传参。此前61/61脚本保全、7z安装不重复。
-- [ ] RECOVERY-R0.2C-1B：用无敏感内容的合成测试文件及一次性测试密码，在确认 F: 仍是独立 USB 物理盘后，执行 7z AES-256/文件名加密、错误密码拒绝、正确密码测试、独立恢复文件 SHA256 一致性验证；记录最终报告及测试路径，不使用真实备份密码、不上传、不删除历史文件。测试成功不等于正式备份成功。R0.2C-2 内容安全审核、checkpoint 与真实加密备份仍待执行。
+- [ ] RECOVERY-R0.2C-1B：用无敏感内容的合成测试文件及一次性测试密码，在确认 F: 仍是独立 USB 物理盘后，执行 7z AES-256/文件名加密、错误密码拒绝、正确密码测试、独立恢复文件 SHA256 一致性验证；记录最终报告及测试路径，不使用真实备份密码、不上传、不删除历史文件。测试成功不等于正式备份成功。R0.2C-2 内容安全审核、checkpoint 与真实加密备份仍待执行。 **2026-12-14 对账：SUPERSEDED_SCOPED：后续 R0.2C-1B-R2 已记录合成测试通过；不重复旧测试，非正式 DB 备份恢复证明。**
 - [x] RECOVERY-R0.2C-1A：只读核验 winget 注册及实际7z.exe路径（64/32位、用户目录、PATH、卸载注册表），核验版本及后续加密自测；不重复复制61个文件，不盲目重装，不执行未审阅恢复脚本。R0.2C-2 内容安全审核及 checkpoint allowlist、独立 F 加密备份和恢复测试仍未完成。
-- [ ] RECOVERY-R0.2C-1：安装用户已同意的官方 7-Zip（winget exact package 7zip.7zip，验证实际 exe），将 Downloads 的全部 BTWN Python（预检61个、其中B5 49个）复制到唯一的 Testing/Scripts/Recovered_Downloads_* 目录，逐文件源与副本 SHA256/大小核对，保留原文件、同目录依赖和本地 manifest；不执行这些脚本、不 stage、不上传、不修改旧证据。复制范围包含重复脚本以保留下载目录依赖关系；源文件集合/关键 pin 变化须记录，失败不签核。R0.2C-2 另行内容安全审核及 checkpoint allowlist；未经审阅禁止上传。F 盘独立加密备份及恢复验证仍待执行。
+- [ ] RECOVERY-R0.2C-1：安装用户已同意的官方 7-Zip（winget exact package 7zip.7zip，验证实际 exe），将 Downloads 的全部 BTWN Python（预检61个、其中B5 49个）复制到唯一的 Testing/Scripts/Recovered_Downloads_* 目录，逐文件源与副本 SHA256/大小核对，保留原文件、同目录依赖和本地 manifest；不执行这些脚本、不 stage、不上传、不修改旧证据。复制范围包含重复脚本以保留下载目录依赖关系；源文件集合/关键 pin 变化须记录，失败不签核。R0.2C-2 另行内容安全审核及 checkpoint allowlist；未经审阅禁止上传。F 盘独立加密备份及恢复验证仍待执行。 **2026-12-14 对账：COMPLETE_SCOPED：后续 R0.2C-1A、1B-R2 与 R0 历史记录确认 7-Zip 安装/61 脚本保全；不重复安装复制；其他未签核范围按现行要求。**
 - [x] RECOVERY-R0.2B：只读核对本地两条变更的路径和状态、Downloads B5 脚本与 Testing/Scripts/Development/Patches 的内容哈希重复/独有分类，检查 PATH 中7z及 winget 可用性；未完成实际内容安全审核，不 git pull/reset/clean、不自动安装软件、不覆盖工作树、不向F写入。F 盘及安装 7-Zip 已获用户同意，其他旧 B5 备份不确定；先完成 R0.2B 只读报告，再按工具可用性给出安装或验证步骤。实际备份尚未执行。
 - [ ] RECOVERY-R0.2：只读增量归档预检及本地清单；核对本地 Git HEAD、正式工作树与 B5 候选资产、测试脚本和 Downloads 必要脚本；候选不等于审核通过，秘密检查后才可独立 checkpoint。确认 F: 是否可用作加密备份、是否另有旧 B5 备份；核对加密工具可用性、独立恢复路径及密钥保管，未批准前不向 F 写入、不上传。
 - [x] RECOVERY-R0（限定开发资产保护签核）：PASS_WITH_EXPLICIT_LIMITS。R3完整文件恢复、批准范围静态审核/索引、R0.3远端独立checkpoint、R2指定新增资产及Git离线恢复、此次交接记录完成。用户批准方案A，52脚本未读而LOCAL_ONLY；未恢复旧DB，未验证项目外依赖/ACL/ADS/实际应用运行，不是V1发布许可。旧备份仍未穷尽搜索、旧B5数据未恢复；数据库事项转入下一阶段，不冒充PASS。
@@ -1453,7 +1510,7 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - [ ] 更新主 TODOLIST 并核验 main 回读。
 - [ ] 生成 Daily Handover，记录实测证据、未完成事项和下一步恢复命令，并核验提交。
 - [ ] 审核新增源码及脚本，保存至独立 GitHub checkpoint 分支，核验远端 commit 与文件清单；不合并 main。
-- [ ] 对本地开发目录、测试证据及必要的一致性数据库备份进行独立不加密备份（F: USB，CJ-STD-001 v1.2）；不上传原始私密数据至 Git，保持磁盘物理安全。
+- [ ] 对本地开发目录、测试证据及必要的一致性数据库备份进行独立不加密备份（F: USB，CJ-STD-001 v1.2）；不上传原始私密数据至 Git，保持磁盘物理安全。 **2026-12-14 对账：SUPERSEDED_POLICY：CJ-STD-001 v1.5 起取消每日强制 F 盘备份；E 盘+GitHub 四项交接与必要 DB 独立恢复仍适用。**
 - [ ] 核对文件清单、大小、SHA256、解密及隔离恢复结果；不能仅凭 hash 相同就声称数据库可恢复；不加密模式下无需解密，仍需实际恢复验证。
 
 以上为每日重复验收模板，不是五项已经完成的历史记录；每份 Daily Handover 记录 PASS/PENDING/FAIL 或有依据的 NO_CHANGE/N/A。任何未完成项均列出原因和下一步。正常关机不等于交接 COMPLETE。
@@ -1511,7 +1568,7 @@ V1：低风险伴侣共同决策，独立表达、共同确认、隐私与安全
 - [x] 1 主TODO、LL V2.8及registry V1.9在已记录范围对账；不重新计算整体开发百分比。
 - [x] 2 日终交接、旧交接及旧TODO原blob归档，远端回读核验。
 - [ ] 3 本日新增本地脚本/源码/证据盘点、审核、独立checkpoint，尚未核验。
-- [ ] 4 F盘本日增量备份及实际R1数据库冷备份，尚未执行。
+- [ ] 4 F盘本日增量备份及实际R1数据库冷备份，尚未执行。 **2026-12-14 对账：HISTORICAL_NOT_CURRENT：保留 11-30 当日未完成事实；每日 F 盘政策已取消，实际 R1/正式 DB 备份恢复缺口不得据此关闭。**
 - [ ] 5 本日增量SHA256及实际恢复、R1 DB独立恢复，尚未执行。
 - DAILY_CLOSEOUT=INCOMPLETE；最后实测17容器全exited，但关机前未实时核验；用户计划正常关机，不保证未验证资产可恢复。禁止手动启动、停止、删除或清理保护资源；后续重启只读复核，差异先登记。
 
