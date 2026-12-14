@@ -114,6 +114,7 @@ Start at the repository-root [PROJECT_CONTROL_CENTER.md](PROJECT_CONTROL_CENTER.
 - [Main TODO](TODOLIST.md)
 - [Deferred Development](DEFERRED_DEVELOPMENT.md) (non-P0; consult when classifying or revisiting deferred work)
 - [Latest Daily Handover directory](docs/) — select the newest committed dated handover.
+- [2026-12-14 EOD handover](docs/BTWN_V1_0_Daily_Handover_2026-12-14_EOD.md) — dated checkpoint; verify current TODO and later committed handovers before acting.
 - [2026-12-05 historical EOD handover](docs/BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) — historical R3.3 evidence only; not the current handover.
 - [Lessons Learned](docs/LESSONS_LEARNED.md)
 - [Baseline Registry](docs/BASELINE_REGISTRY.json)
