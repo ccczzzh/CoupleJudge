@@ -13,6 +13,8 @@
 
 > **30 November recovery update:** all existing containers were found stopped. Current action: read-only RESUME-04A.1-D2 label inspection diagnostics; logical backup remains blocked. See the [master TODO](./TODOLIST.md) and [Lessons Learned & Error Register](./docs/LESSONS_LEARNED.md) for live task status; the 28 November snapshot below remains historical.
 
+> **iPhone App Development (future native iOS planning):** [Documentation hub](iPhone%20App%20Development/README.md) · implementation not authorized; no change to the WeChat V1 release gates.
+
 ## 1. Product vision and principles
 
 > **Remaining release effort and updates:** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md). Forecast only; the master TODO and acceptance evidence remain authoritative.
