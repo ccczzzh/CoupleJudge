@@ -122,7 +122,6 @@
 | [CJ-LL-104](#cj-ll-104) | 2026-12-13 | G02 H3 TCP aggregate counter attribution insufficient | RESOLVED_SCOPED |
 | [CJ-LL-105](#cj-ll-105) | 2026-12-13 | G02 main drift and bulk local run-tree Git inclusion | OPEN |
 | [CJ-LL-107](#cj-ll-107) | 2026-12-14 | PR105 stale close receipt and storage read failure | PASS_SCOPED (Profile callback only) |
-
 | [CJ-LL-111](#cj-ll-111) | 2026-12-15 | Persistent MySQL R1 authorization reference not bound to actual Owner/review | PASS_SCOPED (R2 source only) |
 | [CJ-LL-112](#cj-ll-112) | 2026-12-15 | Persistent MySQL R1 upstream FILE secret exported into process environment | PASS_SCOPED (R2 source only) |
 | [CJ-LL-113](#cj-ll-113) | 2026-12-15 | Persistent MySQL R2 preparation and test quoting errors | RESOLVED_SCOPED (preparation only) |
