@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.24",
-  "updated": "2026-12-14",
+  "version": "2.25",
+  "updated": "2026-12-15",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -34,15 +34,15 @@
     "counts_by_type": {
       "FILE_SHA256": 185,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 186,
-      "SCRIPT_SHA256": 210,
+      "REPORT_SHA256": 188,
+      "SCRIPT_SHA256": 212,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
-      "ARCHIVE_SHA256": 61,
+      "ARCHIVE_SHA256": 62,
       "CONTAINER_ID": 6,
       "NETWORK_ID": 22,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 61,
+      "GIT_COMMIT": 63,
       "GIT_TREE": 6,
       "GIT_BLOB": 36,
       "VOLUME_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 747,
-    "total_records": 902,
+    "file_sha256_count": 752,
+    "total_records": 909,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -12126,6 +12126,111 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/d56c1a9a97b5f3d560d606fa9770605cbb0669dd/Development/Review/G02_R7_20261213/egress-review/h3/entry-offline/measurement-auth/stderr.txt",
       "date": "2026-12-14",
       "checkpoint_commit": "d56c1a9a97b5f3d560d606fa9770605cbb0669dd"
+    },
+    "CJ_MYSQL_R1_REVIEW_HOLD": {
+      "type": "GIT_COMMIT",
+      "value": "3d63bfdff9614b53864100b45d2c9d594e6f0fca",
+      "object": "R1 archive commit, retained HOLD",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable review/failure reference; archive/runner and uploaded reports independently hash checked as scoped in linked records. No runtime acceptance, operational pin or permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-111"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7748037713",
+      "date": "2026-12-15"
+    },
+    "CJ_MYSQL_R2_REVIEW_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "31200a5aa312fea6ca55b3a9cc3400924780dac0",
+      "object": "R2 source-reviewed archive commit",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable review/failure reference; archive/runner and uploaded reports independently hash checked as scoped in linked records. No runtime acceptance, operational pin or permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-111"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7749373240",
+      "date": "2026-12-15"
+    },
+    "CJ_MYSQL_R2_REVIEW_ZIP": {
+      "type": "ARCHIVE_SHA256",
+      "value": "5e90f2345704a375271773f4c2afcbf47e8fb4651159bb6e1abb43fda64ad045",
+      "object": "R2 review archive bytes",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable review/failure reference; archive/runner and uploaded reports independently hash checked as scoped in linked records. No runtime acceptance, operational pin or permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-111"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/31200a5aa312fea6ca55b3a9cc3400924780dac0/Development/Review/Persistent_MySQL_R1_20261215/CJ_Persistent_MySQL_Create_R2_Review.zip",
+      "date": "2026-12-15"
+    },
+    "CJ_MYSQL_R2_RUNNER": {
+      "type": "SCRIPT_SHA256",
+      "value": "483ce6a153800bb1d4d40d6983077a0589d44554796e5b01bba15e2615627e25",
+      "object": "Exact R2 runner bytes",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable review/failure reference; archive/runner and uploaded reports independently hash checked as scoped in linked records. No runtime acceptance, operational pin or permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-111"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7749373240",
+      "date": "2026-12-15"
+    },
+    "CJ_MYSQL_R2_GRANT_HOLD_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "44a2d0e8098e581c067f74b5936a9c5b63dec0f47b1c95efd6f66952182b9549",
+      "object": "Windows R2 failed attempt report",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable review/failure reference; archive/runner and uploaded reports independently hash checked as scoped in linked records. No runtime acceptance, operational pin or permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-114"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7749748854",
+      "date": "2026-12-15"
+    },
+    "CJ_MYSQL_R2_GRANT_DIAG_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "3e90669a2a5d8a11c92f00d89d0591b0d24177ce94097d3dee1106744fe7c33c",
+      "object": "Windows diagnostic source (failed, no rerun)",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable review/failure reference; archive/runner and uploaded reports independently hash checked as scoped in linked records. No runtime acceptance, operational pin or permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-115"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7749929545",
+      "date": "2026-12-15"
+    },
+    "CJ_MYSQL_R2_GRANT_DIAG_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "6981dfa7b72f418aa91e4f57cf9711292e1a0b575609b9dbd32aa19fbd5d1f95",
+      "object": "Windows diagnostic HOLD report",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Immutable review/failure reference; archive/runner and uploaded reports independently hash checked as scoped in linked records. No runtime acceptance, operational pin or permission.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-115"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7749929545",
+      "date": "2026-12-15"
     }
   },
   "network_baseline": {
@@ -13188,6 +13293,12 @@
       "version": "2.24",
       "change": "EOD candidate: seven immutable historical references for G02 predecessor HOLD, successor and targeted offline evidence, all 895 prior record objects and network baseline unchanged. Independent review pending; no approved runtime pin, field operation or release. Main base 32146f7db268c17ae3eae092d06f589a5bb813b0.",
       "prior_registry_blob": "7183b809ac7c713966056ebca8de218b584ede55"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "2.25",
+      "change": "Proposed canonical R1/R2 review and Windows failure reconciliation, seven immutable historical references only. All 902 previous objects and network baseline retained; no operational permission. Exact Main transition independently reviewed before normal retry.",
+      "prior_registry_blob": "69dbbb51a5f80753e277ad0e21c7278c335cbeab"
     }
   ],
   "diagnostic_image_inventory": {
