@@ -2,8 +2,8 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.31  
-**Created / updated:** 2026-12-14 (Europe/London)  
+**Version:** 4.32  
+**Created / updated:** 2026-12-15 (Europe/London)  
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
 
@@ -122,6 +122,12 @@
 | [CJ-LL-104](#cj-ll-104) | 2026-12-13 | G02 H3 TCP aggregate counter attribution insufficient | RESOLVED_SCOPED |
 | [CJ-LL-105](#cj-ll-105) | 2026-12-13 | G02 main drift and bulk local run-tree Git inclusion | OPEN |
 | [CJ-LL-107](#cj-ll-107) | 2026-12-14 | PR105 stale close receipt and storage read failure | PASS_SCOPED (Profile callback only) |
+
+| [CJ-LL-111](#cj-ll-111) | 2026-12-15 | Persistent MySQL R1 authorization reference not bound to actual Owner/review | PASS_SCOPED (R2 source only) |
+| [CJ-LL-112](#cj-ll-112) | 2026-12-15 | Persistent MySQL R1 upstream FILE secret exported into process environment | PASS_SCOPED (R2 source only) |
+| [CJ-LL-113](#cj-ll-113) | 2026-12-15 | Persistent MySQL R2 preparation and test quoting errors | RESOLVED_SCOPED (preparation only) |
+| [CJ-LL-114](#cj-ll-114) | 2026-12-15 | Persistent MySQL R2 PowerShell CP850 native-output review hash mismatch | OPEN / ROOT_CAUSE_CONFIRMED |
+| [CJ-LL-115](#cj-ll-115) | 2026-12-15 | Persistent MySQL R2 read-only diagnostic JSON parse failure | OPEN / CAUSE_UNKNOWN |
 
 ## 3. Detailed records / 详细记录
 
@@ -1870,3 +1876,30 @@ Successor `d56c1a9a97b5f3d560d606fa9770605cbb0669dd`, tree `93154b02d49216dba458
 Status: RESOLVED_SCOPED for preparation only, source candidate independent review was pending at preparation; exact d56 now PASS_SCOPED per #7715489916, no runtime acceptance. [Original preparation failure recorded in receipt](https://github.com/ccczzzh/CoupleJudge/blob/d56c1a9a97b5f3d560d606fa9770605cbb0669dd/Development/Review/G02_R7_20261213/egress-review/h3/entry-offline/measurement-auth/result.json). First exact replacement assertion failed because expected indentation of the not-Owner clause did not match. Corrected replacement string before writing the candidate; no candidate or test run existed at that point, no numeric exit captured. Subsequent candidate compile 2/2 and 9/9 targeted methods PASS; not a rerun of a field operation. Prevention: verify original source digest and exact replacement anchors/indentation before writing, fail closed on unmatched replacement. No runtime failure or scope expansion.
 
 - Version history 4.31 (2026-12-14): candidate records CJ-LL-108/109/110, prior HOLD and first mock preserved. Main remains 4.30 until independent documentation review, approved exact integration and readback; no runtime or operational pin promotion.
+
+<a id="cj-ll-111"></a>
+### CJ-LL-111 — Persistent MySQL R1 authorization reference not bound to actual Owner/review (2026-12-15)
+
+**Status:** PASS_SCOPED (R2 source only). R1 [independent HOLD](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7748037713) found free-text approval and review refs rather than actual immutable comments and exact candidate binding. R2 [correction](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7748302570) reuses G02 authorization pattern, exact identity/body/chronology/expiry and one-use epoch marker. [R2 independent review](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7749373240) PASS_SCOPED, 18/18 offline developer and 18/18 independent methods; mock flows only. Preserve R1 original. Actual R2 rejected a mismatched grant (CJ-LL-114), no runtime acceptance. Prevention: exact candidate and scope, verified immutable review/Owner comments, fail closed, no replay.
+
+<a id="cj-ll-112"></a>
+### CJ-LL-112 — Persistent MySQL R1 upstream FILE secret exported into process environment (2026-12-15)
+
+**Status:** PASS_SCOPED (R2 source only). R1 [independent HOLD](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7748037713) found official MySQL entrypoint exports FILE-loaded root password. R2 [correction](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7748302570) pins upstream bytes, minimally adapts root-to-mysql pass and nonexported password, unsets credential variables before final exec and checks keys only, fail closed. [Independent R2 review](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7749373240) PASS_SCOPED; actual MySQL initialization, ACL, bind readability and process environment NOT_EXECUTED. No claim of protection from privileged local processes. Preserve original review; no risk acceptance. Related CJ-LL-007 remains applicable.
+
+<a id="cj-ll-113"></a>
+### CJ-LL-113 — Persistent MySQL R2 preparation and test quoting errors (2026-12-15)
+
+**Status:** RESOLVED_SCOPED (preparation only). [R2 local delivery](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7748302570) records two source-generation/test-string syntax errors corrected in preparation and preserved in included report, not actual field attempts. Exact final [archive](https://github.com/ccczzzh/CoupleJudge/blob/31200a5aa312fea6ca55b3a9cc3400924780dac0/Development/Review/Persistent_MySQL_R1_20261215/CJ_Persistent_MySQL_Create_R2_Review.zip), compiler 2/2, developer 18/18 and independent 18/18 offline methods PASS; original failures retained in report. Prevention: compile source and tests before candidate delivery, preserve failures and exact source hashes. No runtime claim.
+
+<a id="cj-ll-114"></a>
+### CJ-LL-114 — Persistent MySQL R2 PowerShell CP850 native-output review hash mismatch (2026-12-15)
+
+**Status:** OPEN / ROOT_CAUSE_CONFIRMED. [Actual failure](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7749748854): 2026-12-15 Windows Python 3.13.15 run Testing/Runs/CJ_Persistent_MySQL_R2_20261215_210009_aeebcbbc/result.json (5448 bytes, SHA256 44a2d0e8098e581c067f74b5936a9c5b63dec0f47b1c95efd6f66952182b9549); exact source 483ce6a153800bb1d4d40d6983077a0589d44554796e5b01bba15e2615627e25, review #7749373240, failed grant #7749628134, 13 Git/gh GET exit0, exit1 HOLD_PRESERVE_NO_RETRY, Exact scoped Owner grant required, created={}; zero Docker calls, runtime NOT_EXECUTED. [Confirmed diagnosis](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7749929545): remote UTF-8 review-body SHA256 beeea0b254a03536fccef7dae247ec96835ea76b09ba698fc07f2e674055f47b; decoding those same UTF-8 bytes as CP850 then UTF-8 encoding/hash exactly reproduces failed grant digest 65cbf46c3357f3fb0cc7a2cdb32cadbc74b4d181bf9dceb26da62d8b88412938. Windows console CP850, pipeline CP65001, marker absent in subsequent diagnostic. This is launcher native-output decoding, not a failure of R2 exact authorization guard. Preserve original source/review/grant/report. Reuse R2 subprocess byte capture and strict decoding for future grant generation; no old grant reuse or relaxation, no additional broad diagnostic. Corrected Windows authorization NOT_EXECUTED. Canonical sync changes exact Main/Registry/LL pins; apply CJ-LL-101 and exact reviewed transition before any fresh grant. No actual database acceptance.
+
+<a id="cj-ll-115"></a>
+### CJ-LL-115 — Persistent MySQL R2 read-only diagnostic JSON parse failure (2026-12-15)
+
+**Status:** OPEN / CAUSE_UNKNOWN. [Diagnostic report and source](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7749929545): 2026-12-15 Testing/Runs/CJ_R2_Grant_Diagnostic_20261215_210649_147e2871/result.json, 1315 bytes, SHA256 6981dfa7b72f418aa91e4f57cf9711292e1a0b575609b9dbd32aa19fbd5d1f95; diagnostic source SHA256 3e90669a2a5d8a11c92f00d89d0591b0d24177ce94097d3dee1106744fe7c33c, 8164 bytes. One gh GET exit0, ConvertFrom-Json ArgumentException: additional text after JSON (colon at line1 position5), diagnostic exit1. Raw failing stream not retained; cause UNKNOWN, do not assert truncation. Original failed report verified and marker_present=false. No Docker/DB/grant write/runner execution. No further diagnostic rerun necessary because CJ-LL-114 exact root cause reproduced independently. Prevention: reuse existing R2 Python byte capture instead of new PowerShell stream transport; preserve source and both failures, record unverified raw response limitations. No corrected Windows execution claim.
+
+- Version history 4.32 (2026-12-15): proposed canonical reconciliation of shared persistent MySQL R1/R2 and Windows failures. R2 independent source PASS_SCOPED retained, corrected field authorization pending. No operational pin promotion or authority. Main transition independently reviewed and Owner approved before retry.
