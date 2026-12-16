@@ -1,0 +1,49 @@
+P0-26 / R1.2 R2C offline delta, Windows 2026-12-16
+PR111 #7781102140. Scope #7780963235 and #7780600479. Independent review required.
+Command and local input identities in result.json. Git 2.55.0.windows.4, pwsh 7.6.11.
+Run from Development/Stage/R2C_7781102140 at the project root with both Git commits
+available (PR123 head and review parent). The Windows launcher uses the original stage
+and validator paths and creates one new local evidence directory. Do not run the DB entry.
+stdout empty. stderr below normalized from CRLF to LF. Raw hashes in result.json.
+test_archive_parent_and_member (__main__.Binding.test_archive_parent_and_member) ... ok
+test_graph_rejects_drift (__main__.Binding.test_graph_rejects_drift) ... ok
+test_header_and_every_local_pin (__main__.Binding.test_header_and_every_local_pin) ... ok
+test_new_review_and_retired_grant (__main__.Binding.test_new_review_and_retired_grant) ... ok
+test_preserved_r2b_code (__main__.Binding.test_preserved_r2b_code) ... ok
+test_real_document_candidate (__main__.Binding.test_real_document_candidate) ... ok
+test_actual_recheck_body_and_stage_order (__main__.Guard.test_actual_recheck_body_and_stage_order) ... ok
+test_delta_redaction_and_second_read (__main__.Guard.test_delta_redaction_and_second_read) ... ok
+test_only_one_pair_substituted_and_frozen (__main__.Guard.test_only_one_pair_substituted_and_frozen) ... ok
+test_pinned_evidence_and_method (__main__.Guard.test_pinned_evidence_and_method) ... ok
+test_prior_and_live_negative_cases (__main__.Guard.test_prior_and_live_negative_cases) ... ok
+test_rows_before_set_conversion (__main__.Guard.test_rows_before_set_conversion) ... ok
+test_validator_rejects_attributes_projection_and_invalid_json (__main__.Guard.test_validator_rejects_attributes_projection_and_invalid_json) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.364s
+
+OK
+
+Developer result PASS_SCOPED only. Real PR123 candidate objects (including exact 4.33
+heading), R2B comparator and pinned CJ-NET-VALIDATOR 1.0 core. Synthetic proposed merge
+metadata, inventory, bridge/config, review and in-memory archive. No live environment checks.
+One synthetic projection is substituted only within a test context. A separate negative
+case uses the unmodified config digest. The nested recheck body was isolated via AST.
+No evidence of real Docker equivalence, actual merge, authorization or runtime acceptance.
+
+LL_PRECHECK 4.32 on d01b4da92be3a94a982e32eff4f84088fb0bf6be.
+CJ-LL-015/059/096/101/103/105/108/111-115. LL_ERROR_RECORD and BASELINE_UPDATE
+proposed in PR123 (4.33, 2.26), pending integration. LL_RETEST offline changes only.
+BASELINE_PRECHECK registry 2.25, MYSQL_IMAGE reference only, CJ_NET_VALIDATOR_V1_CORE
+hash and prior R2B, incident, diagnostic and preflight file hashes checked locally.
+The historical 20-container projection is a rejection guard, not runtime acceptance.
+PR123 candidate 8c8698ae67253af138600dd25588513fe688e7cf fixes the five expected blobs.
+Actual PR123 merge SHA is unknown and must bind GitHub, local Git, review and fresh grant.
+R2B archive 9fa16a3b980132662ab760549d26b7a70c3cdb7e verified against readable members.
+Retained R2 18/18 developer and independent evidence (#7749373240) and R2B 8/8
+(#7751229536, #7779797859), not rerun. No old grant or review transfers.
+ADGF/INDEX 0fc3aaccfcbb502398257014559a8f62551f0d30 searched for P0-26, R2B,
+CJ-NET, inventory/bridge, Docker, MySQL, Windows/Python and LL015/059. Migration
+target guards and temporary MySQL checks do not cover this inventory. Reused the
+existing project runner and validator, Python standard library only. No new dependency.
+No database, Docker, WSL, ACL, credentials, lifecycle, production or release actions.

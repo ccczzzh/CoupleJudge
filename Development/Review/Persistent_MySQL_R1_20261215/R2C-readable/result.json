@@ -1,0 +1,29 @@
+{
+  "run": "CJ_R2C_offline_20261216_182645_b976e744",
+  "scope": "R2C guard and binding only. Real PR123 head objects, synthetic merge/bridge/review/archive. No execution of run() or live services.",
+  "utc": "2026-12-16T18:26:45.945997+00:00",
+  "command": [
+    "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\.venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "Development/Review/Persistent_MySQL_R1_20261215/R2C-readable/test_R2C_guard.py"
+  ],
+  "cwd": "E:\\Code\\Unity Hub\\Code\\CoupleJudge\\Development\\Stage\\R2C_7781102140",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "python_sha256": "72b29481593c5da37c99248c82777fbfb56217ea7809b771bc760d0a9ecb179b",
+  "launcher_sha256": "7a47cf03cb57c0d7ac66a81a034fa9dfd5182b97dbad3c0cd908dab51d471326",
+  "inputs": {
+    "CJ_Persistent_MySQL_Create_R2C.py": "989845d2e8814ce0d7201f749ec6011c1846fc4b06e3db47f4df20116e178823",
+    "test_R2C_guard.py": "0b8ecbc73128cf46be7eecdf226797a5a8ff98ceaebbc2ddcaf7faa138d3e480"
+  },
+  "base": "d01b4da92be3a94a982e32eff4f84088fb0bf6be",
+  "docs": "8c8698ae67253af138600dd25588513fe688e7cf",
+  "review_parent": "fadf20b13c82af6cf3bb6d1adc500f974e14e5ea",
+  "method": "CJ-NET-CANON-1",
+  "validator_sha256": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "bfa933c5406bcc6fa63ed393ea2f67fa522e2a1dcc0f866dc0682eb99b3a88c3",
+  "finished_utc": "2026-12-16T18:26:46.575501+00:00",
+  "exit_code": 0,
+  "status": "PASS_SCOPED"
+}
