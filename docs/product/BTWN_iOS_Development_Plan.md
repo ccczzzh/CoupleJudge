@@ -4,7 +4,7 @@
 - 范围：独立 iPhone 客户端，复用同一受控 Backend；未来平台扩展，不是现有微信 V1 的新增发布门禁。
 - 状态：PLANNED / iOS 实现尚未启动、未验收；MacBook Air 与 Xcode 已由项目所有者确认具备，版本/配置尚待核验。
 - 当前微信 V1（历史快照，非实时状态）：截至 2026-11-25 B4.9B6B-R1 PASS，B4.9B6C-R1 PENDING，整体约 86%（主观工程估算），G02_S2_P0_OPEN / V1_NO_GO。此计划不修改该进度、不改变当前优先级。
-- 相关文档：[当前 TODO](../../TODOLIST.md) · [最新交接](../BTWN_V1_0_Daily_Handover_2026-11-25.md) · [文件管理规范](../standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) · [产品路线图](./BTWN_PRODUCT_ROADMAP%20%281%29.md)
+- 相关文档：[当前 TODO](../../TODOLIST.md) · [原始交接（历史）](../BTWN_V1_0_Daily_Handover_2026-11-25.md) · [文件管理规范](../standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) · [产品路线图](./BTWN_PRODUCT_ROADMAP%20%281%29.md)
 
 ## 1. 产品目标与范围
 
@@ -141,7 +141,7 @@ P0：不让已有微信用户在 Apple 登录后意外新建无法关联的孤�
 
 ## 11. 2026-12-15 移植评估补充（v0.2 规划候选）
 
-**性质：** 对 v0.1 已有规划的增量整理，继承 §§1–10；未批准架构、未创建 iOS 工程、未执行迁移或测试。v0.1 的日期、任务、进度及链接属于历史快照，不是当前执行依据。当前状态以 [主 TODO](../../TODOLIST.md)、[最新交接目录](../) 和正式验收证据为准。2026-12-14 EOD / 本次所读 main `bba25393c68d2e105fe1032b90cda017c3719878` 仍记载 P0-26 OPEN、G02 BLOCKED、FIFO NOT_RELEASED、V1 NO-GO、DAILY_CLOSEOUT INCOMPLETE；不因本整理重开、升级或改变任务。参考 [GitHub 首页 iPhone App Development 专区](../../iPhone%20App%20Development/README.md)。
+**性质：** 对 v0.1 已有规划的增量整理，继承 §§1–10；未批准架构、未创建 iOS 工程、未执行迁移或测试。v0.1 的日期、任务、进度及链接属于历史快照，不是当前执行依据。当前状态以 [主 TODO](../../TODOLIST.md)、[最新交接目录](../) 和正式验收证据为准。[2026-12-14 EOD](../BTWN_V1_0_Daily_Handover_2026-12-14_EOD.md) 为历史交接；`bba25393c68d2e105fe1032b90cda017c3719878` 为本规划原始基线，而非当前 main。本次修订于 2026-12-16 核验 main `d01b4da92be3a94a982e32eff4f84088fb0bf6be` 的 [2026-12-15 TODO 更新](https://github.com/ccczzzh/CoupleJudge/blob/d01b4da92be3a94a982e32eff4f84088fb0bf6be/TODOLIST.md)，其状态为 P0-26 OPEN、G02 BLOCKED、FIFO NOT_RELEASED、V1 NO-GO、DAILY_CLOSEOUT INCOMPLETE；不因本整理重开、升级或改变任务。参考 [GitHub 首页 iPhone App Development 专区](../../iPhone%20App%20Development/README.md)。
 
 ### 11.1 目标与产品边界
 
@@ -186,7 +186,7 @@ P0：不让已有微信用户在 Apple 登录后意外新建无法关联的孤�
 |---|---|
 | P0 候选 | 稳定共享 Backend/API；统一身份及 Apple 登录/关联；原生项目和核心页面；跨平台绑定/决策；安全、会话、数据权利；基础邀请与可用性；弱网/并发/混合双端真机验收；必要商店发布门禁。 |
 | P1 候选（默认延期，单项批准） | APNs（除非未来证明为必需）；Face ID 可选隐私锁；Widget 仅非敏感信息；高级动画/触觉、原生分享便利与额外视觉体验。 |
-| P2 建议不做 | 灵动岛/Live Activities、独立 Apple Watch、独立 iPad 版本、独立 iOS 后端或数据库；没有实际需求不建立脚手架/依赖。 |
+| P2 候选 — 默认禁止实施；仅经 Owner 正式改级后才可考虑 | 灵动岛/Live Activities、独立 Apple Watch、独立 iPad 版本、独立 iOS 后端或数据库；没有实际需求不建立脚手架/依赖。 |
 
 顺序：IOS-0 只读准备 → 当前微信 V1 必要验收 / IOS-1 共用 API 基线 → IOS-2 统一身份 → IOS-3 原生基础 → IOS-4 核心 UI → IOS-5 可选通知 → IOS-6 混合端与安全验收 → IOS-7/8 商店验收与获批发行。IOS-9 商业化另行评估。所有已批准 iOS P0 关闭后停止正常开发，进入最终验收；不自动推进 P1/P2。具体依赖、验收与权限以届时最新项目规则为准。
 
