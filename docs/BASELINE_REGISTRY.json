@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.25",
-  "updated": "2026-12-15",
+  "version": "2.26",
+  "updated": "2026-12-16",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -34,15 +34,15 @@
     "counts_by_type": {
       "FILE_SHA256": 185,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 188,
-      "SCRIPT_SHA256": 212,
+      "REPORT_SHA256": 197,
+      "SCRIPT_SHA256": 216,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
-      "ARCHIVE_SHA256": 62,
+      "ARCHIVE_SHA256": 63,
       "CONTAINER_ID": 6,
-      "NETWORK_ID": 22,
+      "NETWORK_ID": 24,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 63,
+      "GIT_COMMIT": 64,
       "GIT_TREE": 6,
       "GIT_BLOB": 36,
       "VOLUME_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 752,
-    "total_records": 909,
+    "file_sha256_count": 766,
+    "total_records": 926,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -124,7 +124,7 @@
       "2026-12-13 H3 observed synchronization: 7 new references; 7 remote LF report hashes differ from Windows pins, all match on explicit CRLF projection; 40 associated hashes match patch reconstruction. All original 872 records and prior 884 candidate objects preserved. Archive and ELF byte checks not approval of unreviewed run-tree inclusion; operational baseline unchanged.",
       "2026-12-13 PR115 reconciliation: retain all 891 G02 candidate records, add two historical tracking R1 references with LL section CJ-LL-106. Delivered-source static review PASS_SCOPED; raw transcript provenance and Owner-executed copy not independently verified. Windows retest pending. No operational pin or storage approval."
     ],
-    "distinct_64_hex_values_records_only": 722
+    "distinct_64_hex_values_records_only": 743
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -12231,6 +12231,261 @@
       ],
       "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7749929545",
       "date": "2026-12-15"
+    },
+    "CJ_MYSQL_R2B_REVIEW": {
+      "type": "GIT_COMMIT",
+      "value": "9fa16a3b980132662ab760549d26b7a70c3cdb7e",
+      "object": "R2B reviewed candidate",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7779797859",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "d6603a7f4ad2585a19482be77594710fa7e55e68a2a4f201a675ce5f9ee49bc4",
+      "object": "R2B reviewed ZIP",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7751229536",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_RUNNER": {
+      "type": "SCRIPT_SHA256",
+      "value": "a7dac8788b31755eedcc1ef73b1bea6ac7b72dbe3682949bc913b93243eceafa",
+      "object": "Testing/Scripts/CJ_Persistent_MySQL_Create_R2B.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7779797859",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_FF": {
+      "type": "SCRIPT_SHA256",
+      "value": "bd5d0e9aa4210ac390a619f6c8339d7e2e57cee6a1104609789cb399d23baf2c",
+      "object": "Testing/Scripts/CJ_Main_FastForward_PR121.ps1",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-059"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780143475",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_PRIOR": {
+      "type": "REPORT_SHA256",
+      "value": "b603bfbed791c8a5bbfdf973895a6a7b2fb217b542e12aa300293f3e8fe451fd",
+      "object": "Testing/Runs/CJ_Docker_Preflight_f18583ace8b444c7911673a38a00c9e8/report.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780375354",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_HOLD": {
+      "type": "REPORT_SHA256",
+      "value": "656b878b431502d67709290e4b2e8e6befa902cc2f74630a8b0c2981e97cd1ed",
+      "object": "Testing/Runs/CJ_Persistent_MySQL_R2B_20261216_174624_6ed71438/result.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780375354",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_DELTA_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "0af5b6913b172bddecff3f61cd2334adbba900b1c4c4a23dc5a1b60ce78a463b",
+      "object": "Testing/Scripts/CJ_R2B_Inventory_Delta_Diagnostic.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780522933",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_DELTA": {
+      "type": "REPORT_SHA256",
+      "value": "eef640098c43bdc2d2b89535a5c944c68a19deb7baa4edf9c4455aec807cc1e0",
+      "object": "Testing/Runs/CJ_Persistent_MySQL_R2B_20261216_174624_6ed71438/inventory_delta_0819a4ec3c67.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780522933",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_BRIDGE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "dd1fc84b1d1bcc0b480e1f3bcf30948cdd6733a2e35fff2e3b7f1cd9c7573acf",
+      "object": "Testing/Scripts/CJ_R2B_Bridge_Config_ReadOnly.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780600479",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_BRIDGE_REPORT": {
+      "type": "REPORT_SHA256",
+      "value": "4e12b8b094f0f863c8ff81c0b2f88bcb5f9e823918e0d3d879e239ce4ed3b7d9",
+      "object": "Testing/Runs/CJ_Persistent_MySQL_R2B_20261216_174624_6ed71438/bridge_config_8b77361baa13.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780600479",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_REMOVED": {
+      "type": "NETWORK_ID",
+      "value": "a9e3e95eb99a59f0437ed638ea5c573458b4ff27c9185ff2ab3469cc7561bf2e",
+      "object": "bridge in SHA-pinned preflight",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780522933",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_OBSERVED": {
+      "type": "NETWORK_ID",
+      "value": "8749787f05b54788b90394b058040019ea953989c92e55faf5aa15e6e7405d09",
+      "object": "bridge on 2026-12-16, limited reference per #7780963235",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780600479",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_BRIDGE_CONFIG": {
+      "type": "REPORT_SHA256",
+      "value": "a6f0d68a3e605d9f6843e4b7254a6b88a4c893e346c48d06394636e73b8546f0",
+      "object": "CJ-NET-CANON-1 bridge config",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780600479",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_BRIDGE_FULL": {
+      "type": "REPORT_SHA256",
+      "value": "a0c3d6bd7c8545751884471d11af73121846f68680d14bb7626de8e8759db3ab",
+      "object": "CJ-NET-CANON-1 bridge full",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780600479",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_BRIDGE_OPTIONS": {
+      "type": "REPORT_SHA256",
+      "value": "10a883943f1981aeab26e3493bc7a33a335a738475545e79edf9bab7c071a696",
+      "object": "CJ-NET-CANON-1 bridge options",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780600479",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_BRIDGE_IPAM": {
+      "type": "REPORT_SHA256",
+      "value": "b6bb9d5809b2978d15f702fff81ea716e325f0655329a7adc36197f8423db99c",
+      "object": "CJ-NET-CANON-1 bridge ipam",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780600479",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2B_HISTORIC_CONFIG": {
+      "type": "REPORT_SHA256",
+      "value": "e47725e243a1f0781bade4a0dbf01d089ee06ce54ecec09dbdb68aecc2322a01",
+      "object": "20 container scoped projection before HOLD, no final verification",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "R1.2 one-operation evidence only. No active network pin or execution authority. Local files rehashed where identified, no live reinspection.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780375354",
+      "date": "2026-12-16"
     }
   },
   "network_baseline": {
@@ -13299,6 +13554,12 @@
       "version": "2.25",
       "change": "Proposed canonical R1/R2 review and Windows failure reconciliation, seven immutable historical references only. All 902 previous objects and network baseline retained; no operational permission. Exact Main transition independently reviewed before normal retry.",
       "prior_registry_blob": "69dbbb51a5f80753e277ad0e21c7278c335cbeab"
+    },
+    {
+      "date": "2026-12-16",
+      "version": "2.26",
+      "change": "R2B HOLD and FF evidence. Retain all 909 previous records and network_baseline. 17 historical references only. #7780963235 allows only OBSERVED with BRIDGE_CONFIG for this one R1.2 guard, subject to fresh checks, independent review and separate Owner grant. No old/D1 equivalence established.",
+      "prior_registry_blob": "9628cc79c22ac9b780e234b306efcd02b3742b20"
     }
   ],
   "diagnostic_image_inventory": {

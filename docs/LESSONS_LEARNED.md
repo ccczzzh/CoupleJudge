@@ -2,8 +2,10 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.32  
-**Created / updated:** 2026-12-15 (Europe/London)  
+**Version:** 4.33
+
+**Created / updated:** 2026-12-16 (Europe/London)
+
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
 
@@ -55,7 +57,7 @@
 | [CJ-LL-012](#cj-ll-012) | 2026-11-30 | Config.Cmd JSON 数组被包装成嵌套数组 | RESOLVED_SCOPED |
 | [CJ-LL-013](#cj-ll-013) | 2026-11-30 | 容器 ownership label 读取命令失败 | RESOLVED_SCOPED |
 | [CJ-LL-014](#cj-ll-014) | 2026-11-30 | D2 最终资源一致性校验失败 | NOT_REPRODUCED — 根因仍开放 |
-| [CJ-LL-015](#cj-ll-015) | 2026-11-30 | Helper 生命周期中 Network 集合不匹配 | OPEN — D3确认默认bridge ID替换，底层原因未明 |
+| [CJ-LL-015](#cj-ll-015) | 2026-11-30 | Helper 生命周期中 Network 集合不匹配 | OPEN — D3及 12-16 R2B 默认 bridge 替换，触发原因未明 [R2B](#r2b-015) |
 | [CJ-LL-016](#cj-ll-016) | 2026-11-30 | 原生命令参数校验拒绝合法 JSON 模板 | RESOLVED_SCOPED |
 | [CJ-LL-017](#cj-ll-017) | 2026-11-30 | 合成 TAR fixture 缺少 cmp 工具 | RESOLVED_SCOPED |
 | [CJ-LL-018](#cj-ll-018) | 2026-11-30 | D3历史Docker network事件查询超时 | OPEN — 事件证据缺失 |
@@ -95,7 +97,7 @@
 | [CJ-LL-056](#cj-ll-056) | 2026-12-04 | A.5 Batch01 R1 UTF-8 BOM compatibility and historical projection coverage | RESOLVED_SCOPED |
 | [CJ-LL-057](#cj-ll-057) | 2026-12-04 | A.5 Batch02 R1 exact path failure diagnostic information loss | OPEN / PARTIALLY_DIAGNOSED |
 | [CJ-LL-058](#cj-ll-058) | 2026-12-04 | A.5 Batch02 R1.1 metadata path race and evidence persistence state conflation | OPEN / DIAGNOSED |
-| [CJ-LL-059](#cj-ll-059) | 2026-12-04 | Downloaded unsigned closeout script blocked | RESOLVED_SCOPED |
+| [CJ-LL-059](#cj-ll-059) | 2026-12-04 | Downloaded unsigned closeout script blocked | RESOLVED_SCOPED [PR121 FF](#r2b-059) |
 | [CJ-LL-060](#cj-ll-060) | 2026-12-04 | Cross-version diagnostic quoting / relative path | RESOLVED_SCOPED |
 | [CJ-LL-061](#cj-ll-061) | 2026-12-04 | Closeout R1 PRECHECK / automatic-variable collision | OPEN / PARTIALLY_DIAGNOSED |
 | [CJ-LL-062](#cj-ll-062) | 2026-12-04 | R1.2 nested evidence semantics / invalid fixture | OPEN / DIAGNOSED (static) |
@@ -125,7 +127,7 @@
 | [CJ-LL-111](#cj-ll-111) | 2026-12-15 | Persistent MySQL R1 authorization reference not bound to actual Owner/review | PASS_SCOPED (R2 source only) |
 | [CJ-LL-112](#cj-ll-112) | 2026-12-15 | Persistent MySQL R1 upstream FILE secret exported into process environment | PASS_SCOPED (R2 source only) |
 | [CJ-LL-113](#cj-ll-113) | 2026-12-15 | Persistent MySQL R2 preparation and test quoting errors | RESOLVED_SCOPED (preparation only) |
-| [CJ-LL-114](#cj-ll-114) | 2026-12-15 | Persistent MySQL R2 PowerShell CP850 native-output review hash mismatch | OPEN / ROOT_CAUSE_CONFIRMED |
+| [CJ-LL-114](#cj-ll-114) | 2026-12-15 | Persistent MySQL R2 PowerShell CP850 native-output review hash mismatch | R2 failure retained, [R2B transport retest](#r2b-015) PASS_SCOPED |
 | [CJ-LL-115](#cj-ll-115) | 2026-12-15 | Persistent MySQL R2 read-only diagnostic JSON parse failure | OPEN / CAUSE_UNKNOWN |
 
 ## 3. Detailed records / 详细记录
@@ -1902,3 +1904,23 @@ Status: RESOLVED_SCOPED for preparation only, source candidate independent revie
 **Status:** OPEN / CAUSE_UNKNOWN. [Diagnostic report and source](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7749929545): 2026-12-15 Testing/Runs/CJ_R2_Grant_Diagnostic_20261215_210649_147e2871/result.json, 1315 bytes, SHA256 6981dfa7b72f418aa91e4f57cf9711292e1a0b575609b9dbd32aa19fbd5d1f95; diagnostic source SHA256 3e90669a2a5d8a11c92f00d89d0591b0d24177ce94097d3dee1106744fe7c33c, 8164 bytes. One gh GET exit0, ConvertFrom-Json ArgumentException: additional text after JSON (colon at line1 position5), diagnostic exit1. Raw failing stream not retained; cause UNKNOWN, do not assert truncation. Original failed report verified and marker_present=false. No Docker/DB/grant write/runner execution. No further diagnostic rerun necessary because CJ-LL-114 exact root cause reproduced independently. Prevention: reuse existing R2 Python byte capture instead of new PowerShell stream transport; preserve source and both failures, record unverified raw response limitations. No corrected Windows execution claim.
 
 - Version history 4.32 (2026-12-15): proposed canonical reconciliation of shared persistent MySQL R1/R2 and Windows failures. R2 independent source PASS_SCOPED retained, corrected field authorization pending. No operational pin promotion or authority. Main transition independently reviewed and Owner approved before retry.
+
+<a id="r2b-059"></a>
+### CJ-LL-059 recurrence — PR121 local fast-forward (2026-12-16)
+
+**RESOLVED_SCOPED for this launch only.** [Failure](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780079702) before script body, child exit not printed. pwsh 7.6.11 RemoteSigned rejected the unsigned ZoneId=3 download. Launcher omitted zone precheck. For the exact reviewed CJ_Main_FastForward_PR121.ps1 (Registry CJ_MYSQL_R2B_FF), Owner reported [file-only unblock, hash match, ADS removed, parser pass, unchanged policy](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780143475), then [actual FF](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780375354) under [limited ordering approval](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780195464). 14 Git exits 0, three canonical paths, 35→35 untracked, main d01b4da92be3a94a982e32eff4f84088fb0bf6be. Rehashed file and checked HEAD locally. Earlier ADS and launch are operator evidence. Check hash, host policy and zone first, verify file after any specifically authorized unblock. No policy bypass or blanket permission.
+
+<a id="r2b-015"></a>
+### CJ-LL-015 recurrence — R2B pre-create inventory (2026-12-16)
+
+**OPEN / diagnostic PASS_SCOPED only.** [Reviewed R2B](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7779797859) at 9fa16a3b980132662ab760549d26b7a70c3cdb7e, [Windows HOLD](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780375354), Testing/Runs/CJ_Persistent_MySQL_R2B_20261216_174624_6ed71438/result.json 17:46:24–17:50:15 UTC exit 1. All 30 commands exited 0. Authorization passed, including corrected UTF-8 transport (CJ-LL-114 scoped retest, original R2 failure and LL115 retained). Context, image and 20 historical state checks reached the combined comparison at line 387. No raw inventory in that failure, no final check, marker consumption, creation or DB operation. Preserve all original files and retire grant #7780264485.
+
+[17:55 delta](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780522933) exit 0 (7/7). Volume 1 and images 5 unchanged, 11 other pairs exact. Of 12 networks, bridge a9e3e95eb99a59f0437ed638ea5c573458b4ff27c9185ff2ab3469cc7561bf2e replaced by 8749787f05b54788b90394b058040019ea953989c92e55faf5aa15e6e7405d09. [17:58 configuration](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780600479) exit 0 (8/8). Stable empty local default bridge, internal=false, CJ-NET-CANON-1 excluding only Id/Created matched Dec13 digest a6f0d68a3e605d9f6843e4b7254a6b88a4c893e346c48d06394636e73b8546f0. Registry CJ_MYSQL_R2B_* records rehashed local reports, diagnostics, prior and source identities. Exact old and D1 full snapshots missing. Trigger, uninterrupted history, direct old equivalence and exact 17:50 inventory unknown.
+
+[Owner scope](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780963235) accepts this limitation for one operation. Require exact substitution, validator and fresh protected inventory, freeze and recheck through mutations, split safe delta reporting. No general exception, permanent pin, old grant or diagnostic rerun. CJ-LL-101/108 require actual reviewed main transition, independent successor review and fresh one-use authorization before bootstrap. Bootstrap retest NOT_EXECUTED.
+
+Preparation note for [this handback](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7781102140). Sandbox network and file visibility were limited (21 apparent missing tracked paths, unrestricted read-only Git status zero tracked changes). Default python unavailable, review object absent locally. Used approved remote reads, isolated fetch and project Python 3.13.15. Initial stage check exited 1 before clone because PowerShell applied -band to an array. Per-directory checks succeeded before isolated staging. Keep paths separate and verify actual host state before inferring deletion.
+
+Git diff --check initially flagged two Markdown header hard breaks (exit 2). Replaced those spaces with paragraph breaks. Registry 2.25 recorded 722 distinct 64-hex values but its 909 records contain 727. Recounted after the 17 additions (743 distinct), retaining legacy scanned-document totals.
+
+Version 4.33 (2026-12-16) records both recurrences without closing the network incident.
