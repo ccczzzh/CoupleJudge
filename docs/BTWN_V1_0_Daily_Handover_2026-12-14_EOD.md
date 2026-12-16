@@ -47,3 +47,11 @@ Latest change: [stage_remaining.py](https://github.com/ccczzzh/CoupleJudge/blob/
 | 4 E-drive assets and GitHub recovery | PENDING | No fresh local inventory, SHA256 verification of local originals, isolated recovery or database backup/restore today by this session. Local-only assets remain vulnerable; no mandatory F-drive backup under current policy. |
 
 DAILY_CLOSEOUT=INCOMPLETE. No shutdown authorization established; do not infer from end of chat. End of development for today; preparation-time resume was independent review; current next action is exact canonical transition preparation/review and Owner approval, then successor binding review only.
+
+## 2026-12-16 — R1.2 addendum to the historical Dec14 checkpoint
+
+**P0-26 OPEN / G02 BLOCKED / FIFO NOT_RELEASED / V1 NO-GO / DAILY_CLOSEOUT INCOMPLETE.** [Owner-limited R1.2 scope](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780963235) and [Windows Codex handback](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7781102140) supersede earlier next actions only for this task. [PR121 FF](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780375354) passed within scope. R2B stopped before creation. Later observations isolate one default bridge replacement, with no complete old/D1 snapshot or established trigger. Registry 2.26 preserves historical evidence only. No permanent network change. Preserve failed reports, retired grants, protected resources and PR122 hold.
+
+Next gate is independent review of this five-file transition from d01b4da92be3a94a982e32eff4f84088fb0bf6be and the separate successor on [PR111](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7781102140). Owner merge approval, actual merge readback with exact binding review and a fresh one-use Owner DB grant remain mandatory. No R2B retry, Docker action, SQL, migration, persistence, backup/restore or release authorized.
+
+[Current TODO](../TODOLIST.md) · [CJ-LL-015](LESSONS_LEARNED.md#r2b-015) · [CJ-LL-059](LESSONS_LEARNED.md#r2b-059) · [Registry](BASELINE_REGISTRY.json) · [Remaining effort](../RELEASE_EFFORT_ESTIMATE.md)
