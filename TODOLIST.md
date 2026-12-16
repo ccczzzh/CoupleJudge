@@ -5,7 +5,13 @@
 > **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
 
 
-## 2026-12-16 — P0-26 / Persistent MySQL R1.2 review gate
+## 2026-12-16 — P0-26 / R1.2 R2C stopped before creation
+
+**P0-26 OPEN / G02 BLOCKED / FIFO NOT_RELEASED / V1 NO-GO / DAILY_CLOSEOUT INCOMPLETE.** [PR123 merged](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782169492) and [R2C binding reviewed](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782234638). Actual pre-create HOLD on 1dcc7ec5ffce212ecf8c76a7b78def65addc493f. The engine exposed a different bridge on wake than the one returned by the cached network list. No creation, grant consumption or SQL. Preserve failures and retire both grants. [Evidence and single-operation proposal](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781) pending Owner decision. No new execution, ID substitution, network promotion or PR122 merge. Any successor needs approved rules, independent review, verified actual main binding and fresh one-use authority.
+
+[CJ-LL-015 evidence](docs/LESSONS_LEARNED.md#r2c-015) · [Handover](docs/BTWN_V1_0_Daily_Handover_2026-12-14_EOD.md) · [Forecast](RELEASE_EFFORT_ESTIMATE.md)
+
+## 2026-12-16 — P0-26 / Persistent MySQL R1.2 review gate (superseded)
 
 **P0-26 OPEN / G02 BLOCKED / FIFO NOT_RELEASED / V1 NO-GO / DAILY_CLOSEOUT INCOMPLETE.** [Owner-limited R1.2 scope](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780963235) and [Windows Codex handback](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7781102140) supersede earlier next actions only for this task. [PR121 FF](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780375354) passed within scope. R2B stopped before creation. Later observations isolate one default bridge replacement, with no complete old/D1 snapshot or established trigger. Registry 2.26 preserves historical evidence only. No permanent network change. Preserve failed reports, retired grants, protected resources and PR122 hold.
 

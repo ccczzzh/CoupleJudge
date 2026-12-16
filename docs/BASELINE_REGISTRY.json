@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.26",
+  "version": "2.27",
   "updated": "2026-12-16",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,15 +34,15 @@
     "counts_by_type": {
       "FILE_SHA256": 185,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 197,
-      "SCRIPT_SHA256": 216,
+      "REPORT_SHA256": 202,
+      "SCRIPT_SHA256": 219,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
-      "ARCHIVE_SHA256": 63,
+      "ARCHIVE_SHA256": 64,
       "CONTAINER_ID": 6,
-      "NETWORK_ID": 24,
+      "NETWORK_ID": 26,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 64,
+      "GIT_COMMIT": 66,
       "GIT_TREE": 6,
       "GIT_BLOB": 36,
       "VOLUME_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 766,
-    "total_records": 926,
+    "file_sha256_count": 775,
+    "total_records": 939,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -124,7 +124,7 @@
       "2026-12-13 H3 observed synchronization: 7 new references; 7 remote LF report hashes differ from Windows pins, all match on explicit CRLF projection; 40 associated hashes match patch reconstruction. All original 872 records and prior 884 candidate objects preserved. Archive and ELF byte checks not approval of unreviewed run-tree inclusion; operational baseline unchanged.",
       "2026-12-13 PR115 reconciliation: retain all 891 G02 candidate records, add two historical tracking R1 references with LL section CJ-LL-106. Delivered-source static review PASS_SCOPED; raw transcript provenance and Owner-executed copy not independently verified. Windows retest pending. No operational pin or storage approval."
     ],
-    "distinct_64_hex_values_records_only": 743
+    "distinct_64_hex_values_records_only": 754
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -12486,6 +12486,201 @@
       ],
       "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780375354",
       "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2C_MAIN": {
+      "type": "GIT_COMMIT",
+      "value": "1dcc7ec5ffce212ecf8c76a7b78def65addc493f",
+      "object": "PR123 actual merged main used by R2C",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Ordered parents, tree and 5 blobs verified. No active pin, operation approval or retry authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782169492",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2C_CANDIDATE": {
+      "type": "GIT_COMMIT",
+      "value": "2af7e336fb4888c3090dc177da696d7d8f404bd6",
+      "object": "R2C review branch",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Fixed independent execution review, runtime HOLD. No active pin, operation approval or retry authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782234638",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2C_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "5a023e314c4d95d881fa92ca135ad7637162cd42de250356e6eeef9c07739579",
+      "object": "R2C review ZIP",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Verified archive before attempt. No active pin, operation approval or retry authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7781395846",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2C_RUNNER": {
+      "type": "SCRIPT_SHA256",
+      "value": "989845d2e8814ce0d7201f749ec6011c1846fc4b06e3db47f4df20116e178823",
+      "object": "Testing/Scripts/CJ_Persistent_MySQL_Create_R2C.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Local bytes rehashed, execution exit 1. No active pin, operation approval or retry authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782234638",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2C_HOLD": {
+      "type": "REPORT_SHA256",
+      "value": "d37542152e940695aba2cd9e3ce52208e1eeefb0912a0f1748e2e16b4043a316",
+      "object": "Testing/Runs/CJ_Persistent_MySQL_R2C_20261216_190636_ca64cb31/result.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Local original rehashed, 16247 bytes, pre-create networks mismatch. No active pin, operation approval or retry authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2C_CACHED_BRIDGE": {
+      "type": "NETWORK_ID",
+      "value": "83917c386b16ad1d3e1b6b124a5781476c4aa185fa781f7b7bc2895135e71e01",
+      "object": "bridge in cached R2C network list",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "VM log route ID plus literal |bridge reproduces unique added pair SHA256. Complete inspect unavailable. No active pin, operation approval or retry authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2C_CACHED_PAIR": {
+      "type": "REPORT_SHA256",
+      "value": "8fbf06efb0062fa740a05ae1d35467e0fd39b0ab8fd68678ff6caf76b5e743b6",
+      "object": "HOLD networks.added_sha256[0]",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "SHA256 of UTF-8 ID|bridge, not a config hash. No active pin, operation approval or retry authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2C_OBSERVED_BRIDGE": {
+      "type": "NETWORK_ID",
+      "value": "bfc4ed963b02cf19c7ff0ad9e173e89a47a7e5e05f3d8ee086c0739a115789f4",
+      "object": "bridge at 19:17 UTC",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Two stable inspections after automatic engine wake. Different from HOLD. No active pin, operation approval or retry authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2C_OBSERVED_FULL": {
+      "type": "REPORT_SHA256",
+      "value": "4cce50e8bcceb7d38ccb9b40c22dd9342daadce53b5f29f60951108c9945a642",
+      "object": "CJ-NET-CANON-1 full bridge at 19:17 UTC",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Both observations match. Config, Options and IPAM match existing CJ_MYSQL_R2B_BRIDGE_CONFIG, OPTIONS and IPAM values only for this later observation. No active pin, operation approval or retry authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2C_INVENTORY_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "f00b754f3661b04de8e12a64c8f28eaf434e671f3300c5dc6d3aced0c6447100",
+      "object": "Testing/Scripts/CJ_LL015_7782642760.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Windows read-only, single time window, do not replay. No active pin, operation approval or retry authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2C_INVENTORY": {
+      "type": "REPORT_SHA256",
+      "value": "e3eb8ff0fd70f8306b71dd6aad15cc087a854d04805db3e1f121845c4d614912",
+      "object": "Testing/Runs/CJ_LL015_a632317263/result.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Two Windows samples, 25 child exits 0. Protected projections match within observation window. No active pin, operation approval or retry authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2C_TIMELINE_SOURCE": {
+      "type": "SCRIPT_SHA256",
+      "value": "e9ac729c18a0b88bd26251e1d2d4505aa1a9db845e379cdbcac6272157e6b9fa",
+      "object": "Testing/Scripts/CJ_LL015_7782642760_log_projection.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Offline projection of bounded Desktop log lines and route IDs. No active pin, operation approval or retry authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2C_TIMELINE": {
+      "type": "REPORT_SHA256",
+      "value": "4b9f20048815fc470d0c47c4e64fc6c7aa2569242b9d481d58c82e1030b239ed",
+      "object": "Testing/Runs/CJ_LL015_a632317263/timeline.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Local allowlisted projection, no complete event history. No active pin, operation approval or retry authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-015"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781",
+      "date": "2026-12-16"
     }
   },
   "network_baseline": {
@@ -13560,6 +13755,12 @@
       "version": "2.26",
       "change": "R2B HOLD and FF evidence. Retain all 909 previous records and network_baseline. 17 historical references only. #7780963235 allows only OBSERVED with BRIDGE_CONFIG for this one R1.2 guard, subject to fresh checks, independent review and separate Owner grant. No old/D1 equivalence established.",
       "prior_registry_blob": "9628cc79c22ac9b780e234b306efcd02b3742b20"
+    },
+    {
+      "date": "2026-12-16",
+      "version": "2.27",
+      "change": "CJ-LL-015 R2C preflight HOLD. 11 historical references and two observed unapproved bridge IDs. Cached and later live identities differ. Preserve all 926 earlier records and network_baseline. No exception adopted.",
+      "prior_registry_blob": "ae108e79a5919113369e2a1cd83d71bfdcc2142b"
     }
   ],
   "diagnostic_image_inventory": {
