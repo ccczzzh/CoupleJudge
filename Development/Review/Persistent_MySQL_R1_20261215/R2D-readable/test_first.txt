@@ -1,0 +1,18 @@
+test_actual_doc_graph_and_retired_authority (__main__.TestDelta.test_actual_doc_graph_and_retired_authority) ... ok
+test_daemon_generation_envelope (__main__.TestDelta.test_daemon_generation_envelope) ... ok
+test_freshness_sandwich_and_cache_rejection (__main__.TestDelta.test_freshness_sandwich_and_cache_rejection) ... ok
+test_full_config_and_attributes_frozen (__main__.TestDelta.test_full_config_and_attributes_frozen) ... ok
+test_mutation_requires_frozen_grant_freshness_and_time (__main__.TestDelta.test_mutation_requires_frozen_grant_freshness_and_time) ... ok
+test_no_relearn_after_first_sample (__main__.TestDelta.test_no_relearn_after_first_sample) ... ok
+test_only_default_pair_can_differ (__main__.TestDelta.test_only_default_pair_can_differ) ... ok
+test_preserved_r2c_sql_acl_and_order (__main__.TestDelta.test_preserved_r2c_sql_acl_and_order) ... ok
+test_shell_owned_socket_and_no_proxy_fallback (__main__.TestDelta.test_shell_owned_socket_and_no_proxy_fallback) ... ok
+test_source_and_shell_parse (__main__.TestDelta.test_source_and_shell_parse) ... ok
+test_stopped_distro_and_readonly_route (__main__.TestDelta.test_stopped_distro_and_readonly_route) ... ok
+test_system_time_actual_ns_and_stale (__main__.TestDelta.test_system_time_actual_ns_and_stale) ... ok
+test_two_whole_samples_freeze_once (__main__.TestDelta.test_two_whole_samples_freeze_once) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.168s
+
+OK

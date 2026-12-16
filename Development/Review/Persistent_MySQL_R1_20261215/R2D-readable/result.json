@@ -1,0 +1,77 @@
+{
+  "run_id": "CJ_R2D_offline_20261216_194835_120df95d",
+  "status": "PASS_SCOPED_OFFLINE_ONLY",
+  "started_utc": "2026-12-16T19:48:35.258390+00:00",
+  "finished_utc": "2026-12-16T19:48:36.226633+00:00",
+  "elapsed_seconds": 0.969467,
+  "platform": "Linux x86_64",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "command": [
+    "/opt/pyvenv/bin/python",
+    "-I",
+    "-B",
+    "test_R2D_guard.py",
+    "--validator",
+    "network_validator.py",
+    "--prior-runner",
+    "R2C.py"
+  ],
+  "cwd": "isolated developer sandbox, not Windows project root",
+  "exit_code": 0,
+  "tests": {
+    "methods": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "synthetic fixtures; shell with substituted temporary paths, native echo only; no live run()"
+  },
+  "evidence": {
+    "CJ_Persistent_MySQL_Create_R2D.py": {
+      "bytes": 45247,
+      "sha256": "5187a47dca51dcc24957e6bc565d6e4152dbcc86cdea2db19747948357c59f1e"
+    },
+    "test_R2D_guard.py": {
+      "bytes": 20666,
+      "sha256": "f59a8908976f23b23e4baf37b84ecebabc2793c5c45bd69d84449cd37166782e"
+    },
+    "R2C.py": {
+      "bytes": 37271,
+      "sha256": "989845d2e8814ce0d7201f749ec6011c1846fc4b06e3db47f4df20116e178823"
+    },
+    "network_validator.py": {
+      "bytes": 6098,
+      "sha256": "862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a"
+    },
+    "R2D_offline.txt": {
+      "bytes": 1727,
+      "sha256": "47d049d3ad31d677d0d2cd7aa42b5c337de3e1afa55f0e602e0a2996e75b3fb9"
+    },
+    "test_first.txt": {
+      "bytes": 1473,
+      "sha256": "3f7398512b6de0895c0e0d3e5f229516010c70eef85c507aefd3fdb25eb39a9f"
+    }
+  },
+  "source_identity": {
+    "R2C_commit": "2af7e336fb4888c3090dc177da696d7d8f404bd6",
+    "R2C_blob": "6ba9e044436533d39a03af3af9fa77124e439889",
+    "validator_blob": "b56fc29782dafcac9065619a4c151696a6e8a920",
+    "PR124_head": "ba37d78d0a9ad533b5744d4fa0deefa50a3d2778"
+  },
+  "preparation_note": "Private GitHub connector read; direct sandbox fetch unavailable (DNS). Initial manual transfer differed four bytes, corrected and verified exact original SHA256 and Git blob before build/testing. First 13-method development run exit 0; two additional changed-scope tests added, final suite executed. No historical suites rerun. First log preserved locally.",
+  "limitations": [
+    "Actual Windows Python / WSL argument transport and daemon-owned socket/native Linux Docker CLI availability NOT_EXECUTED",
+    "Proxy SystemTime handshake and direct protected resource projections on actual Desktop NOT_EXECUTED; proof is synthetic only",
+    "Endpoint samples not atomic with Windows proxy mutation; race between checks and dispatch is not ruled out; reviewer must assess",
+    "No full cached/old/D1 bridge configuration equivalence claimed",
+    "No Docker engine wake, lifecycle, settings, database, SQL, migration, backup, restore, persistence, deployment or production operations executed",
+    "PR124 not merged, actual merge SHA unknown; merge/review/grant fixtures synthetic"
+  ],
+  "reuse": [
+    "R2C prior source, SQL/ACL/mount/credential/marker functions and existing historical tests unchanged where applicable",
+    "CJ-NET-VALIDATOR 1.0 / CJ-NET-CANON-1 exact SHA256",
+    "R2/R2B/R2C historical evidence not rerun"
+  ],
+  "runtime": "NOT_EXECUTED",
+  "independent_review": "PENDING",
+  "release": "NO-GO"
+}
