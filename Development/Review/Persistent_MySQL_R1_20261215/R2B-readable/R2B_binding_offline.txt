@@ -1,0 +1,26 @@
+R2B incremental correction — CJ-LL-101 / 114 / 115, 2026-12-15
+Owner explicitly approved merge of independently reviewed PR121 HEAD fe5f01319edc4042a1b3ce68f77dd8000940ba9f and scoped binding/UTF-8 correction. No resource grant.
+Main d01b4da92be3a94a982e32eff4f84088fb0bf6be, ordered parents bba25393c68d2e105fe1032b90cda017c3719878 and fe5f01319edc4042a1b3ce68f77dd8000940ba9f, tree 24a1725b2cb8996d78f1df8af7fc007946a8986c; PR121 merged and 3/3 blobs verified, registry 2.25/909 and LL4.32. G02 unchanged. Public assets head 0fc3aaccfcbb502398257014559a8f62551f0d30; prior R2 ZIP SHA256 5e90f2345704a375271773f4c2afcbf47e8fb4651159bb6e1abb43fda64ad045, CRC/member verified and original runner SHA256 verified. Reuse existing R2 Runner.call/api/decode, authorize predicate via shared review_prefix, historical exact preflight and resource scope, prior independently accepted 18/18 developer and 18/18 reviewer tests (not rerun). CJ-LL-056, 101, 111–115 applicable. No new P0/Batch or new reusable dependency. G02 binding change deferred until its actual dependent operation, not this MySQL task.
+
+Actual Linux Python 3.13.5 commands, saved executable sources before run:
+cd /mnt/data/cj_r2b
+python -B -m py_compile CJ_Persistent_MySQL_Create_R2B.py test_R2B_binding.py
+exit 0, both compiled.
+python -B test_R2B_binding.py
+Actual stderr output:
+test_authorize_positive (__main__.BindingChecks.test_authorize_positive) ... ok
+test_authorize_rejects_forgery_and_drift (__main__.BindingChecks.test_authorize_rejects_forgery_and_drift) ... ok
+test_authorize_time_and_order (__main__.BindingChecks.test_authorize_time_and_order) ... ok
+test_candidate_positive_and_negative (__main__.BindingChecks.test_candidate_positive_and_negative) ... ok
+test_historical_preflight_pin_not_relabelled (__main__.BindingChecks.test_historical_preflight_pin_not_relabelled) ... ok
+test_inert_run_flow (__main__.BindingChecks.test_inert_run_flow) ... ok
+test_transition_positive_and_negative (__main__.BindingChecks.test_transition_positive_and_negative) ... ok
+test_utf8_prompt_and_cp850_negative (__main__.BindingChecks.test_utf8_prompt_and_cp850_negative) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.052s
+
+OK
+exit 0. Four fully mocked flow cases (success, invalid grant, cancellation, wrong transition); no external service. UTF-8 Chinese fixture uses real existing Runner.api/call/decode with mocked subprocess raw stdout; wrong CP850 digest rejected. 11 negative transition cases. Candidate parent now exact original R2 commit; review/grant comment floor excludes prior failure and review. Exact previous preflight Main remains separate historical binding. AST comparison confirms 14 unchanged functions/classes including Runner/decode and safety helpers; post-authorization execution suffix from expiry,review_ref,grant_hash=authorize through end of run byte-identical (8427 bytes). Prior local fast-forward script verified hash and reused with only three literal assignments changed (old/new HEAD and allowed three document paths); no new Windows PowerShell test. Source generation script and adapted test generation saved locally, no failed test observed in final run. No runtime PASS.
+
+Not executed: local Windows fast-forward to new Main; real corrected grant prompt and signature; Windows CLI, Docker/WSL, capacity, image, ACL, MySQL bootstrap, persistent marker, backup, migration, restoration, production. Independent incremental review of only actual binding/prompt/FF delta required; fresh Owner resource-specific grant after review; no old grant replay or marker clearing. LL-114 remains OPEN pending actual corrected run, LL-115 UNKNOWN and not reused. No risk acceptance or old resource access. Estimate unchanged, conditional 64–109 / 70–121 h; no new quantitative runtime evidence. P0-26 OPEN / G02 BLOCKED / FIFO NOT_RELEASED / V1 NO-GO.
