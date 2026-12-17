@@ -129,6 +129,8 @@
 | [CJ-LL-113](#cj-ll-113) | 2026-12-15 | Persistent MySQL R2 preparation and test quoting errors | RESOLVED_SCOPED (preparation only) |
 | [CJ-LL-114](#cj-ll-114) | 2026-12-15 | Persistent MySQL R2 PowerShell CP850 native-output review hash mismatch | R2 failure retained, [R2B transport retest](#r2b-015) PASS_SCOPED |
 | [CJ-LL-115](#cj-ll-115) | 2026-12-15 | Persistent MySQL R2 read-only diagnostic JSON parse failure | OPEN / CAUSE_UNKNOWN |
+| [CJ-LL-116](#cj-ll-116--p0-26-r12-check-to-dispatch-race-2026-12-1617-open--hold) | 2026-12-16–17 | P0-26 R1.2 check-to-dispatch race | OPEN / HOLD |
+| [CJ-LL-117](#cj-ll-117--p0-26-readiness-classification-and-uncertain-delivery-2026-12-17-scoped-offline-correction) | 2026-12-17 | P0-26 readiness classification and uncertain delivery | PASS_SCOPED_OFFLINE_DELTA_ONLY / EXECUTION HOLD |
 
 ## 3. Detailed records / 详细记录
 
