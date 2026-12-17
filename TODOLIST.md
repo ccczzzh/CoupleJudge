@@ -5,6 +5,17 @@
 > **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
 
 
+## 2026-12-17 — PR125 合并回读及 P0-26 离线审核交接
+
+- **文档合并完成。** Owner 在会话中提供独立审核 PASS_WITH_LIMITS 并限定批准 [PR #125](https://github.com/ccczzzh/CoupleJudge/pull/125)。审核基线 `cfffaad50f503497db75ab7a55b2450e4402b799`，候选 `177d5acb7d1eddc691e338adc40ca73d52d62eff`，[合并提交](https://github.com/ccczzzh/CoupleJudge/commit/aa50ba7696cd2beeb3834ef0bcf9955e2d7cc466) `aa50ba7696cd2beeb3834ef0bcf9955e2d7cc466`。下方“未授权合并”是合并前记录。两份文件与候选内容一致。仅 [数据生命周期草案](docs/security-privacy/CJ_P0_28_Retention_Matrix_Draft.md) 和本 TODO 入主线。P0-24 PARTIAL、P0-28 OPEN。保留天数、共同记录例外、反馈人数可见性、旧身份清理及恢复目标均未获实施批准。
+- **P0-24 补查，未计入 PR125 审核。** [历史盘点](docs/ss/BTWN_Step6_80_61_API_Permission_Inventory_2026-10-31.md) 的 26 项含健康检查。按[当前分派入口](https://github.com/ccczzzh/CoupleJudge/blob/aa50ba7696cd2beeb3834ef0bcf9955e2d7cc466/backend/app/main.py)对照，25 项业务加 1 项解绑待办 GET 和 4 项解绑 POST（申请、回应、取消、安全退出）共 30 项、26 条业务路径。含健康检查为 31 项、27 条路径。字段权限和部署可达性另验。客户端缓存、剪贴板、换码、限流及日志仅查源码，通知副本、导出、实际接收方和外部留存仍待核实。18 个预留字段不据此推定采集。
+- **P0-28 六项场景的复用范围。** 按 Owner 转交的 PR125 独立审核意见补记[草案第 4 节](docs/security-privacy/CJ_P0_28_Retention_Matrix_Draft.md)的处理方式。沿用 [Step05D.2](docs/ss/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md) 已批准访问规则。以下为证据分流，未执行新增测试，不改变正式验收状态。
+  - **REUSE，限已有部分（1、2、4）。** ① [PR105](https://github.com/ccczzzh/CoupleJudge/pull/105) 尚未合并，仅复用关闭与重注册候选证据，补旧身份核验结束后的处置条件。② 复用 [Step13](backend/tests/test_step13_outcome_reviews.py) 与 [Step14](backend/tests/test_step14_revisions.py) 的反馈隔离、归档和版本链，只补历史副本删除或匿名化与伴侣数据保护。④ 复用幂等机制，只补删除请求重复、响应丢失和回执核对，结果不明不得盲重试。
+  - **GAP TEST ONLY（3）。** 仅补删除申请与导出、重绑、修订并发冲突，核对旧身份、原关系及版本变化时的停止行为。
+  - **BLOCKED（5、6）。** ⑤ 到期边界及例外等待 Owner 批准分类期限。⑥ 恢复演练等待独立处置记录设计与单独授权。记录缺失、版本不一致或复核失败时不得恢复对外服务。保留 E/F 备份原样。
+- **P0-26 OPEN / G02 BLOCKED / FIFO NOT_RELEASED / V1 NO-GO。** [R2D 模拟调度](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7800375409) 与 [R2E 独立审核](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7804870421) 已对账。仅离线增量通过。见 [CJ-LL-116、117](docs/LESSONS_LEARNED.md) 与 [历史引用](docs/BASELINE_REGISTRY.json)。实际写入与同一 daemon 实例绑定、首次连接无意外唤醒、断线及 Exec 通道仍无实证。保留强制 HOLD、历史资源和 CJ-LL-101 精确绑定。不得复用旧授权或自动重试。
+- **恢复点。** 先沿用 G02 / PR105 尚未验收部分。现有受支持端点无可信绑定前，不进入真实传输验证或后续 G03–G05 实施。无执行授权、无新 P0 或 Batch、无日终完成或工时调整。下方历史记录按原时间和范围保留。
+
 ## 2026-12-17 — P0-24 / P0-28 隐私与数据生命周期证据核对
 
 同步静态核查与待审设计进度，基线 `cfffaad50f503497db75ab7a55b2450e4402b799`。P0-24 PARTIAL，P0-28 未完成。P0-26 OPEN / G02 BLOCKED / FIFO NOT_RELEASED / V1 NO-GO 不变。未授权运行、数据删除或合并。

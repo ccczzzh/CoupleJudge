@@ -2,14 +2,14 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.34
+**Version:** 4.35
 
-**Created / updated:** 2026-12-16 (Europe/London)
+**Created / updated:** 2026-12-17 (Europe/London)
 
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
 
-[主 TODO](../TODOLIST.md) · [最近日终交接](BTWN_V1_0_Daily_Handover_2026-11-28_EOD.md) · [CJ-STD-001](standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) · [Reusable tools and code files](https://github.com/ccczzzh/Reusable-tools-and-code-files)
+[主 TODO](../TODOLIST.md) · [交接索引](INDEX.md) · [CJ-STD-001](standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) · [Reusable tools and code files](https://github.com/ccczzzh/Reusable-tools-and-code-files)
 
 ## 1. 用途与维护规则 / Purpose and maintenance
 
@@ -129,6 +129,8 @@
 | [CJ-LL-113](#cj-ll-113) | 2026-12-15 | Persistent MySQL R2 preparation and test quoting errors | RESOLVED_SCOPED (preparation only) |
 | [CJ-LL-114](#cj-ll-114) | 2026-12-15 | Persistent MySQL R2 PowerShell CP850 native-output review hash mismatch | R2 failure retained, [R2B transport retest](#r2b-015) PASS_SCOPED |
 | [CJ-LL-115](#cj-ll-115) | 2026-12-15 | Persistent MySQL R2 read-only diagnostic JSON parse failure | OPEN / CAUSE_UNKNOWN |
+| [CJ-LL-116](#cj-ll-116--p0-26-r12-check-to-dispatch-race-2026-12-1617-open--hold) | 2026-12-16–17 | P0-26 R1.2 check-to-dispatch race | OPEN / HOLD |
+| [CJ-LL-117](#cj-ll-117--p0-26-readiness-classification-and-uncertain-delivery-2026-12-17-scoped-offline-correction) | 2026-12-17 | P0-26 readiness classification and uncertain delivery | PASS_SCOPED_OFFLINE_DELTA_ONLY / EXECUTION HOLD |
 
 ## 3. Detailed records / 详细记录
 
@@ -1947,3 +1949,23 @@ The only added pair was **83917c386b16ad1d3e1b6b124a5781476c4aa185fa781f7b7bc289
 **Prevention proposed only.** Stop pinning a later observation into source. Request Owner approval for one R1.2 operation on the exact engine and epoch, with independent review of a scoped configuration check and a fresh grant bound to that policy. Prove the engine is active and reads are fresh before taking two whole snapshots. Discard transitional reads. In particular, complete the existing image listing before collecting baseline data. Require evidence of a running engine with no pending cache transition and fresh daemon timestamps bracketing the snapshots. Command success alone is insufficient. Any required wake needs explicit permission. Only one empty default bridge may differ from the historical list and only by ID and creation metadata under the approved digest. Freeze actual ID, full digest and protected inventory before grant consumption. Recheck before and after each mutation, allowing only this attempt's verified additions. Any drift, sleep, unproven freshness or unknown field stops the operation. No automatic rebind, keepalive, permanent promotion or relaxed rule. Bootstrap retest NOT_EXECUTED.
 
 Version 4.34 adds the R2C recurrence and preserves R2B and all earlier findings.
+
+### CJ-LL-116 — P0-26 R1.2 check-to-dispatch race (2026-12-16–17, OPEN / HOLD)
+
+- **Expected and observed.** Only the verified active engine may handle a write. [R2D review](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7783929906) found separate WSL state checks and launches, then a fresh daemon sample followed by a separate Windows CLI request. Neither the earlier observation nor a context name binds the recipient of the later operation. This is a transport gap distinct from CJ-LL-015 bridge drift.
+- **Evidence.** R2D `22dbee1e5c4824a2630f39b7d7e9377d79d0a875`, run `CJ_R2D_offline_20261216_194835_120df95d` reported 15/15 synthetic checks. [Dispatch-only follow-up](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7800375409) intercepted all 13 attempted calls after simulated changes (2 WSL, 1 proxy and 5 mutation classes × 2 states). This demonstrates a call boundary only. Actual wake, API receipt and resource mutation are three unproven outcomes. AF_UNIX setup failed with EPERM before a socket experiment. No feasibility inference.
+- **Limits and prevention.** Owner-supplied review reports Listener 6/6 and PIDFD 4/4 as simulations only. Inherit and late-exit cases show why PID, inode or listener ownership cannot establish final request handling. Do not repeat raw.sock/PIDFD exploration. Require verified binding through the supported transport, including independent Exec connections, no implicit wake, no failover, reconnect, replay or retry on uncertainty. Fail closed on loss, restart or identity change. No independently accepted real transport retest, grant or executable PASS. Preserve CJ-LL-015 and CJ-LL-101. PR111 is historical.
+
+### CJ-LL-117 — P0-26 readiness classification and uncertain delivery (2026-12-17, scoped offline correction)
+
+- **Risk.** Treating a failed command, invalid projection or lost response as ordinary startup could continue polling or repeat a mutation without knowing its outcome. No actual duplicate write established.
+- **Correction.** [R2E](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7804613094) `79bff74c035ce0f5ac035a9cd8ff3030efef1bbc` permits waiting only on an exact integer zero exit and the explicit pending marker. Other successful output requires strict projection validation. Mark dispatch UNKNOWN_NO_RETRY before sending. A received response still requires validation. Invalid output, timeout, lost response or drift halts. The bounded, already-active-only window cannot establish transport identity.
+- **Retest.** [Independent review](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7804870421) of submitted guard 8/8 and readiness-loop fixture 3/3 records PASS_SCOPED_OFFLINE_DELTA_ONLY. Transport proof was stubbed. Real PID layout, SQL readiness and engine dispatch remain unverified. Keep unconditional HOLD at entry, grant preparation and consumption, reads and mutations. No executable authorization. No tests rerun during reconciliation.
+
+### CJ-LL-113 / CJ-LL-025 / CJ-LL-033 / CJ-LL-052 — follow-up evidence (2026-12-17)
+
+- [R2D preparation](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7800375409) hit an embedded EOF delimiter and empty-count check, exit 82. File patch plus source hash checks recovered the copy. Preserve the separate EPERM failure above. Avoid delimiter collisions and validate inputs before counting.
+- [PR125](https://github.com/ccczzzh/CoupleJudge/pull/125) coordination record from the development session. File update and draft creation returned connector internal errors. A ref update also returned an unknown result. Underlying provider cause unconfirmed. Check remote head, exact diff and existing PR before any further write. Git object delivery, non-force ref update and ordinary open PR succeeded. After initial stale PR head read, branch and PR converged on `177d5acb7d1eddc691e338adc40ca73d52d62eff`. [Merge](https://github.com/ccczzzh/CoupleJudge/commit/aa50ba7696cd2beeb3834ef0bcf9955e2d7cc466) changed only two documents (+87/−0). Both blobs matched the approved candidate. This verifies delivery only, not repair of the connector. Do not bypass a required draft or merge gate.
+- **Inventory clarification.** The PR125 review flagged a comparison between business operations and an older health-inclusive count. Normalize method plus path and health scope before inferring missing coverage. See the dated reconciliation in [TODO](../TODOLIST.md). Matching paths alone cannot prove matching disclosure or authorization.
+
+Version 4.35 records CJ-LL-116/117, scoped preparation and delivery follow-ups, and the API count distinction. Historical failures and all execution holds remain in force.
