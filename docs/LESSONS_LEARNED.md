@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.33
+**Version:** 4.34
 
 **Created / updated:** 2026-12-16 (Europe/London)
 
@@ -57,7 +57,7 @@
 | [CJ-LL-012](#cj-ll-012) | 2026-11-30 | Config.Cmd JSON 数组被包装成嵌套数组 | RESOLVED_SCOPED |
 | [CJ-LL-013](#cj-ll-013) | 2026-11-30 | 容器 ownership label 读取命令失败 | RESOLVED_SCOPED |
 | [CJ-LL-014](#cj-ll-014) | 2026-11-30 | D2 最终资源一致性校验失败 | NOT_REPRODUCED — 根因仍开放 |
-| [CJ-LL-015](#cj-ll-015) | 2026-11-30 | Helper 生命周期中 Network 集合不匹配 | OPEN — D3及 12-16 R2B 默认 bridge 替换，触发原因未明 [R2B](#r2b-015) |
+| [CJ-LL-015](#cj-ll-015) | 2026-11-30 | Helper 生命周期中 Network 集合不匹配 | OPEN — [R2B](#r2b-015) / [R2C](#r2c-015) 空闲停机、缓存与唤醒时序已定位，操作复测未执行 |
 | [CJ-LL-016](#cj-ll-016) | 2026-11-30 | 原生命令参数校验拒绝合法 JSON 模板 | RESOLVED_SCOPED |
 | [CJ-LL-017](#cj-ll-017) | 2026-11-30 | 合成 TAR fixture 缺少 cmp 工具 | RESOLVED_SCOPED |
 | [CJ-LL-018](#cj-ll-018) | 2026-11-30 | D3历史Docker network事件查询超时 | OPEN — 事件证据缺失 |
@@ -1924,3 +1924,26 @@ Preparation note for [this handback](https://github.com/ccczzzh/CoupleJudge/pull
 Git diff --check initially flagged two Markdown header hard breaks (exit 2). Replaced those spaces with paragraph breaks. Registry 2.25 recorded 722 distinct 64-hex values but its 909 records contain 727. Recounted after the 17 additions (743 distinct), retaining legacy scanned-document totals.
 
 Version 4.33 (2026-12-16) records both recurrences without closing the network incident.
+
+<a id="r2c-015"></a>
+### CJ-LL-015 recurrence — R2C cached network identity across engine wake (2026-12-16)
+
+**OPEN / HOLD_PRESERVE_NO_RETRY.** [PR123 actual binding](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782169492), [independent review](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782234638), [incident](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782642760), [evidence and limited request](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781). Windows R2C on 1dcc7ec5ffce212ecf8c76a7b78def65addc493f from 19:06:36 to 19:12:54 UTC, exit 1 at preflight, Unexpected inventory (networks). Original Testing/Runs/CJ_Persistent_MySQL_R2C_20261216_190636_ca64cb31/result.json SHA256 d37542152e940695aba2cd9e3ce52208e1eeefb0912a0f1748e2e16b4043a316. All 32 child commands exited 0. Grant #7782566953 verified, no consumption marker or creation. #7782495986 included CRLF and was never entered. Both retired. No bootstrap, SQL, migration, backup, restore or persistence test.
+
+**Cause in this window.** Desktop entered idle mode after five minutes, populated its API cache and stopped the engine. The cached network list already differed from the authorized reference. R2C read the list before its image listing triggered wake. Initialization produced a different default bridge before comparison completed. The guard correctly refused the earlier inventory. A later inspect cannot recover that earlier configuration. The evidence identifies the cycle, not the specific internal ID allocation path or a universal cause for historical incidents. See [Docker Resource Saver](https://docs.docker.com/desktop/use-desktop/resource-saver/) for background. No inference that Windows or the entire WSL host restarted.
+
+| UTC | Local evidence, H = host/com.docker.backend.exe.log, V = vm/init.log | Observation |
+|---|---|---|
+| 17:47–17:50 | H4221–4226, V1666, H4361/4366/4528, V2429 | Same cache → networks → images/json → engine start pattern around R2B. Its failed list was not retained. |
+| 18:00–18:41 | H4637–4642, V2712, H4860/5051, V3489/3517 | Idle stop, then /system/df wake. The new route ID matches the later R2C added pair. |
+| 18:46:39 | H5148–5153, V3677/3724 | 5m timer expired. Desktop filled cache and read this ID before daemon shutdown. |
+| 19:12:50.328–.707 | H5330/5378/5380/5382 | Cached info, volumes, networks (.660). Images/json triggered idle → busy (.707). |
+| 19:12:54.260–.636 | V4498, H5553/5562, V4522 and original reports | Later bridge Created .260, initialization complete .459, cache invalidated .463, new network route .485, HOLD .636. |
+
+The only added pair was **83917c386b16ad1d3e1b6b124a5781476c4aa185fa781f7b7bc2895135e71e01|bridge**. SHA256 of UTF-8 ID, pipe and name equals 8fbf06efb0062fa740a05ae1d35467e0fd39b0ab8fd68678ff6caf76b5e743b6. Only the approved 8749787f… pair was removed. Complete cached inspect, attributes and semantic equivalence **UNKNOWN**. No second call to the timed-out CJ-LL-018 event query. Existing log events do not establish uninterrupted history.
+
+**Read-only evidence.** Testing/Runs/CJ_LL015_a632317263/result.json SHA256 e3eb8ff0fd70f8306b71dd6aad15cc087a854d04805db3e1f121845c4d614912, timeline.json SHA256 4b9f20048815fc470d0c47c4e64fc6c7aa2569242b9d481d58c82e1030b239ed. Two samples at 19:17:08–10, 25/25 child exits 0. Actual **bfc4ed963b02cf19c7ff0ad9e173e89a47a7e5e05f3d8ee086c0739a115789f4|bridge** created 2026-12-16T19:12:54.260072836Z. Validator 1.0 confirms an empty default local bridge with Internal=false. Full digest 4cce50e8bcceb7d38ccb9b40c22dd9342daadce53b5f29f60951108c9945a642 stable. CJ-NET-CANON-1 digest a6f0d68a3e605d9f6843e4b7254a6b88a4c893e346c48d06394636e73b8546f0 excludes only Id and Created and matches the 17:58 observation. Both samples match context, engine, 11 other network pairs, one volume, five image IDs and the 20 historical state tuples and scoped configuration digest. No new liveness, data, or full historical equivalence claim. The 19:17 reads also reset the idle timer. No setting or resource was changed.
+
+**Prevention proposed only.** Stop pinning a later observation into source. Request Owner approval for one R1.2 operation on the exact engine and epoch, with independent review of a scoped configuration check and a fresh grant bound to that policy. Prove the engine is active and reads are fresh before taking two whole snapshots. Discard transitional reads. In particular, complete the existing image listing before collecting baseline data. Require evidence of a running engine with no pending cache transition and fresh daemon timestamps bracketing the snapshots. Command success alone is insufficient. Any required wake needs explicit permission. Only one empty default bridge may differ from the historical list and only by ID and creation metadata under the approved digest. Freeze actual ID, full digest and protected inventory before grant consumption. Recheck before and after each mutation, allowing only this attempt's verified additions. Any drift, sleep, unproven freshness or unknown field stops the operation. No automatic rebind, keepalive, permanent promotion or relaxed rule. Bootstrap retest NOT_EXECUTED.
+
+Version 4.34 adds the R2C recurrence and preserves R2B and all earlier findings.

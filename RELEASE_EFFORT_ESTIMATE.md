@@ -5,7 +5,7 @@
 ## 1. 当前预测
 
 - 初始估算日期：2026-12-13（Europe/London）。
-- 最近核对：2026-12-16，依据 main `d01b4da92be3a94a982e32eff4f84088fb0bf6be` 和 [R2B 限定修正](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780963235)。FF 已通过，创建前守卫仍阻塞，尚无可量化的工时变化。
+- 最近核对：2026-12-16，依据 main `1dcc7ec5ffce212ecf8c76a7b78def65addc493f` 和 [R2C 失败与只读调查](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781)。已定位空闲缓存与唤醒时序，创建前阻塞仍在，尚无量化工时变化。
 - 历史核对：2026-12-14；依据固定 main `32146f7db268c17ae3eae092d06f589a5bb813b0`、[主 TODO](TODOLIST.md)、[最新条件输入](https://github.com/ccczzzh/CoupleJudge/pull/114#issuecomment-7712407286)、[G02 源码限定独立审核](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916) 及 [PR120 历史证据对账审核](https://github.com/ccczzzh/CoupleJudge/pull/120#issuecomment-7715514003)。后两项仅为固定候选审核，未进入 Main。
 - 初始剩余工时：**65–110 小时**；初始计划预算 **85 小时**。
 - 当前条件性剩余工时：**64–109 小时（现有资源及等效证据获接受）**，或 **70–121 小时（需额外路径工作且可行）**。两者均为暂定有效工时预测，不是已批准的排期。当前单点计划预算 **TBD / 待条件确定及 Owner 核对**；原 84 小时仅保留为历史规划值，不再作为当前预算。
@@ -18,7 +18,7 @@
 | 现有工作包 | 初始低值 (h) | 初始高值 (h) | 当前低值 (h) | 当前高值 (h) | 估算依据 / 限制（任务状态以 TODO 为准） |
 |---|---:|---:|---:|---:|---|
 | G02 H3 网络安全验收 | 4 | 8 | 1.5 | 3.5 | P0-26；已完成 caller 修复及限定源码审核，仍需精确 Main 转换、必要绑定审核、独立授权窗口及现场证据；此行为等效路径获接受时的条件预测。 |
-| G02 账户注销业务验收 | 3 | 5 | 4.5 | 8.5 | P0-26 / PR105；R1.2 仍待限定审核、精确绑定与新授权，目标及备份恢复验证、实际迁移、并发与受监督业务验收；不重复计入已交付 Profile 及 caller 工作。 |
+| G02 账户注销业务验收 | 3 | 5 | 4.5 | 8.5 | P0-26 / PR105；R1.2 已完成原绑定审核，创建前因网络身份变化停止，仍待限定规则决策、必要复核和新授权，目标及备份恢复验证、实际迁移、并发与受监督业务验收；不重复计入已交付 Profile 及 caller 工作。 |
 | F06、F05、F02 安全门禁及核心业务闭环 | 12 | 20 | 12 | 20 | P0-18、E5D/E5E；原生安全验证及集成未完成。 |
 | B5.3 并发、弱网、幂等及剩余安全问题 | 8 | 14 | 8 | 14 | P0-21/22 等；复用已合并限定成果。 |
 | B5.4 数据生命周期 | 3 | 5 | 3 | 5 | P0-24/25 等；仅必要契约与数据权利。 |
@@ -49,6 +49,7 @@
 | 2026-12-13 | [H3 fixture 固定候选](https://github.com/ccczzzh/CoupleJudge/tree/f0de4f7a786b25a0ee3ed528d9e7cba31aec673e/Development/Review/G02_R7_20261213/egress-review/h3/fixture)；[审核请求](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7678129547)；Codex 报告交叉编译 exit 0、3+1 离线方法通过，远程 6 份材料目录身份已核对，未独立重跑；真实网络 NOT_EXECUTED | UNKNOWN | 64–110 | 84 | H3 低值 4→3，预算 -1；高值保持 8，现场路径与兼容性未解，独立审核待完成 |
 | 2026-12-14 | [G02 条件输入](https://github.com/ccczzzh/CoupleJudge/pull/114#issuecomment-7712407286)；[d56 源码审核](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916)；[历史对账审核](https://github.com/ccczzzh/CoupleJudge/pull/120#issuecomment-7715514003) | UNKNOWN | 64–109 / 70–121 | TBD | 仅替换两个 G02 当前行，保留额外路径情景、原始预测及其他九行；无新的实测耗时或父 P0 关闭，84 h 仅历史预算。 |
 | 2026-12-16 | [R2B HOLD](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780375354) 与 [限定参考](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780963235) | UNKNOWN | 64–109 / 70–121 | TBD | 沿用 G02 工作包，未完成数据库验收，不重复计时。 |
+| 2026-12-16 | [R2C HOLD 及 CJ-LL-015 调查](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781) | UNKNOWN | 64–109 / 70–121 | TBD | 根因证据未消除实际阻塞，G02 内保留原预测，不重复计费。 |
 
 ## 5. 导航
 
