@@ -1,0 +1,34 @@
+{
+  "scope": "P0-26/R1.2 R2E offline partial correction only",
+  "status": "HOLD",
+  "main": "cfffaad50f503497db75ab7a55b2450e4402b799",
+  "parent": "22dbee1e5c4824a2630f39b7d7e9377d79d0a875",
+  "lessons": "4.34 CJ-LL-015/101",
+  "registry": "2.27",
+  "runtime": "NOT_EXECUTED",
+  "execution_authorized": false,
+  "grant_created": false,
+  "environment": "isolated Linux Python 3.12.16; system sh and temporary PID files only",
+  "inputs": "../Testing/Runs/R2D_dispatch_7800250636/R2D.py = parent R2D-readable/CJ_Persistent_MySQL_Create_R2D.py (5187a47dca51dcc24957e6bc565d6e4152dbcc86cdea2db19747948357c59f1e); ../inputs/network_validator.py = main Testing/Scripts/CJ_Network_Validator_v1.0/network_validator.py (862eed1e1981ed9e197695638a9cfe3b643b41545014aa0d7f2d5ef3af0b965a), integrity only",
+  "tests": [
+    {
+      "command": "python3 -I -B test_R2E.py ../Testing/Runs/R2D_dispatch_7800250636/R2D.py ../inputs/network_validator.py",
+      "log": "offline.txt",
+      "exit": 0,
+      "passed": 8
+    },
+    {
+      "command": "python3 -I -B test_readiness_loop.py",
+      "log": "loop.txt",
+      "exit": 0,
+      "passed": 3
+    }
+  ],
+  "reuse": "15 R2D synthetic methods and 13 intercepted dispatch cases are historical only. No rerun. Previous AF_UNIX EPERM remains inconclusive.",
+  "limits": [
+    "All actual operation paths remain hard blocked. Original Windows proxy and WSL check/dispatch race unresolved. Never remove the stop without independently verified replacement.",
+    "Activity scope proposed only within existing one-use authorization, already-active engine only, no wake. Clock and scope tested offline, no real grants. No API, WSL, Windows, Docker, SQL or actual init PID evidence. Unexpected PID/diagnostics fail closed. A started mysqld with transient SQL error will HOLD.",
+    "Test doubles replace transport proof only inside isolated tests. No real dispatch, actual Main local Windows binding or operational acceptance. No migration, persistence, recovery or release."
+  ],
+  "forecast": "64–109 h / 70–121 h conditional, TBD"
+}
