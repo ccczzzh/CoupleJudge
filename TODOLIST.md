@@ -5,6 +5,16 @@
 > **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
 
 
+## 2026-12-17 — P0-24 / P0-28 隐私与数据生命周期证据核对
+
+同步静态核查与待审设计进度，基线 `cfffaad50f503497db75ab7a55b2450e4402b799`。P0-24 PARTIAL，P0-28 未完成。P0-26 OPEN / G02 BLOCKED / FIFO NOT_RELEASED / V1 NO-GO 不变。未授权运行、数据删除或合并。
+
+- **P0-24 / PRI-01.1–01.2**　核对 15 个 ORM 模型的 153 个映射字段、30 条业务接口、前端与日志配置。18 个预留字段未发现当前主动采集路径。未核验实库、生产日志、部署依赖或备份。复用 PR102、PR103 与 C3.6 各自已验证的范围，不据此确认完整 API 隐私或正式披露。
+- **反馈边界**　[数据字典](https://github.com/ccczzzh/CoupleJudge/blob/cfffaad50f503497db75ab7a55b2450e4402b799/docs/database/DATA_DICTIONARY.md#L48-L50) 与[已有测试](https://github.com/ccczzzh/CoupleJudge/blob/cfffaad50f503497db75ab7a55b2450e4402b799/backend/tests/test_step13_outcome_reviews.py#L104-L114)支持上报后独立反馈、本人读取原始评分、双方可见人数。[界面](https://github.com/ccczzzh/CoupleJudge/blob/cfffaad50f503497db75ab7a55b2450e4402b799/frontend/src/pages/decision-outcome/index.tsx#L691-L696)在双方确认后显示入口。人数与本人状态可推断伴侣是否提交，[共享计数政策仍待确认](https://github.com/ccczzzh/CoupleJudge/blob/cfffaad50f503497db75ab7a55b2450e4402b799/docs/G01_A4_Static_Code_Review_20261121.md#L76)。未发现要求服务端强制双方先确认的定案，未改接口。
+- **P0-28 / [PRI-02.4–02.8](https://github.com/ccczzzh/CoupleJudge/blob/cfffaad50f503497db75ab7a55b2450e4402b799/docs/security-privacy/SECURITY_PRIVACY_TASK_BREAKDOWN.md#L135-L139)**　[修订逻辑](https://github.com/ccczzzh/CoupleJudge/blob/cfffaad50f503497db75ab7a55b2450e4402b799/backend/app/services/outcome_revisions.py#L69-L102)及[历史用例](https://github.com/ccczzzh/CoupleJudge/blob/cfffaad50f503497db75ab7a55b2450e4402b799/backend/tests/test_step14_revisions.py)可复用以定位 `outcome_revisions.old_reporter_*` 和 `outcome_review_archives`。归档、解绑和 PR105 候选的账号关闭均不能证明删除。G04 仍需核实共同记录权利、依赖数据、缓存和历史副本的删除或匿名化及请求审计。G05 仍需核实分类期限、备份到期与恢复后防止已删除数据重新生效。未找到当前候选完整验收证据。
+- **P0-28 / B5.4、B5.7、B5.8**　[记录级保留矩阵草案](docs/security-privacy/CJ_P0_28_Retention_Matrix_Draft.md)已覆盖主线 15 表、153 列，单列 PR105 旧身份处理依赖。沿用已批准的暂停及解绑访问规则。共同记录例外、具体期限与备份恢复目标待 Owner 审定。6 项增量场景仅完成设计，未执行。
+- **下一步**　先审定未决契约，保留现有 G02–G05 顺序及实施授权边界。未重跑测试，未操作 Docker、WSL 或数据库。未重估工时，无新增 P0 或 Batch。
+
 ## 2026-12-16 — P0-26 / R1.2 R2C stopped before creation
 
 **P0-26 OPEN / G02 BLOCKED / FIFO NOT_RELEASED / V1 NO-GO / DAILY_CLOSEOUT INCOMPLETE.** [PR123 merged](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782169492) and [R2C binding reviewed](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782234638). Actual pre-create HOLD on 1dcc7ec5ffce212ecf8c76a7b78def65addc493f. The engine exposed a different bridge on wake than the one returned by the cached network list. No creation, grant consumption or SQL. Preserve failures and retire both grants. [Evidence and single-operation proposal](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781) pending Owner decision. No new execution, ID substitution, network promotion or PR122 merge. Any successor needs approved rules, independent review, verified actual main binding and fresh one-use authority.
