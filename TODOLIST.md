@@ -5,6 +5,13 @@
 > **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
 
 
+## 2026-12-17 — PR125 合并回读及 P0-26 离线审核交接
+
+- **文档合并完成。** Owner 在会话中提供独立审核 PASS_WITH_LIMITS 并限定批准 [PR #125](https://github.com/ccczzzh/CoupleJudge/pull/125)。审核基线 `cfffaad50f503497db75ab7a55b2450e4402b799`，候选 `177d5acb7d1eddc691e338adc40ca73d52d62eff`，[合并提交](https://github.com/ccczzzh/CoupleJudge/commit/aa50ba7696cd2beeb3834ef0bcf9955e2d7cc466) `aa50ba7696cd2beeb3834ef0bcf9955e2d7cc466`。下方“未授权合并”是合并前记录。两份文件与候选内容一致。仅 [数据生命周期草案](docs/security-privacy/CJ_P0_28_Retention_Matrix_Draft.md) 和本 TODO 入主线。P0-24 PARTIAL、P0-28 OPEN。保留天数、共同记录例外、反馈人数可见性、旧身份清理及恢复目标均未获实施批准。
+- **P0-24 补查，未计入 PR125 审核。** [历史盘点](docs/ss/BTWN_Step6_80_61_API_Permission_Inventory_2026-10-31.md) 的 26 项含健康检查。按[当前分派入口](https://github.com/ccczzzh/CoupleJudge/blob/aa50ba7696cd2beeb3834ef0bcf9955e2d7cc466/backend/app/main.py)对照，25 项业务加 1 项解绑待办 GET 和 4 项解绑 POST（申请、回应、取消、安全退出）共 30 项、26 条业务路径。含健康检查为 31 项、27 条路径。字段权限和部署可达性另验。客户端缓存、剪贴板、换码、限流及日志仅查源码，通知副本、导出、实际接收方和外部留存仍待核实。18 个预留字段不据此推定采集。
+- **P0-26 OPEN / G02 BLOCKED / FIFO NOT_RELEASED / V1 NO-GO。** [R2D 模拟调度](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7800375409) 与 [R2E 独立审核](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7804870421) 已对账。仅离线增量通过。见 [CJ-LL-116、117](docs/LESSONS_LEARNED.md) 与 [历史引用](docs/BASELINE_REGISTRY.json)。实际写入与同一 daemon 实例绑定、首次连接无意外唤醒、断线及 Exec 通道仍无实证。保留强制 HOLD、历史资源和 CJ-LL-101 精确绑定。不得复用旧授权或自动重试。
+- **恢复点。** 先沿用 G02 / PR105 尚未验收部分。现有受支持端点无可信绑定前，不进入真实传输验证或后续 G03–G05 实施。无执行授权、无新 P0 或 Batch、无日终完成或工时调整。下方历史记录按原时间和范围保留。
+
 ## 2026-12-17 — P0-24 / P0-28 隐私与数据生命周期证据核对
 
 同步静态核查与待审设计进度，基线 `cfffaad50f503497db75ab7a55b2450e4402b799`。P0-24 PARTIAL，P0-28 未完成。P0-26 OPEN / G02 BLOCKED / FIFO NOT_RELEASED / V1 NO-GO 不变。未授权运行、数据删除或合并。

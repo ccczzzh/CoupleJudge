@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.27",
-  "updated": "2026-12-16",
+  "version": "2.28",
+  "updated": "2026-12-17",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -34,17 +34,17 @@
     "counts_by_type": {
       "FILE_SHA256": 185,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 202,
-      "SCRIPT_SHA256": 219,
+      "REPORT_SHA256": 209,
+      "SCRIPT_SHA256": 226,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
-      "ARCHIVE_SHA256": 64,
+      "ARCHIVE_SHA256": 66,
       "CONTAINER_ID": 6,
       "NETWORK_ID": 26,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 66,
-      "GIT_TREE": 6,
-      "GIT_BLOB": 36,
+      "GIT_COMMIT": 71,
+      "GIT_TREE": 8,
+      "GIT_BLOB": 37,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
@@ -52,7 +52,7 @@
       "LOCAL_PATH": 2
     },
     "file_sha256_count": 775,
-    "total_records": 939,
+    "total_records": 963,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -124,7 +124,7 @@
       "2026-12-13 H3 observed synchronization: 7 new references; 7 remote LF report hashes differ from Windows pins, all match on explicit CRLF projection; 40 associated hashes match patch reconstruction. All original 872 records and prior 884 candidate objects preserved. Archive and ELF byte checks not approval of unreviewed run-tree inclusion; operational baseline unchanged.",
       "2026-12-13 PR115 reconciliation: retain all 891 G02 candidate records, add two historical tracking R1 references with LL section CJ-LL-106. Delivered-source static review PASS_SCOPED; raw transcript provenance and Owner-executed copy not independently verified. Windows retest pending. No operational pin or storage approval."
     ],
-    "distinct_64_hex_values_records_only": 754
+    "distinct_64_hex_values_records_only": 770
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -12681,6 +12681,366 @@
       ],
       "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781",
       "date": "2026-12-16"
+    },
+    "CJ_PR125_BASE": {
+      "type": "GIT_COMMIT",
+      "value": "cfffaad50f503497db75ab7a55b2450e4402b799",
+      "object": "PR125 documentation BASE",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Verified PR125 Git history. Documentation only. Not a permanent main pin or an approved retention policy.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-17 — PR125"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/125",
+      "date": "2026-12-17"
+    },
+    "CJ_PR125_CANDIDATE": {
+      "type": "GIT_COMMIT",
+      "value": "177d5acb7d1eddc691e338adc40ca73d52d62eff",
+      "object": "PR125 documentation CANDIDATE",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Verified PR125 Git history. Documentation only. Not a permanent main pin or an approved retention policy.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-17 — PR125"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/125",
+      "date": "2026-12-17"
+    },
+    "CJ_PR125_MERGE": {
+      "type": "GIT_COMMIT",
+      "value": "aa50ba7696cd2beeb3834ef0bcf9955e2d7cc466",
+      "object": "PR125 documentation MERGE",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Verified PR125 Git history. Documentation only. Not a permanent main pin or an approved retention policy.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-17 — PR125"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/125",
+      "date": "2026-12-17"
+    },
+    "CJ_MYSQL_R2D_REVIEW_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "22dbee1e5c4824a2630f39b7d7e9377d79d0a875",
+      "object": "R2D offline review commit",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-116"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7783929906",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2D_REVIEW_TREE": {
+      "type": "GIT_TREE",
+      "value": "9f24640c203b4d05a75d8d6d768e29eabf952828",
+      "object": "R2D review tree",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-116"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7783929906",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2D_REVIEW_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "2740754c45cef7a10f4216dba09687c99f72dc2f4fef3e3827a91301fd63eb35",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/CJ_Persistent_MySQL_Create_R2D_Review.zip",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-116"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7783929906",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2D_CJ_PERSISTENT_MYSQL_CREATE_R2D_PY": {
+      "type": "SCRIPT_SHA256",
+      "value": "5187a47dca51dcc24957e6bc565d6e4152dbcc86cdea2db19747948357c59f1e",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/R2D-readable/CJ_Persistent_MySQL_Create_R2D.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-116"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/22dbee1e5c4824a2630f39b7d7e9377d79d0a875/Development/Review/Persistent_MySQL_R1_20261215/R2D-readable/SHA256SUMS.txt",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2D_TEST_R2D_GUARD_PY": {
+      "type": "SCRIPT_SHA256",
+      "value": "f59a8908976f23b23e4baf37b84ecebabc2793c5c45bd69d84449cd37166782e",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/R2D-readable/test_R2D_guard.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-116"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/22dbee1e5c4824a2630f39b7d7e9377d79d0a875/Development/Review/Persistent_MySQL_R1_20261215/R2D-readable/SHA256SUMS.txt",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2D_R2D_OFFLINE_TXT": {
+      "type": "REPORT_SHA256",
+      "value": "47d049d3ad31d677d0d2cd7aa42b5c337de3e1afa55f0e602e0a2996e75b3fb9",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/R2D-readable/R2D_offline.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-116"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/22dbee1e5c4824a2630f39b7d7e9377d79d0a875/Development/Review/Persistent_MySQL_R1_20261215/R2D-readable/SHA256SUMS.txt",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2D_RESULT_JSON": {
+      "type": "REPORT_SHA256",
+      "value": "9d0a705aa76a8a03bc817e4fd39d231c1c617c21f05f323b5b114395ab761419",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/R2D-readable/result.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-116"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/22dbee1e5c4824a2630f39b7d7e9377d79d0a875/Development/Review/Persistent_MySQL_R1_20261215/R2D-readable/SHA256SUMS.txt",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2D_TEST_FIRST_TXT": {
+      "type": "REPORT_SHA256",
+      "value": "3f7398512b6de0895c0e0d3e5f229516010c70eef85c507aefd3fdb25eb39a9f",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/R2D-readable/test_first.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-116"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/22dbee1e5c4824a2630f39b7d7e9377d79d0a875/Development/Review/Persistent_MySQL_R1_20261215/R2D-readable/SHA256SUMS.txt",
+      "date": "2026-12-16"
+    },
+    "CJ_MYSQL_R2E_REVIEW_COMMIT": {
+      "type": "GIT_COMMIT",
+      "value": "79bff74c035ce0f5ac035a9cd8ff3030efef1bbc",
+      "object": "R2E offline review commit",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-117"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7804613094",
+      "date": "2026-12-17"
+    },
+    "CJ_MYSQL_R2E_REVIEW_TREE": {
+      "type": "GIT_TREE",
+      "value": "948daf606f313841a97c79f60484f0cd461d01a7",
+      "object": "R2E review tree",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-117"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7804613094",
+      "date": "2026-12-17"
+    },
+    "CJ_MYSQL_R2E_REVIEW_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "value": "3f38e17408fcbc8f3c0d4b17e19916287c1ae6e14c3c952259d759dab6521dd2",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/CJ_Persistent_MySQL_Create_R2E_Review.zip",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-117"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7804613094",
+      "date": "2026-12-17"
+    },
+    "CJ_MYSQL_R2E_CJ_PERSISTENT_MYSQL_CREATE_R2E_PY": {
+      "type": "SCRIPT_SHA256",
+      "value": "9f55acda8dec5051de7fad9a10a334a9f1d05d906f37361608cb413954073f3c",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/R2E-readable/CJ_Persistent_MySQL_Create_R2E.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-117"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/79bff74c035ce0f5ac035a9cd8ff3030efef1bbc/Development/Review/Persistent_MySQL_R1_20261215/R2E-readable/SHA256SUMS.txt",
+      "date": "2026-12-17"
+    },
+    "CJ_MYSQL_R2E_TEST_R2E_PY": {
+      "type": "SCRIPT_SHA256",
+      "value": "2e6af378c385b00fd7c5271c7da8a7fec42bf7acbbbfa3cafd5b9e98eaf18820",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/R2E-readable/test_R2E.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-117"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/79bff74c035ce0f5ac035a9cd8ff3030efef1bbc/Development/Review/Persistent_MySQL_R1_20261215/R2E-readable/SHA256SUMS.txt",
+      "date": "2026-12-17"
+    },
+    "CJ_MYSQL_R2E_TEST_READINESS_LOOP_PY": {
+      "type": "SCRIPT_SHA256",
+      "value": "f6976a9dd4803e5191b4bcbddf8828ad5cd6ec42732fc4be1e1c73117c181efe",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/R2E-readable/test_readiness_loop.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-117"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/79bff74c035ce0f5ac035a9cd8ff3030efef1bbc/Development/Review/Persistent_MySQL_R1_20261215/R2E-readable/SHA256SUMS.txt",
+      "date": "2026-12-17"
+    },
+    "CJ_MYSQL_R2E_LOOP_TXT": {
+      "type": "REPORT_SHA256",
+      "value": "40f49abb8649e2e1178b4e24c0de1b125b585ba9cd77b9ec7d8f5240e7d451e2",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/R2E-readable/loop.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-117"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/79bff74c035ce0f5ac035a9cd8ff3030efef1bbc/Development/Review/Persistent_MySQL_R1_20261215/R2E-readable/SHA256SUMS.txt",
+      "date": "2026-12-17"
+    },
+    "CJ_MYSQL_R2E_OFFLINE_TXT": {
+      "type": "REPORT_SHA256",
+      "value": "183cc8f66d7d3cae02809fe374ae7fd117876dbfca7559deb255533a28988c7b",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/R2E-readable/offline.txt",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-117"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/79bff74c035ce0f5ac035a9cd8ff3030efef1bbc/Development/Review/Persistent_MySQL_R1_20261215/R2E-readable/SHA256SUMS.txt",
+      "date": "2026-12-17"
+    },
+    "CJ_MYSQL_R2E_RESULT_JSON": {
+      "type": "REPORT_SHA256",
+      "value": "5768cca698365e9dda371c1af58f8b8c84c1736c15ef326ef0b9939cfc5b0ac7",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/R2E-readable/result.json",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-117"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/79bff74c035ce0f5ac035a9cd8ff3030efef1bbc/Development/Review/Persistent_MySQL_R1_20261215/R2E-readable/SHA256SUMS.txt",
+      "date": "2026-12-17"
+    },
+    "CJ_MYSQL_R2D_COMBINED_FIXTURE": {
+      "type": "SCRIPT_SHA256",
+      "value": "a699d1712020b8603947e06102b4ca830e4331307e2f367fb001ef84cc71f299",
+      "object": "First combined fixture (AF_UNIX EPERM)",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-116"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7800375409",
+      "date": "2026-12-17"
+    },
+    "CJ_MYSQL_R2D_DISPATCH_FIXTURE": {
+      "type": "SCRIPT_SHA256",
+      "value": "ebf177c561c96e5983394301e8b405b5864b3d54e36da4bc99d04e188052e982",
+      "object": "dispatch_only.py",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-116"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7800375409",
+      "date": "2026-12-17"
+    },
+    "CJ_MYSQL_R2D_DISPATCH_STDOUT": {
+      "type": "REPORT_SHA256",
+      "value": "0b465da1e8567eb49267a85669b1de226432493a9daf21d45808d4b08e0a83ca",
+      "object": "13 synthetic interceptions stdout",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-116"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7800375409",
+      "date": "2026-12-17"
+    },
+    "CJ_MYSQL_R2D_RUNNER_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "d8c779954a9feea69a7aff49c938312fff4b1359",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Reported historical reference only. No runtime pin, approval, independent binary rehash or execution authority.",
+      "source_refs": [
+        {
+          "path": "docs/LESSONS_LEARNED.md",
+          "section": "CJ-LL-116"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7800375409",
+      "date": "2026-12-17",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/R2D-readable/CJ_Persistent_MySQL_Create_R2D.py"
     }
   },
   "network_baseline": {
@@ -13761,6 +14121,12 @@
       "version": "2.27",
       "change": "CJ-LL-015 R2C preflight HOLD. 11 historical references and two observed unapproved bridge IDs. Cached and later live identities differ. Preserve all 926 earlier records and network_baseline. No exception adopted.",
       "prior_registry_blob": "ae108e79a5919113369e2a1cd83d71bfdcc2142b"
+    },
+    {
+      "date": "2026-12-17",
+      "version": "2.28",
+      "change": "PR125 documentation and R2D/R2E historical evidence only. 24 added references. Preserve initial scan provenance, prior records, network baseline and execution HOLD. Reconciled against aa50ba7696cd2beeb3834ef0bcf9955e2d7cc466.",
+      "prior_registry_blob": "4b9236229344c9172848660233111dc9c8035a98"
     }
   ],
   "diagnostic_image_inventory": {
