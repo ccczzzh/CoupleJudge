@@ -51,3 +51,19 @@
 - [ ] **运行后独立证据审核（尚无结果）**：只评估已批准的实测范围；若失败或结果未知，保留证据并停止，不重跑、不放开 R2E，也不推进 G02–G05。
 
 本轮仅提交本文件作为候选审核记录；不合并 `main`，不更新运行基线、不触发 Actions、不操作 Docker / WSL / 数据库、不执行发布。
+
+## 同晚补充：不用等运行门禁的工作已完成
+
+**新增通过（开发方离线，候选字节不变）。** 用同一 SHA‑256 的公开版候选补查 8 个边界：引擎不活跃、目标路径不同和 socket 节点变化均在拨号前拒绝（3/3）；对端 PID 不符、UID 不符、连接期间代际失效均拒绝并关连接（3/3）；通过连接的实际返回 PID/UID/GID 被记录、注入丢回执后只发生一次模拟发送调用；模拟时钟覆盖完整 5 秒安静窗口并能识别窗口内活动（后两项各 1）。8/8，本轮无新增失败；这是替身/模拟测试，不是实际系统激活、Docker/网络报文或独立增量审核。它不改变 01 和 02 的审批状态。
+
+**可独立完成的复用预检（只读，不把下列步骤标为验收通过）：**
+
+| 对应步骤 | 已对账可复用成果 | 真正缺口 / 停在哪里 |
+|---|---|---|
+| 06–08 · G02 | [PR #105 账户关闭候选](https://github.com/ccczzzh/CoupleJudge/blob/09e8f494d2357e4eda679a99a4b1f2e5114d14b9/backend/app/services/g02_account_closure_candidate.py)已有近期身份复验、事务及结果回执；[现有迁移入口](https://github.com/ccczzzh/CoupleJudge/blob/09e8f494d2357e4eda679a99a4b1f2e5114d14b9/backend/migrations/env.py)继续复用。 | 现行入口绑定的环境与 R2E 目标不一致，不能靠换连接串套用；缺目标及实际授权，不生成新迁移、不碰数据库。 |
+| 09 · P0‑18 | [PR #94 固定 Linux 测试](https://github.com/ccczzzh/CoupleJudge/blob/9c352c865d5eef19e5cb978d57e4609956bb2b89/Development/Review/B53_F06_Linux/test_linux_boundary.py)已有重复消费、并发预留、身份和清理失败的隔离测试。 | 缺独立真实角色/受保护授权存储及原生运行证据。不同于 P0‑26，仍有自己的审批与写入者限制，不重跑隔离用例或抢占写入。 |
+| 12、14–15 · P0‑24/28 | [现有保留矩阵](https://github.com/ccczzzh/CoupleJudge/blob/9c352c865d5eef19e5cb978d57e4609956bb2b89/docs/security-privacy/CJ_P0_28_Retention_Matrix_Draft.md)已有共享/本人记录分类和缺口表。[反馈测试](https://github.com/ccczzzh/CoupleJudge/blob/9c352c865d5eef19e5cb978d57e4609956bb2b89/backend/tests/test_step13_outcome_reviews.py)与[修订测试](https://github.com/ccczzzh/CoupleJudge/blob/9c352c865d5eef19e5cb978d57e4609956bb2b89/backend/tests/test_step14_revisions.py)已有本人评分隔离、归档及版本链、旧版本/重复提交拒绝。 | 可复用定位和断言；归档不是删除。共同记录例外、期限、备份恢复规则仍须明确。未把草案当政策，不启动删除、不实测恢复。 |
+
+**其余未执行项的复核结果。** 10–11 的重绑和真实弱网仍缺精确运行基线/授权；13 及 16–20 仍需上游契约、验收或发布证据。没有找到一个既不依赖这些门禁、又已有授权且确实需要重新开发的 P0；已完成的历史工作不再重做。此补充只写同一审核文件，不改 TODO、源码、用例或公开空仓。
+
+**Owner 可分项给决定：**（A）复审通过后是否批准发布脱敏合成候选；（B）是否确认具体独立审阅人及保护规则，只做受控启用准备；（C）是否审核 P0‑28 草案里的共享记录例外、期限与恢复原则（审核不是实施授权）。托管单次实际运行需在 A/B 及精确运行门禁验证后另批；G02/MySQL、删除和上线不得提前授权为“已通过”。
