@@ -1,0 +1,416 @@
+# REVIEW ONLY: inert outside .github/workflows. Do not activate or dispatch without separate approval.
+# P0-26 / G02: isolated Docker transport evidence only; not R2E runtime acceptance.
+name: P0-26 hosted Linux transport acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_commit:
+        description: Exact independently reviewed execution commit SHA
+        required: true
+        type: string
+      confirm_one_run_no_overage:
+        description: Owner authorizes exactly one isolated run within included minutes
+        required: true
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: couplejudge-p026-hosted-linux-transport
+  cancel-in-progress: false
+jobs:
+  isolated-transport:
+    if: >-
+      github.repository == 'ccczzzh/CoupleJudge' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.actor == 'ccczzzh' && github.triggering_actor == 'ccczzzh' &&
+      github.run_attempt == 1 && github.sha == inputs.reviewed_commit &&
+      inputs.confirm_one_run_no_overage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify transport in a disposable runner with synthetic resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted && "${RUNNER_OS:-}" == Linux ]]
+          [[ "${GITHUB_ACTIONS:-}" == true && "${GITHUB_RUN_ATTEMPT:-}" == 1 ]]
+          [[ "${GITHUB_EVENT_NAME:-}" == workflow_dispatch && "${GITHUB_REPOSITORY:-}" == ccczzzh/CoupleJudge ]]
+          [[ "${GITHUB_ACTOR:-}" == ccczzzh && "${GITHUB_TRIGGERING_ACTOR:-}" == ccczzzh ]]
+          . /etc/os-release
+          [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]]
+          sudo -n /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin CJ_P026_HOSTED_ONCE=1 /usr/bin/python3 -I -B - <<'CJ_P026_PY'
+          import http.client
+          import io
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import select
+          import shutil
+          import socket
+          import stat
+          import struct
+          import subprocess
+          import tarfile
+          import tempfile
+          import time
+          
+          API = "/v1.44"
+          MARK = b"CJ_P026_EXEC\n"
+          HELPER = r'''
+          #include <unistd.h>
+          int main(int argc, char **argv) {
+              if (argc == 2) return write(1, "CJ_P026_EXEC\n", 13) == 13 ? 0 : 1;
+              for (;;) pause();
+          }
+          '''
+          
+          
+          class Hold(RuntimeError):
+              pass
+          
+          
+          class InjectedLoss(OSError):
+              pass
+          
+          
+          def need(condition, reason):
+              if not condition:
+                  raise Hold(reason)
+          
+          
+          def bounded_until(get, seconds=12):
+              end = time.monotonic() + seconds
+              while time.monotonic() < end:
+                  found = get()
+                  if found:
+                      return found
+                  time.sleep(0.1)
+              raise Hold("deadline expired")
+          
+          
+          def proc_start(pid):
+              return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[19]
+          
+          
+          def daemon_pids():
+              found = []
+              for path in Path("/proc").glob("[0-9]*/comm"):
+                  try:
+                      if path.read_text().strip() == "dockerd":
+                          found.append(int(path.parent.name))
+                  except FileNotFoundError:
+                      pass
+              return found
+          
+          
+          class Engine:
+              def __init__(self, directory):
+                  self.dir = directory
+                  self.dir.mkdir(mode=0o700)
+                  self.sock = self.dir / "e.sock"
+                  (self.dir / "daemon.json").write_text("{}")
+                  self.process = None
+                  self.cookies = None
+                  self.pidfd = None
+          
+              def start(self):
+                  need(not self.sock.exists() and not daemon_pids(), "daemon or endpoint already exists")
+                  with (self.dir / "daemon.log").open("xb") as log:
+                      self.process = subprocess.Popen([
+                          shutil.which("dockerd"), "--config-file", str(self.dir / "daemon.json"),
+                          "--host", f"unix://{self.sock}", "--pidfile", str(self.dir / "engine.pid"),
+                          "--data-root", str(self.dir / "data"), "--exec-root", str(self.dir / "run"),
+                          "--storage-driver", "vfs", "--bridge", "none", "--iptables=false",
+                          "--ip6tables=false", "--ip-forward=false", "--ip-masq=false",
+                          "--userland-proxy=false",
+                      ], stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+                  self.pidfd = os.pidfd_open(self.process.pid)
+                  self.start_ticks = proc_start(self.process.pid)
+                  def ready():
+                      need(self.process.poll() is None, "daemon exited during bootstrap")
+                      try:
+                          st = self.sock.lstat()
+                      except FileNotFoundError:
+                          return False
+                      need(stat.S_ISSOCK(st.st_mode) and st.st_uid == 0, "untrusted socket node")
+                      self.cookies = st.st_dev, st.st_ino
+                      try:
+                          with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as probe:
+                              probe.settimeout(1)
+                              probe.connect(str(self.sock))
+                      except (FileNotFoundError, ConnectionRefusedError):
+                          return False
+                      return True
+                  bounded_until(ready, 30)
+          
+              def alive(self):
+                  if self.process is None or self.pidfd is None:
+                      return False
+                  poller = select.poll()
+                  poller.register(self.pidfd, select.POLLIN)
+                  try:
+                      return not poller.poll(0) and proc_start(self.process.pid) == self.start_ticks
+                  except FileNotFoundError:
+                      return False
+          
+              def stop(self):
+                  if self.process is not None:
+                      if self.process.poll() is None:
+                          self.process.terminate()
+                          try:
+                              self.process.wait(timeout=20)
+                          except subprocess.TimeoutExpired:
+                              self.process.kill()
+                              self.process.wait(timeout=5)
+                              raise Hold("daemon did not shut down normally")
+                  if self.pidfd is not None:
+                      os.close(self.pidfd)
+                      self.pidfd = None
+          
+          
+          class Transport:
+              def __init__(self, engine):
+                  self.engine = engine
+                  self.closed = False
+                  self.audit = []
+                  self.outcome = "NOT_SENT"
+          
+              def connect(self, target):
+                  e = self.engine
+                  need(e.alive(), "approved daemon generation is gone")
+                  need(target == e.sock, "endpoint is not the approved pathname")
+                  st = target.lstat()
+                  need(stat.S_ISSOCK(st.st_mode) and (st.st_dev, st.st_ino) == e.cookies,
+                       "socket was replaced")
+                  con = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                  try:
+                      con.settimeout(8)
+                      con.connect(str(target))
+                      pid, uid, _ = struct.unpack("3i", con.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+                      need(pid == e.process.pid and uid == 0 and e.alive(), "unapproved peer generation")
+                      return con
+                  except BaseException:
+                      con.close()
+                      raise
+          
+              def request(self, method, path, *, body=b"", expect=(200,), stream=False,
+                          inject=None, target=None, body_type="application/json"):
+                  need(not self.closed, "transport closed; no retry")
+                  need(method in {"GET", "POST", "DELETE"} and path.startswith("/") and
+                       not any(x in path for x in (" ", "\r", "\n")), "invalid fixture request")
+                  self.outcome = "NOT_SENT"
+                  try:
+                      with self.connect(self.engine.sock if target is None else target) as con:
+                          upgrade = "Connection: Upgrade\r\nUpgrade: tcp\r\n" if stream else "Connection: close\r\n"
+                          headers = (f"{method} {API}{path} HTTP/1.1\r\nHost: local\r\n"
+                                     f"{upgrade}Content-Type: {body_type}\r\nContent-Length: {len(body)}\r\n\r\n")
+                          self.outcome = "UNKNOWN_NO_RETRY"
+                          self.audit.append((method, path, self.engine.process.pid, stream))
+                          con.sendall(headers.encode("ascii") + body)
+                          if inject is not None:
+                              inject()
+                              raise InjectedLoss("response intentionally withheld from client")
+                          if stream:
+                              result = self.read_exec(con)
+                          else:
+                              response = http.client.HTTPResponse(con, method=method)
+                              with response:
+                                  response.begin()
+                                  need(response.status in expect, f"unexpected Engine API status: {response.status}")
+                                  result = response.read(2_000_001)
+                                  need(len(result) <= 2_000_000, "response too large")
+                          self.outcome = "RESPONSE_RECEIVED"
+                          return result
+                  except (Hold, OSError, http.client.HTTPException):
+                      self.closed = True
+                      raise
+          
+              @staticmethod
+              def read_exec(con):
+                  with con.makefile("rb") as data:
+                      status = data.readline(1024)
+                      need(status.startswith(b"HTTP/1.1 101 "), "exec did not upgrade on authenticated connection")
+                      for _ in range(40):
+                          line = data.readline(4096)
+                          if line == b"\r\n":
+                              break
+                          need(line.endswith(b"\r\n") and b":" in line, "invalid Exec header")
+                      else:
+                          raise Hold("too many Exec headers")
+                      frame = data.read(8)
+                      need(len(frame) == 8 and frame[:4] == b"\x01\0\0\0", "unexpected Exec frame")
+                      size = int.from_bytes(frame[4:], "big")
+                      need(size == len(MARK) and data.read(size) == MARK and data.read(1) == b"",
+                           "unexpected Exec output")
+                      return MARK
+          
+          
+          def call_json(tx, method, path, payload=None, expect=(200,), **kw):
+              raw = json.dumps(payload).encode() if payload is not None else b""
+              out = tx.request(method, path, body=raw, expect=expect, **kw)
+              return json.loads(out) if out else None
+          
+          
+          def identifier(value):
+              need(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value), "invalid resource id")
+              return value
+          
+          
+          def fixture(root):
+              src = root / "probe.c"
+              exe = root / "probe"
+              src.write_text(HELPER)
+              subprocess.run(["/usr/bin/cc", "-O2", "-static", "-o", exe, src],
+                             check=True, timeout=25, stdin=subprocess.DEVNULL)
+              out = io.BytesIO()
+              with tarfile.open(fileobj=out, mode="w") as archive:
+                  archive.add(exe, arcname="probe", recursive=False)
+              return out.getvalue()
+          
+          
+          def image(tx, tar):
+              out = tx.request("POST", "/images/create?fromSrc=-&repo=cj-p026-fixture&tag=local",
+                               body=tar, expect=(200,), body_type="application/x-tar")
+              need(out and all("error" not in json.loads(l) for l in out.splitlines()), "fixture import failed")
+              return "sha256:" + identifier(call_json(tx, "GET", "/images/cj-p026-fixture:local/json")["Id"].removeprefix("sha256:"))
+          
+          
+          def container_body(image_id, label):
+              return {"Image": image_id, "Cmd": ["/probe"], "Labels": {"cj.p026.case": label},
+                      "HostConfig": {"NetworkMode": "none", "ReadonlyRootfs": True,
+                                     "CapDrop": ["ALL"], "SecurityOpt": ["no-new-privileges"],
+                                     "Memory": 67108864, "PidsLimit": 32, "LogConfig": {"Type": "none"}}}
+          
+          
+          def check_no_wake(a):
+              need(not daemon_pids() and not a.sock.exists(), "not a stopped-engine case")
+              with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as con:
+                  con.settimeout(2)
+                  try:
+                      con.connect(str(a.sock))
+                  except FileNotFoundError:
+                      pass
+                  else:
+                      raise Hold("never-started endpoint accepted a connection")
+              need(not daemon_pids() and not a.sock.exists(), "connection caused unexpected startup")
+              print("PASS NO_WAKE (no activation; stopped-engine connection refused)", flush=True)
+          
+          
+          def refuse(tx, method, path, target=None):
+              try:
+                  tx.request(method, path, target=target)
+              except Hold:
+                  need(tx.outcome == "NOT_SENT" and not tx.audit and tx.closed, "rejection was too late")
+              else:
+                  raise Hold("previous-generation request was not refused")
+          
+          
+          def run(root):
+              a, b = Engine(root / "a"), Engine(root / "b")
+              try:
+                  check_no_wake(a)
+                  tar = fixture(root)
+                  a.start()
+                  ta = Transport(a)
+                  need(ta.request("GET", "/version"), "daemon version response missing")
+                  ia = image(ta, tar)
+                  cid = identifier(call_json(ta, "POST", "/containers/create?name=cj-p026-positive",
+                                             container_body(ia, "positive"), (201,))["Id"])
+                  ta.request("POST", f"/containers/{cid}/start", expect=(204,))
+                  xid = identifier(call_json(ta, "POST", f"/containers/{cid}/exec",
+                                             {"AttachStdout": True, "AttachStderr": True, "Tty": False,
+                                              "Cmd": ["/probe", "exec"]}, (201,))["Id"])
+                  need(ta.request("POST", f"/exec/{xid}/start",
+                                  body=b'{"Detach":false,"Tty":false}', stream=True) == MARK, "Exec marker missing")
+                  report = call_json(ta, "GET", f"/exec/{xid}/json")
+                  need(report.get("ContainerID") == cid and report.get("Running") is False and
+                       report.get("ExitCode") == 0 and {x[2] for x in ta.audit} == {a.process.pid},
+                       "check/write/exec were not all witnessed on the expected engine")
+                  print("PASS SAME_ENGINE (separate authenticated HTTP upgrade)", flush=True)
+          
+                  lost = Transport(a)
+                  witness = Transport(a)
+                  loss_path = "/containers/create?name=cj-p026-lost"
+                  def observe_before_drop():
+                      def found():
+                          matches = [c for c in call_json(witness, "GET", "/containers/json?all=1")
+                                     if "/cj-p026-lost" in c.get("Names", [])]
+                          if not matches:
+                              return False
+                          need(len(matches) == 1 and matches[0]["Labels"]["cj.p026.case"] == "lost",
+                               "unexpected loss witness")
+                          return True
+                      bounded_until(found, 5)
+                  try:
+                      call_json(lost, "POST", loss_path, container_body(ia, "lost"), (201,),
+                                inject=observe_before_drop)
+                  except InjectedLoss:
+                      need(lost.outcome == "UNKNOWN_NO_RETRY" and lost.closed, "missing unknown-result stop")
+                  else:
+                      raise Hold("lost response unexpectedly succeeded")
+                  try:
+                      lost.request("POST", loss_path)
+                  except Hold:
+                      need(lost.audit == [("POST", loss_path, a.process.pid, False)], "mutation was resent")
+                  else:
+                      raise Hold("ambiguous request was accepted again")
+                  print("PASS NO_REPLAY (real creation, injected lost receipt, exactly one send)", flush=True)
+          
+                  stale_write, stale_exec = Transport(a), Transport(a)
+                  ta.request("POST", f"/containers/{cid}/kill", expect=(204,))
+                  a.stop()
+                  need(not daemon_pids(), "stopped daemon was not retired")
+                  with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as retired:
+                      retired.settimeout(2)
+                      try:
+                          retired.connect(str(a.sock))
+                      except (FileNotFoundError, ConnectionRefusedError):
+                          pass
+                      else:
+                          raise Hold("retired endpoint still accepts connections")
+                  time.sleep(0.5)
+                  need(not daemon_pids(), "retired endpoint triggered startup")
+                  print("PASS RETIRED_ENDPOINT_NO_WAKE", flush=True)
+                  b.start()
+                  tb = Transport(b)
+                  need(tb.request("GET", "/version"), "replacement daemon not established")
+                  refuse(stale_write, "POST", "/containers/create?name=cj-p026-stale")
+                  refuse(stale_exec, "POST", f"/exec/{xid}/start", b.sock)
+                  inventory = call_json(tb, "GET", "/containers/json?all=1")
+                  need(inventory == [], "replacement engine contains unexpected resources")
+                  print("PASS REPLACEMENT_REFUSED (zero stale sends)", flush=True)
+              finally:
+                  try:
+                      b.stop()
+                  finally:
+                      a.stop()
+          
+          
+          def main():
+              need(os.environ.get("CJ_P026_HOSTED_ONCE") == "1", "missing hosted runner guard")
+              need(os.geteuid() == 0 and os.uname().sysname == "Linux", "requires reviewed hosted Linux wrapper")
+              for tool in ("dockerd", "/usr/bin/cc", "systemctl"):
+                  need(shutil.which(tool), "required runner tool unavailable")
+              for unit in ("docker.socket", "docker.service"):
+                  subprocess.run(["systemctl", "stop", unit], check=True, timeout=15)
+                  state = subprocess.run(["systemctl", "show", "--property=ActiveState", "--value", unit],
+                                         capture_output=True, text=True, check=True, timeout=5)
+                  need(state.stdout.strip() == "inactive", "default unit still active")
+              need(not daemon_pids() and not any(
+                  line.split()[-1:] in (["/run/docker.sock"], ["/var/run/docker.sock"])
+                  for line in Path("/proc/net/unix").read_text().splitlines()
+              ), "default engine or active default socket still present")
+              with tempfile.TemporaryDirectory(prefix="cjp026-", dir="/tmp") as d:
+                  run(Path(d))
+              print("PASS_SCOPED_HOSTED_SYNTHETIC_TRANSPORT_ONLY", flush=True)
+          
+          
+          if __name__ == "__main__":
+              try:
+                  main()
+              except (Hold, OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+                  # No raw daemon logs, API payloads, credentials or paths in CI output.
+                  print("HOLD: " + (str(exc) if isinstance(exc, Hold) else type(exc).__name__), flush=True)
+                  raise SystemExit(1)
+          CJ_P026_PY
