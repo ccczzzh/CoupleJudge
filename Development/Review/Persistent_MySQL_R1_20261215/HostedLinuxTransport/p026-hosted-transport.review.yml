@@ -1,4 +1,7 @@
 # REVIEW ONLY: inert outside .github/workflows. Do not activate or dispatch without separate approval.
+# A protected environment must release one exact GitHub run ID and SHA.
+# Keep the grant environment-only. Verify protection availability and billing BEFORE dispatch.
+# The grant gates fixture execution, not creation or billing of Actions runs.
 # P0-26 / G02: isolated Docker transport evidence only; not R2E runtime acceptance.
 name: P0-26 hosted Linux transport acceptance
 on:
@@ -9,7 +12,7 @@ on:
         required: true
         type: string
       confirm_one_run_no_overage:
-        description: Owner authorizes exactly one isolated run within included minutes
+        description: Acknowledge the separately verified included-minute budget
         required: true
         type: boolean
         default: false
@@ -25,17 +28,28 @@ jobs:
       github.actor == 'ccczzzh' && github.triggering_actor == 'ccczzzh' &&
       github.run_attempt == 1 && github.sha == inputs.reviewed_commit &&
       inputs.confirm_one_run_no_overage
+    environment: p026-hosted-transport-review
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Verify transport in a disposable runner with synthetic resources
         shell: bash
+        env:
+          CJ_P026_APPROVED_RUN: ${{ secrets.CJ_P026_APPROVED_RUN }}
         run: |
           set -euo pipefail
           [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted && "${RUNNER_OS:-}" == Linux ]]
           [[ "${GITHUB_ACTIONS:-}" == true && "${GITHUB_RUN_ATTEMPT:-}" == 1 ]]
           [[ "${GITHUB_EVENT_NAME:-}" == workflow_dispatch && "${GITHUB_REPOSITORY:-}" == ccczzzh/CoupleJudge ]]
           [[ "${GITHUB_ACTOR:-}" == ccczzzh && "${GITHUB_TRIGGERING_ACTOR:-}" == ccczzzh ]]
+          # Grant format: <run_id>:<execution_sha>. It is not a dispatch input.
+          # Independent dispatch => different ID; re-run => attempt > 1.
+          [[ "${GITHUB_RUN_ID:-}" =~ ^[1-9][0-9]*$ && "${GITHUB_SHA:-}" =~ ^[0-9a-f]{40}$ ]]
+          [[ "${CJ_P026_APPROVED_RUN:-}" == "$GITHUB_RUN_ID:$GITHUB_SHA" ]] || {
+            echo 'HOLD: no environment release for this run ID and SHA'
+            exit 1
+          }
+          unset CJ_P026_APPROVED_RUN
           . /etc/os-release
           [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]]
           sudo -n /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin CJ_P026_HOSTED_ONCE=1 /usr/bin/python3 -I -B - <<'CJ_P026_PY'
@@ -56,6 +70,7 @@ jobs:
           import time
           
           API = "/v1.44"
+          QUIET_SECONDS = 5
           MARK = b"CJ_P026_EXEC\n"
           HELPER = r'''
           #include <unistd.h>
@@ -187,9 +202,14 @@ jobs:
                   try:
                       con.settimeout(8)
                       con.connect(str(target))
-                      pid, uid, _ = struct.unpack("3i", con.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
-                      need(pid == e.process.pid and uid == 0 and e.alive(), "unapproved peer generation")
-                      return con
+                      peer = struct.unpack("3i", con.getsockopt(
+                          socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i")))
+                      pid, uid, gid = peer
+                      accepted = pid == e.process.pid and uid == 0 and e.alive()
+                      print(f"PEER generation={e.dir.name} pid={pid} uid={uid} gid={gid} "
+                            f"accepted={int(accepted)}", flush=True)
+                      need(accepted, "unapproved peer generation")
+                      return con, peer
                   except BaseException:
                       con.close()
                       raise
@@ -201,12 +221,16 @@ jobs:
                        not any(x in path for x in (" ", "\r", "\n")), "invalid fixture request")
                   self.outcome = "NOT_SENT"
                   try:
-                      with self.connect(self.engine.sock if target is None else target) as con:
-                          upgrade = "Connection: Upgrade\r\nUpgrade: tcp\r\n" if stream else "Connection: close\r\n"
+                      con, peer = self.connect(self.engine.sock if target is None else target)
+                      with con:
+                          # Non-upgrade attached Exec uses the Engine API HTTP 200 stream.
                           headers = (f"{method} {API}{path} HTTP/1.1\r\nHost: local\r\n"
-                                     f"{upgrade}Content-Type: {body_type}\r\nContent-Length: {len(body)}\r\n\r\n")
+                                     f"Connection: close\r\nContent-Type: {body_type}\r\n"
+                                     f"Content-Length: {len(body)}\r\n\r\n")
                           self.outcome = "UNKNOWN_NO_RETRY"
-                          self.audit.append((method, path, self.engine.process.pid, stream))
+                          # A client-side send intent, not a wire or server trace.
+                          print(f"SEND_INTENT method={method} stream={int(stream)} peer_pid={peer[0]}", flush=True)
+                          self.audit.append((method, path, peer, stream))
                           con.sendall(headers.encode("ascii") + body)
                           if inject is not None:
                               inject()
@@ -230,14 +254,24 @@ jobs:
               def read_exec(con):
                   with con.makefile("rb") as data:
                       status = data.readline(1024)
-                      need(status.startswith(b"HTTP/1.1 101 "), "exec did not upgrade on authenticated connection")
+                      need(re.fullmatch(rb"HTTP/1\.1 200 [^\r\n]*\r\n", status),
+                           "unexpected non-upgrade Exec status")
+                      headers = {}
                       for _ in range(40):
                           line = data.readline(4096)
                           if line == b"\r\n":
                               break
                           need(line.endswith(b"\r\n") and b":" in line, "invalid Exec header")
+                          key, value = line[:-2].split(b":", 1)
+                          key = key.lower()
+                          need(key and key not in headers, "duplicate or empty Exec header")
+                          headers[key] = value.strip().lower()
                       else:
                           raise Hold("too many Exec headers")
+                      need(headers.get(b"content-type") in {
+                          b"application/vnd.docker.multiplexed-stream", b"application/vnd.docker.raw-stream"
+                      } and not ({b"transfer-encoding", b"content-length", b"upgrade"} & headers.keys()),
+                           "unexpected Exec stream framing")
                       frame = data.read(8)
                       need(len(frame) == 8 and frame[:4] == b"\x01\0\0\0", "unexpected Exec frame")
                       size = int.from_bytes(frame[4:], "big")
@@ -283,18 +317,73 @@ jobs:
                                      "Memory": 67108864, "PidsLimit": 32, "LogConfig": {"Type": "none"}}}
           
           
+          def observe_quiet(is_quiet, reason):
+              deadline = time.monotonic() + QUIET_SECONDS
+              while True:
+                  need(is_quiet(), reason)
+                  remaining = deadline - time.monotonic()
+                  if remaining <= 0:
+                      return
+                  time.sleep(min(0.1, remaining))
+          
+          
+          def systemctl(*args):
+              return subprocess.run(["systemctl", *args], capture_output=True, text=True,
+                                    check=True, timeout=8).stdout.strip()
+          
+          
+          def unit_state(unit):
+              return systemctl("show", "--property=ActiveState", "--value", unit)
+          
+          
           def check_no_wake(a):
-              need(not daemon_pids() and not a.sock.exists(), "not a stopped-engine case")
-              with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as con:
-                  con.settimeout(2)
+              need(not daemon_pids() and not a.sock.exists(), "invalid activation precondition")
+              # A real systemd listener on A's exact private path, backed only by a marker service.
+              # Never use the runner's default Docker socket as the activation fixture.
+              prefix = a.dir.parent.name + "-activation"
+              listener, service = f"{prefix}.socket", f"{prefix}.service"
+              unit_dir = Path("/run/systemd/system")
+              marker = a.dir / "activation-marker"
+              created = []
+              try:
+                  for unit, source in (
+                      (service, "[Service]\nType=oneshot\nRemainAfterExit=yes\n"
+                                f"ExecStart=/usr/bin/touch {marker}\n"),
+                      (listener, f"[Socket]\nListenStream={a.sock}\nSocketMode=0600\n"
+                                 f"RemoveOnStop=yes\nService={service}\n"),
+                  ):
+                      path = unit_dir / unit
+                      with path.open("x") as f:
+                          created.append(path)
+                          f.write(source)
+                  systemctl("daemon-reload")
+                  systemctl("start", listener)
+                  need(unit_state(listener) == "active" and stat.S_ISSOCK(a.sock.lstat().st_mode)
+                       and unit_state(service) == "inactive" and not marker.exists(),
+                       "activation fixture not armed")
+                  refuse(Transport(a), "GET", "/version", a.sock)
+                  observe_quiet(lambda: not marker.exists() and unit_state(service) == "inactive"
+                                and unit_state(listener) == "active" and not daemon_pids(),
+                                "production transport triggered the synthetic activation fixture")
+                  # Positive control only after the no-dial window: bypass Transport to prove
+                  # this private listener actually can activate its harmless marker service.
+                  with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as control:
+                      control.settimeout(2)
+                      control.connect(str(a.sock))
+                      bounded_until(lambda: marker.exists() and unit_state(service) == "active", 5)
+                  need(not daemon_pids(), "activation control started a Docker daemon")
+              finally:
                   try:
-                      con.connect(str(a.sock))
-                  except FileNotFoundError:
-                      pass
-                  else:
-                      raise Hold("never-started endpoint accepted a connection")
-              need(not daemon_pids() and not a.sock.exists(), "connection caused unexpected startup")
-              print("PASS NO_WAKE (no activation; stopped-engine connection refused)", flush=True)
+                      if len(created) == 2:
+                          systemctl("stop", listener, service)
+                  finally:
+                      for path in created:
+                          path.unlink()
+                      if created:
+                          systemctl("daemon-reload")
+              need(not a.sock.exists(), "activation socket was not removed")
+              print(f"PASS ACTIVATION_FIXTURE_NO_DIAL window_s={QUIET_SECONDS} positive_control=marker_only",
+                    flush=True)
           
           
           def refuse(tx, method, path, target=None):
@@ -325,9 +414,10 @@ jobs:
                                   body=b'{"Detach":false,"Tty":false}', stream=True) == MARK, "Exec marker missing")
                   report = call_json(ta, "GET", f"/exec/{xid}/json")
                   need(report.get("ContainerID") == cid and report.get("Running") is False and
-                       report.get("ExitCode") == 0 and {x[2] for x in ta.audit} == {a.process.pid},
+                       report.get("ExitCode") == 0 and {x[2][0] for x in ta.audit} == {a.process.pid}
+                       and sum(x[3] for x in ta.audit) == 1,
                        "check/write/exec were not all witnessed on the expected engine")
-                  print("PASS SAME_ENGINE (separate authenticated HTTP upgrade)", flush=True)
+                  print("PASS SAME_ENGINE (independent peer-checked HTTP 200 Exec stream)", flush=True)
           
                   lost = Transport(a)
                   witness = Transport(a)
@@ -352,10 +442,12 @@ jobs:
                   try:
                       lost.request("POST", loss_path)
                   except Hold:
-                      need(lost.audit == [("POST", loss_path, a.process.pid, False)], "mutation was resent")
+                      need(len(lost.audit) == 1 and lost.audit[0][:2] == ("POST", loss_path),
+                           "unexpected second client send intent")
                   else:
                       raise Hold("ambiguous request was accepted again")
-                  print("PASS NO_REPLAY (real creation, injected lost receipt, exactly one send)", flush=True)
+                  print("PASS INJECTED_LOST_RECEIPT_NO_REPLAY (one client send intent, one visible resource; "
+                        "not a network fault or server request count)", flush=True)
           
                   stale_write, stale_exec = Transport(a), Transport(a)
                   ta.request("POST", f"/containers/{cid}/kill", expect=(204,))
@@ -369,8 +461,7 @@ jobs:
                           pass
                       else:
                           raise Hold("retired endpoint still accepts connections")
-                  time.sleep(0.5)
-                  need(not daemon_pids(), "retired endpoint triggered startup")
+                  observe_quiet(lambda: not daemon_pids(), "retired endpoint triggered startup")
                   print("PASS RETIRED_ENDPOINT_NO_WAKE", flush=True)
                   b.start()
                   tb = Transport(b)
@@ -379,7 +470,8 @@ jobs:
                   refuse(stale_exec, "POST", f"/exec/{xid}/start", b.sock)
                   inventory = call_json(tb, "GET", "/containers/json?all=1")
                   need(inventory == [], "replacement engine contains unexpected resources")
-                  print("PASS REPLACEMENT_REFUSED (zero stale sends)", flush=True)
+                  print("PASS DISTINCT_SOCKET_GENERATION_REFUSED (A retired, B has a different private socket; "
+                        "no stale client send intent; not same-path takeover)", flush=True)
               finally:
                   try:
                       b.stop()
@@ -403,7 +495,7 @@ jobs:
               ), "default engine or active default socket still present")
               with tempfile.TemporaryDirectory(prefix="cjp026-", dir="/tmp") as d:
                   run(Path(d))
-              print("PASS_SCOPED_HOSTED_SYNTHETIC_TRANSPORT_ONLY", flush=True)
+              print("PASS_SCOPED_HOSTED_SYNTHETIC_TRANSPORT_ONLY (not R2E release)", flush=True)
           
           
           if __name__ == "__main__":
