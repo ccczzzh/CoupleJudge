@@ -5,7 +5,8 @@
 ## 1. 当前预测
 
 - 初始估算日期：2026-12-13（Europe/London）。
-- 最近核对：2026-12-16，依据 main `1dcc7ec5ffce212ecf8c76a7b78def65addc493f` 和 [R2C 失败与只读调查](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781)。已定位空闲缓存与唤醒时序，创建前阻塞仍在，尚无量化工时变化。
+- 最近核对：2026-12-18，依据 [PR127 合并基线](https://github.com/ccczzzh/CoupleJudge/commit/3513f80604077e8c03134c22b292a1ecadf31ed3) 和[主 TODO](TODOLIST.md) 的 G02 兼容性评估。迁移入口与内部网络目标存在冲突，现有追加路径情景继续保留。
+- 历史核对：2026-12-16，依据 main `1dcc7ec5ffce212ecf8c76a7b78def65addc493f` 和 [R2C 失败与只读调查](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781)。已定位空闲缓存与唤醒时序，创建前阻塞仍在，尚无量化工时变化。
 - 历史核对：2026-12-14；依据固定 main `32146f7db268c17ae3eae092d06f589a5bb813b0`、[主 TODO](TODOLIST.md)、[最新条件输入](https://github.com/ccczzzh/CoupleJudge/pull/114#issuecomment-7712407286)、[G02 源码限定独立审核](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916) 及 [PR120 历史证据对账审核](https://github.com/ccczzzh/CoupleJudge/pull/120#issuecomment-7715514003)。后两项仅为固定候选审核，未进入 Main。
 - 初始剩余工时：**65–110 小时**；初始计划预算 **85 小时**。
 - 当前条件性剩余工时：**64–109 小时（现有资源及等效证据获接受）**，或 **70–121 小时（需额外路径工作且可行）**。两者均为暂定有效工时预测，不是已批准的排期。当前单点计划预算 **TBD / 待条件确定及 Owner 核对**；原 84 小时仅保留为历史规划值，不再作为当前预算。
@@ -50,6 +51,7 @@
 | 2026-12-14 | [G02 条件输入](https://github.com/ccczzzh/CoupleJudge/pull/114#issuecomment-7712407286)；[d56 源码审核](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916)；[历史对账审核](https://github.com/ccczzzh/CoupleJudge/pull/120#issuecomment-7715514003) | UNKNOWN | 64–109 / 70–121 | TBD | 仅替换两个 G02 当前行，保留额外路径情景、原始预测及其他九行；无新的实测耗时或父 P0 关闭，84 h 仅历史预算。 |
 | 2026-12-16 | [R2B HOLD](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780375354) 与 [限定参考](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7780963235) | UNKNOWN | 64–109 / 70–121 | TBD | 沿用 G02 工作包，未完成数据库验收，不重复计时。 |
 | 2026-12-16 | [R2C HOLD 及 CJ-LL-015 调查](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781) | UNKNOWN | 64–109 / 70–121 | TBD | 根因证据未消除实际阻塞，G02 内保留原预测，不重复计费。 |
+| 2026-12-18 | [G02 只读评估](TODOLIST.md) · 人工启动、目标身份、迁移入口与独立恢复 | UNKNOWN | 64–109 / 70–121 | TBD | 未取得新的现场验收证据。适配范围待定，暂无可量化增减，沿用 G02 两种情景。 |
 
 ## 5. 导航
 

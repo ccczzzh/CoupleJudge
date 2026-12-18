@@ -5,6 +5,16 @@
 > **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
 
 
+## 2026-12-18 — P0-26 / G02 测试环境兼容性评估与交接
+
+**P0-26 OPEN · G02 BLOCKED · FIFO NOT_RELEASED · V1 NO-GO。** [PR127](https://github.com/ccczzzh/CoupleJudge/pull/127) 已经 Owner 限定批准并[合并](https://github.com/ccczzzh/CoupleJudge/commit/3513f80604077e8c03134c22b292a1ecadf31ed3)，主 TODO 与审核候选一致。本轮完成只读源码比对和方案评估。以下方案待审，尚无实施、现场运行或合并授权。
+
+- **启动与传输。** 人工启动只控制首次启动时机。历史 20 个容器的重启策略记录不能证明当前资源状态。R2E 先检查、后经单独的 Windows CLI 请求写入，期间若引擎重启或代理切换，仍缺同一实例绑定证明。保留 CJ-LL-116 的 HOLD 及 CJ-LL-117 的结果不明即停止规则。[历史清单](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7717016556) · [R2E 源码](https://github.com/ccczzzh/CoupleJudge/blob/79bff74c035ce0f5ac035a9cd8ff3030efef1bbc/Development/Review/Persistent_MySQL_R1_20261215/R2E-readable/CJ_Persistent_MySQL_Create_R2E.py) · [离线审核](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7804870421)
+- **环境冲突。** R2E 使用内部网络、无发布端口、按运行批次命名的库和标签。PR105 的 Alembic 入口要求 B4 所有权证明、指定标签和本机回环端口映射。建到 0009 时，迁移实现还会独立核对回环地址、固定库名、账号和合成标志。单改连接串无法衔接。B6.3 的临时辅助容器可供设计参考，其直接调用升级函数的历史结果不足以证明当前目标已登记 0009。[入口](https://github.com/ccczzzh/CoupleJudge/blob/09e8f494d2357e4eda679a99a4b1f2e5114d14b9/backend/migrations/env.py) · [0009 校验](https://github.com/ccczzzh/CoupleJudge/blob/09e8f494d2357e4eda679a99a4b1f2e5114d14b9/backend/migrations/g01_mysql_implementation.py) · [B6.3 记录](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/categories/database/candidate/CoupleJudge/B4_9B6D_INTERNAL_MYSQL/VALIDATION_B6_3.md)
+- **复用范围。** 沿用 PR105 的注销服务、事务锁、0010 迁移及原范围内的合成证据。数据库会话可用于业务测试。既有 UUID 校验仅辅助识别数据库，不能绑定 Docker 引擎。B4 脚本在同一受控容器导出和恢复，仅复用哈希、元数据及行比对方法。[注销服务](https://github.com/ccczzzh/CoupleJudge/blob/09e8f494d2357e4eda679a99a4b1f2e5114d14b9/backend/app/services/g02_account_closure_candidate.py) · [会话](https://github.com/ccczzzh/CoupleJudge/blob/09e8f494d2357e4eda679a99a4b1f2e5114d14b9/backend/app/database.py) · [UUID 校验](https://github.com/ccczzzh/CoupleJudge/blob/09e8f494d2357e4eda679a99a4b1f2e5114d14b9/backend/tests/test_mysql_constraints_integration.py) · [恢复脚本](https://github.com/ccczzzh/CoupleJudge/blob/09e8f494d2357e4eda679a99a4b1f2e5114d14b9/Testing/Scripts/b4_3c2a_backup_restore_r3.py)
+- **恢复点。** 先判定受支持传输能否避免意外唤醒，并在实例切换时于写入或 Exec 执行前拒绝请求。缺少新证据时维持 HOLD，交由 Owner 决定技术路线。候选设计沿用内部隔离网络及临时辅助容器，使用独立服务器身份和存储的合成测试库与恢复库，保留历史 R1 卷及旧失败证据。须先解决上述入口冲突并满足 H3、FIFO、独立审核、目标基线及单独运行授权，才能核实真实 0009、验证一致备份与独立恢复、执行 0010，再验收并发回滚和双账号双设备场景。[验收交接](https://github.com/ccczzzh/CoupleJudge/pull/105#issuecomment-7710016772)
+- 本次无源码变更、现场测试、Docker、WSL 或数据库操作。未建立新运行基线。工时见[发行估算](RELEASE_EFFORT_ESTIMATE.md)。[PR115](https://github.com/ccczzzh/CoupleJudge/pull/115) 涉及经验台账，CJ-LL-116 的补充交由现有写入者协调。
+
 ## 2026-12-17 — PR125 合并回读及 P0-26 离线审核交接
 
 - **[PR126](https://github.com/ccczzzh/CoupleJudge/pull/126) 文档已合并。** [两行索引复核](https://github.com/ccczzzh/CoupleJudge/pull/126#issuecomment-7822336706) 的 PASS_SCOPED 仅覆盖 CJ-LL-116/117 索引。Owner 限定批准候选 `478a13b0a4e4cfd828b12e1a788a09429fcb3b88`。[合并提交](https://github.com/ccczzzh/CoupleJudge/commit/4dc0731ec6fb5878c769c1cadb97cfa340029837) 已回读，TODO、LL 4.35、Registry 2.28（963 条）与候选一致。执行门禁未变。
