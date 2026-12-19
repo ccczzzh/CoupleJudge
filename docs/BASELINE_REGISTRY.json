@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.28",
-  "updated": "2026-12-17",
+  "version": "2.29",
+  "updated": "2026-12-19",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -32,9 +32,9 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 185,
+      "FILE_SHA256": 186,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 209,
+      "REPORT_SHA256": 210,
       "SCRIPT_SHA256": 226,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
@@ -42,17 +42,17 @@
       "CONTAINER_ID": 6,
       "NETWORK_ID": 26,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 71,
+      "GIT_COMMIT": 74,
       "GIT_TREE": 8,
-      "GIT_BLOB": 37,
+      "GIT_BLOB": 38,
       "VOLUME_NAME": 1,
       "DATABASE_NAME": 1,
       "CONTAINER_PATH": 1,
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 775,
-    "total_records": 963,
+    "file_sha256_count": 777,
+    "total_records": 969,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -122,9 +122,10 @@
       "2026-12-13 R4 actual creation/stop and R5 candidate: 11 new observation/evidence references, 800 original records unchanged; no operational pin promotion, no Windows correction/runtime acceptance.",
       "2026-12-13 R5 actual start/stop and partial read-only diagnosis, R6 candidate: 14 new observation/evidence references, all 811 prior records unchanged; no operational pin promotion, no Windows R6 runtime acceptance.",
       "2026-12-13 H3 observed synchronization: 7 new references; 7 remote LF report hashes differ from Windows pins, all match on explicit CRLF projection; 40 associated hashes match patch reconstruction. All original 872 records and prior 884 candidate objects preserved. Archive and ELF byte checks not approval of unreviewed run-tree inclusion; operational baseline unchanged.",
-      "2026-12-13 PR115 reconciliation: retain all 891 G02 candidate records, add two historical tracking R1 references with LL section CJ-LL-106. Delivered-source static review PASS_SCOPED; raw transcript provenance and Owner-executed copy not independently verified. Windows retest pending. No operational pin or storage approval."
+      "2026-12-13 PR115 reconciliation: retain all 891 G02 candidate records, add two historical tracking R1 references with LL section CJ-LL-106. Delivered-source static review PASS_SCOPED; raw transcript provenance and Owner-executed copy not independently verified. Windows retest pending. No operational pin or storage approval.",
+      "2026-12-19: six historical Hosted Synthetic Transport identity/log references only; independent fixed identity and runtime review reused for one Run; scan provenance and network_baseline preserved. Owner UI/pending and billing limits remain. No runtime pins, Windows, MySQL, R2E, G02 or V1 acceptance."
     ],
-    "distinct_64_hex_values_records_only": 770
+    "distinct_64_hex_values_records_only": 772
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -13041,6 +13042,96 @@
       "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7800375409",
       "date": "2026-12-17",
       "object": "Development/Review/Persistent_MySQL_R1_20261215/R2D-readable/CJ_Persistent_MySQL_Create_R2D.py"
+    },
+    "CJ_P026_HOSTED_PR130_MERGE": {
+      "type": "GIT_COMMIT",
+      "value": "7c9cdb69aac61564fdacf522f5c936747676754f",
+      "object": "PR130 inert candidate merge",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Prior independent scoped fixed identity/runtime evidence reused; not current pin or execution authorization, no R2E/G02 acceptance.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-19 — P0-26 / G02 Hosted Synthetic Transport 限定验收及恢复点"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7870677269",
+      "date": "2026-12-19"
+    },
+    "CJ_P026_HOSTED_PR136_MERGE": {
+      "type": "GIT_COMMIT",
+      "value": "c22168806a2e02ac3ab1a0c58a5d540db4644dbc",
+      "object": "PR136 authorization contract merge",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Prior independent scoped fixed identity/runtime evidence reused; not current pin or execution authorization, no R2E/G02 acceptance.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-19 — P0-26 / G02 Hosted Synthetic Transport 限定验收及恢复点"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7870677269",
+      "date": "2026-12-19"
+    },
+    "CJ_P026_HOSTED_PR137_EXECUTION": {
+      "type": "GIT_COMMIT",
+      "value": "5e823285b2fff42b82d7f08e13d2ff1080f34ca2",
+      "object": "PR137 activation; historical workflow_sha and execution_sha separately bound",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Prior independent scoped fixed identity/runtime evidence reused; not current pin or execution authorization, no R2E/G02 acceptance.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-19 — P0-26 / G02 Hosted Synthetic Transport 限定验收及恢复点"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7870677269",
+      "date": "2026-12-19"
+    },
+    "CJ_P026_HOSTED_WORKFLOW_BLOB": {
+      "type": "GIT_BLOB",
+      "value": "f736148c820f0e1a5af4fd5a5cc3020f7dbb9195",
+      "object": "Fixed workflow Git blob (48733 bytes)",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Prior independent scoped fixed identity/runtime evidence reused; not current pin or execution authorization, no R2E/G02 acceptance.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-19 — P0-26 / G02 Hosted Synthetic Transport 限定验收及恢复点"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7870677269",
+      "date": "2026-12-19"
+    },
+    "CJ_P026_HOSTED_WORKFLOW_FILE": {
+      "type": "FILE_SHA256",
+      "value": "9ca02ce34d06ba1335be208c615b604b81c6ccd81dc20627e0ed21cf81538d3e",
+      "object": "Fixed workflow file SHA256 (48733 bytes)",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Prior independent scoped fixed identity/runtime evidence reused; not current pin or execution authorization, no R2E/G02 acceptance.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-19 — P0-26 / G02 Hosted Synthetic Transport 限定验收及恢复点"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7870677269",
+      "date": "2026-12-19"
+    },
+    "CJ_P026_HOSTED_JOB_LOG": {
+      "type": "REPORT_SHA256",
+      "value": "ae183fb3e2973df21e90816274a936330c9e9ad05623ad83345b459009262ce4",
+      "object": "Run 50512367362 attempt 1 Job 155859284894 decoded UTF-8 log (75778 bytes / 873 LF split items; not ZIP hash)",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Prior independent scoped fixed identity/runtime evidence reused; not current pin or execution authorization, no R2E/G02 acceptance.",
+      "source_refs": [
+        {
+          "path": "TODOLIST.md",
+          "section": "2026-12-19 — P0-26 / G02 Hosted Synthetic Transport 限定验收及恢复点"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7871024375",
+      "date": "2026-12-19"
     }
   },
   "network_baseline": {
@@ -14127,6 +14218,12 @@
       "version": "2.28",
       "change": "PR125 documentation and R2D/R2E historical evidence only. 24 added references. Preserve initial scan provenance, prior records, network baseline and execution HOLD. Reconciled against aa50ba7696cd2beeb3834ef0bcf9955e2d7cc466.",
       "prior_registry_blob": "4b9236229344c9172848660233111dc9c8035a98"
+    },
+    {
+      "date": "2026-12-19",
+      "version": "2.29",
+      "change": "Six historical Hosted Synthetic Transport references; 963 prior records retained unchanged, no runtime pin promotion. Run 50512367362, Job 155859284894, review #7871024375. Reconciled against 5e823285b2fff42b82d7f08e13d2ff1080f34ca2.",
+      "prior_registry_blob": "216c269a57ff188e5d2bff1465e5fc12064f6316"
     }
   ],
   "diagnostic_image_inventory": {
