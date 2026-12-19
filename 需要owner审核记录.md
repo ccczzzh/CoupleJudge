@@ -100,3 +100,11 @@ Owner 转交独立只读复审报告。仅针对聊天附件 `linux-transport-fi
 ## 2026-12-19：Owner 批准仅公开上传，已完成远端回读
 
 按 Owner 的「批准仅公开上传」，在独立公开仓库仅提交 [固定合成候选](https://github.com/ccczzzh/linux-transport-fixture/blob/ecf9b83d21957438eb3b58aa4c335d675d3595bf/review/linux-transport-fixture.review.yml)：提交 `ecf9b83d21957438eb3b58aa4c335d675d3595bf`，路径 `review/linux-transport-fixture.review.yml`，SHA‑256 `5725bdb6b30ba3aee25c006242e1ece43c15b55927400799af77f15466a6102e`。上传前核对 509 行、26,530 字节，远端回读逐字节一致。候选位于非 Workflow 路径，该提交的 Actions 运行记录为 0。未配置 Environment 或 Secret，未启用、未派发任何 Workflow；PR #130 保留草稿、不合并，CoupleJudge 主线不变。P0‑26 实机 NOT EXECUTED，R2E HOLD、G02 BLOCKED。下一步若继续，需另行批准审批环境和 Workflow 启用准备；一次实际运行继续单独审批。
+
+## 2026-12-19：不建 Ubuntu 虚拟机；Linux 实测证据范围对照
+
+Owner 明确不走单独 Ubuntu 虚拟机路线。不建机器、不花费、不启用 Workflow、不运行。复用 [已审核固定候选](https://github.com/ccczzzh/linux-transport-fixture/blob/ecf9b83d21957438eb3b58aa4c335d675d3595bf/review/linux-transport-fixture.review.yml)，不重写。候选当前仍在非 Workflow 路径，远端该提交 Actions 运行数为 0。
+
+- **如果未来有经授权的 Linux 实测且通过**，只可补 P0‑26 第 03–04 步的 Linux 合成传输证据：私有 socket/marker 的不唤醒窗口；检查、写入和独立 Exec 的同 daemon 核验；A 退役、B 使用不同私有 socket 后拒绝旧请求；注入式丢回执后该客户端不重发。
+- **不能覆盖**同路径接管、真实断网或服务端请求计数、Windows Docker Desktop / R2E 目标路径、H3 实际网络边界、MySQL 0009/备份/恢复/0010、G02 注销业务、F06 原生运行或发行签核。其他平台上的 Linux 实测也不能冒充 GitHub Hosted Runner 实测。
+- **目前实际完成**仅源码 PASS_SCOPED、离线检查及公开文件回读，没有新的实机 P0 缺口被关闭。不改项目 TODO、运行基线或门禁。P0‑26 OPEN、R2E HOLD、G02 BLOCKED。
