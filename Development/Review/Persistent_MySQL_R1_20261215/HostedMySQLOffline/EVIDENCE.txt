@@ -1,0 +1,47 @@
+P0-26/G02 Hosted MySQL OFFLINE CANDIDATE — local synthetic-only evidence
+Source base: 93729004af75421fa84c9fcada77d15da619044e
+Python 3.12.16 (local Linux)
+Command: python -I -B -c 'import sys,unittest;sys.path.insert(0,".");s=unittest.defaultTestLoader.discover(".",pattern="test_offline.py");r=unittest.TextTestRunner(verbosity=2).run(s);raise SystemExit(not r.wasSuccessful())'
+Exit: 0; 26 unittest methods; subtests included, not separately counted.
+Fake GitHub API, fake socket, fake SQL/context, fabricated inspect/restore witnesses, private temporary directory for synthetic consumption; no Docker, DB, migration, Actions, real Grant/Secret or network test.
+Earlier iterations were during candidate development; no existing historical acceptance rerun.
+Source SHA256:
+dfd31bb51cc161b047b8672c869508f61cd9e01191f17ca453e31dcdc40085da  authorization.py
+3ad5af67e66f09d6b584891caf2e8073980e549408c0dda63bb370280e68ee5c  transport.py
+acbad59d01b287e3beccbbaeed53c8a61d9a89f765d7ff094bebc8cebcec57fd  targets.py
+4fbd379e20ce3b45f91a7472613ec2baf7321cf317a832aecbd5b81b0d2f98a5  migration_branch.py
+f51837a484a8b294344a4bfea7daba2f15ca176a54e4734b7e1ca611bcc0d8c0  test_offline.py
+Original final unittest output SHA256:
+8a25468a5a74a08b1cc82ececd16e499ffc15f8b7ad84448083250b40b53e07d  OFFLINE_RESULTS.txt
+--- final stdout/stderr (combined) ---
+test_attempt_actor_and_workflow_pin (test_offline.AuthorizationTests.test_attempt_actor_and_workflow_pin) ... ok
+test_consumption_exclusive_temp_only (test_offline.AuthorizationTests.test_consumption_exclusive_temp_only) ... ok
+test_distinct_sha_and_exact_valid_receipt (test_offline.AuthorizationTests.test_distinct_sha_and_exact_valid_receipt) ... ok
+test_duplicate_json (test_offline.AuthorizationTests.test_duplicate_json) ... ok
+test_pin_drift (test_offline.AuthorizationTests.test_pin_drift) ... ok
+test_wrong_approval_and_time (test_offline.AuthorizationTests.test_wrong_approval_and_time) ... ok
+test_fake_context_failure_clears_marker (test_offline.MigrationBranchTests.test_fake_context_failure_clears_marker) ... ok
+test_fake_context_only_after_proof_and_revision (test_offline.MigrationBranchTests.test_fake_context_only_after_proof_and_revision) ... ok
+test_0010_requires_independent_restore_and_single_issue (test_offline.PhaseFenceTests.test_0010_requires_independent_restore_and_single_issue) ... ok
+test_inspect_projection_and_pair (test_offline.TargetTests.test_inspect_projection_and_pair) ... ok
+test_inspect_projection_rejects_real_shape_drift (test_offline.TargetTests.test_inspect_projection_rejects_real_shape_drift) ... ok
+test_pair_and_proof_positive (test_offline.TargetTests.test_pair_and_proof_positive) ... ok
+test_proof_tamper_wrong_target_phase_namespace_expiry (test_offline.TargetTests.test_proof_tamper_wrong_target_phase_namespace_expiry) ... ok
+test_same_resource_refused (test_offline.TargetTests.test_same_resource_refused) ... ok
+test_scope_and_isolation_negative (test_offline.TargetTests.test_scope_and_isolation_negative) ... ok
+test_bounded_chunked (test_offline.TransportTests.test_bounded_chunked) ... ok
+test_exact_request_and_response (test_offline.TransportTests.test_exact_request_and_response) ... ok
+test_exec_two_streams_and_exit_bound (test_offline.TransportTests.test_exec_two_streams_and_exit_bound) ... ok
+test_exec_wrong_id_or_bad_frame (test_offline.TransportTests.test_exec_wrong_id_or_bad_frame) ... ok
+test_framing_failure_is_terminal (test_offline.TransportTests.test_framing_failure_is_terminal) ... ok
+test_grant_bound_template_and_write_once_slot (test_offline.TransportTests.test_grant_bound_template_and_write_once_slot) ... ok
+test_no_live_entry (test_offline.TransportTests.test_no_live_entry) ... ok
+test_peer_generation_rejection_before_send (test_offline.TransportTests.test_peer_generation_rejection_before_send) ... ok
+test_plan_binding_and_expiry (test_offline.TransportTests.test_plan_binding_and_expiry) ... ok
+test_plan_order_and_allowlist (test_offline.TransportTests.test_plan_order_and_allowlist) ... ok
+test_send_loss_is_terminal (test_offline.TransportTests.test_send_loss_is_terminal) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.028s
+
+OK
