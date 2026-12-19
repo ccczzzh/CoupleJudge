@@ -1,7 +1,8 @@
 # REVIEW ONLY: inert outside .github/workflows. Do not activate or dispatch without separate approval.
-# A protected environment must release one exact GitHub run ID and SHA.
-# Keep the grant environment-only. Verify protection availability and billing BEFORE dispatch.
-# The grant gates fixture execution, not creation or billing of Actions runs.
+# PR136: independent AI source review, then Owner's pending-Run-bound grant and normal Environment release.
+# REVIEW ONLY: future activation path .github/workflows/p026-hosted-transport.yml on main; not enabled here.
+# Before dispatch separately verify protection, billing, fixed source; before grant prove pending Run Workflow permalink.
+# Grant is Environment-only. Neither this wrapper nor a review proves pending evidence, protections or zero fees.
 # P0-26 / G02: isolated Docker transport evidence only; not R2E runtime acceptance.
 name: P0-26 hosted Linux transport acceptance
 on:
@@ -27,6 +28,8 @@ jobs:
       github.event_name == 'workflow_dispatch' &&
       github.actor == 'ccczzzh' && github.triggering_actor == 'ccczzzh' &&
       github.run_attempt == 1 && github.sha == inputs.reviewed_commit &&
+      github.ref == 'refs/heads/main' &&
+      github.workflow_ref == 'ccczzzh/CoupleJudge/.github/workflows/p026-hosted-transport.yml@refs/heads/main' &&
       inputs.confirm_one_run_no_overage
     environment: p026-hosted-transport-review
     runs-on: ubuntu-24.04
@@ -42,17 +45,24 @@ jobs:
           [[ "${GITHUB_ACTIONS:-}" == true && "${GITHUB_RUN_ATTEMPT:-}" == 1 ]]
           [[ "${GITHUB_EVENT_NAME:-}" == workflow_dispatch && "${GITHUB_REPOSITORY:-}" == ccczzzh/CoupleJudge ]]
           [[ "${GITHUB_ACTOR:-}" == ccczzzh && "${GITHUB_TRIGGERING_ACTOR:-}" == ccczzzh ]]
-          # Grant format: <run_id>:<execution_sha>. It is not a dispatch input.
-          # Independent dispatch => different ID; re-run => attempt > 1.
-          [[ "${GITHUB_RUN_ID:-}" =~ ^[1-9][0-9]*$ && "${GITHUB_SHA:-}" =~ ^[0-9a-f]{40}$ ]]
-          [[ "${CJ_P026_APPROVED_RUN:-}" == "$GITHUB_RUN_ID:$GITHUB_SHA" ]] || {
-            echo 'HOLD: no environment release for this run ID and SHA'
-            exit 1
-          }
+          # No secrets in command arguments, output, or the child environment. Only the stdin pipe carries the grant.
+          set +x
+          set +a
+          unset cj_grant_raw
+          cj_grant_raw=${CJ_P026_APPROVED_RUN:-}
           unset CJ_P026_APPROVED_RUN
+          [[ -n "$cj_grant_raw" && ${#cj_grant_raw} -le 16384 ]]
+          [[ "${GITHUB_RUN_ID:-}" =~ ^[1-9][0-9]*$ && "${GITHUB_SHA:-}" =~ ^[0-9a-f]{40}$ ]]
+          [[ "${GITHUB_REF:-}" == refs/heads/main ]]
+          [[ "${GITHUB_WORKFLOW_REF:-}" == ccczzzh/CoupleJudge/.github/workflows/p026-hosted-transport.yml@refs/heads/main ]]
+          [[ "${GITHUB_WORKFLOW_SHA:-}" =~ ^[0-9a-f]{40}$ ]]
           . /etc/os-release
           [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]]
-          sudo -n /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin CJ_P026_HOSTED_ONCE=1 /usr/bin/python3 -I -B - <<'CJ_P026_PY'
+          # No raw grant is passed through sudo (including its potential I/O logging).
+          cj_source="$(cat <<'CJ_P026_PY'
+          import base64
+          import datetime as dt
+          import hashlib
           import http.client
           import io
           import json
@@ -65,9 +75,11 @@ jobs:
           import stat
           import struct
           import subprocess
+          import sys
           import tarfile
           import tempfile
           import time
+          import urllib.request
           
           API = "/v1.44"
           QUIET_SECONDS = 5
@@ -92,6 +104,206 @@ jobs:
           def need(condition, reason):
               if not condition:
                   raise Hold(reason)
+          
+          
+          # Authorization delta only. The fixture has embedded synthetic source and a locally imported
+          # marker image, no business source/registry/MySQL. Generated resource IDs are checked by the
+          # existing fixture; no claim of pinned MySQL or business-target acceptance.
+          REPO = "ccczzzh/CoupleJudge"
+          WORKFLOW_PATH = ".github/workflows/p026-hosted-transport.yml"
+          REF = "refs/heads/main"
+          OWNER = "ccczzzh"
+          OWNER_ID = 28344912
+          REVIEW_PR = 130
+          ENVIRONMENT = "p026-hosted-transport-review"
+          STAGE = "HOSTED_SYNTHETIC_TRANSPORT_ONLY"
+          TARGET = "DISPOSABLE_RUNNER_PRIVATE_DAEMONS_A_B_MARKER_ONLY"
+          IMAGE_POLICY = "LOCAL_SYNTHETIC_IMPORT_ONLY_NO_REGISTRY_NO_MYSQL"
+          SCOPE = "ONE_FIXTURE_TRANSPORT_NO_DATABASE_NO_R2E_RELEASE"
+          MAX_GRANT = 16384
+          JOB_RESERVE = 300
+          
+          
+          def digest(raw):
+              return hashlib.sha256(raw).hexdigest()
+          
+          
+          def canonical(value):
+              return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True,
+                                allow_nan=False).encode("utf-8")
+          
+          
+          def unique_object(pairs):
+              obj = {}
+              for key, value in pairs:
+                  need(key not in obj, "duplicate authorization field")
+                  obj[key] = value
+              return obj
+          
+          
+          def json_object(raw):
+              value = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+              need(type(value) is dict, "invalid authorization object")
+              return value
+          
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          
+          
+          def api_json(path):
+              # Public repository, read-only GET; no token, no redirects, no retry, bounded response.
+              request = urllib.request.Request("https://api.github.com/repos/" + REPO + path,
+                  headers={"Accept": "application/vnd.github+json", "User-Agent": "CJ-P026-review-only",
+                           "X-GitHub-Api-Version": "2022-11-28"})
+              try:
+                  opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+                  with opener.open(request, timeout=10) as response:
+                      need(response.status == 200 and response.geturl() == request.full_url,
+                           "authorization evidence unavailable")
+                      raw = response.read(262145)
+                      need(len(raw) <= 262144, "authorization evidence exceeds bounds")
+                  return json_object(raw)
+              except (OSError, ValueError):
+                  raise Hold("authorization evidence unavailable") from None
+          
+          
+          def utc_epoch(value):
+              return int(dt.datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(
+                  tzinfo=dt.timezone.utc).timestamp())
+          
+          
+          def exact_comment(api, comment_id):
+              # Reuse R2E exact comment identity, authorship, edit and chronology checks.
+              need(type(comment_id) is int and 0 < comment_id < 2**63, "invalid comment identity")
+              row = api("/issues/comments/" + str(comment_id))
+              need(row["id"] == comment_id and row["created_at"] == row["updated_at"] and
+                   row["issue_url"] == f"https://api.github.com/repos/{REPO}/issues/{REVIEW_PR}" and
+                   row["author_association"] == "OWNER" and row["user"]["id"] == OWNER_ID and
+                   row["user"]["login"] == OWNER and type(row["body"]) is str,
+                   "comment identity, author or edit mismatch")
+              return row, utc_epoch(row["created_at"])
+          
+          
+          def runtime_pins(env, api):
+              need(env.get("GITHUB_REPOSITORY") == REPO and env.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+                   and env.get("GITHUB_ACTOR") == OWNER and env.get("GITHUB_TRIGGERING_ACTOR") == OWNER
+                   and env.get("GITHUB_REF") == REF and env.get("GITHUB_RUN_ATTEMPT") == "1"
+                   and env.get("GITHUB_WORKFLOW_REF") == f"{REPO}/{WORKFLOW_PATH}@{REF}",
+                   "runtime identity mismatch")
+              workflow_sha, execution_sha = env.get("GITHUB_WORKFLOW_SHA", ""), env.get("GITHUB_SHA", "")
+              need(all(re.fullmatch(r"[0-9a-f]{40}", v) for v in (workflow_sha, execution_sha)),
+                   "missing workflow or execution SHA")
+              # Read exact deployed file, not head_sha-derived path. Embedded source is the workflow commit;
+              # it is NOT a CoupleJudge business source SHA. The two GitHub context SHAs remain independent.
+              row = api("/contents/" + WORKFLOW_PATH + "?ref=" + workflow_sha)
+              need(row["type"] == "file" and row["path"] == WORKFLOW_PATH and row["encoding"] == "base64"
+                   and type(row["size"]) is int and 0 < row["size"] <= 65536,
+                   "workflow file identity unavailable")
+              raw = base64.b64decode("".join(row["content"].split()), validate=True)
+              need(len(raw) == row["size"] and row["sha"] == hashlib.sha1(
+                   b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest(),
+                   "workflow file blob mismatch")
+              return {"repository": REPO, "workflow_path": WORKFLOW_PATH,
+                      "workflow_ref": env["GITHUB_WORKFLOW_REF"], "workflow_sha": workflow_sha,
+                      "workflow_file_sha256": digest(raw), "execution_ref": REF,
+                      "execution_sha": execution_sha, "source_sha": workflow_sha,
+                      "image_policy": IMAGE_POLICY, "target": TARGET, "stage": STAGE,
+                      "scope": SCOPE, "environment": ENVIRONMENT, "actor": OWNER,
+                      "triggering_actor": OWNER}
+          
+          
+          def authorize(raw, env, api=api_json):
+              # Grant envelope: {"grant_id": <Owner receipt comment ID>, "payload": {...}}.
+              # Independent comment first line: PASS_SCOPED CJ_P026_HOSTED_TRANSPORT
+              # INDEPENDENT_SESSION_CONFIRMED SAME_ACCOUNT_REVIEW_NO_DEVELOPMENT_ATTESTED <canonical pins JSON>
+              # (one line). Owner receipt body: AUTHORIZE_CJ_P026_HOSTED_TRANSPORT ONCE <SHA256(canonical payload)>.
+              # Only receipt digest is public; secret payload/nonce never logged. Same-account attestation
+              # is not platform identity isolation. Pending proof/Environment configuration are external
+              # Owner-reviewed prerequisites; these checks cannot establish past platform settings.
+              need(0 < len(raw) <= MAX_GRANT, "missing or oversized grant")
+              grant = json_object(raw)
+              need(set(grant) == {"grant_id", "payload"} and type(grant["payload"]) is dict,
+                   "invalid grant envelope")
+              p = grant["payload"]
+              need(set(p) == {"pins", "run_id", "run_attempt", "review_id", "review_hash", "review_time",
+                              "pending_run_url", "pending_file_url", "pending_attestation", "nonce", "expires"},
+                   "invalid grant scope")
+              pins = runtime_pins(env, api)
+              need(type(p["pins"]) is dict and canonical(p["pins"]) == canonical(pins),
+                   "reviewed workflow or scope mismatch")
+              run_id = env.get("GITHUB_RUN_ID", "")
+              need(re.fullmatch(r"[1-9][0-9]{0,18}", run_id) and
+                   p["run_id"] == run_id and type(p["run_attempt"]) is int and p["run_attempt"] == 1,
+                   "grant run identity mismatch")
+              need(type(p["nonce"]) is str and re.fullmatch(r"[0-9a-f]{64}", p["nonce"]) and
+                   type(p["expires"]) is int and type(p["review_time"]) is int and
+                   type(p["review_hash"]) is str and re.fullmatch(r"[0-9a-f]{64}", p["review_hash"]),
+                   "invalid grant nonce, time or digest")
+              need(p["pending_run_url"] == f"https://github.com/{REPO}/actions/runs/{run_id}/workflow"
+                   and p["pending_file_url"] == f"https://github.com/{REPO}/blob/{pins['workflow_sha']}/{WORKFLOW_PATH}"
+                   and p["pending_attestation"] == "OWNER_VERIFIED_WAITING_WORKFLOW_IDENTITY_PROTECTION_AND_ZERO_COST",
+                   "pending Run evidence attestation mismatch")
+              run = api("/actions/runs/" + run_id)
+              need(type(run["id"]) is int and str(run["id"]) == run_id and
+                   type(run["run_attempt"]) is int and run["run_attempt"] == 1 and
+                   run["repository"]["full_name"] == REPO and run["head_repository"]["full_name"] == REPO and
+                   run["path"] == WORKFLOW_PATH and run["event"] == "workflow_dispatch" and
+                   run["head_branch"] == "main" and run["head_sha"] == pins["execution_sha"] and
+                   run["actor"]["id"] == OWNER_ID and run["triggering_actor"]["id"] == OWNER_ID and
+                   run["status"] == "in_progress", "remote run identity mismatch")
+              review, reviewed = exact_comment(api, p["review_id"])
+              expected = ("PASS_SCOPED CJ_P026_HOSTED_TRANSPORT INDEPENDENT_SESSION_CONFIRMED "
+                          "SAME_ACCOUNT_REVIEW_NO_DEVELOPMENT_ATTESTED " + canonical(pins).decode("ascii"))
+              need(review["body"].splitlines() and review["body"].splitlines()[0] == expected and
+                   digest(review["body"].encode("utf-8")) == p["review_hash"] and reviewed == p["review_time"],
+                   "exact independent review missing or drifted")
+              receipt, issued = exact_comment(api, grant["grant_id"])
+              grant_hash = digest(canonical(p))
+              need(grant["grant_id"] > p["review_id"] and reviewed < utc_epoch(run["created_at"]) <= issued and
+                   receipt["body"] == "AUTHORIZE_CJ_P026_HOSTED_TRANSPORT ONCE " + grant_hash,
+                   "Owner receipt, pending Run chronology or grant hash mismatch")
+              now, expiry = time.time(), p["expires"]
+              # Reuse R2E maximum 30-minute window; reserve entire bounded 5-minute job before any fixture writes.
+              need(issued <= now and now + JOB_RESERVE < expiry <= issued + 1800,
+                   "grant expired or insufficient bounded activity window")
+              return {"run_id": run_id, "attempt": 1, "review_id": p["review_id"],
+                      "review_hash": p["review_hash"], "grant_id": grant["grant_id"],
+                      "grant_hash": grant_hash, "nonce_hash": digest(p["nonce"].encode("ascii")),
+                      "issued": issued, "expires": expiry, "deadline_ns": time.monotonic_ns() + int((expiry - now)*1e9),
+                      "workflow_sha": pins["workflow_sha"], "execution_sha": pins["execution_sha"],
+                      "pins_hash": digest(canonical(pins))}
+          
+          
+          def sync_dir(path):
+              fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+              try:
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+          
+          
+          def consume_once(record, root=Path("/run")):
+              # R2E exclusive directory + exclusive file + durable commit. Keep failed/partial marker;
+              # no cleanup/retry. The job-local marker is not cross-VM durable; Run ID + attempt fence remains.
+              need(type(record["run_id"]) is str and re.fullmatch(r"[1-9][0-9]{0,18}", record["run_id"]) and
+                   record["attempt"] == 1, "invalid consume identity")
+              st = root.lstat()
+              need(stat.S_ISDIR(st.st_mode) and st.st_uid == os.geteuid() and not st.st_mode & 0o022,
+                   "unsafe consume root")
+              path = root / ("cj-p026-consumed-" + record["run_id"])
+              try:
+                  path.mkdir(mode=0o700, exist_ok=False)
+                  sync_dir(root)
+                  fd = os.open(path / "consumed.json", os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+                  with os.fdopen(fd, "wb") as out:
+                      out.write(canonical(record))
+                      out.flush()
+                      os.fsync(out.fileno())
+                  sync_dir(path)
+              except OSError:
+                  raise Hold("grant consumption failed or already consumed; UNKNOWN_NO_RETRY; preserve") from None
           
           
           def bounded_until(get, seconds=12):
@@ -484,6 +696,27 @@ jobs:
               need(os.geteuid() == 0 and os.uname().sysname == "Linux", "requires reviewed hosted Linux wrapper")
               for tool in ("dockerd", "/usr/bin/cc", "systemctl"):
                   need(shutil.which(tool), "required runner tool unavailable")
+              # All authorization and resource scope checks before the first fixture mutation.
+              # The same reviewed script verified the grant in a separate non-privileged process.
+              # Only its bounded non-secret receipt crosses the sudo boundary via stdin.
+              raw_receipt = sys.stdin.buffer.read(4097)
+              need(0 < len(raw_receipt) <= 4096, "invalid authorization receipt size")
+              record = json_object(raw_receipt)
+              need(set(record) == {"run_id", "attempt", "review_id", "review_hash", "grant_id", "grant_hash",
+                   "nonce_hash", "issued", "expires", "deadline_ns", "workflow_sha", "execution_sha", "pins_hash"}
+                   and record["run_id"] == os.environ.get("GITHUB_RUN_ID") and type(record["attempt"]) is int
+                   and record["attempt"] == 1 and os.environ.get("GITHUB_RUN_ATTEMPT") == "1"
+                   and record["workflow_sha"] == os.environ.get("GITHUB_WORKFLOW_SHA")
+                   and record["execution_sha"] == os.environ.get("GITHUB_SHA"), "authorization receipt identity mismatch")
+              need(all(type(record[k]) is int for k in ("review_id", "grant_id", "issued", "expires", "deadline_ns"))
+                   and all(type(record[k]) is str and re.fullmatch(r"[0-9a-f]{64}", record[k])
+                           for k in ("review_hash", "grant_hash", "nonce_hash", "pins_hash")), "invalid authorization receipt")
+              need(record["issued"] <= time.time() and time.time() + JOB_RESERVE < record["expires"]
+                   and time.monotonic_ns() + JOB_RESERVE * 10**9 < record["deadline_ns"], "grant window closed before consumption")
+              consume_once(record)
+              need(record["issued"] <= time.time() and time.time() + JOB_RESERVE < record["expires"] and
+                   time.monotonic_ns() + JOB_RESERVE * 10**9 < record["deadline_ns"], "consumed grant window closed; no retry")
+              print("PASS_SCOPED_GRANT_CONSUMED_SYNTHETIC_ONLY", flush=True)
               for unit in ("docker.socket", "docker.service"):
                   subprocess.run(["systemctl", "stop", unit], check=True, timeout=15)
                   state = subprocess.run(["systemctl", "show", "--property=ActiveState", "--value", unit],
@@ -500,9 +733,26 @@ jobs:
           
           if __name__ == "__main__":
               try:
-                  main()
-              except (Hold, OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+                  if sys.argv[1:] == ["--authorize-only"]:
+                      need(os.geteuid() != 0, "authorization verifier must be unprivileged")
+                      record = authorize(sys.stdin.buffer.read(MAX_GRANT + 1), os.environ)
+                      sys.stdout.buffer.write(canonical(record))
+                  elif sys.argv[1:] == ["--consume-and-run"]:
+                      main()
+                  else:
+                      raise Hold("invalid execution mode")
+              except Exception as exc:
                   # No raw daemon logs, API payloads, credentials or paths in CI output.
-                  print("HOLD: " + (str(exc) if isinstance(exc, Hold) else type(exc).__name__), flush=True)
+                  print("HOLD: " + (str(exc) if isinstance(exc, Hold) else type(exc).__name__), file=sys.stderr, flush=True)
                   raise SystemExit(1)
           CJ_P026_PY
+          )"
+          # Capture only the review/Grant digest receipt; no untrusted steps between verify and consume.
+          cj_receipt="$(printf '%s' "$cj_grant_raw" | /usr/bin/python3 -I -B -c "$cj_source" --authorize-only)"
+          unset cj_grant_raw
+          [[ -n "$cj_receipt" && ${#cj_receipt} -le 4096 ]]
+          printf '%s' "$cj_receipt" | sudo -n /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin \
+            CJ_P026_HOSTED_ONCE=1 GITHUB_RUN_ID="$GITHUB_RUN_ID" GITHUB_RUN_ATTEMPT="$GITHUB_RUN_ATTEMPT" \
+            GITHUB_WORKFLOW_SHA="$GITHUB_WORKFLOW_SHA" \
+            GITHUB_SHA="$GITHUB_SHA" /usr/bin/python3 -I -B -c "$cj_source" --consume-and-run
+          unset cj_receipt cj_source
