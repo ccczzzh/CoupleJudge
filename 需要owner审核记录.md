@@ -90,3 +90,9 @@ Owner 转交的独立只读审核确认，旧适配版 SHA‑256 `4172378954f0c7
 | 500 | 499 | 恢复成功输出的 `(not R2E release)` 限定。 |
 
 新候选随聊天附件交付：`linux-transport-fixture.review.yml`，509 行、26,530 字节，SHA‑256 `5725bdb6b30ba3aee25c006242e1ece43c15b55927400799af77f15466a6102e`。其余文件字节未改。不重复执行历史离线测试。待独立审核人只读核对该三处及完整哈希后出具新结论。候选未公开上传；未配置/启用 Workflow、未触发 Actions、未进行实机或数据库验证，未修改 PR #130 或主线。**新候选待复审，R2E HOLD、实机 NOT EXECUTED、公开上传 NOT GRANTED。**
+
+## 2026-12-19：第二次限定增量复审 PASS_SCOPED
+
+Owner 转交独立只读复审报告。仅针对聊天附件 `linux-transport-fixture.review(1).yml`（509 行、26,530 字节，SHA‑256 `5725bdb6b30ba3aee25c006242e1ece43c15b55927400799af77f15466a6102e`）：审阅人核验完整文件哈希、逐字节确认只改上轮三处，并复核授权边界、四项合成传输行为与公开内容范围。**固定候选源码 PASS_SCOPED**，前次适配版 HOLD 原因已修复；原 PR #130 结论不变。结论不得移用于其他文件版本或当作 Runner、Docker、systemd 或真实网络实测。
+
+**下一项 Owner 决策仅为是否将这个固定文件公开上传到独立仓库的非 Workflow 路径。** 截至本次回读，该仓库大小为 0；未获上传授权。即使批准上传，也不授权配置 Environment/Secret、启用 Workflow、派发运行、合并或发布应用。P0‑26 实机 **NOT EXECUTED**，R2E **HOLD**、G02 **BLOCKED**。注入丢回执结果只限模拟，不是实际断网证据。
