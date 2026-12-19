@@ -45,3 +45,14 @@ test_send_loss_is_terminal (test_offline.TransportTests.test_send_loss_is_termin
 Ran 26 tests in 0.028s
 
 OK
+
+--- PR139 HOLD #7872030936: A-only follow-up (2026-12-19) ---
+Historical section above is bound to 5d34520bac18cd3158c0f92b20cdbed720ca9ad0, NOT the new source. Original OFFLINE_RESULTS.txt recovered byte-for-byte from local workspace; exact prior SHA256 confirmed.
+A: allow only observe GET /version, /info, or container inspect through run/plan/daemon-bound S/T/S_HELPER/T_HELPER slots. No literal IDs, volume/image reads, list, create/start/delete, Exec or other phase; exec_result itself HOLD. Trusted real collector, full recipe/command policy and phase capability not implemented; no real read/write authorization. B and active C implementation remain HOLD.
+Python 3.12.16; command:
+python -I -B -c 'import sys,unittest;sys.path.insert(0,".");import test_offline; names=[n for n in unittest.defaultTestLoader.getTestCaseNames(test_offline.TransportTests) if n not in ("test_no_live_entry","test_peer_generation_rejection_before_send")]; suite=unittest.TestSuite(test_offline.TransportTests(n) for n in names);r=unittest.TextTestRunner(verbosity=2).run(suite);raise SystemExit(not r.wasSuccessful())'
+Exit 0; 11 affected/new methods; subtests not separately counted. First development run also 11/11; final run after tightening negative test. Unchanged authorization, target/proof, migration, live entry and peer-generation tests not rerun. Fake sockets only, no real API socket/DB/Docker/Actions/Grant/Secret. Prior successful Exec-result tests superseded by HOLD tests and parser-only test; nonzero future Exec stop not yet validated.
+ce6e15636fa33580aa3fcffc03eb4dd00a223af2303f500b7ca060158d4aff92  transport.py
+c28b4c7a099d8c97a37334476712dc43c7247ef7284c3ec7c2fb10594f08f8d4  test_offline.py
+1674b8ccf78210b3d692cbe2934daa05f68f36ee7f9cf5177ea65eeff9369300  A_RESULTS.txt
+8a25468a5a74a08b1cc82ececd16e499ffc15f8b7ad84448083250b40b53e07d  OFFLINE_RESULTS.txt

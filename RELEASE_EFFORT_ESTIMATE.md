@@ -56,6 +56,8 @@
 | 2026-12-19 | [Hosted Synthetic Transport 限定独立验收](https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7871024375)；仅 marker fixture | UNKNOWN | 64–109 / 70–121 | TBD | 已完成限定 transport，不再重复；真实适配和运行门禁仍缺，不机械扣减、不重复计费。 |
 | 2026-12-19 | [Hosted MySQL 非激活候选及增量离线证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)；26/26 模拟方法 | UNKNOWN | 64–109 / 70–121 | TBD | 仅离线模块实现；真实接线、环境、迁移、恢复及业务门禁仍缺，暂无可量化变化，不重复计费。 |
 
+| 2026-12-19 | [PR139 HOLD](https://github.com/ccczzzh/CoupleJudge/pull/139#issuecomment-7872030936) 后 A 项只读 fail-closed 候选；[11 项定向证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/A_RESULTS.txt) | UNKNOWN | 64–109 / 70–121 | TBD | 仅收紧离线操作权限；B/C、可信控制器及真实集成仍缺，未有可量化剩余范围变化；原预测仅条件情景，非上限。 |
+
 ## 5. 导航
 
 [中央执行入口](PROJECT_CONTROL_CENTER.md) · [AI 执行规则](AGENTS.md) · [主 TODO](TODOLIST.md) · [项目 README](README.md) · [文档索引](docs/INDEX.md) · [发行范围](docs/product/BTWN_V1_0_RELEASE_SCOPE.md) · [最新 Handover 所在目录](docs/)。

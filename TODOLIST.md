@@ -5,7 +5,13 @@
 > **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
 
 
-## 2026-12-19 — P0-26 / G02 Hosted MySQL 非激活最小离线候选（待独立增量审核）
+## 2026-12-19 — PR139 HOLD 后 A 项限定离线修正（待独立复核）
+
+- [独立 HOLD #7872030936](https://github.com/ccczzzh/CoupleJudge/pull/139#issuecomment-7872030936)；Owner 仅授权现有 P0-26 范围。A：默认拒绝全部资源写操作、Exec、volume/image 读及广域列表，只保留 observe GET /version、/info 与 S/T/S_HELPER/T_HELPER 槽绑定的容器 inspect；槽须匹配 Run、计划 SHA256、daemon generation 且 write-once。exec_result 本身 HOLD。无真实采集、授权凭证或连接工厂；完整固定 recipe/可信 helper 命令与 phase 门禁尚未实施。
+- [A 定向原始结果](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/A_RESULTS.txt) 11/11（两轮开发测试，最终 11/11），[历史原始 26 项结果](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/OFFLINE_RESULTS.txt) 字节恢复并匹配原 SHA256；[证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)。仅 fake socket，无真实运行；未受影响历史测试复用，旧 Exec 正向测试被当前 HOLD 门禁替代。
+- B（迁移 callable fail-closed）与 C（未来开放 Exec 的非零退出终止）仍 HOLD，未修改迁移入口；本次仅 A 防护候选，不代表完整 Adapter、安全接线或运行验收。RUNTIME_AUTHORIZATION = HOLD；P0-26 = OPEN；R2E = HOLD；G02 = BLOCKED；FIFO = NOT_RELEASED；V1 = NO-GO。工时见唯一估算入口，未量化扣减。
+
+## 2026-12-19 — P0-26 / G02 Hosted MySQL 非激活最小离线候选（待独立增量审核） — 历史固定首版（以下传输及测试描述仅适用首版 HEAD 5d34520bac18cd3158c0f92b20cdbed720ca9ad0；已被上述 A 限制部分取代）
 
 **RUNTIME_AUTHORIZATION = HOLD；P0-26 = OPEN；R2E_RELEASE = NOT_ACCEPTED；G02 = BLOCKED；FIFO = NOT_RELEASED；V1 = NO-GO。** Owner 仅批准四项必要离线适配及必要离线测试。参考 Main `93729004af75421fa84c9fcada77d15da619044e`（PR138 合并）；复用原 Hosted Synthetic Transport 5/5、PR105、§4.2、R2E 与 B6.3 方法，不重跑历史证据。
 

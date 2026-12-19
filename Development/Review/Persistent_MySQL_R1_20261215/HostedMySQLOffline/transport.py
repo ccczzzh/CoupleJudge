@@ -74,56 +74,23 @@ def plan_hash(operations):
        "body_sha256":hashlib.sha256(o.body).hexdigest(),"status":o.status,"phase":o.phase,
        "stream":o.stream} for o in operations])).hexdigest()
 
+def _observation(op):
+    return (type(op) is Operation and op.method == "GET"
+            and op.phase == "observe" and type(op.status) is int and op.status == 200
+            and op.stream is False and type(op.body) is bytes and op.body == b""
+            and type(op.path) is str)
+
+def _permitted_template(op):
+    """Until trusted runtime integration, only bound observations are permitted.
+    No command, resource creation/start/delete, volume or broad listing endpoint
+    is enabled. Even a matching plan hash cannot grant those permissions.
+    """
+    return (_observation(op) and (op.path in ("/version", "/info")
+            or re.fullmatch(r"/containers/@(?:S|T|S_HELPER|T_HELPER)@/json", op.path) is not None))
+
 def _permitted(op):
-    # No generic paths, build/pull, images from network, plugin, system, prune, arbitrary host exec.
-    # Creation bodies are exact-plan bound; the separate target validator rejects unsafe observations.
-    if type(op) is not Operation or type(op.body) is not bytes or len(op.body)>MAX_BODY:
-        return False
-    if type(op.status) is not int or op.status not in (200,201,204) or type(op.stream) is not bool:
-        return False
-    if op.phase not in ("observe","create","migrate_0009","backup","restore","migrate_0010","verify","cleanup"):
-        return False
-    idr=r"[0-9a-f]{64}"
-    allowed={
-        "GET":[r"/version",r"/info",rf"/images/sha256:{idr}/json",rf"/containers/{idr}/json",rf"/exec/{idr}/json",rf"/volumes/cj-p026-[a-z0-9-]+",r"/containers/json\?all=1"],
-        "POST":[r"/volumes/create",r"/containers/create\?name=cj-p026-[a-z0-9-]+",rf"/containers/{idr}/start",rf"/containers/{idr}/exec",rf"/exec/{idr}/start"],
-        "DELETE":[rf"/containers/{idr}",r"/volumes/cj-p026-[a-z0-9-]+"],
-    }
-    if not any(re.fullmatch(p,op.path) for p in allowed.get(op.method,())):
-        return False
-    if op.stream != bool(op.method=="POST" and re.fullmatch(rf"/exec/{idr}/start",op.path)):
-        return False
-    if op.method in ("GET","DELETE") and op.body: return False
-    if op.method=="DELETE" and op.phase!="cleanup": return False
-    if op.phase=="observe" and op.method!="GET": return False
-    # Reject even reviewed unsafe resource recipes (policy is not just a body hash).
-    try:
-        if op.path.startswith("/containers/create"):
-            b=json_object(op.body);hc=b["HostConfig"]
-            if not (hc.get("NetworkMode")=="none" or re.fullmatch(r"container:"+idr,hc.get("NetworkMode",""))): return False
-            if hc.get("Privileged") is not False or hc.get("PublishAllPorts") is not False or hc.get("PortBindings")!={}:
-                return False
-            if set(hc)-{"NetworkMode","Privileged","PublishAllPorts","PortBindings","RestartPolicy","Mounts","ReadonlyRootfs","CapDrop","SecurityOpt","Tmpfs"}:
-                return False
-            if hc.get("SecurityOpt",["no-new-privileges"])!=["no-new-privileges"] or any(x not in {"/tmp","/run/mysqld"} for x in hc.get("Tmpfs",{})):
-                return False
-            if hc.get("Binds") or hc.get("Devices") or hc.get("CapAdd") or hc.get("PidMode") or hc.get("IpcMode"):
-                return False
-            if hc.get("RestartPolicy")!={"Name":"no"}: return False
-            if set(b)-{"Image","HostConfig","Env","Cmd","Entrypoint","User","Labels","WorkingDir","Healthcheck"}: return False
-            if not re.fullmatch("sha256:"+idr,b["Image"]): return False
-            mounts=hc.get("Mounts",[])
-            if type(mounts) is not list or any(m.get("Type")!="volume" or not re.fullmatch(r"cj-p026-[a-z0-9-]+",m.get("Source",""))
-                 or m.get("Target") not in ("/var/lib/mysql","/cj-input") or (m["Target"]=="/cj-input" and m.get("ReadOnly") is not True) for m in mounts): return False
-        if op.path.endswith("/exec") and op.method=="POST":
-            b=json_object(op.body)
-            if set(b)-{"Privileged","Tty","AttachStdout","AttachStderr","AttachStdin","Cmd","Env","User","WorkingDir"}:return False
-            if b.get("Privileged") is not False or b.get("Tty") is not False or b.get("AttachStdout") is not True or b.get("AttachStderr") is not True: return False
-            if not isinstance(b.get("Cmd"),list) or not b["Cmd"] or not all(isinstance(x,str) and "\x00" not in x for x in b["Cmd"]):return False
-        if op.stream and json_object(op.body)!={"Detach":False,"Tty":False}: return False
-    except (Hold,KeyError,ValueError,TypeError,AttributeError):
-        return False
-    return True
+    return (_observation(op) and (op.path in ("/version", "/info")
+            or re.fullmatch(r"/containers/[0-9a-f]{64}/json", op.path) is not None))
 
 # Fixed templates can reference identities that do not exist before a grant.
 # Only the trusted controller may bind an identity from its same-daemon evidence;
@@ -160,18 +127,22 @@ class IdentitySlots:
     """Trusted-controller handoff seam. Raw inspect normalization/collection remains HOLD.
     Evidence is a strict projected witness, not a claimed independent runtime observation.
     """
-    def __init__(self,generation):
+    def __init__(self,generation,run_id,plan_sha256):
         need(_generation_shape(generation),"generation")
-        self.generation=generation
+        need(type(run_id) is str and re.fullmatch(r"[1-9][0-9]{0,18}",run_id)
+             and hex64(plan_sha256),"slot run/plan identity")
+        self.generation,self.run_id,self.plan_sha256=generation,run_id,plan_sha256
         self._values={}
     def bind(self,slot,identifier,witness):
-        need(slot in SLOTS and slot not in self._values and hex64(identifier) and identifier not in self._values.values(),
+        need(slot in ("S","T","S_HELPER","T_HELPER") and slot not in self._values and hex64(identifier) and identifier not in self._values.values(),
              "identity slot repeated or aliased")
-        need(type(witness) is dict and set(witness)=={"id","slot","engine","ownership_verified"}
+        need(type(witness) is dict and set(witness)=={"id","slot","engine","run_id","plan_sha256","ownership_verified"}
              and witness["id"]==identifier and witness["slot"]==slot and witness["engine"]==self.generation
+             and witness["run_id"]==self.run_id and witness["plan_sha256"]==self.plan_sha256
              and witness["ownership_verified"] is True,"unverified identity witness")
         self._values[slot]=identifier
     def resolve(self,op):
+        need(_permitted_template(op),"unbound or prohibited operation template")
         return resolve_operation(op,self._values)
 
 class Reader:
@@ -248,12 +219,18 @@ class BoundTransport:
     Tests supply fake connector and lease. No production wiring or generic public request API.
     """
     def __init__(self,generation,operations,lease,connector,clock,slots=None):
-        dummy={k:format(i+1,"064x") for i,k in enumerate(sorted(SLOTS))}
-        need(_generation_shape(generation) and bool(operations) and all(_permitted(resolve_operation(o,dummy)) for o in operations),"invalid operation plan")
-        need(slots is None or type(slots) is IdentitySlots and slots.generation==generation,"slot generation")
-        self.slots=slots or IdentitySlots(generation)
+        operations=tuple(operations)
+        need(_generation_shape(generation) and bool(operations)
+             and all(_permitted_template(o) for o in operations),"invalid observation plan")
         need(len({o.name for o in operations})==len(operations),"duplicate operation")
-        need(lease["plan_sha256"]==plan_hash(operations) and lease["attempt"]==1 and lease["consumed"] is True,"unconsumed or changed plan")
+        digest=plan_hash(operations)
+        rid=lease.get("run_id")
+        need(type(rid) is str and re.fullmatch(r"[1-9][0-9]{0,18}",rid)
+             and lease.get("plan_sha256")==digest and type(lease.get("attempt")) is int
+             and lease["attempt"]==1 and lease.get("consumed") is True,"unconsumed or changed plan")
+        need(slots is None or (type(slots) is IdentitySlots and slots.generation==generation
+             and slots.run_id==rid and slots.plan_sha256==digest),"slot generation/run/plan mismatch")
+        self.slots=slots or IdentitySlots(generation,rid,digest)
         self.g,self.ops,self.lease,self.connector,self.clock=generation,tuple(operations),dict(lease),connector,clock
         self.pos=0;self.closed=False;self.outcome="NOT_SENT"
     def step(self,name):
@@ -262,6 +239,9 @@ class BoundTransport:
         self.outcome="NOT_SENT"
         try:
             need(self.pos<len(self.ops) and self.ops[self.pos].name==name,"operation order")
+            need(self.slots.generation==self.g and self.slots.run_id==self.lease["run_id"]
+                 and self.slots.plan_sha256==self.lease["plan_sha256"]
+                 and plan_hash(self.ops)==self.lease["plan_sha256"],"slot or plan drift")
             op=self.slots.resolve(self.ops[self.pos]);need(_permitted(op),"resolved operation disallowed");deadline=self.lease["deadline"]
             need(self.clock()<deadline,"lease expired")
             con=self.connector(self.g,deadline)
@@ -281,20 +261,9 @@ class BoundTransport:
         finally:
             if con is not None:con.close()
     def exec_result(self,start_name,inspect_name,exec_id):
-        """Exec stdout and stderr plus actual exit status, each separate peer-checked request."""
-        try:
-            need(hex64(exec_id),"exec identity")
-            need(self.pos+1<len(self.ops) and self.slots.resolve(self.ops[self.pos]).path==f"/exec/{exec_id}/start"
-                 and self.slots.resolve(self.ops[self.pos+1]).path==f"/exec/{exec_id}/json","exec plan identity")
-            out,err=self.step(start_name)
-            row=json_object(self.step(inspect_name))
-            need(row.get("ID")==exec_id and row.get("Running") is False and type(row.get("ExitCode")) is int
-                 and 0<=row["ExitCode"]<=255,"unverified Exec status")
-            self.outcome="RESPONSE_VERIFIED"
-            return out,err,row["ExitCode"]
-        except BaseException:
-            self.closed=True
-            raise
+        """Reserved interface; no Exec operation before trusted helper integration."""
+        self.closed=True
+        raise Hold("EXEC HOLD: trusted helper, phase proof and exit-status fence not integrated")
 
 def activate_live(*args,**kwargs):
     raise Hold("OFFLINE CANDIDATE ONLY; actual connector and runtime wiring not authorized")

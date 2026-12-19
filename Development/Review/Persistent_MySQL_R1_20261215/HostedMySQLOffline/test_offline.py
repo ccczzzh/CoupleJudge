@@ -122,7 +122,7 @@ def make_tx(ops,sockets):
     def conn(gen,deadline):
         s=sockets[len(calls)];calls.append((gen,deadline))
         return tr.open_peer(gen,lstat=lambda _:st(),process_start=lambda _:4,socket_factory=lambda *_:s,deadline=deadline,clock=lambda:1)
-    return tr.BoundTransport(GEN,ops,{"plan_sha256":p,"attempt":1,"consumed":True,"deadline":10},conn,lambda:1),calls
+    return tr.BoundTransport(GEN,ops,{"run_id":RID,"plan_sha256":p,"attempt":1,"consumed":True,"deadline":10},conn,lambda:1),calls
 GET=tr.Operation("info","GET","/info",b"",200,"observe")
 
 class TransportTests(unittest.TestCase):
@@ -158,20 +158,52 @@ class TransportTests(unittest.TestCase):
     def test_bounded_chunked(self):
         tx,_=make_tx([GET],[FakeSocket(b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n2\r\n{}\r\n0\r\n\r\n")])
         self.assertEqual(tx.step("info"),b"{}")
-    def test_exec_two_streams_and_exit_bound(self):
-        i=h("a");ops=[tr.Operation("start","POST",f"/exec/{i}/start",b'{"Detach":false,"Tty":false}',200,"verify",True),
-                      tr.Operation("inspect","GET",f"/exec/{i}/json",b"",200,"verify")]
-        s1=FakeSocket(stream(frame(1,b"abc")+frame(2,b"err")+frame(1,b"def")))
-        s2=FakeSocket(response(a.canonical({"ID":i,"Running":False,"ExitCode":7})))
-        tx,c=make_tx(ops,[s1,s2]);self.assertEqual(tx.exec_result("start","inspect",i),(b"abcdef",b"err",7));self.assertEqual(len(c),2)
-    def test_exec_wrong_id_or_bad_frame(self):
-        i=h("a");ops=[tr.Operation("start","POST",f"/exec/{i}/start",b'{"Detach":false,"Tty":false}',200,"verify",True),
-                      tr.Operation("inspect","GET",f"/exec/{i}/json",b"",200,"verify")]
-        for raw,exit_id in [(stream(frame(1,b"ok")),h("b")),(stream(frame(3,b"bad")),i),(stream(b"\x01\0\0\0"+(999999).to_bytes(4,"big")),i)]:
-            with self.subTest(exit_id=exit_id,raw=raw[-10:]):
-                tx,_=make_tx(ops,[FakeSocket(raw),FakeSocket(response(a.canonical({"ID":exit_id,"Running":False,"ExitCode":0})))])
-                with self.assertRaises(a.Hold):tx.exec_result("start","inspect",i)
-                self.assertTrue(tx.closed)
+    def test_exec_unreachable_even_with_bound_slot_and_exact_plan(self):
+        for path,method,body,status,streamed in (
+                ("/containers/@S_HELPER@/exec","POST",a.canonical({"Cmd":["/review/helper"]}),201,False),
+                ("/containers/@S@/exec","POST",a.canonical({"Cmd":["/review/helper"]}),201,False),
+                ("/exec/@EXEC_0009@/start","POST",b'{"Detach":false,"Tty":false}',200,True),
+                ("/exec/@EXEC_0009@/json","GET",b"",200,False)):
+            for phase in ("observe","migrate_0009","verify"):
+                with self.subTest(path=path,phase=phase):
+                    op=tr.Operation("exec",method,path,body,status,phase,streamed)
+                    digest=tr.plan_hash([op])
+                    slots=tr.IdentitySlots(GEN,RID,digest)
+                    for slot,ident in (("S",h("a")),("S_HELPER",h("b"))):
+                        slots.bind(slot,ident,{"id":ident,"slot":slot,"engine":GEN,
+                                  "run_id":RID,"plan_sha256":digest,"ownership_verified":True})
+                    calls=[]
+                    with self.assertRaises(a.Hold):
+                        tr.BoundTransport(GEN,[op],{"run_id":RID,"plan_sha256":digest,"attempt":1,
+                            "consumed":True,"deadline":10},lambda *_:calls.append(True),lambda:1,slots)
+                    self.assertEqual(calls,[])
+        tx,c=make_tx([GET],[FakeSocket()])
+        with self.assertRaises(a.Hold):tx.exec_result("start","inspect",h("a"))
+        self.assertTrue(tx.closed)
+        self.assertEqual(c,[])
+    def test_reader_stream_parser_retained_offline_only(self):
+        op=tr.Operation("start","POST","/exec/"+h("a")+"/start",b"",200,"verify",True)
+        raw=stream(frame(1,b"abc")+frame(2,b"err")+frame(1,b"def"))
+        self.assertEqual(tr.Reader(FakeSocket(raw),10,lambda:1).response(op),(b"abcdef",b"err"))
+        for bad in (stream(frame(3,b"bad")),stream(b"\x01\0\0\0"+(999999).to_bytes(4,"big"))):
+            with self.assertRaises(a.Hold):tr.Reader(FakeSocket(bad),10,lambda:1).response(op)
+    def test_literal_resource_and_mutation_rejected_before_connector(self):
+        for method,path,body,status,phase in (
+                ("GET","/containers/"+h("a")+"/json",b"",200,"observe"),
+                ("GET","/containers/json?all=1",b"",200,"observe"),
+                ("GET","/volumes/cj-p026-"+RID+"-s",b"",200,"observe"),
+                ("GET","/images/"+sha("a")+"/json",b"",200,"observe"),
+                ("POST","/volumes/create",b'{}',201,"create"),
+                ("POST","/containers/create?name=cj-p026-"+RID+"-s",b'{}',201,"create"),
+                ("POST","/containers/@S@/start",b"",204,"create"),
+                ("DELETE","/containers/@T@",b"",204,"cleanup"),
+                ("GET","/containers/@T@/json",b"",200,"migrate_0010"),
+                ("GET","/containers/@S@/json",b'{}',200,"observe")):
+            with self.subTest(method=method,path=path,phase=phase):
+                op=tr.Operation("blocked",method,path,body,status,phase)
+                s=FakeSocket()
+                with self.assertRaises(a.Hold):make_tx([op],[s])
+                self.assertEqual(s.sends,[])
     def test_plan_order_and_allowlist(self):
         for op in (tr.Operation("pull","POST","/images/create",b"{}",200,"create"),
                    tr.Operation("bad","POST","/containers/create?name=cj-p026-x",a.canonical({"Image":sha("1"),"HostConfig":{"NetworkMode":"host"}}),201,"create"),
@@ -182,29 +214,54 @@ class TransportTests(unittest.TestCase):
         with self.assertRaises(a.Hold):tx.step("wrong")
         self.assertEqual(c,[])
     def test_plan_binding_and_expiry(self):
-        with self.assertRaises(a.Hold):tr.BoundTransport(GEN,[GET],{"plan_sha256":h("a"),"attempt":1,"consumed":True,"deadline":9},lambda *_:None,lambda:1)
+        with self.assertRaises(a.Hold):tr.BoundTransport(GEN,[GET],{"run_id":RID,"plan_sha256":h("a"),"attempt":1,"consumed":True,"deadline":9},lambda *_:None,lambda:1)
         tx,c=make_tx([GET],[]);tx.clock=lambda:11
         with self.assertRaises(a.Hold):tx.step("info")
         self.assertEqual(c,[])
     def test_grant_bound_template_and_write_once_slot(self):
         op=tr.Operation("inspect","GET","/containers/@S@/json",b"",200,"observe")
-        slots=tr.IdentitySlots(GEN)
+        digest=tr.plan_hash([op])
+        slots=tr.IdentitySlots(GEN,RID,digest)
         s=FakeSocket(response(b'{}'));calls=[]
         def conn(g,d):
             calls.append(g)
             return tr.open_peer(g,lstat=lambda _:st(),process_start=lambda _:4,socket_factory=lambda *_:s,deadline=d,clock=lambda:1)
-        lease={"plan_sha256":tr.plan_hash([op]),"attempt":1,"consumed":True,"deadline":10}
+        lease={"run_id":RID,"plan_sha256":tr.plan_hash([op]),"attempt":1,"consumed":True,"deadline":10}
         # Separate invalid fixture; never reuse a failed transport.
-        invalid=tr.BoundTransport(GEN,[op],lease,conn,lambda:1,tr.IdentitySlots(GEN))
+        invalid=tr.BoundTransport(GEN,[op],lease,conn,lambda:1,tr.IdentitySlots(GEN,RID,digest))
         with self.assertRaises(a.Hold):invalid.step("inspect")
         self.assertEqual(calls,[])
-        ident=h("a");w={"id":ident,"slot":"S","engine":GEN,"ownership_verified":True}
+        ident=h("a");w={"id":ident,"slot":"S","engine":GEN,"run_id":RID,"plan_sha256":digest,"ownership_verified":True}
         slots.bind("S",ident,w)
         with self.assertRaises(a.Hold):slots.bind("S",h("b"),dict(w,id=h("b")))
         with self.assertRaises(a.Hold):slots.bind("T",ident,dict(w,slot="T"))
         tx=tr.BoundTransport(GEN,[op],lease,conn,lambda:1,slots)
         self.assertEqual(tx.step("inspect"),b"{}")
         self.assertIn(("GET "+tr.API+"/containers/"+ident+"/json").encode(),s.sends[0])
+    def test_slot_run_plan_and_daemon_drift_before_send(self):
+        op=tr.Operation("inspect","GET","/containers/@T_HELPER@/json",b"",200,"observe")
+        digest=tr.plan_hash([op])
+        lease={"run_id":RID,"plan_sha256":digest,"attempt":1,"consumed":True,"deadline":10}
+        slots=tr.IdentitySlots(GEN,RID,digest)
+        witness={"id":h("a"),"slot":"T_HELPER","engine":GEN,"run_id":RID,
+                 "plan_sha256":digest,"ownership_verified":True}
+        for field,value in (("run_id","999"),("plan_sha256",h("b")),("engine",tr.Generation(GEN.path,1,9,3,4)),
+                            ("slot","S_HELPER"),("ownership_verified",False)):
+            with self.subTest(field=field):
+                with self.assertRaises(a.Hold):slots.bind("T_HELPER",h("a"),dict(witness,**{field:value}))
+        slots.bind("T_HELPER",h("a"),witness)
+        s=FakeSocket(response(b'{}'));calls=[]
+        def conn(*_):
+            calls.append(True)
+            return s
+        for changed in (dict(lease,run_id="999"),dict(lease,plan_sha256=h("b"))):
+            with self.assertRaises(a.Hold):tr.BoundTransport(GEN,[op],changed,conn,lambda:1,slots)
+        self.assertEqual(calls,[])
+        tx=tr.BoundTransport(GEN,[op],lease,conn,lambda:1,slots)
+        slots.run_id="999"
+        with self.assertRaises(a.Hold):tx.step("inspect")
+        self.assertEqual(calls,[])
+        self.assertTrue(tx.closed)
     def test_no_live_entry(self):
         for mod in (a,tr,tg,mb):
             with self.assertRaises(a.Hold):mod.activate_live()
