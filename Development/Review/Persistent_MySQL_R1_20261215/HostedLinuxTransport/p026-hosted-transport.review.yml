@@ -164,6 +164,10 @@ jobs:
                            "authorization evidence unavailable")
                       raw = response.read(262145)
                       need(len(raw) <= 262144, "authorization evidence exceeds bounds")
+                  if path.endswith(("/pending_deployments", "/approvals")):
+                      value = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+                      need(type(value) is list, "invalid deployment evidence array")
+                      return value
                   return json_object(raw)
               except (OSError, ValueError):
                   raise Hold("authorization evidence unavailable") from None
@@ -214,21 +218,104 @@ jobs:
                       "triggering_actor": OWNER}
           
           
+          def verify_run(run, run_id, execution_sha, statuses):
+              need(type(run["id"]) is int and str(run["id"]) == run_id and
+                   type(run["run_attempt"]) is int and run["run_attempt"] == 1 and
+                   run["repository"]["full_name"] == REPO and run["head_repository"]["full_name"] == REPO and
+                   run["path"] == WORKFLOW_PATH and run["event"] == "workflow_dispatch" and
+                   run["head_branch"] == "main" and run["head_sha"] == execution_sha and
+                   run["actor"]["id"] == OWNER_ID and run["triggering_actor"]["id"] == OWNER_ID and
+                   run["status"] in statuses, "remote run identity mismatch")
+          
+          
+          def environment_id(row):
+              need(type(row) is dict and row.get("name") == ENVIRONMENT and
+                   type(row.get("id")) is int and row["id"] > 0,
+                   "unexpected environment identity")
+              return row["id"]
+          
+          
+          def pending_environment(rows):
+              # Exactly one pending Environment and one expected required reviewer.
+              # Anonymous GET cannot establish current_user_can_approve for the Owner.
+              need(type(rows) is list and len(rows) == 1 and type(rows[0]) is dict,
+                   "expected exactly one pending deployment")
+              row = rows[0]
+              eid = environment_id(row.get("environment"))
+              reviewers = row.get("reviewers")
+              need(type(reviewers) is list and len(reviewers) == 1 and type(reviewers[0]) is dict
+                   and reviewers[0].get("type") == "User", "unexpected pending reviewers")
+              reviewer = reviewers[0].get("reviewer")
+              need(type(reviewer) is dict and type(reviewer.get("id")) is int and reviewer["id"] == OWNER_ID
+                   and reviewer.get("login") == OWNER, "unexpected pending reviewer identity")
+              return eid
+          
+          
+          def pending_evidence(run_id, execution_sha, api=api_json):
+              # Separate Owner-side read-only invocation BEFORE Grant/Environment approval.
+              # Extract this exact reviewed embedded Python (never execute the Bash workflow):
+              # python3 -I -B <extracted-source.py> --pending-evidence RUN_ID EXECUTION_SHA
+              # Preserve output in Grant.pending_evidence. Owner independently checks the
+              # run-scoped Workflow permalink, protection configuration and zero-cost gate.
+              need(re.fullmatch(r"[1-9][0-9]{0,18}", run_id) and
+                   re.fullmatch(r"[0-9a-f]{40}", execution_sha), "invalid pending query identity")
+              endpoint = "/actions/runs/" + run_id
+              verify_run(api(endpoint), run_id, execution_sha, ("waiting", "in_progress"))
+              rows = api(endpoint + "/pending_deployments")
+              pending_environment(rows)
+              observed = int(time.time())
+              history = api(endpoint + "/approvals")
+              need(type(history) is list and not history, "unexpected prior deployment approval")
+              verify_run(api(endpoint), run_id, execution_sha, ("waiting", "in_progress"))
+              return {"run_id": run_id, "run_attempt": 1, "execution_sha": execution_sha,
+                      "observed_at": observed, "deployments": rows}
+          
+          
+          def verify_pending_evidence(evidence, run_id, execution_sha, created, issued):
+              # Binding and revalidation of the captured API response, NOT a platform-signed
+              # historical snapshot. The Owner must actually perform the read before granting.
+              need(type(evidence) is dict and set(evidence) == {"run_id", "run_attempt", "execution_sha",
+                   "observed_at", "deployments"} and evidence["run_id"] == run_id and
+                   type(evidence["run_attempt"]) is int and evidence["run_attempt"] == 1 and
+                   evidence["execution_sha"] == execution_sha and type(evidence["observed_at"]) is int
+                   and created <= evidence["observed_at"] <= issued <= evidence["observed_at"] + 300,
+                   "pending evidence identity or chronology mismatch")
+              return pending_environment(evidence["deployments"])
+          
+          
+          def verify_approval(rows, eid, grant_id, grant_hash):
+              # GitHub approval history is run-scoped, but has no documented approval timestamp.
+              # Bind its public comment to the exact prior Grant receipt ID and payload digest.
+              # No raw Grant or nonce in the normal UI approval comment.
+              need(type(rows) is list and len(rows) == 1 and type(rows[0]) is dict,
+                   "expected exactly one deployment approval")
+              row = rows[0]
+              environments, user = row.get("environments"), row.get("user")
+              need(row.get("state") == "approved" and type(environments) is list and
+                   len(environments) == 1 and environment_id(environments[0]) == eid
+                   and type(user) is dict and type(user.get("id")) is int and user["id"] == OWNER_ID
+                   and user.get("login") == OWNER and
+                   row.get("comment") == f"CJ_P026_APPROVE_GRANT {grant_id} {grant_hash}",
+                   "deployment approval identity or Grant binding mismatch")
+          
+          
           def authorize(raw, env, api=api_json):
               # Grant envelope: {"grant_id": <Owner receipt comment ID>, "payload": {...}}.
               # Independent comment first line: PASS_SCOPED CJ_P026_HOSTED_TRANSPORT
               # INDEPENDENT_SESSION_CONFIRMED SAME_ACCOUNT_REVIEW_NO_DEVELOPMENT_ATTESTED <canonical pins JSON>
               # (one line). Owner receipt body: AUTHORIZE_CJ_P026_HOSTED_TRANSPORT ONCE <SHA256(canonical payload)>.
               # Only receipt digest is public; secret payload/nonce never logged. Same-account attestation
-              # is not platform identity isolation. Pending proof/Environment configuration are external
-              # Owner-reviewed prerequisites; these checks cannot establish past platform settings.
+              # is not platform identity isolation. The Owner captures pending evidence before issuance;
+              # after Secret release the Job checks actual approval history, not current pending state.
+              # These checks cannot independently prove past protection settings or signed snapshot origin.
               need(0 < len(raw) <= MAX_GRANT, "missing or oversized grant")
               grant = json_object(raw)
               need(set(grant) == {"grant_id", "payload"} and type(grant["payload"]) is dict,
                    "invalid grant envelope")
               p = grant["payload"]
               need(set(p) == {"pins", "run_id", "run_attempt", "review_id", "review_hash", "review_time",
-                              "pending_run_url", "pending_file_url", "pending_attestation", "nonce", "expires"},
+                              "pending_run_url", "pending_file_url", "pending_attestation", "pending_evidence",
+                              "nonce", "expires"},
                    "invalid grant scope")
               pins = runtime_pins(env, api)
               need(type(p["pins"]) is dict and canonical(p["pins"]) == canonical(pins),
@@ -246,13 +333,7 @@ jobs:
                    and p["pending_attestation"] == "OWNER_VERIFIED_WAITING_WORKFLOW_IDENTITY_PROTECTION_AND_ZERO_COST",
                    "pending Run evidence attestation mismatch")
               run = api("/actions/runs/" + run_id)
-              need(type(run["id"]) is int and str(run["id"]) == run_id and
-                   type(run["run_attempt"]) is int and run["run_attempt"] == 1 and
-                   run["repository"]["full_name"] == REPO and run["head_repository"]["full_name"] == REPO and
-                   run["path"] == WORKFLOW_PATH and run["event"] == "workflow_dispatch" and
-                   run["head_branch"] == "main" and run["head_sha"] == pins["execution_sha"] and
-                   run["actor"]["id"] == OWNER_ID and run["triggering_actor"]["id"] == OWNER_ID and
-                   run["status"] == "in_progress", "remote run identity mismatch")
+              verify_run(run, run_id, pins["execution_sha"], ("in_progress",))
               review, reviewed = exact_comment(api, p["review_id"])
               expected = ("PASS_SCOPED CJ_P026_HOSTED_TRANSPORT INDEPENDENT_SESSION_CONFIRMED "
                           "SAME_ACCOUNT_REVIEW_NO_DEVELOPMENT_ATTESTED " + canonical(pins).decode("ascii"))
@@ -264,6 +345,9 @@ jobs:
               need(grant["grant_id"] > p["review_id"] and reviewed < utc_epoch(run["created_at"]) <= issued and
                    receipt["body"] == "AUTHORIZE_CJ_P026_HOSTED_TRANSPORT ONCE " + grant_hash,
                    "Owner receipt, pending Run chronology or grant hash mismatch")
+              eid = verify_pending_evidence(p["pending_evidence"], run_id, pins["execution_sha"],
+                                            utc_epoch(run["created_at"]), issued)
+              verify_approval(api("/actions/runs/" + run_id + "/approvals"), eid, grant["grant_id"], grant_hash)
               now, expiry = time.time(), p["expires"]
               # Reuse R2E maximum 30-minute window; reserve entire bounded 5-minute job before any fixture writes.
               need(issued <= now and now + JOB_RESERVE < expiry <= issued + 1800,
@@ -737,6 +821,8 @@ jobs:
                       need(os.geteuid() != 0, "authorization verifier must be unprivileged")
                       record = authorize(sys.stdin.buffer.read(MAX_GRANT + 1), os.environ)
                       sys.stdout.buffer.write(canonical(record))
+                  elif len(sys.argv) == 4 and sys.argv[1] == "--pending-evidence":
+                      sys.stdout.buffer.write(canonical(pending_evidence(sys.argv[2], sys.argv[3])))
                   elif sys.argv[1:] == ["--consume-and-run"]:
                       main()
                   else:
