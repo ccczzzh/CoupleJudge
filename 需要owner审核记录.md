@@ -96,3 +96,7 @@ Owner 转交的独立只读审核确认，旧适配版 SHA‑256 `4172378954f0c7
 Owner 转交独立只读复审报告。仅针对聊天附件 `linux-transport-fixture.review(1).yml`（509 行、26,530 字节，SHA‑256 `5725bdb6b30ba3aee25c006242e1ece43c15b55927400799af77f15466a6102e`）：审阅人核验完整文件哈希、逐字节确认只改上轮三处，并复核授权边界、四项合成传输行为与公开内容范围。**固定候选源码 PASS_SCOPED**，前次适配版 HOLD 原因已修复；原 PR #130 结论不变。结论不得移用于其他文件版本或当作 Runner、Docker、systemd 或真实网络实测。
 
 **下一项 Owner 决策仅为是否将这个固定文件公开上传到独立仓库的非 Workflow 路径。** 截至本次回读，该仓库大小为 0；未获上传授权。即使批准上传，也不授权配置 Environment/Secret、启用 Workflow、派发运行、合并或发布应用。P0‑26 实机 **NOT EXECUTED**，R2E **HOLD**、G02 **BLOCKED**。注入丢回执结果只限模拟，不是实际断网证据。
+
+## 2026-12-19：Owner 批准仅公开上传，已完成远端回读
+
+按 Owner 的「批准仅公开上传」，在独立公开仓库仅提交 [固定合成候选](https://github.com/ccczzzh/linux-transport-fixture/blob/ecf9b83d21957438eb3b58aa4c335d675d3595bf/review/linux-transport-fixture.review.yml)：提交 `ecf9b83d21957438eb3b58aa4c335d675d3595bf`，路径 `review/linux-transport-fixture.review.yml`，SHA‑256 `5725bdb6b30ba3aee25c006242e1ece43c15b55927400799af77f15466a6102e`。上传前核对 509 行、26,530 字节，远端回读逐字节一致。候选位于非 Workflow 路径，该提交的 Actions 运行记录为 0。未配置 Environment 或 Secret，未启用、未派发任何 Workflow；PR #130 保留草稿、不合并，CoupleJudge 主线不变。P0‑26 实机 NOT EXECUTED，R2E HOLD、G02 BLOCKED。下一步若继续，需另行批准审批环境和 Workflow 启用准备；一次实际运行继续单独审批。
