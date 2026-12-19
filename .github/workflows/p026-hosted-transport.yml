@@ -1,0 +1,844 @@
+# REVIEW ONLY: inert outside .github/workflows. Do not activate or dispatch without separate approval.
+# PR136: independent AI source review, then Owner's pending-Run-bound grant and normal Environment release.
+# REVIEW ONLY: future activation path .github/workflows/p026-hosted-transport.yml on main; not enabled here.
+# Before dispatch separately verify protection, billing, fixed source; before grant prove pending Run Workflow permalink.
+# Grant is Environment-only. Neither this wrapper nor a review proves pending evidence, protections or zero fees.
+# P0-26 / G02: isolated Docker transport evidence only; not R2E runtime acceptance.
+name: P0-26 hosted Linux transport acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_commit:
+        description: Exact independently reviewed execution commit SHA
+        required: true
+        type: string
+      confirm_one_run_no_overage:
+        description: Acknowledge the separately verified included-minute budget
+        required: true
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: couplejudge-p026-hosted-linux-transport
+  cancel-in-progress: false
+jobs:
+  isolated-transport:
+    if: >-
+      github.repository == 'ccczzzh/CoupleJudge' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.actor == 'ccczzzh' && github.triggering_actor == 'ccczzzh' &&
+      github.run_attempt == 1 && github.sha == inputs.reviewed_commit &&
+      github.ref == 'refs/heads/main' &&
+      github.workflow_ref == 'ccczzzh/CoupleJudge/.github/workflows/p026-hosted-transport.yml@refs/heads/main' &&
+      inputs.confirm_one_run_no_overage
+    environment: p026-hosted-transport-review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify transport in a disposable runner with synthetic resources
+        shell: bash
+        env:
+          CJ_P026_APPROVED_RUN: ${{ secrets.CJ_P026_APPROVED_RUN }}
+        run: |
+          set -euo pipefail
+          [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted && "${RUNNER_OS:-}" == Linux ]]
+          [[ "${GITHUB_ACTIONS:-}" == true && "${GITHUB_RUN_ATTEMPT:-}" == 1 ]]
+          [[ "${GITHUB_EVENT_NAME:-}" == workflow_dispatch && "${GITHUB_REPOSITORY:-}" == ccczzzh/CoupleJudge ]]
+          [[ "${GITHUB_ACTOR:-}" == ccczzzh && "${GITHUB_TRIGGERING_ACTOR:-}" == ccczzzh ]]
+          # No secrets in command arguments, output, or the child environment. Only the stdin pipe carries the grant.
+          set +x
+          set +a
+          unset cj_grant_raw
+          cj_grant_raw=${CJ_P026_APPROVED_RUN:-}
+          unset CJ_P026_APPROVED_RUN
+          [[ -n "$cj_grant_raw" && ${#cj_grant_raw} -le 16384 ]]
+          [[ "${GITHUB_RUN_ID:-}" =~ ^[1-9][0-9]*$ && "${GITHUB_SHA:-}" =~ ^[0-9a-f]{40}$ ]]
+          [[ "${GITHUB_REF:-}" == refs/heads/main ]]
+          [[ "${GITHUB_WORKFLOW_REF:-}" == ccczzzh/CoupleJudge/.github/workflows/p026-hosted-transport.yml@refs/heads/main ]]
+          [[ "${GITHUB_WORKFLOW_SHA:-}" =~ ^[0-9a-f]{40}$ ]]
+          . /etc/os-release
+          [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]]
+          # No raw grant is passed through sudo (including its potential I/O logging).
+          cj_source="$(cat <<'CJ_P026_PY'
+          import base64
+          import datetime as dt
+          import hashlib
+          import http.client
+          import io
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import select
+          import shutil
+          import socket
+          import stat
+          import struct
+          import subprocess
+          import sys
+          import tarfile
+          import tempfile
+          import time
+          import urllib.request
+          
+          API = "/v1.44"
+          QUIET_SECONDS = 5
+          MARK = b"CJ_P026_EXEC\n"
+          HELPER = r'''
+          #include <unistd.h>
+          int main(int argc, char **argv) {
+              if (argc == 2) return write(1, "CJ_P026_EXEC\n", 13) == 13 ? 0 : 1;
+              for (;;) pause();
+          }
+          '''
+          
+          
+          class Hold(RuntimeError):
+              pass
+          
+          
+          class InjectedLoss(OSError):
+              pass
+          
+          
+          def need(condition, reason):
+              if not condition:
+                  raise Hold(reason)
+          
+          
+          # Authorization delta only. The fixture has embedded synthetic source and a locally imported
+          # marker image, no business source/registry/MySQL. Generated resource IDs are checked by the
+          # existing fixture; no claim of pinned MySQL or business-target acceptance.
+          REPO = "ccczzzh/CoupleJudge"
+          WORKFLOW_PATH = ".github/workflows/p026-hosted-transport.yml"
+          REF = "refs/heads/main"
+          OWNER = "ccczzzh"
+          OWNER_ID = 28344912
+          REVIEW_PR = 130
+          ENVIRONMENT = "p026-hosted-transport-review"
+          STAGE = "HOSTED_SYNTHETIC_TRANSPORT_ONLY"
+          TARGET = "DISPOSABLE_RUNNER_PRIVATE_DAEMONS_A_B_MARKER_ONLY"
+          IMAGE_POLICY = "LOCAL_SYNTHETIC_IMPORT_ONLY_NO_REGISTRY_NO_MYSQL"
+          SCOPE = "ONE_FIXTURE_TRANSPORT_NO_DATABASE_NO_R2E_RELEASE"
+          MAX_GRANT = 16384
+          JOB_RESERVE = 300
+          
+          
+          def digest(raw):
+              return hashlib.sha256(raw).hexdigest()
+          
+          
+          def canonical(value):
+              return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True,
+                                allow_nan=False).encode("utf-8")
+          
+          
+          def unique_object(pairs):
+              obj = {}
+              for key, value in pairs:
+                  need(key not in obj, "duplicate authorization field")
+                  obj[key] = value
+              return obj
+          
+          
+          def json_object(raw):
+              value = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+              need(type(value) is dict, "invalid authorization object")
+              return value
+          
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          
+          
+          def api_json(path):
+              # Public repository, read-only GET; no token, no redirects, no retry, bounded response.
+              request = urllib.request.Request("https://api.github.com/repos/" + REPO + path,
+                  headers={"Accept": "application/vnd.github+json", "User-Agent": "CJ-P026-review-only",
+                           "X-GitHub-Api-Version": "2022-11-28"})
+              try:
+                  opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+                  with opener.open(request, timeout=10) as response:
+                      need(response.status == 200 and response.geturl() == request.full_url,
+                           "authorization evidence unavailable")
+                      raw = response.read(262145)
+                      need(len(raw) <= 262144, "authorization evidence exceeds bounds")
+                  if path.endswith(("/pending_deployments", "/approvals")):
+                      value = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+                      need(type(value) is list, "invalid deployment evidence array")
+                      return value
+                  return json_object(raw)
+              except (OSError, ValueError):
+                  raise Hold("authorization evidence unavailable") from None
+          
+          
+          def utc_epoch(value):
+              return int(dt.datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(
+                  tzinfo=dt.timezone.utc).timestamp())
+          
+          
+          def exact_comment(api, comment_id):
+              # Reuse R2E exact comment identity, authorship, edit and chronology checks.
+              need(type(comment_id) is int and 0 < comment_id < 2**63, "invalid comment identity")
+              row = api("/issues/comments/" + str(comment_id))
+              need(row["id"] == comment_id and row["created_at"] == row["updated_at"] and
+                   row["issue_url"] == f"https://api.github.com/repos/{REPO}/issues/{REVIEW_PR}" and
+                   row["author_association"] == "OWNER" and row["user"]["id"] == OWNER_ID and
+                   row["user"]["login"] == OWNER and type(row["body"]) is str,
+                   "comment identity, author or edit mismatch")
+              return row, utc_epoch(row["created_at"])
+          
+          
+          def runtime_pins(env, api):
+              need(env.get("GITHUB_REPOSITORY") == REPO and env.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+                   and env.get("GITHUB_ACTOR") == OWNER and env.get("GITHUB_TRIGGERING_ACTOR") == OWNER
+                   and env.get("GITHUB_REF") == REF and env.get("GITHUB_RUN_ATTEMPT") == "1"
+                   and env.get("GITHUB_WORKFLOW_REF") == f"{REPO}/{WORKFLOW_PATH}@{REF}",
+                   "runtime identity mismatch")
+              workflow_sha, execution_sha = env.get("GITHUB_WORKFLOW_SHA", ""), env.get("GITHUB_SHA", "")
+              need(all(re.fullmatch(r"[0-9a-f]{40}", v) for v in (workflow_sha, execution_sha)),
+                   "missing workflow or execution SHA")
+              # Read exact deployed file, not head_sha-derived path. Embedded source is the workflow commit;
+              # it is NOT a CoupleJudge business source SHA. The two GitHub context SHAs remain independent.
+              row = api("/contents/" + WORKFLOW_PATH + "?ref=" + workflow_sha)
+              need(row["type"] == "file" and row["path"] == WORKFLOW_PATH and row["encoding"] == "base64"
+                   and type(row["size"]) is int and 0 < row["size"] <= 65536,
+                   "workflow file identity unavailable")
+              raw = base64.b64decode("".join(row["content"].split()), validate=True)
+              need(len(raw) == row["size"] and row["sha"] == hashlib.sha1(
+                   b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest(),
+                   "workflow file blob mismatch")
+              return {"repository": REPO, "workflow_path": WORKFLOW_PATH,
+                      "workflow_ref": env["GITHUB_WORKFLOW_REF"], "workflow_sha": workflow_sha,
+                      "workflow_file_sha256": digest(raw), "execution_ref": REF,
+                      "execution_sha": execution_sha, "source_sha": workflow_sha,
+                      "image_policy": IMAGE_POLICY, "target": TARGET, "stage": STAGE,
+                      "scope": SCOPE, "environment": ENVIRONMENT, "actor": OWNER,
+                      "triggering_actor": OWNER}
+          
+          
+          def verify_run(run, run_id, execution_sha, statuses):
+              need(type(run["id"]) is int and str(run["id"]) == run_id and
+                   type(run["run_attempt"]) is int and run["run_attempt"] == 1 and
+                   run["repository"]["full_name"] == REPO and run["head_repository"]["full_name"] == REPO and
+                   run["path"] == WORKFLOW_PATH and run["event"] == "workflow_dispatch" and
+                   run["head_branch"] == "main" and run["head_sha"] == execution_sha and
+                   run["actor"]["id"] == OWNER_ID and run["triggering_actor"]["id"] == OWNER_ID and
+                   run["status"] in statuses, "remote run identity mismatch")
+          
+          
+          def environment_id(row):
+              need(type(row) is dict and row.get("name") == ENVIRONMENT and
+                   type(row.get("id")) is int and row["id"] > 0,
+                   "unexpected environment identity")
+              return row["id"]
+          
+          
+          def pending_environment(rows):
+              # Exactly one pending Environment and one expected required reviewer.
+              # Anonymous GET cannot establish current_user_can_approve for the Owner.
+              need(type(rows) is list and len(rows) == 1 and type(rows[0]) is dict,
+                   "expected exactly one pending deployment")
+              row = rows[0]
+              eid = environment_id(row.get("environment"))
+              reviewers = row.get("reviewers")
+              need(type(reviewers) is list and len(reviewers) == 1 and type(reviewers[0]) is dict
+                   and reviewers[0].get("type") == "User", "unexpected pending reviewers")
+              reviewer = reviewers[0].get("reviewer")
+              need(type(reviewer) is dict and type(reviewer.get("id")) is int and reviewer["id"] == OWNER_ID
+                   and reviewer.get("login") == OWNER, "unexpected pending reviewer identity")
+              return eid
+          
+          
+          def pending_evidence(run_id, execution_sha, api=api_json):
+              # Separate Owner-side read-only invocation BEFORE Grant/Environment approval.
+              # Extract this exact reviewed embedded Python (never execute the Bash workflow):
+              # python3 -I -B <extracted-source.py> --pending-evidence RUN_ID EXECUTION_SHA
+              # Preserve output in Grant.pending_evidence. Owner independently checks the
+              # run-scoped Workflow permalink, protection configuration and zero-cost gate.
+              need(re.fullmatch(r"[1-9][0-9]{0,18}", run_id) and
+                   re.fullmatch(r"[0-9a-f]{40}", execution_sha), "invalid pending query identity")
+              endpoint = "/actions/runs/" + run_id
+              verify_run(api(endpoint), run_id, execution_sha, ("waiting", "in_progress"))
+              rows = api(endpoint + "/pending_deployments")
+              pending_environment(rows)
+              observed = int(time.time())
+              history = api(endpoint + "/approvals")
+              need(type(history) is list and not history, "unexpected prior deployment approval")
+              verify_run(api(endpoint), run_id, execution_sha, ("waiting", "in_progress"))
+              return {"run_id": run_id, "run_attempt": 1, "execution_sha": execution_sha,
+                      "observed_at": observed, "deployments": rows}
+          
+          
+          def verify_pending_evidence(evidence, run_id, execution_sha, created, issued):
+              # Binding and revalidation of the captured API response, NOT a platform-signed
+              # historical snapshot. The Owner must actually perform the read before granting.
+              need(type(evidence) is dict and set(evidence) == {"run_id", "run_attempt", "execution_sha",
+                   "observed_at", "deployments"} and evidence["run_id"] == run_id and
+                   type(evidence["run_attempt"]) is int and evidence["run_attempt"] == 1 and
+                   evidence["execution_sha"] == execution_sha and type(evidence["observed_at"]) is int
+                   and created <= evidence["observed_at"] <= issued <= evidence["observed_at"] + 300,
+                   "pending evidence identity or chronology mismatch")
+              return pending_environment(evidence["deployments"])
+          
+          
+          def verify_approval(rows, eid, grant_id, grant_hash):
+              # GitHub approval history is run-scoped, but has no documented approval timestamp.
+              # Bind its public comment to the exact prior Grant receipt ID and payload digest.
+              # No raw Grant or nonce in the normal UI approval comment.
+              need(type(rows) is list and len(rows) == 1 and type(rows[0]) is dict,
+                   "expected exactly one deployment approval")
+              row = rows[0]
+              environments, user = row.get("environments"), row.get("user")
+              need(row.get("state") == "approved" and type(environments) is list and
+                   len(environments) == 1 and environment_id(environments[0]) == eid
+                   and type(user) is dict and type(user.get("id")) is int and user["id"] == OWNER_ID
+                   and user.get("login") == OWNER and
+                   row.get("comment") == f"CJ_P026_APPROVE_GRANT {grant_id} {grant_hash}",
+                   "deployment approval identity or Grant binding mismatch")
+          
+          
+          def authorize(raw, env, api=api_json):
+              # Grant envelope: {"grant_id": <Owner receipt comment ID>, "payload": {...}}.
+              # Independent comment first line: PASS_SCOPED CJ_P026_HOSTED_TRANSPORT
+              # INDEPENDENT_SESSION_CONFIRMED SAME_ACCOUNT_REVIEW_NO_DEVELOPMENT_ATTESTED <canonical pins JSON>
+              # (one line). Owner receipt body: AUTHORIZE_CJ_P026_HOSTED_TRANSPORT ONCE <SHA256(canonical payload)>.
+              # Only receipt digest is public; secret payload/nonce never logged. Same-account attestation
+              # is not platform identity isolation. The Owner captures pending evidence before issuance;
+              # after Secret release the Job checks actual approval history, not current pending state.
+              # These checks cannot independently prove past protection settings or signed snapshot origin.
+              need(0 < len(raw) <= MAX_GRANT, "missing or oversized grant")
+              grant = json_object(raw)
+              need(set(grant) == {"grant_id", "payload"} and type(grant["payload"]) is dict,
+                   "invalid grant envelope")
+              p = grant["payload"]
+              need(set(p) == {"pins", "run_id", "run_attempt", "review_id", "review_hash", "review_time",
+                              "pending_run_url", "pending_file_url", "pending_attestation", "pending_evidence",
+                              "nonce", "expires"},
+                   "invalid grant scope")
+              pins = runtime_pins(env, api)
+              need(type(p["pins"]) is dict and canonical(p["pins"]) == canonical(pins),
+                   "reviewed workflow or scope mismatch")
+              run_id = env.get("GITHUB_RUN_ID", "")
+              need(re.fullmatch(r"[1-9][0-9]{0,18}", run_id) and
+                   p["run_id"] == run_id and type(p["run_attempt"]) is int and p["run_attempt"] == 1,
+                   "grant run identity mismatch")
+              need(type(p["nonce"]) is str and re.fullmatch(r"[0-9a-f]{64}", p["nonce"]) and
+                   type(p["expires"]) is int and type(p["review_time"]) is int and
+                   type(p["review_hash"]) is str and re.fullmatch(r"[0-9a-f]{64}", p["review_hash"]),
+                   "invalid grant nonce, time or digest")
+              need(p["pending_run_url"] == f"https://github.com/{REPO}/actions/runs/{run_id}/workflow"
+                   and p["pending_file_url"] == f"https://github.com/{REPO}/blob/{pins['workflow_sha']}/{WORKFLOW_PATH}"
+                   and p["pending_attestation"] == "OWNER_VERIFIED_WAITING_WORKFLOW_IDENTITY_PROTECTION_AND_ZERO_COST",
+                   "pending Run evidence attestation mismatch")
+              run = api("/actions/runs/" + run_id)
+              verify_run(run, run_id, pins["execution_sha"], ("in_progress",))
+              review, reviewed = exact_comment(api, p["review_id"])
+              expected = ("PASS_SCOPED CJ_P026_HOSTED_TRANSPORT INDEPENDENT_SESSION_CONFIRMED "
+                          "SAME_ACCOUNT_REVIEW_NO_DEVELOPMENT_ATTESTED " + canonical(pins).decode("ascii"))
+              need(review["body"].splitlines() and review["body"].splitlines()[0] == expected and
+                   digest(review["body"].encode("utf-8")) == p["review_hash"] and reviewed == p["review_time"],
+                   "exact independent review missing or drifted")
+              receipt, issued = exact_comment(api, grant["grant_id"])
+              grant_hash = digest(canonical(p))
+              need(grant["grant_id"] > p["review_id"] and reviewed < utc_epoch(run["created_at"]) <= issued and
+                   receipt["body"] == "AUTHORIZE_CJ_P026_HOSTED_TRANSPORT ONCE " + grant_hash,
+                   "Owner receipt, pending Run chronology or grant hash mismatch")
+              eid = verify_pending_evidence(p["pending_evidence"], run_id, pins["execution_sha"],
+                                            utc_epoch(run["created_at"]), issued)
+              verify_approval(api("/actions/runs/" + run_id + "/approvals"), eid, grant["grant_id"], grant_hash)
+              now, expiry = time.time(), p["expires"]
+              # Reuse R2E maximum 30-minute window; reserve entire bounded 5-minute job before any fixture writes.
+              need(issued <= now and now + JOB_RESERVE < expiry <= issued + 1800,
+                   "grant expired or insufficient bounded activity window")
+              return {"run_id": run_id, "attempt": 1, "review_id": p["review_id"],
+                      "review_hash": p["review_hash"], "grant_id": grant["grant_id"],
+                      "grant_hash": grant_hash, "nonce_hash": digest(p["nonce"].encode("ascii")),
+                      "issued": issued, "expires": expiry, "deadline_ns": time.monotonic_ns() + int((expiry - now)*1e9),
+                      "workflow_sha": pins["workflow_sha"], "execution_sha": pins["execution_sha"],
+                      "pins_hash": digest(canonical(pins))}
+          
+          
+          def sync_dir(path):
+              fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+              try:
+                  os.fsync(fd)
+              finally:
+                  os.close(fd)
+          
+          
+          def consume_once(record, root=Path("/run")):
+              # R2E exclusive directory + exclusive file + durable commit. Keep failed/partial marker;
+              # no cleanup/retry. The job-local marker is not cross-VM durable; Run ID + attempt fence remains.
+              need(type(record["run_id"]) is str and re.fullmatch(r"[1-9][0-9]{0,18}", record["run_id"]) and
+                   record["attempt"] == 1, "invalid consume identity")
+              st = root.lstat()
+              need(stat.S_ISDIR(st.st_mode) and st.st_uid == os.geteuid() and not st.st_mode & 0o022,
+                   "unsafe consume root")
+              path = root / ("cj-p026-consumed-" + record["run_id"])
+              try:
+                  path.mkdir(mode=0o700, exist_ok=False)
+                  sync_dir(root)
+                  fd = os.open(path / "consumed.json", os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+                  with os.fdopen(fd, "wb") as out:
+                      out.write(canonical(record))
+                      out.flush()
+                      os.fsync(out.fileno())
+                  sync_dir(path)
+              except OSError:
+                  raise Hold("grant consumption failed or already consumed; UNKNOWN_NO_RETRY; preserve") from None
+          
+          
+          def bounded_until(get, seconds=12):
+              end = time.monotonic() + seconds
+              while time.monotonic() < end:
+                  found = get()
+                  if found:
+                      return found
+                  time.sleep(0.1)
+              raise Hold("deadline expired")
+          
+          
+          def proc_start(pid):
+              return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[19]
+          
+          
+          def daemon_pids():
+              found = []
+              for path in Path("/proc").glob("[0-9]*/comm"):
+                  try:
+                      if path.read_text().strip() == "dockerd":
+                          found.append(int(path.parent.name))
+                  except FileNotFoundError:
+                      pass
+              return found
+          
+          
+          class Engine:
+              def __init__(self, directory):
+                  self.dir = directory
+                  self.dir.mkdir(mode=0o700)
+                  self.sock = self.dir / "e.sock"
+                  (self.dir / "daemon.json").write_text("{}")
+                  self.process = None
+                  self.cookies = None
+                  self.pidfd = None
+          
+              def start(self):
+                  need(not self.sock.exists() and not daemon_pids(), "daemon or endpoint already exists")
+                  with (self.dir / "daemon.log").open("xb") as log:
+                      self.process = subprocess.Popen([
+                          shutil.which("dockerd"), "--config-file", str(self.dir / "daemon.json"),
+                          "--host", f"unix://{self.sock}", "--pidfile", str(self.dir / "engine.pid"),
+                          "--data-root", str(self.dir / "data"), "--exec-root", str(self.dir / "run"),
+                          "--storage-driver", "vfs", "--bridge", "none", "--iptables=false",
+                          "--ip6tables=false", "--ip-forward=false", "--ip-masq=false",
+                          "--userland-proxy=false",
+                      ], stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+                  self.pidfd = os.pidfd_open(self.process.pid)
+                  self.start_ticks = proc_start(self.process.pid)
+                  def ready():
+                      need(self.process.poll() is None, "daemon exited during bootstrap")
+                      try:
+                          st = self.sock.lstat()
+                      except FileNotFoundError:
+                          return False
+                      need(stat.S_ISSOCK(st.st_mode) and st.st_uid == 0, "untrusted socket node")
+                      self.cookies = st.st_dev, st.st_ino
+                      try:
+                          with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as probe:
+                              probe.settimeout(1)
+                              probe.connect(str(self.sock))
+                      except (FileNotFoundError, ConnectionRefusedError):
+                          return False
+                      return True
+                  bounded_until(ready, 30)
+          
+              def alive(self):
+                  if self.process is None or self.pidfd is None:
+                      return False
+                  poller = select.poll()
+                  poller.register(self.pidfd, select.POLLIN)
+                  try:
+                      return not poller.poll(0) and proc_start(self.process.pid) == self.start_ticks
+                  except FileNotFoundError:
+                      return False
+          
+              def stop(self):
+                  if self.process is not None:
+                      if self.process.poll() is None:
+                          self.process.terminate()
+                          try:
+                              self.process.wait(timeout=20)
+                          except subprocess.TimeoutExpired:
+                              self.process.kill()
+                              self.process.wait(timeout=5)
+                              raise Hold("daemon did not shut down normally")
+                  if self.pidfd is not None:
+                      os.close(self.pidfd)
+                      self.pidfd = None
+          
+          
+          class Transport:
+              def __init__(self, engine):
+                  self.engine = engine
+                  self.closed = False
+                  self.audit = []
+                  self.outcome = "NOT_SENT"
+          
+              def connect(self, target):
+                  e = self.engine
+                  need(e.alive(), "approved daemon generation is gone")
+                  need(target == e.sock, "endpoint is not the approved pathname")
+                  st = target.lstat()
+                  need(stat.S_ISSOCK(st.st_mode) and (st.st_dev, st.st_ino) == e.cookies,
+                       "socket was replaced")
+                  con = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                  try:
+                      con.settimeout(8)
+                      con.connect(str(target))
+                      peer = struct.unpack("3i", con.getsockopt(
+                          socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i")))
+                      pid, uid, gid = peer
+                      accepted = pid == e.process.pid and uid == 0 and e.alive()
+                      print(f"PEER generation={e.dir.name} pid={pid} uid={uid} gid={gid} "
+                            f"accepted={int(accepted)}", flush=True)
+                      need(accepted, "unapproved peer generation")
+                      return con, peer
+                  except BaseException:
+                      con.close()
+                      raise
+          
+              def request(self, method, path, *, body=b"", expect=(200,), stream=False,
+                          inject=None, target=None, body_type="application/json"):
+                  need(not self.closed, "transport closed; no retry")
+                  need(method in {"GET", "POST", "DELETE"} and path.startswith("/") and
+                       not any(x in path for x in (" ", "\r", "\n")), "invalid fixture request")
+                  self.outcome = "NOT_SENT"
+                  try:
+                      con, peer = self.connect(self.engine.sock if target is None else target)
+                      with con:
+                          # Non-upgrade attached Exec uses the Engine API HTTP 200 stream.
+                          headers = (f"{method} {API}{path} HTTP/1.1\r\nHost: local\r\n"
+                                     f"Connection: close\r\nContent-Type: {body_type}\r\n"
+                                     f"Content-Length: {len(body)}\r\n\r\n")
+                          self.outcome = "UNKNOWN_NO_RETRY"
+                          # A client-side send intent, not a wire or server trace.
+                          print(f"SEND_INTENT method={method} stream={int(stream)} peer_pid={peer[0]}", flush=True)
+                          self.audit.append((method, path, peer, stream))
+                          con.sendall(headers.encode("ascii") + body)
+                          if inject is not None:
+                              inject()
+                              raise InjectedLoss("response intentionally withheld from client")
+                          if stream:
+                              result = self.read_exec(con)
+                          else:
+                              response = http.client.HTTPResponse(con, method=method)
+                              with response:
+                                  response.begin()
+                                  need(response.status in expect, f"unexpected Engine API status: {response.status}")
+                                  result = response.read(2_000_001)
+                                  need(len(result) <= 2_000_000, "response too large")
+                          self.outcome = "RESPONSE_RECEIVED"
+                          return result
+                  except (Hold, OSError, http.client.HTTPException):
+                      self.closed = True
+                      raise
+          
+              @staticmethod
+              def read_exec(con):
+                  with con.makefile("rb") as data:
+                      status = data.readline(1024)
+                      need(re.fullmatch(rb"HTTP/1\.1 200 [^\r\n]*\r\n", status),
+                           "unexpected non-upgrade Exec status")
+                      headers = {}
+                      for _ in range(40):
+                          line = data.readline(4096)
+                          if line == b"\r\n":
+                              break
+                          need(line.endswith(b"\r\n") and b":" in line, "invalid Exec header")
+                          key, value = line[:-2].split(b":", 1)
+                          key = key.lower()
+                          need(key and key not in headers, "duplicate or empty Exec header")
+                          headers[key] = value.strip().lower()
+                      else:
+                          raise Hold("too many Exec headers")
+                      need(headers.get(b"content-type") in {
+                          b"application/vnd.docker.multiplexed-stream", b"application/vnd.docker.raw-stream"
+                      } and not ({b"transfer-encoding", b"content-length", b"upgrade"} & headers.keys()),
+                           "unexpected Exec stream framing")
+                      frame = data.read(8)
+                      need(len(frame) == 8 and frame[:4] == b"\x01\0\0\0", "unexpected Exec frame")
+                      size = int.from_bytes(frame[4:], "big")
+                      need(size == len(MARK) and data.read(size) == MARK and data.read(1) == b"",
+                           "unexpected Exec output")
+                      return MARK
+          
+          
+          def call_json(tx, method, path, payload=None, expect=(200,), **kw):
+              raw = json.dumps(payload).encode() if payload is not None else b""
+              out = tx.request(method, path, body=raw, expect=expect, **kw)
+              return json.loads(out) if out else None
+          
+          
+          def identifier(value):
+              need(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value), "invalid resource id")
+              return value
+          
+          
+          def fixture(root):
+              src = root / "probe.c"
+              exe = root / "probe"
+              src.write_text(HELPER)
+              subprocess.run(["/usr/bin/cc", "-O2", "-static", "-o", exe, src],
+                             check=True, timeout=25, stdin=subprocess.DEVNULL)
+              out = io.BytesIO()
+              with tarfile.open(fileobj=out, mode="w") as archive:
+                  archive.add(exe, arcname="probe", recursive=False)
+              return out.getvalue()
+          
+          
+          def image(tx, tar):
+              out = tx.request("POST", "/images/create?fromSrc=-&repo=cj-p026-fixture&tag=local",
+                               body=tar, expect=(200,), body_type="application/x-tar")
+              need(out and all("error" not in json.loads(l) for l in out.splitlines()), "fixture import failed")
+              return "sha256:" + identifier(call_json(tx, "GET", "/images/cj-p026-fixture:local/json")["Id"].removeprefix("sha256:"))
+          
+          
+          def container_body(image_id, label):
+              return {"Image": image_id, "Cmd": ["/probe"], "Labels": {"cj.p026.case": label},
+                      "HostConfig": {"NetworkMode": "none", "ReadonlyRootfs": True,
+                                     "CapDrop": ["ALL"], "SecurityOpt": ["no-new-privileges"],
+                                     "Memory": 67108864, "PidsLimit": 32, "LogConfig": {"Type": "none"}}}
+          
+          
+          def observe_quiet(is_quiet, reason):
+              deadline = time.monotonic() + QUIET_SECONDS
+              while True:
+                  need(is_quiet(), reason)
+                  remaining = deadline - time.monotonic()
+                  if remaining <= 0:
+                      return
+                  time.sleep(min(0.1, remaining))
+          
+          
+          def systemctl(*args):
+              return subprocess.run(["systemctl", *args], capture_output=True, text=True,
+                                    check=True, timeout=8).stdout.strip()
+          
+          
+          def unit_state(unit):
+              return systemctl("show", "--property=ActiveState", "--value", unit)
+          
+          
+          def check_no_wake(a):
+              need(not daemon_pids() and not a.sock.exists(), "invalid activation precondition")
+              # A real systemd listener on A's exact private path, backed only by a marker service.
+              # Never use the runner's default Docker socket as the activation fixture.
+              prefix = a.dir.parent.name + "-activation"
+              listener, service = f"{prefix}.socket", f"{prefix}.service"
+              unit_dir = Path("/run/systemd/system")
+              marker = a.dir / "activation-marker"
+              created = []
+              try:
+                  for unit, source in (
+                      (service, "[Service]\nType=oneshot\nRemainAfterExit=yes\n"
+                                f"ExecStart=/usr/bin/touch {marker}\n"),
+                      (listener, f"[Socket]\nListenStream={a.sock}\nSocketMode=0600\n"
+                                 f"RemoveOnStop=yes\nService={service}\n"),
+                  ):
+                      path = unit_dir / unit
+                      with path.open("x") as f:
+                          created.append(path)
+                          f.write(source)
+                  systemctl("daemon-reload")
+                  systemctl("start", listener)
+                  need(unit_state(listener) == "active" and stat.S_ISSOCK(a.sock.lstat().st_mode)
+                       and unit_state(service) == "inactive" and not marker.exists(),
+                       "activation fixture not armed")
+                  refuse(Transport(a), "GET", "/version", a.sock)
+                  observe_quiet(lambda: not marker.exists() and unit_state(service) == "inactive"
+                                and unit_state(listener) == "active" and not daemon_pids(),
+                                "production transport triggered the synthetic activation fixture")
+                  # Positive control only after the no-dial window: bypass Transport to prove
+                  # this private listener actually can activate its harmless marker service.
+                  with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as control:
+                      control.settimeout(2)
+                      control.connect(str(a.sock))
+                      bounded_until(lambda: marker.exists() and unit_state(service) == "active", 5)
+                  need(not daemon_pids(), "activation control started a Docker daemon")
+              finally:
+                  try:
+                      if len(created) == 2:
+                          systemctl("stop", listener, service)
+                  finally:
+                      for path in created:
+                          path.unlink()
+                      if created:
+                          systemctl("daemon-reload")
+              need(not a.sock.exists(), "activation socket was not removed")
+              print(f"PASS ACTIVATION_FIXTURE_NO_DIAL window_s={QUIET_SECONDS} positive_control=marker_only",
+                    flush=True)
+          
+          
+          def refuse(tx, method, path, target=None):
+              try:
+                  tx.request(method, path, target=target)
+              except Hold:
+                  need(tx.outcome == "NOT_SENT" and not tx.audit and tx.closed, "rejection was too late")
+              else:
+                  raise Hold("previous-generation request was not refused")
+          
+          
+          def run(root):
+              a, b = Engine(root / "a"), Engine(root / "b")
+              try:
+                  check_no_wake(a)
+                  tar = fixture(root)
+                  a.start()
+                  ta = Transport(a)
+                  need(ta.request("GET", "/version"), "daemon version response missing")
+                  ia = image(ta, tar)
+                  cid = identifier(call_json(ta, "POST", "/containers/create?name=cj-p026-positive",
+                                             container_body(ia, "positive"), (201,))["Id"])
+                  ta.request("POST", f"/containers/{cid}/start", expect=(204,))
+                  xid = identifier(call_json(ta, "POST", f"/containers/{cid}/exec",
+                                             {"AttachStdout": True, "AttachStderr": True, "Tty": False,
+                                              "Cmd": ["/probe", "exec"]}, (201,))["Id"])
+                  need(ta.request("POST", f"/exec/{xid}/start",
+                                  body=b'{"Detach":false,"Tty":false}', stream=True) == MARK, "Exec marker missing")
+                  report = call_json(ta, "GET", f"/exec/{xid}/json")
+                  need(report.get("ContainerID") == cid and report.get("Running") is False and
+                       report.get("ExitCode") == 0 and {x[2][0] for x in ta.audit} == {a.process.pid}
+                       and sum(x[3] for x in ta.audit) == 1,
+                       "check/write/exec were not all witnessed on the expected engine")
+                  print("PASS SAME_ENGINE (independent peer-checked HTTP 200 Exec stream)", flush=True)
+          
+                  lost = Transport(a)
+                  witness = Transport(a)
+                  loss_path = "/containers/create?name=cj-p026-lost"
+                  def observe_before_drop():
+                      def found():
+                          matches = [c for c in call_json(witness, "GET", "/containers/json?all=1")
+                                     if "/cj-p026-lost" in c.get("Names", [])]
+                          if not matches:
+                              return False
+                          need(len(matches) == 1 and matches[0]["Labels"]["cj.p026.case"] == "lost",
+                               "unexpected loss witness")
+                          return True
+                      bounded_until(found, 5)
+                  try:
+                      call_json(lost, "POST", loss_path, container_body(ia, "lost"), (201,),
+                                inject=observe_before_drop)
+                  except InjectedLoss:
+                      need(lost.outcome == "UNKNOWN_NO_RETRY" and lost.closed, "missing unknown-result stop")
+                  else:
+                      raise Hold("lost response unexpectedly succeeded")
+                  try:
+                      lost.request("POST", loss_path)
+                  except Hold:
+                      need(len(lost.audit) == 1 and lost.audit[0][:2] == ("POST", loss_path),
+                           "unexpected second client send intent")
+                  else:
+                      raise Hold("ambiguous request was accepted again")
+                  print("PASS INJECTED_LOST_RECEIPT_NO_REPLAY (one client send intent, one visible resource; "
+                        "not a network fault or server request count)", flush=True)
+          
+                  stale_write, stale_exec = Transport(a), Transport(a)
+                  ta.request("POST", f"/containers/{cid}/kill", expect=(204,))
+                  a.stop()
+                  need(not daemon_pids(), "stopped daemon was not retired")
+                  with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as retired:
+                      retired.settimeout(2)
+                      try:
+                          retired.connect(str(a.sock))
+                      except (FileNotFoundError, ConnectionRefusedError):
+                          pass
+                      else:
+                          raise Hold("retired endpoint still accepts connections")
+                  observe_quiet(lambda: not daemon_pids(), "retired endpoint triggered startup")
+                  print("PASS RETIRED_ENDPOINT_NO_WAKE", flush=True)
+                  b.start()
+                  tb = Transport(b)
+                  need(tb.request("GET", "/version"), "replacement daemon not established")
+                  refuse(stale_write, "POST", "/containers/create?name=cj-p026-stale")
+                  refuse(stale_exec, "POST", f"/exec/{xid}/start", b.sock)
+                  inventory = call_json(tb, "GET", "/containers/json?all=1")
+                  need(inventory == [], "replacement engine contains unexpected resources")
+                  print("PASS DISTINCT_SOCKET_GENERATION_REFUSED (A retired, B has a different private socket; "
+                        "no stale client send intent; not same-path takeover)", flush=True)
+              finally:
+                  try:
+                      b.stop()
+                  finally:
+                      a.stop()
+          
+          
+          def main():
+              need(os.environ.get("CJ_P026_HOSTED_ONCE") == "1", "missing hosted runner guard")
+              need(os.geteuid() == 0 and os.uname().sysname == "Linux", "requires reviewed hosted Linux wrapper")
+              for tool in ("dockerd", "/usr/bin/cc", "systemctl"):
+                  need(shutil.which(tool), "required runner tool unavailable")
+              # All authorization and resource scope checks before the first fixture mutation.
+              # The same reviewed script verified the grant in a separate non-privileged process.
+              # Only its bounded non-secret receipt crosses the sudo boundary via stdin.
+              raw_receipt = sys.stdin.buffer.read(4097)
+              need(0 < len(raw_receipt) <= 4096, "invalid authorization receipt size")
+              record = json_object(raw_receipt)
+              need(set(record) == {"run_id", "attempt", "review_id", "review_hash", "grant_id", "grant_hash",
+                   "nonce_hash", "issued", "expires", "deadline_ns", "workflow_sha", "execution_sha", "pins_hash"}
+                   and record["run_id"] == os.environ.get("GITHUB_RUN_ID") and type(record["attempt"]) is int
+                   and record["attempt"] == 1 and os.environ.get("GITHUB_RUN_ATTEMPT") == "1"
+                   and record["workflow_sha"] == os.environ.get("GITHUB_WORKFLOW_SHA")
+                   and record["execution_sha"] == os.environ.get("GITHUB_SHA"), "authorization receipt identity mismatch")
+              need(all(type(record[k]) is int for k in ("review_id", "grant_id", "issued", "expires", "deadline_ns"))
+                   and all(type(record[k]) is str and re.fullmatch(r"[0-9a-f]{64}", record[k])
+                           for k in ("review_hash", "grant_hash", "nonce_hash", "pins_hash")), "invalid authorization receipt")
+              need(record["issued"] <= time.time() and time.time() + JOB_RESERVE < record["expires"]
+                   and time.monotonic_ns() + JOB_RESERVE * 10**9 < record["deadline_ns"], "grant window closed before consumption")
+              consume_once(record)
+              need(record["issued"] <= time.time() and time.time() + JOB_RESERVE < record["expires"] and
+                   time.monotonic_ns() + JOB_RESERVE * 10**9 < record["deadline_ns"], "consumed grant window closed; no retry")
+              print("PASS_SCOPED_GRANT_CONSUMED_SYNTHETIC_ONLY", flush=True)
+              for unit in ("docker.socket", "docker.service"):
+                  subprocess.run(["systemctl", "stop", unit], check=True, timeout=15)
+                  state = subprocess.run(["systemctl", "show", "--property=ActiveState", "--value", unit],
+                                         capture_output=True, text=True, check=True, timeout=5)
+                  need(state.stdout.strip() == "inactive", "default unit still active")
+              need(not daemon_pids() and not any(
+                  line.split()[-1:] in (["/run/docker.sock"], ["/var/run/docker.sock"])
+                  for line in Path("/proc/net/unix").read_text().splitlines()
+              ), "default engine or active default socket still present")
+              with tempfile.TemporaryDirectory(prefix="cjp026-", dir="/tmp") as d:
+                  run(Path(d))
+              print("PASS_SCOPED_HOSTED_SYNTHETIC_TRANSPORT_ONLY (not R2E release)", flush=True)
+          
+          
+          if __name__ == "__main__":
+              try:
+                  if sys.argv[1:] == ["--authorize-only"]:
+                      need(os.geteuid() != 0, "authorization verifier must be unprivileged")
+                      record = authorize(sys.stdin.buffer.read(MAX_GRANT + 1), os.environ)
+                      sys.stdout.buffer.write(canonical(record))
+                  elif len(sys.argv) == 4 and sys.argv[1] == "--pending-evidence":
+                      sys.stdout.buffer.write(canonical(pending_evidence(sys.argv[2], sys.argv[3])))
+                  elif sys.argv[1:] == ["--consume-and-run"]:
+                      main()
+                  else:
+                      raise Hold("invalid execution mode")
+              except Exception as exc:
+                  # No raw daemon logs, API payloads, credentials or paths in CI output.
+                  print("HOLD: " + (str(exc) if isinstance(exc, Hold) else type(exc).__name__), file=sys.stderr, flush=True)
+                  raise SystemExit(1)
+          CJ_P026_PY
+          )"
+          # Capture only the review/Grant digest receipt; no untrusted steps between verify and consume.
+          cj_receipt="$(printf '%s' "$cj_grant_raw" | /usr/bin/python3 -I -B -c "$cj_source" --authorize-only)"
+          unset cj_grant_raw
+          [[ -n "$cj_receipt" && ${#cj_receipt} -le 4096 ]]
+          printf '%s' "$cj_receipt" | sudo -n /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin \
+            CJ_P026_HOSTED_ONCE=1 GITHUB_RUN_ID="$GITHUB_RUN_ID" GITHUB_RUN_ATTEMPT="$GITHUB_RUN_ATTEMPT" \
+            GITHUB_WORKFLOW_SHA="$GITHUB_WORKFLOW_SHA" \
+            GITHUB_SHA="$GITHUB_SHA" /usr/bin/python3 -I -B -c "$cj_source" --consume-and-run
+          unset cj_receipt cj_source
