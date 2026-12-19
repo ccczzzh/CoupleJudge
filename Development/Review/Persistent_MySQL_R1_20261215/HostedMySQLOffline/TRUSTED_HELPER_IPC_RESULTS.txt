@@ -1,0 +1,15 @@
+test_activation_hold (test_trusted_helper.TrustedHelperTests.test_activation_hold) ... ok
+test_allocator_bad_order_and_alias (test_trusted_helper.TrustedHelperTests.test_allocator_bad_order_and_alias) ... ok
+test_allocator_collector_exact_ids (test_trusted_helper.TrustedHelperTests.test_allocator_collector_exact_ids) ... ok
+test_collector_rejects_wrong_resource (test_trusted_helper.TrustedHelperTests.test_collector_rejects_wrong_resource) ... ok
+test_exec_command_and_session_fence (test_trusted_helper.TrustedHelperTests.test_exec_command_and_session_fence) ... ok
+test_ipc_bad_proof_or_command_rejects_before_launch (test_trusted_helper.TrustedHelperTests.test_ipc_bad_proof_or_command_rejects_before_launch) ... ok
+test_packet_rejects_missing_credential_and_oversize (test_trusted_helper.TrustedHelperTests.test_packet_rejects_missing_credential_and_oversize) ... ok
+test_peer_pid_and_generation_mismatch (test_trusted_helper.TrustedHelperTests.test_peer_pid_and_generation_mismatch) ... ok
+test_real_local_process_channel_and_terminal (test_trusted_helper.TrustedHelperTests.test_real_local_process_channel_and_terminal) ... ok
+test_sql_observation_binds_real_local_namespace_and_candidate_session (test_trusted_helper.TrustedHelperTests.test_sql_observation_binds_real_local_namespace_and_candidate_session) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.170s
+
+OK

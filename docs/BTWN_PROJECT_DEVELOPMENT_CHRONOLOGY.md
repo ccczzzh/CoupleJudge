@@ -700,11 +700,19 @@ See [CJ-LL-015](https://github.com/ccczzzh/CoupleJudge/blob/0446196ddc44b57003d0
 - **限定边界：** 只实现合成离线顺序与边界接线，不具备真实可信采集器、实际私有跨进程 Helper 通道、真实 SQL/CLI、完整写入命令 recipe、真实恢复或运行验收；实际迁移入口仍无条件 HOLD。独立审核 PENDING，CI_PASS=NOT_ESTABLISHED；不触发 Actions、不签发真实 Grant/Secret、不操作 Docker/MySQL。后续独立审核通过及 Owner 批准后才可集成，并另批剩余真实接线、环境及运行前置安全核验。
 - RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。工时仍见唯一[估算入口](../RELEASE_EFFORT_ESTIMATE.md)，暂无可量化扣减。候选登记不改变 Main 当前权威状态，不新增 P0。
 
+### 2026-12-19 — PR141 合并及可信 Helper 本地跨进程接线候选（待限定独立审核）
+
+- PR141 独立审核 [#7875990059](https://github.com/ccczzzh/CoupleJudge/pull/141#issuecomment-7875990059) 全覆盖 PASS_SCOPED / APPROVE_SCOPED；Owner 批准固定 HEAD `11ed283c978c614b33570db099b5cefdbfffd592`，实际 Main [`5996f6bbe212fdfd4036f2d6b3c72be7ca664d73`](https://github.com/ccczzzh/CoupleJudge/commit/5996f6bbe212fdfd4036f2d6b3c72be7ca664d73)，[合并回读](https://github.com/ccczzzh/CoupleJudge/pull/141#issuecomment-7876096622)：8/8 Blob 匹配、Compare 文件差异 0、三类 Actions Runs=0；CI_PASS=NOT_ESTABLISHED。
+- 新增 [trusted_helper.py](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/trusted_helper.py) 与[定向测试](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_trusted_helper.py)。真实本地 Linux 独立 Python 子进程使用匿名 SOCK_SEQPACKET、继承私有 FD、内核逐消息 SCM_CREDENTIALS、PID/UID/starttime 核验、独立 Proof 验证及签名回执；仅验证固定阶段命令，不执行。接入模拟阶段回执前的 Proof/命令摘要绑定、精确 Exec inspect Helper/argv/退出状态、同 SQL 会话与 revision 校验，以及候选 Allocator 回执、固定四 GET collector 关联。原 PR139/141 文件及运行入口原样保留。
+- [最终结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRUSTED_HELPER_RESULTS.txt) 11/11、exit 0；[首轮失败](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRUSTED_HELPER_INITIAL_RESULTS.txt) 9/10 + 1 error，named AF_UNIX socket EPERM，改为匿名 socketpair，真实本地 IPC 实测通过；后续加强 Exec 命令/阶段回执绑定。中间原始结果、最终哈希、限制见[已有证据文件](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)。不跨版本累计，不重跑历史测试。
+- **尚未完成且保持 HOLD：** 同 UID 本地 IPC 不是生产权限隔离；真实 Engine 同代资源创建/可信 allocator 回执来源、volume/image/network/SQL probe 真实采集、完整写入/清理 recipe、真实 SQL capture、Hosted Alembic 配置/CLI/Exec dispatch、备份与独立恢复未实施。固定 SQL/CLI 仅候选命令描述和合成回执校验；未对 Docker/MySQL/SQL 执行操作。Workflow、生产 env.py、迁移入口不修改，不签发 Grant/Secret。独立审核 PENDING；本次有实际本地 IPC，不等于真实 Helper 容器或运行验收。
+- RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。工时仍见 [估算](../RELEASE_EFFORT_ESTIMATE.md)，64–109 / 70–121 h 条件预测不机械扣减，实际 UNKNOWN。无新增 P0。中央记录及历史档案作为同一下一候选待审，不另行未审核写 Main。
+
 ## 4. 尚未完成的实施路线
 
 | 顺序 | 工作 | 实施及验收条件 |
 |---|---|---|
-| 1 | Controller/Helper 最小离线集成及剩余可信接线 | 合成顺序接线候选与 11/11 定向测试已交付待审；实际可信资源采集、完整固定 recipe/命令白名单、私有跨进程 helper channel、真实 SQL session/CLI 仍未实施，须独立审核及另批接线，不得据合成结果释放运行 |
+| 1 | Controller/Helper 最小离线集成及剩余可信接线 | PR141 合成顺序已合并；本地匿名跨进程 Helper IPC 与候选资源/命令回执接线 11/11 待审；实际可信 Engine 资源创建/采集、完整写入 recipe、生产隔离及真实 SQL/CLI/Exec 仍未实施，不得据此释放运行 |
 | 2 | 固定真实环境及单次授权 | 核对镜像/依赖/工作流/源码、源与恢复目标、预算、隔离、一次性 Grant、Owner 审批；旧 Grant 不复用，未知结果停止 |
 | 3 | MySQL 源库与独立恢复 | 合成数据、独立容器/卷/UUID、无外部访问；实际 CLI 0001–0009、四触发器、备份哈希、独立恢复及行/元数据对账；不触碰历史卷 |
 | 4 | 0009→0010 与业务并发 | 实际 Alembic revision、InnoDB 锁序/并发/回滚、账户注销与会话撤销；失败停止，不重放 |
