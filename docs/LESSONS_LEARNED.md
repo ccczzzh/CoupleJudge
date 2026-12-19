@@ -2,9 +2,9 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.35
+**Version:** 4.36
 
-**Created / updated:** 2026-12-17 (Europe/London)
+**Created / updated:** 2026-12-19 (Europe/London)
 
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -1969,3 +1969,10 @@ Version 4.34 adds the R2C recurrence and preserves R2B and all earlier findings.
 - **Inventory clarification.** The PR125 review flagged a comparison between business operations and an older health-inclusive count. Normalize method plus path and health scope before inferring missing coverage. See the dated reconciliation in [TODO](../TODOLIST.md). Matching paths alone cannot prove matching disclosure or authorization.
 
 Version 4.35 records CJ-LL-116/117, scoped preparation and delivery follow-ups, and the API count distinction. Historical failures and all execution holds remain in force.
+
+### CJ-LL-116 / CJ-LL-117 — scoped Hosted Linux follow-up (2026-12-19)
+
+- [Independent runtime PASS_SCOPED](https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7871024375) for Run 50512367362 / Job 155859284894 establishes disposable Linux private-socket marker transport only, not Windows R2E or real MySQL. Earlier failures remain; Windows HOLD remains current. Reuse peer/generation binding including independent Exec, marker/retired endpoint no-wake, injected loss no-replay and distinct socket refusal. Injection proves client send intent and one witness resource, not real network fault/server count or same-path takeover. General Exec and hosted MySQL need distinct scoped evidence. Do not repeat accepted fixture or raw.sock/PIDFD exploration. Retain UNKNOWN_NO_RETRY and unconditional R2E transport HOLD.
+- [Actual run and cleanup](https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7870964344) records one consumed Grant, job-local marker and Owner UI Secret deletion, not cross-VM durable ledger or API-verified deletion; preserve pending snapshot, protection and billing evidence limitations. No new error ID, closure or operational authorization.
+
+Version 4.36 appends scoped evidence to existing CJ-LL-116/117; previous records and execution holds retained, no tests rerun.
