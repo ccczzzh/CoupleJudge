@@ -226,3 +226,9 @@ Owner 同意复用草案：操作日志自生成 30 日、权利请求审计摘�
 ## 2026-12-19：PR #133 已按 Owner 单独授权仅合并文档
 
 Owner 批准将 [PR #133](https://github.com/ccczzzh/CoupleJudge/pull/133) 已独立审核的固定文档候选 `8ee1f275ea248884133a233ca275b1d68b466385` 合并到 main。已合并并回读 [main `3dd065abd47d74170bee3e6d1dba4a9e32dcc5d4`](https://github.com/ccczzzh/CoupleJudge/commit/3dd065abd47d74170bee3e6d1dba4a9e32dcc5d4)；父提交顺序为原 main `669271d46ab7630f2bbee81f6e466d2b7c84598c`、已审 HEAD `8ee1f275ea248884133a233ca275b1d68b466385`。相对原 main 只改一份保留矩阵 Markdown（+17/−0），Blob `645f933e8bba45b061d59bb67fe1a5ebfa397fd0` 与独立审核版本一致。未授权或执行隔离恢复、数据库／备份操作、删除、轮换、清理或发布；不把文档通过视作 Open Gate 实现或验收。P0-28 / G04 / G05 OPEN，G02 BLOCKED，R2E HOLD，V1 NO-GO。
+
+## 2026-12-19：Owner 确认 P0-28 隔离演练验收目标
+
+Owner 选定 **RPO ≤24 小时／RTO ≤4 小时**，作为 [PR #133 合并后的 §4.1](https://github.com/ccczzzh/CoupleJudge/blob/3dd065abd47d74170bee3e6d1dba4a9e32dcc5d4/docs/security-privacy/CJ_P0_28_Retention_Matrix_Draft.md#L89-L104) 后续隔离演练的验收目标。RPO 是允许的数据损失上限；RTO 从演练前固定的计时起点到达到可安全开放条件，包含重施已核准的清空、撤权和验证，不在导入结束时提前停止计时。目标已确认，尚无实测，不等于达标或授权实际开放。
+
+本批准只确认验收目标，不启用暂定 30 日备份保留，不授权执行演练、访问或修改受保护备份、数据库或真实数据，不批准轮换、清理、恢复或发布。隔离目标身份、适用 G02/G03 前置条件和专项运行授权仍待落实；P0-28 / G04 / G05 OPEN，G02 BLOCKED，R2E HOLD，V1 NO-GO。
