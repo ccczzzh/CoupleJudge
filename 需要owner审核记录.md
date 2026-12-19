@@ -180,3 +180,9 @@ Owner 确认 [字段清单和验收条件固定版本](https://github.com/ccczzz
 - [草稿 PR #131](https://github.com/ccczzzh/CoupleJudge/pull/131)｜Base `9c352c865d5eef19e5cb978d57e4609956bb2b89`｜HEAD `b5bc92f0899ee68393531b84321186263de5529d`｜1 个提交、1 个[现有保留矩阵文件](https://github.com/ccczzzh/CoupleJudge/blob/b5bc92f0899ee68393531b84321186263de5529d/docs/security-privacy/CJ_P0_28_Retention_Matrix_Draft.md)，+15/-5。复用既有 STEP 05D.2 权限及已审字段和测试范围，不另起矩阵、不重写现有实现。
 - **已完成：** 记录解绑提示、按本人/原关系的 30 天未访问规则、主动/自动清空的同一范围以及恢复旧备份后不得复活。成功回读并对账文件范围及草稿状态；候选 Actions 运行数 0。
 - **未执行：** 无代码实现、Docker、数据库、删除任务、备份清理、合并或运行验收。本 PR 的限定文档审核尚未发起。普通日志、权利审计摘要及新备份物理保留期限保持原提议和待审状态，不以历史区 30 天规则代替。P0‑28 仍 OPEN，发行工时预测不扣减。
+
+## 2026-12-19：PR #131 独立只读增量审核 PASS_SCOPED
+
+Owner 转交独立审核报告，结论 **PASS_SCOPED（固定文档增量）**。已回读 [草稿 PR #131](https://github.com/ccczzzh/CoupleJudge/pull/131)：Base `9c352c865d5eef19e5cb978d57e4609956bb2b89`、HEAD `b5bc92f0899ee68393531b84321186263de5529d`、HEAD Blob `42e39165548925d54d1b165fc8d05203c05e2703`。仅 1 个提交、1 个保留矩阵文档，+15/-5。审核覆盖变更边界、解绑提示和 30 天有效访问计时、个人历史字段隔离、仅本人可清空与失败停止、旧备份防复活和各类期限边界。独立审核未执行实机或修改；现有证据直接复用，不重跑历史测试。
+
+**仍未执行**：30 天计时及并发、字段隔离、清空幂等、备份恢复防复活的技术实现和实机验收。PR #131 仍草稿，未批准合并；日志、审计及备份实际期限待审。状态保持 P0‑28 OPEN / G02 BLOCKED / G04/G05 OPEN / R2E HOLD / V1 NO‑GO。
