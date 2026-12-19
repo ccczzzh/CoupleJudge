@@ -355,3 +355,9 @@ Owner 接受固定 `29baba41123502457866e0ce99734ba676638105` 的独立 PASS_SCO
 - **独立结论：`PASS_SCOPED`，仅限 A/B/C 离线增量及其证据。** A：仅保留绑定槽的只读观察，阻断 Exec 和资源写入；B：迁移 callable 无条件 HOLD；C：非零 Exec 在离线分类器中保留证据并关闭 transport，公共 Exec 仍 HOLD。基于[原始 HOLD](https://github.com/ccczzzh/CoupleJudge/pull/139#issuecomment-7872030936)、[A 项交付](https://github.com/ccczzzh/CoupleJudge/pull/139#issuecomment-7872326761)、[A/B/C 交接](https://github.com/ccczzzh/CoupleJudge/pull/139#issuecomment-7872480564)和固定源码及原始字节证据，A 11/11、B/C 6/6、历史 26/26 分别按原版本和范围复用，未重跑。结论来自本次独立只读复审，在此登记，未提交 GitHub Review。
 - **合并覆盖：尚未核实全量通过。** 原 HOLD 到固定 HEAD 的复审是 2 个提交／8 个文件的差异，不应替代完整 PR 的审核。未找到 GitHub 中覆盖其余差异的独立通过记录；应优先确认贯穿全 PR 的覆盖，最少补核首版未被 A/B/C 重审的 `authorization.py`、`targets.py`，及 `test_offline.py`、`EVIDENCE.txt`、TODO、工时记录内尚未被独立结论覆盖的首版改动（如有）。已通过的 A/B/C 及仍有效历史证据不重复审核或测试。全量覆盖、退出 Draft、必需检查和适用合并条件未核实前，不合并。
 - 本次只更新集中审核记录，未改 PR 分支、main、草稿状态或运行配置。禁止把此记录当成执行授权；`RUNTIME_AUTHORIZATION=HOLD / P0-26=OPEN / R2E=HOLD / G02=BLOCKED / FIFO=NOT_RELEASED / V1=NO-GO`，无新增 P0。
+
+### PR #139 — 同一固定 HEAD 的剩余范围补审：`HOLD`（完整 PR）
+
+- 对 HEAD `7cb4b8454a7bd7b5cfcafdb357ee661a6690cb31` 补审此前未覆盖的授权、目标校验及相关首版测试和文档。**A/B/C 离线 `PASS_SCOPED` 不变，完整 PR 不建议合并。**
+- **必须修正：** [`targets.py:170–201`](https://github.com/ccczzzh/CoupleJudge/blob/7cb4b8454a7bd7b5cfcafdb357ee661a6690cb31/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/targets.py#L170-L201) 的 `HostedSyntheticProof.verify_and_mark()` 仍可接收调用方提供的连接，在未接入可信 controller/helper 的候选中执行 SQL 探测、回滚并设置供迁移使用的连接标记。主迁移 callable 的无条件 HOLD 不覆盖该独立入口；这不是生产迁移已被绕过的证据，也不撤销 B 项针对主 callable 的通过。最小修正是在可信集成获批前将纯校验与数据库副作用拆开，默认禁止该候选触碰连接或设置 marker。增加一个离线负例，证明直接调用在访问连接之前即 HOLD；沿用原草稿。
+- **不扩大修复：** 授权逻辑与 S/T 证据验证仍是注入输入的离线候选；同账号审批、模拟 Grant 消费、目标观察及恢复证据不构成现场授权。保留历史 26/26、A 11/11、B/C 6/6 的原范围，未重跑。不新增 P0、不触发运行、不合并。
