@@ -5,10 +5,17 @@
 > **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
 
 
-## 2026-12-19 — PR139 最终限定审核及合并（当前状态；取代下方历史待审状态）
+## 2026-12-19 — P0-26 Controller / Helper 离线接线候选（待限定独立审核）
+
+- 固定参考 Main `82be003fa06e8a701929f77a03bc9aaeaab19599`（PR140 文档集成）；[PR139](https://github.com/ccczzzh/CoupleJudge/pull/139) 已审核原模块原样复用。主开发当前单一写入候选；仅 review-only [Controller / Helper](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/controller_helper.py) 与[定向测试](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_controller_helper.py)，复用既有授权、原子模拟消费、四槽只读 inspect、S/T 投影、Proof、PhaseFence、Exec 分类。Helper 先验 proof，再接收合成 phase 回执；核对同一模拟 session、namespace、UUID、目标和精确 revision，源成功及独立恢复证据后才允许目标阶段。失败终止、实例不重试，不声称跨实例/VM 防重放。
+- [最终原始结果](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/CONTROLLER_RESULTS.txt) 11/11 方法、exit 0；首轮 10/10 后完善 proof-before-receipt、追加篡改反例，仅重测受影响的新集成；[证据与哈希](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)。既有 PR130 5/5、PR105、PR136、PR139 历史证据、B6.3、B4 及 CJ-LL-116/117 在原范围复用，未重跑历史测试。
+- **限定边界：** 只实现合成离线顺序与边界接线，不具备真实可信采集器、实际私有跨进程 Helper 通道、真实 SQL/CLI、完整写入命令 recipe、真实恢复或运行验收；实际迁移入口仍无条件 HOLD。独立审核 PENDING，CI_PASS=NOT_ESTABLISHED；不触发 Actions、不签发真实 Grant/Secret、不操作 Docker/MySQL。后续独立审核通过及 Owner 批准后才可集成，并另批剩余真实接线、环境及运行前置安全核验。
+- RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。工时仍见唯一[估算入口](RELEASE_EFFORT_ESTIMATE.md)，暂无可量化扣减。候选登记不改变 Main 当前权威状态，不新增 P0。
+
+## 2026-12-19 — PR139 最终限定审核及合并（历史合并基线；本候选进展见上）
 
 - 最终 SQL session entry 修复及剩余差异独立审核 PASS_SCOPED，FULL_PR_REVIEW_COVERAGE=COMPLETE；固定 HEAD `3eaf9afa86a82b87c88ba9643e5bf9755bc81aae`，实际 [PR139](https://github.com/ccczzzh/CoupleJudge/pull/139) 合并 `0446196ddc44b57003d0f0ec1e06bbabf1bad289`，Tree `110995daff1ee2c28f95a8de40a4f72d112e273b`；[Owner 审核及远端回读记录](https://github.com/ccczzzh/CoupleJudge/blob/7496950e0ba3344e58b728c9f19d9cb6e7bc6382/需要owner审核记录.md)。历史 HOLD 及分阶段测试证据保留，不合计为最终 CI PASS。
-- 下一步为可信 Controller/Helper 最小必要离线集成（Owner 已授权，尚未实施）；真实 MySQL、迁移、恢复、H3 及完整 G02 未验收。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。历史授权已消费不可复用。工时见现有估算，不扣减。
+- 当时下一步为可信 Controller/Helper 最小必要离线集成（Owner 已授权；该时点尚未实施，本候选进展见上）；真实 MySQL、迁移、恢复、H3 及完整 G02 未验收。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。历史授权已消费不可复用。工时见现有估算，不扣减。
 
 ## 2026-12-19 — PR139 A/B/C 限定修正完成，统一独立增量复审待定（历史状态，已由上方最终记录取代）
 

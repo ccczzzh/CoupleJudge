@@ -5,7 +5,8 @@
 ## 1. 当前预测
 
 - 初始估算日期：2026-12-13（Europe/London）。
-- 最近核对：2026-12-19，[限定独立运行验收](https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7871024375)；Hosted Synthetic Transport 5/5 完成，真实 MySQL、H3/等效条件及 R2E/G02 未关闭；暂无可量化工时变化，保留两种情景。
+- 最近核对：2026-12-19，[Controller / Helper 离线候选证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)；11/11 定向模拟方法，待独立审核，暂无可量化变化；真实 MySQL 与运行门禁未关闭。
+- 此前核对：2026-12-19，[限定独立运行验收](https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7871024375)；Hosted Synthetic Transport 5/5 完成，真实 MySQL、H3/等效条件及 R2E/G02 未关闭；暂无可量化工时变化，保留两种情景。
 - 历史核对：2026-12-18，依据 [PR127 合并基线](https://github.com/ccczzzh/CoupleJudge/commit/3513f80604077e8c03134c22b292a1ecadf31ed3) 和[主 TODO](TODOLIST.md) 的 G02 兼容性评估。迁移入口与内部网络目标存在冲突，现有追加路径情景继续保留。
 - 历史核对：2026-12-16，依据 main `1dcc7ec5ffce212ecf8c76a7b78def65addc493f` 和 [R2C 失败与只读调查](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781)。已定位空闲缓存与唤醒时序，创建前阻塞仍在，尚无量化工时变化。
 - 历史核对：2026-12-14；依据固定 main `32146f7db268c17ae3eae092d06f589a5bb813b0`、[主 TODO](TODOLIST.md)、[最新条件输入](https://github.com/ccczzzh/CoupleJudge/pull/114#issuecomment-7712407286)、[G02 源码限定独立审核](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7715489916) 及 [PR120 历史证据对账审核](https://github.com/ccczzzh/CoupleJudge/pull/120#issuecomment-7715514003)。后两项仅为固定候选审核，未进入 Main。
@@ -59,6 +60,8 @@
 | 2026-12-19 | [PR139 HOLD](https://github.com/ccczzzh/CoupleJudge/pull/139#issuecomment-7872030936) 后 A 项只读 fail-closed 候选；[11 项定向证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/A_RESULTS.txt) | UNKNOWN | 64–109 / 70–121 | TBD | 仅收紧离线操作权限；B/C、可信控制器及真实集成仍缺，未有可量化剩余范围变化；原预测仅条件情景，非上限。 |
 
 | 2026-12-19 | [PR139 B/C 定向结果](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/BC_RESULTS.txt)；6/6 离线方法，A 11/11 复用，统一复审待定 | UNKNOWN | 64–109 / 70–121 | TBD | 迁移 callable 拒绝、Exec 非零终态的离线修正已交付；真实可信接线和完整运行验收仍缺，暂无量化工时变化。 |
+
+| 2026-12-19 | [Controller / Helper 离线接线候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)；11/11 新增定向方法，待独立审核 | UNKNOWN | 64–109 / 70–121 | TBD | 只验证模拟 proof/会话/阶段流程；真实可信采集、进程通道、CLI、恢复和运行门禁仍待完成，未量化扣减。 |
 
 ## 5. 导航
 
