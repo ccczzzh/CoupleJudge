@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.36
+**Version:** 4.37
 
 **Created / updated:** 2026-12-19 (Europe/London)
 
@@ -1976,3 +1976,9 @@ Version 4.35 records CJ-LL-116/117, scoped preparation and delivery follow-ups, 
 - [Actual run and cleanup](https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7870964344) records one consumed Grant, job-local marker and Owner UI Secret deletion, not cross-VM durable ledger or API-verified deletion; preserve pending snapshot, protection and billing evidence limitations. No new error ID, closure or operational authorization.
 
 Version 4.36 appends scoped evidence to existing CJ-LL-116/117; previous records and execution holds retained, no tests rerun.
+
+### CJ-LL-116 / CJ-LL-117 — local IPC candidate follow-up (2026-12-19)
+
+- Separate local offline test observed named AF_UNIX socket creation EPERM before child launch (9/10 plus one error; no Docker involved). This is an observed environment restriction, not proof of the prior Windows transport root cause. [Original and final evidence](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt). Change to anonymous inherited SOCK_SEQPACKET and kernel per-message SCM_CREDENTIALS; actual local child process exchange passed in subsequent 10/10 and final 11/11 targeted methods. No named listener or external socket, no permission escalation, no repeat of historical transport tests. Same UID does not establish production privilege isolation; actual same-daemon allocation/SQL/CLI/Exec/restore remain HOLD. Retain all original CJ-LL-116/117 limitations and failure evidence, no new P0 or error closure.
+
+Version 4.37 appends scoped local IPC development evidence; runtime holds unchanged.
