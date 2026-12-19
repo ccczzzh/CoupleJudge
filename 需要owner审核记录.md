@@ -196,3 +196,9 @@ Owner 批准仅合并 [PR #131](https://github.com/ccczzzh/CoupleJudge/pull/131)
 Owner 同意复用草案：操作日志自生成 30 日、权利请求审计摘要结案后 90 日、新备份暂按 30 日（须先验证满足恢复目标）；防复活的独立处置记录保留至最后相关旧备份不可恢复并完成核验。仅作为待验证方案，不改变历史区 30 天未访问规则或旧备份保护。
 
 [草稿 PR #132](https://github.com/ccczzzh/CoupleJudge/pull/132)，Base `80f47c881b3db34b1e7f2f49df271bfdfca5fb99`，HEAD `2d35553aad653c22fa872c62c0572dd8a1f501b2`，1 个提交、1 个保留矩阵文档，+3/-1。范围及远端字节已回读；Actions 运行数 0。未独立审核或合并；未改代码、启用清理或操作备份，无 Docker / 数据库或恢复验证。P0‑28 OPEN，R2E HOLD，工时预测不变。
+
+## 2026-12-19：PR #132 独立文档审核 PASS_SCOPED
+
+- **已完成：** Owner 转交独立审核结论，并确认仅在本记录登记。独立审核人对 [PR #132 固定文档增量](https://github.com/ccczzzh/CoupleJudge/compare/80f47c881b3db34b1e7f2f49df271bfdfca5fb99...2d35553aad653c22fa872c62c0572dd8a1f501b2)给出 **PASS_SCOPED（仅文档）**。Base `80f47c881b3db34b1e7f2f49df271bfdfca5fb99`，HEAD `2d35553aad653c22fa872c62c0572dd8a1f501b2`，文档 Blob `4b9c2504f5e8d615e769cc27e1ae913dadf3e06e`。只改既有保留矩阵第 3 节，1 个提交、1 个 Markdown 文件（+3/-1）。本条复用 Owner 转交的独立审核结果，不是主开发签发的独立审核或 GitHub Review。
+- **通过范围：** 操作日志与权利请求审计摘要的暂定期限、以恢复目标及隔离恢复验收为前提的新备份暂定期限，以及独立防复活处置记录的保留与防回滚边界，仅获文档确认。个人历史区 30 天未访问规则及现有受保护备份不变。
+- **未执行／仍待验证：** 未获合并授权，未合并、未启用清理、未运行测试或触发 Actions，未操作 Docker、数据库或备份。实际起算及到期、日志最小化、恢复目标、隔离恢复防复活及处置记录生命周期仍待技术验证。P0‑28 OPEN / G04/G05 OPEN / G02 BLOCKED / R2E HOLD / V1 NO‑GO。文档通过不关闭任何实施、合规或发布门禁。
