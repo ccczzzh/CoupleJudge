@@ -31,6 +31,14 @@ class User(Base):
         unique=True
     )
 
+    # Closed accounts retain their historical UUID. On explicit re-registration,
+    # move the existing provider identity out of the unique current-login slot.
+    # Retention/erasure of this identity remains subject to G04/G05.
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime())
+    closed_wechat_openid: Mapped[str | None] = mapped_column(
+        String(100).with_variant(String(100, collation="utf8mb4_bin"), "mysql")
+    )
+
     avatar_url_weixin: Mapped[str | None] = mapped_column(String().with_variant(Text(), "mysql"))
 
     sex: Mapped[str | None] = mapped_column(String().with_variant(String(32), "mysql"))
