@@ -58,6 +58,8 @@
 
 | 2026-12-19 | [PR139 HOLD](https://github.com/ccczzzh/CoupleJudge/pull/139#issuecomment-7872030936) 后 A 项只读 fail-closed 候选；[11 项定向证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/A_RESULTS.txt) | UNKNOWN | 64–109 / 70–121 | TBD | 仅收紧离线操作权限；B/C、可信控制器及真实集成仍缺，未有可量化剩余范围变化；原预测仅条件情景，非上限。 |
 
+| 2026-12-19 | [PR139 B/C 定向结果](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/BC_RESULTS.txt)；6/6 离线方法，A 11/11 复用，统一复审待定 | UNKNOWN | 64–109 / 70–121 | TBD | 迁移 callable 拒绝、Exec 非零终态的离线修正已交付；真实可信接线和完整运行验收仍缺，暂无量化工时变化。 |
+
 ## 5. 导航
 
 [中央执行入口](PROJECT_CONTROL_CENTER.md) · [AI 执行规则](AGENTS.md) · [主 TODO](TODOLIST.md) · [项目 README](README.md) · [文档索引](docs/INDEX.md) · [发行范围](docs/product/BTWN_V1_0_RELEASE_SCOPE.md) · [最新 Handover 所在目录](docs/)。

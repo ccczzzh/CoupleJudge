@@ -171,6 +171,7 @@ class Reader:
     def eof(self):
         return not self.buf and not self._fill()
     def response(self,op):
+        need(not op.stream or op.status == 200,"Exec start requires HTTP 200")
         line=self.line(1024)
         m=re.fullmatch(rb"HTTP/1\.[01] ([0-9]{3}) [^\r\n]*\r\n",line)
         need(m is not None and int(m[1])==op.status,"HTTP status")
@@ -233,6 +234,7 @@ class BoundTransport:
         self.slots=slots or IdentitySlots(generation,rid,digest)
         self.g,self.ops,self.lease,self.connector,self.clock=generation,tuple(operations),dict(lease),connector,clock
         self.pos=0;self.closed=False;self.outcome="NOT_SENT"
+        self.exec_evidence=None
     def step(self,name):
         need(not self.closed,"transport closed; no retry")
         con=None
@@ -260,6 +262,26 @@ class BoundTransport:
             raise
         finally:
             if con is not None:con.close()
+    def _finish_exec(self,exec_id,out,err,raw_inspect):
+        """Offline classification only. Does not dispatch or enable Exec."""
+        need(not self.closed,"transport closed; no retry")
+        try:
+            need(hex64(exec_id) and type(out) is bytes and type(err) is bytes
+                 and len(out)+len(err)<=MAX_BODY,"invalid Exec evidence")
+            row=json_object(raw_inspect)
+            need(row.get("ID")==exec_id and row.get("Running") is False
+                 and type(row.get("ExitCode")) is int and 0<=row["ExitCode"]<=255,
+                 "unverified Exec status")
+            code=row["ExitCode"]
+            self.exec_evidence=(out,err,code)
+            if code:
+                self.outcome="EXEC_FAILED_NO_RETRY"
+                raise Hold("nonzero Exec exit; stop all further operations")
+            # A zero result in this offline classifier cannot authorize a phase.
+            return self.exec_evidence
+        except BaseException:
+            self.closed=True
+            raise
     def exec_result(self,start_name,inspect_name,exec_id):
         """Reserved interface; no Exec operation before trusted helper integration."""
         self.closed=True

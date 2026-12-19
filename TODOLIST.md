@@ -5,6 +5,12 @@
 > **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
 
 
+## 2026-12-19 — PR139 A/B/C 限定修正完成，统一独立增量复审待定
+
+- 基于 A 项固定候选 `5570873ded32ee670e44a9878cddb03d880d9e96`，按 [HOLD 审核](https://github.com/ccczzzh/CoupleJudge/pull/139#issuecomment-7872030936) 修正剩余 B/C。B：Hosted migration callable 无条件 HOLD，任何调用者提供的 proof/lease/revision/context 均无法进入迁移执行。真实可信 capability/CLI/revision 接线尚未实施。C：仅离线退出状态分类，非零退出保留 stdout/stderr/exit code，锁定失败终态并禁止后续请求；Exec stream 只接受 HTTP 200。公共 Exec 入口及 A 项写入限制继续 HOLD，真实 phase 集成待审。
+- [定向原始输出](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/BC_RESULTS.txt) 6/6、exit 0，包含自签 proof 拒绝、非零后合法观察及模拟获准写入均不发送、错误状态及 HTTP 201/204 拒绝；复用 A 的 11/11 和首版历史 26/26，仅按各自适用范围。[命令及源码摘要](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)。
+- [PR139](https://github.com/ccczzzh/CoupleJudge/pull/139) 一次 A/B/C 限定独立复审；当前仅候选交付，不签发可执行 PASS。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD；G02=BLOCKED；FIFO=NOT_RELEASED；V1=NO-GO。无实际 Docker/数据库/迁移/Grant/Secret，工时仍见估算文件。
+
 ## 2026-12-19 — PR139 HOLD 后 A 项限定离线修正（待独立复核）
 
 - [独立 HOLD #7872030936](https://github.com/ccczzzh/CoupleJudge/pull/139#issuecomment-7872030936)；Owner 仅授权现有 P0-26 范围。A：默认拒绝全部资源写操作、Exec、volume/image 读及广域列表，只保留 observe GET /version、/info 与 S/T/S_HELPER/T_HELPER 槽绑定的容器 inspect；槽须匹配 Run、计划 SHA256、daemon generation 且 write-once。exec_result 本身 HOLD。无真实采集、授权凭证或连接工厂；完整固定 recipe/可信 helper 命令与 phase 门禁尚未实施。

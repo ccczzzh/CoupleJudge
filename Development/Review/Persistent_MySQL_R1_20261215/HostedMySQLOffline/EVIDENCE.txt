@@ -56,3 +56,13 @@ ce6e15636fa33580aa3fcffc03eb4dd00a223af2303f500b7ca060158d4aff92  transport.py
 c28b4c7a099d8c97a37334476712dc43c7247ef7284c3ec7c2fb10594f08f8d4  test_offline.py
 1674b8ccf78210b3d692cbe2934daa05f68f36ee7f9cf5177ea65eeff9369300  A_RESULTS.txt
 8a25468a5a74a08b1cc82ececd16e499ffc15f8b7ad84448083250b40b53e07d  OFFLINE_RESULTS.txt
+
+--- PR139 B/C-only follow-up (2026-12-19) ---
+Base 5570873ded32ee670e44a9878cddb03d880d9e96; A-only 11/11 and historical 26/26 retained at their prior scopes. B: run_hosted_branch now raises HOLD before touching caller objects, including caller-signed proof/lease/restore witness. The old branch body remains in Git history; no callable can run migrations. C: private offline _finish_exec classifies a supplied inspect row after ID/Running/ExitCode validation, retains stdout/stderr/exit code, sets EXEC_FAILED_NO_RETRY and permanently closes transport on nonzero, rejects malformed status with closure; Reader requires 200 for stream. No Exec dispatch / phase release: public exec_result still HOLD and A admission unchanged. The private classifier is not proof of actual delivery or a trusted phase fence. Future integration requires the same checks before any phase advance; no live activation.
+Local Windows Python 3.11.9; command:
+python -B -c 'import sys,unittest;import test_offline; names=["MigrationBranchTests","TransportTests.test_nonzero_exec_exit_retains_evidence_and_blocks_next_operation","TransportTests.test_exec_exit_zero_and_invalid_status_offline_only","TransportTests.test_exec_start_requires_http_200","TransportTests.test_reader_stream_parser_retained_offline_only"];suite=unittest.TestLoader().loadTestsFromNames(names,test_offline);r=unittest.TextTestRunner(verbosity=2).run(suite);raise SystemExit(not r.wasSuccessful())'
+Exit 0; 6/6 final methods, subtests not counted separately. Initial development run 6/6, final run strengthens the simulated allowlisted write negative case. The reader method is affected by the HTTP status guard. Only fake sockets/context/SQL witnesses, no live migration, real API, Docker, DB, Actions, Grant or Secret. The write test mocks allowlists solely in its local fixture. No executable review pass. Other A tests and all unaffected prior evidence reused. Original raw BC_RESULTS.txt captured with CRLF; exact local SHA256:
+e50a10bd1289343b8a2aee1ff91ecc10915d446b0f7a5b6aba4ea91e550ae0c0  migration_branch.py
+491bb48916d62e8fff3a41adf32b93faa1cf47e0dbe98d1cf1874299f5e3015c  transport.py
+63f2bb5e939b1cc4bd2b9429b203087196ee7a2f945edc1ef13284a6b6754b6f  test_offline.py
+12f50fd1fce2b2dec52832ec41560268be3fe28b5e142ba26e9edaafe0207a0e  BC_RESULTS.txt

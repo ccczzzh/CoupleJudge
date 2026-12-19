@@ -187,6 +187,56 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(tr.Reader(FakeSocket(raw),10,lambda:1).response(op),(b"abcdef",b"err"))
         for bad in (stream(frame(3,b"bad")),stream(b"\x01\0\0\0"+(999999).to_bytes(4,"big"))):
             with self.assertRaises(a.Hold):tr.Reader(FakeSocket(bad),10,lambda:1).response(op)
+    def test_nonzero_exec_exit_retains_evidence_and_blocks_next_operation(self):
+        for code in (1,7,255):
+            with self.subTest(code=code):
+                sock=FakeSocket(response(b'{}'));tx,calls=make_tx([GET],[sock])
+                row=a.canonical({"ID":h("a"),"Running":False,"ExitCode":code})
+                with self.assertRaisesRegex(a.Hold,"nonzero Exec"):
+                    tx._finish_exec(h("a"),b"partial output",b"error",row)
+                self.assertEqual(tx.exec_evidence,(b"partial output",b"error",code))
+                self.assertEqual(tx.outcome,"EXEC_FAILED_NO_RETRY")
+                self.assertTrue(tx.closed)
+                # Even the next valid observation cannot dispatch.
+                with self.assertRaises(a.Hold):tx.step("info")
+                # Model a future allowlisted write in an isolated fixture only.
+                # Patch both allowlists so the closed-state check is independently tested.
+                write=tr.Operation("write","POST","/containers/"+h("b")+"/start",b"",204,"create")
+                with patch.object(tr,"_permitted_template",return_value=True), patch.object(tr,"_permitted",return_value=True):
+                    pending=FakeSocket(response(b""));writer,write_calls=make_tx([write],[pending])
+                    with self.assertRaisesRegex(a.Hold,"nonzero Exec"):
+                        writer._finish_exec(h("a"),b"partial output",b"error",row)
+                    with self.assertRaisesRegex(a.Hold,"transport closed"):
+                        writer.step("write")
+                    self.assertEqual(write_calls,[])
+                    self.assertEqual(pending.sends,[])
+                with self.assertRaises(a.Hold):
+                    tx._finish_exec(h("a"),b"",b"",a.canonical({"ID":h("a"),"Running":False,"ExitCode":0}))
+                self.assertEqual(tx.exec_evidence,(b"partial output",b"error",code))
+                self.assertEqual(tx.outcome,"EXEC_FAILED_NO_RETRY")
+                self.assertEqual(sock.sends,[])
+                self.assertEqual(calls,[])
+    def test_exec_exit_zero_and_invalid_status_offline_only(self):
+        row={"ID":h("a"),"Running":False,"ExitCode":0}
+        tx,calls=make_tx([GET],[])
+        self.assertEqual(tx._finish_exec(h("a"),b"ok",b"",a.canonical(row)),(b"ok",b"",0))
+        self.assertEqual(tx.outcome,"NOT_SENT")
+        self.assertEqual(calls,[])
+        for bad in (dict(row,ID=h("b")),dict(row,Running=True),dict(row,ExitCode=True),
+                    dict(row,ExitCode=-1),dict(row,ExitCode=256),dict(row,ExitCode=None)):
+            with self.subTest(row=bad):
+                tx,calls=make_tx([GET],[])
+                with self.assertRaises(a.Hold):
+                    tx._finish_exec(h("a"),b"",b"",a.canonical(bad))
+                self.assertTrue(tx.closed)
+                with self.assertRaises(a.Hold):tx.step("info")
+                self.assertEqual(calls,[])
+    def test_exec_start_requires_http_200(self):
+        for status in (201,204):
+            op=tr.Operation("start","POST","/exec/"+h("a")+"/start",b"",status,"verify",True)
+            raw=stream(frame(1,b"abc")).replace(b"200 OK",str(status).encode()+b" Other",1)
+            with self.assertRaises(a.Hold):
+                tr.Reader(FakeSocket(raw),10,lambda:1).response(op)
     def test_literal_resource_and_mutation_rejected_before_connector(self):
         for method,path,body,status,phase in (
                 ("GET","/containers/"+h("a")+"/json",b"",200,"observe"),
@@ -389,32 +439,35 @@ class PhaseFenceTests(unittest.TestCase):
         with self.assertRaises(a.Hold):tg.make_proof(p,t,l,gh("3"),h("b"),"0010",now=NOW,key=KEY,fence=fence)
 
 class MigrationBranchTests(unittest.TestCase):
-    def test_fake_context_only_after_proof_and_revision(self):
-        f,s,t,p,l=targets_fixture();raw=tg.make_proof(p,s,l,gh("3"),h("b"),"0009",now=NOW,key=KEY,fence=tg.PhaseFence(p))
-        c=FakeConnection(s);calls=[]
-        cx=NS(is_offline_mode=lambda:False,configure=lambda **kw:calls.append(("configure",kw)),
-              begin_transaction=nullcontext,run_migrations=lambda:calls.append(("fake_context",dict(c.info))))
-        args=dict(context=cx,connection=c,target_metadata=object(),raw=raw,key=KEY,target=s,lease=l,
-                  source_sha=gh("3"),backend_sha256=h("b"),phase="0009",namespace=s.namespace,now=NOW,proof_guard=tg.HostedSyntheticProof())
-        with self.assertRaises(a.Hold):mb.run_hosted_branch(**args,current_revision="0009_g01_unlink_lifecycle")
-        self.assertEqual(calls,[])
-        mb.run_hosted_branch(**args,current_revision=None)
-        self.assertEqual(calls[1],("fake_context",{"b4_3b2_synthetic":True}))
-        self.assertNotIn("b4_3b2_synthetic",c.info)
-        with self.assertRaises(a.Hold):mb.run_hosted_branch(**args,current_revision=None)
-    def test_fake_context_failure_clears_marker(self):
-        f,s,t,p,l=targets_fixture();fence=tg.PhaseFence(p)
-        tg.make_proof(p,s,l,gh("3"),h("b"),"0009",now=NOW,key=KEY,fence=fence)
-        witness=restore_witness(s,t)
-        fence.confirm_restore(witness)
-        raw=tg.make_proof(p,t,l,gh("3"),h("b"),"0010",now=NOW,key=KEY,fence=fence)
-        c=FakeConnection(t)
-        def fail():raise RuntimeError("synthetic context failure")
-        cx=NS(is_offline_mode=lambda:False,configure=lambda **kw:None,begin_transaction=nullcontext,run_migrations=fail)
-        with self.assertRaises(RuntimeError):
-            mb.run_hosted_branch(context=cx,connection=c,target_metadata=None,raw=raw,key=KEY,target=t,lease=l,
-                source_sha=gh("3"),backend_sha256=h("b"),phase="0010",namespace=t.namespace,now=NOW,current_revision="0009_g01_unlink_lifecycle",proof_guard=tg.HostedSyntheticProof())
-        self.assertNotIn("b4_3b2_synthetic",c.info)
+    def test_direct_migration_with_caller_signed_proof_is_blocked(self):
+        f,s,t,p,l=targets_fixture()
+        fence=tg.PhaseFence(p)
+        proof_s=tg.make_proof(p,s,l,gh("3"),h("b"),"0009",now=NOW,key=KEY,fence=fence)
+        fence.confirm_restore(restore_witness(s,t))
+        proof_t=tg.make_proof(p,t,l,gh("3"),h("b"),"0010",now=NOW,key=KEY,fence=fence)
+        for target,phase,revision,raw in ((s,"0009",None,proof_s),
+                          (t,"0010","0009_g01_unlink_lifecycle",proof_t)):
+            with self.subTest(phase=phase):
+                c=FakeConnection(target);calls=[]
+                cx=NS(is_offline_mode=lambda:calls.append("mode"),
+                      configure=lambda **kw:calls.append("configure"),
+                      begin_transaction=lambda:calls.append("begin"),
+                      run_migrations=lambda:calls.append("migrate"))
+                with self.assertRaisesRegex(a.Hold,"MIGRATION HOLD"):
+                    mb.run_hosted_branch(context=cx,connection=c,target_metadata=None,raw=raw,key=KEY,
+                        target=target,lease=l,source_sha=gh("3"),backend_sha256=h("b"),phase=phase,
+                        namespace=target.namespace,now=NOW,current_revision=revision,
+                        proof_guard=tg.HostedSyntheticProof())
+                self.assertEqual(calls,[])
+                self.assertEqual(c.calls,0)
+                self.assertEqual(c.rollbacks,0)
+                self.assertEqual(c.info,{})
+    def test_migration_denied_before_touching_any_caller_object(self):
+        args=dict(context=None,connection=None,target_metadata=None,raw=None,key=None,target=None,
+                  lease=None,source_sha=None,backend_sha256=None,phase=None,namespace=None,
+                  now=None,current_revision=None,proof_guard=None)
+        with self.assertRaisesRegex(a.Hold,"MIGRATION HOLD"):
+            mb.run_hosted_branch(**args)
 
 if __name__=="__main__":
     unittest.main(verbosity=2)

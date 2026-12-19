@@ -1,0 +1,11 @@
+test_direct_migration_with_caller_signed_proof_is_blocked (test_offline.MigrationBranchTests.test_direct_migration_with_caller_signed_proof_is_blocked) ... ok
+test_migration_denied_before_touching_any_caller_object (test_offline.MigrationBranchTests.test_migration_denied_before_touching_any_caller_object) ... ok
+test_nonzero_exec_exit_retains_evidence_and_blocks_next_operation (test_offline.TransportTests.test_nonzero_exec_exit_retains_evidence_and_blocks_next_operation) ... ok
+test_exec_exit_zero_and_invalid_status_offline_only (test_offline.TransportTests.test_exec_exit_zero_and_invalid_status_offline_only) ... ok
+test_exec_start_requires_http_200 (test_offline.TransportTests.test_exec_start_requires_http_200) ... ok
+test_reader_stream_parser_retained_offline_only (test_offline.TransportTests.test_reader_stream_parser_retained_offline_only) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.007s
+
+OK
