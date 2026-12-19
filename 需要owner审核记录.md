@@ -361,3 +361,11 @@ Owner 接受固定 `29baba41123502457866e0ce99734ba676638105` 的独立 PASS_SCO
 - 对 HEAD `7cb4b8454a7bd7b5cfcafdb357ee661a6690cb31` 补审此前未覆盖的授权、目标校验及相关首版测试和文档。**A/B/C 离线 `PASS_SCOPED` 不变，完整 PR 不建议合并。**
 - **必须修正：** [`targets.py:170–201`](https://github.com/ccczzzh/CoupleJudge/blob/7cb4b8454a7bd7b5cfcafdb357ee661a6690cb31/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/targets.py#L170-L201) 的 `HostedSyntheticProof.verify_and_mark()` 仍可接收调用方提供的连接，在未接入可信 controller/helper 的候选中执行 SQL 探测、回滚并设置供迁移使用的连接标记。主迁移 callable 的无条件 HOLD 不覆盖该独立入口；这不是生产迁移已被绕过的证据，也不撤销 B 项针对主 callable 的通过。最小修正是在可信集成获批前将纯校验与数据库副作用拆开，默认禁止该候选触碰连接或设置 marker。增加一个离线负例，证明直接调用在访问连接之前即 HOLD；沿用原草稿。
 - **不扩大修复：** 授权逻辑与 S/T 证据验证仍是注入输入的离线候选；同账号审批、模拟 Grant 消费、目标观察及恢复证据不构成现场授权。保留历史 26/26、A 11/11、B/C 6/6 的原范围，未重跑。不新增 P0、不触发运行、不合并。
+
+
+## 2026-12-19 — PR #139 最终独立审核接收及合并前门禁核验
+
+- Owner 接受用户转交的最终独立报告：`REMAINING_DELTA_REVIEW=PASS_SCOPED` / `FULL_PR_REVIEW_COVERAGE=COMPLETE`，仅限非激活离线候选；首版剩余、A/B/C、SQL session entry 均覆盖。保留原 HOLD 历史，非主开发自审或平台 Review Approval。
+- 实际远端 Main/Base `93729004af75421fa84c9fcada77d15da619044e`，HEAD `3eaf9afa86a82b87c88ba9643e5bf9755bc81aae`，Tree `110995daff1ee2c28f95a8de40a4f72d112e273b`；[固定差异](https://github.com/ccczzzh/CoupleJudge/compare/93729004af75421fa84c9fcada77d15da619044e...3eaf9afa86a82b87c88ba9643e5bf9755bc81aae)。PR 文件列表 12/12 Blob 与报告所列身份一致，mergeable=true/clean，Draft=true，merged=false。历史 26/26、11/11、6/6、3/3 分别复用，不累加、不重跑。
+- 实际 branches/main API protected=true、protection.enabled=true、required_status_checks.enforcement_level=off、contexts=[]、checks=[]；rulesets=[]；固定 HEAD check-runs=0。完整 branches/main/protection API 403，管理员旁路、强推及删除等详细配置本轮无法回读，需 Owner UI 只读确认。CI_PASS=NOT_ESTABLISHED；不得将无 required checks 等同 CI PASS。合并门禁尚未完整确认，等待 Owner UI 核验及独立最终合并授权，不退出 Draft、不合并。
+- RUNTIME_AUTHORIZATION=HOLD / P0-26=OPEN / R2E=HOLD / G02=BLOCKED / FIFO=NOT_RELEASED / P0-28=OPEN / G04-G05=OPEN / V1=NO-GO。工时条件预测不扣减。仅更新现有集中记录分支，不改 main 或候选，不触发 Actions、不签 Grant、不建 Secret、不操作 Docker/MySQL。
