@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.38
+**Version:** 4.39
 
 **Created / updated:** 2026-12-19 (Europe/London)
 
@@ -1992,3 +1992,12 @@ Version 4.37 appends scoped local IPC development evidence; runtime holds unchan
 - **Prevention/limits:** do not override the consumed lease with an independent fixture window; no actual daemon, no mutation authorization, no source staging, exclusive volume ownership or real cleanup proof. CJ-LL-116/117 remain unchanged. No new P0.
 
 Version 4.38 adds CJ-LL-118 scoped fixture error/retest record; live HOLD unchanged.
+
+
+### CJ-LL-117 — PR144 HOLD-01 evidence follow-up (2026-12-19)
+
+- Before implementation/retest: Owner accepted the independent report supplied in the current conversation for fixed HEAD `61c19e4d2844f71af62498e5173b6c7576a062bc`: HOLD / COMPLETE / HOLD. Missing direct negative evidence for invalid/unknown DELETE and DELETE 204 followed by non-404 Inspect. [Owner-approved development registration](https://github.com/ccczzzh/CoupleJudge/pull/144#issuecomment-7877011473); no independent auditor GitHub comment ID supplied/returned. Existing uncertain-delivery control and original 11/11 remain valid in their original scope; no new P0 or error closure. No live operation.
+
+- Retest of HOLD-01 missing evidence: [2/2 new tests exit 0](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_HOLD01_RESULTS.txt), no unexpected failure, no repeat of original 11/11, no runtime source change. Both invalid DELETE and non-404 verification stop, mark UNKNOWN_NO_RETRY, close transcript, retain empty confirmed-cleanup list, no later operation. Prior CJ-LL-118 timing deviation remains historical. Independent limited re-review pending; no new error/P0 or live acceptance.
+
+Version 4.39 records pre-test registration and scoped follow-up of existing CJ-LL-117; prior statuses and limits remain unchanged.

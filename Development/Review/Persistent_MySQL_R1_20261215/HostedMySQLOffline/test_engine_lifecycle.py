@@ -141,6 +141,35 @@ class EngineLifecycleTests(unittest.TestCase):
                 else:x.mutate(name,{"message":"unknown"},500)
                 with self.assertRaises(a.Hold):x.run()
                 self.assertNotIn("delete-T_HELPER",x.io.log);self.assertNotIn("stop-T",x.io.log)
+    def _assert_delete_failure(self,name,status,body):
+        x=Scenario()
+        x.mutate(name,body,status)
+        lifecycles=[]
+        original=el.Lifecycle.finish
+        def observe(lifecycle,*args):
+            lifecycles.append(lifecycle)
+            return original(lifecycle,*args)
+        with patch.object(el.Lifecycle,"finish",observe), \
+             patch.object(socket.socket,"connect",side_effect=AssertionError("real connect prohibited")) as connect:
+            with self.assertRaisesRegex(a.Hold,"HTTP status"):
+                x.run()
+            connect.assert_not_called()
+        self.assertEqual(x.h.calls,["0009","restore","0010"])
+        self.assertEqual(len(lifecycles),1)
+        self.assertEqual(lifecycles[0].cleanup,[])
+        self.assertTrue(lifecycles[0]._finished)
+        self.assertTrue(x.io.closed)
+        self.assertEqual(x.io.outcome,"UNKNOWN_NO_RETRY")
+        self.assertEqual(x.io.log.count("delete-T_HELPER"),1)
+        self.assertEqual(x.io.log[-1],name)
+        self.assertEqual([n for n in x.io.log if n.startswith(("stop-","delete-","removed-"))],
+                         ["stop-T_HELPER","delete-T_HELPER"]+
+                         (["removed-T_HELPER"] if name=="removed-T_HELPER" else []))
+        self.assertEqual(x.io.pos,next(i for i,(op,_) in enumerate(x.rows) if op.name==name)+1)
+    def test_unknown_delete_never_retries_or_cleans_remaining(self):
+        self._assert_delete_failure("delete-T_HELPER",500,{"message":"unknown delete outcome"})
+    def test_delete_success_without_404_never_confirms_or_cleans_remaining(self):
+        self._assert_delete_failure("removed-T_HELPER",200,{"message":"container still present"})
     def test_cleanup_requires_completed_bound_controller(self):
         x=Scenario()
         original=el.Lifecycle.finish

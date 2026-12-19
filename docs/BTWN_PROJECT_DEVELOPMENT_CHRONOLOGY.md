@@ -720,6 +720,12 @@ PR143 固定 HEAD `5d930d052d3d9dfa2a756aad6bfc25e87cdb710a`，[限定独立审�
 
 新非激活 Engine Lifecycle 仅使用内存 HTTP transcript，复用 PR139 Reader/open_peer、PR143 Controller/Allocator/Collector/Pair/PhaseFence。固定 image config/manifest/platform 与候选资源名称预检、三卷创建/回读、四槽 create/inspect/start、同代四 GET 和 volume 回读；消费后的合成 Lease/Pins/Plan 约束全流程，只有已完成 S/restore/T 的同一组合可逆序 stop/inspect/delete/404，完整 ID，无 force、无 volume delete，失败保留且不重试。 [最终 11/11](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_RESULTS.txt)，首轮 deadline 错误、10/10 中间结果及最终证据保留；待独立审核。所有 Engine 凭据、socket peer、HTTP 创建/启动/删除、SQL/Exec/恢复均为合成；真实 Docker 未连接。镜像/三卷/容器检查为必要候选，尚未实现真实来源 staging、凭据、安全配置完整性、同 daemon 独占及 TOCTOU 保护；未绑定真实写入 recipe 到现有 Grant 合同；卷保留，真实完整资源清理、生产 Helper 隔离、SQL/CLI/Exec、迁移及恢复仍 HOLD。 RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。
 
+### 2026-12-19 — PR144 HOLD-01 限定负向证据补齐（待独立增量复审）
+
+Owner 接受固定 HEAD `61c19e4d2844f71af62498e5173b6c7576a062bc` 的独立 HOLD / FULL_PR_REVIEW_COVERAGE=COMPLETE / MERGE_RECOMMENDATION=HOLD 报告（Owner 提供，未获取独立审核评论 ID）；[实施前登记](https://github.com/ccczzzh/CoupleJudge/pull/144#issuecomment-7877011473)。唯一缺口：DELETE 500/未知结果和 DELETE 204 后 Inspect 非 404 两项。复用原 11/11 及所有有效历史审核，仅在现有 `test_engine_lifecycle.py` 增加两个方法和共用断言，运行源码不变。
+
+两项分别注入 DELETE 500 与 DELETE 204 后 GET 200，确证 HTTP status HOLD、UNKNOWN_NO_RETRY、Transcript closed、清理列表空、DELETE 仅一次且无后续资源操作，明确检查真实 socket.connect 未调用。2/2 方法 exit 0，原 11/11 及首轮/中间记录原样保留，不跨版本累计；独立复审 PENDING。 [原始结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_HOLD01_RESULTS.txt)。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO；CI_PASS=NOT_ESTABLISHED。
+
 ## 4. 尚未完成的实施路线
 
 | 顺序 | 工作 | 实施及验收条件 |
