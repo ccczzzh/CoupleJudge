@@ -124,3 +124,11 @@ Owner 明确不走单独 Ubuntu 虚拟机路线。不建机器、不花费、不
 建议确认文案：「清空后不可撤销，也无法恢复。你的私人历史将被删除，你将不能再查看共同历史。对方的历史不受影响。」按钮：「取消」／「清空我的历史」。
 
 仅记录产品决定。未改代码、未开 Docker、未执行删除或恢复；P0‑28 仍 OPEN。
+
+## 2026-12-19：P0‑28 历史区验收预检｜产品方向已确认，访问范围待定
+
+**Owner 产品方向已确认**：解绑后历史区默认不自动到期；只清空本人；清空前告知不可撤销；旧备份恢复也不能使已清空历史重新可见。不是实现或验收 PASS，也不改变 G02/G04/G05 门禁。
+
+- **复用，不重写。** 保留 [现有反馈私密性与去重测试](https://github.com/ccczzzh/CoupleJudge/blob/9c352c865d5eef19e5cb978d57e4609956bb2b89/backend/tests/test_step13_outcome_reviews.py#L104-L159)、[修订归档与版本链测试](https://github.com/ccczzzh/CoupleJudge/blob/9c352c865d5eef19e5cb978d57e4609956bb2b89/backend/tests/test_step14_revisions.py#L81-L163)，并沿用 [保留矩阵既有六个验收场景](https://github.com/ccczzzh/CoupleJudge/blob/9c352c865d5eef19e5cb978d57e4609956bb2b89/docs/security-privacy/CJ_P0_28_Retention_Matrix_Draft.md#L64-L75)中的并发、未知结果停止与恢复隔离。复用索引中的旧归档/恢复资产不是新历史区的验收证据。
+- **只补四个可判定缺口（NOT EXECUTED）。** ① 解绑后，新历史入口只显示核准范围，旧共同详情接口和新伴侣始终不得读旧关系。② 不操作不会自动清空；取消确认不会写入。③ 确认清空仅移除当前用户的记录/访问，对方历史不变；旧会话或重新绑定不会恢复权限。④ 在隔离恢复旧备份时，已清空历史不得再出现，复核失败不得恢复服务。日志/备份留存另待决定。
+- **具体阻塞。** [已批准 STEP 05D.2](https://github.com/ccczzzh/CoupleJudge/blob/9c352c865d5eef19e5cb978d57e4609956bb2b89/docs/ss/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md#L10-L22)禁止解绑后直接读取旧共同记录。个人历史区不能重开旧接口，也不能默认展现完整共同详情。建议 Owner 明确选择：A 只展示双方原已确认的共同结果摘要及本人允许保留的记录；B 展示双方此前已获准可见的共同详情，但仅走新的个人只读入口并单独审批字段契约。两案都不得显示对方私人反馈，不给新伴侣继承权限。未获选择前不实施。
