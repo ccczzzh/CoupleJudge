@@ -708,11 +708,17 @@ See [CJ-LL-015](https://github.com/ccczzzh/CoupleJudge/blob/0446196ddc44b57003d0
 - **尚未完成且保持 HOLD：** 同 UID 本地 IPC 不是生产权限隔离；真实 Engine 同代资源创建/可信 allocator 回执来源、volume/image/network/SQL probe 真实采集、完整写入/清理 recipe、真实 SQL capture、Hosted Alembic 配置/CLI/Exec dispatch、备份与独立恢复未实施。固定 SQL/CLI 仅候选命令描述和合成回执校验；未对 Docker/MySQL/SQL 执行操作。Workflow、生产 env.py、迁移入口不修改，不签发 Grant/Secret。独立审核 PENDING；本次有实际本地 IPC，不等于真实 Helper 容器或运行验收。
 - RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。工时仍见 [估算](../RELEASE_EFFORT_ESTIMATE.md)，64–109 / 70–121 h 条件预测不机械扣减，实际 UNKNOWN。无新增 P0。中央记录及历史档案作为同一下一候选待审，不另行未审核写 Main。
 
-### 2026-12-19 — PR142 合并与统一离线接线候选
+### 2026-12-19 — PR142 合并与统一离线接线候选（历史，PR143 已合并）
 
 PR142 限定组件审核 [#7876279965](https://github.com/ccczzzh/CoupleJudge/pull/142#issuecomment-7876279965) PASS_SCOPED / FULL_PR_REVIEW_COVERAGE=COMPLETE / APPROVE_SCOPED；实际 Main `a063b7e53839ccd575b66a6b5425da1975b460de`，[合并回读](https://github.com/ccczzzh/CoupleJudge/pull/142#issuecomment-7876337338) 11/11 Blob 一致。
 
 统一离线 Controller 改用 AllocationReceipts 四 GET、同 Transport/Lease/Pins/Plan/Generation/Slots、投影 VerifiedPair、Proof 与 PhaseFence 关联；LocalPhase 使用实际匿名本地跨进程 IPC，父进程在子进程存活时核验 namespace 并回 ACK，合成 SQL before/after 回执绑定该 IPC 的 PID/starttime/local namespace、目标身份和 proof/command 摘要。旧进程内 Helper 路径移除。非零退出、身份漂移、过期或恢复不一致立即停止，不自动重试。 [17/17 原始结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_RESULTS.txt)，exit 0；待独立审核。仅本地同 UID 子进程及合成回执；模拟 target namespace 与本地 namespace 不等同。真实 Engine 创建及可信采集、完整资源操作/清理、生产权限隔离、真实 SQL/CLI/Exec、迁移及独立恢复仍未验收。现有真实激活门禁未改。 RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。
+
+### 2026-12-19 — PR143 合并及 Engine Lifecycle 非激活候选
+
+PR143 固定 HEAD `5d930d052d3d9dfa2a756aad6bfc25e87cdb710a`，[限定独立审核 #7876590213](https://github.com/ccczzzh/CoupleJudge/pull/143#issuecomment-7876590213) PASS_SCOPED / FULL_PR_REVIEW_COVERAGE=COMPLETE / APPROVE_SCOPED，实际 Main `abde81a3a4dba451d2d6c8b204b55a6a7f2828f6`，[合并回读 #7876653857](https://github.com/ccczzzh/CoupleJudge/pull/143#issuecomment-7876653857)：Tree `f5a89900a2242a391416c15f2718ff6c61f47229` 匹配、双父提交及签名已核、9/9 Blob 匹配、候选与合并 Compare 0 文件、三类 Actions Runs=0。原 17/17 结果原范围复用。
+
+新非激活 Engine Lifecycle 仅使用内存 HTTP transcript，复用 PR139 Reader/open_peer、PR143 Controller/Allocator/Collector/Pair/PhaseFence。固定 image config/manifest/platform 与候选资源名称预检、三卷创建/回读、四槽 create/inspect/start、同代四 GET 和 volume 回读；消费后的合成 Lease/Pins/Plan 约束全流程，只有已完成 S/restore/T 的同一组合可逆序 stop/inspect/delete/404，完整 ID，无 force、无 volume delete，失败保留且不重试。 [最终 11/11](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_RESULTS.txt)，首轮 deadline 错误、10/10 中间结果及最终证据保留；待独立审核。所有 Engine 凭据、socket peer、HTTP 创建/启动/删除、SQL/Exec/恢复均为合成；真实 Docker 未连接。镜像/三卷/容器检查为必要候选，尚未实现真实来源 staging、凭据、安全配置完整性、同 daemon 独占及 TOCTOU 保护；未绑定真实写入 recipe 到现有 Grant 合同；卷保留，真实完整资源清理、生产 Helper 隔离、SQL/CLI/Exec、迁移及恢复仍 HOLD。 RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。
 
 ## 4. 尚未完成的实施路线
 

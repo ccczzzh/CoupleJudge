@@ -31,7 +31,7 @@ class OfflineController:
 
 def _simulate(*, grant_bytes, env, pins, api, review_pr, generation, allocator, connector,
              fixtures, phase_receipt, restore_receipt, backend_bytes, backend_sha256,
-             now, clock):
+             now, clock, resource_lifecycle=None):
     """Single-use OFFLINE integration. All dependencies are synthetic seams.
     No commands sent other than fixed read-only inspect via injected fake connector.
     No real Grant: exclusive consume is restricted to an internally allocated temp root.
@@ -46,6 +46,11 @@ def _simulate(*, grant_bytes, env, pins, api, review_pr, generation, allocator, 
                            now=now(), monotonic_ns=int(clock()*1e9))
         with tempfile.TemporaryDirectory(prefix="cj-p026-offline-") as root:
             lease = consume_verified(record, Path(root), now=now(), monotonic_ns=int(clock()*1e9))
+            if resource_lifecycle is not None:
+                from engine_lifecycle import Lifecycle
+                need(type(resource_lifecycle) is Lifecycle and allocator==resource_lifecycle.allocate
+                     and connector==resource_lifecycle.connect,"offline lifecycle identity")
+                resource_lifecycle.bind_lease(lease,now,clock)
             from trusted_helper import AllocationReceipts, LocalPhase
             slots = IdentitySlots(generation, lease["run_id"], lease["plan_sha256"])
             allocation = AllocationReceipts(generation, lease["run_id"], pins)
@@ -73,8 +78,9 @@ def _simulate(*, grant_bytes, env, pins, api, review_pr, generation, allocator, 
             # Issuing a proof is not completion: restore is unreachable until source receipt passes.
             fence.confirm_restore(restore_receipt(s,t))
             t_receipt = phase(t,"0010")
+            cleaned = resource_lifecycle.finish(transport,allocation,pair,fence) if resource_lifecycle is not None else {}
             transport.closed = True
-            return {"result":"OFFLINE_SYNTHETIC_SEQUENCE_ONLY", "source_receipt":s_receipt,
+            return {**cleaned,"result":"OFFLINE_SYNTHETIC_SEQUENCE_ONLY", "source_receipt":s_receipt,
                     "restore_evidence":fence.evidence_hash, "target_receipt":t_receipt,
                     "runtime_authorization":"HOLD"}
     except BaseException:
