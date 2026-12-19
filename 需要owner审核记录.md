@@ -374,3 +374,8 @@ Owner 接受固定 `29baba41123502457866e0ce99734ba676638105` 的独立 PASS_SCO
 ### PR #139 — Owner 分支保护确认及最终合并审批待定
 
 Owner 确认 Main 保护规则：Require status checks 未勾选、Do not allow bypassing 已勾选、Allow force pushes 未勾选、Allow deletions 未勾选。证据类型 OWNER_ATTESTED，非独立 UI/API 验证；完整保护 API 403 限制保留。结合前次 API 证据及本次 PR HEAD/Base/Draft/mergeable 回读一致，限定非激活候选可提交 Owner 最终合并审批。CI_PASS=NOT_ESTABLISHED；尚未授权合并，保持 Draft，所有运行及发行门禁不变。
+
+
+### PR #139 — Owner 最终批准及实际合并回读
+
+Owner 正式批准固定 HEAD `3eaf9afa86a82b87c88ba9643e5bf9755bc81aae` 合并非激活离线候选。实际 Main/Merge `0446196ddc44b57003d0f0ec1e06bbabf1bad289`，Tree `110995daff1ee2c28f95a8de40a4f72d112e273b`，父提交顺序 `93729004af75421fa84c9fcada77d15da619044e` → `3eaf9afa86a82b87c88ba9643e5bf9755bc81aae`；PR merged=true，12/12 文件 Blob 与已审核候选一致，三个现有工作流合并前均仅 workflow_dispatch 且候选 Blob 不变；合并 SHA Actions runs 查询 0。CI_PASS=NOT_ESTABLISHED。无新运行授权，RUNTIME_AUTHORIZATION=HOLD / P0-26=OPEN / R2E=HOLD / G02=BLOCKED / FIFO=NOT_RELEASED / P0-28=OPEN / G04-G05=OPEN / V1=NO-GO。下一步可信 Controller/Helper 最小必要集成，须另行开发授权；不重复已通过离线审核和测试。工时条件预测不扣减。未签 Grant、未操作 Docker/MySQL。
