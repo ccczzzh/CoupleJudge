@@ -1,10 +1,10 @@
 # 之间 · BTWN / CoupleJudge — iPhone 原生 App 开发计划
 
-- 版本：v0.1（规划草案），2026-11-26，Europe/London
+- 版本：v0.1（2026-11-26 原始规划草案）；§11 为 2026-12-15 v0.2 规划补充候选，Europe/London
 - 范围：独立 iPhone 客户端，复用同一受控 Backend；未来平台扩展，不是现有微信 V1 的新增发布门禁。
 - 状态：PLANNED / iOS 实现尚未启动、未验收；MacBook Air 与 Xcode 已由项目所有者确认具备，版本/配置尚待核验。
-- 当前微信 V1：截至 2026-11-25 B4.9B6B-R1 PASS，B4.9B6C-R1 PENDING，整体约 86%（主观工程估算），G02_S2_P0_OPEN / V1_NO_GO。此计划不修改该进度、不改变当前优先级。
-- 相关文档：[当前 TODO](../../TODOLIST.md) · [最新交接](../BTWN_V1_0_Daily_Handover_2026-11-25.md) · [文件管理规范](../standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) · [产品路线图](./BTWN_PRODUCT_ROADMAP%20%281%29.md)
+- 当前微信 V1（历史快照，非实时状态）：截至 2026-11-25 B4.9B6B-R1 PASS，B4.9B6C-R1 PENDING，整体约 86%（主观工程估算），G02_S2_P0_OPEN / V1_NO_GO。此计划不修改该进度、不改变当前优先级。
+- 相关文档：[当前 TODO](../../TODOLIST.md) · [原始交接（历史）](../BTWN_V1_0_Daily_Handover_2026-11-25.md) · [文件管理规范](../standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) · [产品路线图](./BTWN_PRODUCT_ROADMAP%20%281%29.md)
 
 ## 1. 产品目标与范围
 
@@ -136,3 +136,74 @@ P0：不让已有微信用户在 Apple 登录后意外新建无法关联的孤�
 - [EU DSA trader status](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements)；[China mainland App information](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/)；[UK ICO fee assessment](https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee-self-assessment/)。
 
 **仅规划提交：未创建 iOS 源码、未注册 Apple 账号、未支付、未迁移数据库、未部署、未改变现有微信 TODO/进度。原生架构、地区、最低系统及商业策略均为待批准建议。**
+
+---
+
+## 11. 2026-12-15 移植评估补充（v0.2 规划候选）
+
+**性质：** 对 v0.1 已有规划的增量整理，继承 §§1–10；未批准架构、未创建 iOS 工程、未执行迁移或测试。v0.1 的日期、任务、进度及链接属于历史快照，不是当前执行依据。当前状态以 [主 TODO](../../TODOLIST.md)、[最新交接目录](../) 和正式验收证据为准。[2026-12-14 EOD](../BTWN_V1_0_Daily_Handover_2026-12-14_EOD.md) 为历史交接；`bba25393c68d2e105fe1032b90cda017c3719878` 为本规划原始基线，而非当前 main。本次修订于 2026-12-16 核验 main `d01b4da92be3a94a982e32eff4f84088fb0bf6be` 的 [2026-12-15 TODO 更新](https://github.com/ccczzzh/CoupleJudge/blob/d01b4da92be3a94a982e32eff4f84088fb0bf6be/TODOLIST.md)，其状态为 P0-26 OPEN、G02 BLOCKED、FIFO NOT_RELEASED、V1 NO-GO、DAILY_CLOSEOUT INCOMPLETE；不因本整理重开、升级或改变任务。参考 [GitHub 首页 iPhone App Development 专区](../../iPhone%20App%20Development/README.md)。
+
+### 11.1 目标与产品边界
+
+建议以现有微信稳定 V1 的安全、低风险共同决策闭环为首发范围：双方独立提交提案及理由/条件、可解释建议和安全分流、结果上报、双方独立确认/异议/修订、爱情银行、本人私密反馈、历史、情侣邀请/绑定/解绑五种操作、注销/退出、数据权利。不同平台用户可以互相邀请、共同决策，同一用户经安全关联后保留同一内部 ID 及历史。不能将算法作为裁决者，不得降低隐私或安全门禁。猫咪法庭、情侣空间、照片墙、AI、付费权益均不纳入本次首发规划。
+
+### 11.2 架构选择、代码与资产复用
+
+推荐（待 Owner 批准）：同一仓库，保留 `frontend/`（Taro 4.3.0 / React / TypeScript 微信端）、`backend/`（FastAPI / Python / SQLAlchemy / Alembic），未来新增 `ios/`（Swift / SwiftUI 原生客户端），共享版本化 HTTPS API、服务端权限、MySQL 业务数据及合同测试；不再建立第二套后端或用户数据库。生产与隔离环境遵守现有安全和审批。共享规则以最终已接受的后端为准，不能把候选代码或历史测试当作生产验收。
+
+| 技术路线 | 现有 UI 代码复用 | 原生体验 / 系统适配 | Android 扩展 | 初期工作量（定性） |
+|---|---|---|---|---|
+| SwiftUI | 低；复用业务合同和视觉资产 | 高 | 另开发客户端 | 中高；iPhone 优先推荐 |
+| React Native | 部分 TS/业务客户端逻辑；Taro 组件须验证 | 较高 | 较容易 | 中；Android 近期明确时重新评估 |
+| Flutter | 低；需 Dart UI | 较高 | 较容易 | 中高 |
+| WebView | 较高 | 有限；审核和隐私体验需评估 | 较容易 | 初期较低，但不建议仅套壳 |
+
+复用优先：现有推荐规则、状态机、情侣权限、爱情银行、历史及数据权利服务；现有前端 UI/样式作为参考，原生重建页面而非重写服务端业务。公共仓库已有 RunTerry 的 [资产索引](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md)（AppColors、AppSpacing、AppTypography、AppComponents、AppRootView、AppTab、Localizable.xcstrings、LaunchTests），属于参考资产，使用前核验来源、许可、依赖、兼容、安全及证据范围，不直接宣称可运行或已通过。不要为了复用引入不需要的地图/GPS 等功能。
+
+### 11.3 必要技术改动
+
+| 工作域 | 建议改动与复用边界 |
+|---|---|
+| 原生前端 | 首页、情侣邀请/绑定、决策创建/列表、独立提案、建议、确认/异议/修订、爱情银行、历史、Profile 与数据权利；使用 SwiftUI / URLSession / Codable / Swift Concurrency，复用业务合同。 |
+| 身份与 API | 当前 [wechat-login.ts](../../frontend/src/services/wechat-login.ts) 使用 Taro.login；[auth.py](../../backend/app/api/auth.py) 通过 User.wechat_openid 查找/创建并颁发应用会话。新增 Apple 身份核验、安全关联、provider-neutral login/link/reauth、跨端会话撤销；微信 API 保持向后兼容。禁止按相同昵称/邮件/OpenID 猜测账号归属；关联需双端控制权证明。 |
+| 数据库 | 保留 Users/Couples/Decisions/Proposals/Love Bank 及原有内部 ID；身份映射结构、AuthSession 扩展、可选推送设备 token 按最终已接受 Schema 做最小增量迁移，真实隔离环境演练备份、恢复、回滚，不另建业务库。具体表名、字段和接口尚未定案。 |
+| 业务一致性 | 服务端统一推荐、结果状态、双方确认、关系/所有权与旧资源访问；G01 近期认证须支持 Apple-only 用户，不能以本地 Face ID 代替服务端认证。 |
+
+### 11.4 安全、移动体验与测试
+
+- Keychain 保存应用会话凭证；HTTPS/ATS；禁止普通日志、默认缓存及通知正文暴露私密内容。退出、解绑、注销、换账号时清理受控内存/缓存/草稿/导航并取消旧请求；后台遮蔽应用切换快照。服务端权限是最终权威，不能承诺阻止用户截图或撤回已收到的数据。
+- 使用现有幂等与并发控制，核验 session/relationship epoch、过期响应、ACK 丢失、重复提交、爱情银行不重复计数；弱网、后台/前台、App 被终止后重新核验授权和状态。
+- 原生安全区、键盘、动态字体、VoiceOver、明确错误/空态与基础可用性；中英本地化。原生分享邀请可简化跨平台入口；基础邀请码功能必须可用，通用链接/高级分享按需决定。
+- APNs 为候选体验功能：仅通用状态提醒，用户可拒绝；设备 token 关联/撤销、限频、解绑/注销停止发送；点击后重新鉴权，不以推送替代前台刷新和授权。
+- 验收矩阵：iOS↔iOS、iOS↔微信、同一账号跨端；Apple-only、旧微信关联冲突/重放/撤销、两方同时操作、跨情侣越权、独立提案未提交隐私、暂停/解绑/重绑、账号删除/恢复、弱网/ACK 丢失、真机快照与缓存清理；区分模拟器、单测、隔离集成、真实双账号双设备及发布验收。仅复用仍适用的测试证据，实际执行前按 ADGF 确定范围。
+- App Store 按 §§4、8、10 检查签名、账号删除/Apple 授权撤销、隐私标签与 manifest（适用时）、年龄分级、审核演示、TestFlight 与地区合规；SDK、费用、审核规则和最低部署目标在实际提交前复核。iOS 17+ 只是暂定产品建议，不是本次批准或强制规则。
+
+### 11.5 未来 iOS 优先级建议与实施顺序
+
+**全部为未来 iOS 首发的建议分级，不是已批准任务/正式 P0 登记，不修改当前微信 V1 MUST、SHOULD 或延期规则。** 当前 V1 先满足现行安全、数据库、业务和发布门禁；iOS 仅做已授权规划。以 §7 已有 IOS-0–9 为里程碑，不另建平行 TODO。
+
+| 建议分类 | 内容 |
+|---|---|
+| P0 候选 | 稳定共享 Backend/API；统一身份及 Apple 登录/关联；原生项目和核心页面；跨平台绑定/决策；安全、会话、数据权利；基础邀请与可用性；弱网/并发/混合双端真机验收；必要商店发布门禁。 |
+| P1 候选（默认延期，单项批准） | APNs（除非未来证明为必需）；Face ID 可选隐私锁；Widget 仅非敏感信息；高级动画/触觉、原生分享便利与额外视觉体验。 |
+| P2 候选 — 默认禁止实施；仅经 Owner 正式改级后才可考虑 | 灵动岛/Live Activities、独立 Apple Watch、独立 iPad 版本、独立 iOS 后端或数据库；没有实际需求不建立脚手架/依赖。 |
+
+顺序：IOS-0 只读准备 → 当前微信 V1 必要验收 / IOS-1 共用 API 基线 → IOS-2 统一身份 → IOS-3 原生基础 → IOS-4 核心 UI → IOS-5 可选通知 → IOS-6 混合端与安全验收 → IOS-7/8 商店验收与获批发行。IOS-9 商业化另行评估。所有已批准 iOS P0 关闭后停止正常开发，进入最终验收；不自动推进 P1/P2。具体依赖、验收与权限以届时最新项目规则为准。
+
+### 11.6 条件性工作量与资源
+
+以下为 2026-12-15 聊天评估中的初步规划区间（人时，非实测、非承诺、未计入当前微信 V1 工时预测）。假定当前共享后端已完成必要验收；不含其剩余工作、重大新缺陷、外部审核等待及可选功能。
+
+| 工作域 | 粗估人时 |
+|---|---:|
+| 准备及基础架构 | 10–15 |
+| 账号与后端 API 改造 | 25–45 |
+| 原生 UI 与核心功能 | 45–75 |
+| 隐私和安全适配 | 20–35 |
+| 混合端与真机测试 | 35–60 |
+| TestFlight 与上架准备 | 15–30 |
+| 合计 | 150–260 |
+
+不作为批准的预算或截止日期；启动时根据最终 API、实际代码、测试证据及环境重新估算并采用既有工时管理流程，不创建第二套当前发布工时台账。现有 MacBook Air/Xcode 用户已报告具备，版本/配置未验证；先做只读环境检查，Apple Developer Program/域名等按实际主体、地区及需求核验，不提前购买无关硬件或服务。
+
+**本补充的边界：** 仅文档候选；不触碰应用源码、数据库、Docker、测试运行、Apple 注册/支付、部署或发布；无技术 PASS 或新开发授权。
