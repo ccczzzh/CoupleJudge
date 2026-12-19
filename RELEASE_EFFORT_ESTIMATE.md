@@ -5,7 +5,8 @@
 ## 1. 当前预测
 
 - 初始估算日期：2026-12-13（Europe/London）。
-- 最近核对：2026-12-19，[本地跨进程 IPC 候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)；PR141 已合并，新候选 11/11 待独立审核，无量化扣减。
+- 最近核对：2026-12-19，PR142 合并后[统一离线接线候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_RESULTS.txt)，17/17 定向方法，待独立审核；真实运行缺口仍未解除，暂无可量化扣减。
+- 此前核对：2026-12-19，[本地跨进程 IPC 候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)；PR141 已合并，新候选 11/11 待独立审核，无量化扣减。
 - 此前核对：2026-12-19，[Controller / Helper 离线候选证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)；11/11 定向模拟方法，待独立审核，暂无可量化变化；真实 MySQL 与运行门禁未关闭。
 - 此前核对：2026-12-19，[限定独立运行验收](https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7871024375)；Hosted Synthetic Transport 5/5 完成，真实 MySQL、H3/等效条件及 R2E/G02 未关闭；暂无可量化工时变化，保留两种情景。
 - 历史核对：2026-12-18，依据 [PR127 合并基线](https://github.com/ccczzzh/CoupleJudge/commit/3513f80604077e8c03134c22b292a1ecadf31ed3) 和[主 TODO](TODOLIST.md) 的 G02 兼容性评估。迁移入口与内部网络目标存在冲突，现有追加路径情景继续保留。
@@ -65,6 +66,8 @@
 | 2026-12-19 | [Controller / Helper 离线接线候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)；11/11 新增定向方法，待独立审核 | UNKNOWN | 64–109 / 70–121 | TBD | 只验证模拟 proof/会话/阶段流程；真实可信采集、进程通道、CLI、恢复和运行门禁仍待完成，未量化扣减。 |
 
 | 2026-12-19 | [PR141 合并及本地 IPC 候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)；最终 11/11 方法，实际本地 IPC / 合成回执 | UNKNOWN | 64–109 / 70–121 | TBD | 真实 Engine/SQL/CLI 及运行门禁仍缺；不机械扣减或重复计费。 |
+
+| 2026-12-19 | [统一离线候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_RESULTS.txt)，17/17，待独立审核 | UNKNOWN | 64–109 / 70–121 | TBD | 仅离线接线，不机械扣减；真实 Engine、SQL/CLI、恢复及运行门禁仍缺。 |
 
 ## 5. 导航
 

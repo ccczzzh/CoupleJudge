@@ -16,8 +16,8 @@ import time
 
 from authorization import Hold, need, canonical, digest, hex64, json_object
 from controller_helper import REV9, REV10, SLOTS, PLAN
-from targets import Target, verify_proof
-from transport import BoundTransport
+from targets import Target, PhaseFence, project_engine_target, verify_pair, verify_proof
+from transport import BoundTransport, plan_hash
 
 MAX_MESSAGE = 16384
 IPC_TIMEOUT = 5
@@ -58,7 +58,9 @@ def _check_request(req):
     need(req["command"]==phase_command(target,req["phase"]), "phase command changed")
     return key, {"kind":"LOCAL_IPC_PROOF_ONLY","proof_sha256":digest(raw),"command_sha256":digest(canonical(req["command"])),
                  "run_id":p["run_id"],"phase":p["phase"],"helper_pid":os.getpid(),
-                 "helper_start":process_start(os.getpid()),"runtime_authorization":"HOLD"}
+                 "helper_start":process_start(os.getpid()),
+                 "helper_namespace":process_namespace(os.getpid(),process_start(os.getpid())),
+                 "runtime_authorization":"HOLD"}
 
 def _send_packet(sock,obj,deadline):
     data=canonical(obj)
@@ -88,6 +90,9 @@ def _child(fd,parent,parent_start):
         req=_recv_packet(sock,parent,os.getuid(),parent_start,deadline)
         key,receipt=_check_request(req)
         _send_packet(sock,{"receipt":receipt,"mac":hmac.new(key,canonical(receipt),hashlib.sha256).hexdigest()},deadline)
+        # Keep the child alive until the parent has sampled its namespace.
+        ack=_recv_packet(sock,parent,os.getuid(),parent_start,deadline)
+        need(ack=={"ack":digest(canonical(receipt))},"helper acknowledgement")
 
 class LocalHelperChannel:
     """One local cross-process packet exchange. No network listener, CLI or Exec.
@@ -119,13 +124,16 @@ class LocalHelperChannel:
                 start=process_start(child.pid)
                 _send_packet(parent_sock,req,deadline)
                 answer=_recv_packet(parent_sock,child.pid,os.getuid(),start,deadline)
-                need(child.wait(timeout=max(0.01,deadline-time.monotonic()))==0,"helper failed")
                 need(set(answer)=={"receipt","mac"} and hex64(answer["mac"]),"helper receipt envelope")
                 r=answer["receipt"]
                 need(hmac.compare_digest(answer["mac"],hmac.new(key,canonical(r),hashlib.sha256).hexdigest()),"helper receipt MAC")
                 need(r=={"kind":"LOCAL_IPC_PROOF_ONLY","proof_sha256":digest(proof),
                          "command_sha256":digest(canonical(command)),"run_id":lease["run_id"],"phase":phase,
-                         "helper_pid":child.pid,"helper_start":start,"runtime_authorization":"HOLD"},"helper receipt binding")
+                         "helper_pid":child.pid,"helper_start":start,
+                         "helper_namespace":process_namespace(child.pid,start),
+                         "runtime_authorization":"HOLD"},"helper receipt binding")
+                _send_packet(parent_sock,{"ack":digest(canonical(r))},deadline)
+                need(child.wait(timeout=max(0.01,deadline-time.monotonic()))==0,"helper failed")
                 return r
             finally:
                 if child.poll() is None:
@@ -150,6 +158,8 @@ class AllocationReceipts:
         self.generation=generation;self.run_id=run_id
         self.intents=tuple(allocation_intent(run_id,s,pins["helper_config" if s.endswith("_HELPER") else "image_config"]) for s in SLOTS)
         self._ids={};self._closed=False
+        self._transport=None;self._pair=None;self._stage=0
+        self._pins_hash=digest(canonical(pins))
     def accept(self,slot,raw):
         need(not self._closed,"allocation terminal")
         try:
@@ -178,10 +188,56 @@ class AllocationReceipts:
                 mode="container:"+self._ids[slot[0]] if intent["network"]=="container" else "none"
                 need(row["HostConfig"]["NetworkMode"]==mode,"inspect network mismatch")
                 rows[slot]=row
+            self._transport=transport
+            self._lease=canonical(transport.lease)
+            self._rows=canonical(rows)
             return rows
         except BaseException:
             transport.closed=True
             raise
+
+    def _bound(self,transport):
+        need(self._transport is transport and not transport.closed and transport.pos==len(PLAN)
+             and transport.ops==PLAN and transport.g==self.generation
+             and canonical(transport.lease)==self._lease
+             and transport.lease["run_id"]==self.run_id
+             and transport.slots.generation==self.generation
+             and transport.slots.run_id==self.run_id
+             and transport.slots.plan_sha256==plan_hash(PLAN)==transport.lease["plan_sha256"]
+             and all(transport.slots.resolve(op).path==f"/containers/{self._ids[op.name]}/json" for op in PLAN),
+             "collector/transport identity drift")
+
+    def project_pair(self,transport,fixtures,pins):
+        self._bound(transport)
+        need(self._pair is None and digest(canonical(pins))==self._pins_hash==transport.lease["pins_hash"],
+             "collector pins or repeated projection")
+        rows=json_object(self._rows)
+        targets,observations=[],[]
+        for role in ("S","T"):
+            inp=fixtures(role)
+            need(type(inp) is dict and set(inp)=={"volume","db_image","helper_image","probe"},"collector fixture shape")
+            t,obs=project_engine_target(role=role,run_id=self.run_id,
+                daemon_generation=digest(canonical(asdict(self.generation))),db=rows[role],
+                helper=rows[role+"_HELPER"],**inp)
+            targets.append(t);observations.append(obs)
+        self._bound(transport)
+        self._pair=verify_pair(*targets,*observations,pins,self.run_id)
+        self._source_sha=pins["source_sha"]
+        return self._pair
+
+    def check_phase(self,transport,pair,fence,target,lease,proof,key,source_sha,backend_sha256,phase,now):
+        self._bound(transport)
+        need(self._pair is pair and type(fence) is PhaseFence and fence.pair is pair
+             and canonical(lease)==self._lease and lease["pins_hash"]==pair.pins_hash
+             and source_sha==self._source_sha and type(lease["attempt"]) is int and lease["attempt"]==1
+             and lease["consumed"] is True and lease["issued"]<=now<lease["expires"]
+             and transport.clock()<lease["deadline"]
+             and (self._stage,phase,target)==((0,"0009",pair.source) if self._stage==0 else (1,"0010",pair.restore))
+             and fence.state==phase+"_ISSUED","phase/collector/lease binding")
+        p=verify_proof(proof,key,target=target,lease=lease,source_sha=source_sha,
+            backend_sha256=backend_sha256,phase=phase,namespace=target.namespace,now=now)
+        need(p["pair_observation_hash"]==pair.observation_hash and p["phase_evidence_hash"]==fence.evidence_hash,
+             "proof observation/fence binding")
 
 def session_observation(target, values, revision, helper_pid, helper_start):
     """Normalize a fixed SELECT result; no SQL call. Bind to exact local process generation."""
@@ -217,24 +273,49 @@ def validate_exec(transport,target,phase,command,before,after,exec_id,out,err,ra
         transport.closed=True
         raise
 
+def bound_session(target,raw,ipc):
+    """Bind synthetic SQL row to authenticated local Helper. Local and simulated target
+    namespaces are distinct evidence domains; no SQL has been executed."""
+    need(type(raw) is dict and set(raw)=={"values","revision","helper_pid","helper_start","helper_namespace",
+         "container_id","helper_id","namespace"},"bound session shape")
+    need(all(type(raw[k]) is type(ipc[k]) and raw[k]==ipc[k] for k in ("helper_pid","helper_start","helper_namespace"))
+         and raw["container_id"]==target.container_id and raw["helper_id"]==target.helper_id
+         and raw["namespace"]==target.namespace,"SQL/helper identity drift")
+    values=raw["values"]
+    need(type(values) in (list,tuple) and len(values)==4,"SQL row shape")
+    cid,uuid,db,user=values
+    need(type(cid) is int and cid>0 and uuid==target.server_uuid and db=="btwn_b4_synthetic"
+         and user=="btwn_b4_test@localhost","SQL connection identity")
+    return {"container_id":target.container_id,"helper_id":target.helper_id,
+            "namespace":target.namespace,"server_uuid":uuid,"revision":raw["revision"],
+            "session":digest(canonical([cid,uuid,ipc["helper_pid"],ipc["helper_start"],
+              ipc["helper_namespace"],ipc["proof_sha256"],ipc["command_sha256"],target.container_id,target.helper_id]))}
+
 class LocalPhase:
-    """Bind the local child proof validation to a subsequent synthetic Exec receipt.
-    Receipt factory must remain fixture-only; no trusted live Exec implementation exists.
-    """
+    """Only the collected, pair-bound offline phase may receive simulated SQL/Exec."""
     def __init__(self):
         self.channel=LocalHelperChannel()
-    def run(self, *, transport, proof, key, target, lease, source_sha, backend_sha256, phase, now, receipt_factory):
+    def run(self, *, transport, allocation, pair, fence, proof, key, target, lease, source_sha,
+            backend_sha256, phase, now, receipt_factory):
         try:
+            need(type(allocation) is AllocationReceipts,"collector required")
+            def check():
+                allocation.check_phase(transport,pair,fence,target,lease,proof,key,source_sha,backend_sha256,phase,now())
+            check()
             command=phase_command(target,phase)
             r=self.channel.exchange(proof=proof,key=key,target=target,lease=lease,source_sha=source_sha,
-                backend_sha256=backend_sha256,phase=phase,now=now,command=command)
-            need(transport.clock()<transport.lease["deadline"],"phase lease expired")
-            receipt=receipt_factory(r["proof_sha256"],r["command_sha256"])
+                backend_sha256=backend_sha256,phase=phase,now=now(),command=command)
+            check()
+            receipt=receipt_factory(target,phase,dict(r))
+            check()
             need(type(receipt) is dict and set(receipt)=={"proof_sha256","command_sha256","before","after","exec_id","stdout","stderr","inspect"}
                  and receipt["proof_sha256"]==r["proof_sha256"] and receipt["command_sha256"]==r["command_sha256"],"phase receipt binding")
-            result=validate_exec(transport,target,phase,command,receipt["before"],receipt["after"],
+            before,after=(bound_session(target,receipt[k],r) for k in ("before","after"))
+            result=validate_exec(transport,target,phase,command,before,after,
                                  receipt["exec_id"],receipt["stdout"],receipt["stderr"],receipt["inspect"])
-            return {"ipc":r,"exit":result[2],"runtime_authorization":"HOLD"}
+            check()
+            allocation._stage+=1
+            return {"ipc":r,"session":before["session"],"exec_id":receipt["exec_id"],"exit":result[2],"runtime_authorization":"HOLD"}
         except BaseException:
             transport.closed=True
             raise

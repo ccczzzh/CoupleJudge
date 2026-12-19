@@ -1,0 +1,25 @@
+Python 3.12.16
+Command: python -m unittest -v test_controller_helper test_trusted_helper.TrustedHelperTests.test_real_local_process_channel_and_terminal test_trusted_helper.TrustedHelperTests.test_phase_rejects_uncollected_transport_before_launch
+test_activation_hold (test_controller_helper.ControllerHelperTests.test_activation_hold) ... ok
+test_allocator_raw_create_mismatch_stops_before_get (test_controller_helper.ControllerHelperTests.test_allocator_raw_create_mismatch_stops_before_get) ... ok
+test_command_receipt_substitution_stops (test_controller_helper.ControllerHelperTests.test_command_receipt_substitution_stops) ... ok
+test_expired_between_phases_stops (test_controller_helper.ControllerHelperTests.test_expired_between_phases_stops) ... ok
+test_expiry_during_receipt_stops (test_controller_helper.ControllerHelperTests.test_expiry_during_receipt_stops) ... ok
+test_full_offline_sequence_and_terminal_success (test_controller_helper.ControllerHelperTests.test_full_offline_sequence_and_terminal_success) ... ok
+test_generation_probe_drift_stops_before_phase (test_controller_helper.ControllerHelperTests.test_generation_probe_drift_stops_before_phase) ... ok
+test_invalid_grant_stops_before_transport (test_controller_helper.ControllerHelperTests.test_invalid_grant_stops_before_transport) ... ok
+test_lease_and_pair_mismatch_before_helper_launch (test_controller_helper.ControllerHelperTests.test_lease_and_pair_mismatch_before_helper_launch) ... ok
+test_nonzero_exit_stops_restore_and_retry (test_controller_helper.ControllerHelperTests.test_nonzero_exit_stops_restore_and_retry) ... ok
+test_receipt_proof_mismatch (test_controller_helper.ControllerHelperTests.test_receipt_proof_mismatch) ... ok
+test_restore_mismatch_stops_target_phase (test_controller_helper.ControllerHelperTests.test_restore_mismatch_stops_target_phase) ... ok
+test_session_namespace_uuid_and_revision_drift (test_controller_helper.ControllerHelperTests.test_session_namespace_uuid_and_revision_drift) ... ok
+test_tampered_proof_stops_before_phase_receipt (test_controller_helper.ControllerHelperTests.test_tampered_proof_stops_before_phase_receipt) ... ok
+test_wrong_inspect_identity_stops (test_controller_helper.ControllerHelperTests.test_wrong_inspect_identity_stops) ... ok
+test_real_local_process_channel_and_terminal (test_trusted_helper.TrustedHelperTests.test_real_local_process_channel_and_terminal) ... ok
+test_phase_rejects_uncollected_transport_before_launch (test_trusted_helper.TrustedHelperTests.test_phase_rejects_uncollected_transport_before_launch) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.379s
+
+OK
+EXIT_CODE=0
