@@ -109,25 +109,14 @@ class TrustedHelperTests(unittest.TestCase):
                 with self.assertRaises(a.Hold):th.validate_exec(tx,t,"0009",cmd,before,after,h("e"),b"",b"",raw)
                 self.assertTrue(tx.closed)
             self.assertEqual(x.sockets,[])
-    def test_phase_channel_before_fixture_and_exact_receipt(self):
-        for bad in (False,True):
-            x,ar,tx=collector();p=proof_inputs();p.pop("command");t=p["target"]
-            calls=[]
-            def fixture_receipt(proof_hash,cmd_hash):
-                calls.append("receipt")
-                cmd=th.phase_command(t,"0009")
-                before=dict(container_id=t.container_id,helper_id=t.helper_id,namespace=t.namespace,server_uuid=t.server_uuid,session=h("a"),revision=None)
-                return dict(proof_sha256=proof_hash,command_sha256=h("f") if bad else cmd_hash,before=before,
-                    after=dict(before,revision=th.REV9),exec_id=h("e"),stdout=b"",stderr=b"",
-                    inspect=a.canonical(dict(ID=h("e"),Running=False,ExitCode=0,ContainerID=t.helper_id,
-                    ProcessConfig=dict(entrypoint=cmd["argv"][0],arguments=cmd["argv"][1:]))))
-            phase=th.LocalPhase()
-            if bad:
-                with self.assertRaises(a.Hold):phase.run(transport=tx,receipt_factory=fixture_receipt,**p)
-                self.assertTrue(tx.closed)
-            else:
-                self.assertEqual(phase.run(transport=tx,receipt_factory=fixture_receipt,**p)["exit"],0)
-            self.assertEqual(calls,["receipt"])
-            self.assertEqual(x.sockets,[])
+    def test_phase_rejects_uncollected_transport_before_launch(self):
+        x,ar,tx=collector();p=proof_inputs();p.pop("command");p["now"]=lambda:NOW
+        with patch.object(th.subprocess,"Popen") as launch:
+            with self.assertRaises(a.Hold):
+                th.LocalPhase().run(transport=tx,allocation=ar,pair=None,fence=None,receipt_factory=x.receipt,**p)
+            launch.assert_not_called()
+        self.assertTrue(tx.closed)
+        self.assertEqual(x.sockets,[])
+        self.assertEqual(x.calls,[])
     def test_activation_hold(self):
         with self.assertRaises(a.Hold):th.activate_live()

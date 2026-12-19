@@ -5,7 +5,13 @@
 > **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
 
 
-## 2026-12-19 — PR141 合并及可信 Helper 本地跨进程接线候选（待限定独立审核）
+## 2026-12-19 — PR142 合并及 P0-26 统一离线接线候选（待独立审核）
+- PR142 限定组件审核 [#7876279965](https://github.com/ccczzzh/CoupleJudge/pull/142#issuecomment-7876279965) PASS_SCOPED / FULL_PR_REVIEW_COVERAGE=COMPLETE / APPROVE_SCOPED；实际 Main `a063b7e53839ccd575b66a6b5425da1975b460de`，[合并回读](https://github.com/ccczzzh/CoupleJudge/pull/142#issuecomment-7876337338) 11/11 Blob 一致。
+- 统一离线 Controller 改用 AllocationReceipts 四 GET、同 Transport/Lease/Pins/Plan/Generation/Slots、投影 VerifiedPair、Proof 与 PhaseFence 关联；LocalPhase 使用实际匿名本地跨进程 IPC，父进程在子进程存活时核验 namespace 并回 ACK，合成 SQL before/after 回执绑定该 IPC 的 PID/starttime/local namespace、目标身份和 proof/command 摘要。旧进程内 Helper 路径移除。非零退出、身份漂移、过期或恢复不一致立即停止，不自动重试。
+- [定向原始结果](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_RESULTS.txt) 17/17、exit 0；仅受影响 Controller、真实本地 IPC 和 uncollected rejection，历史固定测试及审核复用，不累加。详见[证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)。
+- 仅本地同 UID 子进程及合成回执；模拟 target namespace 与本地 namespace 不等同。真实 Engine 创建及可信采集、完整资源操作/清理、生产权限隔离、真实 SQL/CLI/Exec、迁移及独立恢复仍未验收。现有真实激活门禁未改。 独立审核 PENDING；CI_PASS=NOT_ESTABLISHED。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。 预测 64–109 / 70–121 h，实际 UNKNOWN。后续候选未经 Owner 另批不得合并。
+
+## 2026-12-19 — PR141 合并及可信 Helper 本地跨进程接线候选（历史，PR142 已合并）
 
 - PR141 独立审核 [#7875990059](https://github.com/ccczzzh/CoupleJudge/pull/141#issuecomment-7875990059) 全覆盖 PASS_SCOPED / APPROVE_SCOPED；Owner 批准固定 HEAD `11ed283c978c614b33570db099b5cefdbfffd592`，实际 Main [`5996f6bbe212fdfd4036f2d6b3c72be7ca664d73`](https://github.com/ccczzzh/CoupleJudge/commit/5996f6bbe212fdfd4036f2d6b3c72be7ca664d73)，[合并回读](https://github.com/ccczzzh/CoupleJudge/pull/141#issuecomment-7876096622)：8/8 Blob 匹配、Compare 文件差异 0、三类 Actions Runs=0；CI_PASS=NOT_ESTABLISHED。
 - 新增 [trusted_helper.py](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/trusted_helper.py) 与[定向测试](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_trusted_helper.py)。真实本地 Linux 独立 Python 子进程使用匿名 SOCK_SEQPACKET、继承私有 FD、内核逐消息 SCM_CREDENTIALS、PID/UID/starttime 核验、独立 Proof 验证及签名回执；仅验证固定阶段命令，不执行。接入模拟阶段回执前的 Proof/命令摘要绑定、精确 Exec inspect Helper/argv/退出状态、同 SQL 会话与 revision 校验，以及候选 Allocator 回执、固定四 GET collector 关联。原 PR139/141 文件及运行入口原样保留。

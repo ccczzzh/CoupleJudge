@@ -103,3 +103,15 @@ TRUSTED_HELPER_IPC_RESULTS.txt SHA256=6367045c2c6c6a2641d3c8791131bd7f5658360fa2
 TRUSTED_HELPER_BINDING_RESULTS.txt SHA256=fa65daf40f15c619a6aad202f1cb112f4752259719d6651c0c779884c1cc2cee GitBlob=71c3494983558de1c675c1513118f35b7c719047
 TRUSTED_HELPER_RESULTS.txt SHA256=7c37d30981ab8e976305ad9a35deabc39f293f7665046a3d6a85af44529f467c GitBlob=e82820ce97594548af301caa368dc014a4284f2e
 Reuse PR130 5/5 marker scope, PR105, PR136, PR139 and PR141 existing scoped tests and independent reports, B6.3 and B4; existing CJ-LL-116/117 open limits unchanged. Independent review pending; CI_PASS not established. RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO. Forecast 64–109 / 70–121h; actual UNKNOWN, no measurable deductions.
+
+=== 2026-12-19 PR142 merge and integrated offline composition ===
+PR142 限定组件审核 [#7876279965](https://github.com/ccczzzh/CoupleJudge/pull/142#issuecomment-7876279965) PASS_SCOPED / FULL_PR_REVIEW_COVERAGE=COMPLETE / APPROVE_SCOPED；实际 Main `a063b7e53839ccd575b66a6b5425da1975b460de`，[合并回读](https://github.com/ccczzzh/CoupleJudge/pull/142#issuecomment-7876337338) 11/11 Blob 一致。
+统一离线 Controller 改用 AllocationReceipts 四 GET、同 Transport/Lease/Pins/Plan/Generation/Slots、投影 VerifiedPair、Proof 与 PhaseFence 关联；LocalPhase 使用实际匿名本地跨进程 IPC，父进程在子进程存活时核验 namespace 并回 ACK，合成 SQL before/after 回执绑定该 IPC 的 PID/starttime/local namespace、目标身份和 proof/command 摘要。旧进程内 Helper 路径移除。非零退出、身份漂移、过期或恢复不一致立即停止，不自动重试。
+仅本地同 UID 子进程及合成回执；模拟 target namespace 与本地 namespace 不等同。真实 Engine 创建及可信采集、完整资源操作/清理、生产权限隔离、真实 SQL/CLI/Exec、迁移及独立恢复仍未验收。现有真实激活门禁未改。
+17/17 targeted methods exit 0 in INTEGRATED_RESULTS.txt; old fixed-head evidence remains historical; old activation stays HOLD. No Actions, actual Grant/Secret, Docker/MySQL/SQL/CLI/Exec/migration/restore or baseline promotion. Prior PR130/105/136/139/141/142, B6.3/B4 scoped results reused; no new P0. Independent review pending; CI not established. Forecast 64–109 / 70–121 h; actual UNKNOWN.
+RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。
+controller_helper.py SHA256=b5ee721bc9250481698a79e49de619e99f62bb02ff4b42b42f0013c118174e7f GitBlob=b23b289328f3a70cf2f42398ceab88fa0c6dd168
+trusted_helper.py SHA256=ce2f324bb6f202215131221a4e08b4e86cd4936de87068fa0580115d6b1059e4 GitBlob=3f980da9b35dd516cd392b8031d9966bfba74afb
+test_controller_helper.py SHA256=5973e54b67c292f235328a22fdd84a0b32583401ca5ee5cb72941eca0ba2022b GitBlob=e842da57f46d980c809b12383557de4ddd82f015
+test_trusted_helper.py SHA256=8f335e10a95d95f8a3e6bd3817184258afdd4a6461976231eb1f765dc74154e1 GitBlob=fddca3d15cc798d70bf5c3cb944cbc1b835a78d1
+INTEGRATED_RESULTS.txt SHA256=6e19d7d91a31ee6659f49a914ddb37413efcf80d2b67751e1ecd0a0f34b5c91a GitBlob=c45c190d22c7db863109c4ccdf0014baa9c538ec
