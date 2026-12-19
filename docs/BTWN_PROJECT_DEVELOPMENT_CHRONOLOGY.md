@@ -693,11 +693,18 @@ See [CJ-LL-015](https://github.com/ccczzzh/CoupleJudge/blob/0446196ddc44b57003d0
 - 分支保护完整 API 403；Owner 确认禁止旁路、强推、删除，Required Checks 未启用；CI_PASS=NOT_ESTABLISHED。
 - Owner 正式批准合并；实际 Main 0446196ddc44b57003d0f0ec1e06bbabf1bad289，Tree 110995daff1ee2c28f95a8de40a4f72d112e273b，父提交依次 93729004af75421fa84c9fcada77d15da619044e、3eaf9afa86a82b87c88ba9643e5bf9755bc81aae；12/12 Blob 一致，合并 SHA Actions runs=0。[中央审核记录](https://github.com/ccczzzh/CoupleJudge/blob/7496950e0ba3344e58b728c9f19d9cb6e7bc6382/需要owner审核记录.md)。仅非激活离线候选，不是实际 MySQL 验收。
 
+### 2026-12-19 — P0-26 Controller / Helper 离线接线候选（待限定独立审核）
+
+- 固定参考 Main `82be003fa06e8a701929f77a03bc9aaeaab19599`（PR140 文档集成）；[PR139](https://github.com/ccczzzh/CoupleJudge/pull/139) 已审核原模块原样复用。主开发当前单一写入候选；仅 review-only [Controller / Helper](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/controller_helper.py) 与[定向测试](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_controller_helper.py)，复用既有授权、原子模拟消费、四槽只读 inspect、S/T 投影、Proof、PhaseFence、Exec 分类。Helper 先验 proof，再接收合成 phase 回执；核对同一模拟 session、namespace、UUID、目标和精确 revision，源成功及独立恢复证据后才允许目标阶段。失败终止、实例不重试，不声称跨实例/VM 防重放。
+- [最终原始结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/CONTROLLER_RESULTS.txt) 11/11 方法、exit 0；首轮 10/10 后完善 proof-before-receipt、追加篡改反例，仅重测受影响的新集成；[证据与哈希](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)。既有 PR130 5/5、PR105、PR136、PR139 历史证据、B6.3、B4 及 CJ-LL-116/117 在原范围复用，未重跑历史测试。
+- **限定边界：** 只实现合成离线顺序与边界接线，不具备真实可信采集器、实际私有跨进程 Helper 通道、真实 SQL/CLI、完整写入命令 recipe、真实恢复或运行验收；实际迁移入口仍无条件 HOLD。独立审核 PENDING，CI_PASS=NOT_ESTABLISHED；不触发 Actions、不签发真实 Grant/Secret、不操作 Docker/MySQL。后续独立审核通过及 Owner 批准后才可集成，并另批剩余真实接线、环境及运行前置安全核验。
+- RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。工时仍见唯一[估算入口](../RELEASE_EFFORT_ESTIMATE.md)，暂无可量化扣减。候选登记不改变 Main 当前权威状态，不新增 P0。
+
 ## 4. 尚未完成的实施路线
 
 | 顺序 | 工作 | 实施及验收条件 |
 |---|---|---|
-| 1 | 可信 Controller/Helper 最小离线集成 | 复用 PR139；可信资源采集、固定 recipe、命令白名单、阶段 capability、私有 helper channel、SQL session identity；拒绝伪造、过期、跨阶段、非零退出；定向测试和独立审核 |
+| 1 | Controller/Helper 最小离线集成及剩余可信接线 | 合成顺序接线候选与 11/11 定向测试已交付待审；实际可信资源采集、完整固定 recipe/命令白名单、私有跨进程 helper channel、真实 SQL session/CLI 仍未实施，须独立审核及另批接线，不得据合成结果释放运行 |
 | 2 | 固定真实环境及单次授权 | 核对镜像/依赖/工作流/源码、源与恢复目标、预算、隔离、一次性 Grant、Owner 审批；旧 Grant 不复用，未知结果停止 |
 | 3 | MySQL 源库与独立恢复 | 合成数据、独立容器/卷/UUID、无外部访问；实际 CLI 0001–0009、四触发器、备份哈希、独立恢复及行/元数据对账；不触碰历史卷 |
 | 4 | 0009→0010 与业务并发 | 实际 Alembic revision、InnoDB 锁序/并发/回滚、账户注销与会话撤销；失败停止，不重放 |
