@@ -168,37 +168,11 @@ def verify_proof(raw,key,*,target,lease,source_sha,backend_sha256,phase,namespac
         raise Hold("malformed proof") from None
 
 class HostedSyntheticProof:
-    """Non-activated PR105 env.py branch body. No database connection is opened here.
-    The connection supplied by a future reviewed helper must already be verified local.
-    An instance is single-use even on failure; marker set only AFTER checks and rollback.
-    Existing native env.py and original migration files remain unmodified.
-    """
-    def __init__(self):
-        self.used=False
+    """Reserved SQL boundary; pure offline proof checking uses verify_proof()."""
+
     def verify_and_mark(self,connection,*,raw,key,target,lease,source_sha,backend_sha256,phase,namespace,now):
-        need(not self.used,"proof already consumed")
-        self.used=True
-        try:
-            verify_proof(raw,key,target=target,lease=lease,source_sha=source_sha,backend_sha256=backend_sha256,
-                         phase=phase,namespace=namespace,now=now)
-            u=connection.engine.url
-            need(connection.dialect.name=="mysql" and u.drivername=="mysql+pymysql"
-                 and u.host=="127.0.0.1" and u.port==3306 and u.database==DB and u.username==USER
-                 and dict(u.query)=={"charset":"utf8mb4"} and not connection.info.get("b4_3b2_synthetic"),
-                 "wrong SQL target or pre-set marker")
-            # 0009's original local URL / marker check is kept. Check actual session identity first.
-            v,db,coll,mode,fk,uuid,isolation,current_user=connection.exec_driver_sql(
-                "SELECT VERSION(),DATABASE(),@@collation_database,@@sql_mode,@@foreign_key_checks,"
-                "@@server_uuid,@@transaction_isolation,CURRENT_USER()").one()
-            need(re.fullmatch(r"8\.0\.46(?:[-+][A-Za-z0-9.]+)?",v) and db==DB and coll=="utf8mb4_0900_bin"
-                 and "STRICT_TRANS_TABLES" in mode.split(",") and type(fk) is int and fk==1
-                 and uuid==target.server_uuid and isolation=="READ-COMMITTED"
-                 and current_user==USER+"@localhost","SQL session identity or settings")
-            # Never stamp or call the migration upgrade function directly.
-            connection.rollback()
-            connection.info["b4_3b2_synthetic"]=True
-        except (KeyError,TypeError,ValueError,AttributeError):
-            raise Hold("malformed SQL session or proof") from None
+        raise Hold("SQL SESSION HOLD: trusted controller and private helper are not integrated")
+
 
 def activate_live(*args,**kwargs):
     raise Hold("OFFLINE CANDIDATE ONLY; trusted controller/helper launch and CLI wiring NOT IMPLEMENTED")

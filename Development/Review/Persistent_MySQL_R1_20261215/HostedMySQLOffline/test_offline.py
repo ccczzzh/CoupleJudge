@@ -379,10 +379,31 @@ class TargetTests(unittest.TestCase):
                 with self.assertRaises(a.Hold):tg.project_engine_target(**x)
     def test_pair_and_proof_positive(self):
         f,s,t,p,l=targets_fixture();raw=tg.make_proof(p,s,l,gh("3"),h("b"),"0009",now=NOW,key=KEY,fence=tg.PhaseFence(p))
-        c=FakeConnection(s);v=tg.HostedSyntheticProof()
-        v.verify_and_mark(c,raw=raw,key=KEY,target=s,lease=l,source_sha=gh("3"),backend_sha256=h("b"),phase="0009",namespace=s.namespace,now=NOW)
-        self.assertTrue(c.info["b4_3b2_synthetic"]);self.assertEqual(c.rollbacks,1)
-        with self.assertRaises(a.Hold):v.verify_and_mark(c,raw=raw,key=KEY,target=s,lease=l,source_sha=gh("3"),backend_sha256=h("b"),phase="0009",namespace=s.namespace,now=NOW)
+        proof=tg.verify_proof(raw,KEY,target=s,lease=l,source_sha=gh("3"),backend_sha256=h("b"),
+                              phase="0009",namespace=s.namespace,now=NOW)
+        self.assertEqual(proof["target"]["container_id"],s.container_id)
+        self.assertEqual(proof["phase"],"0009")
+
+    def test_target_session_denied_before_touching_connection(self):
+        class UntouchableConnection:
+            def __getattribute__(self,name):
+                raise AssertionError("candidate touched connection: "+name)
+
+        f,s,t,p,l=targets_fixture()
+        fence=tg.PhaseFence(p)
+        proof_s=tg.make_proof(p,s,l,gh("3"),h("b"),"0009",now=NOW,key=KEY,fence=fence)
+        fence.confirm_restore(restore_witness(s,t))
+        proof_t=tg.make_proof(p,t,l,gh("3"),h("b"),"0010",now=NOW,key=KEY,fence=fence)
+        for target,phase,raw in ((s,"0009",proof_s),(t,"0010",proof_t)):
+            with self.subTest(phase=phase):
+                # Prove the supplied proof is structurally valid before exercising the SQL gate.
+                self.assertEqual(tg.verify_proof(raw,KEY,target=target,lease=l,source_sha=gh("3"),
+                    backend_sha256=h("b"),phase=phase,namespace=target.namespace,now=NOW)["phase"],phase)
+                with self.assertRaisesRegex(a.Hold,"SQL SESSION HOLD"):
+                    tg.HostedSyntheticProof().verify_and_mark(UntouchableConnection(),raw=raw,key=KEY,
+                        target=target,lease=l,source_sha=gh("3"),backend_sha256=h("b"),
+                        phase=phase,namespace=target.namespace,now=NOW)
+
     def test_scope_and_isolation_negative(self):
         f,s,t,p,l=targets_fixture()
         for key,value in [("network_mode","bridge"),("published_ports",{"3306/tcp":[]}),("helper_socket_mounted",True),
@@ -399,23 +420,17 @@ class TargetTests(unittest.TestCase):
                 with self.assertRaises(a.Hold):tg.verify_pair(s,bad,obs(s),obs(bad),f[1],RID)
     def test_proof_tamper_wrong_target_phase_namespace_expiry(self):
         f,s,t,p,l=targets_fixture();raw=tg.make_proof(p,s,l,gh("3"),h("b"),"0009",now=NOW,key=KEY,fence=tg.PhaseFence(p))
-        for kind in ("mac","target","phase","ns","expiry","sha","wrong_key","pre_marker","uuid","sqluser"):
+        for kind in ("mac","target","phase","ns","expiry","sha","wrong_key"):
             with self.subTest(kind=kind):
-                c=FakeConnection(s);kwargs=dict(raw=raw,key=KEY,target=s,lease=l,source_sha=gh("3"),backend_sha256=h("b"),phase="0009",namespace=s.namespace,now=NOW)
+                kwargs=dict(raw=raw,key=KEY,target=s,lease=l,source_sha=gh("3"),backend_sha256=h("b"),phase="0009",namespace=s.namespace,now=NOW)
                 if kind=="mac":kwargs["raw"]=a.canonical(dict(json.loads(raw),mac=h("0")))
                 elif kind=="target":kwargs["target"]=t
                 elif kind=="phase":kwargs["phase"]="0010"
-                elif kind=="ns":kwargs["namespace"]=t.namespace
+                elif kind=="ns":kwargs["namespace"]="3:99"
                 elif kind=="expiry":kwargs["now"]=l["expires"]
                 elif kind=="sha":kwargs["source_sha"]=gh("4")
-                elif kind=="wrong_key":kwargs["key"]=b"x"*32
-                elif kind=="pre_marker":c.info["b4_3b2_synthetic"]=True
-                elif kind=="uuid":c.result=c.result[:5]+(t.server_uuid,)+c.result[6:]
-                else:c.result=c.result[:-1]+("root@localhost",)
-                v=tg.HostedSyntheticProof()
-                with self.assertRaises(a.Hold):v.verify_and_mark(c,**kwargs)
-                if kind!="pre_marker":self.assertNotIn("b4_3b2_synthetic",c.info)
-                with self.assertRaises(a.Hold):v.verify_and_mark(c,**kwargs)
+                else:kwargs["key"]=b"x"*32
+                with self.assertRaises(a.Hold):tg.verify_proof(**kwargs)
 
 def restore_witness(s,t):
     return {"source_id":s.container_id,"restore_id":t.container_id,"source_uuid":s.server_uuid,"restore_uuid":t.server_uuid,

@@ -1,0 +1,8 @@
+test_pair_and_proof_positive (test_offline.TargetTests.test_pair_and_proof_positive) ... ok
+test_proof_tamper_wrong_target_phase_namespace_expiry (test_offline.TargetTests.test_proof_tamper_wrong_target_phase_namespace_expiry) ... ok
+test_target_session_denied_before_touching_connection (test_offline.TargetTests.test_target_session_denied_before_touching_connection) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+OK

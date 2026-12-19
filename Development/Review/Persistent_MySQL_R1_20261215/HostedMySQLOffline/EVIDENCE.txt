@@ -66,3 +66,13 @@ e50a10bd1289343b8a2aee1ff91ecc10915d446b0f7a5b6aba4ea91e550ae0c0  migration_bran
 491bb48916d62e8fff3a41adf32b93faa1cf47e0dbe98d1cf1874299f5e3015c  transport.py
 63f2bb5e939b1cc4bd2b9429b203087196ee7a2f945edc1ef13284a6b6754b6f  test_offline.py
 12f50fd1fce2b2dec52832ec41560268be3fe28b5e142ba26e9edaafe0207a0e  BC_RESULTS.txt
+
+--- PR139 SQL session gate follow-up (2026-12-19) ---
+Base 7cb4b8454a7bd7b5cfcafdb357ee661a6690cb31. HostedSyntheticProof.verify_and_mark() now raises HOLD before accessing the supplied connection. The pure verify_proof() validator remains separate. No SQL probe, rollback or migration marker from the reserved callable. Real controller/helper/CLI integration remains HOLD.
+Local Python 3.12.16. Command:
+python3 -B -m unittest -v test_offline.TargetTests.test_pair_and_proof_positive test_offline.TargetTests.test_proof_tamper_wrong_target_phase_namespace_expiry test_offline.TargetTests.test_target_session_denied_before_touching_connection
+Exit 0; 3/3 methods. Valid sample proofs for both phases exercised against a connection sentinel that fails on any attribute access. Proof acceptance and tamper checks run against the pure validator. Earlier SQL/marker mock checks are historical, not present as enabled behavior. Original 26/26, A 11/11 and B/C 6/6 retain their original scope and were not rerun. No real API, Docker, database, migration, Actions, Grant or Secret operations.
+SHA256:
+d241aedca82530df59b42806153c4e1159cb8711fd6c44f684bc3bd195ca09f3  targets.py
+49d135715d53a01453649b656ea7e6ae1682c53186b5bf7354bd0552a09de262  test_offline.py
+ae81955dac91378c53604e89de4ed21d2d6235ddf135d94c740cb697e9fca195  TARGET_SESSION_RESULTS.txt
