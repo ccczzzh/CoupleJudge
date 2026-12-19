@@ -5,7 +5,12 @@
 > **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
 
 
-## 2026-12-19 — PR139 A/B/C 限定修正完成，统一独立增量复审待定
+## 2026-12-19 — PR139 最终限定审核及合并（当前状态；取代下方历史待审状态）
+
+- 最终 SQL session entry 修复及剩余差异独立审核 PASS_SCOPED，FULL_PR_REVIEW_COVERAGE=COMPLETE；固定 HEAD `3eaf9afa86a82b87c88ba9643e5bf9755bc81aae`，实际 [PR139](https://github.com/ccczzzh/CoupleJudge/pull/139) 合并 `0446196ddc44b57003d0f0ec1e06bbabf1bad289`，Tree `110995daff1ee2c28f95a8de40a4f72d112e273b`；[Owner 审核及远端回读记录](https://github.com/ccczzzh/CoupleJudge/blob/7496950e0ba3344e58b728c9f19d9cb6e7bc6382/需要owner审核记录.md)。历史 HOLD 及分阶段测试证据保留，不合计为最终 CI PASS。
+- 下一步为可信 Controller/Helper 最小必要离线集成（Owner 已授权，尚未实施）；真实 MySQL、迁移、恢复、H3 及完整 G02 未验收。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。历史授权已消费不可复用。工时见现有估算，不扣减。
+
+## 2026-12-19 — PR139 A/B/C 限定修正完成，统一独立增量复审待定（历史状态，已由上方最终记录取代）
 
 - 基于 A 项固定候选 `5570873ded32ee670e44a9878cddb03d880d9e96`，按 [HOLD 审核](https://github.com/ccczzzh/CoupleJudge/pull/139#issuecomment-7872030936) 修正剩余 B/C。B：Hosted migration callable 无条件 HOLD，任何调用者提供的 proof/lease/revision/context 均无法进入迁移执行。真实可信 capability/CLI/revision 接线尚未实施。C：仅离线退出状态分类，非零退出保留 stdout/stderr/exit code，锁定失败终态并禁止后续请求；Exec stream 只接受 HTTP 200。公共 Exec 入口及 A 项写入限制继续 HOLD，真实 phase 集成待审。
 - [定向原始输出](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/BC_RESULTS.txt) 6/6、exit 0，包含自签 proof 拒绝、非零后合法观察及模拟获准写入均不发送、错误状态及 HTTP 201/204 拒绝；复用 A 的 11/11 和首版历史 26/26，仅按各自适用范围。[命令及源码摘要](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)。
