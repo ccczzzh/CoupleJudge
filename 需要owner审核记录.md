@@ -232,3 +232,9 @@ Owner 批准将 [PR #133](https://github.com/ccczzzh/CoupleJudge/pull/133) 已�
 Owner 选定 **RPO ≤24 小时／RTO ≤4 小时**，作为 [PR #133 合并后的 §4.1](https://github.com/ccczzzh/CoupleJudge/blob/3dd065abd47d74170bee3e6d1dba4a9e32dcc5d4/docs/security-privacy/CJ_P0_28_Retention_Matrix_Draft.md#L89-L104) 后续隔离演练的验收目标。RPO 是允许的数据损失上限；RTO 从演练前固定的计时起点到达到可安全开放条件，包含重施已核准的清空、撤权和验证，不在导入结束时提前停止计时。目标已确认，尚无实测，不等于达标或授权实际开放。
 
 本批准只确认验收目标，不启用暂定 30 日备份保留，不授权执行演练、访问或修改受保护备份、数据库或真实数据，不批准轮换、清理、恢复或发布。隔离目标身份、适用 G02/G03 前置条件和专项运行授权仍待落实；P0-28 / G04 / G05 OPEN，G02 BLOCKED，R2E HOLD，V1 NO-GO。
+
+## 2026-12-19：P0-26 Windows Docker 官方连接方式只读核对
+
+- 复核 [Docker Desktop 官方连接说明](https://docs.docker.com/desktop/troubleshoot-and-support/faqs/general/)、[WSL 2 接入](https://docs.docker.com/desktop/features/wsl/)和 [Resource Saver](https://docs.docker.com/desktop/use-desktop/resource-saver/)。命名管道、符合条件的 WSL 2 Unix socket 是可用的接入类型；文档未证明它们同时满足本项目要求的不意外唤醒，以及检查、写入、独立 Exec 对同一已核验引擎代际的绑定。Desktop 运行状态不是绑定证据。不启用无 TLS 的 TCP 端点。
+- [Docker Engine 守护进程文档](https://docs.docker.com/engine/daemon/)中的 Windows `dockerd` Unix socket 说明，不能直接套用于当前 Docker Desktop Linux 引擎；[Desktop 故障排查说明](https://docs.docker.com/engine/daemon/troubleshoot/)也不支持在 Windows Docker Desktop 用 `daemon.json` 的 `hosts` 设置改监听。没有连接受保护引擎或实测这些路线，不把文档证据扩大为现场结论。
+- **结论：仍无足以放行的证据。** 复用 [PR #130](https://github.com/ccczzzh/CoupleJudge/pull/130) 的固定 Linux 合成候选与既有测试，不开发重复传输、不改变支持范围。仅当收到当前目标的等效绑定证据或另有经 Owner 批准的新环境时恢复单独预检。此次只读，无实际改动步骤，不开空 PR；未启动或连接 Docker、未改设置或操作数据库／备份。P0-26 OPEN / R2E HOLD / FIFO NOT_RELEASED / G02 BLOCKED / P0-28 OPEN / V1 NO-GO。
