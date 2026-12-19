@@ -83,3 +83,8 @@
 ---
 
 **Last updated:** 2026-12-14 (Europe/London)
+
+
+## 项目开发历史档案
+
+- [全项目开发历程与后续实施路线](BTWN_PROJECT_DEVELOPMENT_CHRONOLOGY.md) — 按 AGENTS.md §7 在实质交付收尾时同步维护；非当前任务状态权威来源。
