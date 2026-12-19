@@ -190,3 +190,9 @@ Owner 转交独立审核报告，结论 **PASS_SCOPED（固定文档增量）**�
 ## 2026-12-19：PR #131 已按 Owner 授权仅合并规则文档
 
 Owner 批准仅合并 [PR #131](https://github.com/ccczzzh/CoupleJudge/pull/131) 的固定候选 `b5bc92f0899ee68393531b84321186263de5529d`，Base `9c352c865d5eef19e5cb978d57e4609956bb2b89`。已合并至 [main 提交 `80f47c881b3db34b1e7f2f49df271bfdfca5fb99`](https://github.com/ccczzzh/CoupleJudge/commit/80f47c881b3db34b1e7f2f49df271bfdfca5fb99) 并回读。实际只改[保留矩阵文档](https://github.com/ccczzzh/CoupleJudge/blob/80f47c881b3db34b1e7f2f49df271bfdfca5fb99/docs/security-privacy/CJ_P0_28_Retention_Matrix_Draft.md)一份，+15/-5，主线 Blob `42e39165548925d54d1b165fc8d05203c05e2703` 与已审候选逐字节一致，合并提交 Actions 运行数 0。没有源码、配置、迁移、数据库、备份或历史数据操作，未跑测试或执行清空。P0‑28 仍 OPEN，G02 BLOCKED、G04/G05 OPEN、R2E HOLD、V1 NO‑GO；日志、审计和备份物理期限仍待确认。
+
+## 2026-12-19：P0‑28 后台保留待验证方案独立文档 PR
+
+Owner 同意复用草案：操作日志自生成 30 日、权利请求审计摘要结案后 90 日、新备份暂按 30 日（须先验证满足恢复目标）；防复活的独立处置记录保留至最后相关旧备份不可恢复并完成核验。仅作为待验证方案，不改变历史区 30 天未访问规则或旧备份保护。
+
+[草稿 PR #132](https://github.com/ccczzzh/CoupleJudge/pull/132)，Base `80f47c881b3db34b1e7f2f49df271bfdfca5fb99`，HEAD `2d35553aad653c22fa872c62c0572dd8a1f501b2`，1 个提交、1 个保留矩阵文档，+3/-1。范围及远端字节已回读；Actions 运行数 0。未独立审核或合并；未改代码、启用清理或操作备份，无 Docker / 数据库或恢复验证。P0‑28 OPEN，R2E HOLD，工时预测不变。
