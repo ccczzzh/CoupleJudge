@@ -369,3 +369,8 @@ Owner 接受固定 `29baba41123502457866e0ce99734ba676638105` 的独立 PASS_SCO
 - 实际远端 Main/Base `93729004af75421fa84c9fcada77d15da619044e`，HEAD `3eaf9afa86a82b87c88ba9643e5bf9755bc81aae`，Tree `110995daff1ee2c28f95a8de40a4f72d112e273b`；[固定差异](https://github.com/ccczzzh/CoupleJudge/compare/93729004af75421fa84c9fcada77d15da619044e...3eaf9afa86a82b87c88ba9643e5bf9755bc81aae)。PR 文件列表 12/12 Blob 与报告所列身份一致，mergeable=true/clean，Draft=true，merged=false。历史 26/26、11/11、6/6、3/3 分别复用，不累加、不重跑。
 - 实际 branches/main API protected=true、protection.enabled=true、required_status_checks.enforcement_level=off、contexts=[]、checks=[]；rulesets=[]；固定 HEAD check-runs=0。完整 branches/main/protection API 403，管理员旁路、强推及删除等详细配置本轮无法回读，需 Owner UI 只读确认。CI_PASS=NOT_ESTABLISHED；不得将无 required checks 等同 CI PASS。合并门禁尚未完整确认，等待 Owner UI 核验及独立最终合并授权，不退出 Draft、不合并。
 - RUNTIME_AUTHORIZATION=HOLD / P0-26=OPEN / R2E=HOLD / G02=BLOCKED / FIFO=NOT_RELEASED / P0-28=OPEN / G04-G05=OPEN / V1=NO-GO。工时条件预测不扣减。仅更新现有集中记录分支，不改 main 或候选，不触发 Actions、不签 Grant、不建 Secret、不操作 Docker/MySQL。
+
+
+### PR #139 — Owner 分支保护确认及最终合并审批待定
+
+Owner 确认 Main 保护规则：Require status checks 未勾选、Do not allow bypassing 已勾选、Allow force pushes 未勾选、Allow deletions 未勾选。证据类型 OWNER_ATTESTED，非独立 UI/API 验证；完整保护 API 403 限制保留。结合前次 API 证据及本次 PR HEAD/Base/Draft/mergeable 回读一致，限定非激活候选可提交 Owner 最终合并审批。CI_PASS=NOT_ESTABLISHED；尚未授权合并，保持 Draft，所有运行及发行门禁不变。
