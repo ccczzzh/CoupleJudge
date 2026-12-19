@@ -1,0 +1,31 @@
+test_attempt_actor_and_workflow_pin (test_offline.AuthorizationTests.test_attempt_actor_and_workflow_pin) ... ok
+test_consumption_exclusive_temp_only (test_offline.AuthorizationTests.test_consumption_exclusive_temp_only) ... ok
+test_distinct_sha_and_exact_valid_receipt (test_offline.AuthorizationTests.test_distinct_sha_and_exact_valid_receipt) ... ok
+test_duplicate_json (test_offline.AuthorizationTests.test_duplicate_json) ... ok
+test_pin_drift (test_offline.AuthorizationTests.test_pin_drift) ... ok
+test_wrong_approval_and_time (test_offline.AuthorizationTests.test_wrong_approval_and_time) ... ok
+test_fake_context_failure_clears_marker (test_offline.MigrationBranchTests.test_fake_context_failure_clears_marker) ... ok
+test_fake_context_only_after_proof_and_revision (test_offline.MigrationBranchTests.test_fake_context_only_after_proof_and_revision) ... ok
+test_0010_requires_independent_restore_and_single_issue (test_offline.PhaseFenceTests.test_0010_requires_independent_restore_and_single_issue) ... ok
+test_inspect_projection_and_pair (test_offline.TargetTests.test_inspect_projection_and_pair) ... ok
+test_inspect_projection_rejects_real_shape_drift (test_offline.TargetTests.test_inspect_projection_rejects_real_shape_drift) ... ok
+test_pair_and_proof_positive (test_offline.TargetTests.test_pair_and_proof_positive) ... ok
+test_proof_tamper_wrong_target_phase_namespace_expiry (test_offline.TargetTests.test_proof_tamper_wrong_target_phase_namespace_expiry) ... ok
+test_same_resource_refused (test_offline.TargetTests.test_same_resource_refused) ... ok
+test_scope_and_isolation_negative (test_offline.TargetTests.test_scope_and_isolation_negative) ... ok
+test_bounded_chunked (test_offline.TransportTests.test_bounded_chunked) ... ok
+test_exact_request_and_response (test_offline.TransportTests.test_exact_request_and_response) ... ok
+test_exec_two_streams_and_exit_bound (test_offline.TransportTests.test_exec_two_streams_and_exit_bound) ... ok
+test_exec_wrong_id_or_bad_frame (test_offline.TransportTests.test_exec_wrong_id_or_bad_frame) ... ok
+test_framing_failure_is_terminal (test_offline.TransportTests.test_framing_failure_is_terminal) ... ok
+test_grant_bound_template_and_write_once_slot (test_offline.TransportTests.test_grant_bound_template_and_write_once_slot) ... ok
+test_no_live_entry (test_offline.TransportTests.test_no_live_entry) ... ok
+test_peer_generation_rejection_before_send (test_offline.TransportTests.test_peer_generation_rejection_before_send) ... ok
+test_plan_binding_and_expiry (test_offline.TransportTests.test_plan_binding_and_expiry) ... ok
+test_plan_order_and_allowlist (test_offline.TransportTests.test_plan_order_and_allowlist) ... ok
+test_send_loss_is_terminal (test_offline.TransportTests.test_send_loss_is_terminal) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.028s
+
+OK

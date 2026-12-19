@@ -54,6 +54,11 @@
 | 2026-12-16 | [R2C HOLD 及 CJ-LL-015 调查](https://github.com/ccczzzh/CoupleJudge/pull/111#issuecomment-7782873781) | UNKNOWN | 64–109 / 70–121 | TBD | 根因证据未消除实际阻塞，G02 内保留原预测，不重复计费。 |
 | 2026-12-18 | [G02 只读评估](TODOLIST.md) · 人工启动、目标身份、迁移入口与独立恢复 | UNKNOWN | 64–109 / 70–121 | TBD | 未取得新的现场验收证据。适配范围待定，暂无可量化增减，沿用 G02 两种情景。 |
 | 2026-12-19 | [Hosted Synthetic Transport 限定独立验收](https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7871024375)；仅 marker fixture | UNKNOWN | 64–109 / 70–121 | TBD | 已完成限定 transport，不再重复；真实适配和运行门禁仍缺，不机械扣减、不重复计费。 |
+| 2026-12-19 | [Hosted MySQL 非激活候选及增量离线证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)；26/26 模拟方法 | UNKNOWN | 64–109 / 70–121 | TBD | 仅离线模块实现；真实接线、环境、迁移、恢复及业务门禁仍缺，暂无可量化变化，不重复计费。 |
+
+| 2026-12-19 | [PR139 HOLD](https://github.com/ccczzzh/CoupleJudge/pull/139#issuecomment-7872030936) 后 A 项只读 fail-closed 候选；[11 项定向证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/A_RESULTS.txt) | UNKNOWN | 64–109 / 70–121 | TBD | 仅收紧离线操作权限；B/C、可信控制器及真实集成仍缺，未有可量化剩余范围变化；原预测仅条件情景，非上限。 |
+
+| 2026-12-19 | [PR139 B/C 定向结果](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/BC_RESULTS.txt)；6/6 离线方法，A 11/11 复用，统一复审待定 | UNKNOWN | 64–109 / 70–121 | TBD | 迁移 callable 拒绝、Exec 非零终态的离线修正已交付；真实可信接线和完整运行验收仍缺，暂无量化工时变化。 |
 
 ## 5. 导航
 

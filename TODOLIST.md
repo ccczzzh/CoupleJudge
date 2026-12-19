@@ -5,6 +5,27 @@
 > **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
 
 
+## 2026-12-19 — PR139 A/B/C 限定修正完成，统一独立增量复审待定
+
+- 基于 A 项固定候选 `5570873ded32ee670e44a9878cddb03d880d9e96`，按 [HOLD 审核](https://github.com/ccczzzh/CoupleJudge/pull/139#issuecomment-7872030936) 修正剩余 B/C。B：Hosted migration callable 无条件 HOLD，任何调用者提供的 proof/lease/revision/context 均无法进入迁移执行。真实可信 capability/CLI/revision 接线尚未实施。C：仅离线退出状态分类，非零退出保留 stdout/stderr/exit code，锁定失败终态并禁止后续请求；Exec stream 只接受 HTTP 200。公共 Exec 入口及 A 项写入限制继续 HOLD，真实 phase 集成待审。
+- [定向原始输出](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/BC_RESULTS.txt) 6/6、exit 0，包含自签 proof 拒绝、非零后合法观察及模拟获准写入均不发送、错误状态及 HTTP 201/204 拒绝；复用 A 的 11/11 和首版历史 26/26，仅按各自适用范围。[命令及源码摘要](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)。
+- [PR139](https://github.com/ccczzzh/CoupleJudge/pull/139) 一次 A/B/C 限定独立复审；当前仅候选交付，不签发可执行 PASS。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD；G02=BLOCKED；FIFO=NOT_RELEASED；V1=NO-GO。无实际 Docker/数据库/迁移/Grant/Secret，工时仍见估算文件。
+
+## 2026-12-19 — PR139 HOLD 后 A 项限定离线修正（待独立复核）
+
+- [独立 HOLD #7872030936](https://github.com/ccczzzh/CoupleJudge/pull/139#issuecomment-7872030936)；Owner 仅授权现有 P0-26 范围。A：默认拒绝全部资源写操作、Exec、volume/image 读及广域列表，只保留 observe GET /version、/info 与 S/T/S_HELPER/T_HELPER 槽绑定的容器 inspect；槽须匹配 Run、计划 SHA256、daemon generation 且 write-once。exec_result 本身 HOLD。无真实采集、授权凭证或连接工厂；完整固定 recipe/可信 helper 命令与 phase 门禁尚未实施。
+- [A 定向原始结果](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/A_RESULTS.txt) 11/11（两轮开发测试，最终 11/11），[历史原始 26 项结果](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/OFFLINE_RESULTS.txt) 字节恢复并匹配原 SHA256；[证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)。仅 fake socket，无真实运行；未受影响历史测试复用，旧 Exec 正向测试被当前 HOLD 门禁替代。
+- B（迁移 callable fail-closed）与 C（未来开放 Exec 的非零退出终止）仍 HOLD，未修改迁移入口；本次仅 A 防护候选，不代表完整 Adapter、安全接线或运行验收。RUNTIME_AUTHORIZATION = HOLD；P0-26 = OPEN；R2E = HOLD；G02 = BLOCKED；FIFO = NOT_RELEASED；V1 = NO-GO。工时见唯一估算入口，未量化扣减。
+
+## 2026-12-19 — P0-26 / G02 Hosted MySQL 非激活最小离线候选（待独立增量审核） — 历史固定首版（以下传输及测试描述仅适用首版 HEAD 5d34520bac18cd3158c0f92b20cdbed720ca9ad0；已被上述 A 限制部分取代）
+
+**RUNTIME_AUTHORIZATION = HOLD；P0-26 = OPEN；R2E_RELEASE = NOT_ACCEPTED；G02 = BLOCKED；FIFO = NOT_RELEASED；V1 = NO-GO。** Owner 仅批准四项必要离线适配及必要离线测试。参考 Main `93729004af75421fa84c9fcada77d15da619044e`（PR138 合并）；复用原 Hosted Synthetic Transport 5/5、PR105、§4.2、R2E 与 B6.3 方法，不重跑历史证据。
+
+- [候选授权绑定](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/authorization.py)：复用原 marker Workflow 的严格 JSON、Run/approval/pending 检查、短期消费机制；独立 workflow/execution/business SHA、精确 image/helper manifest/config、依赖/计划、目标阶段/范围绑定；新 MySQL scope 不接受旧 marker 授权。测试仅假 API/本地模拟消费，不签发 Grant 或 Secret。
+- [候选传输](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/transport.py)：私有 Socket peer/PID/代际复核、精确只读/写入方法 allowlist 与 operation template、生成 ID write-once slot、限长 HTTP/Exec 输出、独立 Exec inspect 退出码、未知结果即关闭不重放。[目标/Proof/阶段](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/targets.py)：S/T 资源身份及 inspect 形状检查、namespace/隔离/SQL 证据绑定、独立恢复前不得签发 0010 proof；[迁移分支体](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/migration_branch.py) 保留原 B4 marker/URL/SQL 检查，验证 proof 后调用既有 Alembic context 形状，不直接 upgrade/stamp。原 PR105 env.py、0009/0010 和现有 Workflow 未修改，所有 live entry 继续无条件 HOLD。
+- [增量测试](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_offline.py) · [原始输出及 SHA256](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)：Python 3.12.16，本地 26/26 unittest methods，全部 fake API/socket/SQL/context/inspect/restore evidence；无真实连接、Docker、数据库、迁移或 Actions。无新 P0，既有测试不重复。
+- **限制与审批边界：** 这是非激活离线模块候选，不是可运行的 R2E/MySQL 工作流或完整迁移入口。实际可信 controller/私有 helper channel（HMAC key 来源及一次 helper 生命周期）、真实 Engine/SQL/隔离 probe 采集、实际有限 operation plan 及动态 ID 的同 daemon 证明、实际 CLI revision 查询与 CLI 接线、镜像/依赖实核、真实恢复证据仍未实施或验证；不同阶段/重跑必须另行核对权限及精确基线。原 R2E unconditional HOLD 不改变。需独立增量审核解决源码实际缺口后，另批剩余必要接线与实测；不宣称已通过 MySQL、H3、完整 G02 或发行。不修改历史审核/基线或其他 PR。Cloud SQL PR134 暂缓不并行。当前工时见 [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)，无实际工时记录或可量化扣减。
+
 ## 2026-12-19 — P0-26 / G02 Hosted Synthetic Transport 限定验收及恢复点
 
 **HOSTED_SYNTHETIC_TRANSPORT_ONLY = PASS_SCOPED（已完成，不重复运行）；RUNTIME_AUTHORIZATION = HOLD；P0-26 = OPEN；R2E_RELEASE = NOT_ACCEPTED；G02 = BLOCKED；FIFO = NOT_RELEASED；V1 = NO-GO。**
