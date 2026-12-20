@@ -257,6 +257,9 @@ class _HostedWriter:
         self._lock = Lock()
         self._claimed = self._busy = self._terminal = False
         self._allocation_recipe = None
+        self._allocation_binding = None
+        self._allocation_session = None
+        self._allocation_completed = False
 
     def _owner_state(self):
         # Inherited mutex state after fork must never be accessed by the child.
@@ -288,19 +291,25 @@ class _HostedWriter:
                 need(not self._terminal and not self._claimed
                      and pin == self._pin and child is self._child
                      and canonical(lease) == self._lease
-                     and self._allocation_recipe == lease.get("mutation_recipe_sha256"),
+                     and self._allocation_recipe == lease.get("mutation_recipe_sha256")
+                     and (self._allocation_recipe is None or self._allocation_completed),
                      "writer already claimed or identity/recipe drift")
                 self._claimed = True
         except BaseException:
             self._fail()
             raise
 
-    def _bind_allocation_recipe(self, recipe, pin, lease):
+    def _bind_allocation_recipe(self, recipe, pin, lease, binding):
         """One planning-only pre-run recipe binding before observation claim."""
-        from mutation_recipe import HostedAllocationRecipe
+        from mutation_recipe import HostedAllocationRecipe, HostedAllocationBinding
         self()
         try:
-            need(type(recipe) is HostedAllocationRecipe,"hosted allocation template required")
+            need(type(recipe) is HostedAllocationRecipe and type(binding) is HostedAllocationBinding
+                 and binding.recipe_sha256 == recipe.sha256 and binding.generation == pin
+                 and binding.run_id == lease.get("run_id")
+                 and binding.grant_hash == lease.get("grant_hash")
+                 and binding.pins_hash == lease.get("pins_hash")
+                 and binding.operations == recipe._render_run(binding.run_id),"hosted allocation template required")
             recipe_sha256=recipe.sha256
             with self._lock:
                 need(not self._terminal and not self._claimed and not self._busy
@@ -309,16 +318,53 @@ class _HostedWriter:
                      and self._pin == pin and self._lease == canonical(lease),
                      "allocation recipe already bound or launch identity drift")
                 self._allocation_recipe = recipe_sha256
+                self._allocation_binding = binding
+        except BaseException:
+            self._fail()
+            raise
+
+    def _claim_allocation(self, binding, session, child, lease):
+        from engine_lifecycle import _HostedAllocationIO
+        self()
+        try:
+            with self._lock:
+                need(not self._terminal and not self._claimed and not self._busy
+                     and binding is self._allocation_binding and binding is not None
+                     and self._allocation_session is None and type(session) is _HostedAllocationIO
+                     and child is self._child and canonical(lease) == self._lease, "allocation session or launch drift")
+                self._allocation_session = session
+        except BaseException:
+            self._fail()
+            raise
+
+    def _complete_allocation(self, session):
+        from controller_helper import SLOTS
+        from engine_lifecycle import _HostedAllocationIO
+        self()
+        try:
+            with self._lock:
+                need(not self._terminal and not self._busy and not self._claimed
+                     and self._allocation_session is session and not self._allocation_completed
+                     and type(session) is _HostedAllocationIO and not session.closed
+                     and session.binding is self._allocation_binding
+                     and session.pos == len(session.binding.operations)
+                     and tuple(session.receipts._ids) == SLOTS
+                     and session._receipt_state_intact(),
+                     "allocation completion scope")
+                self._allocation_completed = True
         except BaseException:
             self._fail()
             raise
 
     @contextmanager
-    def connection(self):
+    def connection(self, *, allocation=None):
         self()
         try:
             with self._lock:
-                need(not self._terminal and self._claimed and not self._busy,
+                need(not self._terminal and not self._busy and
+                     ((allocation is None and self._claimed) or
+                      (allocation is not None and allocation is self._allocation_session
+                       and not self._claimed and not self._allocation_completed)),
                      "unclaimed or overlapping API connection")
                 self._busy = True
             yield

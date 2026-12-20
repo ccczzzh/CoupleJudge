@@ -14,7 +14,8 @@ from types import SimpleNamespace
 from authorization import need, Hold, canonical, digest, json_object, hex64
 from controller_helper import PLAN, SLOTS, OfflineController
 from trusted_helper import AllocationReceipts, allocation_intent
-from transport import API, Operation, Reader, open_peer, plan_hash, _generation_shape
+from transport import API, Operation, Reader, open_peer, plan_hash, _generation_shape, resolve_operation
+import time
 
 def _op(name,method,path,status,body=None):
     return Operation(name,method,path,b"" if body is None else canonical(body),status,"offline-resource")
@@ -173,7 +174,9 @@ class Lifecycle:
         need(type(transcript) is Transcript and transcript.g==generation and
              type(run_id) is str and re.fullmatch(r"[1-9][0-9]{0,18}",run_id)
              and pins["plan_sha256"]==plan_hash(PLAN),"lifecycle scope")
-        self.g=generation;self.pins=dict(pins);self.run_id=run_id;self.io=transcript
+        self._initialize(generation,pins,run_id,transcript)
+    def _initialize(self,generation,pins,run_id,io):
+        self.g=generation;self.pins=dict(pins);self.run_id=run_id;self.io=io
         self.intents={s:allocation_intent(run_id,s,pins["helper_config" if s.endswith("_HELPER") else "image_config"]) for s in SLOTS}
         self.ids={};self.volumes={};self.images={};self.created={};self.running={}
         self._begun=False;self._finished=False;self.cleanup=[];self._lease=None
@@ -311,6 +314,155 @@ class Lifecycle:
         self.io.close()
         return {"container_cleanup":"SYNTHETIC_4_OF_4","volumes":"PRESERVED_PENDING_EXCLUSIVE_OWNERSHIP",
                 "runtime_authorization":"HOLD"}
+
+
+def _require_hosted_mutation_acceptance():
+    # Deliberate source-level stop, not a configuration switch. Replacing this
+    # requires separate fixed runtime acceptance of the real exclusive writer.
+    raise Hold("HOSTED MUTATION HOLD: real writer and resource atomicity not accepted")
+
+
+class _HostedAllocationIO:
+    """Exact launched-plan exchange. No caller supplied receipt or generated ID.
+
+    The actual mutation gate is unconditional HOLD; existing in-memory fixture
+    tests may exercise the downstream parser/receipt path with mocked peers.
+    """
+    def __init__(self,binding,writer,child,lease,pins):
+        from mutation_recipe import HostedAllocationBinding
+        from hosted_engine_scope import _HostedWriter,_lease_record,_marker_check
+        need(type(writer) is _HostedWriter,"trusted launch writer required")
+        try:
+            record=_lease_record(lease)
+            need(type(binding) is HostedAllocationBinding and type(pins) is dict
+                 and binding.recipe_sha256==record.get("mutation_recipe_sha256")
+                 and binding.run_id==record["run_id"] and binding.grant_hash==record["grant_hash"]
+                 and binding.pins_hash==record["pins_hash"]==digest(canonical(pins))
+                 and len(binding.operations)==31 and pins.get("plan_sha256")==plan_hash(PLAN),
+                 "allocation binding/lease mismatch")
+            _marker_check(record)
+            self.binding,self.writer,self.child=binding,writer,child
+            self.g,self.deadline=binding.generation,lease["deadline"]
+            self.lease,self.record=canonical(lease),canonical(record)
+            self.clock=time.monotonic
+            self.receipts=AllocationReceipts(self.g,binding.run_id,pins)
+            self._pos=0;self._ids_snapshot=canonical({});self.closed=False;self.outcome="NOT_SENT"
+            writer._claim_allocation(binding,self,child,lease)
+        except BaseException:
+            writer.retire()
+            raise
+
+    @property
+    def pos(self):
+        return self._pos
+
+    def _receipt_state_intact(self):
+        return canonical(self.receipts._ids)==self._ids_snapshot
+
+    def close(self):
+        self.closed=True
+        self.writer.retire()
+
+    def exchange(self,op):
+        from hosted_engine_scope import _connect_hosted_peer,_marker_check
+        self.outcome="NOT_SENT"
+        try:
+            need(not self.closed and self.pos<len(self.binding.operations),"allocation terminal")
+            cursor=self.pos
+            def check():
+                self.writer()
+                _marker_check(json_object(self.record))
+                need(not self.closed and self.pos==cursor and self.clock()<self.deadline
+                     and self.binding is self.writer._allocation_binding and self._receipt_state_intact()
+                     and op==resolve_operation(self.binding.operations[cursor],self.receipts._ids),
+                     "allocation operation/slot drift")
+            check()
+            # Only GETs can actually pass the gate in this candidate.
+            if op.method!="GET":
+                _require_hosted_mutation_acceptance()
+            wire=_wire(op)
+            def request_check(actual):
+                check()
+                need(actual==wire,"allocation wire drift")
+                if op.method!="GET":
+                    _require_hosted_mutation_acceptance()
+            complete=False
+            with self.writer.connection(allocation=self):
+                with _connect_hosted_peer(self.g,self.child,self.deadline,self.writer,
+                                          request_check=request_check) as peer:
+                    self.outcome="UNKNOWN_NO_RETRY"
+                    peer.sendall(wire)
+                    raw=Reader(peer,self.deadline,self.clock).response(op)
+                    check()
+                    complete=True
+                check()
+            need(complete and self.clock()<self.deadline,"allocation response incomplete")
+            self.writer()
+            # Commit IDs only after successful same-connection response and final
+            # peer close. Existing receipt parser rejects alias/order/shape drift.
+            if op.name in ("create-"+s for s in SLOTS):
+                self.receipts.accept(op.name[len("create-"):],raw)
+            self.writer()
+            self._ids_snapshot=canonical(self.receipts._ids)
+            self._pos+=1
+            self.outcome="RESPONSE_RECEIVED_UNVERIFIED"
+            return raw
+        except BaseException:
+            self.close()
+            raise
+
+
+class _HostedLifecycle(Lifecycle):
+    """Reuse existing prepare/allocate validations, not a second allocator.
+
+    No fixture controller entry or cleanup path accepts this subtype. Actual
+    mutation remains denied in _HostedAllocationIO.
+    """
+    def __init__(self,*,binding,writer,child,lease,pins):
+        io=_HostedAllocationIO(binding,writer,child,lease,pins)
+        try:
+            self._initialize(binding.generation,pins,binding.run_id,io)
+            self._lease=canonical(lease)
+            self.now=time.time
+            self._alive()
+        except BaseException:
+            io.close()
+            raise
+
+    def prepare(self):
+        try:
+            super().prepare()
+        except BaseException:
+            self.io.close()
+            raise
+
+    def allocate(self,slot):
+        try:
+            identifier,_,raw=super().allocate(slot)
+            need(self.io.receipts._ids==self.ids,"same-peer receipt/validated ID drift")
+            if len(self.ids)==len(SLOTS):
+                need(self.io.pos==len(self.io.binding.operations) and len(self.running)==len(SLOTS),
+                     "allocation incomplete")
+                self.io.writer._complete_allocation(self.io)
+                self.io.closed=True
+            # Do not publish the fixture ownership witness as live authority.
+            return {"slot":slot,"id":identifier,"receipt_sha256":digest(raw),
+                    "allocation_provenance":"NOT_ESTABLISHED","runtime_authorization":"HOLD"}
+        except BaseException:
+            self.io.close()
+            raise
+
+    def bind_lease(self,*args,**kwargs):
+        raise Hold("hosted lifecycle consumes no additional lease")
+
+    def connect(self,*args,**kwargs):
+        raise Hold("hosted observation route requires separate verified handoff")
+
+    def fixtures(self,*args,**kwargs):
+        raise Hold("hosted fixture projection prohibited")
+
+    def finish(self,*args,**kwargs):
+        raise Hold("hosted cleanup not authorized")
 
 def run_offline_engine(*,transcript,generation,pins,env,probe,**controller_inputs):
     """Wrap PR143 Controller without touching its reviewed source. Synthetic transcript

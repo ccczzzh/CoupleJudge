@@ -63,7 +63,8 @@ class HostedAllocationRecipeTests(unittest.TestCase):
             b.operations=()
         with self.assertRaises(a.Hold):
             tr.BoundTransport(PIN,b.operations,self.lease,Mock(),lambda:1)
-        self.writer.claim(PIN,self.child,self.lease)
+        with self.assertRaises(a.Hold):
+            self.writer.claim(PIN,self.child,self.lease)
 
     def test_duplicate_launch_binding_even_new_definition_terminal(self):
         self.bind()
