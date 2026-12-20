@@ -164,3 +164,27 @@
 - [STEP-08 / #161](https://github.com/ccczzzh/CoupleJudge/pull/161): Base `bc063c330b26e93e6d88ce12bf6cba3c4fadce30` / HEAD `17904beee7142e3b6822d0b288fce5b172d0efdb` / Tree `95bdd4aa84fbcbc573162a41e9b7e5284e99552a`。
 - [STEP-09 / #162](https://github.com/ccczzzh/CoupleJudge/pull/162): Base `17904beee7142e3b6822d0b288fce5b172d0efdb` / HEAD `c490cfa57a4bd25fb9d327f6ef47d0192ca7e3a5` / Tree `7de3ed960237d418e61f411ab9b510db4307eea6`。
 - STEP-10：见本草稿 PR 正文固定对象表。
+
+
+## 2026-12-20 — #154–#163 限定合并回读
+
+2026-12-20 — Owner 接受 [#154–163 合并预检及独立审核登记](https://github.com/ccczzzh/CoupleJudge/pull/154#issuecomment-7888874921)，十个固定 HEAD 已按依赖顺序通过普通 PR Merge Commit 合并，实际源码集成基线 `49eef7dc49040a1095f18e31081152d60b57b18f`，Tree `ebfb6c73970d800ea5bd88b78e38b8d972cefa65`。10/10 父链与 Tree、29/29 项净差异 Blob 匹配；未发现新增 Actions Run。#154 旁支证据 `993d1ec0de5aa3b02bab7d88bbd6feab4dfb3219` 未纳入合并。复用 #154 证据限定复审及 #155–163 九项 PASS_SCOPED，未重复测试。仅离线范围，不构成真实运行或发行验收。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO；CI_PASS=NOT_ESTABLISHED。
+
+原固定台账中的 PENDING_BATCH_REVIEW / NOT_MERGED 等为历史候选状态，以本节记录覆盖；各 STEP 的实际运行 BLOCKED/PARTIAL_BLOCKED 等限制不变。初始 Main `c12ef685c913947597abe2ae9f9b4e4c070275b6`，逐项实际 Main 的 Tree 与上游获审 Tree 比较，Base 转换后净差异路径及 Blob 一致。合并前管理页面回读 main 规则 #88110871（禁止绕过、force push、删除；未要求状态检查或审批），之后逐项只读检查公开保护摘要、Rulesets、Workflow Blob 和 Actions，未改变设置；管理接口 403 的限制保留，非每次独立回读完整管理表单。三份既有 Workflow 均仅 workflow_dispatch，未触发。签名未额外核验。不重跑有效测试，CI 不成立。
+
+| PR | 实际 Merge SHA | 第一父提交 | 第二父提交（固定 HEAD） | Tree | 增量文件 |
+|---|---|---|---|---|---:|
+| [#154](https://github.com/ccczzzh/CoupleJudge/pull/154) | [`51f8700498e3c05c3c3dabd1281ad66437a603aa`](https://github.com/ccczzzh/CoupleJudge/commit/51f8700498e3c05c3c3dabd1281ad66437a603aa) | `c12ef685c913947597abe2ae9f9b4e4c070275b6` | `3e1970b66b7ac52b82363505535ffb0262b373fd` | `67b7ad3edbd4b11e04a981f1f0f252a11dd6f6a8` | 8 |
+| [#155](https://github.com/ccczzzh/CoupleJudge/pull/155) | [`5f6727545da31aa7487328393f4d200ebc8d05e3`](https://github.com/ccczzzh/CoupleJudge/commit/5f6727545da31aa7487328393f4d200ebc8d05e3) | `51f8700498e3c05c3c3dabd1281ad66437a603aa` | `7c9866e6d151c1d2f99abbe8be4a489b2e3345e4` | `c75f6c2cb54142b3d666e7dfe4beb2d9bef5c33e` | 1 |
+| [#156](https://github.com/ccczzzh/CoupleJudge/pull/156) | [`fc7ec20c3ff0b1341f2a01cc777dba514d1e0f00`](https://github.com/ccczzzh/CoupleJudge/commit/fc7ec20c3ff0b1341f2a01cc777dba514d1e0f00) | `5f6727545da31aa7487328393f4d200ebc8d05e3` | `1aef830da2a0e9b003ebcb2d327db80a4c4ac866` | `b44985c5d18b1fe20d21c396ddd848c5b82c9539` | 1 |
+| [#157](https://github.com/ccczzzh/CoupleJudge/pull/157) | [`738dc433db79f8e29b9d5a17a1fb264243f3cba1`](https://github.com/ccczzzh/CoupleJudge/commit/738dc433db79f8e29b9d5a17a1fb264243f3cba1) | `fc7ec20c3ff0b1341f2a01cc777dba514d1e0f00` | `3ab6a16e015366c39057a9a3e5900b4baaacdc7c` | `5cabeda76afa818e0c80e1fc960b6b9e3072f3bb` | 4 |
+| [#158](https://github.com/ccczzzh/CoupleJudge/pull/158) | [`b196d1627f78bdb0d256701cce85b8c39e8aaa87`](https://github.com/ccczzzh/CoupleJudge/commit/b196d1627f78bdb0d256701cce85b8c39e8aaa87) | `738dc433db79f8e29b9d5a17a1fb264243f3cba1` | `598c14de8f4fa93a074d4ee5ad33774abb1fa3fd` | `6da56a27d3a1e3e188790022891cc8a74ba8387f` | 1 |
+| [#159](https://github.com/ccczzzh/CoupleJudge/pull/159) | [`4b648978be29b30a7a500abf8e6c337281499a23`](https://github.com/ccczzzh/CoupleJudge/commit/4b648978be29b30a7a500abf8e6c337281499a23) | `b196d1627f78bdb0d256701cce85b8c39e8aaa87` | `244a8440cc8655971ff4952fe106f4b22e657261` | `9543bdccdf08c747b92bbaa6061f5a37dff5ae6e` | 4 |
+| [#160](https://github.com/ccczzzh/CoupleJudge/pull/160) | [`22fe3f67b524f98cde9e6e87cfa07bf21bbfb8cf`](https://github.com/ccczzzh/CoupleJudge/commit/22fe3f67b524f98cde9e6e87cfa07bf21bbfb8cf) | `4b648978be29b30a7a500abf8e6c337281499a23` | `bc063c330b26e93e6d88ce12bf6cba3c4fadce30` | `4837af05165a5380a78c2d1a8a37a1b37d5976f9` | 1 |
+| [#161](https://github.com/ccczzzh/CoupleJudge/pull/161) | [`c039f75a1ada70ce5acbaa041c33b7c077756a6a`](https://github.com/ccczzzh/CoupleJudge/commit/c039f75a1ada70ce5acbaa041c33b7c077756a6a) | `22fe3f67b524f98cde9e6e87cfa07bf21bbfb8cf` | `17904beee7142e3b6822d0b288fce5b172d0efdb` | `95bdd4aa84fbcbc573162a41e9b7e5284e99552a` | 1 |
+| [#162](https://github.com/ccczzzh/CoupleJudge/pull/162) | [`026895185e5e9fcf3920baa6189c8ca502b10031`](https://github.com/ccczzzh/CoupleJudge/commit/026895185e5e9fcf3920baa6189c8ca502b10031) | `c039f75a1ada70ce5acbaa041c33b7c077756a6a` | `c490cfa57a4bd25fb9d327f6ef47d0192ca7e3a5` | `7de3ed960237d418e61f411ab9b510db4307eea6` | 1 |
+| [#163](https://github.com/ccczzzh/CoupleJudge/pull/163) | [`49eef7dc49040a1095f18e31081152d60b57b18f`](https://github.com/ccczzzh/CoupleJudge/commit/49eef7dc49040a1095f18e31081152d60b57b18f) | `026895185e5e9fcf3920baa6189c8ca502b10031` | `a188672ec61921c879137a73ed8cc6aeffd8ed1e` | `ebfb6c73970d800ea5bd88b78e38b8d972cefa65` | 7 |
+
+剩余 P0-26 依赖：可信实际 Daemon/Generation 与同连接身份、独占写入方/TOCTOU 原子边界、真实分配动态 ID 和一次性授权绑定、源与独立 Volume 出处、独立 Helper 及凭据生命周期、可信 SQL Session / CLI / Exec、真实迁移、独立恢复、H3/完整 G02 验收。下一步先确认可信独占 Engine 的最小可行路径及授权边界；未经另行授权不得连接、执行或部署，不再新增仅重复模拟的组件。
+
+工时继续为 64–109 / 70–121 h 条件预测；实际 UNKNOWN、预算 TBD，无机械扣减。Baseline Registry 未提升运行 pin。

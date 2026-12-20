@@ -1,13 +1,14 @@
 # CoupleJudge / BTWN V1.0 — 剩余开发工时估算
 
-> 本批核对：2026-12-20 — [P0-26 后续十步（同一台账）](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-20后续十步非激活接线新批次)：基于 `c12ef68`。仅 STEP-01/04/06 非激活增量和 STEP-10 受影响集成；其余复用或登记独占、真实授权/执行依赖。待统一独立审核；无新增 P0，G02 BLOCKED / V1 NO-GO。 64–109 h / 70–121 h 条件估算保持不变：没有真实运行验收，尚无足够数据重估；实际 UNKNOWN，预算 TBD。
+> 历史候选核对（已由最近核对覆盖）：2026-12-20 — [P0-26 后续十步（同一台账）](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-20后续十步非激活接线新批次)：基于 `c12ef68`。仅 STEP-01/04/06 非激活增量和 STEP-10 受影响集成；其余复用或登记独占、真实授权/执行依赖。待统一独立审核；无新增 P0，G02 BLOCKED / V1 NO-GO。 64–109 h / 70–121 h 条件估算保持不变：没有真实运行验收，尚无足够数据重估；实际 UNKNOWN，预算 TBD。
 
 > Owner 于 2026-12-13 明确要求单独维护本文件，并在每次开发过程中及时更新。本文件是唯一工时估算入口，不是第二份任务清单。[主 TODO](TODOLIST.md) 仍是 P0 状态及验收的唯一事实来源。本文件不新增 P0、改变优先级、批准运行、合并、部署或发行；不替代 [发行范围](docs/product/BTWN_V1_0_RELEASE_SCOPE.md)、[中央执行入口](PROJECT_CONTROL_CENTER.md) 和 [AGENTS.md](AGENTS.md)。
 
 ## 1. 当前预测
 
 - 初始估算日期：2026-12-13（Europe/London）。
-- 最近核对：2026-12-20，[#145–153 第四轮 PASS_SCOPED](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7888097082) 后九项已按批准合并，实际源码基线 `fc885c6e8ebf002134ab0eabf092df9d49d8a8ba`；真实运行及发行门禁未解除，64–109 / 70–121 h 原条件预测不变，实际 UNKNOWN、预算 TBD，不机械扣减。
+- 最近核对：2026-12-20，[#154–163 固定候选已合并](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)，源码集成基线 `49eef7dc49040a1095f18e31081152d60b57b18f`；真实运行缺口未解除，无新增量化证据，原条件预测 64–109 / 70–121 h，实际 UNKNOWN、预算 TBD，不机械扣减。
+- 此前核对：2026-12-20，[#145–153 第四轮 PASS_SCOPED](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7888097082) 后九项已按批准合并，实际源码基线 `fc885c6e8ebf002134ab0eabf092df9d49d8a8ba`；真实运行及发行门禁未解除，64–109 / 70–121 h 原条件预测不变，实际 UNKNOWN、预算 TBD，不机械扣减。
 - 此前核对：2026-12-20，第三轮 HOLD 后仅修正 #145/#153 入口失败关闭，[2/2](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_FIX_RESULTS.txt) 与 [3/3](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_INTEGRATION_RESULTS.txt) 新负例，待限定复审；真实运行缺口未闭合，原条件预测和预算不变。
 - 此前核对：2026-12-20，#145 Transcript 私有游标/不可逆终态修正 [8/8](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_FIX_RESULTS.txt)，#153 受影响集成 [3/3](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_INTEGRATION_RESULTS.txt)，#148 索引同步；待统一限定复审；真实运行缺口仍在，原预测及预算不变。
 - 此前核对：2026-12-20，补强 Transcript 逐操作离线校验及证据记录；真实运行未验收，仍按原条件预测，实际 UNKNOWN，预算 TBD。

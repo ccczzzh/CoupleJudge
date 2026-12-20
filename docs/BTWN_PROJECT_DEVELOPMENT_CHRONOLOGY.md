@@ -1,6 +1,6 @@
 # CoupleJudge / BTWN — 全项目开发历程与后续实施路线
 
-截至 2026-12-20，固定源码合并基线 Main `fc885c6e8ebf002134ab0eabf092df9d49d8a8ba`（后续同一授权文档同步不改变运行源码）。Owner 要求的历史导航，不是第二份 TODO，不新增 P0，不授予运行权限。当前状态以 [TODOLIST.md](../TODOLIST.md) 为准，工时以 [RELEASE_EFFORT_ESTIMATE.md](../RELEASE_EFFORT_ESTIMATE.md) 为准，错误和身份以 [LESSONS_LEARNED.md](LESSONS_LEARNED.md)、[BASELINE_REGISTRY.json](BASELINE_REGISTRY.json) 为准。执行前读取 [PROJECT_CONTROL_CENTER.md](../PROJECT_CONTROL_CENTER.md)、[AGENTS.md](../AGENTS.md)。原 2026-12-19 固定 Main `0446196ddc44b57003d0f0ec1e06bbabf1bad289` 的历史证据链接保留。
+截至 2026-12-20，固定源码合并基线 Main `49eef7dc49040a1095f18e31081152d60b57b18f`（后续同一授权文档同步不改变运行源码）。Owner 要求的历史导航，不是第二份 TODO，不新增 P0，不授予运行权限。当前状态以 [TODOLIST.md](../TODOLIST.md) 为准，工时以 [RELEASE_EFFORT_ESTIMATE.md](../RELEASE_EFFORT_ESTIMATE.md) 为准，错误和身份以 [LESSONS_LEARNED.md](LESSONS_LEARNED.md)、[BASELINE_REGISTRY.json](BASELINE_REGISTRY.json) 为准。执行前读取 [PROJECT_CONTROL_CENTER.md](../PROJECT_CONTROL_CENTER.md)、[AGENTS.md](../AGENTS.md)。原 2026-12-19 固定 Main `0446196ddc44b57003d0f0ec1e06bbabf1bad289` 的历史证据链接保留。
 
 ## 1. 历史交接与早期开发
 
@@ -839,3 +839,8 @@ RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEA
 ## 2026-12-20 — P0-26 后续离线接线收口（仅草稿候选）
 
 [P0-26 后续十步](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-20后续十步非激活接线新批次) 暂记录 Linux pidfd、单文件输入与 DB-API fixture 行形状三项增量；原 Controller 合成集成，实跑、Runtime 及 Release gate 保持。固定证据、阻塞与复审范围见台账各节。
+
+
+## 2026-12-20 — #154–#163 限定离线集成
+
+2026-12-20 — Owner 接受 [#154–163 合并预检及独立审核登记](https://github.com/ccczzzh/CoupleJudge/pull/154#issuecomment-7888874921)，十个固定 HEAD 已按依赖顺序通过普通 PR Merge Commit 合并，实际源码集成基线 `49eef7dc49040a1095f18e31081152d60b57b18f`，Tree `ebfb6c73970d800ea5bd88b78e38b8d972cefa65`。10/10 父链与 Tree、29/29 项净差异 Blob 匹配；未发现新增 Actions Run。#154 旁支证据 `993d1ec0de5aa3b02bab7d88bbd6feab4dfb3219` 未纳入合并。复用 #154 证据限定复审及 #155–163 九项 PASS_SCOPED，未重复测试。仅离线范围，不构成真实运行或发行验收。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO；CI_PASS=NOT_ESTABLISHED。 [十步合并回读及实际父链](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。剩余 P0-26 依赖：可信实际 Daemon/Generation 与同连接身份、独占写入方/TOCTOU 原子边界、真实分配动态 ID 和一次性授权绑定、源与独立 Volume 出处、独立 Helper 及凭据生命周期、可信 SQL Session / CLI / Exec、真实迁移、独立恢复、H3/完整 G02 验收。下一步先确认可信独占 Engine 的最小可行路径及授权边界；未经另行授权不得连接、执行或部署，不再新增仅重复模拟的组件。

@@ -1,10 +1,14 @@
 # BTWN / CoupleJudge — Daily Handover 2026-12-20 EOD
 
-## 本批后续离线候选（未并入 main 的新变化）
+## 当前停止点（最新 #154–#163 合并，覆盖下方历史状态）
+
+2026-12-20 — Owner 接受 [#154–163 合并预检及独立审核登记](https://github.com/ccczzzh/CoupleJudge/pull/154#issuecomment-7888874921)，十个固定 HEAD 已按依赖顺序通过普通 PR Merge Commit 合并，实际源码集成基线 `49eef7dc49040a1095f18e31081152d60b57b18f`，Tree `ebfb6c73970d800ea5bd88b78e38b8d972cefa65`。10/10 父链与 Tree、29/29 项净差异 Blob 匹配；未发现新增 Actions Run。#154 旁支证据 `993d1ec0de5aa3b02bab7d88bbd6feab4dfb3219` 未纳入合并。复用 #154 证据限定复审及 #155–163 九项 PASS_SCOPED，未重复测试。仅离线范围，不构成真实运行或发行验收。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO；CI_PASS=NOT_ESTABLISHED。 [固定合并清单](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。剩余 P0-26 依赖：可信实际 Daemon/Generation 与同连接身份、独占写入方/TOCTOU 原子边界、真实分配动态 ID 和一次性授权绑定、源与独立 Volume 出处、独立 Helper 及凭据生命周期、可信 SQL Session / CLI / Exec、真实迁移、独立恢复、H3/完整 G02 验收。下一步先确认可信独占 Engine 的最小可行路径及授权边界；未经另行授权不得连接、执行或部署，不再新增仅重复模拟的组件。 工时见 [估算](../RELEASE_EFFORT_ESTIMATE.md)。
+
+## 历史候选记录（合并前）
 
 [P0-26 后续十步](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-20后续十步非激活接线新批次) 已登记十步及其测试或停止依据；现有独立审核仍只适用于原合并版本。新草稿需统一限定复审；真实 Engine、独占、SQL、CLI、迁移和恢复没有获授权或验收。工时见 [估算](../RELEASE_EFFORT_ESTIMATE.md)。
 
-## 当前停止点（覆盖下方历史交接）
+## 历史停止点（#145–#153）
 
 2026-12-20 — Owner 正式接受[第四轮独立复审 #7888097082](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7888097082) 的 PASS_SCOPED / FULL_PR_REVIEW_COVERAGE=COMPLETE / APPROVE_SCOPED；获批准的九个固定 HEAD 已按依赖顺序通过普通 PR Merge Commit 合并至 Main（#145–#153），实际源码合并基线 `fc885c6e8ebf002134ab0eabf092df9d49d8a8ba`，Tree `59b2fdaacadb3b1806c3f8f63c014ba0e567b4ec`。每个合并父链/Tree/签名回读匹配，58/58 项 PR 净差异 Blob 回读匹配；三类 Actions Runs 均 0，CI_PASS=NOT_ESTABLISHED。复用[原交付证据](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7887976646)，未重复测试。仅离线候选集成通过，真实 Engine/Daemon、独占、真实 SQL/CLI/Exec、迁移及独立恢复仍未验收；下一步仅现有 P0-26/G02 最小可信运行接线，需保持既有授权限制。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。工时 64–109 / 70–121 h，实际 UNKNOWN，预算 TBD，不机械扣减。
 
