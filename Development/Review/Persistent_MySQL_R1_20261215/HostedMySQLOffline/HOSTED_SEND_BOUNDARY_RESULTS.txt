@@ -1,0 +1,64 @@
+P0-26 STEP-02 — same-peer send boundary (offline fixture only)
+Python 3.12.16
+/workspace/scratch/1da458ffe973/p026-step06-toctou
+BASE=962d9a6f3a0f33cc9ee9462479a8f92f1683486f
+COMMAND=python3 -B -m unittest -v test_hosted_send_boundary test_scoped_observation.HostedAdapterTests.test_constructed_route_uses_real_adapter_seam_only_inside_step test_scoped_observation.HostedAdapterTests.test_peer_scope_spans_connect_and_response test_offline.TransportTests.test_exact_request_and_response test_offline.TransportTests.test_send_loss_is_terminal test_offline.TransportTests.test_framing_failure_is_terminal test_offline.TransportTests.test_bounded_chunked test_offline.TransportTests.test_plan_order_and_allowlist test_offline.TransportTests.test_grant_bound_template_and_write_once_slot test_offline.TransportTests.test_slot_run_plan_and_daemon_drift_before_send test_hosted_writer.HostedRouteTests.test_connection_error_closes_writer_and_transport_without_retry test_hosted_writer.HostedRouteTests.test_post_still_disallowed_even_with_correct_plan
+e7ffca9ff229d96b5c0579d142950022f1bce592aec67a7be7f9a35cf1a530c5  hosted_engine_scope.py
+13d4570964c9ceae0282b25025c3d5adbbbae3d66078a59cf76bd6c60fd6e7cf  transport.py
+d7b2199219f44b13d2e12a81ac72eafb16f44300db6a65268c0bdf5b15f67b9e  test_hosted_send_boundary.py
+6083eb9ea5334f2a95cc7de9d26e82ee2e6def43e4600880f80d3b6f74c60eb9  test_scoped_observation.py
+49d135715d53a01453649b656ea7e6ae1682c53186b5bf7354bd0552a09de262  test_offline.py
+d85f5608c631ec1be334961bfcbfb09c5965be89126b3743c293cc7f20e6281d  test_hosted_writer.py
+test_exact_resolved_wire_and_single_dial (test_hosted_send_boundary.HostedSendBoundaryTests.test_exact_resolved_wire_and_single_dial) ... ok
+test_lease_changed_during_connect_no_send (test_hosted_send_boundary.HostedSendBoundaryTests.test_lease_changed_during_connect_no_send) ... ok
+test_marker_failure_at_send_boundary_prevents_bytes (test_hosted_send_boundary.HostedSendBoundaryTests.test_marker_failure_at_send_boundary_prevents_bytes) ... ok
+test_peer_check_failure_prevents_bytes (test_hosted_send_boundary.HostedSendBoundaryTests.test_peer_check_failure_prevents_bytes) ... ok
+test_plan_changed_during_connect_no_send (test_hosted_send_boundary.HostedSendBoundaryTests.test_plan_changed_during_connect_no_send) ... ok
+test_slot_changed_before_peer_close_returns_no_response (test_hosted_send_boundary.HostedSendBoundaryTests.test_slot_changed_before_peer_close_returns_no_response) ... ok
+test_slot_changed_during_connect_no_send (test_hosted_send_boundary.HostedSendBoundaryTests.test_slot_changed_during_connect_no_send) ... ok
+test_slot_changed_during_response_returns_no_response (test_hosted_send_boundary.HostedSendBoundaryTests.test_slot_changed_during_response_returns_no_response) ... ok
+test_boot_probe_cannot_send_any_bytes (test_hosted_send_boundary.PeerEmissionTests.test_boot_probe_cannot_send_any_bytes) ... ok
+test_expiry_after_final_checks_no_send (test_hosted_send_boundary.PeerEmissionTests.test_expiry_after_final_checks_no_send) ... ok
+test_rejected_wire_never_forwarded (test_hosted_send_boundary.PeerEmissionTests.test_rejected_wire_never_forwarded) ... ok
+test_retired_peer_no_send_or_read (test_hosted_send_boundary.PeerEmissionTests.test_retired_peer_no_send_or_read) ... ok
+test_second_send_terminal_and_not_forwarded (test_hosted_send_boundary.PeerEmissionTests.test_second_send_terminal_and_not_forwarded) ... ok
+test_constructed_route_uses_real_adapter_seam_only_inside_step (test_scoped_observation.HostedAdapterTests.test_constructed_route_uses_real_adapter_seam_only_inside_step) ... ok
+test_peer_scope_spans_connect_and_response (test_scoped_observation.HostedAdapterTests.test_peer_scope_spans_connect_and_response) ... FAIL
+test_exact_request_and_response (test_offline.TransportTests.test_exact_request_and_response) ... ok
+test_send_loss_is_terminal (test_offline.TransportTests.test_send_loss_is_terminal) ... ok
+test_framing_failure_is_terminal (test_offline.TransportTests.test_framing_failure_is_terminal) ... ok
+test_bounded_chunked (test_offline.TransportTests.test_bounded_chunked) ... ok
+test_plan_order_and_allowlist (test_offline.TransportTests.test_plan_order_and_allowlist) ... ok
+test_grant_bound_template_and_write_once_slot (test_offline.TransportTests.test_grant_bound_template_and_write_once_slot) ... ok
+test_slot_run_plan_and_daemon_drift_before_send (test_offline.TransportTests.test_slot_run_plan_and_daemon_drift_before_send) ... ok
+test_connection_error_closes_writer_and_transport_without_retry (test_hosted_writer.HostedRouteTests.test_connection_error_closes_writer_and_transport_without_retry) ... ok
+test_post_still_disallowed_even_with_correct_plan (test_hosted_writer.HostedRouteTests.test_post_still_disallowed_even_with_correct_plan) ... ok
+
+======================================================================
+FAIL: test_peer_scope_spans_connect_and_response (test_scoped_observation.HostedAdapterTests.test_peer_scope_spans_connect_and_response)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/1da458ffe973/p026-step06-toctou/test_scoped_observation.py", line 166, in test_peer_scope_spans_connect_and_response
+    self.assertIs(conn,s)
+AssertionError: <hosted_engine_scope._CheckedObservationPeer object at 0x7ff1ba0c66f0> is not <test_offline.FakeSocket object at 0x7ff1ba0c7380>
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.011s
+
+FAILED (failures=1)
+EXIT_CODE=1
+
+FIXTURE_FAILURE: test_peer_scope_spans_connect_and_response expected raw FakeSocket identity. The new adapter deliberately exposes only _CheckedObservationPeer, so the old assertion is stale. Other 23 checks passed. No source change; update this one affected assertion to exercise the guarded send and verify order. Retain failed output and rerun only this affected case.
+RETEST_COMMAND=python3 -B -m unittest -v test_scoped_observation.HostedAdapterTests.test_peer_scope_spans_connect_and_response
+e7ffca9ff229d96b5c0579d142950022f1bce592aec67a7be7f9a35cf1a530c5  hosted_engine_scope.py
+13d4570964c9ceae0282b25025c3d5adbbbae3d66078a59cf76bd6c60fd6e7cf  transport.py
+d7b2199219f44b13d2e12a81ac72eafb16f44300db6a65268c0bdf5b15f67b9e  test_hosted_send_boundary.py
+c95670b5461a4f077ddec0b705e0d607bb246cd70cd2f8d1e5359cb358c3590b  test_scoped_observation.py
+test_peer_scope_spans_connect_and_response (test_scoped_observation.HostedAdapterTests.test_peer_scope_spans_connect_and_response) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+RETEST_EXIT_CODE=0
+FINAL_DISTINCT_CASES=24 (23 first-run pass + 1 targeted retest; no repeat of 23 passed cases)

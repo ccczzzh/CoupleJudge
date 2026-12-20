@@ -1,5 +1,9 @@
 # BTWN / CoupleJudge — Daily Handover 2026-12-20 EOD
 
+## STEP-02 TOCTOU 客户端发送边界（草稿）
+
+2026-12-20 — 在 #169 固定 HEAD `962d9a6f3a0f33cc9ee9462479a8f92f1683486f` 上提交 STEP-02 TOCTOU 客户端发送边界非激活候选：复用独占 `_HostedWriter`、同连接 pidfd/peer、marker、IdentitySlots、固定 GET plan 和 Reader，统一原 observation wire 编码；在已连接的同一 peer 发出唯一请求前复核 peer/lease/plan/slot/游标/实际 wire，结束响应及关闭后复核，漂移终止且不返回结果、不推进游标、不重试；启动 probe 不允许发送 API 字节。24项不同定向用例最终均通过（13新增、11受影响回归；首轮23 PASS/1 FAIL，旧 fixture 期待原始 socket，保留失败原始结果，仅更新该测试并单项复测 PASS）。实际 POST/DELETE/Exec 仍拒绝。此为客户端 pre-send/response 边界，不能将多次 Engine API 调用变为服务端原子 compare-and-mutate，不证明真实写入独占或授权。实际 grant/tool pin、资源写入原子边界、Controller/Helper 真实执行和现场验收仍 HOLD。STEP-01/02=PARTIAL_BLOCKED；P0-26=OPEN；CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；STEP-20=PARTIAL；P0-28/P0-29=OPEN；G04/G05=OPEN；V1=NO-GO。未合并，不解锁后续17项。
+
 ## STEP-02 单一 API Controller（草稿）
 
 2026-12-20 — 在 #168 固定 HEAD `134633a9359e461cbe7774b706e7e61690b5902e` 上新增 STEP-02 单一 API Controller 非激活候选：复用现有 OfflineController 单次锁及 MutationRecipe/Engine 生命周期的历史职责，沿 #166–168 私有端点、启动子进程、marker、pidfd 和同连接 GET 路径，以 launch-scoped `_HostedWriter` 限定一个 supervisor 进程/线程、一次 Controller claim、一个在途连接，直至最终 peer/scope 关闭；重复 claim、非 owner 线程、重入、异常和未知结果 terminal/no retry，fork 继承 guard 不可用，退出退役。17/17 定向离线（13新增、4受影响回归），未真实连接 Engine。GET-only allowlist 不变，POST/DELETE/Exec 仍 HOLD。此为受审可信 root supervisor 内的合作式独占边界，不能证明其他特权主体不可写或 Engine 端检查到变更原子性；真实独占写入及 TOCTOU、真实 grant/tool pin、Controller/Helper 接线、现场验收仍未完成。STEP-01/02=PARTIAL_BLOCKED；P0-26=OPEN；RUNTIME_AUTHORIZATION=HOLD；CI_PASS=NOT_ESTABLISHED；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；STEP-20=PARTIAL；P0-28/P0-29=OPEN；G04/G05=OPEN；V1=NO-GO。未合并，不解锁后续17项。

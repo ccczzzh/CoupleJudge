@@ -20,7 +20,8 @@ from threading import Lock, current_thread
 from authorization import Hold, STAGE, canonical, hex64, need
 from engine_identity import _bind_launched_peer, _pinned_linux_process, observe_endpoint
 from trusted_helper import process_start
-from transport import BoundTransport, Generation, _generation_shape, open_peer
+from transport import (BoundTransport, Generation, _generation_shape, open_peer,
+                       _observation_wire, _permitted, plan_hash)
 
 
 def _mounts(text):
@@ -157,8 +158,54 @@ def activate_live(*_args, **_kwargs):
     raise Hold("REVIEW ONLY: hosted namespace launcher and real writer acceptance not authorized")
 
 
+class _CheckedObservationPeer:
+    """One GET byte emission on the held peer; boot proof emits no API bytes.
+
+    No generic socket interface, no second send, no fallback connection. This
+    is a client-side check boundary, not an Engine compare-and-mutate primitive.
+    """
+    def __init__(self, con, check, deadline, request_check):
+        self._con, self._check = con, check
+        self._deadline, self._request_check = deadline, request_check
+        self._active, self._sent, self._failed = True, False, False
+
+    def settimeout(self, remaining):
+        need(self._active and not self._failed and remaining > 0, "peer unavailable")
+        self._con.settimeout(remaining)
+
+    def sendall(self, wire):
+        try:
+            need(self._active and not self._sent and not self._failed
+                 and callable(self._request_check) and type(wire) is bytes, "peer send unavailable")
+            self._sent = True  # consume even when a subsequent check fails
+            self._check()
+            self._request_check(wire)
+            remaining = self._deadline - time.monotonic()
+            need(remaining > 0, "lease expired before emission")
+            self._con.settimeout(remaining)
+            self._con.sendall(wire)
+        except BaseException:
+            self._failed = True
+            raise
+
+    def recv(self, count):
+        need(self._active and self._sent and not self._failed, "peer read unavailable")
+        try:
+            return self._con.recv(count)
+        except BaseException:
+            self._failed = True
+            raise
+
+    def finish(self):
+        need(not self._failed, "peer operation failed; no result or retry")
+        need(self._sent == (self._request_check is not None), "peer emission count mismatch")
+
+    def retire(self):
+        self._active = False
+
+
 @contextmanager
-def _connect_hosted_peer(pin, child, deadline, scope_check):
+def _connect_hosted_peer(pin, child, deadline, scope_check, *, request_check=None):
     """Internal fixed-path candidate, using the old transport's peer checker.
 
     Scope/check and child are from the reviewed root supervisor; neither this
@@ -180,13 +227,18 @@ def _connect_hosted_peer(pin, child, deadline, scope_check):
                         deadline=deadline, clock=time.monotonic)
         # From here the peer context owns/closes exactly this socket.
         with _bind_launched_peer(pin, child, con, deadline=deadline) as check:
-            scope_check()
-            check()
-            live()
-            yield con
-            scope_check()
-            check()
-            live()
+            def validate():
+                scope_check()
+                check()
+                live()
+            validate()
+            peer = _CheckedObservationPeer(con, validate, deadline, request_check)
+            try:
+                yield peer
+                peer.finish()
+                validate()
+            finally:
+                peer.retire()
 
 
 class _HostedWriter:
@@ -278,17 +330,49 @@ def _hosted_observations(pin, child, lease, operations, slots, scope_check):
         _marker_check(record)
         scope_check.claim(pin, child, lease)
         lease_deadline = lease["deadline"]
+        sealed_lease = canonical(lease)
+        sealed_ops = tuple(operations)
+        tx = None
+        sealed_slots = None
 
         @contextmanager
         def connection_scope(generation, deadline):
             with scope_check.connection():
                 need(generation == pin and deadline == lease_deadline, "observation lease or generation drift")
                 _marker_check(record)
-                with _connect_hosted_peer(pin, child, deadline, scope_check) as con:
-                    yield con
+                cursor = tx.pos
 
-        return BoundTransport(pin, operations, lease, None, time.monotonic, slots,
-                              connection_scope=connection_scope)
+                def resolve():
+                    need(not tx.closed and tx.g == pin and tx.ops == sealed_ops
+                         and canonical(tx.lease) == sealed_lease and tx.slots is sealed_slots
+                         and tx.pos == cursor and 0 <= cursor < len(sealed_ops)
+                         and sealed_slots.generation == pin
+                         and sealed_slots.run_id == record["run_id"]
+                         and sealed_slots.plan_sha256 == record["plan_sha256"]
+                         and plan_hash(sealed_ops) == record["plan_sha256"], "operation definition or slot drift")
+                    op = sealed_slots.resolve(sealed_ops[cursor])
+                    need(_permitted(op), "operation not permitted")
+                    return op
+
+                expected = resolve()
+
+                def request_check(wire):
+                    # Inside the original peer scope, after the final peer check.
+                    _marker_check(record)
+                    need(resolve() == expected and wire == _observation_wire(expected),
+                         "resolved operation or wire drift before emission")
+
+                with _connect_hosted_peer(pin, child, deadline, scope_check,
+                                          request_check=request_check) as con:
+                    yield con
+                    need(resolve() == expected, "operation drift after response")
+                # Peer scope exit/close can itself observe drift or fail.
+                need(resolve() == expected, "operation drift after peer close")
+
+        tx = BoundTransport(pin, sealed_ops, lease, None, time.monotonic, slots,
+                            connection_scope=connection_scope)
+        sealed_slots = tx.slots
+        return tx
     except BaseException:
         scope_check.retire()
         raise
