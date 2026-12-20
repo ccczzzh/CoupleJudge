@@ -46,3 +46,11 @@ class EngineIdentityTests(unittest.TestCase):
             observe_endpoint(self.pin, lstat=self.lstat, process_start=lambda _: 43)
         with self.assertRaises(Hold):
             activate_live()
+
+
+    def test_unsafe_socket_never_constructs_or_connects(self):
+        self.socket.st_mode |= 0o020
+        with self.assertRaises(Hold):
+            self.bind()
+        self.factory.assert_not_called()
+        self.con.connect.assert_not_called()
