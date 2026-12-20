@@ -1,0 +1,10 @@
+Python 3.12.16
+Command: python -m unittest -v test_engine_lifecycle.EngineLifecycleTests.test_unknown_delete_never_retries_or_cleans_remaining test_engine_lifecycle.EngineLifecycleTests.test_delete_success_without_404_never_confirms_or_cleans_remaining
+test_unknown_delete_never_retries_or_cleans_remaining (test_engine_lifecycle.EngineLifecycleTests.test_unknown_delete_never_retries_or_cleans_remaining) ... ok
+test_delete_success_without_404_never_confirms_or_cleans_remaining (test_engine_lifecycle.EngineLifecycleTests.test_delete_success_without_404_never_confirms_or_cleans_remaining) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.502s
+
+OK
+EXIT_CODE=0

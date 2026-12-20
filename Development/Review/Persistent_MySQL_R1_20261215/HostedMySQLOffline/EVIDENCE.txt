@@ -115,3 +115,35 @@ trusted_helper.py SHA256=ce2f324bb6f202215131221a4e08b4e86cd4936de87068fa0580115
 test_controller_helper.py SHA256=5973e54b67c292f235328a22fdd84a0b32583401ca5ee5cb72941eca0ba2022b GitBlob=e842da57f46d980c809b12383557de4ddd82f015
 test_trusted_helper.py SHA256=8f335e10a95d95f8a3e6bd3817184258afdd4a6461976231eb1f765dc74154e1 GitBlob=fddca3d15cc798d70bf5c3cb944cbc1b835a78d1
 INTEGRATED_RESULTS.txt SHA256=6e19d7d91a31ee6659f49a914ddb37413efcf80d2b67751e1ecd0a0f34b5c91a GitBlob=c45c190d22c7db863109c4ccdf0014baa9c538ec
+
+=== 2026-12-19 PR143 merge and synthetic Engine lifecycle candidate ===
+PR143 固定 HEAD `5d930d052d3d9dfa2a756aad6bfc25e87cdb710a`，[限定独立审核 #7876590213](https://github.com/ccczzzh/CoupleJudge/pull/143#issuecomment-7876590213) PASS_SCOPED / FULL_PR_REVIEW_COVERAGE=COMPLETE / APPROVE_SCOPED，实际 Main `abde81a3a4dba451d2d6c8b204b55a6a7f2828f6`，[合并回读 #7876653857](https://github.com/ccczzzh/CoupleJudge/pull/143#issuecomment-7876653857)：Tree `f5a89900a2242a391416c15f2718ff6c61f47229` 匹配、双父提交及签名已核、9/9 Blob 匹配、候选与合并 Compare 0 文件、三类 Actions Runs=0。原 17/17 结果原范围复用。
+新非激活 Engine Lifecycle 仅使用内存 HTTP transcript，复用 PR139 Reader/open_peer、PR143 Controller/Allocator/Collector/Pair/PhaseFence。固定 image config/manifest/platform 与候选资源名称预检、三卷创建/回读、四槽 create/inspect/start、同代四 GET 和 volume 回读；消费后的合成 Lease/Pins/Plan 约束全流程，只有已完成 S/restore/T 的同一组合可逆序 stop/inspect/delete/404，完整 ID，无 force、无 volume delete，失败保留且不重试。
+所有 Engine 凭据、socket peer、HTTP 创建/启动/删除、SQL/Exec/恢复均为合成；真实 Docker 未连接。镜像/三卷/容器检查为必要候选，尚未实现真实来源 staging、凭据、安全配置完整性、同 daemon 独占及 TOCTOU 保护；未绑定真实写入 recipe 到现有 Grant 合同；卷保留，真实完整资源清理、生产 Helper 隔离、SQL/CLI/Exec、迁移及恢复仍 HOLD。
+Preflight fixed Main; AGENTS 9cb46a5430b901e47911ece8b3d6e82c556f16c7; control center deb00ef7a5256d40f69c01aaf61c5eb24fe56670; LL 4.37 7f8289893a7c97c7cfdbd4e2458a214be0c6eeb5, Registry cdd316efd7d8b3bb7980611bbb129bc28c45f633 (unchanged); ADGF 59fde3430530534fa53f897f7d85252bb1936eda; reusable INDEX 6b7fb835f5aaee37946a221ad36ea98d35616f54. Reuse existing PR130/105/136/139/141/142/143, R2E safety patterns, B6.3 and B4 methods; no duplicate historical tests. No applicable independently accepted live Engine lifecycle adapter established.
+First run 8/9 + 1 error exit 1, fixture deadline mismatch, raw preserved; intermediate 10/10 exit 0; final 11/11 exit 0 (10 new methods + 1 affected regression). CJ-LL-118. Original raw failure retained immediately, central register synchronized after retests (timing deviation from §9.2). Earlier hashes:
+0310f1d0e03609e0448f2b3aecc5391de6264043e5a4a8bfc83669ba79d5d405  engine_lifecycle.py
+05265ddb745bad0e96c115e126a9604c3cc7e84bf1231ad21887383472dcb8fb  test_engine_lifecycle.py
+23b506bcaa1e22c4d1031523fec54dfbb396aa36019ce4e84db4d13c327a19d9  controller_helper.py
+f3ec56be669922938e1f93121a96abcfbbe83944f5aa7a2b5bc70c3bf4b81dbe  ENGINE_LIFECYCLE_INITIAL_RESULTS.txt
+a121164a01e424b38862cfbfe9376eab53447f4d6aaac9936abd78a4cf08eebb  engine_lifecycle.py
+33d7a39207bf66b30d749f5317a5f085338d13df483fc0534e46d00c77f189b2  test_engine_lifecycle.py
+23b506bcaa1e22c4d1031523fec54dfbb396aa36019ce4e84db4d13c327a19d9  controller_helper.py
+99f4fa62c40dbec03746989e9d24a96c1bcf5a49cdde5a8efad5b889b7884445  ENGINE_LIFECYCLE_INTERMEDIATE_RESULTS.txt
+engine_lifecycle.py SHA256=a06b54e945088bcb50e3099975613c5ee86a6bd6de689686aeacabd360881ca9 GitBlob=ff628c4dd6dee40bd9cf6d5d90a3028cb8c05e1c
+test_engine_lifecycle.py SHA256=13eea99776ae32619c32bbb070d0eac2aa0e8a76f781005727ce2ce76943b3fd GitBlob=c99adfeada9803eed8eb44299383aad553dce41a
+controller_helper.py SHA256=b7554567bbfa119e36dd87fd6b9ef1a7dda2399bb76619b68f243456fe833c34 GitBlob=13997eb8561c4dce6b5b526c6621823e1f500d59
+ENGINE_LIFECYCLE_INITIAL_RESULTS.txt SHA256=f3ec56be669922938e1f93121a96abcfbbe83944f5aa7a2b5bc70c3bf4b81dbe GitBlob=7db49fd9b8fc5182b9f15b11e7bc2f5dd2b336b6
+ENGINE_LIFECYCLE_INTERMEDIATE_RESULTS.txt SHA256=99f4fa62c40dbec03746989e9d24a96c1bcf5a49cdde5a8efad5b889b7884445 GitBlob=172aee36689d03271abe4265bbd4ebd9954ab6e2
+ENGINE_LIFECYCLE_RESULTS.txt SHA256=7b82a155d0e843ebe9a198cdc3bf8bcf044de98bb15ba9c75b5c1ae8c76c1ce0 GitBlob=c963ba595c869e55e3248308814cff97beb43e01
+Independent review PENDING; CI_PASS NOT_ESTABLISHED. Actual hours UNKNOWN; forecast 64–109 / 70–121h. No Actions/Grant/Secret/Docker/MySQL/SQL/CLI/Exec/migration/restore performed. RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。
+
+=== PR144 HOLD-01 pre-test registration (2026-12-19) ===
+Owner accepted independently prepared report supplied in chat, fixed HEAD 61c19e4d2844f71af62498e5173b6c7576a062bc, HOLD / COMPLETE / HOLD. Remote development registration https://github.com/ccczzzh/CoupleJudge/pull/144#issuecomment-7877011473 prior to implementation or testing. Missing direct negative tests for DELETE failure and DELETE 204 followed by non-404 Inspect. No runtime source change planned. Original evidence retained. Main unchanged; local sources, current governance and historical fixture hashes matched fixed remote. CJ-LL-117/118 remain unchanged in scope.
+HOLD-01 development targeted evidence: 2/2 exit 0, Python 3.12.16. Only the two new methods executed. Same Scenario/Transcript/mutate; lifecycle finish observed without modifying its behavior; patch socket.connect to reject real connection. Both HTTP status Hold, closed, UNKNOWN_NO_RETRY, empty cleanup, one delete, exact terminal log and consumed transcript position, no later resource operations. No unexpected failures. Original 11/11 evidence and raw outputs unchanged, not accumulated.
+test_engine_lifecycle.py SHA256=15d9b077f77f05472ada1e18c88f0f6a35a3e169a51bb3739af7c8c017e022f7 GitBlob=116e250bc9214a289f43f1eca939a131f1cc4129
+ENGINE_LIFECYCLE_HOLD01_RESULTS.txt SHA256=1b03341ea2f01d8bfacb73d70c97aa2913be8105ed4981090e4f8620112375eb GitBlob=c26bd15967fd0b5c5035855f58e510577b3c8f0a
+engine_lifecycle.py SHA256=a06b54e945088bcb50e3099975613c5ee86a6bd6de689686aeacabd360881ca9 GitBlob=ff628c4dd6dee40bd9cf6d5d90a3028cb8c05e1c
+controller_helper.py SHA256=b7554567bbfa119e36dd87fd6b9ef1a7dda2399bb76619b68f243456fe833c34 GitBlob=13997eb8561c4dce6b5b526c6621823e1f500d59
+ENGINE_LIFECYCLE_RESULTS.txt SHA256=7b82a155d0e843ebe9a198cdc3bf8bcf044de98bb15ba9c75b5c1ae8c76c1ce0 GitBlob=c963ba595c869e55e3248308814cff97beb43e01
+Independent re-review PENDING, no new P0, no Actions or actual runtime operation, unchanged forecast 64–109 / 70–121 h, actual UNKNOWN. RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO；CI_PASS=NOT_ESTABLISHED。

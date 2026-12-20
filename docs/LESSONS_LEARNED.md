@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.37
+**Version:** 4.39
 
 **Created / updated:** 2026-12-19 (Europe/London)
 
@@ -131,6 +131,7 @@
 | [CJ-LL-115](#cj-ll-115) | 2026-12-15 | Persistent MySQL R2 read-only diagnostic JSON parse failure | OPEN / CAUSE_UNKNOWN |
 | [CJ-LL-116](#cj-ll-116--p0-26-r12-check-to-dispatch-race-2026-12-1617-open--hold) | 2026-12-16–17 | P0-26 R1.2 check-to-dispatch race | OPEN / HOLD |
 | [CJ-LL-117](#cj-ll-117--p0-26-readiness-classification-and-uncertain-delivery-2026-12-17-scoped-offline-correction) | 2026-12-17 | P0-26 readiness classification and uncertain delivery | PASS_SCOPED_OFFLINE_DELTA_ONLY / EXECUTION HOLD |
+| [CJ-LL-118](#cj-ll-118--offline-engine-transcript-lease-deadline-2026-12-19) | 2026-12-19 | Offline Engine fixture / consumed lease deadline mismatch | RESOLVED_SCOPED / LIVE HOLD |
 
 ## 3. Detailed records / 详细记录
 
@@ -1982,3 +1983,21 @@ Version 4.36 appends scoped evidence to existing CJ-LL-116/117; previous records
 - Separate local offline test observed named AF_UNIX socket creation EPERM before child launch (9/10 plus one error; no Docker involved). This is an observed environment restriction, not proof of the prior Windows transport root cause. [Original and final evidence](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt). Change to anonymous inherited SOCK_SEQPACKET and kernel per-message SCM_CREDENTIALS; actual local child process exchange passed in subsequent 10/10 and final 11/11 targeted methods. No named listener or external socket, no permission escalation, no repeat of historical transport tests. Same UID does not establish production privilege isolation; actual same-daemon allocation/SQL/CLI/Exec/restore remain HOLD. Retain all original CJ-LL-116/117 limitations and failure evidence, no new P0 or error closure.
 
 Version 4.37 appends scoped local IPC development evidence; runtime holds unchanged.
+
+
+### CJ-LL-118 — Offline Engine transcript lease deadline (2026-12-19)
+
+- **Observed:** [raw result](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_INITIAL_RESULTS.txt): 8/9 + 1 error, exit 1, `authorization.Hold: transcript scope/deadline` during first collector connection. Fixture transcript deadline 100 was shorter than consumed synthetic Lease deadline. No real socket or Engine interaction.
+- **Correction:** bind exact consumed Lease deadline before any resource callback, reject shorter fixture deadline; same clock and canonical Lease/Pins/Plan. Keep fail-closed, not extend grant. Add negative pre-resource deadline case. [Intermediate](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_INTERMEDIATE_RESULTS.txt) 10/10; [final](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_RESULTS.txt) 11/11 exit 0 after cleanup binding and stopped-generation check; no cumulative count. First raw failure retained immediately; canonical register synchronized after retests (timing deviation from §9.2, not a live error).
+- **Prevention/limits:** do not override the consumed lease with an independent fixture window; no actual daemon, no mutation authorization, no source staging, exclusive volume ownership or real cleanup proof. CJ-LL-116/117 remain unchanged. No new P0.
+
+Version 4.38 adds CJ-LL-118 scoped fixture error/retest record; live HOLD unchanged.
+
+
+### CJ-LL-117 — PR144 HOLD-01 evidence follow-up (2026-12-19)
+
+- Before implementation/retest: Owner accepted the independent report supplied in the current conversation for fixed HEAD `61c19e4d2844f71af62498e5173b6c7576a062bc`: HOLD / COMPLETE / HOLD. Missing direct negative evidence for invalid/unknown DELETE and DELETE 204 followed by non-404 Inspect. [Owner-approved development registration](https://github.com/ccczzzh/CoupleJudge/pull/144#issuecomment-7877011473); no independent auditor GitHub comment ID supplied/returned. Existing uncertain-delivery control and original 11/11 remain valid in their original scope; no new P0 or error closure. No live operation.
+
+- Retest of HOLD-01 missing evidence: [2/2 new tests exit 0](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_HOLD01_RESULTS.txt), no unexpected failure, no repeat of original 11/11, no runtime source change. Both invalid DELETE and non-404 verification stop, mark UNKNOWN_NO_RETRY, close transcript, retain empty confirmed-cleanup list, no later operation. Prior CJ-LL-118 timing deviation remains historical. Independent limited re-review pending; no new error/P0 or live acceptance.
+
+Version 4.39 records pre-test registration and scoped follow-up of existing CJ-LL-117; prior statuses and limits remain unchanged.

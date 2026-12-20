@@ -1,0 +1,50 @@
+Python 3.12.16
+Command: python -m unittest -v test_engine_lifecycle test_controller_helper.ControllerHelperTests.test_full_offline_sequence_and_terminal_success
+test_cleanup_drift_and_failed_stop_preserve_remaining (test_engine_lifecycle.EngineLifecycleTests.test_cleanup_drift_and_failed_stop_preserve_remaining) ... ok
+test_collector_rejects_restart_and_volume_identity_drift (test_engine_lifecycle.EngineLifecycleTests.test_collector_rejects_restart_and_volume_identity_drift) ... ok
+test_failed_phase_never_cleans_and_activation_hold (test_engine_lifecycle.EngineLifecycleTests.test_failed_phase_never_cleans_and_activation_hold) ... ok
+test_full_offline_path_and_reverse_cleanup (test_engine_lifecycle.EngineLifecycleTests.test_full_offline_path_and_reverse_cleanup) ... ERROR
+test_invalid_authorization_before_any_resource (test_engine_lifecycle.EngineLifecycleTests.test_invalid_authorization_before_any_resource) ... ok
+test_preexisting_resource_and_image_pin_stop_before_create (test_engine_lifecycle.EngineLifecycleTests.test_preexisting_resource_and_image_pin_stop_before_create) ... ok
+test_receipt_and_created_identity_before_start (test_engine_lifecycle.EngineLifecycleTests.test_receipt_and_created_identity_before_start) ... ok
+test_unknown_start_never_retries_or_cleans (test_engine_lifecycle.EngineLifecycleTests.test_unknown_start_never_retries_or_cleans) ... ok
+test_full_offline_sequence_and_terminal_success (test_controller_helper.ControllerHelperTests.test_full_offline_sequence_and_terminal_success) ... ok
+
+======================================================================
+ERROR: test_full_offline_path_and_reverse_cleanup (test_engine_lifecycle.EngineLifecycleTests.test_full_offline_path_and_reverse_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/18c982da22a1/controller-work/test_engine_lifecycle.py", line 73, in test_full_offline_path_and_reverse_cleanup
+    r=x.run()
+      ^^^^^^^
+  File "/workspace/scratch/18c982da22a1/controller-work/test_engine_lifecycle.py", line 63, in run
+    return el.run_offline_engine(transcript=self.io,generation=GEN,pins=self.pins,env=self.env,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/18c982da22a1/controller-work/engine_lifecycle.py", line 236, in run_offline_engine
+    return OfflineController().run(generation=generation,pins=pins,env=env,allocator=lifecycle.allocate,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/18c982da22a1/controller-work/controller_helper.py", line 30, in run
+    return _simulate(**inputs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/18c982da22a1/controller-work/controller_helper.py", line 62, in _simulate
+    allocation.collect(transport)
+  File "/workspace/scratch/18c982da22a1/controller-work/trusted_helper.py", line 185, in collect
+    row=json_object(transport.step(slot)); intent=self.intents[i]
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/18c982da22a1/controller-work/transport.py", line 249, in step
+    con=self.connector(self.g,deadline)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/18c982da22a1/controller-work/engine_lifecycle.py", line 204, in connect
+    return self.io.connect(op,generation,deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/18c982da22a1/controller-work/engine_lifecycle.py", line 66, in connect
+    need(not self.closed and generation==self.g and deadline<=self.deadline
+  File "/workspace/scratch/18c982da22a1/controller-work/authorization.py", line 36, in need
+    raise Hold(reason)
+authorization.Hold: transcript scope/deadline
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.426s
+
+FAILED (errors=1)
+EXIT_CODE=1

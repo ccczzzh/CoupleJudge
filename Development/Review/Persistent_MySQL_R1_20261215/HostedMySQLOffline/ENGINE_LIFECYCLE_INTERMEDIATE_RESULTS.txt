@@ -1,0 +1,18 @@
+Python 3.12.16
+Command: python -m unittest -v test_engine_lifecycle test_controller_helper.ControllerHelperTests.test_full_offline_sequence_and_terminal_success
+test_cleanup_drift_and_failed_stop_preserve_remaining (test_engine_lifecycle.EngineLifecycleTests.test_cleanup_drift_and_failed_stop_preserve_remaining) ... ok
+test_collector_rejects_restart_and_volume_identity_drift (test_engine_lifecycle.EngineLifecycleTests.test_collector_rejects_restart_and_volume_identity_drift) ... ok
+test_failed_phase_never_cleans_and_activation_hold (test_engine_lifecycle.EngineLifecycleTests.test_failed_phase_never_cleans_and_activation_hold) ... ok
+test_full_offline_path_and_reverse_cleanup (test_engine_lifecycle.EngineLifecycleTests.test_full_offline_path_and_reverse_cleanup) ... ok
+test_invalid_authorization_before_any_resource (test_engine_lifecycle.EngineLifecycleTests.test_invalid_authorization_before_any_resource) ... ok
+test_mismatched_transcript_deadline_stops_before_resource (test_engine_lifecycle.EngineLifecycleTests.test_mismatched_transcript_deadline_stops_before_resource) ... ok
+test_preexisting_resource_and_image_pin_stop_before_create (test_engine_lifecycle.EngineLifecycleTests.test_preexisting_resource_and_image_pin_stop_before_create) ... ok
+test_receipt_and_created_identity_before_start (test_engine_lifecycle.EngineLifecycleTests.test_receipt_and_created_identity_before_start) ... ok
+test_unknown_start_never_retries_or_cleans (test_engine_lifecycle.EngineLifecycleTests.test_unknown_start_never_retries_or_cleans) ... ok
+test_full_offline_sequence_and_terminal_success (test_controller_helper.ControllerHelperTests.test_full_offline_sequence_and_terminal_success) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.100s
+
+OK
+EXIT_CODE=0

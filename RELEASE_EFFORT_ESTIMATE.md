@@ -5,7 +5,9 @@
 ## 1. 当前预测
 
 - 初始估算日期：2026-12-13（Europe/London）。
-- 最近核对：2026-12-19，PR142 合并后[统一离线接线候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_RESULTS.txt)，17/17 定向方法，待独立审核；真实运行缺口仍未解除，暂无可量化扣减。
+- 最近核对：2026-12-19，PR144 HOLD-01 [2/2 定向负向证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_HOLD01_RESULTS.txt)，待限定独立复审；运行源码及条件未变，预测不扣减。
+- 此前核对：2026-12-19，PR143 已合并，新增[Engine Lifecycle 离线候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_RESULTS.txt) 11/11，待独立审核；真实连接、写入授权、源准备、真实数据库及完整清理仍未完成，不机械扣减。
+- 此前核对：2026-12-19，PR142 合并后[统一离线接线候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_RESULTS.txt)，17/17 定向方法，待独立审核；真实运行缺口仍未解除，暂无可量化扣减。
 - 此前核对：2026-12-19，[本地跨进程 IPC 候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)；PR141 已合并，新候选 11/11 待独立审核，无量化扣减。
 - 此前核对：2026-12-19，[Controller / Helper 离线候选证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)；11/11 定向模拟方法，待独立审核，暂无可量化变化；真实 MySQL 与运行门禁未关闭。
 - 此前核对：2026-12-19，[限定独立运行验收](https://github.com/ccczzzh/CoupleJudge/pull/130#issuecomment-7871024375)；Hosted Synthetic Transport 5/5 完成，真实 MySQL、H3/等效条件及 R2E/G02 未关闭；暂无可量化工时变化，保留两种情景。
@@ -68,6 +70,8 @@
 | 2026-12-19 | [PR141 合并及本地 IPC 候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)；最终 11/11 方法，实际本地 IPC / 合成回执 | UNKNOWN | 64–109 / 70–121 | TBD | 真实 Engine/SQL/CLI 及运行门禁仍缺；不机械扣减或重复计费。 |
 
 | 2026-12-19 | [统一离线候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_RESULTS.txt)，17/17，待独立审核 | UNKNOWN | 64–109 / 70–121 | TBD | 仅离线接线，不机械扣减；真实 Engine、SQL/CLI、恢复及运行门禁仍缺。 |
+
+| 2026-12-19 | [Engine Lifecycle 离线候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_RESULTS.txt) 11/11、exit 0 | UNKNOWN | 64–109 / 70–121 | TBD | PR143 已合并，合成资源生命周期；真实连接/授权/清理等仍缺，暂无量化变化。 |
 
 ## 5. 导航
 
