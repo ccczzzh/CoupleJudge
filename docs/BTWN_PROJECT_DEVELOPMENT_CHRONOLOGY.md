@@ -944,3 +944,7 @@ CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT
 ### 2026-12-20｜#179 阶段计时器 HOLD 与限定修订
 
 2026-12-20 — #179 初版 `7531afb` 独立审核 HOLD（CJ-LL-125）：仅确认计时器仍在运行，不足以约束原截止。修订仅补早置计时器和原截止上界检查；4 项新增离线检查及 1 项受影响内核终止回归通过，限定复审待完成。未改变真实运行及发行门禁。 [本轮定向原始输出](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_DEADLINE_DELTA_RESULTS.txt)。没有重复 #178 测试，不合并、不实跑。
+
+### 2026-12-20｜#179 合并及父进程退出边界离线候选
+
+2026-12-20 — #179 已合入 `9878dcb`，阶段内计时补正在离线范围通过。下一非激活候选仅补外部父进程退出门禁及可信启动约定；5/5 定向验证，真实镜像/解释器/加载来源、启动器、整 Job 和证据交付仍 HOLD，不标记 P0 完成。 [台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。无真实运行、无门禁提升。
