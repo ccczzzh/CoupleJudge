@@ -76,15 +76,23 @@ class MutationRecipeTests(unittest.TestCase):
         lease=dict(consumed=True,attempt=1,grant_hash="a"*64,
                    mutation_recipe_sha256=r.sha256,pins_hash=a.digest(a.canonical(x.pins)))
         r.bind(io,lease,x.pins)
-        with self.assertRaises(a.Hold):
-            r.bind(io,lease,x.pins)
         op=x.rows[0][0]
         r.check(io,op)
-        io.pos=1
+        io.exchange(op)
         with self.assertRaises(a.Hold):
             r.check(io,replace(x.rows[1][0],body=b"changed"))
+        self.assertTrue(io.closed)
+        self._assert_no_retry(x,io,1,[op.name])
         with self.assertRaises(a.Hold):
             r.check(el.Transcript(GEN,x.rows,x.clock,2000,r),op)
+        x,r=fixture()
+        io=el.Transcript(GEN,x.rows,x.clock,2000,r)
+        lease=dict(consumed=True,attempt=1,grant_hash="a"*64,
+                   mutation_recipe_sha256=r.sha256,pins_hash=a.digest(a.canonical(x.pins)))
+        r.bind(io,lease,x.pins)
+        with self.assertRaises(a.Hold):
+            r.bind(io,lease,x.pins)
+        self._assert_no_retry(x,io,0,[])
 
     def test_bound_transcript_keeps_enforcing_recipe_after_assignment_attempts(self):
         x,r=fixture()
@@ -110,3 +118,65 @@ class MutationRecipeTests(unittest.TestCase):
         self.assertEqual(io.log,[x.rows[0][0].name])
         with self.assertRaises(a.Hold):
             io.connect(next_op,GEN,2000)
+
+    def _bound_transcript(self):
+        x,r=fixture()
+        io=el.Transcript(GEN,x.rows,x.clock,2000,r)
+        lease=dict(consumed=True,attempt=1,grant_hash="a"*64,
+                   mutation_recipe_sha256=r.sha256,pins_hash=a.digest(a.canonical(x.pins)))
+        r.bind(io,lease,x.pins)
+        io.exchange(x.rows[0][0])
+        return x,io
+
+    def _assert_no_retry(self,x,io,pos,log):
+        for op in (x.rows[0][0],x.rows[1][0],x.rows[2][0]):
+            with self.assertRaises(a.Hold):
+                io.exchange(op)
+            with self.assertRaises(a.Hold):
+                io.connect(op,GEN,2000)
+        self.assertTrue(io.closed)
+        self.assertEqual(io.pos,pos)
+        self.assertEqual(io.log,log)
+
+    def test_bound_closed_assignment_is_terminal(self):
+        x,io=self._bound_transcript()
+        with self.assertRaises(AttributeError):
+            io.closed=False
+        self._assert_no_retry(x,io,1,[x.rows[0][0].name])
+
+    def test_failed_transcript_cannot_reopen(self):
+        x,io=self._bound_transcript()
+        with self.assertRaises(a.Hold):
+            io.connect(replace(x.rows[1][0],body=b"wrong"),GEN,2000)
+        with self.assertRaises(AttributeError):
+            io.closed=False
+        self._assert_no_retry(x,io,1,[x.rows[0][0].name])
+
+    def test_bound_cursor_cannot_rewind(self):
+        x,io=self._bound_transcript()
+        with self.assertRaises(AttributeError):
+            io.pos=0
+        self._assert_no_retry(x,io,1,[x.rows[0][0].name])
+
+    def test_bound_cursor_cannot_skip(self):
+        x,io=self._bound_transcript()
+        with self.assertRaises(AttributeError):
+            io.pos=2
+        self._assert_no_retry(x,io,1,[x.rows[0][0].name])
+
+    def test_failed_peer_cannot_retry_original_or_next(self):
+        x,io=self._bound_transcript()
+        with self.assertRaises(a.Hold):
+            io.connect(x.rows[1][0],replace(GEN,ino=GEN.ino+1),2000)
+        self._assert_no_retry(x,io,1,[x.rows[0][0].name])
+
+    def test_private_cursor_state_cannot_be_replaced_or_deleted(self):
+        for delete in (False,True):
+            with self.subTest(delete=delete):
+                x,io=self._bound_transcript()
+                with self.assertRaises(AttributeError):
+                    if delete:
+                        del io._Transcript__state
+                    else:
+                        io._Transcript__state=(0,False)
+                self._assert_no_retry(x,io,1,[x.rows[0][0].name])
