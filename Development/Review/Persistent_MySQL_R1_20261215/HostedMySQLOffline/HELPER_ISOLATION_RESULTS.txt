@@ -1,0 +1,11 @@
+test_exact_evidence (test_helper_isolation.IsolationTests.test_exact_evidence) ... ok
+test_generation_recheck (test_helper_isolation.IsolationTests.test_generation_recheck) ... ok
+test_namespace_alias_and_wrong_pin (test_helper_isolation.IsolationTests.test_namespace_alias_and_wrong_pin) ... ok
+test_readonly_self_proc (test_helper_isolation.IsolationTests.test_readonly_self_proc) ... ok
+test_uid_groups_capabilities_no_new_privs (test_helper_isolation.IsolationTests.test_uid_groups_capabilities_no_new_privs) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+EXIT_CODE=0
