@@ -6,6 +6,8 @@
 
 ## 1. 当前预测
 
+- 草稿核对 2026-12-20：P0-29 仅最小事件记录离线候选，无生产日志、恢复或现场验收，保留 64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD，不扣减。详见[执行台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md).
+
 - 初始估算日期：2026-12-13（Europe/London）。
 - 最近核对：2026-12-20，[#154–163 固定候选已合并](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)，源码集成基线 `49eef7dc49040a1095f18e31081152d60b57b18f`；真实运行缺口未解除，无新增量化证据，原条件预测 64–109 / 70–121 h，实际 UNKNOWN、预算 TBD，不机械扣减。
 - 此前核对：2026-12-20，[#145–153 第四轮 PASS_SCOPED](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7888097082) 后九项已按批准合并，实际源码基线 `fc885c6e8ebf002134ab0eabf092df9d49d8a8ba`；真实运行及发行门禁未解除，64–109 / 70–121 h 原条件预测不变，实际 UNKNOWN、预算 TBD，不机械扣减。

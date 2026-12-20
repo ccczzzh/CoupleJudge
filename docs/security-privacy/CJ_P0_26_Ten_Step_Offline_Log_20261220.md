@@ -188,3 +188,46 @@
 剩余 P0-26 依赖：可信实际 Daemon/Generation 与同连接身份、独占写入方/TOCTOU 原子边界、真实分配动态 ID 和一次性授权绑定、源与独立 Volume 出处、独立 Helper 及凭据生命周期、可信 SQL Session / CLI / Exec、真实迁移、独立恢复、H3/完整 G02 验收。下一步先确认可信独占 Engine 的最小可行路径及授权边界；未经另行授权不得连接、执行或部署，不再新增仅重复模拟的组件。
 
 工时继续为 64–109 / 70–121 h 条件预测；实际 UNKNOWN、预算 TBD，无机械扣减。Baseline Registry 未提升运行 pin。
+
+## 后续 30 步授权：统一执行台账及独立审核交接（2026-12-20）
+
+**结论：** 按真实技术依赖核对 26 个现有缺口或验收步骤；只完成 1 项独立、非激活的源码增量。以下不是 26 个新任务，也不把可复用资产、缺少证据或运行工作计算为完成。没有为了凑 30 步新增模拟实现。固定参考 Main `1d83290ccb5e9e41d0ccb47330e4e7311b7f2cc3`，Tree `1915ce2e480e61381c9b1340c57aa03e79050727`；既有源码集成点保持 `49eef7dc49040a1095f18e31081152d60b57b18f`。
+
+复用核对：[固定 TODO](https://github.com/ccczzzh/CoupleJudge/blob/1d83290ccb5e9e41d0ccb47330e4e7311b7f2cc3/TODOLIST.md)、[V1.0 范围](../product/BTWN_V1_0_RELEASE_SCOPE.md)、[优先级登记](BTWN_V1_0_PRIORITY_CLASSIFICATION_REGISTER.md)、[任务分解 §16](SECURITY_PRIVACY_TASK_BREAKDOWN.md)、[Reusable INDEX](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md)（本轮返回 Blob `6b7fb835f5aaee37946a221ad36ea98d35616f54`）、Main 实际源码/测试、既有待审 PR 和上批审核记录对账。Reusable 的备份、迁移、精确目标守卫及 G01 读/解绑样例有局部复用价值；无已验收可直接启用的可信运行适配、导出、生命周期/留存实现或安全事件输出工具。未向 Reusable 发布未独立验收的项目候选。
+
+| 步骤／现有 P0 | 实际进展／复用与证据 | 停止原因 → 恢复条件／影响 |
+|---|---|---|
+| 01 P0-26 可信 Engine 生命周期 | BLOCKED：#139/#146/#154 已覆盖限定 peer/Generation/pidfd 观察。 | 无可信启动方交付稳定身份、连接绑定及获准独占目标；需明确可信运行路径与单独授权。阻塞 02–11 与后续 G03–G05 实施。 |
+| 02 P0-26 Engine 独占与 TOCTOU | BLOCKED：复用 #147 ownership fence、R2E/B4 既有标记与检查，不扩大单协调器锁。 | 实际独占与原子写入边界未建立；待 01 和受控写入条件，阻塞动态分配。 |
+| 03 P0-26 动态分配／授权绑定 | BLOCKED：#144–#145/#156 已有 fixture Recipe/Transcript。 | 缺同一已核验 Engine 的实时分配回执、固定批准范围及一次性授权；待 01–02。 |
+| 04 P0-26 实际源制备 | BLOCKED：#148/#157 单文件有界读取与不可变快照复用。 | 缺安装来源及真实只读交付身份；不把单文件读取视为可信 Volume。 |
+| 05 P0-26 Volume 归属／清理 | BLOCKED：#149/#162、B4 与 #153 已有限定检查及终态证据。 | 缺真实独立存储、所有权与清理授权；未知结果不重试。影响真实 SQL/迁移。 |
+| 06 P0-26 Helper 进程隔离 | BLOCKED：#141–#143/#151 复用 IPC/只读身份判定。 | 缺可信启动器绑定、独立 UID/Namespace、实际存续保证。阻塞实际凭据注入、SQL 与 Exec。 |
+| 07 P0-26 凭据生命周期 | BLOCKED：#150/#158、B6.3 匿名 FD 仅限定 handoff。 | 无真实受控发放、收件人身份与撤销证据；不得创建 Secret，待 06 与单独授权。 |
+| 08 P0-26 可信 SQL Session | BLOCKED：#152/#159 固定查询/单行/身份重新采集。 | 无真实已认证连接、Revision 绑定及空库/缺表区分；待 01–07 与单独 MySQL 授权。 |
+| 09 P0-26 CLI/Exec 与 Controller | BLOCKED：#139 #142–#145 #160/#161/#163，复用非零退出及离线集成。 | 无同代可信执行回执及 01–08；不搭建第二套执行路径。 |
+| 10 P0-26/G02 迁移、并发、回滚 | BLOCKED：复用 #105 账户注销候选、R2E/B4 与既有迁移守卫。 | 隔离目标、独立恢复锚点、实际 0009→0010 和 InnoDB 证据需授权；G01 共享安全前置仍适用。 |
+| 11 P0-26/G02 H3 与双端注销 | BLOCKED：复用 #130 合成传输与 #105 历史证据；没有重复实跑。 | H3 或获认可的等效证据、受控窗口、双账号双设备与旧会话撤销未关闭；不可释放 FIFO。 |
+| 12 P0-27/G03 可导出权利与字段边界 | HOLD：复用 [Step05D 权限契约](../ss/BTWN_V1_0_Step05D_Data_Access_Policy_2026-11-15.md) 与既有只读 DTO。 | 当前 TODO 仍禁止进入后续 G03–G05 实施；需先关闭所述可信端点及适用前置，明确本人字段、重新认证、伴侣私人字段排除。 |
+| 13 P0-27/G03 生成、下载与销毁 | HOLD：Main 受限应用未注册本人导出入口；现有权限检查不能代替导出。 | 12 及受控下载生命周期未满足；暂不建后台、临时文件、路由或实机导出。 |
+| 14 P0-27/G03 交叉导出与重绑验证 | HOLD：复用 G01 历史双方和重绑证据、既有 [修订服务](../../backend/app/services/outcome_revisions.py) 测试。 | 历史隔离证据不是导出验收；待 12–13、当前固定候选和授权测试环境。 |
+| 15 P0-28/G04 解绑历史区访问与 30 天规则 | HOLD：复用 #131 文档；访问计时不等同备份周期。 | G02 前置、旧权限/清空边界与记录级策略未满足；不接使用统计、清理调度和真实删除。 |
+| 16 P0-28/G04 删除、匿名化与共享记录冲突 | HOLD：复用已有权限/历史所有权规则；未找到可直接用的删除生命周期、共享伴侣权利冲突实现。 | 先完成相应父门禁与记录/衍生副本契约，另批 Schema、删除和审计行为。 |
+| 17 P0-28/G04 到期／后台分类留存 | HOLD：沿用 [#132/#133 固定保留矩阵](CJ_P0_28_Retention_Matrix_Draft.md)，不把 30/90/30 候选当成有效期。 | 等期限依据、最小数据访问、恢复结果和授权；不启用日志、审计、备份自动到期。此技术项不能代替 G05。 |
+| 18 P0-28/G04 恢复防复活和权限复核 | BLOCKED：复用 #133 最终 Open Gate 与 B4 一致性检查。 | 需要获准的隔离目标、独立处置记录、旧快照及重新检查，RPO≤24h / RTO≤4h 仍待实证。无恢复或备份操作。 |
+| 19 P0-28/G05 正式政策、协议及告知 | HOLD：保留 #102/#103 及后续测试版告知限定证据；G05 以 B5.8 为准。 | 真实权利、实现、第三方及保留事实未验证，按实际功能核实后才更新正式对外声明。 |
+| 20 P0-29 PRI-03.2 最小拒绝事件字段 | PARTIAL：新增两个固定事件及 UTC、结果、生成的无业务含义事件 ID；无请求文本或用户字段。P0-29 仍开放。 | 纯离线源码/5 项自检见下。仍需独立审核，正式写入、告警、日志权限单独核验；不代替 G01 生命周期记录。 |
+| 21 P0-29 PRI-03.1/.3/.4 日志权限、留存、备份保护 | BLOCKED：复用现有 WeChat 专项过滤与 G01 生命周期审计，不重做。 | 缺当前目标中的实际日志出口、访问权限、留存和备份保护验证；不得读取真实用户数据、日志或备份。 |
+| 22 P0-30 QA/PRI 迁移、独立恢复及回滚 | BLOCKED：复用 Alembic、`target_guard.py`、B4、R2E；相同工作不与 10 或 18 重复计时。 | 需独立隔离目标、安全范围、真实备份恢复与应用/数据库回滚对账。 |
+| 23 P0-30 PRI-03.7 就绪与监控 | BLOCKED：受限应用现有 `/health` 保持进程检查语义；未建第二个模拟探针。 | 可信部署环境及正式只读就绪信号未定，DB 监控/告警必须经批准实际验证。 |
+| 24 G01／B5.2–B5.3 剩余核心闭环 | BLOCKED：复用 PR75/94、E5D/E5E、F02/F05/F06 及历史弱网/幂等候选。 | 需适用原生安全运行授权、冻结身份和当前真实账号/受控写入；不拼接历史证据为当前 PASS，不重复凑模拟。 |
+| 25 P0-31／B5.9 RC 双账号双设备 | BLOCKED：H21–H29、C3.2–7 为历史子场景证据。 | 待 G01–G05 和冻结 RC，真实回归不能用离线测试代替。 |
+| 26 B5.10／生产及发布收口 | BLOCKED：复用现有冻结、评估、备份保护及发布制度。 | 需适用 P0 验收、生产/平台/费用授权，禁止部署、迁移、发行或向主分支写入。 |
+
+### 统一独立审核：只审 STEP-20 可验证增量
+
+- 认领：主开发会话，仅 `Development/Review/P0_29_Security_Event_20261220/` 和既有中央记录的候选同步。无前置 PR 依赖，直接以所列 Main 为 Base。PR 说明给出固定 HEAD、Tree 和实际 Blob 清单，按 GitHub 回读为准；步骤 01–19／21–26 不开空 PR。
+- [候选实现](../../Development/Review/P0_29_Security_Event_20261220/security_rejection_record.py)、[定向测试](../../Development/Review/P0_29_Security_Event_20261220/test_security_rejection_record.py)、[带命令、环境、两个 SHA-256 和退出码的完整输出](../../Development/Review/P0_29_Security_Event_20261220/SECURITY_REJECTION_RESULTS.txt)。Python 3.12.16，5/5，exit 0，无历史重跑。
+- 已复用且不改 [WeChat 日志过滤测试](../../backend/tests/test_wechat_log_privacy.py)、[解绑审计模型](../../backend/app/models/couple_lifecycle_event.py)及其原范围。新增组件无日志 handler、存储、路由、I/O 或运行 wiring；生成的只为事件级 ID，不声称可跨请求关联。请核验固定枚举、失败文本、无额外字段、UTC 与输出原始记录，及无 App/Workflow/数据库接线。
+- 本候选没有发现项目实现或测试错误；Lessons Learned 与基线 Registry 不改。TODO、工时估算、Chronology 与本日 Handover 仅在同一草稿同步，索引未新增导航。当前预测 64–109 / 70–121 小时，实际 UNKNOWN，预算 TBD。待 Owner 安排独立复审，**不得自动合并**。
+- 作业限制：不发布、不合并、不操作 Docker、MySQL、SQL、CLI/Exec、迁移或恢复，不签发真实 Grant、不创建 Secret、不释放 FIFO、不启动 Actions。保持 `RUNTIME_AUTHORIZATION=HOLD`、`P0-26=OPEN`、`R2E=HOLD/NOT_ACCEPTED`、`FIFO=NOT_RELEASED`、`G02=BLOCKED`、`P0-28=OPEN`、`G04/G05=OPEN`、`V1=NO-GO`、`CI_PASS=NOT_ESTABLISHED`。

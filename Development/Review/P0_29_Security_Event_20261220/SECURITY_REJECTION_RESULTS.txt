@@ -1,0 +1,17 @@
+BASE=1d83290ccb5e9e41d0ccb47330e4e7311b7f2cc3
+WORKDIR=Development/Review/P0_29_Security_Event_20261220
+COMMAND=python3 -B -m unittest -v test_security_rejection_record
+Python 3.12.16
+df5e468af3820042afe0076b3941d82e84daaee38edc33e69fe83d7416290fb8  security_rejection_record.py
+8b49185f860c7c02948515c45d3affe170ae24de7b5549d038997d3a9d7a163d  test_security_rejection_record.py
+test_freeform_events_do_not_enter_output_or_errors (test_security_rejection_record.RejectionRecordTests.test_freeform_events_do_not_enter_output_or_errors) ... ok
+test_records_do_not_share_state_or_identifiers (test_security_rejection_record.RejectionRecordTests.test_records_do_not_share_state_or_identifiers) ... ok
+test_request_fields_and_caller_event_id_are_not_inputs (test_security_rejection_record.RejectionRecordTests.test_request_fields_and_caller_event_id_are_not_inputs) ... ok
+test_supported_events_have_only_reviewed_fields (test_security_rejection_record.RejectionRecordTests.test_supported_events_have_only_reviewed_fields) ... ok
+test_timestamp_must_be_explicit_utc_datetime (test_security_rejection_record.RejectionRecordTests.test_timestamp_must_be_explicit_utc_datetime) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+EXIT_CODE=0
