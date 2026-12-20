@@ -180,3 +180,19 @@ class MutationRecipeTests(unittest.TestCase):
                     else:
                         io._Transcript__state=(0,False)
                 self._assert_no_retry(x,io,1,[x.rows[0][0].name])
+
+    def test_engine_entry_rejects_advanced_transcript_terminally(self):
+        x,io=self._bound_transcript()
+        self.assertFalse(io.closed)
+        pos,log=io.pos,list(io.log)
+        with patch.object(socket.socket,"connect",side_effect=AssertionError("real connect prohibited")) as con:
+            with patch.object(el,"OfflineController") as controller:
+                with self.assertRaisesRegex(a.Hold,"one transcript only"):
+                    el.run_offline_engine(transcript=io,generation=GEN,pins=x.pins,env=x.env,probe=None)
+                controller.assert_not_called()
+            self._assert_no_retry(x,io,pos,log)
+            con.assert_not_called()
+
+    def test_engine_entry_invalid_type_preserves_hold(self):
+        with self.assertRaisesRegex(a.Hold,"one transcript only"):
+            el.run_offline_engine(transcript=object(),generation=GEN,pins={},env={},probe=None)

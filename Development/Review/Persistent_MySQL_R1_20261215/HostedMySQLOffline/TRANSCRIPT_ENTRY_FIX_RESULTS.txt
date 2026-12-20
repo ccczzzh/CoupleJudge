@@ -1,0 +1,12 @@
+Python 3.12.16
+Command: python -B -m unittest -v test_mutation_recipe.MutationRecipeTests.test_engine_entry_rejects_advanced_transcript_terminally test_mutation_recipe.MutationRecipeTests.test_engine_entry_invalid_type_preserves_hold
+60905f998257c8ee742ff3650925d7cc7ad0e407e27bf49d4e5227b8e9b0455e  engine_lifecycle.py
+08fa9af4995ab875f4dd3b9d7986c958b147f91d0a20283a81350cdf4b0350d9  test_mutation_recipe.py
+test_engine_entry_rejects_advanced_transcript_terminally (test_mutation_recipe.MutationRecipeTests.test_engine_entry_rejects_advanced_transcript_terminally) ... ok
+test_engine_entry_invalid_type_preserves_hold (test_mutation_recipe.MutationRecipeTests.test_engine_entry_invalid_type_preserves_hold) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+OK
+Exit code: 0
