@@ -124,3 +124,15 @@
 - **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 只有受审查的 STEP-01–07 入口均符合预期后，接入既有 Controller；未受影响的 fixture 证据继续复用。
 - **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
 - **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
+
+### STEP-09 — Cleanup and unknown outcomes
+
+- **P0_ID / STATUS:** P0-26/G02 / `REUSED_NO_NEW_IMPLEMENTATION`。
+- **PR / 固定候选:** 当前步骤草稿 PR 正文记录固定 Base、HEAD、Tree 和各 Blob；前置 [#161](https://github.com/ccczzzh/CoupleJudge/pull/161)。
+- **REUSED_ASSETS:** 复用 #144 `Lifecycle` 逆序的已有离线 stop/inspect/delete/404 门禁、#145 `UNKNOWN_NO_RETRY` 及 #149 保留 Volume。
+- **ACTUAL_CHANGES:** 仅登记复用/阻塞；无源码或工作流改动。
+- **TEST_EVIDENCE:** 无新增执行；原有效离线范围复用，不重跑。
+- **BLOCKER / REMAINING_WORK:** 无获准清理的真实资源、原子所有权、静默期和现场结果证明；不得重试未知变更。
+- **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 仅在 STEP-01/02 完成、Owner 按具体资源授权、身份及结果可确认时执行；未知结果保留资源并人工对账。
+- **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
+- **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
