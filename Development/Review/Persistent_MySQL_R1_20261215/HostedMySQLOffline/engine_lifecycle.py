@@ -35,6 +35,32 @@ def container_body(intent,db_id=None):
         "SecurityOpt":["no-new-privileges"],"Mounts":[{"Type":"volume","Source":intent["volume"],
         "Target":"/cj-input" if helper else "/var/lib/mysql","ReadOnly":helper}]}}
 
+def _prepare_operations(run_id,pins,intents):
+    """Exact existing prefix, shared by fixture lifecycle and pre-run template."""
+    images=tuple(_op("image-"+role,"GET","/images/"+pins[key]+"/json",200)
+                 for role,key in (("db","image_config"),("helper","helper_config")))
+    absence=tuple(_op("absent-volume-"+r,"GET","/volumes/"+volume_name(run_id,r),404)
+                  for r in ("S","T","source")) + tuple(
+        _op("absent-"+s,"GET","/containers/"+intents[s]["name"]+"/json",404) for s in SLOTS)
+    volumes=tuple((_op("create-volume-"+r,"POST","/volumes/create",201,
+                      {"Name":volume_name(run_id,r),"Driver":"local","DriverOpts":{},"Labels":volume_labels(run_id,r)}),
+                   _op("inspect-volume-"+r,"GET","/volumes/"+volume_name(run_id,r),200))
+                  for r in ("S","T","source"))
+    return images,absence,volumes
+
+
+def _create_operation(slot,intent,db_id):
+    return _op("create-"+slot,"POST","/containers/create?name="+intent["name"],201,
+               container_body(intent,db_id))
+
+
+def _start_operations(slot,identifier):
+    path="/containers/"+identifier
+    return (_op("created-"+slot,"GET",path+"/json",200),
+            _op("start-"+slot,"POST",path+"/start",204),
+            _op("started-"+slot,"GET",path+"/json",200))
+
+
 class _TranscriptSocket:
     """In-memory socket protocol for open_peer / Reader; no OS socket construction."""
     def __init__(self,generation,wire,response):
@@ -182,25 +208,22 @@ class Lifecycle:
         self._alive()
         need(not self._begun,"lifecycle already used");self._begun=True
         # Fixed exact image INSPECT, never pull. Pin RepoDigests as well as config and platform.
-        for role,config,manifest in (("db",self.pins["image_config"],self.pins["image_manifest"]),
-                                      ("helper",self.pins["helper_config"],self.pins["helper_manifest"])):
-            row=self._json(_op("image-"+role,"GET","/images/"+config+"/json",200))
+        images,absence,volumes=_prepare_operations(self.run_id,self.pins,self.intents)
+        for op,(role,config,manifest) in zip(images,(("db",self.pins["image_config"],self.pins["image_manifest"]),
+                                      ("helper",self.pins["helper_config"],self.pins["helper_manifest"]))):
+            row=self._json(op)
             need(row["Id"]==config and row["Os"]=="linux" and row["Architecture"]=="amd64"
                  and type(row["RepoDigests"]) is list
                  and any(type(x) is str and x.rsplit("@",1)[-1]==manifest and "@" in x for x in row["RepoDigests"]),
                  "image pin mismatch")
             self.images[role]=canonical(row)
         # All names must be absent before any candidate mutation. A name alone is never ownership.
-        for r in ("S","T","source"):
-            self._request(_op("absent-volume-"+r,"GET","/volumes/"+volume_name(self.run_id,r),404))
-        for s in SLOTS:
-            self._request(_op("absent-"+s,"GET","/containers/"+self.intents[s]["name"]+"/json",404))
-        for r in ("S","T","source"):
-            name=volume_name(self.run_id,r)
-            row=self._json(_op("create-volume-"+r,"POST","/volumes/create",201,
-                         {"Name":name,"Driver":"local","DriverOpts":{},"Labels":volume_labels(self.run_id,r)}))
+        for op in absence:
+            self._request(op)
+        for r,(create,inspect) in zip(("S","T","source"),volumes):
+            row=self._json(create)
             snapshot=self._volume(r,row)
-            observed=self._json(_op("inspect-volume-"+r,"GET","/volumes/"+name,200))
+            observed=self._json(inspect)
             need(self._volume(r,observed)==snapshot,"volume create/inspect drift")
             self.volumes[r]=snapshot
     def _inspect(self,slot,row,running):
@@ -228,17 +251,17 @@ class Lifecycle:
         need(self._begun and not self.io.closed and len(self.volumes)==3 and len(self.ids)<4
              and slot==SLOTS[len(self.ids)],"allocator sequence")
         i=self.intents[slot]
-        op=_op("create-"+slot,"POST","/containers/create?name="+i["name"],201,
-               container_body(i,self.ids.get(slot[0]) if i["read_only"] else None))
+        op=_create_operation(slot,i,self.ids.get(slot[0]) if i["read_only"] else None)
         raw=self._request(op);row=json_object(raw)
         need(set(row)=={"Id","Warnings"} and hex64(row["Id"]) and row["Warnings"] in ([],None)
              and row["Id"] not in self.ids.values(),"container create receipt")
-        self.ids[slot]=row["Id"];path="/containers/"+row["Id"]
-        before=self._inspect(slot,self._json(_op("created-"+slot,"GET",path+"/json",200)),False)
+        self.ids[slot]=row["Id"]
+        created,start,started=_start_operations(slot,row["Id"])
+        before=self._inspect(slot,self._json(created),False)
         need(before["State"]["Status"]=="created","not pristine created")
         self.created[slot]=before["Created"]
-        self._request(_op("start-"+slot,"POST",path+"/start",204))
-        after=self._inspect(slot,self._json(_op("started-"+slot,"GET",path+"/json",200)),True)
+        self._request(start)
+        after=self._inspect(slot,self._json(started),True)
         self.running[slot]=after["State"]["StartedAt"]
         witness=dict(id=row["Id"],slot=slot,engine=self.g,run_id=self.run_id,
             plan_sha256=self.pins["plan_sha256"],ownership_verified=True)

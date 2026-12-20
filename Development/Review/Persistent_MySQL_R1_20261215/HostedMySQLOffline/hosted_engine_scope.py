@@ -256,6 +256,7 @@ class _HostedWriter:
         self._pid, self._owner = os.getpid(), current_thread()
         self._lock = Lock()
         self._claimed = self._busy = self._terminal = False
+        self._allocation_recipe = None
 
     def _owner_state(self):
         # Inherited mutex state after fork must never be accessed by the child.
@@ -286,8 +287,28 @@ class _HostedWriter:
             with self._lock:
                 need(not self._terminal and not self._claimed
                      and pin == self._pin and child is self._child
-                     and canonical(lease) == self._lease, "writer already claimed or identity drift")
+                     and canonical(lease) == self._lease
+                     and self._allocation_recipe == lease.get("mutation_recipe_sha256"),
+                     "writer already claimed or identity/recipe drift")
                 self._claimed = True
+        except BaseException:
+            self._fail()
+            raise
+
+    def _bind_allocation_recipe(self, recipe, pin, lease):
+        """One planning-only pre-run recipe binding before observation claim."""
+        from mutation_recipe import HostedAllocationRecipe
+        self()
+        try:
+            need(type(recipe) is HostedAllocationRecipe,"hosted allocation template required")
+            recipe_sha256=recipe.sha256
+            with self._lock:
+                need(not self._terminal and not self._claimed and not self._busy
+                     and self._allocation_recipe is None and hex64(recipe_sha256)
+                     and recipe_sha256 == lease.get("mutation_recipe_sha256")
+                     and self._pin == pin and self._lease == canonical(lease),
+                     "allocation recipe already bound or launch identity drift")
+                self._allocation_recipe = recipe_sha256
         except BaseException:
             self._fail()
             raise

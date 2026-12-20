@@ -1,5 +1,9 @@
 # BTWN / CoupleJudge — Daily Handover 2026-12-20 EOD
 
+## 预运行 allocation 模板及绑定（草稿）
+
+2026-12-20 — 在 #171 固定 HEAD `205038302b9fccab11cabba1290d8096163e0372` 上提交 P0-26 STEP-01/02 预运行资源分配模板/启动后绑定非激活候选：复用原 `engine_lifecycle` 31项分配 prefix/create/start/inspect 操作及 `allocation_intent` renderer，不改变既有 synthetic 操作和旧 MutationRecipe SHA domain。新 `CJ_P026_HOSTED_ALLOCATION_TEMPLATE_V1` 固定 pins（排除自引用 recipe 字段）、backend SHA 与符号操作模板；通过既有 `mutation_recipe_sha256` 字段精确绑定新域，旧 fixture digest 不可冒用。启动后核对原 consumed marker、pins/lease、workflow/execution、source、实际 run/Generation 及 launch writer，单次绑定，仅替换经验证 run ID，容器 ID 保留符号，返回不可变规划证据；带 recipe 的 Hosted observation claim 必须先绑定。18/18 定向离线（11新增、7受影响回归），旧 fixture 流程复用、无真实写入。该绑定不是 grant/工具 manifest 的现场验收、实际资源所有权或同 peer 认证创建回执；真实 ID 解析、可信 allocation/source staging、exclusive mutation、Engine 服务端原子边界、SQL/CLI/Exec、运行验收尚未完成。STEP-01/02=PARTIAL_BLOCKED；P0-26=OPEN；CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；STEP-20=PARTIAL；P0-28/P0-29=OPEN；G04/G05=OPEN；V1=NO-GO。未合并，不解锁后续17项。
+
 ## Controller/Helper 只读交接（草稿）
 
 2026-12-20 — 在 #170 固定 HEAD `1bd20794f6f46ae6390586f8eb1487053f7441bc` 上提交 STEP-01/02 Controller/Helper 只读交接非激活候选：复用原 `PLAN` 四个固定容器 GET、IdentitySlots、AllocationReceipts.collect、#165–170 launch/peer/独占 Controller/同连接发送边界；核对 consumed lease/pins_hash、workflow/execution/plan/recipe 及既有分配对象、slots 与实际返回 ID；采集后关闭 transport，仅输出观察哈希及 `allocation_provenance=NOT_ESTABLISHED`、`phase=NOT_EXECUTED`、`runtime_authorization=HOLD`。Hosted contextual transport 禁止进入模拟 LocalPhase 或模拟 Exec 结果分类，不新建 allocation witness、Grant、Engine、Helper 或 SQL 执行器。12/12 定向离线（8新增、4受影响回归）通过，既有 fixture 使用原本地 IPC，未进行真正 Engine/SQL/Exec。真实分配/源 staging/工具及 grant pin、实际唯一写入、Engine 端原子边界与可信 SQL/CLI/Exec、独立运行验收仍未完成。STEP-01/02=PARTIAL_BLOCKED；P0-26=OPEN；RUNTIME_AUTHORIZATION=HOLD；CI_PASS=NOT_ESTABLISHED；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；STEP-20=PARTIAL；P0-28/P0-29=OPEN；G04/G05=OPEN；V1=NO-GO。未合并，不解锁后续17项。
