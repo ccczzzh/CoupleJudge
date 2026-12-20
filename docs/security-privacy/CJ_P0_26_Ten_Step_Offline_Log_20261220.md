@@ -325,3 +325,9 @@
 在 #175 固定 HEAD `fae3452778a3f54b36a9f3aa46dd9bab0b8928ca` 上新增未注册内部入口。沿用已消费 lease、marker 和 V2 锁，复用批准目录 FD 的单次源码读取与现有五个文件身份校验；在同一调用范围核对 deadline、出参前文件身份与 marker，不匹配即 HOLD。只返回不可变证据（run/attempt、workflow/execution/source、锁和载荷摘要、工具），不持有执行凭据，不发起实际 runner 探测、启动、挂载、API 请求或加载源码。输出 `NOT_EXECUTED`，不认为锁住了已加载的 Python、实际进程/loader、镜像或执行身份。未改变现有 workflow 或连接运行入口；沿用 #167 申请，真正运行须固定新入口及实际 Runner 探针，经单独独立审核和 Owner 批准。
 
 [定向原始证据](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_PREFLIGHT_RESULTS.txt)：7/7，Python 3.12.16，exit 0。首次装载因候选文件尚未拉取完整而失败，见 CJ-LL-123；登记后核对 47 个既有 Python 文件 Git Blob 再复测。源码和测试未为准备错误而改动。未重跑历史测试。保持 P0-26 OPEN、STEP-01/02 PARTIAL_BLOCKED、RUNTIME_AUTHORIZATION HOLD、CI_PASS NOT_ESTABLISHED、G02 BLOCKED、V1 NO-GO。现有工时不扣减。
+
+## 2026-12-20 — Hosted 专项入口调用（未激活候选）
+
+固定 Base `18b3a5f839410d25614b2bae700c45873fc25856`。复用 #130/#136 的运行及一次性授权边界、现有 `authorization.runtime_pins` 与 `verify_run`、#175 V2 锁及 #176 `verify_specialty_inputs`。不复用旧 marker-only 已消费授权。此处新增可调用的内部适配器，不是可 dispatch 的 Workflow。其调用顺序是：可信 supervisor 提供已消费 lease、已审 pins、仅 GET 的 API 读取器、批准的输入目录 FD；按既有规则核对 run/attempt、workflow bytes 和 execution SHA、锁及同一消耗凭证；第一次 run 核对通过才调用 #176；预检后再核对同一 run、marker 和期限，才返回 `NOT_EXECUTED` 的只读输入证据，不作为运行凭证。任何身份漂移、远程 run 终止或证据错误均不返回通过结果。无 API 客户端、无新增权限/Grant、无启动、挂载、写入或 SQL。
+
+[原始 6/6 结果](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_ENTRY_RESULTS.txt)，Python 3.12.16、exit 0；49 个既有 Python Blob 与固定 `main` 核对后加载。第一次新测试均停在夹具准备；使用现成 Controller PLAN 身份后只复测这六项。原失败及 CJ-LL-124 保留，没重跑历史测试。审核重点：固定对象、两次 run 观察及中间预检、输出不扩权、旧 workflow 不变、首次和最终证据。真实 Runner 镜像/加载身份、Engine 跨进程独占写入与实际运行仍未验收；复用 #167 专项申请，必须再独立审核固定入口并由 Owner 对单次运行明确批准。
