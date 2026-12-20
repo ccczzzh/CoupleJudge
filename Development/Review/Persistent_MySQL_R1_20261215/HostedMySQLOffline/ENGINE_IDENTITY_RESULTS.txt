@@ -1,0 +1,10 @@
+test_exact_pin_and_peer (test_engine_identity.EngineIdentityTests.test_exact_pin_and_peer) ... ok
+test_generation_and_live_hold (test_engine_identity.EngineIdentityTests.test_generation_and_live_hold) ... ok
+test_peer_mismatch_closes (test_engine_identity.EngineIdentityTests.test_peer_mismatch_closes) ... ok
+test_unsafe_parent_never_connects (test_engine_identity.EngineIdentityTests.test_unsafe_parent_never_connects) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+EXIT_CODE=0
