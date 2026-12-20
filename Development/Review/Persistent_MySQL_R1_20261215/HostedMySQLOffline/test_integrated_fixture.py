@@ -59,3 +59,42 @@ class IntegratedFixtureTests(TestCase):
             self.run_case()
         with self.assertRaises(a.Hold):
             activate_live()
+
+    def assert_entry_rejection_is_terminal(self):
+        pos,log=self.io.pos,list(self.io.log)
+        self.assertFalse(self.io.closed)
+        with patch("integrated_fixture.stage_source") as stage:
+            with patch("integrated_fixture.run_offline_engine") as engine:
+                with self.assertRaisesRegex(a.Hold,"sealed fixture transcript required"):
+                    self.run_case()
+                stage.assert_not_called()
+                engine.assert_not_called()
+        with patch.object(socket.socket,"connect",side_effect=AssertionError("real connect prohibited")) as con:
+            for op,_ in self.x.rows[:3]:
+                with self.assertRaises(a.Hold):
+                    self.io.connect(op,GEN,2000)
+                with self.assertRaises(a.Hold):
+                    self.io.exchange(op)
+            con.assert_not_called()
+        self.assertTrue(self.io.closed)
+        self.assertEqual(self.io.pos,pos)
+        self.assertEqual(self.io.log,log)
+        self.assertEqual(self.sessions,[])
+        self.assertEqual(self.x.h.calls,[])
+
+    def test_staged_entry_rejects_missing_recipe_terminally(self):
+        self.io=Transcript(GEN,self.x.rows,self.x.clock,2000)
+        self.assert_entry_rejection_is_terminal()
+
+    def test_staged_entry_rejects_advanced_transcript_terminally(self):
+        recipe=self.io.mutation_recipe
+        lease=dict(consumed=True,attempt=1,grant_hash="a"*64,
+                   mutation_recipe_sha256=recipe.sha256,pins_hash=a.digest(a.canonical(self.x.pins)))
+        recipe.bind(self.io,lease,self.x.pins)
+        self.io.exchange(self.x.rows[0][0])
+        self.assert_entry_rejection_is_terminal()
+
+    def test_staged_entry_invalid_type_preserves_hold(self):
+        self.io=object()
+        with self.assertRaisesRegex(a.Hold,"sealed fixture transcript required"):
+            self.run_case()

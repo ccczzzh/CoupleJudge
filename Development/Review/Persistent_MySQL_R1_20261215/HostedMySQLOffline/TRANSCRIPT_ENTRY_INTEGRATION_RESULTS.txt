@@ -1,0 +1,15 @@
+Python 3.12.16
+Command: python -B -m unittest -v test_integrated_fixture.IntegratedFixtureTests.test_staged_entry_rejects_missing_recipe_terminally test_integrated_fixture.IntegratedFixtureTests.test_staged_entry_rejects_advanced_transcript_terminally test_integrated_fixture.IntegratedFixtureTests.test_staged_entry_invalid_type_preserves_hold
+60905f998257c8ee742ff3650925d7cc7ad0e407e27bf49d4e5227b8e9b0455e  engine_lifecycle.py
+08fa9af4995ab875f4dd3b9d7986c958b147f91d0a20283a81350cdf4b0350d9  test_mutation_recipe.py
+d35f3a61e5b19c0026fbc09fdd05d6b4e52d350941c191d3d369110163010169  integrated_fixture.py
+694bbb89eacfa8f71a75f414ebb3f802da587c6e311cb9a5729123f6ae1d62f2  test_integrated_fixture.py
+test_staged_entry_rejects_missing_recipe_terminally (test_integrated_fixture.IntegratedFixtureTests.test_staged_entry_rejects_missing_recipe_terminally) ... ok
+test_staged_entry_rejects_advanced_transcript_terminally (test_integrated_fixture.IntegratedFixtureTests.test_staged_entry_rejects_advanced_transcript_terminally) ... ok
+test_staged_entry_invalid_type_preserves_hold (test_integrated_fixture.IntegratedFixtureTests.test_staged_entry_invalid_type_preserves_hold) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+OK
+Exit code: 0

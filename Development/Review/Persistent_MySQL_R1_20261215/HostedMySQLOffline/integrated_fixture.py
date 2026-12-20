@@ -13,9 +13,9 @@ def run_staged_fixture(*, source, expected_source_sha256, transcript,
     proof paths remain unchanged; injected SQL evidence must agree with the
     already pinned synthetic phase receipt before it can progress.
     """
-    need(type(transcript) is Transcript and not transcript.closed and transcript.pos==0
-         and transcript.mutation_recipe is not None, "sealed fixture transcript required")
     try:
+        need(type(transcript) is Transcript and not transcript.closed and transcript.pos==0
+             and transcript.mutation_recipe is not None, "sealed fixture transcript required")
         payload=stage_source(source, expected_sha256=expected_source_sha256,
                              recipe=transcript.mutation_recipe)
 
@@ -35,7 +35,8 @@ def run_staged_fixture(*, source, expected_source_sha256, transcript,
         return run_offline_engine(transcript=transcript, phase_receipt=verify_phase,
                                   backend_bytes=payload,backend_sha256=expected_source_sha256,**inputs)
     except BaseException:
-        transcript.close()
+        if type(transcript) is Transcript:
+            transcript.close()
         raise
 
 def activate_live(*args, **kwargs):

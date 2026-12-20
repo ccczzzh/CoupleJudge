@@ -31,3 +31,11 @@
 - [最终定向结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_FIX_RESULTS.txt) 与 [最终集成结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_INTEGRATION_RESULTS.txt)，精确命令、Python 版本、输出与退出码保留；中间结果另存，不推断历史命令。仅本地模拟 Engine/SQL，实际本地 Helper IPC。普通属性防护不等同于 Python 恶意进程内反射或生产 OS 隔离。
 - [CJ-LL-119](LESSONS_LEARNED.md#cj-ll-119--shell-argument-limit-during-test-preparation-2026-12-20)、[CJ-LL-120](LESSONS_LEARNED.md#cj-ll-120--helper-starttime-type-mismatch-in-offline-integration-2026-12-20)、[CJ-LL-121](LESSONS_LEARNED.md#cj-ll-121--omitted-dependency-during-offline-test-extraction-2026-12-20) 索引/正文一致，原始证据保持。
 - 复用现有 Recipe、Transcript、Scenario、LocalPhase 和集成 Fixture，不另建工具。Reusable INDEX/ADGF 已查，本次为特定未验收候选内部修正，不独立发布资产；真实运行仍 HOLD。待独立会话只读核验最新固定身份与实际增量，不合并。
+
+## 6. 第三轮 HOLD 后最新限定整改
+
+2026-12-20 — [第三轮独立复审 HOLD](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7887877284) 后仅修正 #145/#153 两个入口前置校验：将 need 放入既有 try，实际精确 Transcript 类型才执行单向 close 并原样抛出；拒绝已推进游标、缺 Recipe、错误类型，确认合法对象失败后 pos/log 不新增、connect/exchange 拒绝；错误类型保留原 HOLD，不调用任意对象 close。#145 新 2/2、#153 新 3/3（Python 3.12.16，exit 0），精确命令及源码 SHA-256 保留。此前 8/8、3/3 等原始结果保留，不重跑或跨版本累计；#148 PASS_SCOPED 及其余六项 PASS_SCOPED_REUSE 按原范围复用，待新固定身份增量复审。Main 不变、全部 Draft；CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。预测 64–109 / 70–121 h，实际 UNKNOWN，预算 TBD，不机械扣减。
+
+- [#145 新入口负测](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_FIX_RESULTS.txt) 和 [#153 新入口负测](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_INTEGRATION_RESULTS.txt) 均为纯离线拒绝路径，未启动真实 Engine/SQL/CLI/Exec 或本地 Helper IPC；历史本地 IPC 结果按原范围复用。没有复跑原正例或全量历史测试。
+- 历程顶部说明校准至当前日期及 Main，历史固定链接保留。Lessons Learned、Baseline Registry 及既有六个组件源码/测试/结果和 #148 原范围不修改。公共 Reusable 不发布未验收项目内部组件。
+- 下一步仅核验新 HEAD、两处入口、五项新负测、文档同步；不重新审核已经通过且仍适用的历史范围。Owner 另批前不合并、不实跑。

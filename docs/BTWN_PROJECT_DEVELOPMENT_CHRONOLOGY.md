@@ -1,6 +1,6 @@
 # CoupleJudge / BTWN — 全项目开发历程与后续实施路线
 
-截至 2026-12-19，固定 Main `0446196ddc44b57003d0f0ec1e06bbabf1bad289`。Owner 要求的历史导航，不是第二份 TODO，不新增 P0，不授予运行权限。当前状态以 [TODOLIST.md](https://github.com/ccczzzh/CoupleJudge/blob/0446196ddc44b57003d0f0ec1e06bbabf1bad289/TODOLIST.md) 为准，工时以 [RELEASE_EFFORT_ESTIMATE.md](https://github.com/ccczzzh/CoupleJudge/blob/0446196ddc44b57003d0f0ec1e06bbabf1bad289/RELEASE_EFFORT_ESTIMATE.md) 为准，错误和身份以 [docs/LESSONS_LEARNED.md](https://github.com/ccczzzh/CoupleJudge/blob/0446196ddc44b57003d0f0ec1e06bbabf1bad289/docs/LESSONS_LEARNED.md)、[docs/BASELINE_REGISTRY.json](https://github.com/ccczzzh/CoupleJudge/blob/0446196ddc44b57003d0f0ec1e06bbabf1bad289/docs/BASELINE_REGISTRY.json) 为准。执行前读取 [PROJECT_CONTROL_CENTER.md](https://github.com/ccczzzh/CoupleJudge/blob/0446196ddc44b57003d0f0ec1e06bbabf1bad289/PROJECT_CONTROL_CENTER.md)、[AGENTS.md](https://github.com/ccczzzh/CoupleJudge/blob/0446196ddc44b57003d0f0ec1e06bbabf1bad289/AGENTS.md)。
+截至 2026-12-20，固定 Main `378a18d25c24d19a137170ddab61d49f0558cb4b`。Owner 要求的历史导航，不是第二份 TODO，不新增 P0，不授予运行权限。当前状态以 [TODOLIST.md](../TODOLIST.md) 为准，工时以 [RELEASE_EFFORT_ESTIMATE.md](../RELEASE_EFFORT_ESTIMATE.md) 为准，错误和身份以 [LESSONS_LEARNED.md](LESSONS_LEARNED.md)、[BASELINE_REGISTRY.json](BASELINE_REGISTRY.json) 为准。执行前读取 [PROJECT_CONTROL_CENTER.md](../PROJECT_CONTROL_CENTER.md)、[AGENTS.md](../AGENTS.md)。原 2026-12-19 固定 Main `0446196ddc44b57003d0f0ec1e06bbabf1bad289` 的历史证据链接保留。
 
 ## 1. 历史交接与早期开发
 
@@ -823,3 +823,9 @@ RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEA
 2026-12-20 — PR145–153 第二轮复审 HOLD 后限定整改：#145 `bd77bead87069b7dc92e609beafeb8ef13278caa` 的 Transcript 权威游标与终态改为受保护私有状态、只读属性和单向 close；拒绝普通赋值/删除、回退、跳步、重开及失败重试。绑定、Peer、Generation、操作失配关闭。最终 8/8 定向方法（6 新负测、2 受影响旧方法），#153 仅适配 close 调用且原集成 3/3 定向复测，均 exit 0（Python 3.12.16）。中间 8/8 与 3/3 另存，不跨版本累计。#148 仅补 CJ-LL-119–121 Section 2 索引，原 4/4 不重跑。#146/147/149/150/151/152 核心源码、测试及结果按原限定证据复用，待新身份复审。历史 COMMAND_NOT_VERIFIED / NOT_VERIFIED 保留。此次为开发证据，不是独立 PASS 或 CI PASS；Main 不变、全部 Draft、运行/发行安全门禁不变。预测 64–109 / 70–121 h，实际 UNKNOWN、预算 TBD。
 
 [定向结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_FIX_RESULTS.txt) · [受影响集成](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_INTEGRATION_RESULTS.txt) · [当日交接](BTWN_V1_0_Daily_Handover_2026-12-20_EOD.md)。
+
+### 2026-12-20 — PR145–153 第三轮 HOLD 后入口失败关闭最小整改（草稿）
+
+2026-12-20 — [第三轮独立复审 HOLD](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7887877284) 后仅修正 #145/#153 两个入口前置校验：将 need 放入既有 try，实际精确 Transcript 类型才执行单向 close 并原样抛出；拒绝已推进游标、缺 Recipe、错误类型，确认合法对象失败后 pos/log 不新增、connect/exchange 拒绝；错误类型保留原 HOLD，不调用任意对象 close。#145 新 2/2、#153 新 3/3（Python 3.12.16，exit 0），精确命令及源码 SHA-256 保留。此前 8/8、3/3 等原始结果保留，不重跑或跨版本累计；#148 PASS_SCOPED 及其余六项 PASS_SCOPED_REUSE 按原范围复用，待新固定身份增量复审。Main 不变、全部 Draft；CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。预测 64–109 / 70–121 h，实际 UNKNOWN，预算 TBD，不机械扣减。
+
+[入口负测](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_FIX_RESULTS.txt) · [集成入口负测](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_INTEGRATION_RESULTS.txt) · [当日交接](BTWN_V1_0_Daily_Handover_2026-12-20_EOD.md)。
