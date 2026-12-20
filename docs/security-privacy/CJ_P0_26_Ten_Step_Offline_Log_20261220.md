@@ -339,3 +339,11 @@
 [完整定向结果](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_WORKFLOW_STEP_RESULTS.txt)：Python 3.12.16，7/7，退出 0，51 个现有 Python 输入 Blob 比对；模拟 GitHub HTTP，含真实 #177/#176 函数级只读夹具组合。不重复历史测试，不是 CI 证据。
 
 独立审核范围：固定候选身份、精确 GET/拒绝边界、已有授权和预检是否保持原样、只输出 NOT_EXECUTED、未改活跃 Workflow、7 项证据及调用约定是否如实。审完仍必须补验由哪个固定 supervisor 提供消费后调用和可信 bootstrap；不得将 review 描述原样安装。实际 Runner/Engine、运行授权、写入、数据库及发行门禁不变。保留 #167 的单次专项申请；本批不触发 Actions、操作 Docker 或签发 Grant。工时条件预测不扣减。
+
+## 2026-12-20｜专用 worker 与硬截止候选
+
+- 台账第 1 项：固定 `daf6b7b508170ad5edf10c1b5e68c23fc227a9f0`，新增专用 Linux worker 内的调用入口，先调用现有 authorize / consume，再调用 #178；不接受外来 consumed lease。不提供 CLI、后台启动、安装机制或自动续跑。第 2 项仅补阶段超时边界；Engine 跨进程独占写入和运行时 TOCTOU 仍未验收。第 3 项不在范围。
+- 在同一进程从入口计时，30 秒为审阅候选上限。Linux 默认 SIGALRM 负责终止专用试验 worker，不用 Python 回调作为硬停止；检查入口、授权后、消费后、证据返回前的期限。处理器或时钟不满足约束则 HOLD。真实宿主、外部 watchdog、对不可中断内核等待和整个 job 提交的防护不由本候选证明。
+- 复用 #136、#174–#178 已有组件。核对 Reusable INDEX（`6b7fb835f5aaee37946a221ad36ea98d35616f54`）及 B4 supervisor 候选；B4 包含不同场景的 Docker/MySQL 执行，不适用于本只读入口。未发布 Reusable 资产。
+- [依赖清单](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_BOOTSTRAP_DEPENDENCIES.json)：固定 Git Blob 14/14。[准备拒绝](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_BOOTSTRAP_INITIAL_RESULTS.txt)属 CJ-LL-119 同根因再次发生，未启动测试；文件分批并核验后执行[最终原始输出](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_BOOTSTRAP_RESULTS.txt)：`python3 -I -S -B ./run_hosted_specialty_bootstrap_tests.py`，Python 3.12.16、Linux x86_64，新增 10/10、退出 0，未重跑历史 7 项。真实定时器只在合成子进程中验证；授权、消费和入口调用使用测试替身。
+- **开发方自检完成；独立审核待送。** 审核固定源码、定时器所有权/禁用条件、授权链、原始输出及未变更工作流。待真实 Runner 镜像和 Python/模块加载身份、外部整 Job 防护及固定受保护入口核验；安装、激活及单次运行分别审批。保留 P0-26 OPEN、STEP-01/02 PARTIAL_BLOCKED、RUNTIME_AUTHORIZATION HOLD、CI_PASS NOT_ESTABLISHED、R2E HOLD/NOT_ACCEPTED、FIFO NOT_RELEASED、G02 BLOCKED、V1 NO-GO。

@@ -1,0 +1,19 @@
+{
+  "base": "daf6b7b508170ad5edf10c1b5e68c23fc227a9f0",
+  "git_blob_sha1": {
+    "authorization.py": "3be51616ed775171d4bf86f1235ef64e1ec44c3a",
+    "controller_helper.py": "7191a62b22de36cdc8232c2125ff692e03869d47",
+    "engine_identity.py": "e2fefde338890093b0049b0f559641cc94fbdf72",
+    "engine_lifecycle.py": "c53ff414e75013343782d9df4e353d80d9f2ee12",
+    "hosted_engine_scope.py": "ab991f998baeb24d23ac4155622f44d0fd3e39ae",
+    "hosted_specialty_entry.py": "9805e0f2effdf770aed0c2ba522006504251f76d",
+    "hosted_specialty_preflight.py": "e67f3d875e725eea159bbdf5d9861817fdc8d866",
+    "hosted_specialty_workflow_step.py": "1be8ec7928089821a24a32c7597210345e1337f2",
+    "mutation_recipe.py": "cae461de853c38d203c39d02f79d3c1810d6cf4e",
+    "source_input.py": "24892c56d0822369957dc9d806259c120f94495f",
+    "source_staging.py": "0e6e35a21a2b23e1e15bdc406a6d48007dd99db7",
+    "targets.py": "354a7ab0cd4f4a6a811b58f398f25be9286dc4c6",
+    "transport.py": "900452171edd9d95a54120e586d75b52570f8d73",
+    "trusted_helper.py": "5bfe38f1f2738a553f3016b60d793c58c83e8754"
+  }
+}

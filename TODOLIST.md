@@ -1,5 +1,7 @@
 # 之间 · BTWN / CoupleJudge — V1.0 P0 主开发 TODO 与发行路线
 
+> 2026-12-20 — #178 已合并至 `daf6b7b`。续接 P0-26 STEP-01：同一专用 worker 依序调用既有 authorize、consume 与 #178，只接受 NOT_EXECUTED；入口至返回使用 Linux 内核计时器限制 30 秒。10/10 新增离线检查、14 个固定依赖 Blob 已核对；独立审核待完成。真实 Runner/加载身份、外部 watcher、Engine 独占/TOCTOU 与运行授权未建立；G02 BLOCKED / V1 NO-GO。 [台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-20专用-worker-与硬截止候选)
+
 > 2026-12-20 — #177 已合入 `8707d76`；本草稿新增专项工作流消费后调用约定、受限只读 GitHub API 与 #177 的实际调用。7/7 新增离线用例，无历史重跑。不安装 Workflow；实际 supervisor、固定 bootstrap 与现场授权尚未建立。 [台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)
 
 > 2026-12-20 — #165–#176 已集成至 `18b3a5f`；本草稿仅补 P0-26 只读入口调用：以现有授权和 run 身份检查包住 #176 预检，6/6 定向自检。尚未接入任何启用工作流，`RUNTIME_AUTHORIZATION=HOLD`、`G02=BLOCKED`、`V1=NO-GO`。 [开发及审核交接](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)

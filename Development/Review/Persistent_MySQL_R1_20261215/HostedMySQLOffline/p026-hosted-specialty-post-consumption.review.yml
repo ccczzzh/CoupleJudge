@@ -3,6 +3,12 @@ format: CJ_P026_HOSTED_SPECIALTY_POST_CONSUMPTION_DRAFT_V1
 registered: false
 workflow_path_candidate: .github/workflows/p026-hosted-mysql.yml
 runtime_authorization: HOLD
+bootstrap_candidate:
+  callable: hosted_specialty_bootstrap.run_specialty_bootstrap
+  worker: dedicated single-threaded Linux process
+  stage_deadline_seconds: 30
+  bounds: from callable entry to evidence return; not full job acceptance
+  external_job_watchdog: still required
 post_consumption:
   callable: hosted_specialty_workflow_step.post_consumption_specialty_step
   same_process_as_trusted_supervisor: required
@@ -15,7 +21,7 @@ post_consumption:
   output: NOT_EXECUTED read-only evidence
   failure: HOLD without retry or continuation
 deployment_blockers:
-  - reviewed fixed supervisor bootstrap and same-process authorization handoff
+  - independent bootstrap review and trusted worker launch identity
   - actual Runner image and interpreter identity evidence
   - separately reviewed workflow bytes and protected environment
   - Owner activation and single-run authorization are separate

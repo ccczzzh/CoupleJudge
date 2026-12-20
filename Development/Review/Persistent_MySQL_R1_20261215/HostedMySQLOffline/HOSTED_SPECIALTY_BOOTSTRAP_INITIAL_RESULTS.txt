@@ -1,0 +1,4 @@
+Preparation attempt (before any unittest): one exec command embedding 14 fixed dependency files.
+Rejected by exec-server before process creation (-32603): Argument list too long (os error 7).
+No Python process was started; no test ran; no test exit code exists for this attempt.
+Recorded before correction. Next attempt will transfer each original file separately and verify Git Blob ID before loading.

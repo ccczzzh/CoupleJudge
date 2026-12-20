@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.43
+**Version:** 4.44
 
 **Created / updated:** 2026-12-20 (Europe/London)
 
@@ -2011,6 +2011,8 @@ Version 4.39 records pre-test registration and scoped follow-up of existing CJ-L
 ### CJ-LL-119 — Shell argument limit during test preparation (2026-12-20)
 - Scope: PR148 initial setup and subsequent remediation extraction. The shell invocation exceeded the argument limit before any test started; the development record describes the same preparation limit on recurrence. Preparation was split into bounded batches. Original preparation timestamp ordering is NOT_VERIFIED.
 - The actual PR148 test run was [4/4, exit 0](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/SOURCE_STAGING_RESULTS.txt); do not count the pre-launch event as a test failure.
+
+- 2026-12-20 专项 bootstrap 复发（相同根因，不另立编号）：把 14 个固定依赖嵌入同一条 exec 命令，进程创建前被拒绝。先保存[首次拒绝记录](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_BOOTSTRAP_INITIAL_RESULTS.txt)，再拆成逐文件传输并复核 14 个 Git Blob，最终[定向结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_BOOTSTRAP_RESULTS.txt) 10/10、退出 0。首轮没有测试进程或测试退出码；不计作失败用例。防再发：跨执行器传输先按单文件分批，不拼接完整模块集合。
 
 ### CJ-LL-120 — Helper starttime type mismatch in offline integration (2026-12-20)
 - Scope: first PR153 integration; existing Helper IPC provided a positive integer and the fixture SQL adapter expected a string. Preserve [original 2 PASS + 1 ERROR](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_BATCH_INITIAL_RESULTS.txt) and [corrected 3/3 + 6/6](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_BATCH_RESULTS.txt) separately. The first local record was reported before correction; independently verifiable remote ordering is NOT_VERIFIED. Do not reconstruct a timestamp.
