@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN V1.0 — 剩余开发工时估算
 
+> 2026-12-20 — Hosted Runner 输入锁 V2、源码 payload 绑定43/43定向离线通过，不代表完整 Runner/执行源码/真实写入验收；64–109 /70–121 h、实际 UNKNOWN、预算 TBD。
+
 > 2026-12-20 — Hosted 直接工具锁候选29/29定向离线通过，非完整依赖/Runner 验收；64–109 /70–121 h、实际 UNKNOWN、预算 TBD。
 
 > 2026-12-20 — allocation 回执适配候选最终相关15/15；首轮27/27（含额外 fixture 测试发现）保留，不代表真实写入/运行验收。64–109 /70–121 h、实际 UNKNOWN、预算 TBD。

@@ -1,6 +1,6 @@
 """Bounded in-memory staging of pinned bytes for the offline recipe only."""
 from authorization import digest, hex64, need
-from mutation_recipe import MutationRecipe
+from mutation_recipe import HostedAllocationRecipe, MutationRecipe
 
 _CHUNK = 64 * 1024
 MAX_SOURCE_BYTES = 64 * 1024 * 1024
@@ -12,7 +12,7 @@ def stage_source(stream, *, expected_sha256, recipe):
     The caller must supply the expected SHA-256 from the reviewed identity.
     This neither trusts a filesystem pathname nor opens or extracts an archive.
     """
-    need(type(recipe) is MutationRecipe and hex64(expected_sha256),
+    need(type(recipe) in (MutationRecipe, HostedAllocationRecipe) and hex64(expected_sha256),
          "invalid source staging identity")
     payload = bytearray()
     while True:

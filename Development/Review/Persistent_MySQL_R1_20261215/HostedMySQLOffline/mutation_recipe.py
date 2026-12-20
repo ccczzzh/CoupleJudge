@@ -122,6 +122,10 @@ class HostedAllocationRecipe:
             "pins":json_object(self._pins),"operations":plan_hash(self._operations),
             "backend_sha256":self._source}))
 
+    def check_source(self, backend_bytes):
+        need(type(backend_bytes) is bytes and digest(backend_bytes)==self._source,
+             "hosted recipe source drift")
+
     def _render_run(self,run):
         from dataclasses import replace
         import re

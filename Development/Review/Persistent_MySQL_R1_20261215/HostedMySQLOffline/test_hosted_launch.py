@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch, mock_open
 import hosted_engine_scope as scope
 from authorization import Hold
 from test_scoped_observation import PIN
-from test_hosted_tool_lock import bound_fixture, LOCK, DIGEST
+from test_hosted_tool_lock import bound_fixture, LOCK, DIGEST, BODY, TOOLS
 
 LEASE, PINS = bound_fixture()
 FILE = SimpleNamespace(st_dev=11, st_ino=12, st_mode=stat.S_IFREG | 0o755,
@@ -31,7 +31,8 @@ class LaunchTests(unittest.TestCase):
         self.identity = Mock(return_value=SIG)
         self.chmod = Mock()
         self.mkdir = Mock()
-        self.lstat = Mock(side_effect=lambda p: FILE if str(p) == "/usr/bin/dockerd" else SOCKET)
+        self.lstat = Mock(side_effect=lambda p: FILE if str(p) in TOOLS else SOCKET)
+        self.transitive_identity = Mock(return_value=SIG)
         self.stat = Mock(return_value=FILE)
         self.cookie = Mock(return_value=(8, 9))
         self.probe = Mock()
@@ -52,7 +53,7 @@ class LaunchTests(unittest.TestCase):
         for obj, attr, value in (
             (scope.os, "geteuid", lambda: 0), (scope, "_marker_check", self.marker),
             (scope, "_no_existing_daemon", self.no_daemon), (scope, "_dockerd_identity", self.identity),
-            (scope, "_root_dir", self.dir), (scope.Path, "mkdir", self.mkdir),
+            (scope, "_root_executable_identity", self.transitive_identity), (scope, "_root_dir", self.dir), (scope.Path, "mkdir", self.mkdir),
             (scope.Path, "open", mock_open()), (scope.os.path, "lexists", lambda _: False),
             (scope.subprocess, "Popen", self.launch), (scope, "process_start", lambda _: 4),
             (scope, "_pinned_linux_process", pinned), (scope, "_connect_hosted_peer", peer),
@@ -63,7 +64,7 @@ class LaunchTests(unittest.TestCase):
             self.stack.enter_context(patch.object(obj, attr, value))
 
     def candidate(self, endpoint=PIN.path):
-        return scope._launch_hosted_child(LEASE, endpoint, self.guard, pins=PINS, dependency_lock=LOCK)
+        return scope._launch_hosted_child(LEASE, endpoint, self.guard, pins=PINS, dependency_lock=LOCK, backend_bytes=BODY)
 
     def test_fixed_launch_and_pre_api_peer_handoff(self):
         with self.candidate() as (pin, child, check):
@@ -111,6 +112,20 @@ class LaunchTests(unittest.TestCase):
             self.fail()
         self.launch.assert_not_called()
 
+    def test_transitive_digest_drift_stops_before_launch(self):
+        self.transitive_identity.side_effect = [SIG, SIG, SIG, ("changed",)]
+        with self.assertRaises(Hold), self.candidate():
+            self.fail()
+        self.launch.assert_not_called()
+
+    def test_transitive_node_drift_after_launch_stops_before_dial(self):
+        self.lstat.side_effect = lambda p: (
+            SimpleNamespace(**{**vars(FILE), "st_ino":99}) if str(p)=="/usr/bin/runc"
+            else FILE if str(p) in TOOLS else SOCKET)
+        with self.assertRaises(Hold), self.candidate():
+            self.fail()
+        self.probe.assert_not_called()
+
     def test_process_executable_mismatch_stops_before_chmod_or_dial(self):
         self.stat.return_value = SimpleNamespace(**{**vars(FILE), "st_ino": 99})
         with self.assertRaises(Hold), self.candidate():
@@ -121,7 +136,7 @@ class LaunchTests(unittest.TestCase):
 
     def test_socket_cookie_drift_stops_before_dial(self):
         changed = SimpleNamespace(**{**vars(SOCKET), "st_ino": 55})
-        self.lstat.side_effect = lambda p: FILE if str(p) == "/usr/bin/dockerd" else (
+        self.lstat.side_effect = lambda p: FILE if str(p) in TOOLS else (
             changed if self.chmod.called else SOCKET)
         with self.assertRaises(Hold), self.candidate():
             self.fail()
@@ -165,16 +180,16 @@ class CompositionTests(unittest.TestCase):
         child, tx, guard, launch_guard, operations, slots = (object() for _ in range(6))
 
         @contextmanager
-        def private(lease, *, pins, dependency_lock):
-            self.assertEqual((pins, dependency_lock), (PINS, LOCK))
+        def private(lease, *, pins, dependency_lock, backend_bytes):
+            self.assertEqual((pins, dependency_lock, backend_bytes), (PINS, LOCK, BODY))
             self.assertIs(lease, LEASE)
             order.append("scope-enter")
             yield PIN.path, guard
             order.append("scope-exit")
 
         @contextmanager
-        def launch(lease, endpoint, scope_check, *, pins, dependency_lock):
-            self.assertEqual((lease, endpoint, scope_check, pins, dependency_lock), (LEASE, PIN.path, guard, PINS, LOCK))
+        def launch(lease, endpoint, scope_check, *, pins, dependency_lock, backend_bytes):
+            self.assertEqual((lease, endpoint, scope_check, pins, dependency_lock, backend_bytes), (LEASE, PIN.path, guard, PINS, LOCK, BODY))
             order.append("launch-enter")
             yield PIN, child, launch_guard
             order.append("launch-exit")
@@ -182,7 +197,7 @@ class CompositionTests(unittest.TestCase):
         with patch.object(scope, "_prepare_private_endpoint", private), \
              patch.object(scope, "_launch_hosted_child", launch), \
              patch.object(scope, "_hosted_observations", return_value=tx) as observe:
-            with scope._hosted_launch_observations(LEASE, operations, slots, pins=PINS, dependency_lock=LOCK) as actual:
+            with scope._hosted_launch_observations(LEASE, operations, slots, pins=PINS, dependency_lock=LOCK, backend_bytes=BODY) as actual:
                 self.assertIs(actual, tx)
                 order.append("inside")
             observe.assert_called_once_with(PIN, child, LEASE, operations, slots, launch_guard)
@@ -192,7 +207,7 @@ class CompositionTests(unittest.TestCase):
         with patch.object(scope, "_prepare_private_endpoint", side_effect=Hold("scope")), \
              patch.object(scope, "_launch_hosted_child") as launch, \
              patch.object(scope, "_hosted_observations") as observe:
-            with self.assertRaises(Hold), scope._hosted_launch_observations(LEASE, [], None, pins=PINS, dependency_lock=LOCK):
+            with self.assertRaises(Hold), scope._hosted_launch_observations(LEASE, [], None, pins=PINS, dependency_lock=LOCK, backend_bytes=BODY):
                 self.fail()
             launch.assert_not_called()
             observe.assert_not_called()
