@@ -7,11 +7,13 @@ from unittest.mock import Mock, patch
 
 import hosted_engine_scope as scope
 from authorization import Hold, STAGE
+from test_hosted_tool_lock import bound_fixture, LOCK, MOUNT_DIGEST
 
 
 G = dict(stage=STAGE, run_id="7", attempt=1, consumed=True, issued=1, expires=20,
          deadline_ns=10_000_000_000, deadline=10.0, grant_hash="a"*64,
          pins_hash="b"*64, plan_sha256="c"*64)
+G, PINS = bound_fixture(G)
 TARGET = "/run/cj-p026-7"
 OUTSIDE = "/proc/17/root" + TARGET
 ROOT = "10 1 0:1 / / rw - ext4 /dev/root rw"
@@ -43,7 +45,7 @@ class MountChecks(unittest.TestCase):
         with patch.object(scope.os, "geteuid", return_value=1000), \
              patch.object(scope, "_marker_check") as marker, patch.object(scope.subprocess, "run") as mount:
             with self.assertRaises(Hold):
-                with scope._prepare_private_endpoint(G):
+                with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
                     self.fail("nonroot entered")
             marker.assert_not_called()
             mount.assert_not_called()
@@ -58,6 +60,7 @@ class SetupChecks(unittest.TestCase):
         self.marker = Mock()
         self.live = Mock()
         self.mount = Mock(side_effect=self.do_mount)
+        self.identity = Mock(return_value=("mount-id",))
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
 
@@ -87,7 +90,7 @@ class SetupChecks(unittest.TestCase):
                                 (scope, "Path", FakePath), (scope, "_cookie", cookie),
                                 (scope, "_root_dir", root_dir), (scope, "process_start", lambda _: 21),
                                 (scope, "_pinned_linux_process", pinned), (scope, "_marker_check", self.marker),
-                                (scope, "_mountinfo", self.rows), (scope.subprocess, "run", self.mount)):
+                                (scope, "_root_executable_identity", self.identity), (scope, "_mountinfo", self.rows), (scope.subprocess, "run", self.mount)):
             self.stack.enter_context(patch.object(obj, attr, val))
 
     def rows(self):
@@ -97,20 +100,34 @@ class SetupChecks(unittest.TestCase):
         self.mounted = True
 
     def test_one_fixed_mount_and_retired_scope(self):
-        with scope._prepare_private_endpoint(G) as (path, check):
+        with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK) as (path, check):
             self.assertEqual(path, TARGET + "/e.sock")
             check()
         self.mkdir.assert_called_once_with(TARGET, mode=0o700, exist_ok=False)
+        self.assertEqual(self.identity.call_count, 3)
+        self.identity.assert_called_with("/usr/bin/mount", MOUNT_DIGEST)
         self.mount.assert_called_once_with(["/usr/bin/mount", "-t", "tmpfs", "-o",
             "mode=0700,uid=0,gid=0,nosuid,nodev,noexec,size=64k", "cj-p026-7", TARGET],
             check=True, timeout=5, stdin=scope.subprocess.DEVNULL, env={})
         with self.assertRaises(Hold):
             check()
 
+    def test_mount_tool_drift_before_command(self):
+        self.identity.side_effect = [("mount-id",), ("different",)]
+        with self.assertRaises(Hold), scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
+            self.fail()
+        self.mount.assert_not_called()
+
+    def test_mount_tool_drift_after_command_preserves_scope(self):
+        self.identity.side_effect = [("mount-id",), ("mount-id",), ("different",)]
+        with self.assertRaises(Hold), scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
+            self.fail()
+        self.mount.assert_called_once()
+
     def test_same_namespace_rejected_before_mutation(self):
         self.outer_ns = (1, 3)
         with self.assertRaises(Hold):
-            with scope._prepare_private_endpoint(G):
+            with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
                 self.fail("shared namespace entered")
         self.mkdir.assert_not_called()
         self.mount.assert_not_called()
@@ -118,21 +135,21 @@ class SetupChecks(unittest.TestCase):
     def test_marker_failure_rejected_before_mutation(self):
         self.marker.side_effect = Hold("marker rejected")
         with self.assertRaises(Hold):
-            with scope._prepare_private_endpoint(G):
+            with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
                 self.fail("bad marker")
         self.mkdir.assert_not_called()
         self.mount.assert_not_called()
 
     def test_outside_entry_invalidates_scope(self):
         with self.assertRaises(Hold):
-            with scope._prepare_private_endpoint(G):
+            with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
                 self.outer_entries.append("unexpected.sock")
         self.mount.assert_called_once()
 
     def test_mount_failure_does_not_retry_or_cleanup(self):
         self.mount.side_effect = scope.subprocess.TimeoutExpired("mount", 5)
         with self.assertRaises(Hold):
-            with scope._prepare_private_endpoint(G):
+            with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
                 self.fail("mount unknown")
         self.mount.assert_called_once()
         self.mkdir.assert_called_once()
