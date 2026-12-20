@@ -57,17 +57,44 @@ def _wire(op):
 
 class Transcript:
     """Exact pre-recorded fake responses, no injected network connector or dispatch callback."""
+    __slots__=("g","clock","deadline","pos","closed","outcome","log",
+               "__recipe","__rows","__weakref__")
+    _SEALED=frozenset(("_Transcript__recipe","_Transcript__rows"))
+
+    def __setattr__(self,name,value):
+        if name in self._SEALED and hasattr(self,name):
+            raise AttributeError("transcript definition is read-only")
+        object.__setattr__(self,name,value)
+
+    def __delattr__(self,name):
+        if name in self._SEALED:
+            raise AttributeError("transcript definition is read-only")
+        object.__delattr__(self,name)
+
+    @property
+    def mutation_recipe(self):
+        return self.__recipe
+
+    @property
+    def rows(self):
+        return self.__rows
+
     def __init__(self,generation,rows,clock,deadline,mutation_recipe=None):
         need(_generation_shape(generation) and type(rows) in (list,tuple),"transcript scope")
         need(all(type(o) is Operation and type(raw) is bytes for o,raw in rows),"transcript entry")
-        self.g=generation;self.rows=tuple(rows);self.clock=clock;self.deadline=deadline
+        self.__rows=tuple((op, raw) for op,raw in rows)
+        self.__recipe=mutation_recipe
+        self.g=generation;self.clock=clock;self.deadline=deadline
         self.pos=0;self.closed=False;self.outcome="NOT_SENT";self.log=[]
-        self.mutation_recipe=mutation_recipe
     def connect(self,op,generation,deadline):
         need(not self.closed and generation==self.g and deadline<=self.deadline
              and self.clock()<deadline and self.pos<len(self.rows),"transcript scope/deadline")
-        if self.mutation_recipe is not None:
-            self.mutation_recipe.check(self,op)
+        if self.__recipe is not None:
+            try:
+                self.__recipe.check(self,op)
+            except Hold:
+                self.closed=True
+                raise
         expected,raw=self.rows[self.pos]
         need(expected==op,"transcript operation order/body")
         self.pos+=1
