@@ -122,8 +122,14 @@ class HostedAllocationRecipe:
             "pins":json_object(self._pins),"operations":plan_hash(self._operations),
             "backend_sha256":self._source}))
 
-    def bind_launch(self,writer,generation,lease,pins,backend_bytes):
+    def _render_run(self,run):
         from dataclasses import replace
+        import re
+        need(type(run) is str and re.fullmatch(r"[1-9][0-9]{0,18}",run),"invalid recipe run identity")
+        return tuple(replace(op,path=op.path.replace("@RUN@",run),
+            body=op.body.replace(b"@RUN@",run.encode("ascii"))) for op in self._operations)
+
+    def bind_launch(self,writer,generation,lease,pins,backend_bytes):
         from hosted_engine_scope import _HostedWriter,_lease_record,_marker_check
         need(type(writer) is _HostedWriter,"reviewed launch writer required")
         try:
@@ -141,14 +147,14 @@ class HostedAllocationRecipe:
                  and generation.path==f"/run/cj-p026-{record['run_id']}/e.sock",
                  "hosted recipe launch/run/pins drift")
             _marker_check(record)
-            writer._bind_allocation_recipe(self,generation,lease)
             # Numeric, validated run_id, no substitution from caller data or arbitrary operation.
             run=record["run_id"]
-            operations=tuple(replace(op,path=op.path.replace("@RUN@",run),
-                body=op.body.replace(b"@RUN@",run.encode("ascii"))) for op in self._operations)
+            operations=self._render_run(run)
+            binding=HostedAllocationBinding(self.sha256,generation,run,record["grant_hash"],
+                                            record["pins_hash"],operations)
+            writer._bind_allocation_recipe(self,generation,lease,binding)
             writer()
-            return HostedAllocationBinding(self.sha256,generation,run,record["grant_hash"],
-                                           record["pins_hash"],operations)
+            return binding
         except BaseException:
             writer.retire()
             raise
