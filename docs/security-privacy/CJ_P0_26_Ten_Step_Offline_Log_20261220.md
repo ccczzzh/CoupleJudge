@@ -64,3 +64,15 @@
 - **BLOCKER_DEPENDENCY / RESUME_CONDITION:** STEP-01/02 达标后，确定真实创建回执的来源/资源不可转用约束，再核对 grant/run/attempt/generation、已消费授权和逐条操作序列。
 - **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
 - **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
+
+### STEP-04 — Source staging and volume provenance
+
+- **P0_ID / STATUS:** P0-26/G02 / `PARTIAL_BLOCKED`。
+- **PR / 固定候选:** 当前步骤草稿 PR 正文记录固定 Base、HEAD、Tree 和各 Blob；前置 [#156](https://github.com/ccczzzh/CoupleJudge/pull/156)。
+- **REUSED_ASSETS:** 复用 #148 `source_staging.stage_source` 的双重摘要、单次有界读取，及 #149 `volume_provenance.verify_fixture_volumes`。
+- **ACTUAL_CHANGES:** 新同目录 FD basename 适配，复用原 staging 的双 pin；不执行目标 Volume staging。
+- **TEST_EVIDENCE:** 4/4，exit 0。 [SOURCE_INPUT_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/SOURCE_INPUT_RESULTS.txt)
+- **BLOCKER / REMAINING_WORK:** 真实安装来源、目标 Volume、独立存储、只读挂载及所有权的现场证据不存在。
+- **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 单独授权后证明 approved source directory 的归属、同代 S/T/source provenance 及预期读写角色，再绑定 staged bytes。
+- **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
+- **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。

@@ -1,0 +1,12 @@
+Python 3.12.16
+Command: python -B -m unittest -v test_source_input.SourceInputTests
+test_frozen_snapshot_external_fixture_entry (test_source_input.SourceInputTests.test_frozen_snapshot_external_fixture_entry) ... ok
+test_pin_failure_closes_child_but_not_owner_fd (test_source_input.SourceInputTests.test_pin_failure_closes_child_but_not_owner_fd) ... ok
+test_rejects_symlink_directory_and_fifo (test_source_input.SourceInputTests.test_rejects_symlink_directory_and_fifo) ... ok
+test_requires_direct_basename_and_directory_fd (test_source_input.SourceInputTests.test_requires_direct_basename_and_directory_fd) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.284s
+
+OK
+EXIT_CODE=0
