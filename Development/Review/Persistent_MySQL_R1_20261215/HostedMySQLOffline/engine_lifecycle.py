@@ -292,9 +292,9 @@ class Lifecycle:
 def run_offline_engine(*,transcript,generation,pins,env,probe,**controller_inputs):
     """Wrap PR143 Controller without touching its reviewed source. Synthetic transcript
     only. Any failure preserves resources/evidence, closes transcript and never retries."""
-    need(type(transcript) is Transcript and not transcript.closed and transcript.pos==0,"one transcript only")
     # Controller binds its exact consumed synthetic lease before allocating anything.
     try:
+        need(type(transcript) is Transcript and not transcript.closed and transcript.pos==0,"one transcript only")
         lifecycle=Lifecycle(generation=generation,pins=pins,run_id=env["GITHUB_RUN_ID"],transcript=transcript)
         if transcript.mutation_recipe is not None:
             from mutation_recipe import MutationRecipe
@@ -304,7 +304,8 @@ def run_offline_engine(*,transcript,generation,pins,env,probe,**controller_input
             connector=lifecycle.connect,fixtures=lambda role:lifecycle.fixtures(role,probe(role)),
             resource_lifecycle=lifecycle,**controller_inputs)
     except BaseException:
-        transcript.close()
+        if type(transcript) is Transcript:
+            transcript.close()
         raise
 
 def activate_live(*args,**kwargs):
