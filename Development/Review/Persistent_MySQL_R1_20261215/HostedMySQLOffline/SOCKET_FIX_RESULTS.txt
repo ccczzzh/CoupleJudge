@@ -1,0 +1,8 @@
+Python 3.12.16
+test_unsafe_socket_never_constructs_or_connects (test_engine_identity.EngineIdentityTests.test_unsafe_socket_never_constructs_or_connects) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+EXIT_CODE=0
