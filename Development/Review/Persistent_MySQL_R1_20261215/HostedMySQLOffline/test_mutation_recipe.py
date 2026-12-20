@@ -62,3 +62,26 @@ class MutationRecipeTests(unittest.TestCase):
         self.assertEqual(x.io.log,[]);self.assertTrue(x.io.closed)
     def test_live_entry_still_hold(self):
         with self.assertRaises(a.Hold):activate_live()
+
+
+    def test_definition_cannot_be_reassigned(self):
+        x,r=fixture()
+        for field,value in (("_generation",None),("_operations",()),("_source","0"*64)):
+            with self.assertRaises((AttributeError,TypeError)):
+                setattr(r,field,value)
+
+    def test_one_binding_and_next_operation_drift(self):
+        x,r=fixture()
+        io=el.Transcript(GEN,x.rows,x.clock,2000,r)
+        lease=dict(consumed=True,attempt=1,grant_hash="a"*64,
+                   mutation_recipe_sha256=r.sha256,pins_hash=a.digest(a.canonical(x.pins)))
+        r.bind(io,lease,x.pins)
+        with self.assertRaises(a.Hold):
+            r.bind(io,lease,x.pins)
+        op=x.rows[0][0]
+        r.check(io,op)
+        io.pos=1
+        with self.assertRaises(a.Hold):
+            r.check(io,replace(x.rows[1][0],body=b"changed"))
+        with self.assertRaises(a.Hold):
+            r.check(el.Transcript(GEN,x.rows,x.clock,2000,r),op)
