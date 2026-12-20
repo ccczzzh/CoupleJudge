@@ -1,0 +1,47 @@
+test_phase_session_drift_no_restore_no_mutation_or_retry (test_integrated_fixture.IntegratedFixtureTests.test_phase_session_drift_no_restore_no_mutation_or_retry) ... ok
+test_source_drift_precedes_all_operations (test_integrated_fixture.IntegratedFixtureTests.test_source_drift_precedes_all_operations) ... ok
+test_staged_fixture_controller_helper_and_sessions (test_integrated_fixture.IntegratedFixtureTests.test_staged_fixture_controller_helper_and_sessions) ... ERROR
+
+======================================================================
+ERROR: test_staged_fixture_controller_helper_and_sessions (test_integrated_fixture.IntegratedFixtureTests.test_staged_fixture_controller_helper_and_sessions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/test_integrated_fixture.py", line 41, in test_staged_fixture_controller_helper_and_sessions
+    result=self.run_case()
+           ^^^^^^^^^^^^^^^
+  File "<scratch>/test_integrated_fixture.py", line 33, in run_case
+    return run_staged_fixture(source=BytesIO(payload),expected_source_sha256=a.digest(BODY),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/integrated_fixture.py", line 35, in run_staged_fixture
+    return run_offline_engine(transcript=transcript, phase_receipt=verify_phase,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/engine_lifecycle.py", line 253, in run_offline_engine
+    return OfflineController().run(generation=generation,pins=pins,env=env,allocator=lifecycle.allocate,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/controller_helper.py", line 30, in run
+    return _simulate(**inputs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/controller_helper.py", line 78, in _simulate
+    s_receipt = phase(s, "0009")
+                ^^^^^^^^^^^^^^^^
+  File "<scratch>/controller_helper.py", line 73, in phase
+    receipt = LocalPhase().run(transport=transport, allocation=allocation, pair=pair,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/trusted_helper.py", line 309, in run
+    receipt=receipt_factory(target,phase,dict(r))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/integrated_fixture.py", line 25, in verify_phase
+    before,after=(ReadOnlySessionCapture().capture(target,phase,command,position,ipc,
+    ^^^^^^^^^^^^
+  File "<scratch>/integrated_fixture.py", line 25, in <genexpr>
+    before,after=(ReadOnlySessionCapture().capture(target,phase,command,position,ipc,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/sql_session_capture.py", line 47, in capture
+    raise Hold("offline SQL capture rejected") from None
+authorization.Hold: offline SQL capture rejected
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.274s
+
+FAILED (errors=1)
+EXIT_CODE=1

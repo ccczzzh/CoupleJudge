@@ -9,7 +9,7 @@ class CaptureTests(unittest.TestCase):
         self.target=Target("S","1","a"*64,"b"*64,"v","c"*64,"1:2",
                            "12345678-1234-1234-1234-123456789abc","m","i","d"*64,"hm","hi")
         self.command=phase_command(self.target,"0009")
-        self.ipc=dict(kind="LOCAL_IPC_PROOF_ONLY",helper_pid=5,helper_start="99",helper_namespace="2:3",
+        self.ipc=dict(kind="LOCAL_IPC_PROOF_ONLY",helper_pid=5,helper_start=99,helper_namespace="2:3",
                       proof_sha256="e"*64,command_sha256=digest(canonical(self.command)))
         self.row=[42,self.target.server_uuid,"btwn_b4_synthetic","btwn_b4_test@localhost"]
         self.calls=[]

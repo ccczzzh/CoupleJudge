@@ -1,0 +1,15 @@
+test_phase_session_drift_no_restore_no_mutation_or_retry (test_integrated_fixture.IntegratedFixtureTests.test_phase_session_drift_no_restore_no_mutation_or_retry) ... ok
+test_source_drift_precedes_all_operations (test_integrated_fixture.IntegratedFixtureTests.test_source_drift_precedes_all_operations) ... ok
+test_staged_fixture_controller_helper_and_sessions (test_integrated_fixture.IntegratedFixtureTests.test_staged_fixture_controller_helper_and_sessions) ... ok
+test_driver_error_redacted (test_sql_session_capture.CaptureTests.test_driver_error_redacted) ... ok
+test_fixed_queries_and_same_session (test_sql_session_capture.CaptureTests.test_fixed_queries_and_same_session) ... ok
+test_reconnect_rejected (test_sql_session_capture.CaptureTests.test_reconnect_rejected) ... ok
+test_wrong_account_stops_and_cannot_retry (test_sql_session_capture.CaptureTests.test_wrong_account_stops_and_cannot_retry) ... ok
+test_wrong_command_precedes_all_queries (test_sql_session_capture.CaptureTests.test_wrong_command_precedes_all_queries) ... ok
+test_wrong_revision (test_sql_session_capture.CaptureTests.test_wrong_revision) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.295s
+
+OK
+EXIT_CODE=0
