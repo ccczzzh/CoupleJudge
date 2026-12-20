@@ -16,7 +16,8 @@ def observe_endpoint(pin, *, lstat, process_start):
             started = process_start(pin.pid)
             need(stat.S_ISDIR(directory.st_mode) and directory.st_uid == pin.uid
                  and directory.st_mode & 0o022 == 0, "untrusted Engine directory")
-            need(stat.S_ISSOCK(endpoint.st_mode) and endpoint.st_uid == pin.uid,
+            need(stat.S_ISSOCK(endpoint.st_mode) and endpoint.st_uid == pin.uid
+                 and endpoint.st_mode & 0o022 == 0,
                  "untrusted Engine endpoint")
             observed = Generation(pin.path, endpoint.st_dev, endpoint.st_ino,
                                   pin.pid, started, endpoint.st_uid)
