@@ -36,6 +36,8 @@
 |---|---|
 | [G01 / B54 Go-NoGo Matrix](BTWN_G01_B54_Go_NoGo_Matrix_20261121.md) | 指定 G01/B54 范围的发布门禁矩阵 |
 | [Latest Daily Handover](.) | 最新日终交接目录；选择日期最新且已提交的文件 |
+| [2026-12-20 EOD](BTWN_V1_0_Daily_Handover_2026-12-20_EOD.md) | PR145–153 离线整改、定向证据与未关闭门禁 |
+| [P0-26 十步离线记录](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md) | 九个候选、复用与未完成步骤的逐项交接 |
 | [2026-12-14 EOD](BTWN_V1_0_Daily_Handover_2026-12-14_EOD.md) | P0-26 / G02 latest stop, exact candidate, authorization HOLD correction, independent review and four closeout gates; no field or release authority |
 | [2026-12-09 EOD](BTWN_V1_0_Daily_Handover_2026-12-09_EOD.md) | F06 R1/R2 scoped evidence, R3 resume, existing V1.0 P0 roadmap and incomplete closeout; current state in main TODO |
 | [2026-12-05 EOD](BTWN_V1_0_Daily_Handover_2026-12-05_EOD.md) | R3.3 continuation with Dec 6 update; current status in main TODO; closeout incomplete |
@@ -82,7 +84,7 @@
 
 ---
 
-**Last updated:** 2026-12-14 (Europe/London)
+**Last updated:** 2026-12-20 (Europe/London)
 
 
 ## 项目开发历史档案

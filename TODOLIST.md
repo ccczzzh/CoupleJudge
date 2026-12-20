@@ -1,5 +1,18 @@
 # 之间 · BTWN / CoupleJudge — V1.0 P0 主开发 TODO 与发行路线
 
+> 2026-12-20 — [第三轮独立复审 HOLD](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7887877284) 后仅修正 #145/#153 两个入口前置校验：将 need 放入既有 try，实际精确 Transcript 类型才执行单向 close 并原样抛出；拒绝已推进游标、缺 Recipe、错误类型，确认合法对象失败后 pos/log 不新增、connect/exchange 拒绝；错误类型保留原 HOLD，不调用任意对象 close。#145 新 2/2、#153 新 3/3（Python 3.12.16，exit 0），精确命令及源码 SHA-256 保留。此前 8/8、3/3 等原始结果保留，不重跑或跨版本累计；#148 PASS_SCOPED 及其余六项 PASS_SCOPED_REUSE 按原范围复用，待新固定身份增量复审。Main 不变、全部 Draft；CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。预测 64–109 / 70–121 h，实际 UNKNOWN，预算 TBD，不机械扣减。 [入口定向负测](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_FIX_RESULTS.txt) · [集成入口负测](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_INTEGRATION_RESULTS.txt) · [当日交接](docs/BTWN_V1_0_Daily_Handover_2026-12-20_EOD.md)。
+
+> 2026-12-20 — PR145–153 第二轮复审 HOLD 后限定整改：#145 `bd77bead87069b7dc92e609beafeb8ef13278caa` 的 Transcript 权威游标与终态改为受保护私有状态、只读属性和单向 close；拒绝普通赋值/删除、回退、跳步、重开及失败重试。绑定、Peer、Generation、操作失配关闭。最终 8/8 定向方法（6 新负测、2 受影响旧方法），#153 仅适配 close 调用且原集成 3/3 定向复测，均 exit 0（Python 3.12.16）。中间 8/8 与 3/3 另存，不跨版本累计。#148 仅补 CJ-LL-119–121 Section 2 索引，原 4/4 不重跑。#146/147/149/150/151/152 核心源码、测试及结果按原限定证据复用，待新身份复审。历史 COMMAND_NOT_VERIFIED / NOT_VERIFIED 保留。此次为开发证据，不是独立 PASS 或 CI PASS；Main 不变、全部 Draft、运行/发行安全门禁不变。预测 64–109 / 70–121 h，实际 UNKNOWN、预算 TBD。 [定向负测](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_FIX_RESULTS.txt) · [集成结果](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_INTEGRATION_RESULTS.txt) · [当日交接](docs/BTWN_V1_0_Daily_Handover_2026-12-20_EOD.md)。
+
+> 2026-12-20：依据第二轮独立 HOLD，仅整改 PR #145–#153 的 Transcript 逐操作绑定与既有证据缺口；[当日交接](docs/BTWN_V1_0_Daily_Handover_2026-12-20_EOD.md)。草稿待独立复审；无运行、合并或发行授权。
+
+
+## 2026-12-20 — PR145–153 scoped remediation handoff
+- Recipe definition frozen, binding state separated and one-shot; next operation checks binding. Socket mode rejects group/other write before factory. SQL helper_start is a positive integer, corrected in PR152 and reused in PR153. No staging implementation change.
+- Original PR148 4/4 and PR153 initial 2 PASS + 1 ERROR and corrected 3/3 + 6/6 remain separate. Original pre-fix HOLD retained. Remote registration before original PR153 correction NOT_VERIFIED. New affected checks: recipe 8/8, socket 1/1, SQL and integrated 9/9. Local import error retained and resolved by restoring pinned dependency. See [raw evidence](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/SQL_INTEGRATION_FIX_RESULTS.txt) and [Lessons](docs/LESSONS_LEARNED.md).
+- Drafts remain unmerged pending independent scoped review of new identities. No Actions, live Grant, Secret, Docker, MySQL, migration or restore. RUNTIME_AUTHORIZATION=HOLD, P0-26=OPEN, R2E=HOLD/NOT_ACCEPTED, FIFO=NOT_RELEASED, G02=BLOCKED, P0-28=OPEN, G04/G05=OPEN, V1=NO-GO. Forecast 64–109 / 70–121 h unchanged, actual UNKNOWN.
+
+
 > **本清单仅记录 P0：** 当前必须完成的开发任务、必要验收、阻塞、证据及下一步。P0 不等于已完成；以实际代码及精确证据为准。历史阶段编号及已发生的失败、修复和交接证据保持原样，不构成新增任务或授权。
 
 > **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。

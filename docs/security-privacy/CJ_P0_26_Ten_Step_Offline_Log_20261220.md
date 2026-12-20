@@ -1,0 +1,24 @@
+# P0-26/G02：十步离线开发与待审记录
+
+日期：2026-12-20 UTC。基线是未合并草稿 [PR #145](https://github.com/ccczzzh/CoupleJudge/pull/145) 的固定 HEAD `b05363f43c93c668c62b16bf33709c963e319c44`。本批每个有实际改动的步骤只开一个堆叠 Draft PR；无改动的阻塞步骤记录于下，不开空 PR。每个 PR 的 “Files changed” 只比较它与前一支。#145 是前置，不视为已审/已合并；不得自动合并本批。
+
+| 步骤 | 本批结果 | 测试与真实阻塞 |
+|---|---|---|
+| 01 Engine 身份 | [#146](https://github.com/ccczzzh/CoupleJudge/pull/146)：复用 PR139/144，连接前后核对私有目录、socket、PID/start 与 peer | 4/4；只注入假连接，可信真实 Daemon 身份与同一存续实例未验收 |
+| 02 独占与 TOCTOU | [#147](https://github.com/ccczzzh/CoupleJudge/pull/147)：复用 PR144/R2E/B4，精确所有权回执核对、单实例不重入、不重试 | 4/4；无跨进程、跨运行或 Engine 原子独占保证。不能消除真实检查/写入间的竞争 |
+| 03 动态分配与 Mutation Recipe | **复用，未新增 PR。** PR139 已有符号槽位解析，#145 已将合成操作序列、来源及 generation 绑定到既有合成 Grant/Lease | 动态 ID 需要可信同代资源创建/采集与真实独占证明；#145 仍是草稿，不能将预先已知的 fixture ID 当作实际动态分配。待真实安全边界具备再接线，不再加一套模拟 |
+| 04 Source Staging | [#148](https://github.com/ccczzzh/CoupleJudge/pull/148)：源读一次、限制大小、双 pin 核对并传递不可变字节 | 4/4；真实源文件采集、打包到 Helper 或卷未连。测试前首次 shell 参数过长，没有测试启动；随后拆批准备 |
+| 05 Volume 数据来源/隔离 | [#149](https://github.com/ccczzzh/CoupleJudge/pull/149)：复用 PR144/B4，验证假卷创建回执、源内容摘要、S/T 单独空卷、只读 Helper 挂载 | 4/4；所有卷保留，真实内容采集、独占和删除不授权 |
+| 06 凭据 | [#150](https://github.com/ccczzzh/CoupleJudge/pull/150)：按 B6.3 的进程内、无落日志原则，验证后一次性匿名 FD 传递与释放 | 4/4；无真实账号、秘密或进程身份认证；内存清零仅限该缓冲区，未证明数据库撤销 |
+| 07 Helper 隔离 | [#151](https://github.com/ccczzzh/CoupleJudge/pull/151)：复用 PR141–143 /proc starttime，校验独立 UID/GID、权限上界和不同 namespace | 5/5；真实自进程仅只读，异 UID/隔离均是合成证据。尚未建立生产启动器、稳定生命周期和 OS 隔离 |
+| 08 SQL Session | [#152](https://github.com/ccczzzh/CoupleJudge/pull/152)：复用 PR143 固定 SQL 与 Helper 绑定；对精确 revision 读取前后检查同一 Session | 6/6 假驱动；首次集成发现 starttime 类型与真实本地 IPC 不一致，步骤 10 最小修正并重测。真实数据库/可信连接、首次空库与表不存在的判定未接入 |
+| 09 CLI / Exec / migration | **复用，未新增 PR。** 既有 phase_command、Helper proof、固定参数与退出码终止已覆盖离线逻辑；不另写假执行器 | 真实同代 Exec、Helper 身份与 SQL/revision 证据、独立恢复、受控执行授权未具备；实际 Alembic 入口仍无条件 HOLD |
+| 10 离线集成 | 本 PR：在现有离线 Controller/Helper 入口串接已验证源字节与阶段 SQL 回执。保留现有本地 IPC、顺序和清理逻辑 | 首轮正例 1 ERROR、其余 2 pass；据开发记录，先在本地登记后修正 Helper starttime 类型（远端先后顺序 NOT_VERIFIED）；最终新集成 3/3 加受影响 SQL 方法 6/6 通过；不与历史相加。1/2/5/6/7 是单独候选，不宣称已在同一生产调用中接全 |
+
+## Owner 审核顺序
+
+先看 PR #145，再按实际 PR 依赖链逐项核对独立审查与保护门禁。先解决反例或需要更正之处，不以草稿造出 CI 通过。审第 08 步时一并查看最后 PR 的最小类型修复。完整真实运行候选不成立前，继续保持 `RUNTIME_AUTHORIZATION=HOLD`、`P0-26=OPEN`、`R2E=HOLD/NOT_ACCEPTED`、`FIFO=NOT_RELEASED`、`G02=BLOCKED`、`P0-28=OPEN`、`G04/G05=OPEN`、`V1=NO-GO`。
+
+未手动触发 Actions，未写 main，未签发 Grant、创建 Secret、操作 Docker/MySQL 或执行 Alembic/Exec、迁移或恢复。原清单工时相加 **19–33 小时**，是任务初估，不是本批实际耗时，也不能作为 V1 剩余工时扣减。按 [项目估算入口](/RELEASE_EFFORT_ESTIMATE.md) 单独持续管理。
+
+本轮整改、历史命令能否核实及后续恢复点见[当天交接](../BTWN_V1_0_Daily_Handover_2026-12-20_EOD.md)。运行及发行门禁不变。
