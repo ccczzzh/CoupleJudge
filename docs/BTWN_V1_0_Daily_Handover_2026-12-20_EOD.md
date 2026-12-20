@@ -1,5 +1,13 @@
 # BTWN / CoupleJudge — Daily Handover 2026-12-20 EOD
 
+## STEP-02 私有 API 端点边界（草稿）
+
+2026-12-20 — Owner 确认 Hosted Linux 优先路径；在未审/未合并 PR165 固定 HEAD `3dc11882fc617902305970069764bd68f1eacc5e` 上追加 STEP-02 私有 API 端点边界非激活候选：复用 consume_verified 已消费记录、pidfd 和原 Hosted Engine 启动路径；仅在已独立建立的私有 mount namespace 内由单一可信 root supervisor 创建新 run 专用 tmpfs，核验传播、mount 标识、root 0700、外层 namespace 空目录及授权期限；不连接 Engine。10/10 定向 mock 测试，未实际 mount。STEP-01/02 分别 PARTIAL_BLOCKED / PARTIAL_BLOCKED，独占 API 写入和 TOCTOU 尚未运行验收。
+
+边界为专用 Hosted VM 的可信 root/host/kernel 与受审单一 supervisor，不防恶意 root；root 目录及 mount 隔离本身不能证明无其他特权 API 写入方，也不将私有路径等同于 Engine 端事务原子性。后续必须：在已审特定 runner 用外层可信父进程建立私有 mount namespace、既有授权从外层可验证消费、真实启动器只绑定该端点、目标 socket 0600、同连接 guard 与固定 Controller/Helper 请求序列接线；验证外部/非授权主体不可连接、default/备用 listener 无、未知状态停止。未实现自动清理，未知 mount/daemon 结果保持并等待获准处置；正式运行前明确外层 runner 清理及超时。
+
+CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；P0-29=OPEN；V1=NO-GO。 工时见[估算](../RELEASE_EFFORT_ESTIMATE.md)。
+
 ## STEP-01/02 优先开发交接（草稿）
 
 2026-12-20 — Owner 优先授权 STEP-01/02：基于 Main `04a10ddc217e5600042ff1128c6bb7d374c0ba8f`，本次 STEP-01 仅增加可信启动方已连接 Unix socket 的非激活实际对象交接候选（原 child、连接前取得的 Generation、root 私有端点、fd inode、SO_PEERCRED、pidfd 存续、deadline、退出关闭）。9/9 定向模拟方法通过，未调用真实 Engine；不改原 activation HOLD。STEP-01 PARTIAL_BLOCKED，STEP-02 BLOCKED；未证明独占写入/跨进程 TOCTOU，未接 Controller 或改变运行基线。候选待独立审核、Owner 另批合并。
