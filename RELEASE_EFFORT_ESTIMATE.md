@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN V1.0 — 剩余开发工时估算
 
+> 2026-12-20 — Controller/Helper 只读交接候选12/12定向通过，不代表真实资源分配、写入、SQL 或运行验收；64–109 /70–121 h、实际 UNKNOWN、预算 TBD。
+
 > 2026-12-20 — STEP-02 客户端发送边界候选24项定向最终通过（保留首轮 fixture FAIL 及单项复测）；不代表实际写入及 TOCTOU 运行验收。64–109 / 70–121 h、实际 UNKNOWN、预算 TBD。
 
 > 2026-12-20 — STEP-02 单 Controller guard 17/17 离线定向通过，不是实际独占写入或 TOCTOU 验收；64–109 / 70–121 h，实际 UNKNOWN、预算 TBD。

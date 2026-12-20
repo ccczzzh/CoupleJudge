@@ -90,5 +90,61 @@ def _simulate(*, grant_bytes, env, pins, api, review_pr, generation, allocator, 
             transport.closed = True
         raise
 
+
+def _collect_hosted_controller(*, generation, child, lease, pins, slots, allocation, writer):
+    """Review-only handoff inside an already verified hosted launch scope.
+
+    Reuse the existing controller PLAN and Helper collector. No receipt creation,
+    allocation witness minting, synthetic phase, SQL/Exec, or resource mutation.
+    The future real allocator must separately authenticate the IDs/witnesses;
+    successful read-only inspection does not prove that provenance.
+    """
+    from authorization import PINS
+    from hosted_engine_scope import _HostedWriter, _hosted_observations
+    from trusted_helper import AllocationReceipts
+
+    need(type(writer) is _HostedWriter, "trusted launch writer required")
+    transport = None
+    try:
+        need(type(pins) is dict and set(pins) in (PINS, PINS | {"mutation_recipe_sha256"})
+             and digest(canonical(pins)) == lease["pins_hash"]
+             and pins["workflow_sha"] == lease["workflow_sha"]
+             and pins["execution_sha"] == lease["execution_sha"]
+             and pins["stage"] == lease["stage"]
+             and pins["plan_sha256"] == lease["plan_sha256"] == plan_hash(PLAN)
+             and pins.get("mutation_recipe_sha256") == lease.get("mutation_recipe_sha256"),
+             "controller grant scope or plan drift")
+        sealed_pins = canonical(pins)
+        sealed_lease = canonical(lease)
+        need(type(allocation) is AllocationReceipts and not allocation._closed
+             and allocation._transport is None and allocation._pair is None and allocation._stage == 0
+             and allocation.generation == generation and allocation.run_id == lease["run_id"]
+             and allocation._pins_hash == lease["pins_hash"]
+             and tuple(allocation._ids) == SLOTS, "collector allocation scope")
+        need(type(slots) is IdentitySlots and slots.generation == generation
+             and slots.run_id == lease["run_id"] and slots.plan_sha256 == lease["plan_sha256"]
+             and all(slots.resolve(op).path == f"/containers/{allocation._ids[op.name]}/json"
+                     for op in PLAN), "collector slot ownership binding unavailable")
+
+        writer()
+        transport = _hosted_observations(generation, child, lease, PLAN, slots, writer)
+        rows = allocation.collect(transport)
+        allocation._bound(transport)
+        writer()
+        need(canonical(pins) == sealed_pins and canonical(lease) == sealed_lease
+             and canonical(rows) == allocation._rows, "controller evidence drift")
+        # Intentionally close before returning: no phase proof, fixture projection,
+        # LocalPhase, synthetic receipt or second controller can use this handoff.
+        transport.closed = True
+        return {"kind":"HOSTED_READ_ONLY_INSPECT_ONLY",
+                "run_id":lease["run_id"], "observation_sha256":digest(canonical(rows)),
+                "allocation_provenance":"NOT_ESTABLISHED",
+                "phase":"NOT_EXECUTED", "runtime_authorization":"HOLD"}
+    except BaseException:
+        if transport is not None:
+            transport.closed = True
+        writer.retire()
+        raise
+
 def activate_live(*args, **kwargs):
     raise Hold("OFFLINE ONLY: no trusted live collector, process channel, CLI or runtime authorization")

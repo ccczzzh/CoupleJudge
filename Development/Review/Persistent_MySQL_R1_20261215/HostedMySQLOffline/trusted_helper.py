@@ -298,6 +298,10 @@ class LocalPhase:
     def run(self, *, transport, allocation, pair, fence, proof, key, target, lease, source_sha,
             backend_sha256, phase, now, receipt_factory):
         try:
+            # LocalPhase is deliberately fixture-only. A contextual hosted
+            # transport must never turn synthetic SQL/Exec receipts into phase evidence.
+            need(type(transport) is BoundTransport and callable(transport.connector)
+                 and transport._connection_scope is None, "fixture-only phase transport required")
             need(type(allocation) is AllocationReceipts,"collector required")
             def check():
                 allocation.check_phase(transport,pair,fence,target,lease,proof,key,source_sha,backend_sha256,phase,now())

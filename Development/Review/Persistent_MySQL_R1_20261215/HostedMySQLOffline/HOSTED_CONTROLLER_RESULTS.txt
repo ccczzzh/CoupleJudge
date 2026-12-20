@@ -1,0 +1,29 @@
+P0-26 STEP-01/02 — controller/helper read-only handoff (offline fixture only)
+Python 3.12.16
+/workspace/scratch/1da458ffe973/p026-step07-controller
+BASE=1bd20794f6f46ae6390586f8eb1487053f7441bc
+COMMAND=python3 -B -m unittest -v test_hosted_controller test_controller_helper.ControllerHelperTests.test_full_offline_sequence_and_terminal_success test_controller_helper.ControllerHelperTests.test_nonzero_exit_stops_restore_and_retry test_offline.TransportTests.test_nonzero_exec_exit_retains_evidence_and_blocks_next_operation test_offline.TransportTests.test_exec_exit_zero_and_invalid_status_offline_only
+4799e63ccb624c0a5ce2b7327e621bfcbafc64e0bbffbfa0dfa20eb851362607  controller_helper.py
+1ce07d2a13c5342e8b52238714560602b0f539f76a1683f11a23d8816ec8a190  trusted_helper.py
+1b7dba04440b86513b5815520405ad8c76d7794004788f2707ce11395ce6f4a6  transport.py
+e5f651103ff2b3fa8b91e9455cc1b1a3c085a60eead40a4aeeaa604faf193aea  test_hosted_controller.py
+5973e54b67c292f235328a22fdd84a0b32583401ca5ee5cb72941eca0ba2022b  test_controller_helper.py
+49d135715d53a01453649b656ea7e6ae1682c53186b5bf7354bd0552a09de262  test_offline.py
+test_contextual_exec_classification_rejected (test_hosted_controller.HostedClassificationTests.test_contextual_exec_classification_rejected) ... ok
+test_contextual_phase_rejected_before_ipc_or_receipt (test_hosted_controller.HostedClassificationTests.test_contextual_phase_rejected_before_ipc_or_receipt) ... ok
+test_changed_pins_reject_before_any_connection (test_hosted_controller.HostedControllerTests.test_changed_pins_reject_before_any_connection) ... ok
+test_fixed_controller_to_existing_helper_collector (test_hosted_controller.HostedControllerTests.test_fixed_controller_to_existing_helper_collector) ... ok
+test_missing_or_mismatched_slot_reject_before_any_connection (test_hosted_controller.HostedControllerTests.test_missing_or_mismatched_slot_reject_before_any_connection) ... ok
+test_workflow_binding_mismatch_reject_before_any_connection (test_hosted_controller.HostedControllerTests.test_workflow_binding_mismatch_reject_before_any_connection) ... ok
+test_wrong_allocator_pins_reject_before_any_connection (test_hosted_controller.HostedControllerTests.test_wrong_allocator_pins_reject_before_any_connection) ... ok
+test_wrong_inspected_resource_stops_and_no_phase (test_hosted_controller.HostedControllerTests.test_wrong_inspected_resource_stops_and_no_phase) ... ok
+test_full_offline_sequence_and_terminal_success (test_controller_helper.ControllerHelperTests.test_full_offline_sequence_and_terminal_success) ... ok
+test_nonzero_exit_stops_restore_and_retry (test_controller_helper.ControllerHelperTests.test_nonzero_exit_stops_restore_and_retry) ... ok
+test_nonzero_exec_exit_retains_evidence_and_blocks_next_operation (test_offline.TransportTests.test_nonzero_exec_exit_retains_evidence_and_blocks_next_operation) ... ok
+test_exec_exit_zero_and_invalid_status_offline_only (test_offline.TransportTests.test_exec_exit_zero_and_invalid_status_offline_only) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.321s
+
+OK
+EXIT_CODE=0
