@@ -1,5 +1,11 @@
 # BTWN / CoupleJudge — Daily Handover 2026-12-20 EOD
 
+## 同连接只读传输接线（草稿）
+
+2026-12-20 — 在 #166 固定 HEAD `a3569209c51404d53592c33505674fe779ba0343` 上完成 STEP-01/02 同连接只读传输接线候选：复用 BoundTransport 原固定 GET allowlist 与 IdentitySlots、PR165 launch child/pidfd peer guard、PR166 私有端点 scope，真实 socket 工厂接线源仅非激活。响应须通过同一连接 scope 退出/关闭和期限检查后才可推进游标；最终校验失败或响应不完整 terminal UNKNOWN_NO_RETRY，不返回结果/不重试。14/14（8项新测试、6项实际受影响的既有 Transport 定向回归）通过，未重复未受影响测试。STEP-01/02 PARTIAL_BLOCKED；真实启动入口、专用 VM 可信域与独占写入实证、实际分配/Helper/SQL/CLI/Exec 未闭合。
+
+CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；P0-29=OPEN；V1=NO-GO。 工时见[估算](../RELEASE_EFFORT_ESTIMATE.md)。
+
 ## STEP-02 私有 API 端点边界（草稿）
 
 2026-12-20 — Owner 确认 Hosted Linux 优先路径；在未审/未合并 PR165 固定 HEAD `3dc11882fc617902305970069764bd68f1eacc5e` 上追加 STEP-02 私有 API 端点边界非激活候选：复用 consume_verified 已消费记录、pidfd 和原 Hosted Engine 启动路径；仅在已独立建立的私有 mount namespace 内由单一可信 root supervisor 创建新 run 专用 tmpfs，核验传播、mount 标识、root 0700、外层 namespace 空目录及授权期限；不连接 Engine。10/10 定向 mock 测试，未实际 mount。STEP-01/02 分别 PARTIAL_BLOCKED / PARTIAL_BLOCKED，独占 API 写入和 TOCTOU 尚未运行验收。

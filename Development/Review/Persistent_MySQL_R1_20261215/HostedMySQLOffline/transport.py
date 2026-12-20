@@ -5,6 +5,7 @@ as a reviewable algorithm, but public live activation remains unconditionally HO
 All request targets are fixed by a sealed operation plan, not arbitrary commands.
 """
 from __future__ import annotations
+from contextlib import closing
 from dataclasses import dataclass, replace
 import hashlib
 import json
@@ -219,7 +220,7 @@ class BoundTransport:
     """Only an exact, ordered operation plan may send. A failure permanently closes it.
     Tests supply fake connector and lease. No production wiring or generic public request API.
     """
-    def __init__(self,generation,operations,lease,connector,clock,slots=None):
+    def __init__(self,generation,operations,lease,connector,clock,slots=None,*,connection_scope=None):
         operations=tuple(operations)
         need(_generation_shape(generation) and bool(operations)
              and all(_permitted_template(o) for o in operations),"invalid observation plan")
@@ -232,12 +233,14 @@ class BoundTransport:
         need(slots is None or (type(slots) is IdentitySlots and slots.generation==generation
              and slots.run_id==rid and slots.plan_sha256==digest),"slot generation/run/plan mismatch")
         self.slots=slots or IdentitySlots(generation,rid,digest)
+        need((callable(connector) and connection_scope is None)
+             or (connector is None and callable(connection_scope)),"exactly one connector route")
         self.g,self.ops,self.lease,self.connector,self.clock=generation,tuple(operations),dict(lease),connector,clock
+        self._connection_scope=connection_scope
         self.pos=0;self.closed=False;self.outcome="NOT_SENT"
         self.exec_evidence=None
     def step(self,name):
         need(not self.closed,"transport closed; no retry")
-        con=None
         self.outcome="NOT_SENT"
         try:
             need(self.pos<len(self.ops) and self.ops[self.pos].name==name,"operation order")
@@ -246,22 +249,27 @@ class BoundTransport:
                  and plan_hash(self.ops)==self.lease["plan_sha256"],"slot or plan drift")
             op=self.slots.resolve(self.ops[self.pos]);need(_permitted(op),"resolved operation disallowed");deadline=self.lease["deadline"]
             need(self.clock()<deadline,"lease expired")
-            con=self.connector(self.g,deadline)
-            remaining=deadline-self.clock();need(remaining>0,"lease expired")
-            con.settimeout(remaining)
-            wire=(f"{op.method} {API}{op.path} HTTP/1.1\r\nHost: local\r\nConnection: close\r\n"
-                  f"Content-Type: application/json\r\nContent-Length: {len(op.body)}\r\n\r\n").encode("ascii")+op.body
-            self.outcome="UNKNOWN_NO_RETRY"
-            con.sendall(wire)
-            result=Reader(con,deadline,self.clock).response(op)
-            need(self.clock()<deadline,"response after expiry")
+            context=(closing(self.connector(self.g,deadline)) if self._connection_scope is None
+                     else self._connection_scope(self.g,deadline))
+            completed=False
+            with context as con:
+                remaining=deadline-self.clock();need(remaining>0,"lease expired")
+                con.settimeout(remaining)
+                wire=(f"{op.method} {API}{op.path} HTTP/1.1\r\nHost: local\r\nConnection: close\r\n"
+                      f"Content-Type: application/json\r\nContent-Length: {len(op.body)}\r\n\r\n").encode("ascii")+op.body
+                self.outcome="UNKNOWN_NO_RETRY"
+                con.sendall(wire)
+                result=Reader(con,deadline,self.clock).response(op)
+                need(self.clock()<deadline,"response after expiry")
+                completed=True
+            # Exit/close can reject identity or isolation drift. Never advance
+            # or return response before the final scope check has succeeded.
+            need(completed and self.clock()<deadline,"connection scope incomplete or expired")
             self.pos+=1;self.outcome="RESPONSE_RECEIVED_UNVERIFIED"
             return result
         except BaseException:
             self.closed=True
             raise
-        finally:
-            if con is not None:con.close()
     def _finish_exec(self,exec_id,out,err,raw_inspect):
         """Offline classification only. Does not dispatch or enable Exec."""
         need(not self.closed,"transport closed; no retry")

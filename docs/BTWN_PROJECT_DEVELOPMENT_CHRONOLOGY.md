@@ -870,3 +870,9 @@ RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEA
 边界为专用 Hosted VM 的可信 root/host/kernel 与受审单一 supervisor，不防恶意 root；root 目录及 mount 隔离本身不能证明无其他特权 API 写入方，也不将私有路径等同于 Engine 端事务原子性。后续必须：在已审特定 runner 用外层可信父进程建立私有 mount namespace、既有授权从外层可验证消费、真实启动器只绑定该端点、目标 socket 0600、同连接 guard 与固定 Controller/Helper 请求序列接线；验证外部/非授权主体不可连接、default/备用 listener 无、未知状态停止。未实现自动清理，未知 mount/daemon 结果保持并等待获准处置；正式运行前明确外层 runner 清理及超时。
 
 CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；P0-29=OPEN；V1=NO-GO。
+
+## 2026-12-20 — 同连接只读传输接线候选
+
+2026-12-20 — 在 #166 固定 HEAD `a3569209c51404d53592c33505674fe779ba0343` 上完成 STEP-01/02 同连接只读传输接线候选：复用 BoundTransport 原固定 GET allowlist 与 IdentitySlots、PR165 launch child/pidfd peer guard、PR166 私有端点 scope，真实 socket 工厂接线源仅非激活。响应须通过同一连接 scope 退出/关闭和期限检查后才可推进游标；最终校验失败或响应不完整 terminal UNKNOWN_NO_RETRY，不返回结果/不重试。14/14（8项新测试、6项实际受影响的既有 Transport 定向回归）通过，未重复未受影响测试。STEP-01/02 PARTIAL_BLOCKED；真实启动入口、专用 VM 可信域与独占写入实证、实际分配/Helper/SQL/CLI/Exec 未闭合。
+
+CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；P0-29=OPEN；V1=NO-GO。
