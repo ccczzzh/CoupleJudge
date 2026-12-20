@@ -231,3 +231,11 @@
 - 已复用且不改 [WeChat 日志过滤测试](../../backend/tests/test_wechat_log_privacy.py)、[解绑审计模型](../../backend/app/models/couple_lifecycle_event.py)及其原范围。新增组件无日志 handler、存储、路由、I/O 或运行 wiring；生成的只为事件级 ID，不声称可跨请求关联。请核验固定枚举、失败文本、无额外字段、UTC 与输出原始记录，及无 App/Workflow/数据库接线。
 - 本候选没有发现项目实现或测试错误；Lessons Learned 与基线 Registry 不改。TODO、工时估算、Chronology 与本日 Handover 仅在同一草稿同步，索引未新增导航。当前预测 64–109 / 70–121 小时，实际 UNKNOWN，预算 TBD。待 Owner 安排独立复审，**不得自动合并**。
 - 作业限制：不发布、不合并、不操作 Docker、MySQL、SQL、CLI/Exec、迁移或恢复，不签发真实 Grant、不创建 Secret、不释放 FIFO、不启动 Actions。保持 `RUNTIME_AUTHORIZATION=HOLD`、`P0-26=OPEN`、`R2E=HOLD/NOT_ACCEPTED`、`FIFO=NOT_RELEASED`、`G02=BLOCKED`、`P0-28=OPEN`、`G04/G05=OPEN`、`V1=NO-GO`、`CI_PASS=NOT_ESTABLISHED`。
+
+## 2026-12-20 — PR #164 限定合并回读及连续开发停止点
+
+2026-12-20 — [PR #164](https://github.com/ccczzzh/CoupleJudge/pull/164) Owner 接受独立会话 PASS_SCOPED 并[限定批准](https://github.com/ccczzzh/CoupleJudge/pull/164#issuecomment-7889622293)，已按普通 Merge Commit 合并。固定 HEAD `304615f4171de337648cf71d4d71f6043644245b`，实际离线集成提交 `6431f89cefafaec8c0a876ece520349225813742`，Tree `21ea6f34c330191998767e6c4bf1e2661132b000`；父提交依次为 `1d83290ccb5e9e41d0ccb47330e4e7311b7f2cc3` 和固定 HEAD，8/8 Blob 匹配，候选与合并结果 Compare 0 文件，GitHub 签名验证 true，三类 Actions Runs=0。复用开发方离线 5/5 及独立审核，不重跑；仅 STEP-20 最小拒绝事件记录，STEP-20=PARTIAL、P0-29=OPEN，正式日志出口、读取权限、留存、备份保护仍未完成。CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。
+
+完整管理保护接口 403，复用同日 #154–163 记录的规则 #88110871 与当前公开保护摘要；Rulesets 空，现有三份 Workflow 均仅 workflow_dispatch，PR clean，经普通 Merge Commit。未修改设置。连续开发恢复核对：原台账 26 项中其余 25 项均无当前可实施的独立增量；不重复合成组件、不新开空 PR。优先恢复 STEP-01/02：先由 Owner 确认可可信启动且独占写入的实际 Engine 路径及受控验证授权（固定启动身份/Generation、同连接身份、独占写入与 TOCTOU 边界）；待证据成立才推进动态分配与真实 Helper/SQL/CLI/Exec。G03–G05 仍受既有前置门禁限制，STEP-21 日志出口/权限/留存/备份及 STEP-22–26 真实环境验收仍阻塞。未连接/操作真实 Engine、Docker、MySQL、SQL、CLI、Exec、迁移、备份或恢复，未签发 Grant、创建 Secret、释放 FIFO 或触发 Actions。
+
+历史台账 STEP-20 的 PENDING / NOT_MERGED 由本节覆盖，其余步骤状态及恢复条件不变。工时 64–109 / 70–121 h；实际 UNKNOWN，预算 TBD。无新增 P0、无新的运行 pin。

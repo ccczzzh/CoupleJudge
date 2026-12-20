@@ -1,5 +1,11 @@
 # BTWN / CoupleJudge — Daily Handover 2026-12-20 EOD
 
+## 当前停止点（PR #164 合并，覆盖下方历史草稿）
+
+2026-12-20 — [PR #164](https://github.com/ccczzzh/CoupleJudge/pull/164) Owner 接受独立会话 PASS_SCOPED 并[限定批准](https://github.com/ccczzzh/CoupleJudge/pull/164#issuecomment-7889622293)，已按普通 Merge Commit 合并。固定 HEAD `304615f4171de337648cf71d4d71f6043644245b`，实际离线集成提交 `6431f89cefafaec8c0a876ece520349225813742`，Tree `21ea6f34c330191998767e6c4bf1e2661132b000`；父提交依次为 `1d83290ccb5e9e41d0ccb47330e4e7311b7f2cc3` 和固定 HEAD，8/8 Blob 匹配，候选与合并结果 Compare 0 文件，GitHub 签名验证 true，三类 Actions Runs=0。复用开发方离线 5/5 及独立审核，不重跑；仅 STEP-20 最小拒绝事件记录，STEP-20=PARTIAL、P0-29=OPEN，正式日志出口、读取权限、留存、备份保护仍未完成。CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。
+
+连续开发恢复核对：原台账 26 项中其余 25 项均无当前可实施的独立增量；不重复合成组件、不新开空 PR。优先恢复 STEP-01/02：先由 Owner 确认可可信启动且独占写入的实际 Engine 路径及受控验证授权（固定启动身份/Generation、同连接身份、独占写入与 TOCTOU 边界）；待证据成立才推进动态分配与真实 Helper/SQL/CLI/Exec。G03–G05 仍受既有前置门禁限制，STEP-21 日志出口/权限/留存/备份及 STEP-22–26 真实环境验收仍阻塞。未连接/操作真实 Engine、Docker、MySQL、SQL、CLI、Exec、迁移、备份或恢复，未签发 Grant、创建 Secret、释放 FIFO 或触发 Actions。 工时见[唯一估算](../RELEASE_EFFORT_ESTIMATE.md)。
+
 ## 后续连续开发草稿交接（尚未合并）
 
 已按[统一执行台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)核对 26 个现有步骤；仅 P0-29 最小拒绝事件记录候选（5/5 定向证据）可独立交审。无生产接线；后续 G03–G05 不进入实施，P0-26 的真实可信端点和独占仍是恢复点。现行门禁不变，工时见[唯一估算](../RELEASE_EFFORT_ESTIMATE.md)。

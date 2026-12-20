@@ -6,10 +6,11 @@
 
 ## 1. 当前预测
 
-- 草稿核对 2026-12-20：P0-29 仅最小事件记录离线候选，无生产日志、恢复或现场验收，保留 64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD，不扣减。详见[执行台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md).
+- 历史草稿核对 2026-12-20：P0-29 仅最小事件记录离线候选，无生产日志、恢复或现场验收，保留 64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD，不扣减。详见[执行台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md).
 
 - 初始估算日期：2026-12-13（Europe/London）。
-- 最近核对：2026-12-20，[#154–163 固定候选已合并](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)，源码集成基线 `49eef7dc49040a1095f18e31081152d60b57b18f`；真实运行缺口未解除，无新增量化证据，原条件预测 64–109 / 70–121 h，实际 UNKNOWN、预算 TBD，不机械扣减。
+- 最近核对：2026-12-20，[PR #164](https://github.com/ccczzzh/CoupleJudge/pull/164) 已限定合并，离线集成提交 `6431f89cefafaec8c0a876ece520349225813742`；STEP-20 PARTIAL，P0-29 OPEN，未关闭任何真实运行或发行门禁；64–109 / 70–121 h 条件预测不变，实际 UNKNOWN、预算 TBD，不机械扣减。
+- 此前核对：2026-12-20，[#154–163 固定候选已合并](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)，源码集成基线 `49eef7dc49040a1095f18e31081152d60b57b18f`；真实运行缺口未解除，无新增量化证据，原条件预测 64–109 / 70–121 h，实际 UNKNOWN、预算 TBD，不机械扣减。
 - 此前核对：2026-12-20，[#145–153 第四轮 PASS_SCOPED](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7888097082) 后九项已按批准合并，实际源码基线 `fc885c6e8ebf002134ab0eabf092df9d49d8a8ba`；真实运行及发行门禁未解除，64–109 / 70–121 h 原条件预测不变，实际 UNKNOWN、预算 TBD，不机械扣减。
 - 此前核对：2026-12-20，第三轮 HOLD 后仅修正 #145/#153 入口失败关闭，[2/2](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_FIX_RESULTS.txt) 与 [3/3](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_INTEGRATION_RESULTS.txt) 新负例，待限定复审；真实运行缺口未闭合，原条件预测和预算不变。
 - 此前核对：2026-12-20，#145 Transcript 私有游标/不可逆终态修正 [8/8](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_FIX_RESULTS.txt)，#153 受影响集成 [3/3](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_INTEGRATION_RESULTS.txt)，#148 索引同步；待统一限定复审；真实运行缺口仍在，原预测及预算不变。

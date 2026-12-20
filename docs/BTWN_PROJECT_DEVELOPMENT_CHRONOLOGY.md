@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN — 全项目开发历程与后续实施路线
 
+截至 2026-12-20，最新限定离线集成 [PR #164](https://github.com/ccczzzh/CoupleJudge/pull/164) 为 `6431f89cefafaec8c0a876ece520349225813742`；运行基线与门禁未提升。下方草稿与此前源码合并点为历史记录。
+
 2026-12-20 后续连续开发（草稿）：基于 `1d83290` 完成复用核对，仅 P0-29 事件字段离线候选有源码增量；其他仍受现行门禁约束。[统一执行台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
 
 截至 2026-12-20，固定源码合并基线 Main `49eef7dc49040a1095f18e31081152d60b57b18f`（后续同一授权文档同步不改变运行源码）。Owner 要求的历史导航，不是第二份 TODO，不新增 P0，不授予运行权限。当前状态以 [TODOLIST.md](../TODOLIST.md) 为准，工时以 [RELEASE_EFFORT_ESTIMATE.md](../RELEASE_EFFORT_ESTIMATE.md) 为准，错误和身份以 [LESSONS_LEARNED.md](LESSONS_LEARNED.md)、[BASELINE_REGISTRY.json](BASELINE_REGISTRY.json) 为准。执行前读取 [PROJECT_CONTROL_CENTER.md](../PROJECT_CONTROL_CENTER.md)、[AGENTS.md](../AGENTS.md)。原 2026-12-19 固定 Main `0446196ddc44b57003d0f0ec1e06bbabf1bad289` 的历史证据链接保留。
@@ -846,3 +848,9 @@ RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEA
 ## 2026-12-20 — #154–#163 限定离线集成
 
 2026-12-20 — Owner 接受 [#154–163 合并预检及独立审核登记](https://github.com/ccczzzh/CoupleJudge/pull/154#issuecomment-7888874921)，十个固定 HEAD 已按依赖顺序通过普通 PR Merge Commit 合并，实际源码集成基线 `49eef7dc49040a1095f18e31081152d60b57b18f`，Tree `ebfb6c73970d800ea5bd88b78e38b8d972cefa65`。10/10 父链与 Tree、29/29 项净差异 Blob 匹配；未发现新增 Actions Run。#154 旁支证据 `993d1ec0de5aa3b02bab7d88bbd6feab4dfb3219` 未纳入合并。复用 #154 证据限定复审及 #155–163 九项 PASS_SCOPED，未重复测试。仅离线范围，不构成真实运行或发行验收。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO；CI_PASS=NOT_ESTABLISHED。 [十步合并回读及实际父链](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。剩余 P0-26 依赖：可信实际 Daemon/Generation 与同连接身份、独占写入方/TOCTOU 原子边界、真实分配动态 ID 和一次性授权绑定、源与独立 Volume 出处、独立 Helper 及凭据生命周期、可信 SQL Session / CLI / Exec、真实迁移、独立恢复、H3/完整 G02 验收。下一步先确认可信独占 Engine 的最小可行路径及授权边界；未经另行授权不得连接、执行或部署，不再新增仅重复模拟的组件。
+
+## 2026-12-20 — PR #164 限定合并与恢复点
+
+2026-12-20 — [PR #164](https://github.com/ccczzzh/CoupleJudge/pull/164) Owner 接受独立会话 PASS_SCOPED 并[限定批准](https://github.com/ccczzzh/CoupleJudge/pull/164#issuecomment-7889622293)，已按普通 Merge Commit 合并。固定 HEAD `304615f4171de337648cf71d4d71f6043644245b`，实际离线集成提交 `6431f89cefafaec8c0a876ece520349225813742`，Tree `21ea6f34c330191998767e6c4bf1e2661132b000`；父提交依次为 `1d83290ccb5e9e41d0ccb47330e4e7311b7f2cc3` 和固定 HEAD，8/8 Blob 匹配，候选与合并结果 Compare 0 文件，GitHub 签名验证 true，三类 Actions Runs=0。复用开发方离线 5/5 及独立审核，不重跑；仅 STEP-20 最小拒绝事件记录，STEP-20=PARTIAL、P0-29=OPEN，正式日志出口、读取权限、留存、备份保护仍未完成。CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。
+
+连续开发恢复核对：原台账 26 项中其余 25 项均无当前可实施的独立增量；不重复合成组件、不新开空 PR。优先恢复 STEP-01/02：先由 Owner 确认可可信启动且独占写入的实际 Engine 路径及受控验证授权（固定启动身份/Generation、同连接身份、独占写入与 TOCTOU 边界）；待证据成立才推进动态分配与真实 Helper/SQL/CLI/Exec。G03–G05 仍受既有前置门禁限制，STEP-21 日志出口/权限/留存/备份及 STEP-22–26 真实环境验收仍阻塞。未连接/操作真实 Engine、Docker、MySQL、SQL、CLI、Exec、迁移、备份或恢复，未签发 Grant、创建 Secret、释放 FIFO 或触发 Actions。
