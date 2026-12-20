@@ -216,6 +216,13 @@ class Reader:
         body=self.exact(int(size));need(self.eof(),"extra response")
         return body
 
+def _observation_wire(op):
+    """One canonical encoding for both the observation and its send-boundary check."""
+    need(_permitted(op), "resolved operation disallowed")
+    return (f"{op.method} {API}{op.path} HTTP/1.1\r\nHost: local\r\nConnection: close\r\n"
+            f"Content-Type: application/json\r\nContent-Length: {len(op.body)}\r\n\r\n").encode("ascii")+op.body
+
+
 class BoundTransport:
     """Only an exact, ordered operation plan may send. A failure permanently closes it.
     Tests supply fake connector and lease. No production wiring or generic public request API.
@@ -255,8 +262,7 @@ class BoundTransport:
             with context as con:
                 remaining=deadline-self.clock();need(remaining>0,"lease expired")
                 con.settimeout(remaining)
-                wire=(f"{op.method} {API}{op.path} HTTP/1.1\r\nHost: local\r\nConnection: close\r\n"
-                      f"Content-Type: application/json\r\nContent-Length: {len(op.body)}\r\n\r\n").encode("ascii")+op.body
+                wire=_observation_wire(op)
                 self.outcome="UNKNOWN_NO_RETRY"
                 con.sendall(wire)
                 result=Reader(con,deadline,self.clock).response(op)

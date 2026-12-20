@@ -102,10 +102,10 @@ class HostedAdapterTests(unittest.TestCase):
         child = object()
 
         @contextmanager
-        def peer(pin, ch, deadline, scope_check):
+        def peer(pin, ch, deadline, scope_check, *, request_check):
             entered.append((pin, ch, deadline, scope_check))
             try:
-                yield s
+                yield scope._CheckedObservationPeer(s, scope_check, deadline, request_check)
             finally:
                 s.close()
 
@@ -162,9 +162,18 @@ class HostedAdapterTests(unittest.TestCase):
                 (scope,"observe_endpoint",mark("observe")), (scope,"open_peer",connect),
                 (scope,"_bind_launched_peer",bound), (scope.time,"monotonic",lambda:1)):
                 stack.enter_context(patch.object(obj,attr,val))
-            with scope._connect_hosted_peer(PIN,Child(),10,mark("scope-check")) as conn:
-                self.assertIs(conn,s)
+            wire = tr._observation_wire(GET)
+            def verify_wire(actual):
+                self.assertEqual(actual, wire)
+                order.append("request-check")
+            with scope._connect_hosted_peer(PIN,Child(),10,mark("scope-check"),
+                                            request_check=verify_wire) as conn:
+                self.assertIs(type(conn), scope._CheckedObservationPeer)
                 order.append("request-scope")
+                conn.sendall(wire)
+            self.assertEqual(s.sends, [wire])
         self.assertEqual(order,["pin-open","scope-check","pin-check","observe","connect","bound-open",
-            "scope-check","peer-check","pin-check","request-scope","scope-check","peer-check","pin-check","bound-close","pin-close"])
+            "scope-check","peer-check","pin-check","request-scope",
+            "scope-check","peer-check","pin-check","request-check",
+            "scope-check","peer-check","pin-check","bound-close","pin-close"])
         self.assertTrue(s.closed)
