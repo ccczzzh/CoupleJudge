@@ -40,3 +40,15 @@
 - **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 在另获授权的独立环境由可信启动方提供固定 socket/PID 启动身份，核对生命周期与绑定；不信任首次观察。
 - **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
 - **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
+
+### STEP-02 — Exclusive resource ownership
+
+- **P0_ID / STATUS:** P0-26/G02 / `BLOCKED`。
+- **PR / 固定候选:** 当前步骤草稿 PR 正文记录固定 Base、HEAD、Tree 和各 Blob；前置 [#154](https://github.com/ccczzzh/CoupleJudge/pull/154)。
+- **REUSED_ASSETS:** 复用 #147 `ownership_fence.OfflineOwnershipFence`、#144 `engine_lifecycle.Lifecycle` 与 B4/R2E 资源出处、租约及拒绝策略。
+- **ACTUAL_CHANGES:** 仅登记复用/阻塞；无源码或工作流改动。
+- **TEST_EVIDENCE:** 无新增执行；原有效离线范围复用，不重跑。
+- **BLOCKER / REMAINING_WORK:** 现有锁只约束本 Controller；操作前后比对不能提供跨进程 Engine 原子独占。
+- **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 先证明专用 Daemon/专用权限且没有其他写入方，或提供受审查的 Engine 端原子机制；另批后验证冲突、存续和未知结果。
+- **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
+- **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
