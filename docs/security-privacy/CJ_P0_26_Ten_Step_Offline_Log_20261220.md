@@ -112,3 +112,15 @@
 - **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 使用实际已审配置核对 argv/镜像/phase/Helper 与 Exec 前后回执，加固定校验后另行取得执行授权。
 - **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
 - **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
+
+### STEP-08 — Controller and Helper wiring
+
+- **P0_ID / STATUS:** P0-26/G02 / `NOT_EXECUTED_DEPENDENCY_BLOCKED`。
+- **PR / 固定候选:** 当前步骤草稿 PR 正文记录固定 Base、HEAD、Tree 和各 Blob；前置 [#160](https://github.com/ccczzzh/CoupleJudge/pull/160)。
+- **REUSED_ASSETS:** 复用 #142–153 的 `OfflineController`、`LocalHelperChannel`、`run_staged_fixture`，无重复 Controller/Helper。
+- **ACTUAL_CHANGES:** 仅登记复用/阻塞；无源码或工作流改动。
+- **TEST_EVIDENCE:** 无新增执行；原有效离线范围复用，不重跑。
+- **BLOCKER / REMAINING_WORK:** 真实上游身份、独占、分配、凭据及命令未闭合；不能以合成回执替代。
+- **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 只有受审查的 STEP-01–07 入口均符合预期后，接入既有 Controller；未受影响的 fixture 证据继续复用。
+- **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
+- **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
