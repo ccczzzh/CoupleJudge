@@ -808,3 +808,8 @@ Owner accepted stopping further Issuer revisions and bounded read-only necessity
 RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。条件工时 64–109 / 70–121 小时，实际 UNKNOWN，预算 TBD。不得以历史 PASS 机械扣减。每次实质交付先更新权威记录，再按 AGENTS.md §7 在同一授权收尾中强制同步本历史导航；同一交付可合并记录，档案自身更新及其审核、合并、回读不递归触发记录，不新增审批或测试流程。
 
 覆盖限制：37 份交接链接，9 份重点交接摘录，137 条 API 可见 PR，近期 TODO 历史摘录（未独立复算段落数量）。未逐一审核全部历史 PR 源码和测试日志，未重跑历史测试；早期细节继续通过原始交接追溯。未来路线不是运行授权。
+
+## 2026-12-20 — PR145–153 scoped remediation handoff
+- Recipe definition frozen, binding state separated and one-shot; next operation checks binding. Socket mode rejects group/other write before factory. SQL helper_start is a positive integer, corrected in PR152 and reused in PR153. No staging implementation change.
+- Original PR148 4/4 and PR153 initial 2 PASS + 1 ERROR and corrected 3/3 + 6/6 remain separate. Original pre-fix HOLD retained. Remote registration before original PR153 correction NOT_VERIFIED. New affected checks: recipe 8/8, socket 1/1, SQL and integrated 9/9. Local import error retained and resolved by restoring pinned dependency. See [raw evidence](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/SQL_INTEGRATION_FIX_RESULTS.txt) and [Lessons](docs/LESSONS_LEARNED.md).
+- Drafts remain unmerged pending independent scoped review of new identities. No Actions, live Grant, Secret, Docker, MySQL, migration or restore. RUNTIME_AUTHORIZATION=HOLD, P0-26=OPEN, R2E=HOLD/NOT_ACCEPTED, FIFO=NOT_RELEASED, G02=BLOCKED, P0-28=OPEN, G04/G05=OPEN, V1=NO-GO. Forecast 64–109 / 70–121 h unchanged, actual UNKNOWN.

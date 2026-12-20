@@ -1,5 +1,12 @@
 # 之间 · BTWN / CoupleJudge — V1.0 P0 主开发 TODO 与发行路线
 
+
+## 2026-12-20 — PR145–153 scoped remediation handoff
+- Recipe definition frozen, binding state separated and one-shot; next operation checks binding. Socket mode rejects group/other write before factory. SQL helper_start is a positive integer, corrected in PR152 and reused in PR153. No staging implementation change.
+- Original PR148 4/4 and PR153 initial 2 PASS + 1 ERROR and corrected 3/3 + 6/6 remain separate. Original pre-fix HOLD retained. Remote registration before original PR153 correction NOT_VERIFIED. New affected checks: recipe 8/8, socket 1/1, SQL and integrated 9/9. Local import error retained and resolved by restoring pinned dependency. See [raw evidence](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/SQL_INTEGRATION_FIX_RESULTS.txt) and [Lessons](docs/LESSONS_LEARNED.md).
+- Drafts remain unmerged pending independent scoped review of new identities. No Actions, live Grant, Secret, Docker, MySQL, migration or restore. RUNTIME_AUTHORIZATION=HOLD, P0-26=OPEN, R2E=HOLD/NOT_ACCEPTED, FIFO=NOT_RELEASED, G02=BLOCKED, P0-28=OPEN, G04/G05=OPEN, V1=NO-GO. Forecast 64–109 / 70–121 h unchanged, actual UNKNOWN.
+
+
 > **本清单仅记录 P0：** 当前必须完成的开发任务、必要验收、阻塞、证据及下一步。P0 不等于已完成；以实际代码及精确证据为准。历史阶段编号及已发生的失败、修复和交接证据保持原样，不构成新增任务或授权。
 
 > **剩余发行工时及变化记录：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。每次实质开发进展同步更新预测；本 TODO 仍是任务状态唯一事实来源。
