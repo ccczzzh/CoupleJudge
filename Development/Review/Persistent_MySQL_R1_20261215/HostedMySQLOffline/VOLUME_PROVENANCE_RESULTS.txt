@@ -1,0 +1,10 @@
+test_exact_fixture_and_deletion_hold (test_volume_provenance.VolumeProvenanceTests.test_exact_fixture_and_deletion_hold) ... ok
+test_mount_bleed (test_volume_provenance.VolumeProvenanceTests.test_mount_bleed) ... ok
+test_recreated_volume (test_volume_provenance.VolumeProvenanceTests.test_recreated_volume) ... ok
+test_wrong_volume_contents (test_volume_provenance.VolumeProvenanceTests.test_wrong_volume_contents) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+EXIT_CODE=0
