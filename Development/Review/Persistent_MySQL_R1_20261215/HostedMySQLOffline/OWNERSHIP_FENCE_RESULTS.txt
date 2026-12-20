@@ -1,0 +1,10 @@
+test_drift_before_action (test_ownership_fence.OwnershipFenceTests.test_drift_before_action) ... ok
+test_receipt_only_after_exact_recheck (test_ownership_fence.OwnershipFenceTests.test_receipt_only_after_exact_recheck) ... ok
+test_reentry_cannot_dispatch (test_ownership_fence.OwnershipFenceTests.test_reentry_cannot_dispatch) ... ok
+test_result_discarded_on_drift_and_never_retried (test_ownership_fence.OwnershipFenceTests.test_result_discarded_on_drift_and_never_retried) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+EXIT_CODE=0
