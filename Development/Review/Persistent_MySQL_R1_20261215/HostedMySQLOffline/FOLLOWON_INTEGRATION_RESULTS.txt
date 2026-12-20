@@ -1,0 +1,15 @@
+Pinned repository baseline: c12ef685c913947597abe2ae9f9b4e4c070275b6
+Python 3.12.16
+82f6b2ad5903848c8a27878a86c001486d7952370d43014d6c20461f31054373  test_followon_integration.py
+f7ef160174968fd5c2c735769ec66523be6f03110f68a9ca6e4cad864bbec4c9  source_input.py
+5de76c176921820903f013c27913a008989f165d07dd64f892150f72c818f6a4  sql_driver_fixture.py
+d35f3a61e5b19c0026fbc09fdd05d6b4e52d350941c191d3d369110163010169  integrated_fixture.py
+$ python3 -B -m unittest -v test_followon_integration
+test_bounded_file_and_cursor_compose_with_existing_controller (test_followon_integration.FollowOnCompositionTests.test_bounded_file_and_cursor_compose_with_existing_controller) ... ok
+test_wrong_cursor_identity_prevents_following_phases (test_followon_integration.FollowOnCompositionTests.test_wrong_cursor_identity_prevents_following_phases) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.593s
+
+OK
+Exit code: 0

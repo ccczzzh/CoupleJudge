@@ -1,5 +1,9 @@
 # BTWN / CoupleJudge — Daily Handover 2026-12-20 EOD
 
+## 本批后续离线候选（未并入 main 的新变化）
+
+[P0-26 后续十步](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-20后续十步非激活接线新批次) 已登记十步及其测试或停止依据；现有独立审核仍只适用于原合并版本。新草稿需统一限定复审；真实 Engine、独占、SQL、CLI、迁移和恢复没有获授权或验收。工时见 [估算](../RELEASE_EFFORT_ESTIMATE.md)。
+
 ## 当前停止点（覆盖下方历史交接）
 
 2026-12-20 — Owner 正式接受[第四轮独立复审 #7888097082](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7888097082) 的 PASS_SCOPED / FULL_PR_REVIEW_COVERAGE=COMPLETE / APPROVE_SCOPED；获批准的九个固定 HEAD 已按依赖顺序通过普通 PR Merge Commit 合并至 Main（#145–#153），实际源码合并基线 `fc885c6e8ebf002134ab0eabf092df9d49d8a8ba`，Tree `59b2fdaacadb3b1806c3f8f63c014ba0e567b4ec`。每个合并父链/Tree/签名回读匹配，58/58 项 PR 净差异 Blob 回读匹配；三类 Actions Runs 均 0，CI_PASS=NOT_ESTABLISHED。复用[原交付证据](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7887976646)，未重复测试。仅离线候选集成通过，真实 Engine/Daemon、独占、真实 SQL/CLI/Exec、迁移及独立恢复仍未验收；下一步仅现有 P0-26/G02 最小可信运行接线，需保持既有授权限制。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。工时 64–109 / 70–121 h，实际 UNKNOWN，预算 TBD，不机械扣减。

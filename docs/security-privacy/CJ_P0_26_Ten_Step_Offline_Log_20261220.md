@@ -136,3 +136,31 @@
 - **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 仅在 STEP-01/02 完成、Owner 按具体资源授权、身份及结果可确认时执行；未知结果保留资源并人工对账。
 - **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
 - **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
+
+### STEP-10 — Integrated offline acceptance handoff
+
+- **P0_ID / STATUS:** P0-26/G02 / `PARTIAL_BLOCKED`。
+- **PR / 固定候选:** 当前步骤草稿 PR 正文记录固定 Base、HEAD、Tree 和各 Blob；前置 [#162](https://github.com/ccczzzh/CoupleJudge/pull/162)。
+- **REUSED_ASSETS:** 复用 #153 现有 fixture、#7888097082 和本批前三个增量；保持历史结果与新命令分离。
+- **ACTUAL_CHANGES:** 复用原 Controller，新增针对 STEP-04/06 的合成集成测试与收口；不绕过 STEP-01/02 等依赖。
+- **TEST_EVIDENCE:** 2/2，exit 0。 [FOLLOWON_INTEGRATION_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/FOLLOWON_INTEGRATION_RESULTS.txt)
+- **BLOCKER / REMAINING_WORK:** 离线合成不证明真实 Engine 或账号注销验收；所有上述真实依赖保持原门禁。
+- **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 独立复审本批固定差异；Owner 单独批准后才能推进真实环境与验收。
+- **CONTINUATION_DECISION:** 提交统一限定独立审查；保持草稿和运行门禁。
+- **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
+
+
+## 本批统一独立审核委托
+
+请由未参与上述修改的会话，只读复核十个固定候选。先固定实际 Base、HEAD、Tree、父链及 PR 净差异，逐个回读 Blob；未变化的 #145–#153 范围复用。仅复核 STEP-01 生命周期采样与准备失败记录、STEP-04 有界单文件读取、STEP-06 固定只读查询和有界行解析、STEP-10 两项合成集成；检查各步骤真实尚未实施项和不降级门禁。不要重跑现有有效测试，不签发 Grant，不写设置、不操作 Docker/MySQL，不触发 Actions，不合并。给出逐 PR `PASS_SCOPED` 或 `HOLD`、范围、遗留门禁及建议。全部为开发方离线证据，不能授予真实运行或发行许可。
+
+- [STEP-01 / #154](https://github.com/ccczzzh/CoupleJudge/pull/154): Base `c12ef685c913947597abe2ae9f9b4e4c070275b6` / HEAD `3e1970b66b7ac52b82363505535ffb0262b373fd` / Tree `67b7ad3edbd4b11e04a981f1f0f252a11dd6f6a8`。
+- [STEP-02 / #155](https://github.com/ccczzzh/CoupleJudge/pull/155): Base `3e1970b66b7ac52b82363505535ffb0262b373fd` / HEAD `7c9866e6d151c1d2f99abbe8be4a489b2e3345e4` / Tree `c75f6c2cb54142b3d666e7dfe4beb2d9bef5c33e`。
+- [STEP-03 / #156](https://github.com/ccczzzh/CoupleJudge/pull/156): Base `7c9866e6d151c1d2f99abbe8be4a489b2e3345e4` / HEAD `1aef830da2a0e9b003ebcb2d327db80a4c4ac866` / Tree `b44985c5d18b1fe20d21c396ddd848c5b82c9539`。
+- [STEP-04 / #157](https://github.com/ccczzzh/CoupleJudge/pull/157): Base `1aef830da2a0e9b003ebcb2d327db80a4c4ac866` / HEAD `3ab6a16e015366c39057a9a3e5900b4baaacdc7c` / Tree `5cabeda76afa818e0c80e1fc960b6b9e3072f3bb`。
+- [STEP-05 / #158](https://github.com/ccczzzh/CoupleJudge/pull/158): Base `3ab6a16e015366c39057a9a3e5900b4baaacdc7c` / HEAD `598c14de8f4fa93a074d4ee5ad33774abb1fa3fd` / Tree `6da56a27d3a1e3e188790022891cc8a74ba8387f`。
+- [STEP-06 / #159](https://github.com/ccczzzh/CoupleJudge/pull/159): Base `598c14de8f4fa93a074d4ee5ad33774abb1fa3fd` / HEAD `244a8440cc8655971ff4952fe106f4b22e657261` / Tree `9543bdccdf08c747b92bbaa6061f5a37dff5ae6e`。
+- [STEP-07 / #160](https://github.com/ccczzzh/CoupleJudge/pull/160): Base `244a8440cc8655971ff4952fe106f4b22e657261` / HEAD `bc063c330b26e93e6d88ce12bf6cba3c4fadce30` / Tree `4837af05165a5380a78c2d1a8a37a1b37d5976f9`。
+- [STEP-08 / #161](https://github.com/ccczzzh/CoupleJudge/pull/161): Base `bc063c330b26e93e6d88ce12bf6cba3c4fadce30` / HEAD `17904beee7142e3b6822d0b288fce5b172d0efdb` / Tree `95bdd4aa84fbcbc573162a41e9b7e5284e99552a`。
+- [STEP-09 / #162](https://github.com/ccczzzh/CoupleJudge/pull/162): Base `17904beee7142e3b6822d0b288fce5b172d0efdb` / HEAD `c490cfa57a4bd25fb9d327f6ef47d0192ca7e3a5` / Tree `7de3ed960237d418e61f411ab9b510db4307eea6`。
+- STEP-10：见本草稿 PR 正文固定对象表。
