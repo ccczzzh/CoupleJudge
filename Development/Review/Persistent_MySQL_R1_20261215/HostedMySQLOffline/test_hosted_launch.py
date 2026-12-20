@@ -7,9 +7,10 @@ from unittest.mock import Mock, patch, mock_open
 
 import hosted_engine_scope as scope
 from authorization import Hold
-from test_scoped_observation import LEASE, PIN
+from test_scoped_observation import PIN
+from test_hosted_tool_lock import bound_fixture, LOCK, DIGEST
 
-DIGEST = "f" * 64
+LEASE, PINS = bound_fixture()
 FILE = SimpleNamespace(st_dev=11, st_ino=12, st_mode=stat.S_IFREG | 0o755,
                        st_uid=0, st_size=42, st_mtime_ns=31, st_ctime_ns=32)
 SIG = scope._file_signature(FILE)
@@ -62,7 +63,7 @@ class LaunchTests(unittest.TestCase):
             self.stack.enter_context(patch.object(obj, attr, value))
 
     def candidate(self, endpoint=PIN.path):
-        return scope._launch_hosted_child(LEASE, endpoint, self.guard, dockerd_sha256=DIGEST)
+        return scope._launch_hosted_child(LEASE, endpoint, self.guard, pins=PINS, dependency_lock=LOCK)
 
     def test_fixed_launch_and_pre_api_peer_handoff(self):
         with self.candidate() as (pin, child, check):
@@ -154,7 +155,7 @@ class BinaryCheckTests(unittest.TestCase):
              patch.object(scope.os, "fstat", return_value=FILE), \
              patch.object(scope.os, "lstat", return_value=new), \
              patch.object(scope.hashlib, "file_digest", return_value=Mock(hexdigest=lambda: DIGEST)):
-            with self.assertRaisesRegex(Hold, "dockerd drift"):
+            with self.assertRaisesRegex(Hold, "direct tool drift"):
                 scope._dockerd_identity(DIGEST)
 
 
@@ -164,15 +165,16 @@ class CompositionTests(unittest.TestCase):
         child, tx, guard, launch_guard, operations, slots = (object() for _ in range(6))
 
         @contextmanager
-        def private(lease):
+        def private(lease, *, pins, dependency_lock):
+            self.assertEqual((pins, dependency_lock), (PINS, LOCK))
             self.assertIs(lease, LEASE)
             order.append("scope-enter")
             yield PIN.path, guard
             order.append("scope-exit")
 
         @contextmanager
-        def launch(lease, endpoint, scope_check, *, dockerd_sha256):
-            self.assertEqual((lease, endpoint, scope_check, dockerd_sha256), (LEASE, PIN.path, guard, DIGEST))
+        def launch(lease, endpoint, scope_check, *, pins, dependency_lock):
+            self.assertEqual((lease, endpoint, scope_check, pins, dependency_lock), (LEASE, PIN.path, guard, PINS, LOCK))
             order.append("launch-enter")
             yield PIN, child, launch_guard
             order.append("launch-exit")
@@ -180,7 +182,7 @@ class CompositionTests(unittest.TestCase):
         with patch.object(scope, "_prepare_private_endpoint", private), \
              patch.object(scope, "_launch_hosted_child", launch), \
              patch.object(scope, "_hosted_observations", return_value=tx) as observe:
-            with scope._hosted_launch_observations(LEASE, operations, slots, dockerd_sha256=DIGEST) as actual:
+            with scope._hosted_launch_observations(LEASE, operations, slots, pins=PINS, dependency_lock=LOCK) as actual:
                 self.assertIs(actual, tx)
                 order.append("inside")
             observe.assert_called_once_with(PIN, child, LEASE, operations, slots, launch_guard)
@@ -190,7 +192,7 @@ class CompositionTests(unittest.TestCase):
         with patch.object(scope, "_prepare_private_endpoint", side_effect=Hold("scope")), \
              patch.object(scope, "_launch_hosted_child") as launch, \
              patch.object(scope, "_hosted_observations") as observe:
-            with self.assertRaises(Hold), scope._hosted_launch_observations(LEASE, [], None, dockerd_sha256=DIGEST):
+            with self.assertRaises(Hold), scope._hosted_launch_observations(LEASE, [], None, pins=PINS, dependency_lock=LOCK):
                 self.fail()
             launch.assert_not_called()
             observe.assert_not_called()

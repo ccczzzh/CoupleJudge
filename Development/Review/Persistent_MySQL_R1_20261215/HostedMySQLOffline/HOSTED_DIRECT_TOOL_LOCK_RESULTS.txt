@@ -1,0 +1,43 @@
+Python 3.12.16
+/workspace/scratch/1da458ffe973/p026-step10-tools
+BASE=081a112bd939cab967ac2661446d982e97ec9099
+41cfe9630ed5d4cc1a951cb325ab0362a297576f5263d39ce1248fc442879b4a  hosted_engine_scope.py
+391f500f2d62c43c6bcb0b306600763a34a752534300b2628d0f2afd95a51cab  test_hosted_tool_lock.py
+dc0320e5b12c1d5318b39e086f3ea5455ee6f07356e09e62eca5c69078dd8d4a  test_hosted_launch.py
+8bc3dbbf7cbe8563a343bf21ca989fea813e71ddefb140da3a35d09f3f013619  test_hosted_engine_scope.py
+COMMAND: python3 -B -m unittest -v test_hosted_tool_lock test_hosted_launch test_hosted_engine_scope.SetupChecks test_hosted_engine_scope.MountChecks.test_nonroot_stops_before_any_marker_or_mount test_hosted_engine_scope.MountChecks.test_lease_exact_consumed_stage_and_deadline
+test_bad_lock_before_privileged_scope_or_launch (test_hosted_tool_lock.ToolLockTests.test_bad_lock_before_privileged_scope_or_launch) ... ok
+test_exact_consumed_pin_binding (test_hosted_tool_lock.ToolLockTests.test_exact_consumed_pin_binding) ... ok
+test_malformed_even_if_hash_pinned (test_hosted_tool_lock.ToolLockTests.test_malformed_even_if_hash_pinned) ... ok
+test_optional_recipe_binding (test_hosted_tool_lock.ToolLockTests.test_optional_recipe_binding) ... ok
+test_receipt_workflow_execution_plan_and_recipe_drift_fail (test_hosted_tool_lock.ToolLockTests.test_receipt_workflow_execution_plan_and_recipe_drift_fail) ... ok
+test_substituted_lock_or_pins_fail (test_hosted_tool_lock.ToolLockTests.test_substituted_lock_or_pins_fail) ... ok
+test_unlisted_tool_rejected_before_open (test_hosted_tool_lock.ToolLockTests.test_unlisted_tool_rejected_before_open) ... ok
+test_digest_mismatch (test_hosted_launch.BinaryCheckTests.test_digest_mismatch) ... ok
+test_node_replacement_after_hash (test_hosted_launch.BinaryCheckTests.test_node_replacement_after_hash) ... ok
+test_launch_and_observation_share_private_scope (test_hosted_launch.CompositionTests.test_launch_and_observation_share_private_scope) ... ok
+test_scope_failure_never_starts_or_observes (test_hosted_launch.CompositionTests.test_scope_failure_never_starts_or_observes) ... ok
+test_duplicate_work_dir_stops_before_launch (test_hosted_launch.LaunchTests.test_duplicate_work_dir_stops_before_launch) ... ok
+test_executable_pin_drift_stops_before_launch (test_hosted_launch.LaunchTests.test_executable_pin_drift_stops_before_launch) ... ok
+test_existing_daemon_stops_before_allocation (test_hosted_launch.LaunchTests.test_existing_daemon_stops_before_allocation) ... ok
+test_failed_peer_is_terminal_single_attempt (test_hosted_launch.LaunchTests.test_failed_peer_is_terminal_single_attempt) ... ok
+test_fixed_launch_and_pre_api_peer_handoff (test_hosted_launch.LaunchTests.test_fixed_launch_and_pre_api_peer_handoff) ... ok
+test_namespace_drift_after_handoff_fails_closed (test_hosted_launch.LaunchTests.test_namespace_drift_after_handoff_fails_closed) ... ok
+test_process_executable_mismatch_stops_before_chmod_or_dial (test_hosted_launch.LaunchTests.test_process_executable_mismatch_stops_before_chmod_or_dial) ... ok
+test_socket_cookie_drift_stops_before_dial (test_hosted_launch.LaunchTests.test_socket_cookie_drift_stops_before_dial) ... ok
+test_wrong_endpoint_never_launches (test_hosted_launch.LaunchTests.test_wrong_endpoint_never_launches) ... ok
+test_marker_failure_rejected_before_mutation (test_hosted_engine_scope.SetupChecks.test_marker_failure_rejected_before_mutation) ... ok
+test_mount_failure_does_not_retry_or_cleanup (test_hosted_engine_scope.SetupChecks.test_mount_failure_does_not_retry_or_cleanup) ... ok
+test_mount_tool_drift_after_command_preserves_scope (test_hosted_engine_scope.SetupChecks.test_mount_tool_drift_after_command_preserves_scope) ... ok
+test_mount_tool_drift_before_command (test_hosted_engine_scope.SetupChecks.test_mount_tool_drift_before_command) ... ok
+test_one_fixed_mount_and_retired_scope (test_hosted_engine_scope.SetupChecks.test_one_fixed_mount_and_retired_scope) ... ok
+test_outside_entry_invalidates_scope (test_hosted_engine_scope.SetupChecks.test_outside_entry_invalidates_scope) ... ok
+test_same_namespace_rejected_before_mutation (test_hosted_engine_scope.SetupChecks.test_same_namespace_rejected_before_mutation) ... ok
+test_nonroot_stops_before_any_marker_or_mount (test_hosted_engine_scope.MountChecks.test_nonroot_stops_before_any_marker_or_mount) ... ok
+test_lease_exact_consumed_stage_and_deadline (test_hosted_engine_scope.MountChecks.test_lease_exact_consumed_stage_and_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.027s
+
+OK
+EXIT_CODE=0

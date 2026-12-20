@@ -1,5 +1,9 @@
 # BTWN / CoupleJudge — Daily Handover 2026-12-20 EOD
 
+## Hosted 直接工具锁及授权绑定（草稿）
+
+2026-12-20 — 在 #173 固定 HEAD `081a112bd939cab967ac2661446d982e97ec9099` 上提交 STEP-01/02 Hosted 直接工具锁与现有授权绑定非激活候选。复用现有 PINS、canonical、digest、unique_object、consumed marker 和 dockerd 文件身份检查；通过 pins_hash 和 dependency_lock_sha256 固定规范 JSON 域 CJ_P026_HOSTED_DIRECT_TOOLS_V1，锁定 /usr/bin/mount 与 /usr/bin/dockerd 两项直接调用工具，拒绝旧不透明 digest、错误路径/字段、非规范 JSON、替换 pin/receipt；mount 前及前后检测工具身份，dockerd launch 从授权绑定清单取值而非调用方单独传入 SHA。29/29 定向离线通过（9新增、20既有，含一项未改变的 lease 边界回归）；全部特权操作 mock，未读取真实工具哈希，未生成实际 Runner 清单/Grant。该锁不包含 containerd/runc、动态加载器/库、完整 Runner 镜像、可信 source staging；root 信任、检查至 exec 间隙、真实独占写入及服务端原子边界仍未验收；现有无条件写入 HOLD 保留，不开放实际 POST/DELETE/Exec。真实运行仍走 #167 既有专项申请。STEP-01/02=PARTIAL_BLOCKED；P0-26=OPEN；CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；STEP-20=PARTIAL；P0-28/P0-29=OPEN；G04/G05=OPEN；V1=NO-GO。未合并，不解锁后续17项。
+
 ## 动态资源回执/ID 绑定（草稿）
 
 2026-12-20 — 在 #172 固定 HEAD `76c19065af9b9419ed754f9c711ac0915d25760f` 上提交 STEP-01/02 allocation 同连接回执/动态 ID 非激活候选：复用 `Lifecycle.prepare/allocate`、`AllocationReceipts.accept`、31项模板及 #165–172 writer/peer/Reader，绑定原始不可变计划对象、单一 allocation session/游标及已收回执快照；仅从同一绑定连接的完整响应和最终 peer scope 关闭后解析 create ID，按序解析后续固定操作；原生命周期检查 image/absence/volume、created/start/running 身份，未全完成不得认领观察 Controller。拒绝替换计划、注入 ID、重复/跨 session 及未知结果；不输出真实 ownership witness。实际 `_require_hosted_mutation_acceptance()` 无条件 HOLD，未开放 POST/DELETE/Exec。首轮27项通过（含 fixture TestCase 导入导致额外发现/重复的已有测试）；收紧实际候选后改为模块导入，最终13新增定向用例及2受影响 recipe 回归 15/15，通过；两轮原始输出及 SHA 保留。31步正向仅在完全 mock peer 且测试局部 mock 写入门禁时验证，未真实创建资源。真实工具/Grant、写入独占及服务端原子边界、资源所有权、SQL/CLI/Exec、实际运行验收仍未建立。STEP-01/02=PARTIAL_BLOCKED；P0-26=OPEN；CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；STEP-20=PARTIAL；P0-28/P0-29=OPEN；G04/G05=OPEN；V1=NO-GO。未合并，不解锁后续17项。
