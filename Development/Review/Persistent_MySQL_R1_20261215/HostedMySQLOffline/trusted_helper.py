@@ -144,6 +144,11 @@ def allocation_intent(run_id, slot, image_config):
     """Fixed resource identity recipe only; no resource creation or dispatch."""
     need(type(run_id) is str and re.fullmatch(r"[1-9][0-9]{0,18}",run_id) and slot in SLOTS
          and re.fullmatch(r"sha256:[0-9a-f]{64}",image_config),"allocation scope")
+    return _allocation_intent(run_id, slot, image_config)
+
+
+def _allocation_intent(run_id, slot, image_config):
+    """Shared fixed renderer; only the pre-run recipe uses symbolic @RUN@."""
     role=slot[0]
     return {"slot":slot,"run_id":run_id,"name":f"cj-p026-{run_id}-{slot.lower().replace('_','-')}",
             "image_config":image_config,"label":f"{run_id}:{role}","network":"container" if slot.endswith("_HELPER") else "none",
