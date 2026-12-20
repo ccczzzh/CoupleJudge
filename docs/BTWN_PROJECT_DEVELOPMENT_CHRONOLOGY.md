@@ -813,3 +813,7 @@ RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEA
 - Recipe definition frozen, binding state separated and one-shot; next operation checks binding. Socket mode rejects group/other write before factory. SQL helper_start is a positive integer, corrected in PR152 and reused in PR153. No staging implementation change.
 - Original PR148 4/4 and PR153 initial 2 PASS + 1 ERROR and corrected 3/3 + 6/6 remain separate. Original pre-fix HOLD retained. Remote registration before original PR153 correction NOT_VERIFIED. New affected checks: recipe 8/8, socket 1/1, SQL and integrated 9/9. Local import error retained and resolved by restoring pinned dependency. See [raw evidence](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/SQL_INTEGRATION_FIX_RESULTS.txt) and [Lessons](docs/LESSONS_LEARNED.md).
 - Drafts remain unmerged pending independent scoped review of new identities. No Actions, live Grant, Secret, Docker, MySQL, migration or restore. RUNTIME_AUTHORIZATION=HOLD, P0-26=OPEN, R2E=HOLD/NOT_ACCEPTED, FIFO=NOT_RELEASED, G02=BLOCKED, P0-28=OPEN, G04/G05=OPEN, V1=NO-GO. Forecast 64–109 / 70–121 h unchanged, actual UNKNOWN.
+
+### 2026-12-20 — PR #145–#153 二次限定整改（草稿）
+
+[独立复审 HOLD](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7886792877) 已澄清提交图；#145 固定 Transcript 配方引用、不可重绑及逐操作失败关闭，补一项负例与受影响正向/旧路回归。#148/#153 分根因补正式错误登记，#153 补文档索引与[当天交接](BTWN_V1_0_Daily_Handover_2026-12-20_EOD.md)。受影响测试原始输出与精确命令分别保留；部分历史命令与首次远端登记时序不可验证，不重跑补历史。保持原运行与发行门禁，仍待限定复审。

@@ -13,10 +13,12 @@
 | 07 Helper 隔离 | [#151](https://github.com/ccczzzh/CoupleJudge/pull/151)：复用 PR141–143 /proc starttime，校验独立 UID/GID、权限上界和不同 namespace | 5/5；真实自进程仅只读，异 UID/隔离均是合成证据。尚未建立生产启动器、稳定生命周期和 OS 隔离 |
 | 08 SQL Session | [#152](https://github.com/ccczzzh/CoupleJudge/pull/152)：复用 PR143 固定 SQL 与 Helper 绑定；对精确 revision 读取前后检查同一 Session | 6/6 假驱动；首次集成发现 starttime 类型与真实本地 IPC 不一致，步骤 10 最小修正并重测。真实数据库/可信连接、首次空库与表不存在的判定未接入 |
 | 09 CLI / Exec / migration | **复用，未新增 PR。** 既有 phase_command、Helper proof、固定参数与退出码终止已覆盖离线逻辑；不另写假执行器 | 真实同代 Exec、Helper 身份与 SQL/revision 证据、独立恢复、受控执行授权未具备；实际 Alembic 入口仍无条件 HOLD |
-| 10 离线集成 | 本 PR：在现有离线 Controller/Helper 入口串接已验证源字节与阶段 SQL 回执。保留现有本地 IPC、顺序和清理逻辑 | 首轮正例 1 ERROR、其余 2 pass；先记错误，随后修正 Helper starttime 类型；最终新集成 3/3 加受影响 SQL 方法 6/6 通过；不与历史相加。1/2/5/6/7 是单独候选，不宣称已在同一生产调用中接全 |
+| 10 离线集成 | 本 PR：在现有离线 Controller/Helper 入口串接已验证源字节与阶段 SQL 回执。保留现有本地 IPC、顺序和清理逻辑 | 首轮正例 1 ERROR、其余 2 pass；据开发记录，先在本地登记后修正 Helper starttime 类型（远端先后顺序 NOT_VERIFIED）；最终新集成 3/3 加受影响 SQL 方法 6/6 通过；不与历史相加。1/2/5/6/7 是单独候选，不宣称已在同一生产调用中接全 |
 
 ## Owner 审核顺序
 
 先看 PR #145，再按实际 PR 依赖链逐项核对独立审查与保护门禁。先解决反例或需要更正之处，不以草稿造出 CI 通过。审第 08 步时一并查看最后 PR 的最小类型修复。完整真实运行候选不成立前，继续保持 `RUNTIME_AUTHORIZATION=HOLD`、`P0-26=OPEN`、`R2E=HOLD/NOT_ACCEPTED`、`FIFO=NOT_RELEASED`、`G02=BLOCKED`、`P0-28=OPEN`、`G04/G05=OPEN`、`V1=NO-GO`。
 
 未手动触发 Actions，未写 main，未签发 Grant、创建 Secret、操作 Docker/MySQL 或执行 Alembic/Exec、迁移或恢复。原清单工时相加 **19–33 小时**，是任务初估，不是本批实际耗时，也不能作为 V1 剩余工时扣减。按 [项目估算入口](/RELEASE_EFFORT_ESTIMATE.md) 单独持续管理。
+
+本轮整改、历史命令能否核实及后续恢复点见[当天交接](../BTWN_V1_0_Daily_Handover_2026-12-20_EOD.md)。运行及发行门禁不变。

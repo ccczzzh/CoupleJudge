@@ -1,5 +1,7 @@
 # 之间 · BTWN / CoupleJudge — V1.0 P0 主开发 TODO 与发行路线
 
+> 2026-12-20：依据第二轮独立 HOLD，仅整改 PR #145–#153 的 Transcript 逐操作绑定与既有证据缺口；[当日交接](docs/BTWN_V1_0_Daily_Handover_2026-12-20_EOD.md)。草稿待独立复审；无运行、合并或发行授权。
+
 
 ## 2026-12-20 — PR145–153 scoped remediation handoff
 - Recipe definition frozen, binding state separated and one-shot; next operation checks binding. Socket mode rejects group/other write before factory. SQL helper_start is a positive integer, corrected in PR152 and reused in PR153. No staging implementation change.

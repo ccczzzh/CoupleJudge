@@ -1,0 +1,25 @@
+# BTWN / CoupleJudge — Daily Handover 2026-12-20 EOD
+
+## 1. 停止点
+依据[固定候选独立复审 HOLD](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7886792877)，仅整改 PR #145–#153 已有阻塞。九个 PR 仍为草稿。Main 基线 `378a18d25c24d19a137170ddab61d49f0558cb4b` 不变。恢复时分别回读每个 PR 的实际 Base、HEAD、Tree 与净差异，以固定 Git 对象为准，不沿用旧 PR 正文中的 SHA。
+
+- #145：Transcript 固定 Recipe 引用和操作行；已绑定配方必须在下一次操作前继续校验，失败关闭。新命令与原始结果见[绑定修复](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_BINDING_FIX_RESULTS.txt)。#153 仅补受影响的[集成定向结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_INTEGRATION_FIX_RESULTS.txt)。
+- #148、#153：归档 shell 参数长度、IPC 类型不匹配和缺依赖 loader 错误，分别使用 CJ-LL-119 至 121。状态与 [Lessons Learned](LESSONS_LEARNED.md) 对齐；原始失败输出保留，首次登记先于修正的远端时序仍 NOT_VERIFIED。
+- #146、#147、#149、#150、#151、#152 已有离线证据仅按独立审核确认的原范围复用，不重做；新身份由独立会话核对。详见[十步离线记录](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
+## 2. 历史测试命令证据
+- #153 原始 `INTEGRATED_BATCH_RESULTS.txt`（Blob `a16844c3bbb09db8275491b394439f5b970f0d2c` 与旧固定候选相同）：开发会话实际记录命令 `python -B -m unittest -v test_integrated_fixture test_sql_session_capture`，开发记录来源，不作平台 CI 证明。
+- #152 原始 `SQL_SESSION_CAPTURE_RESULTS.txt`（Blob `e924bd1b96ad1ba2488eaa14e70d74f3c44f1cd0`）：开发会话实际记录 `python -B -m unittest -v test_sql_session_capture`；只对应旧版字符串 fixture 的历史 6/6，不证明新正整数接口。
+- `RECIPE_FIX_FINAL_RESULTS.txt`、`SOCKET_FIX_RESULTS.txt`、`SQL_INTEGRATION_FIX_RESULTS.txt` 的历史精确命令未能可靠找回：`COMMAND_NOT_VERIFIED`。不修改历史原始输出、不推断命令、不为补历史证据重跑。
+- 两份本轮增量结果记录真实 Python 版本、精确命令和退出码。离线，不计入 CI；不把历史结果和本轮执行相加当作回归覆盖。
+
+## 3. 恢复和门禁
+先依照各 PR 固定差异做统一限定独立复审，核对 #145 失败关闭、#148/#153 治理与新证据，并复用不变增量；Owner 另批前不合并、不部署、不实跑。真实 Daemon 身份/资源独占、动态分配、实际 SQL/CLI/Exec、迁移及独立恢复仍未验收。没有分配、启动或清理 Docker/MySQL 资源，没有创建 Grant 或 Secret、没有释放 FIFO。未手动触发 Actions。
+
+`RUNTIME_AUTHORIZATION=HOLD`；`P0-26=OPEN`；`R2E=HOLD/NOT_ACCEPTED`；`FIFO=NOT_RELEASED`；`G02=BLOCKED`；`P0-28=OPEN`；`G04/G05=OPEN`；`V1=NO-GO`。
+
+## 4. CJ-STD-001 §7 收尾核对
+- [TODO](../TODOLIST.md) 与 [工时估算](../RELEASE_EFFORT_ESTIMATE.md) 在现有草稿更新，Main 未改变；不新增 P0、不扣减估算。
+- [Lessons Learned](LESSONS_LEARNED.md) 独立根因登记已补，旧时间证据保留限制。
+- [Baseline Registry](BASELINE_REGISTRY.json) 无新增生产身份或运行 pin，不变。
+- 本交接与[索引](INDEX.md)、[历程](BTWN_PROJECT_DEVELOPMENT_CHRONOLOGY.md) 一并待独立审核；发布与实跑未关闭。
