@@ -76,3 +76,15 @@
 - **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 单独授权后证明 approved source directory 的归属、同代 S/T/source provenance 及预期读写角色，再绑定 staged bytes。
 - **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
 - **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
+
+### STEP-05 — Credential injection and helper isolation
+
+- **P0_ID / STATUS:** P0-26/G02 / `BLOCKED`。
+- **PR / 固定候选:** 当前步骤草稿 PR 正文记录固定 Base、HEAD、Tree 和各 Blob；前置 [#157](https://github.com/ccczzzh/CoupleJudge/pull/157)。
+- **REUSED_ASSETS:** 复用 #150 `OfflineCredentialHandoff`、#151 `helper_isolation` 及 #141–143 `LocalHelperChannel` 和 B6.3。
+- **ACTUAL_CHANGES:** 仅登记复用/阻塞；无源码或工作流改动。
+- **TEST_EVIDENCE:** 无新增执行；原有效离线范围复用，不重跑。
+- **BLOCKER / REMAINING_WORK:** 本地匿名 FD 与同 UID IPC 并不授权实际进程身份、Secret、DB principal 及可核验撤销。
+- **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 批准最小 UID/GID、namespace、FD 生命周期、临时 principal、撤销和失败处置方案；存在授权前不创建 Secret、账号或实际进程。
+- **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
+- **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
