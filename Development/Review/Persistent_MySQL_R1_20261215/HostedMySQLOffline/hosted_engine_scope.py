@@ -15,6 +15,7 @@ import socket
 import stat
 import subprocess
 import time
+from threading import Lock, current_thread
 
 from authorization import Hold, STAGE, canonical, hex64, need
 from engine_identity import _bind_launched_peer, _pinned_linux_process, observe_endpoint
@@ -188,29 +189,109 @@ def _connect_hosted_peer(pin, child, deadline, scope_check):
             live()
 
 
-def _hosted_observations(pin, child, lease, operations, slots, scope_check):
-    """Future trusted supervisor composition; no dispatch/activation here.
+class _HostedWriter:
+    """Single controller / single outstanding API connection per launched child.
 
-    Reuses BoundTransport's unchanged GET allowlist and identity slots.
-    Caller must already have an independently authorized, real consumed lease,
-    private scope and allocation evidence. No real allocator or Helper wired.
+    Cooperative enforcement inside the reviewed, trusted root supervisor. The
+    private mount and socket restrict other unprivileged processes; this guard
+    does not stop unrelated host root or turn multiple Engine calls into a
+    server-side transaction. No grant or write allowlist is created here.
     """
-    need(os.geteuid() == 0 and callable(scope_check), "trusted supervisor required")
-    record = _lease_record(lease)
-    need(_generation_shape(pin) and pin.path == f"/run/cj-p026-{record['run_id']}/e.sock",
-         "scope/Engine endpoint mismatch")
-    _marker_check(record)
-    scope_check()
+    def __init__(self, pin, child, lease, check):
+        need(_generation_shape(pin) and callable(check), "invalid writer scope")
+        self._pin, self._child, self._lease = pin, child, canonical(lease)
+        self._check = check
+        self._pid, self._owner = os.getpid(), current_thread()
+        self._lock = Lock()
+        self._claimed = self._busy = self._terminal = False
+
+    def _owner_state(self):
+        # Inherited mutex state after fork must never be accessed by the child.
+        need(os.getpid() == self._pid, "writer belongs to original supervisor process")
+        with self._lock:
+            if current_thread() is not self._owner:
+                self._terminal = True
+                raise Hold("writer belongs to original supervisor thread")
+            need(not self._terminal, "writer terminal; no retry")
+
+    def _fail(self):
+        if os.getpid() == self._pid:
+            with self._lock:
+                self._terminal = True
+
+    def __call__(self):
+        self._owner_state()
+        try:
+            self._check()
+            self._owner_state()
+        except BaseException:
+            self._fail()
+            raise
+
+    def claim(self, pin, child, lease):
+        self()
+        try:
+            with self._lock:
+                need(not self._terminal and not self._claimed
+                     and pin == self._pin and child is self._child
+                     and canonical(lease) == self._lease, "writer already claimed or identity drift")
+                self._claimed = True
+        except BaseException:
+            self._fail()
+            raise
 
     @contextmanager
-    def connection_scope(generation, deadline):
-        need(generation == pin and deadline == lease["deadline"], "observation lease or generation drift")
-        _marker_check(record)
-        with _connect_hosted_peer(pin, child, deadline, scope_check) as con:
-            yield con
+    def connection(self):
+        self()
+        try:
+            with self._lock:
+                need(not self._terminal and self._claimed and not self._busy,
+                     "unclaimed or overlapping API connection")
+                self._busy = True
+            yield
+            self()
+        except BaseException:
+            self._fail()
+            raise
+        # A nested/competing attempt never clears the original busy flag or
+        # recovers the terminal state; only a successful owner exit releases it.
+        with self._lock:
+            need(not self._terminal and self._busy, "writer terminal after connection")
+            self._busy = False
 
-    return BoundTransport(pin, operations, lease, None, time.monotonic, slots,
-                          connection_scope=connection_scope)
+    def retire(self):
+        self._fail()
+
+
+def _hosted_observations(pin, child, lease, operations, slots, scope_check):
+    """Claim the launch's only API controller; unchanged GET allowlist.
+
+    The writer guard spans connection, request, response and final peer close.
+    A second controller or overlapping request fails terminally. The actual
+    mutation recipe, runtime grant and Engine-side atomicity remain HOLD.
+    """
+    need(os.geteuid() == 0 and type(scope_check) is _HostedWriter, "trusted launch writer required")
+    try:
+        record = _lease_record(lease)
+        need(_generation_shape(pin) and pin.path == f"/run/cj-p026-{record['run_id']}/e.sock",
+             "scope/Engine endpoint mismatch")
+        _marker_check(record)
+        scope_check.claim(pin, child, lease)
+        lease_deadline = lease["deadline"]
+
+        @contextmanager
+        def connection_scope(generation, deadline):
+            with scope_check.connection():
+                need(generation == pin and deadline == lease_deadline, "observation lease or generation drift")
+                _marker_check(record)
+                with _connect_hosted_peer(pin, child, deadline, scope_check) as con:
+                    yield con
+
+        return BoundTransport(pin, operations, lease, None, time.monotonic, slots,
+                              connection_scope=connection_scope)
+    except BaseException:
+        scope_check.retire()
+        raise
 
 
 def _file_signature(st):
@@ -333,8 +414,12 @@ def _launch_hosted_child(lease, endpoint, scope_check, *, dockerd_sha256):
             with _connect_hosted_peer(pin, child, lease["deadline"], check):
                 pass
             check()
-            yield pin, child, check
-            check()
+            writer = _HostedWriter(pin, child, lease, check)
+            try:
+                yield pin, child, writer
+                writer()
+            finally:
+                writer.retire()
     except (OSError, ValueError, LookupError, subprocess.SubprocessError) as exc:
         raise Hold("hosted launch uncertain; preserve; no retry") from exc
     finally:

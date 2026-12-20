@@ -1,0 +1,33 @@
+P0-26 STEP-02 — launch-scoped exclusive API controller (offline fixture only)
+Python 3.12.16
+/workspace/scratch/1da458ffe973/p026-step05-writer
+BASE=134633a9359e461cbe7774b706e7e61690b5902e
+COMMAND=python3 -B -m unittest -v test_hosted_writer test_scoped_observation.HostedAdapterTests.test_constructed_route_uses_real_adapter_seam_only_inside_step test_scoped_observation.HostedAdapterTests.test_lease_path_mismatch_rejects_before_marker_or_dial test_hosted_launch.LaunchTests.test_fixed_launch_and_pre_api_peer_handoff test_hosted_launch.LaunchTests.test_namespace_drift_after_handoff_fails_closed
+f90f4f5474e4798caf4ac74852121a987f79f70bb155d6ac3901476fbb5c4742  hosted_engine_scope.py
+d85f5608c631ec1be334961bfcbfb09c5965be89126b3743c293cc7f20e6281d  test_hosted_writer.py
+707530d716dd049c32393233877b22c70a1378b447e4f1b9f2dd4cf16cfa5d13  test_scoped_observation.py
+eed75d3f42f88334fda950526ac40722d8e8f5e772c775287aca18c96b64a75b  test_hosted_launch.py
+Captured output from completed execution (exit 0); no repeat execution to assemble evidence:
+test_connection_error_closes_writer_and_transport_without_retry (test_hosted_writer.HostedRouteTests.test_connection_error_closes_writer_and_transport_without_retry) ... ok
+test_duplicate_controller_cannot_connect_or_reuse_first (test_hosted_writer.HostedRouteTests.test_duplicate_controller_cannot_connect_or_reuse_first) ... ok
+test_plain_callable_cannot_claim_hosted_route (test_hosted_writer.HostedRouteTests.test_plain_callable_cannot_claim_hosted_route) ... ok
+test_post_still_disallowed_even_with_correct_plan (test_hosted_writer.HostedRouteTests.test_post_still_disallowed_even_with_correct_plan) ... ok
+test_retired_writer_does_not_dial (test_hosted_writer.HostedRouteTests.test_retired_writer_does_not_dial) ... ok
+test_failure_inside_connection_never_releases_for_retry (test_hosted_writer.WriterTests.test_failure_inside_connection_never_releases_for_retry) ... ok
+test_foreign_process_rejected_before_lock_or_callback (test_hosted_writer.WriterTests.test_foreign_process_rejected_before_lock_or_callback) ... ok
+test_foreign_thread_rejected_and_poisons_active_owner (test_hosted_writer.WriterTests.test_foreign_thread_rejected_and_poisons_active_owner) ... ok
+test_one_connection_at_a_time_successive_owner (test_hosted_writer.WriterTests.test_one_connection_at_a_time_successive_owner) ... ok
+test_only_one_controller_claim (test_hosted_writer.WriterTests.test_only_one_controller_claim) ... ok
+test_reentrant_connection_poisons_outer_even_if_caught (test_hosted_writer.WriterTests.test_reentrant_connection_poisons_outer_even_if_caught) ... ok
+test_scope_check_failure_poisons_route (test_hosted_writer.WriterTests.test_scope_check_failure_poisons_route) ... ok
+test_wrong_child_or_lease_is_terminal (test_hosted_writer.WriterTests.test_wrong_child_or_lease_is_terminal) ... ok
+test_constructed_route_uses_real_adapter_seam_only_inside_step (test_scoped_observation.HostedAdapterTests.test_constructed_route_uses_real_adapter_seam_only_inside_step) ... ok
+test_lease_path_mismatch_rejects_before_marker_or_dial (test_scoped_observation.HostedAdapterTests.test_lease_path_mismatch_rejects_before_marker_or_dial) ... ok
+test_fixed_launch_and_pre_api_peer_handoff (test_hosted_launch.LaunchTests.test_fixed_launch_and_pre_api_peer_handoff) ... ok
+test_namespace_drift_after_handoff_fails_closed (test_hosted_launch.LaunchTests.test_namespace_drift_after_handoff_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.013s
+
+OK
+EXIT_CODE=0

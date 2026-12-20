@@ -1,5 +1,9 @@
 # BTWN / CoupleJudge — Daily Handover 2026-12-20 EOD
 
+## STEP-02 单一 API Controller（草稿）
+
+2026-12-20 — 在 #168 固定 HEAD `134633a9359e461cbe7774b706e7e61690b5902e` 上新增 STEP-02 单一 API Controller 非激活候选：复用现有 OfflineController 单次锁及 MutationRecipe/Engine 生命周期的历史职责，沿 #166–168 私有端点、启动子进程、marker、pidfd 和同连接 GET 路径，以 launch-scoped `_HostedWriter` 限定一个 supervisor 进程/线程、一次 Controller claim、一个在途连接，直至最终 peer/scope 关闭；重复 claim、非 owner 线程、重入、异常和未知结果 terminal/no retry，fork 继承 guard 不可用，退出退役。17/17 定向离线（13新增、4受影响回归），未真实连接 Engine。GET-only allowlist 不变，POST/DELETE/Exec 仍 HOLD。此为受审可信 root supervisor 内的合作式独占边界，不能证明其他特权主体不可写或 Engine 端检查到变更原子性；真实独占写入及 TOCTOU、真实 grant/tool pin、Controller/Helper 接线、现场验收仍未完成。STEP-01/02=PARTIAL_BLOCKED；P0-26=OPEN；RUNTIME_AUTHORIZATION=HOLD；CI_PASS=NOT_ESTABLISHED；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；STEP-20=PARTIAL；P0-28/P0-29=OPEN；G04/G05=OPEN；V1=NO-GO。未合并，不解锁后续17项。
+
 ## STEP-01 真实启动适配（草稿）
 
 2026-12-20 — 在 #167 固定 HEAD `8f741b93af2fc4ef7905f3f1a5b25fb08495854b` 上新增 STEP-01 真实启动适配非激活候选：复用 #130/#136 固定独立 dockerd 启动参数、#165 pidfd/peer、#166 私有 scope、#167 同连接 GET 观察；固定 `/usr/bin/dockerd` 的预审 SHA-256 输入、进程 executable/mount namespace、独占新工作目录、private Socket 0600 与单次 peer-proof 连接相接，最终 scope 与 existing BoundTransport 组合。13/13 新增定向 mock 测试，exit 0；未启动 Engine/连接真实 Socket/实际挂载，未重跑历史有效测试。尚未确立 runner 工具 pin 审核及 grant pin 接线、外层 namespace 与实际运行入口、独占 API 写入及 TOCTOU 原子边界、Controller/Helper 实际写入。STEP-01/02=PARTIAL_BLOCKED；P0-26=OPEN；RUNTIME_AUTHORIZATION=HOLD；CI_PASS=NOT_ESTABLISHED；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28/P0-29=OPEN；STEP-20=PARTIAL；G04/G05=OPEN；V1=NO-GO。草稿未合并，不解锁后续17项。
