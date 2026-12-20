@@ -18,7 +18,7 @@ import subprocess
 import time
 from threading import Lock, current_thread
 
-from authorization import Hold, PINS, STAGE, canonical, digest, hex64, need, unique_object
+from authorization import Hold, PINS, STAGE, canonical, digest, gitsha, hex64, need, unique_object
 from engine_identity import _bind_launched_peer, _pinned_linux_process, observe_endpoint
 from trusted_helper import process_start
 from transport import (BoundTransport, Generation, _generation_shape, open_peer,
@@ -91,15 +91,17 @@ def _marker_check(record):
 
 
 _DIRECT_TOOLS = ("/usr/bin/dockerd", "/usr/bin/mount")
-_TOOL_LOCK_SCHEMA = "CJ_P026_HOSTED_DIRECT_TOOLS_V1"
+_TRANSITIVE_TOOLS = ("/usr/bin/containerd", "/usr/bin/containerd-shim-runc-v2", "/usr/bin/runc")
+_RUNNER_TOOLS = _DIRECT_TOOLS + _TRANSITIVE_TOOLS
+_TOOL_LOCK_SCHEMA = "CJ_P026_HOSTED_RUNNER_INPUTS_V2"
 
 
-def _bound_tool_digests(record, pins, dependency_lock):
+def _bound_runner_lock(record, pins, dependency_lock):
     """Reuse consumed authorization pins, not a new grant or tool discovery.
     
-    This lock covers only directly invoked binaries. Host image, loader,
-    libraries and dockerd's transitive executable dependencies remain subject
-    to separate reviewed runner qualification.
+    Proposed exact executable layout, plus reviewed backend payload identity.
+    This is not discovery or proof of actual child exec selection, host image,
+    dynamic loader or library identity. Incompatible runner layouts hold.
     """
     try:
         need(type(pins) is dict and set(pins) in (PINS, PINS | {"mutation_recipe_sha256"})
@@ -110,18 +112,29 @@ def _bound_tool_digests(record, pins, dependency_lock):
         need(type(dependency_lock) is bytes and 0 < len(dependency_lock) <= 4096
              and digest(dependency_lock) == pins["dependency_lock_sha256"], "hosted dependency lock mismatch")
         lock = json.loads(dependency_lock, object_pairs_hook=unique_object)
-        need(type(lock) is dict and set(lock) == {"schema", "tools"}
+        need(type(lock) is dict and set(lock) == {"schema", "tools", "source"}
              and lock["schema"] == _TOOL_LOCK_SCHEMA and type(lock["tools"]) is dict
-             and set(lock["tools"]) == set(_DIRECT_TOOLS)
+             and set(lock["tools"]) == set(_RUNNER_TOOLS)
              and all(hex64(v) for v in lock["tools"].values())
-             and canonical(lock) == dependency_lock, "hosted direct tool lock shape")
-        return lock["tools"]
+             and type(lock["source"]) is dict and set(lock["source"]) == {"commit", "sha256"}
+             and gitsha(lock["source"]["commit"]) and lock["source"]["commit"] == pins["source_sha"]
+             and hex64(lock["source"]["sha256"])
+             and canonical(lock) == dependency_lock, "hosted runner input lock shape")
+        return lock
     except (ValueError, TypeError, KeyError, RecursionError) as exc:
-        raise Hold("invalid hosted direct tool lock") from exc
+        raise Hold("invalid hosted runner input lock") from exc
+
+
+def _bound_runner_tools(record, pins, dependency_lock, backend_bytes):
+    from source_staging import MAX_SOURCE_BYTES
+    lock = _bound_runner_lock(record, pins, dependency_lock)
+    need(type(backend_bytes) is bytes and 0 < len(backend_bytes) <= MAX_SOURCE_BYTES
+         and digest(backend_bytes) == lock["source"]["sha256"], "hosted source payload drift")
+    return lock["tools"]
 
 
 @contextmanager
-def _prepare_private_endpoint(lease, *, pins, dependency_lock):
+def _prepare_private_endpoint(lease, *, pins, dependency_lock, backend_bytes):
     """Internal future supervisor setup; never invoked by current workflow.
 
     Requires root in a *previously created private mount namespace* and the
@@ -132,7 +145,7 @@ def _prepare_private_endpoint(lease, *, pins, dependency_lock):
     """
     need(os.geteuid() == 0, "requires trusted root supervisor")
     record = _lease_record(lease)
-    tools = _bound_tool_digests(record, pins, dependency_lock)
+    tools = _bound_runner_tools(record, pins, dependency_lock, backend_bytes)
     run = record["run_id"]
     target = Path("/run") / ("cj-p026-" + run)
     source = "cj-p026-" + run
@@ -489,7 +502,7 @@ def _file_signature(st):
 
 def _root_executable_identity(path, expected_sha256):
     """Check future independently reviewed runner pin; never discover/approve one."""
-    need(path in _DIRECT_TOOLS and hex64(expected_sha256), "reviewed direct tool SHA256 required")
+    need(path in _RUNNER_TOOLS and hex64(expected_sha256), "reviewed direct tool SHA256 required")
     for directory in ("/usr", "/usr/bin"):
         _root_dir(directory)
     with open(path, "rb", opener=lambda path, flags: os.open(
@@ -522,7 +535,7 @@ def _no_existing_daemon():
 
 
 @contextmanager
-def _launch_hosted_child(lease, endpoint, scope_check, *, pins, dependency_lock):
+def _launch_hosted_child(lease, endpoint, scope_check, *, pins, dependency_lock, backend_bytes):
     """Non-activated launch adapter; same reviewed fixture flags, no API writes.
 
     The exact dockerd digest is bound to the consumed authorization; this
@@ -532,7 +545,8 @@ def _launch_hosted_child(lease, endpoint, scope_check, *, pins, dependency_lock)
     """
     need(os.geteuid() == 0 and callable(scope_check), "trusted supervisor required")
     record = _lease_record(lease)
-    dockerd_sha256 = _bound_tool_digests(record, pins, dependency_lock)["/usr/bin/dockerd"]
+    tools = _bound_runner_tools(record, pins, dependency_lock, backend_bytes)
+    dockerd_sha256 = tools["/usr/bin/dockerd"]
     run = record["run_id"]
     need(endpoint == f"/run/cj-p026-{run}/e.sock", "launch endpoint mismatch")
     sock = Path(endpoint)
@@ -543,6 +557,7 @@ def _launch_hosted_child(lease, endpoint, scope_check, *, pins, dependency_lock)
         _marker_check(record)
         _no_existing_daemon()
         initial = _dockerd_identity(dockerd_sha256)
+        transitive = {path: _root_executable_identity(path, tools[path]) for path in _TRANSITIVE_TOOLS}
         need(not os.path.lexists(sock), "launch endpoint already exists")
         # Exclusive directory is a second persistent one-attempt fence, not a grant.
         work.mkdir(mode=0o700, exist_ok=False)
@@ -553,6 +568,7 @@ def _launch_hosted_child(lease, endpoint, scope_check, *, pins, dependency_lock)
         _marker_check(record)
         _no_existing_daemon()
         need(_dockerd_identity(dockerd_sha256) == initial
+             and all(_root_executable_identity(path, tools[path]) == sig for path, sig in transitive.items())
              and _root_dir(work, 0o700) == work_id and not os.path.lexists(sock)
              and time.monotonic() < lease["deadline"], "launch prerequisites drift")
         # Reuse exact reviewed independent Engine flags, not a new daemon design.
@@ -579,6 +595,7 @@ def _launch_hosted_child(lease, endpoint, scope_check, *, pins, dependency_lock)
                 need(_root_dir(work, 0o700) == work_id
                      and _file_signature(os.lstat("/usr/bin/dockerd")) == initial
                      and _file_signature(os.stat(f"/proc/{child.pid}/exe")) == initial
+                     and all(_file_signature(os.lstat(path)) == sig for path, sig in transitive.items())
                      and _cookie(f"/proc/{child.pid}/ns/mnt") == _cookie("/proc/self/ns/mnt"),
                      "launched executable or namespace mismatch")
                 need(time.monotonic() < lease["deadline"], "launch scope expired")
@@ -619,13 +636,13 @@ def _launch_hosted_child(lease, endpoint, scope_check, *, pins, dependency_lock)
 
 
 @contextmanager
-def _hosted_launch_observations(lease, operations, slots, *, pins, dependency_lock):
+def _hosted_launch_observations(lease, operations, slots, *, pins, dependency_lock, backend_bytes):
     """Internal composition for the future reviewed supervisor; not an entrypoint.
 
     The caller still owns prior runtime pin verification, namespace creation,
     allocation evidence, the real grant, and disposable runner retirement.
     """
-    with _prepare_private_endpoint(lease, pins=pins, dependency_lock=dependency_lock) as (endpoint, scope_check):
-        with _launch_hosted_child(lease, endpoint, scope_check, pins=pins, dependency_lock=dependency_lock) as (
+    with _prepare_private_endpoint(lease, pins=pins, dependency_lock=dependency_lock, backend_bytes=backend_bytes) as (endpoint, scope_check):
+        with _launch_hosted_child(lease, endpoint, scope_check, pins=pins, dependency_lock=dependency_lock, backend_bytes=backend_bytes) as (
                 pin, child, launch_check):
             yield _hosted_observations(pin, child, lease, operations, slots, launch_check)

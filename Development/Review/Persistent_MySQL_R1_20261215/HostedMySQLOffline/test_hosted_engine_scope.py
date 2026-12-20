@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 
 import hosted_engine_scope as scope
 from authorization import Hold, STAGE
-from test_hosted_tool_lock import bound_fixture, LOCK, MOUNT_DIGEST
+from test_hosted_tool_lock import bound_fixture, LOCK, MOUNT_DIGEST, BODY
 
 
 G = dict(stage=STAGE, run_id="7", attempt=1, consumed=True, issued=1, expires=20,
@@ -45,7 +45,7 @@ class MountChecks(unittest.TestCase):
         with patch.object(scope.os, "geteuid", return_value=1000), \
              patch.object(scope, "_marker_check") as marker, patch.object(scope.subprocess, "run") as mount:
             with self.assertRaises(Hold):
-                with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
+                with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK, backend_bytes=BODY):
                     self.fail("nonroot entered")
             marker.assert_not_called()
             mount.assert_not_called()
@@ -100,7 +100,7 @@ class SetupChecks(unittest.TestCase):
         self.mounted = True
 
     def test_one_fixed_mount_and_retired_scope(self):
-        with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK) as (path, check):
+        with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK, backend_bytes=BODY) as (path, check):
             self.assertEqual(path, TARGET + "/e.sock")
             check()
         self.mkdir.assert_called_once_with(TARGET, mode=0o700, exist_ok=False)
@@ -114,20 +114,20 @@ class SetupChecks(unittest.TestCase):
 
     def test_mount_tool_drift_before_command(self):
         self.identity.side_effect = [("mount-id",), ("different",)]
-        with self.assertRaises(Hold), scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
+        with self.assertRaises(Hold), scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK, backend_bytes=BODY):
             self.fail()
         self.mount.assert_not_called()
 
     def test_mount_tool_drift_after_command_preserves_scope(self):
         self.identity.side_effect = [("mount-id",), ("mount-id",), ("different",)]
-        with self.assertRaises(Hold), scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
+        with self.assertRaises(Hold), scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK, backend_bytes=BODY):
             self.fail()
         self.mount.assert_called_once()
 
     def test_same_namespace_rejected_before_mutation(self):
         self.outer_ns = (1, 3)
         with self.assertRaises(Hold):
-            with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
+            with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK, backend_bytes=BODY):
                 self.fail("shared namespace entered")
         self.mkdir.assert_not_called()
         self.mount.assert_not_called()
@@ -135,21 +135,21 @@ class SetupChecks(unittest.TestCase):
     def test_marker_failure_rejected_before_mutation(self):
         self.marker.side_effect = Hold("marker rejected")
         with self.assertRaises(Hold):
-            with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
+            with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK, backend_bytes=BODY):
                 self.fail("bad marker")
         self.mkdir.assert_not_called()
         self.mount.assert_not_called()
 
     def test_outside_entry_invalidates_scope(self):
         with self.assertRaises(Hold):
-            with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
+            with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK, backend_bytes=BODY):
                 self.outer_entries.append("unexpected.sock")
         self.mount.assert_called_once()
 
     def test_mount_failure_does_not_retry_or_cleanup(self):
         self.mount.side_effect = scope.subprocess.TimeoutExpired("mount", 5)
         with self.assertRaises(Hold):
-            with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK):
+            with scope._prepare_private_endpoint(G, pins=PINS, dependency_lock=LOCK, backend_bytes=BODY):
                 self.fail("mount unknown")
         self.mount.assert_called_once()
         self.mkdir.assert_called_once()

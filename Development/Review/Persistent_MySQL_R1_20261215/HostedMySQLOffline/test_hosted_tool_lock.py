@@ -7,13 +7,18 @@ from test_scoped_observation import LEASE as ORIGINAL_LEASE, PIN
 
 DIGEST = "f" * 64
 MOUNT_DIGEST = "e" * 64
-LOCK = canonical({"schema": "CJ_P026_HOSTED_DIRECT_TOOLS_V1",
-                  "tools": {"/usr/bin/dockerd": DIGEST, "/usr/bin/mount": MOUNT_DIGEST}})
+BODY = b"synthetic backend"
+SOURCE_SHA = "3"*40
+TOOLS = {"/usr/bin/dockerd": DIGEST, "/usr/bin/mount": MOUNT_DIGEST,
+         "/usr/bin/containerd": "a"*64, "/usr/bin/containerd-shim-runc-v2": "b"*64,
+         "/usr/bin/runc": "c"*64}
+LOCK = canonical({"schema": "CJ_P026_HOSTED_RUNNER_INPUTS_V2", "tools": TOOLS,
+                  "source": {"commit": SOURCE_SHA, "sha256": digest(BODY)}})
 
 
 def bound_fixture(lease=ORIGINAL_LEASE, lock=LOCK):
     pins = dict.fromkeys(PINS, "synthetic")
-    pins.update(workflow_sha="1"*40, execution_sha="2"*40,
+    pins.update(workflow_sha="1"*40, execution_sha="2"*40, source_sha=SOURCE_SHA,
                 plan_sha256=lease["plan_sha256"], stage=lease["stage"],
                 dependency_lock_sha256=digest(lock))
     return {**lease, "pins_hash": digest(canonical(pins)),
@@ -22,12 +27,12 @@ def bound_fixture(lease=ORIGINAL_LEASE, lock=LOCK):
 
 class ToolLockTests(unittest.TestCase):
     def verify(self, lease, pins, lock):
-        return scope._bound_tool_digests(scope._lease_record(lease), pins, lock)
+        return scope._bound_runner_lock(scope._lease_record(lease), pins, lock)["tools"]
 
     def test_exact_consumed_pin_binding(self):
         lease, pins = bound_fixture()
         self.assertEqual(self.verify(lease, pins, LOCK),
-                         {"/usr/bin/dockerd": DIGEST, "/usr/bin/mount": MOUNT_DIGEST})
+                         TOOLS)
 
     def test_substituted_lock_or_pins_fail(self):
         lease, pins = bound_fixture()
@@ -67,13 +72,36 @@ class ToolLockTests(unittest.TestCase):
              patch.object(scope.subprocess, "run") as mount, \
              patch.object(scope.subprocess, "Popen") as popen:
             with self.assertRaises(Hold), scope._prepare_private_endpoint(
-                    lease, pins=pins, dependency_lock=b"wrong"):
+                    lease, pins=pins, dependency_lock=b"wrong", backend_bytes=BODY):
                 self.fail()
             with self.assertRaises(Hold), scope._launch_hosted_child(
-                    lease, PIN.path, Mock(), pins=pins, dependency_lock=b"wrong"):
+                    lease, PIN.path, Mock(), pins=pins, dependency_lock=b"wrong", backend_bytes=BODY):
                 self.fail()
             for action in (marker, mkdir, mount, popen):
                 action.assert_not_called()
+
+    def test_source_payload_wrong_even_with_valid_lock(self):
+        lease, pins = bound_fixture()
+        for payload in (b"wrong", b"", bytearray(BODY)):
+            with self.subTest(payload=payload), self.assertRaises(Hold):
+                scope._bound_runner_tools(scope._lease_record(lease), pins, LOCK, payload)
+        self.assertEqual(scope._bound_runner_tools(scope._lease_record(lease), pins, LOCK, BODY), TOOLS)
+
+    def test_legacy_direct_lock_and_missing_transitive_fail(self):
+        for lock in (canonical({"schema": "CJ_P026_HOSTED_DIRECT_TOOLS_V1",
+                                "tools": {"/usr/bin/dockerd": DIGEST, "/usr/bin/mount": MOUNT_DIGEST}}),
+                     canonical({"schema": "CJ_P026_HOSTED_RUNNER_INPUTS_V2",
+                                "tools": {k:v for k,v in TOOLS.items() if k!="/usr/bin/runc"},
+                                "source": {"commit": SOURCE_SHA, "sha256": digest(BODY)}})):
+            lease, pins = bound_fixture(lock=lock)
+            with self.assertRaises(Hold):
+                self.verify(lease, pins, lock)
+
+    def test_source_commit_mismatch_even_if_lock_hash_matches(self):
+        lock = LOCK.replace(SOURCE_SHA.encode(), b"4"*40)
+        lease, pins = bound_fixture(lock=lock)
+        with self.assertRaises(Hold):
+            self.verify(lease, pins, lock)
 
     def test_unlisted_tool_rejected_before_open(self):
         with patch("builtins.open") as opened, self.assertRaises(Hold):

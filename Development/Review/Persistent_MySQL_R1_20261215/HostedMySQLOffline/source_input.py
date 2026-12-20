@@ -2,7 +2,7 @@
 import os
 import stat
 
-from authorization import Hold, need
+from authorization import Hold, canonical, need
 from source_staging import stage_source
 
 
@@ -33,3 +33,24 @@ def stage_source_at(directory_fd, basename, *, expected_sha256, recipe):
             os.close(fd)
     except (OSError, ValueError, OverflowError) as exc:
         raise Hold("source input unavailable") from exc
+
+
+def stage_hosted_source_at(directory_fd, basename, *, lease, pins, dependency_lock, recipe):
+    """Reuse the bounded FD reader with the consumed Hosted lock and recipe.
+    
+    An approved directory FD and independently reviewed commit/payload mapping
+    are still prerequisites. No checkout, archive extraction or volume write.
+    Return only the immutable verified payload for the future supervisor.
+    """
+    from hosted_engine_scope import _bound_runner_lock, _lease_record, _marker_check
+    from mutation_recipe import HostedAllocationRecipe
+    record = _lease_record(lease)
+    lock = _bound_runner_lock(record, pins, dependency_lock)
+    need(type(recipe) is HostedAllocationRecipe
+         and recipe.sha256 == pins.get("mutation_recipe_sha256") == record.get("mutation_recipe_sha256")
+         and canonical({k: v for k, v in pins.items() if k != "mutation_recipe_sha256"}) == recipe._pins,
+         "hosted source recipe/lease mismatch")
+    _marker_check(record)
+    payload = stage_source_at(directory_fd, basename, expected_sha256=lock["source"]["sha256"], recipe=recipe)
+    _marker_check(record)
+    return payload
