@@ -100,3 +100,15 @@
 - **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 另批后固定驱动、游标所有者、session/server/revision；单独审查 bootstrap 表缺失预期与真实错误分类。
 - **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
 - **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
+
+### STEP-07 — Fixed CLI and Exec entry
+
+- **P0_ID / STATUS:** P0-26/G02 / `REUSED_NO_NEW_IMPLEMENTATION`。
+- **PR / 固定候选:** 当前步骤草稿 PR 正文记录固定 Base、HEAD、Tree 和各 Blob；前置 [#159](https://github.com/ccczzzh/CoupleJudge/pull/159)。
+- **REUSED_ASSETS:** 复用 `trusted_helper.phase_command/validate_exec`、`transport.BoundTransport` 的回执和非零退出终止，`migration_branch.activate_live` 保持 HOLD。
+- **ACTUAL_CHANGES:** 仅登记复用/阻塞；无源码或工作流改动。
+- **TEST_EVIDENCE:** 无新增执行；原有效离线范围复用，不重跑。
+- **BLOCKER / REMAINING_WORK:** 真实工具链、已审 MySQL 配置与 exec 对象归属未绑定；离线命令使用 fixture 参数，不能直接用于现场。
+- **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 使用实际已审配置核对 argv/镜像/phase/Helper 与 Exec 前后回执，加固定校验后另行取得执行授权。
+- **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
+- **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
