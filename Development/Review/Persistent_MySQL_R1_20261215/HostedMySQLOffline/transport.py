@@ -280,6 +280,8 @@ class BoundTransport:
         """Offline classification only. Does not dispatch or enable Exec."""
         need(not self.closed,"transport closed; no retry")
         try:
+            need(callable(self.connector) and self._connection_scope is None,
+                 "fixture-only Exec classification required")
             need(hex64(exec_id) and type(out) is bytes and type(err) is bytes
                  and len(out)+len(err)<=MAX_BODY,"invalid Exec evidence")
             row=json_object(raw_inspect)
