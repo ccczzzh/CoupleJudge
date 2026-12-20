@@ -52,3 +52,15 @@
 - **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 先证明专用 Daemon/专用权限且没有其他写入方，或提供受审查的 Engine 端原子机制；另批后验证冲突、存续和未知结果。
 - **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
 - **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
+
+### STEP-03 — Dynamic mutation recipe binding
+
+- **P0_ID / STATUS:** P0-26/G02 / `BLOCKED`。
+- **PR / 固定候选:** 当前步骤草稿 PR 正文记录固定 Base、HEAD、Tree 和各 Blob；前置 [#155](https://github.com/ccczzzh/CoupleJudge/pull/155)。
+- **REUSED_ASSETS:** 复用 #145 `MutationRecipe`、#139 `transport.IdentitySlots/resolve_operation` 和 `trusted_helper.AllocationReceipts`。
+- **ACTUAL_CHANGES:** 仅登记复用/阻塞；无源码或工作流改动。
+- **TEST_EVIDENCE:** 无新增执行；原有效离线范围复用，不重跑。
+- **BLOCKER / REMAINING_WORK:** 固定离线配方/符号槽位不能证明动态 ID 来自同一授权且独占的创建操作。
+- **BLOCKER_DEPENDENCY / RESUME_CONDITION:** STEP-01/02 达标后，确定真实创建回执的来源/资源不可转用约束，再核对 grant/run/attempt/generation、已消费授权和逐条操作序列。
+- **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
+- **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
