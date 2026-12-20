@@ -1,0 +1,13 @@
+Python 3.12.16
+$ python -B -m unittest -v test_sql_driver_fixture
+test_driver_exception_neither_retried_nor_leaked (test_sql_driver_fixture.CursorTests.test_driver_exception_neither_retried_nor_leaked) ... ok
+test_integrates_with_existing_identity_capture (test_sql_driver_fixture.CursorTests.test_integrates_with_existing_identity_capture) ... ok
+test_live_entry_rejected (test_sql_driver_fixture.CursorTests.test_live_entry_rejected) ... ok
+test_multiple_rows_and_invalid_scalar_rejected (test_sql_driver_fixture.CursorTests.test_multiple_rows_and_invalid_scalar_rejected) ... ok
+test_sql_outside_sequence_rejected_before_cursor_access (test_sql_driver_fixture.CursorTests.test_sql_outside_sequence_rejected_before_cursor_access) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+EXIT_CODE=0
