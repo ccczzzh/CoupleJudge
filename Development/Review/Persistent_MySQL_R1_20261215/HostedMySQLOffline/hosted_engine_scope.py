@@ -8,6 +8,7 @@ No automatic recovery/cleanup after uncertain mount or Engine results.
 """
 from contextlib import contextmanager
 import os
+import hashlib
 from pathlib import Path
 import re
 import socket
@@ -18,7 +19,7 @@ import time
 from authorization import Hold, STAGE, canonical, hex64, need
 from engine_identity import _bind_launched_peer, _pinned_linux_process, observe_endpoint
 from trusted_helper import process_start
-from transport import BoundTransport, _generation_shape, open_peer
+from transport import BoundTransport, Generation, _generation_shape, open_peer
 
 
 def _mounts(text):
@@ -210,3 +211,144 @@ def _hosted_observations(pin, child, lease, operations, slots, scope_check):
 
     return BoundTransport(pin, operations, lease, None, time.monotonic, slots,
                           connection_scope=connection_scope)
+
+
+def _file_signature(st):
+    return (st.st_dev, st.st_ino, st.st_mode, st.st_uid,
+            st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+
+def _dockerd_identity(expected_sha256):
+    """Check future independently reviewed runner pin; never discover/approve one."""
+    need(hex64(expected_sha256), "reviewed dockerd SHA256 required")
+    for directory in ("/usr", "/usr/bin"):
+        _root_dir(directory)
+    with open("/usr/bin/dockerd", "rb", opener=lambda path, flags: os.open(
+            path, flags | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK)) as stream:
+        before = os.fstat(stream.fileno())
+        need(stat.S_ISREG(before.st_mode) and before.st_uid == 0
+             and not before.st_mode & 0o022 and before.st_mode & 0o100,
+             "untrusted dockerd executable")
+        need(hashlib.file_digest(stream, "sha256").hexdigest() == expected_sha256,
+             "dockerd digest mismatch")
+        after = os.fstat(stream.fileno())
+        node = os.lstat("/usr/bin/dockerd")
+        need(_file_signature(before) == _file_signature(after) == _file_signature(node), "dockerd drift")
+        return _file_signature(before)
+
+
+def _no_existing_daemon():
+    # Reuse the reviewed hosted fixture's procfs scan; never stop system units.
+    for path in Path("/proc").glob("[0-9]*/comm"):
+        try:
+            need(path.read_text().strip() != "dockerd", "existing daemon; hold")
+        except FileNotFoundError:
+            continue
+    for path in ("/run/docker.sock", "/var/run/docker.sock"):
+        need(not os.path.lexists(path), "default endpoint exists; hold")
+
+
+@contextmanager
+def _launch_hosted_child(lease, endpoint, scope_check, *, dockerd_sha256):
+    """Non-activated launch adapter; same reviewed fixture flags, no API writes.
+
+    The exact dockerd digest must come from the separately approved runner
+    configuration; this function does not authenticate that configuration or
+    extend the grant. Requires one trusted root supervisor and private scope.
+    No automatic process termination, resource reuse, or retry: the reviewed
+    disposable runner owns cleanup even after an unknown startup outcome.
+    """
+    need(os.geteuid() == 0 and callable(scope_check), "trusted supervisor required")
+    record = _lease_record(lease)
+    run = record["run_id"]
+    need(endpoint == f"/run/cj-p026-{run}/e.sock", "launch endpoint mismatch")
+    sock = Path(endpoint)
+    work = Path("/run") / ("cj-p026-engine-" + run)
+    active = False
+    try:
+        scope_check()
+        _marker_check(record)
+        _no_existing_daemon()
+        initial = _dockerd_identity(dockerd_sha256)
+        need(not os.path.lexists(sock), "launch endpoint already exists")
+        # Exclusive directory is a second persistent one-attempt fence, not a grant.
+        work.mkdir(mode=0o700, exist_ok=False)
+        work_id = _root_dir(work, 0o700)
+        with (work / "daemon.json").open("xb") as config:
+            config.write(b"{}")
+        scope_check()
+        _marker_check(record)
+        _no_existing_daemon()
+        need(_dockerd_identity(dockerd_sha256) == initial
+             and _root_dir(work, 0o700) == work_id and not os.path.lexists(sock)
+             and time.monotonic() < lease["deadline"], "launch prerequisites drift")
+        # Reuse exact reviewed independent Engine flags, not a new daemon design.
+        with (work / "daemon.log").open("xb") as log:
+            child = subprocess.Popen([
+                "/usr/bin/dockerd", "--config-file", str(work / "daemon.json"),
+                "--host", "unix://" + endpoint, "--pidfile", str(work / "engine.pid"),
+                "--data-root", str(work / "data"), "--exec-root", str(work / "run"),
+                "--storage-driver", "vfs", "--bridge", "none", "--iptables=false",
+                "--ip6tables=false", "--ip-forward=false", "--ip-masq=false",
+                "--userland-proxy=false", "--group", "root",
+            ], stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                env={"PATH": "/usr/bin:/bin", "HOME": str(work)}, cwd=work, umask=0o077)
+        start = process_start(child.pid)
+        with _pinned_linux_process(child.pid, start) as live:
+            active = True
+
+            def check():
+                need(active and child.poll() is None and time.monotonic() < lease["deadline"],
+                     "launch scope unavailable")
+                scope_check()
+                _marker_check(record)
+                live()
+                need(_root_dir(work, 0o700) == work_id
+                     and _file_signature(os.lstat("/usr/bin/dockerd")) == initial
+                     and _file_signature(os.stat(f"/proc/{child.pid}/exe")) == initial
+                     and _cookie(f"/proc/{child.pid}/ns/mnt") == _cookie("/proc/self/ns/mnt"),
+                     "launched executable or namespace mismatch")
+                need(time.monotonic() < lease["deadline"], "launch scope expired")
+
+            end = min(lease["deadline"], time.monotonic() + 30)
+            while True:
+                check()
+                need(time.monotonic() < end, "launch endpoint deadline")
+                try:
+                    st = os.lstat(sock)
+                except FileNotFoundError:
+                    time.sleep(0.1)
+                    continue
+                break
+            need(stat.S_ISSOCK(st.st_mode) and st.st_uid == 0, "invalid launched socket")
+            # Private root-only directory established before Popen. No unrelated chmod.
+            os.chmod(sock, 0o600)
+            final = os.lstat(sock)
+            need((final.st_dev, final.st_ino) == (st.st_dev, st.st_ino)
+                 and stat.S_ISSOCK(final.st_mode) and final.st_uid == 0
+                 and stat.S_IMODE(final.st_mode) == 0o600, "launch socket drift")
+            pin = Generation(endpoint, final.st_dev, final.st_ino, child.pid, start)
+            check()
+            # One peer-proof connection, no API bytes and no connect retry.
+            with _connect_hosted_peer(pin, child, lease["deadline"], check):
+                pass
+            check()
+            yield pin, child, check
+            check()
+    except (OSError, ValueError, LookupError, subprocess.SubprocessError) as exc:
+        raise Hold("hosted launch uncertain; preserve; no retry") from exc
+    finally:
+        active = False
+
+
+@contextmanager
+def _hosted_launch_observations(lease, operations, slots, *, dockerd_sha256):
+    """Internal composition for the future reviewed supervisor; not an entrypoint.
+
+    The caller still owns prior runtime pin verification, namespace creation,
+    allocation evidence, the real grant, and disposable runner retirement.
+    """
+    with _prepare_private_endpoint(lease) as (endpoint, scope_check):
+        with _launch_hosted_child(lease, endpoint, scope_check, dockerd_sha256=dockerd_sha256) as (
+                pin, child, launch_check):
+            yield _hosted_observations(pin, child, lease, operations, slots, launch_check)

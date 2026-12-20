@@ -1,5 +1,9 @@
 # BTWN / CoupleJudge — Daily Handover 2026-12-20 EOD
 
+## STEP-01 真实启动适配（草稿）
+
+2026-12-20 — 在 #167 固定 HEAD `8f741b93af2fc4ef7905f3f1a5b25fb08495854b` 上新增 STEP-01 真实启动适配非激活候选：复用 #130/#136 固定独立 dockerd 启动参数、#165 pidfd/peer、#166 私有 scope、#167 同连接 GET 观察；固定 `/usr/bin/dockerd` 的预审 SHA-256 输入、进程 executable/mount namespace、独占新工作目录、private Socket 0600 与单次 peer-proof 连接相接，最终 scope 与 existing BoundTransport 组合。13/13 新增定向 mock 测试，exit 0；未启动 Engine/连接真实 Socket/实际挂载，未重跑历史有效测试。尚未确立 runner 工具 pin 审核及 grant pin 接线、外层 namespace 与实际运行入口、独占 API 写入及 TOCTOU 原子边界、Controller/Helper 实际写入。STEP-01/02=PARTIAL_BLOCKED；P0-26=OPEN；RUNTIME_AUTHORIZATION=HOLD；CI_PASS=NOT_ESTABLISHED；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28/P0-29=OPEN；STEP-20=PARTIAL；G04/G05=OPEN；V1=NO-GO。草稿未合并，不解锁后续17项。
+
 ## 同连接只读传输接线（草稿）
 
 2026-12-20 — 在 #166 固定 HEAD `a3569209c51404d53592c33505674fe779ba0343` 上完成 STEP-01/02 同连接只读传输接线候选：复用 BoundTransport 原固定 GET allowlist 与 IdentitySlots、PR165 launch child/pidfd peer guard、PR166 私有端点 scope，真实 socket 工厂接线源仅非激活。响应须通过同一连接 scope 退出/关闭和期限检查后才可推进游标；最终校验失败或响应不完整 terminal UNKNOWN_NO_RETRY，不返回结果/不重试。14/14（8项新测试、6项实际受影响的既有 Transport 定向回归）通过，未重复未受影响测试。STEP-01/02 PARTIAL_BLOCKED；真实启动入口、专用 VM 可信域与独占写入实证、实际分配/Helper/SQL/CLI/Exec 未闭合。
