@@ -1,0 +1,16 @@
+Python 3.12.16
+Command: python -B -m unittest -v test_mutation_recipe.MutationRecipeTests.test_bound_closed_assignment_is_terminal test_mutation_recipe.MutationRecipeTests.test_failed_transcript_cannot_reopen test_mutation_recipe.MutationRecipeTests.test_bound_cursor_cannot_rewind test_mutation_recipe.MutationRecipeTests.test_bound_cursor_cannot_skip test_mutation_recipe.MutationRecipeTests.test_failed_peer_cannot_retry_original_or_next test_mutation_recipe.MutationRecipeTests.test_private_cursor_state_cannot_be_replaced_or_deleted test_mutation_recipe.MutationRecipeTests.test_one_binding_and_next_operation_drift test_mutation_recipe.MutationRecipeTests.test_bound_transcript_keeps_enforcing_recipe_after_assignment_attempts
+test_bound_closed_assignment_is_terminal (test_mutation_recipe.MutationRecipeTests.test_bound_closed_assignment_is_terminal) ... ok
+test_failed_transcript_cannot_reopen (test_mutation_recipe.MutationRecipeTests.test_failed_transcript_cannot_reopen) ... ok
+test_bound_cursor_cannot_rewind (test_mutation_recipe.MutationRecipeTests.test_bound_cursor_cannot_rewind) ... ok
+test_bound_cursor_cannot_skip (test_mutation_recipe.MutationRecipeTests.test_bound_cursor_cannot_skip) ... ok
+test_failed_peer_cannot_retry_original_or_next (test_mutation_recipe.MutationRecipeTests.test_failed_peer_cannot_retry_original_or_next) ... ok
+test_private_cursor_state_cannot_be_replaced_or_deleted (test_mutation_recipe.MutationRecipeTests.test_private_cursor_state_cannot_be_replaced_or_deleted) ... ok
+test_one_binding_and_next_operation_drift (test_mutation_recipe.MutationRecipeTests.test_one_binding_and_next_operation_drift) ... ok
+test_bound_transcript_keeps_enforcing_recipe_after_assignment_attempts (test_mutation_recipe.MutationRecipeTests.test_bound_transcript_keeps_enforcing_recipe_after_assignment_attempts) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.026s
+
+OK
+Exit code: 0
