@@ -1,0 +1,21 @@
+# 非 GitHub Actions 配置：工作流审阅用调用约定。禁止复制安装或发起运行。
+format: CJ_P026_HOSTED_SPECIALTY_POST_CONSUMPTION_DRAFT_V1
+registered: false
+workflow_path_candidate: .github/workflows/p026-hosted-mysql.yml
+runtime_authorization: HOLD
+post_consumption:
+  callable: hosted_specialty_workflow_step.post_consumption_specialty_step
+  same_process_as_trusted_supervisor: required
+  inputs:
+    - independently reviewed immutable observed_pins
+    - current verified GitHub run environment
+    - already consumed lease and existing marker, no old marker-only grant
+    - approved directory FD and basename
+    - fixed V2 dependency lock bytes and existing recipe
+  output: NOT_EXECUTED read-only evidence
+  failure: HOLD without retry or continuation
+deployment_blockers:
+  - reviewed fixed supervisor bootstrap and same-process authorization handoff
+  - actual Runner image and interpreter identity evidence
+  - separately reviewed workflow bytes and protected environment
+  - Owner activation and single-run authorization are separate
