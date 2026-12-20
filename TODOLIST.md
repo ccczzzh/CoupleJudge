@@ -1,5 +1,7 @@
 # 之间 · BTWN / CoupleJudge — V1.0 P0 主开发 TODO 与发行路线
 
+> 2026-12-20 — 后续连续开发草稿（不改变权威状态）：以 `1d83290` 核对 26 项现有缺口；仅 P0-29 / PRI-03.2 的最小拒绝事件离线候选有源码增量（5/5 定向自检，待独立审查），其余保持原前置或限定复用。见[执行台账与统一交接](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#后续-30-步授权统一执行台账及独立审核交接2026-12-20)。
+
 > 2026-12-20 — Owner 接受 [#154–163 合并预检及独立审核登记](https://github.com/ccczzzh/CoupleJudge/pull/154#issuecomment-7888874921)，十个固定 HEAD 已按依赖顺序通过普通 PR Merge Commit 合并，实际源码集成基线 `49eef7dc49040a1095f18e31081152d60b57b18f`，Tree `ebfb6c73970d800ea5bd88b78e38b8d972cefa65`。10/10 父链与 Tree、29/29 项净差异 Blob 匹配；未发现新增 Actions Run。#154 旁支证据 `993d1ec0de5aa3b02bab7d88bbd6feab4dfb3219` 未纳入合并。复用 #154 证据限定复审及 #155–163 九项 PASS_SCOPED，未重复测试。仅离线范围，不构成真实运行或发行验收。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO；CI_PASS=NOT_ESTABLISHED。 [完整合并回读及剩余依赖](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。剩余 P0-26 依赖：可信实际 Daemon/Generation 与同连接身份、独占写入方/TOCTOU 原子边界、真实分配动态 ID 和一次性授权绑定、源与独立 Volume 出处、独立 Helper 及凭据生命周期、可信 SQL Session / CLI / Exec、真实迁移、独立恢复、H3/完整 G02 验收。下一步先确认可信独占 Engine 的最小可行路径及授权边界；未经另行授权不得连接、执行或部署，不再新增仅重复模拟的组件。 工时 64–109 / 70–121 h，实际 UNKNOWN，预算 TBD。
 
 > 历史候选状态（已由上方记录覆盖）：2026-12-20 — [P0-26 后续十步（同一台账）](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-20后续十步非激活接线新批次)：基于 `c12ef68`。仅 STEP-01/04/06 非激活增量和 STEP-10 受影响集成；其余复用或登记独占、真实授权/执行依赖。待统一独立审核；无新增 P0，G02 BLOCKED / V1 NO-GO。

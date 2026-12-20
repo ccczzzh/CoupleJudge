@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN — 全项目开发历程与后续实施路线
 
+2026-12-20 后续连续开发（草稿）：基于 `1d83290` 完成复用核对，仅 P0-29 事件字段离线候选有源码增量；其他仍受现行门禁约束。[统一执行台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
 截至 2026-12-20，固定源码合并基线 Main `49eef7dc49040a1095f18e31081152d60b57b18f`（后续同一授权文档同步不改变运行源码）。Owner 要求的历史导航，不是第二份 TODO，不新增 P0，不授予运行权限。当前状态以 [TODOLIST.md](../TODOLIST.md) 为准，工时以 [RELEASE_EFFORT_ESTIMATE.md](../RELEASE_EFFORT_ESTIMATE.md) 为准，错误和身份以 [LESSONS_LEARNED.md](LESSONS_LEARNED.md)、[BASELINE_REGISTRY.json](BASELINE_REGISTRY.json) 为准。执行前读取 [PROJECT_CONTROL_CENTER.md](../PROJECT_CONTROL_CENTER.md)、[AGENTS.md](../AGENTS.md)。原 2026-12-19 固定 Main `0446196ddc44b57003d0f0ec1e06bbabf1bad289` 的历史证据链接保留。
 
 ## 1. 历史交接与早期开发
