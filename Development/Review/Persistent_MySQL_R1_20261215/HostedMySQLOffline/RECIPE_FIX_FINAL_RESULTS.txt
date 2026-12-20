@@ -1,0 +1,15 @@
+Python 3.12.16
+test_bound_recipe_full_fixture_sequence (test_mutation_recipe.MutationRecipeTests.test_bound_recipe_full_fixture_sequence) ... ok
+test_definition_cannot_be_reassigned (test_mutation_recipe.MutationRecipeTests.test_definition_cannot_be_reassigned) ... ok
+test_grant_pin_mismatch_fails_before_operations (test_mutation_recipe.MutationRecipeTests.test_grant_pin_mismatch_fails_before_operations) ... ok
+test_live_entry_still_hold (test_mutation_recipe.MutationRecipeTests.test_live_entry_still_hold) ... ok
+test_modified_operation_before_any_operation (test_mutation_recipe.MutationRecipeTests.test_modified_operation_before_any_operation) ... ok
+test_new_pin_cannot_use_legacy_route (test_mutation_recipe.MutationRecipeTests.test_new_pin_cannot_use_legacy_route) ... ok
+test_one_binding_and_next_operation_drift (test_mutation_recipe.MutationRecipeTests.test_one_binding_and_next_operation_drift) ... ok
+test_wrong_source_or_peer_before_any_operation (test_mutation_recipe.MutationRecipeTests.test_wrong_source_or_peer_before_any_operation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.448s
+
+OK
+EXIT_CODE=0

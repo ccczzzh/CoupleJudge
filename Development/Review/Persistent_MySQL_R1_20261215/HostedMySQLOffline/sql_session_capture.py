@@ -16,7 +16,8 @@ class ReadOnlySessionCapture:
             keys = ("helper_pid", "helper_start", "helper_namespace", "proof_sha256", "command_sha256")
             witness = {k: ipc[k] for k in keys}
             need(type(witness["helper_pid"]) is int and witness["helper_pid"] > 0
-                 and all(type(witness[k]) is str and witness[k] for k in keys[1:3])
+                 and type(witness["helper_start"]) is int and witness["helper_start"] > 0
+                 and type(witness["helper_namespace"]) is str and witness["helper_namespace"]
                  and ipc.get("kind") == "LOCAL_IPC_PROOF_ONLY"
                  and all(hex64(witness[k]) for k in keys[3:]), "missing Helper evidence")
             need(witness["command_sha256"] == digest(canonical(command)), "Helper command drift")

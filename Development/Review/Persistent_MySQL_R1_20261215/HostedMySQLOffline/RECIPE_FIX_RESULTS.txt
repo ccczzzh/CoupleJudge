@@ -1,0 +1,47 @@
+Python 3.12.16
+test_mutation_recipe (unittest.loader._FailedTest.test_mutation_recipe) ... ERROR
+test_mutation_recipe (unittest.loader._FailedTest.test_mutation_recipe) ... ERROR
+
+======================================================================
+ERROR: test_mutation_recipe (unittest.loader._FailedTest.test_mutation_recipe)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mutation_recipe
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cjfix/test_mutation_recipe.py", line 9, in <module>
+    from test_engine_lifecycle import Scenario
+  File "/tmp/cjfix/test_engine_lifecycle.py", line 9, in <module>
+    from test_controller_helper import Harness
+  File "/tmp/cjfix/test_controller_helper.py", line 8, in <module>
+    from test_offline import fixture, target, inspect_fixture, restore_witness, response, FakeSocket, st, GEN, NOW, RID, h
+  File "/tmp/cjfix/test_offline.py", line 16, in <module>
+    import migration_branch as mb
+ModuleNotFoundError: No module named 'migration_branch'
+
+
+======================================================================
+ERROR: test_mutation_recipe (unittest.loader._FailedTest.test_mutation_recipe)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mutation_recipe
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cjfix/test_mutation_recipe.py", line 9, in <module>
+    from test_engine_lifecycle import Scenario
+  File "/tmp/cjfix/test_engine_lifecycle.py", line 9, in <module>
+    from test_controller_helper import Harness
+  File "/tmp/cjfix/test_controller_helper.py", line 8, in <module>
+    from test_offline import fixture, target, inspect_fixture, restore_witness, response, FakeSocket, st, GEN, NOW, RID, h
+  File "/tmp/cjfix/test_offline.py", line 16, in <module>
+    import migration_branch as mb
+ModuleNotFoundError: No module named 'migration_branch'
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (errors=2)
+EXIT_CODE=1
