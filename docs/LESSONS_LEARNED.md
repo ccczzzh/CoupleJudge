@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.42
+**Version:** 4.43
 
 **Created / updated:** 2026-12-20 (Europe/London)
 
@@ -137,6 +137,7 @@
 | [CJ-LL-121](#cj-ll-121--omitted-dependency-during-offline-test-extraction-2026-12-20) | 2026-12-20 | Omitted pinned dependency at extraction | RESOLVED_SCOPED_OFFLINE / original loader errors retained |
 | [CJ-LL-122](#cj-ll-122--offline-test-loader-selected-stale-module-2026-12-20) | 2026-12-20 | Offline loader selected a stale scratch module | RESOLVED_SCOPED_OFFLINE / initial errors retained |
 | [CJ-LL-123](#cj-ll-123--specialty-preflight-test-started-before-checkout-finished-2026-12-20) | 2026-12-20 | Specialty preflight test started before checkout finished | RESOLVED_SCOPED_OFFLINE / initial error retained |
+| [CJ-LL-124](#cj-ll-124--specialty-entry-fixture-used-generic-plan-pin-2026-12-20) | 2026-12-20 | Specialty entry fixture used generic plan pin | RESOLVED_SCOPED_OFFLINE / initial errors preserved |
 
 ## 3. Detailed records / 详细记录
 
@@ -2031,3 +2032,9 @@ Version 4.40 separates the recorded root causes; historical CJ-LL-117 uncertain-
 - **范围：** 固定 #175 上的专项入口开发自检。测试启动与后台候选文件 checkout 并行，`hosted_engine_scope` 尚未落盘；首次 unittest 在装载阶段 `ModuleNotFoundError`、exit 1，未执行候选行为。
 - **登记及修正：** 复测前独立登记此准备错误。使用只读固定 Git 源重新取得 47 个既有 Python 文件并逐一核对 Git Blob 后，再执行新增测试。源码/测试没有为此准备错误变动。
 - **证据：** [首次失败](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_PREFLIGHT_INITIAL_RESULTS.txt)（仅工作目录和 Python 安装路径脱敏）、[最终 7/7，exit 0](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_PREFLIGHT_RESULTS.txt)。防再发：等待候选依赖落盘并验身份再启动，不凭后台命令返回 session ID 判断完成。仅离线恢复，不代表 CI 或真实运行。
+
+### CJ-LL-124 — Specialty entry fixture used generic plan pin (2026-12-20)
+
+- 泛用授权 fixture 默认 plan 摘要不等于既有 Controller PLAN。首轮 6 项在 `HostedAllocationRecipe` 的 `setUp` 报 `Hold: hosted recipe pins`，没有执行断言。
+- 初次失败先登记，保留[初始输出](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_ENTRY_INITIAL_RESULTS.txt)。仅让测试 fixture 使用 `plan_hash(PLAN)`（现有 Controller 的规范 plan），入口源码未改；再执行[原始定向结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_ENTRY_RESULTS.txt)，6/6、退出 0。公开输出只隐去开发目录前缀。
+- 防再发：跨组件集成夹具从既有约束生成固定输入，不为通过夹具放宽生产允许条件。两轮不累计，不作为 CI 或真实 Runner 证明。

@@ -1,0 +1,19 @@
+BASE=18b3a5f839410d25614b2bae700c45873fc25856
+WORKDIR=verified HostedMySQLOffline candidate modules
+COMMAND=python3 -B -m unittest -v test_hosted_specialty_entry
+VERIFIED_EXISTING_PYTHON_BLOBS=49
+Python 3.12.16
+9fd1bc4716c50dae22f9836f6718ecb72acff32d5ddb3b2743b7ea8d8a16ef0f  hosted_specialty_entry.py
+72f0e8bd43ee8a0d08a91a2de9d7e45296ad7cbc1aefd413c8804bed5e140f25  test_hosted_specialty_entry.py
+test_different_run_or_runner_stops_before_reads (test_hosted_specialty_entry.HostedSpecialtyEntryTests.test_different_run_or_runner_stops_before_reads) ... ok
+test_mismatched_output_is_not_forwarded (test_hosted_specialty_entry.HostedSpecialtyEntryTests.test_mismatched_output_is_not_forwarded) ... ok
+test_real_preflight_composes_under_same_run_without_launch (test_hosted_specialty_entry.HostedSpecialtyEntryTests.test_real_preflight_composes_under_same_run_without_launch) ... ok
+test_remote_execution_drift_stops_before_preflight (test_hosted_specialty_entry.HostedSpecialtyEntryTests.test_remote_execution_drift_stops_before_preflight) ... ok
+test_terminal_run_after_preflight_discards_evidence (test_hosted_specialty_entry.HostedSpecialtyEntryTests.test_terminal_run_after_preflight_discards_evidence) ... ok
+test_wrong_workflow_blob_stops_before_preflight (test_hosted_specialty_entry.HostedSpecialtyEntryTests.test_wrong_workflow_blob_stops_before_preflight) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.043s
+
+OK
+EXIT_CODE=0
