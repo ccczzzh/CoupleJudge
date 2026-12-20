@@ -22,3 +22,21 @@
 未手动触发 Actions，未写 main，未签发 Grant、创建 Secret、操作 Docker/MySQL 或执行 Alembic/Exec、迁移或恢复。原清单工时相加 **19–33 小时**，是任务初估，不是本批实际耗时，也不能作为 V1 剩余工时扣减。按 [项目估算入口](/RELEASE_EFFORT_ESTIMATE.md) 单独持续管理。
 
 本轮整改、历史命令能否核实及后续恢复点见[当天交接](../BTWN_V1_0_Daily_Handover_2026-12-20_EOD.md)。运行及发行门禁不变。
+
+## 2026-12-20：后续十步非激活接线（新批次）
+
+固定 main `c12ef685c913947597abe2ae9f9b4e4c070275b6`，源码合并点 `fc885c6e8ebf002134ab0eabf092df9d49d8a8ba`，Owner 已授权连续离线开发与十个草稿 PR。历史批次内容保留。复用 [第四轮审核](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7888097082)、[合并归档](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7888251048)、[Reusable INDEX](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md) 的 B4 参考项（未据此复制/发布新工具）。PR 说明是固定 Base、HEAD、Tree 与变更 Blob 的登记入口；文件正文不能自指本提交 SHA。
+
+权限：RUNTIME_AUTHORIZATION=HOLD；CI_PASS=NOT_ESTABLISHED；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。
+
+### STEP-01 — Engine trusted identity adapter
+
+- **P0_ID / STATUS:** P0-26/G02 / `PARTIAL_BLOCKED`。
+- **PR / 固定候选:** 当前步骤草稿 PR 正文记录固定 Base、HEAD、Tree 和各 Blob；前置 `main @ c12ef685c913947597abe2ae9f9b4e4c070275b6`。
+- **REUSED_ASSETS:** 复用 #139 的 `transport.open_peer` 与 #146 的 `engine_identity.observe_endpoint/bind_fixture`；Generation 仍必须预先批准。
+- **ACTUAL_CHANGES:** 加只读 Linux pidfd 生存期观察，仍要求预批准 Generation；不拨号。
+- **TEST_EVIDENCE:** 6/6；首次有 6 个加载错误，隔离后只改运行器，不改候选；见 CJ-LL-122。 [STEP01_INITIAL_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/STEP01_INITIAL_RESULTS.txt)、[STEP01_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/STEP01_RESULTS.txt)
+- **BLOCKER / REMAINING_WORK:** 真实 Daemon 启动来源、受批准 Generation 和同一连接的现场验证缺失。
+- **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 在另获授权的独立环境由可信启动方提供固定 socket/PID 启动身份，核对生命周期与绑定；不信任首次观察。
+- **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
+- **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。

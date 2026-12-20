@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.40
+**Version:** 4.41
 
 **Created / updated:** 2026-12-20 (Europe/London)
 
@@ -135,6 +135,7 @@
 | [CJ-LL-119](#cj-ll-119--shell-argument-limit-during-test-preparation-2026-12-20) | 2026-12-20 | Shell argument limit before tests | RESOLVED_SCOPED / NOT_VERIFIED ordering |
 | [CJ-LL-120](#cj-ll-120--helper-starttime-type-mismatch-in-offline-integration-2026-12-20) | 2026-12-20 | Helper starttime type mismatch | RESOLVED_SCOPED_OFFLINE / historical HOLD retained / NOT_VERIFIED ordering |
 | [CJ-LL-121](#cj-ll-121--omitted-dependency-during-offline-test-extraction-2026-12-20) | 2026-12-20 | Omitted pinned dependency at extraction | RESOLVED_SCOPED_OFFLINE / original loader errors retained |
+| [CJ-LL-122](#cj-ll-122--offline-test-loader-selected-stale-module-2026-12-20) | 2026-12-20 | Offline loader selected a stale scratch module | RESOLVED_SCOPED_OFFLINE / initial errors retained |
 
 ## 3. Detailed records / 详细记录
 
@@ -2017,3 +2018,9 @@ Version 4.39 records pre-test registration and scoped follow-up of existing CJ-L
 - Scope: earlier Recipe remediation. Missing pinned migration_branch.py produced two loader errors before any test method executed. Restored the pinned dependency; preserved [initial output](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/RECIPE_FIX_RESULTS.txt) and [retry](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/RECIPE_FIX_RETRY_RESULTS.txt). Distinct from the shell limit and SQL type mismatch; no historical rerun to backfill evidence.
 
 Version 4.40 separates the recorded root causes; historical CJ-LL-117 uncertain-delivery findings remain unchanged.
+
+### CJ-LL-122 — Offline test loader selected stale module (2026-12-20)
+
+- Trigger: STEP-01 test preparation for fixed Main `c12ef685c913947597abe2ae9f9b4e4c070275b6`. The first runner added its pinned finder after the default path finder, so existing scratch code shadowed the candidate `engine_identity` module. Six loader/setup errors; the candidate was not exercised by that attempt. This differs from CJ-LL-121's missing dependency.
+- Containment: kept [initial output](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/STEP01_INITIAL_RESULTS.txt) and [initial harness](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/STEP01_RUNNER_INITIAL.py.txt). Recorded the observed error locally before repeating; no remote first-registration order claimed. Changed only the runner precedence; same intended source/test hashes before and after. The [revised harness](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/STEP01_RUNNER_FINAL.py.txt) prints module origins and the [retest](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/STEP01_RESULTS.txt) has 6/6, exit 0. Artifact displays replace local paths with placeholders; output otherwise preserved. No runtime activation.
+- Prevention: load fixed candidate modules before scratch path lookup, assert the observed loaded module origin/hash before interpreting test results, and preserve preparation failures separately from candidate results.

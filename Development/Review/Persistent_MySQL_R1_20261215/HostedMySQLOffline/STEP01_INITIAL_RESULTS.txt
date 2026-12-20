@@ -1,0 +1,74 @@
+Python: 3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]
+Baseline: c12ef685c913947597abe2ae9f9b4e4c070275b6
+engine_identity.py SHA256: 8bb8046878ce945c69b1ef51b6a8fd1cf1b3366724581a8ee0df0879b3250b97
+test_engine_process_pin.py SHA256: f9346a44e92b59e3621e548d9f3ba604d87e8ba6f2e64d78f92d79237dc437d4
+test_absent_pidfd_does_not_fall_back (test_engine_process_pin.LinuxEndpointPreflightTests.test_absent_pidfd_does_not_fall_back) ... ERROR
+test_endpoint_remains_bound_to_reviewed_pid (test_engine_process_pin.LinuxEndpointPreflightTests.test_endpoint_remains_bound_to_reviewed_pid) ... ERROR
+test_exit_after_read_invalidates_observation_and_closes_handle (test_engine_process_pin.LinuxEndpointPreflightTests.test_exit_after_read_invalidates_observation_and_closes_handle) ... ERROR
+test_kernel_handle_own_process_only (test_engine_process_pin.LinuxEndpointPreflightTests.test_kernel_handle_own_process_only) ... ERROR
+test_rejects_pidfd_with_different_procfs_pid (test_engine_process_pin.LinuxEndpointPreflightTests.test_rejects_pidfd_with_different_procfs_pid) ... ERROR
+test_rejects_pre_open_generation_mismatch (test_engine_process_pin.LinuxEndpointPreflightTests.test_rejects_pre_open_generation_mismatch) ... ERROR
+
+======================================================================
+ERROR: test_absent_pidfd_does_not_fall_back (test_engine_process_pin.LinuxEndpointPreflightTests.test_absent_pidfd_does_not_fall_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_engine_process_pin.py", line 79, in test_absent_pidfd_does_not_fall_back
+AttributeError: module 'engine_identity' has no attribute 'os'
+
+======================================================================
+ERROR: test_endpoint_remains_bound_to_reviewed_pid (test_engine_process_pin.LinuxEndpointPreflightTests.test_endpoint_remains_bound_to_reviewed_pid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_engine_process_pin.py", line 41, in test_endpoint_remains_bound_to_reviewed_pid
+AttributeError: module 'engine_identity' has no attribute 'os'
+
+======================================================================
+ERROR: test_exit_after_read_invalidates_observation_and_closes_handle (test_engine_process_pin.LinuxEndpointPreflightTests.test_exit_after_read_invalidates_observation_and_closes_handle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_engine_process_pin.py", line 56, in test_exit_after_read_invalidates_observation_and_closes_handle
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1467, in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1437, in get_original
+    raise AttributeError(
+AttributeError: <module 'engine_identity' from '<ISOLATED_WORKSPACE>/engine_identity.py'> does not have the attribute 'process_start'
+
+======================================================================
+ERROR: test_kernel_handle_own_process_only (test_engine_process_pin.LinuxEndpointPreflightTests.test_kernel_handle_own_process_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_engine_process_pin.py", line 28, in test_kernel_handle_own_process_only
+AttributeError: module 'engine_identity' has no attribute 'os'
+
+======================================================================
+ERROR: test_rejects_pidfd_with_different_procfs_pid (test_engine_process_pin.LinuxEndpointPreflightTests.test_rejects_pidfd_with_different_procfs_pid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_engine_process_pin.py", line 68, in test_rejects_pidfd_with_different_procfs_pid
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1467, in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1437, in get_original
+    raise AttributeError(
+AttributeError: <module 'engine_identity' from '<ISOLATED_WORKSPACE>/engine_identity.py'> does not have the attribute 'process_start'
+
+======================================================================
+ERROR: test_rejects_pre_open_generation_mismatch (test_engine_process_pin.LinuxEndpointPreflightTests.test_rejects_pre_open_generation_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_engine_process_pin.py", line 46, in test_rejects_pre_open_generation_mismatch
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1467, in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1437, in get_original
+    raise AttributeError(
+AttributeError: <module 'engine_identity' from '<ISOLATED_WORKSPACE>/engine_identity.py'> does not have the attribute 'process_start'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+FAILED (errors=6)
+
+Exit code: 1
