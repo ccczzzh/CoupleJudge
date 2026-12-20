@@ -23,3 +23,11 @@
 - [Lessons Learned](LESSONS_LEARNED.md) 独立根因登记已补，旧时间证据保留限制。
 - [Baseline Registry](BASELINE_REGISTRY.json) 无新增生产身份或运行 pin，不变。
 - 本交接与[索引](INDEX.md)、[历程](BTWN_PROJECT_DEVELOPMENT_CHRONOLOGY.md) 一并待独立审核；发布与实跑未关闭。
+
+## 5. 最新限定整改与恢复点
+
+2026-12-20 — PR145–153 第二轮复审 HOLD 后限定整改：#145 `bd77bead87069b7dc92e609beafeb8ef13278caa` 的 Transcript 权威游标与终态改为受保护私有状态、只读属性和单向 close；拒绝普通赋值/删除、回退、跳步、重开及失败重试。绑定、Peer、Generation、操作失配关闭。最终 8/8 定向方法（6 新负测、2 受影响旧方法），#153 仅适配 close 调用且原集成 3/3 定向复测，均 exit 0（Python 3.12.16）。中间 8/8 与 3/3 另存，不跨版本累计。#148 仅补 CJ-LL-119–121 Section 2 索引，原 4/4 不重跑。#146/147/149/150/151/152 核心源码、测试及结果按原限定证据复用，待新身份复审。历史 COMMAND_NOT_VERIFIED / NOT_VERIFIED 保留。此次为开发证据，不是独立 PASS 或 CI PASS；Main 不变、全部 Draft、运行/发行安全门禁不变。预测 64–109 / 70–121 h，实际 UNKNOWN、预算 TBD。
+
+- [最终定向结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_FIX_RESULTS.txt) 与 [最终集成结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_INTEGRATION_RESULTS.txt)，精确命令、Python 版本、输出与退出码保留；中间结果另存，不推断历史命令。仅本地模拟 Engine/SQL，实际本地 Helper IPC。普通属性防护不等同于 Python 恶意进程内反射或生产 OS 隔离。
+- [CJ-LL-119](LESSONS_LEARNED.md#cj-ll-119--shell-argument-limit-during-test-preparation-2026-12-20)、[CJ-LL-120](LESSONS_LEARNED.md#cj-ll-120--helper-starttime-type-mismatch-in-offline-integration-2026-12-20)、[CJ-LL-121](LESSONS_LEARNED.md#cj-ll-121--omitted-dependency-during-offline-test-extraction-2026-12-20) 索引/正文一致，原始证据保持。
+- 复用现有 Recipe、Transcript、Scenario、LocalPhase 和集成 Fixture，不另建工具。Reusable INDEX/ADGF 已查，本次为特定未验收候选内部修正，不独立发布资产；真实运行仍 HOLD。待独立会话只读核验最新固定身份与实际增量，不合并。

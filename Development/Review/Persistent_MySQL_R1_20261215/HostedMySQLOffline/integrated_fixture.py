@@ -35,7 +35,7 @@ def run_staged_fixture(*, source, expected_source_sha256, transcript,
         return run_offline_engine(transcript=transcript, phase_receipt=verify_phase,
                                   backend_bytes=payload,backend_sha256=expected_source_sha256,**inputs)
     except BaseException:
-        transcript.closed=True
+        transcript.close()
         raise
 
 def activate_live(*args, **kwargs):

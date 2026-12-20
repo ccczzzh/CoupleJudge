@@ -1,5 +1,7 @@
 # 之间 · BTWN / CoupleJudge — V1.0 P0 主开发 TODO 与发行路线
 
+> 2026-12-20 — PR145–153 第二轮复审 HOLD 后限定整改：#145 `bd77bead87069b7dc92e609beafeb8ef13278caa` 的 Transcript 权威游标与终态改为受保护私有状态、只读属性和单向 close；拒绝普通赋值/删除、回退、跳步、重开及失败重试。绑定、Peer、Generation、操作失配关闭。最终 8/8 定向方法（6 新负测、2 受影响旧方法），#153 仅适配 close 调用且原集成 3/3 定向复测，均 exit 0（Python 3.12.16）。中间 8/8 与 3/3 另存，不跨版本累计。#148 仅补 CJ-LL-119–121 Section 2 索引，原 4/4 不重跑。#146/147/149/150/151/152 核心源码、测试及结果按原限定证据复用，待新身份复审。历史 COMMAND_NOT_VERIFIED / NOT_VERIFIED 保留。此次为开发证据，不是独立 PASS 或 CI PASS；Main 不变、全部 Draft、运行/发行安全门禁不变。预测 64–109 / 70–121 h，实际 UNKNOWN、预算 TBD。 [定向负测](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_FIX_RESULTS.txt) · [集成结果](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_INTEGRATION_RESULTS.txt) · [当日交接](docs/BTWN_V1_0_Daily_Handover_2026-12-20_EOD.md)。
+
 > 2026-12-20：依据第二轮独立 HOLD，仅整改 PR #145–#153 的 Transcript 逐操作绑定与既有证据缺口；[当日交接](docs/BTWN_V1_0_Daily_Handover_2026-12-20_EOD.md)。草稿待独立复审；无运行、合并或发行授权。
 
 

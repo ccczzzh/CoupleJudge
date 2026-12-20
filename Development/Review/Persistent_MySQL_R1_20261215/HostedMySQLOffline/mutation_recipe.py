@@ -38,23 +38,31 @@ class MutationRecipe:
 
     def bind(self, transcript, lease, pins):
         with _lock:
-            need(self not in _bindings and transcript.pos==0
-                 and transcript.g==self._generation and lease.get("consumed") is True
-                 and lease.get("attempt")==1 and hex64(lease.get("grant_hash"))
-                 and pins.get("mutation_recipe_sha256")==lease.get("mutation_recipe_sha256")==self.sha256
-                 and lease.get("pins_hash")==digest(canonical(pins))
-                 and tuple(op for op,_ in transcript.rows)==self._operations,
-                 "mutation recipe/lease/peer drift")
+            try:
+                need(self not in _bindings and not transcript.closed and transcript.pos==0
+                     and transcript.g==self._generation and lease.get("consumed") is True
+                     and lease.get("attempt")==1 and hex64(lease.get("grant_hash"))
+                     and pins.get("mutation_recipe_sha256")==lease.get("mutation_recipe_sha256")==self.sha256
+                     and lease.get("pins_hash")==digest(canonical(pins))
+                     and tuple(op for op,_ in transcript.rows)==self._operations,
+                     "mutation recipe/lease/peer drift")
+            except Hold:
+                transcript.close()
+                raise
             _bindings[self]=(self.sha256,transcript)
 
     def check(self, transcript, operation):
         with _lock:
             binding=_bindings.get(self)
-            need(binding is not None and binding[0]==self.sha256
-                 and binding[1] is transcript and transcript.g==self._generation
-                 and transcript.pos<len(self._operations)
-                 and operation==self._operations[transcript.pos],
-                 "mutation recipe operation/peer drift")
+            try:
+                need(binding is not None and binding[0]==self.sha256
+                     and binding[1] is transcript and not transcript.closed and transcript.g==self._generation
+                     and transcript.pos<len(self._operations)
+                     and operation==self._operations[transcript.pos],
+                     "mutation recipe operation/peer drift")
+            except Hold:
+                transcript.close()
+                raise
 
 def activate_live(*args,**kwargs):
     raise Hold("HOLD: fixture recipe is not real exclusive daemon or mutation authority")

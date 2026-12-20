@@ -1,0 +1,11 @@
+Python 3.12.16
+Command: python -B -m unittest -v test_integrated_fixture
+test_phase_session_drift_no_restore_no_mutation_or_retry (test_integrated_fixture.IntegratedFixtureTests.test_phase_session_drift_no_restore_no_mutation_or_retry) ... ok
+test_source_drift_precedes_all_operations (test_integrated_fixture.IntegratedFixtureTests.test_source_drift_precedes_all_operations) ... ok
+test_staged_fixture_controller_helper_and_sessions (test_integrated_fixture.IntegratedFixtureTests.test_staged_fixture_controller_helper_and_sessions) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.486s
+
+OK
+Exit code: 0
