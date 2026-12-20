@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.43
+**Version:** 4.45
 
 **Created / updated:** 2026-12-20 (Europe/London)
 
@@ -2012,6 +2012,8 @@ Version 4.39 records pre-test registration and scoped follow-up of existing CJ-L
 - Scope: PR148 initial setup and subsequent remediation extraction. The shell invocation exceeded the argument limit before any test started; the development record describes the same preparation limit on recurrence. Preparation was split into bounded batches. Original preparation timestamp ordering is NOT_VERIFIED.
 - The actual PR148 test run was [4/4, exit 0](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/SOURCE_STAGING_RESULTS.txt); do not count the pre-launch event as a test failure.
 
+- 2026-12-20 专项 bootstrap 复发（相同根因，不另立编号）：把 14 个固定依赖嵌入同一条 exec 命令，进程创建前被拒绝。先保存[首次拒绝记录](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_BOOTSTRAP_INITIAL_RESULTS.txt)，再拆成逐文件传输并复核 14 个 Git Blob，最终[定向结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_BOOTSTRAP_RESULTS.txt) 10/10、退出 0。首轮没有测试进程或测试退出码；不计作失败用例。防再发：跨执行器传输先按单文件分批，不拼接完整模块集合。
+
 ### CJ-LL-120 — Helper starttime type mismatch in offline integration (2026-12-20)
 - Scope: first PR153 integration; existing Helper IPC provided a positive integer and the fixture SQL adapter expected a string. Preserve [original 2 PASS + 1 ERROR](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_BATCH_INITIAL_RESULTS.txt) and [corrected 3/3 + 6/6](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_BATCH_RESULTS.txt) separately. The first local record was reported before correction; independently verifiable remote ordering is NOT_VERIFIED. Do not reconstruct a timestamp.
 - Fix: match the positive integer IPC contract, preserve namespace type, and test via local Helper IPC with synthetic SQL rows. Old #152 HEAD remains historical HOLD; no real SQL or release authorization.
@@ -2038,3 +2040,9 @@ Version 4.40 separates the recorded root causes; historical CJ-LL-117 uncertain-
 - 泛用授权 fixture 默认 plan 摘要不等于既有 Controller PLAN。首轮 6 项在 `HostedAllocationRecipe` 的 `setUp` 报 `Hold: hosted recipe pins`，没有执行断言。
 - 初次失败先登记，保留[初始输出](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_ENTRY_INITIAL_RESULTS.txt)。仅让测试 fixture 使用 `plan_hash(PLAN)`（现有 Controller 的规范 plan），入口源码未改；再执行[原始定向结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_ENTRY_RESULTS.txt)，6/6、退出 0。公开输出只隐去开发目录前缀。
 - 防再发：跨组件集成夹具从既有约束生成固定输入，不为通过夹具放宽生产允许条件。两轮不累计，不作为 CI 或真实 Runner 证明。
+
+### CJ-LL-125｜#179 专用 worker 的原始截止校验（2026-12-20）
+
+- 独立审核在固定初版 `7531afbbb8022e3d0a1b0ae2e3d5e60bd2ee0f01` 确认 HOLD：初版只要求计时器剩余值为正，未确认计时器仍受原截止约束；原有 10 项测试未覆盖该差异。
+- 最小修正：读取剩余值后以单调时钟和计时器读数精度确定保守上界，不能延至原截止之后。提前设置计时器，不放宽截止；授权后或消费后的不可确认状态不继续。保留原始证据，追加[本轮定向原始输出](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_DEADLINE_DELTA_RESULTS.txt)（4 项新增、1 项受影响回归，退出 0）。
+- 状态：开发方离线修正通过、独立补正复审待完成。完整 Job 外部 watchdog 和实际 Runner 仍未验收。
