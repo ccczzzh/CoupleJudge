@@ -1,0 +1,21 @@
+BASE=8707d76375b07f25a2050156389b8d00fcb0125e
+WORKDIR=verified HostedMySQLOffline candidate modules
+COMMAND=python3 -B -m unittest -v test_hosted_specialty_workflow_step
+VERIFIED_EXISTING_PYTHON_BLOBS=51
+Python 3.12.16
+b4bd61b6261e5c4fe2ac8048c6f263b95b51e67683e8ddc80ada1f8210baa9ef  hosted_specialty_workflow_step.py
+777f555bf0326b90e136e85fdb78c9525ddc1005ed3b99dc721c2017c6271bb3  test_hosted_specialty_workflow_step.py
+0ccfc9b923ca084f0bacbcdde1bad814114bfae4c614d33c6e745e62ae978f9a  p026-hosted-specialty-post-consumption.review.yml
+test_expiry_and_unconsumed_lease_fail_without_http (test_hosted_specialty_workflow_step.HostedWorkflowStepTests.test_expiry_and_unconsumed_lease_fail_without_http) ... ok
+test_http_failure_is_terminal (test_hosted_specialty_workflow_step.HostedWorkflowStepTests.test_http_failure_is_terminal) ... ok
+test_rejects_extended_url_or_non_success (test_hosted_specialty_workflow_step.HostedWorkflowStepTests.test_rejects_extended_url_or_non_success) ... ok
+test_rejects_large_body_and_invalid_json (test_hosted_specialty_workflow_step.HostedWorkflowStepTests.test_rejects_large_body_and_invalid_json) ... ok
+test_rejects_other_routes_without_http (test_hosted_specialty_workflow_step.HostedWorkflowStepTests.test_rejects_other_routes_without_http) ... ok
+test_remote_run_drift_cannot_reach_input_preflight (test_hosted_specialty_workflow_step.HostedWorkflowStepTests.test_remote_run_drift_cannot_reach_input_preflight) ... ok
+test_uses_177_and_scopes_three_exact_gets (test_hosted_specialty_workflow_step.HostedWorkflowStepTests.test_uses_177_and_scopes_three_exact_gets) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.048s
+
+OK
+EXIT_CODE=0

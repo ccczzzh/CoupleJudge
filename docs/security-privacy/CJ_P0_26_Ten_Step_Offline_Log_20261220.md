@@ -331,3 +331,11 @@
 固定 Base `18b3a5f839410d25614b2bae700c45873fc25856`。复用 #130/#136 的运行及一次性授权边界、现有 `authorization.runtime_pins` 与 `verify_run`、#175 V2 锁及 #176 `verify_specialty_inputs`。不复用旧 marker-only 已消费授权。此处新增可调用的内部适配器，不是可 dispatch 的 Workflow。其调用顺序是：可信 supervisor 提供已消费 lease、已审 pins、仅 GET 的 API 读取器、批准的输入目录 FD；按既有规则核对 run/attempt、workflow bytes 和 execution SHA、锁及同一消耗凭证；第一次 run 核对通过才调用 #176；预检后再核对同一 run、marker 和期限，才返回 `NOT_EXECUTED` 的只读输入证据，不作为运行凭证。任何身份漂移、远程 run 终止或证据错误均不返回通过结果。无 API 客户端、无新增权限/Grant、无启动、挂载、写入或 SQL。
 
 [原始 6/6 结果](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_ENTRY_RESULTS.txt)，Python 3.12.16、exit 0；49 个既有 Python Blob 与固定 `main` 核对后加载。第一次新测试均停在夹具准备；使用现成 Controller PLAN 身份后只复测这六项。原失败及 CJ-LL-124 保留，没重跑历史测试。审核重点：固定对象、两次 run 观察及中间预检、输出不扩权、旧 workflow 不变、首次和最终证据。真实 Runner 镜像/加载身份、Engine 跨进程独占写入与实际运行仍未验收；复用 #167 专项申请，必须再独立审核固定入口并由 Owner 对单次运行明确批准。
+
+## 2026-12-20 — Hosted 专项工作流消费后接线（未激活，待独立审核）
+
+固定基线 `8707d76375b07f25a2050156389b8d00fcb0125e`，#177 已合并。完成当前三个小步骤：① 审阅专用工作流调用约定和消费授权后同进程调用代码；② 定向离线自检；③ 固定证据及独立审核交接。在已审核 supervisor 内，仅当具备既有 consumed lease、marker、已审 pins、V2 锁及批准 source FD 时，使用不可安装的 [review 描述](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/p026-hosted-specialty-post-consumption.review.yml) 调用 [post_consumption_specialty_step](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/hosted_specialty_workflow_step.py)，再实际调用 #177。作用域仅限两个 GitHub HTTPS GET 路径：固定 Workflow SHA 的文件与同一数字 Run ID。拒绝额外路径、重定向、非 200、超时、超量及无效响应；不提供 token，也不代替既有 GitHub 权限或授权流程。沿用 #130/#136 的只读核验与单次审批边界，不复用旧合成授权。
+
+[完整定向结果](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_WORKFLOW_STEP_RESULTS.txt)：Python 3.12.16，7/7，退出 0，51 个现有 Python 输入 Blob 比对；模拟 GitHub HTTP，含真实 #177/#176 函数级只读夹具组合。不重复历史测试，不是 CI 证据。
+
+独立审核范围：固定候选身份、精确 GET/拒绝边界、已有授权和预检是否保持原样、只输出 NOT_EXECUTED、未改活跃 Workflow、7 项证据及调用约定是否如实。审完仍必须补验由哪个固定 supervisor 提供消费后调用和可信 bootstrap；不得将 review 描述原样安装。实际 Runner/Engine、运行授权、写入、数据库及发行门禁不变。保留 #167 的单次专项申请；本批不触发 Actions、操作 Docker 或签发 Grant。工时条件预测不扣减。
