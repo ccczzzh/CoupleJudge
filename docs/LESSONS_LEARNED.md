@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.41
+**Version:** 4.42
 
 **Created / updated:** 2026-12-20 (Europe/London)
 
@@ -136,6 +136,7 @@
 | [CJ-LL-120](#cj-ll-120--helper-starttime-type-mismatch-in-offline-integration-2026-12-20) | 2026-12-20 | Helper starttime type mismatch | RESOLVED_SCOPED_OFFLINE / historical HOLD retained / NOT_VERIFIED ordering |
 | [CJ-LL-121](#cj-ll-121--omitted-dependency-during-offline-test-extraction-2026-12-20) | 2026-12-20 | Omitted pinned dependency at extraction | RESOLVED_SCOPED_OFFLINE / original loader errors retained |
 | [CJ-LL-122](#cj-ll-122--offline-test-loader-selected-stale-module-2026-12-20) | 2026-12-20 | Offline loader selected a stale scratch module | RESOLVED_SCOPED_OFFLINE / initial errors retained |
+| [CJ-LL-123](#cj-ll-123--specialty-preflight-test-started-before-checkout-finished-2026-12-20) | 2026-12-20 | Specialty preflight test started before checkout finished | RESOLVED_SCOPED_OFFLINE / initial error retained |
 
 ## 3. Detailed records / 详细记录
 
@@ -2024,3 +2025,9 @@ Version 4.40 separates the recorded root causes; historical CJ-LL-117 uncertain-
 - Trigger: STEP-01 test preparation for fixed Main `c12ef685c913947597abe2ae9f9b4e4c070275b6`. The first runner added its pinned finder after the default path finder, so existing scratch code shadowed the candidate `engine_identity` module. Six loader/setup errors; the candidate was not exercised by that attempt. This differs from CJ-LL-121's missing dependency.
 - Containment: kept [initial output](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/STEP01_INITIAL_RESULTS.txt) and [initial harness](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/STEP01_RUNNER_INITIAL.py.txt). Recorded the observed error locally before repeating; no remote first-registration order claimed. Changed only the runner precedence; same intended source/test hashes before and after. The [revised harness](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/STEP01_RUNNER_FINAL.py.txt) prints module origins and the [retest](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/STEP01_RESULTS.txt) has 6/6, exit 0. Artifact displays replace local paths with placeholders; output otherwise preserved. No runtime activation.
 - Prevention: load fixed candidate modules before scratch path lookup, assert the observed loaded module origin/hash before interpreting test results, and preserve preparation failures separately from candidate results.
+
+### CJ-LL-123 — Specialty preflight test started before checkout finished (2026-12-20)
+
+- **范围：** 固定 #175 上的专项入口开发自检。测试启动与后台候选文件 checkout 并行，`hosted_engine_scope` 尚未落盘；首次 unittest 在装载阶段 `ModuleNotFoundError`、exit 1，未执行候选行为。
+- **登记及修正：** 复测前独立登记此准备错误。使用只读固定 Git 源重新取得 47 个既有 Python 文件并逐一核对 Git Blob 后，再执行新增测试。源码/测试没有为此准备错误变动。
+- **证据：** [首次失败](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_PREFLIGHT_INITIAL_RESULTS.txt)（仅工作目录和 Python 安装路径脱敏）、[最终 7/7，exit 0](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_PREFLIGHT_RESULTS.txt)。防再发：等待候选依赖落盘并验身份再启动，不凭后台命令返回 session ID 判断完成。仅离线恢复，不代表 CI 或真实运行。

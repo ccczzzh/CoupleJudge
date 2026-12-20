@@ -1,0 +1,27 @@
+BASE=fae3452778a3f54b36a9f3aa46dd9bab0b8928ca
+WORKDIR=Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline
+COMMAND=python3 -B -m unittest -v test_hosted_specialty_preflight
+Python 3.12.16
+75ceb03e52482f715d0aa8921bcfa762523d48509dfba5f562002589408c6582  hosted_specialty_preflight.py
+3e8b6cfdc79d2b7642bafeeea8f2ab2af3300929a30db2a02b1a9fc515f2a6e3  test_hosted_specialty_preflight.py
+test_hosted_specialty_preflight (unittest.loader._FailedTest.test_hosted_specialty_preflight) ... ERROR
+
+======================================================================
+ERROR: test_hosted_specialty_preflight (unittest.loader._FailedTest.test_hosted_specialty_preflight)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_hosted_specialty_preflight
+Traceback (most recent call last):
+  File "[PYTHON_STDLIB]/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "[CHECKOUT]/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_hosted_specialty_preflight.py", line 10, in <module>
+    import hosted_engine_scope as scope
+ModuleNotFoundError: No module named 'hosted_engine_scope'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+EXIT_CODE=1
+PUBLICATION_NOTE=Only development absolute path prefixes redacted; diagnostic/output preserved.

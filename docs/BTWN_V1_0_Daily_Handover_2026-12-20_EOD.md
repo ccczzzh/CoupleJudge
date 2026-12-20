@@ -1,5 +1,9 @@
 # BTWN / CoupleJudge — Daily Handover 2026-12-20 EOD
 
+## 专项入口预检草稿（未合并）
+
+2026-12-20 — 基于 #175 的专项预检草稿：绑定已有已消费授权、V2 工具与源码输入，不注册运行入口；7/7 定向开发自检，首次准备错误 CJ-LL-123 保留。真实 Runner 执行身份、独占与写入仍阻塞。 [台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
 ## Hosted Runner 输入锁 V2 与源码 payload（草稿）
 
 2026-12-20 — 在 #174 固定 HEAD `50afd1b6af5515c15af84425c78076c8b7466f34` 上提交 STEP-01/02 Hosted Runner 输入锁 V2 与源码 payload 绑定非激活候选。复用 #174 canonical 锁、既有 consumed pins/marker、工具文件身份核验、#148 source_staging、#157 source_input 目录 FD、#172 HostedAllocationRecipe。V2 固定候选 /usr/bin 下 mount/dockerd/containerd/containerd-shim-runc-v2/runc 五项文件及 reviewed source commit、payload SHA256；拒绝 V1/缺项/路径替换/源 commit 或不可变 bytes 不匹配。mount 与 launch 入口验证同一锁和 payload，启动前及启动后核对传递工具文件身份；source_input 复用原有有界单次 FD 读取和双 pin，核对 recipe/lease/marker，返回 immutable bytes，不写卷、不加载执行源码。43/43 定向离线通过（11新增、32受影响回归）；普通临时合成文件与 mock 运行。未取得实际 Runner 文件、实际 checkout 或加载执行证据；五路径是候选约束而非实际 Runner 调查结论，未证明 daemon 实际选择的子进程、loader/库、镜像、root trust、check-to-exec 原子性、挂载后 payload 和 Python 实际执行身份。仍保留无条件 mutation HOLD；真实可信源码包、Helper/Volume staging、独占 writer/Engine 原子边界、SQL/CLI/Exec 与现场验证须按 #167 同一专项授权。STEP-01/02=PARTIAL_BLOCKED；P0-26=OPEN；CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；STEP-20=PARTIAL；P0-28/P0-29=OPEN；G04/G05=OPEN；V1=NO-GO。未合并，不解锁后续17项。

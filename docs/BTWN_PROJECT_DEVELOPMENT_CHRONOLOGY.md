@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN — 全项目开发历程与后续实施路线
 
+2026-12-20 — 基于 #175 的专项预检草稿：绑定已有已消费授权、V2 工具与源码输入，不注册运行入口；7/7 定向开发自检，首次准备错误 CJ-LL-123 保留。真实 Runner 执行身份、独占与写入仍阻塞。 [台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
 截至 2026-12-20，最新限定离线集成 [PR #164](https://github.com/ccczzzh/CoupleJudge/pull/164) 为 `6431f89cefafaec8c0a876ece520349225813742`；运行基线与门禁未提升。下方草稿与此前源码合并点为历史记录。
 
 2026-12-20 后续连续开发（草稿）：基于 `1d83290` 完成复用核对，仅 P0-29 事件字段离线候选有源码增量；其他仍受现行门禁约束。[统一执行台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。

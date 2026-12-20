@@ -1,0 +1,19 @@
+BASE=fae3452778a3f54b36a9f3aa46dd9bab0b8928ca
+WORKDIR=verified scratch copy of HostedMySQLOffline Python files
+COMMAND=python3 -B -m unittest -v test_hosted_specialty_preflight
+Python 3.12.16
+75ceb03e52482f715d0aa8921bcfa762523d48509dfba5f562002589408c6582  hosted_specialty_preflight.py
+3e8b6cfdc79d2b7642bafeeea8f2ab2af3300929a30db2a02b1a9fc515f2a6e3  test_hosted_specialty_preflight.py
+test_existing_pins_and_actual_payload_are_combined_without_launch (test_hosted_specialty_preflight.HostedSpecialtyPreflightTests.test_existing_pins_and_actual_payload_are_combined_without_launch) ... ok
+test_expiry_in_tool_check_fails_closed (test_hosted_specialty_preflight.HostedSpecialtyPreflightTests.test_expiry_in_tool_check_fails_closed) ... ok
+test_filesystem_failure_is_sanitized (test_hosted_specialty_preflight.HostedSpecialtyPreflightTests.test_filesystem_failure_is_sanitized) ... ok
+test_final_marker_failure_prevents_evidence (test_hosted_specialty_preflight.HostedSpecialtyPreflightTests.test_final_marker_failure_prevents_evidence) ... ok
+test_payload_drift_stops_before_tool_checks (test_hosted_specialty_preflight.HostedSpecialtyPreflightTests.test_payload_drift_stops_before_tool_checks) ... ok
+test_tool_drift_prevents_evidence (test_hosted_specialty_preflight.HostedSpecialtyPreflightTests.test_tool_drift_prevents_evidence) ... ok
+test_unconsumed_run_stops_before_reads (test_hosted_specialty_preflight.HostedSpecialtyPreflightTests.test_unconsumed_run_stops_before_reads) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.039s
+
+OK
+EXIT_CODE=0
