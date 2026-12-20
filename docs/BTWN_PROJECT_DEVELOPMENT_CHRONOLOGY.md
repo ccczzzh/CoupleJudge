@@ -940,3 +940,7 @@ CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT
 ### 2026-12-20 19:20 UTC 后｜#178 合并回读与 P0-26 非激活候选
 
 - 2026-12-20 — #178 已合并至 `daf6b7b`。续接 P0-26 STEP-01：同一专用 worker 依序调用既有 authorize、consume 与 #178，只接受 NOT_EXECUTED；入口至返回使用 Linux 内核计时器限制 30 秒。10/10 新增离线检查、14 个固定依赖 Blob 已核对；独立审核待完成。真实 Runner/加载身份、外部 watcher、Engine 独占/TOCTOU 与运行授权未建立；G02 BLOCKED / V1 NO-GO。 [现有执行台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-20专用-worker-与硬截止候选)
+
+### 2026-12-20｜#179 阶段计时器 HOLD 与限定修订
+
+2026-12-20 — #179 初版 `7531afb` 独立审核 HOLD（CJ-LL-125）：仅确认计时器仍在运行，不足以约束原截止。修订仅补早置计时器和原截止上界检查；4 项新增离线检查及 1 项受影响内核终止回归通过，限定复审待完成。未改变真实运行及发行门禁。 [本轮定向原始输出](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_DEADLINE_DELTA_RESULTS.txt)。没有重复 #178 测试，不合并、不实跑。

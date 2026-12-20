@@ -4,6 +4,7 @@ No CLI, Workflow registration, credential discovery, or process launcher.
 The worker's provenance, API reader and private marker root must be established
 by its deployment boundary; none can come from the grant or untrusted job data.
 """
+import math
 import os
 import signal
 import sys
@@ -15,6 +16,10 @@ from hosted_specialty_preflight import HostedInputEvidence
 from hosted_specialty_workflow_step import post_consumption_specialty_step
 
 _BUDGET_NS = 30_000_000_000  # Review candidate for this read-only stage, not a Runner SLA.
+# Arm slightly early to absorb syscall and sampling time without moving the
+# absolute cutoff. Longer scheduling gaps fail closed rather than add slack.
+_ARM_HEADROOM_NS = 5_000_000
+_TIMER_SAMPLE_RESOLUTION_NS = 1_000  # Linux getitimer() reports a timeval.
 _started = False
 
 
@@ -29,18 +34,25 @@ def _arm_terminal_deadline(deadline_ns):
               and signal.SIGALRM not in signal.sigpending()
               and signal.getitimer(signal.ITIMER_REAL) == (0.0, 0.0),
               "specialty deadline signal unavailable")
-    remaining = deadline_ns - monotonic_ns()
+    remaining = deadline_ns - monotonic_ns() - _ARM_HEADROOM_NS
     auth.need(remaining >= 1_000, "specialty bootstrap deadline expired")
     signal.setitimer(signal.ITIMER_REAL, (remaining // 1_000) / 1_000_000)
+    _check_deadline(deadline_ns)
 
 
 def _check_deadline(deadline_ns):
-    active, interval = signal.getitimer(signal.ITIMER_REAL)
-    auth.need(monotonic_ns() < deadline_ns and active > 0 and interval == 0
-              and signal.getsignal(signal.SIGALRM) == signal.SIG_DFL
+    auth.need(signal.getsignal(signal.SIGALRM) == signal.SIG_DFL
               and signal.SIGALRM not in signal.pthread_sigmask(signal.SIG_BLOCK, set()),
-              "specialty bootstrap deadline unavailable or expired")
-
+              "specialty deadline signal unavailable")
+    active, interval = signal.getitimer(signal.ITIMER_REAL)
+    # Take the clock sample after reading the timer. This is conservative:
+    # the kernel sampled no later than this timestamp. Account for timeval
+    # precision on the safe side; there is no allowance past the cutoff.
+    remaining = deadline_ns - monotonic_ns()
+    auth.need(remaining > 0 and 0 < active <= _BUDGET_NS / 1_000_000_000
+              and interval == 0
+              and math.ceil(active * 1_000_000_000) + _TIMER_SAMPLE_RESOLUTION_NS <= remaining,
+              "specialty bootstrap timer does not bound the original deadline")
 
 def run_specialty_bootstrap(raw, env, *, observed_pins, review_pr, read_api,
                             marker_root, directory_fd, basename, dependency_lock, recipe):

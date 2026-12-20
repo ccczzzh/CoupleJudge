@@ -347,3 +347,10 @@
 - 复用 #136、#174–#178 已有组件。核对 Reusable INDEX（`6b7fb835f5aaee37946a221ad36ea98d35616f54`）及 B4 supervisor 候选；B4 包含不同场景的 Docker/MySQL 执行，不适用于本只读入口。未发布 Reusable 资产。
 - [依赖清单](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_BOOTSTRAP_DEPENDENCIES.json)：固定 Git Blob 14/14。[准备拒绝](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_BOOTSTRAP_INITIAL_RESULTS.txt)属 CJ-LL-119 同根因再次发生，未启动测试；文件分批并核验后执行[最终原始输出](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_BOOTSTRAP_RESULTS.txt)：`python3 -I -S -B ./run_hosted_specialty_bootstrap_tests.py`，Python 3.12.16、Linux x86_64，新增 10/10、退出 0，未重跑历史 7 项。真实定时器只在合成子进程中验证；授权、消费和入口调用使用测试替身。
 - **开发方自检完成；独立审核待送。** 审核固定源码、定时器所有权/禁用条件、授权链、原始输出及未变更工作流。待真实 Runner 镜像和 Python/模块加载身份、外部整 Job 防护及固定受保护入口核验；安装、激活及单次运行分别审批。保留 P0-26 OPEN、STEP-01/02 PARTIAL_BLOCKED、RUNTIME_AUTHORIZATION HOLD、CI_PASS NOT_ESTABLISHED、R2E HOLD/NOT_ACCEPTED、FIFO NOT_RELEASED、G02 BLOCKED、V1 NO-GO。
+
+## 2026-12-20｜#179 硬截止限定补正
+
+- 初版独立结论：HOLD，固定 HEAD `7531afbbb8022e3d0a1b0ae2e3d5e60bd2ee0f01`，唯一阻塞为 `ITIMER_REAL` 未验证仍受原始 30 秒截止约束。记录 CJ-LL-125。
+- 仅修改 bootstrap 计时边界：计时器提前 5 ms 设置以提供采样余量，不延长截止；先读取计时器，再读取单调时钟，按 Linux timeval 1 μs 精度保守计算剩余时间上界。授权后与消费后测得计时器不能证实受原截止约束时，不进入下一阶段。此检查不宣称隔离恶意同进程代码，也不替代外部 Job watchdog。
+- [本轮定向原始输出](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_DEADLINE_DELTA_RESULTS.txt)；4 个新增离线用例（授权后、消费后、清除或周期计时、精度边界），1 个受影响 Linux 内核终止回归，5/5、退出 0。保留初次准备拒绝、原始 10/10 和 14 个固定依赖；不累计为新的全套 PASS。
+- 限定复审待完成。保留原处于 HOLD 的审核结论，不改 GitHub Workflow，不签发授权，不合并或实跑；P0-26 OPEN、G02 BLOCKED、运行 HOLD、V1 NO-GO。
