@@ -1,0 +1,33 @@
+Base: 04a10ddc217e5600042ff1128c6bb7d374c0ba8f
+Python 3.12.16
+Command: python3 -B -m unittest -v test_launched_peer_binding
+3dd3d0cbe1eaf029664d71ceb80f9c3ac06084beaf1544655a2885fdaec9f23f  engine_identity.py
+bc354a0252a6f58c779289b942fd5b250e087932da7108b3db4f50ac5703dc68  test_launched_peer_binding.py
+Fixed dependency Git blobs:
+authorization.py 3be51616ed775171d4bf86f1235ef64e1ec44c3a
+transport.py 28ed3748e6a637f91c2457d323a513b5bf441f39
+trusted_helper.py 3f980da9b35dd516cd392b8031d9966bfba74afb
+controller_helper.py c4fefc361212887283b5267aec119b6fa8475bae
+targets.py 354a7ab0cd4f4a6a811b58f398f25be9286dc4c6
+Working directory: isolated extracted candidate; module origins:
+engine_identity.py -> True
+authorization.py -> True
+transport.py -> True
+trusted_helper.py -> True
+controller_helper.py -> True
+targets.py -> True
+test_caller_exception_closes_without_dispatch (test_launched_peer_binding.LaunchedPeerTests.test_caller_exception_closes_without_dispatch) ... ok
+test_child_mismatch_rejected (test_launched_peer_binding.LaunchedPeerTests.test_child_mismatch_rejected) ... ok
+test_deadline_at_final_check (test_launched_peer_binding.LaunchedPeerTests.test_deadline_at_final_check) ... ok
+test_handle_replaced_before_final_check (test_launched_peer_binding.LaunchedPeerTests.test_handle_replaced_before_final_check) ... ok
+test_peer_drift_at_scope_exit_rejects_result (test_launched_peer_binding.LaunchedPeerTests.test_peer_drift_at_scope_exit_rejects_result) ... ok
+test_process_exit_invalidates_final_check (test_launched_peer_binding.LaunchedPeerTests.test_process_exit_invalidates_final_check) ... ok
+test_rejects_nonroot_launcher (test_launched_peer_binding.LaunchedPeerTests.test_rejects_nonroot_launcher) ... ok
+test_root_private_directory_and_socket_modes (test_launched_peer_binding.LaunchedPeerTests.test_root_private_directory_and_socket_modes) ... ok
+test_same_connection_guard_and_scope_retirement (test_launched_peer_binding.LaunchedPeerTests.test_same_connection_guard_and_scope_retirement) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.003s
+
+OK
+Exit code: 0
