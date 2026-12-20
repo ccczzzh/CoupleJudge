@@ -1,10 +1,15 @@
 """Non-activating Engine trust preflight. No Engine requests or runtime defaults."""
 from contextlib import contextmanager
+import math
 import os
 from pathlib import Path
 import select
+import socket
 import stat
+import struct
+import subprocess
 import sys
+import time
 
 from authorization import Hold, need
 from transport import Generation, _generation_shape, open_peer
@@ -91,6 +96,66 @@ def bind_fixture(pin, *, lstat, process_start, socket_factory, deadline, clock):
         connection.close()
         raise
     return connection
+
+
+@contextmanager
+def _bind_launched_peer(pin, child, connection, *, deadline):
+    """Review-only handoff from a trusted launcher; never creates/connects a socket.
+
+    The launcher supplies its original child and pre-connect Generation, not
+    a pin inferred from the received connection. This owns the handed-off
+    connection for one scope, holding pidfd through the final check. It does
+    not establish exclusive writer authority or authorize any Engine request.
+    """
+    need(type(connection) is socket.socket, "actual connected socket required")
+    try:
+        need(type(child) is subprocess.Popen and _generation_shape(pin)
+             and child.pid == pin.pid and os.geteuid() == 0,
+             "trusted root launcher child required")
+        need(type(deadline) in (int, float) and math.isfinite(deadline), "invalid deadline")
+        fd = connection.fileno()
+        initial = os.fstat(fd)
+        need(fd >= 0 and stat.S_ISSOCK(initial.st_mode) and not os.get_inheritable(fd)
+             and connection.family == socket.AF_UNIX
+             and connection.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_STREAM,
+             "invalid handed-off socket")
+        with _pinned_linux_process(pin.pid, pin.start) as ensure_live:
+            active = True
+
+            def check():
+                need(active and time.monotonic() < deadline and child.poll() is None,
+                     "launcher scope unavailable or expired")
+                ensure_live()
+                root = os.lstat("/run")
+                parent = os.lstat(pin.path.rpartition("/")[0])
+                endpoint = os.lstat(pin.path)
+                need(stat.S_ISDIR(root.st_mode) and root.st_uid == 0 and root.st_mode & 0o022 == 0
+                     and stat.S_ISDIR(parent.st_mode) and parent.st_uid == 0
+                     and stat.S_IMODE(parent.st_mode) == 0o700
+                     and stat.S_ISSOCK(endpoint.st_mode) and endpoint.st_uid == 0
+                     and stat.S_IMODE(endpoint.st_mode) == 0o600,
+                     "private launcher endpoint required")
+                observe_endpoint(pin, lstat=os.lstat, process_start=process_start)
+                need(connection.fileno() == fd and not os.get_inheritable(fd), "socket handle drift")
+                current = os.fstat(fd)
+                need((current.st_dev, current.st_ino) == (initial.st_dev, initial.st_ino)
+                     and connection.getpeername() == pin.path, "connected socket identity drift")
+                pid, uid, _ = struct.unpack("3i", connection.getsockopt(
+                    socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i")))
+                need((pid, uid) == (pin.pid, pin.uid), "launcher peer identity drift")
+                ensure_live()
+                need(time.monotonic() < deadline, "launcher scope expired")
+
+            try:
+                check()
+                yield check
+                check()
+            finally:
+                active = False
+    except (OSError, ValueError, OverflowError, struct.error) as exc:
+        raise Hold("launcher peer observation unavailable") from exc
+    finally:
+        connection.close()
 
 
 def activate_live(*_args, **_kwargs):

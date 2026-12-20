@@ -854,3 +854,11 @@ RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEA
 2026-12-20 — [PR #164](https://github.com/ccczzzh/CoupleJudge/pull/164) Owner 接受独立会话 PASS_SCOPED 并[限定批准](https://github.com/ccczzzh/CoupleJudge/pull/164#issuecomment-7889622293)，已按普通 Merge Commit 合并。固定 HEAD `304615f4171de337648cf71d4d71f6043644245b`，实际离线集成提交 `6431f89cefafaec8c0a876ece520349225813742`，Tree `21ea6f34c330191998767e6c4bf1e2661132b000`；父提交依次为 `1d83290ccb5e9e41d0ccb47330e4e7311b7f2cc3` 和固定 HEAD，8/8 Blob 匹配，候选与合并结果 Compare 0 文件，GitHub 签名验证 true，三类 Actions Runs=0。复用开发方离线 5/5 及独立审核，不重跑；仅 STEP-20 最小拒绝事件记录，STEP-20=PARTIAL、P0-29=OPEN，正式日志出口、读取权限、留存、备份保护仍未完成。CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。
 
 连续开发恢复核对：原台账 26 项中其余 25 项均无当前可实施的独立增量；不重复合成组件、不新开空 PR。优先恢复 STEP-01/02：先由 Owner 确认可可信启动且独占写入的实际 Engine 路径及受控验证授权（固定启动身份/Generation、同连接身份、独占写入与 TOCTOU 边界）；待证据成立才推进动态分配与真实 Helper/SQL/CLI/Exec。G03–G05 仍受既有前置门禁限制，STEP-21 日志出口/权限/留存/备份及 STEP-22–26 真实环境验收仍阻塞。未连接/操作真实 Engine、Docker、MySQL、SQL、CLI、Exec、迁移、备份或恢复，未签发 Grant、创建 Secret、释放 FIFO 或触发 Actions。
+
+## 2026-12-20 — STEP-01 启动方同连接交接候选
+
+2026-12-20 — Owner 优先授权 STEP-01/02：基于 Main `04a10ddc217e5600042ff1128c6bb7d374c0ba8f`，本次 STEP-01 仅增加可信启动方已连接 Unix socket 的非激活实际对象交接候选（原 child、连接前取得的 Generation、root 私有端点、fd inode、SO_PEERCRED、pidfd 存续、deadline、退出关闭）。9/9 定向模拟方法通过，未调用真实 Engine；不改原 activation HOLD。STEP-01 PARTIAL_BLOCKED，STEP-02 BLOCKED；未证明独占写入/跨进程 TOCTOU，未接 Controller 或改变运行基线。候选待独立审核、Owner 另批合并。
+
+恢复点：复用已真实验收的 Hosted Synthetic Transport [PR #130](https://github.com/ccczzzh/CoupleJudge/pull/130)，固定 workflow Blob `f736148c820f0e1a5af4fd5a5cc3020f7dbb9195` 内 Engine/Transport（原范围仅合成传输）。现有 `/tmp/cjp026-…/a/e.sock` 路径与 Generation `/run/cj-p026-…/*.sock` 约束不同，socket 必须满足 0600，父目录 0700；待批准可信专用 Engine 启动路径、root/host 管理域可信边界，证明无其他 API 写入主体、无默认有效 socket/备用 listener/FD 外泄，结合实际 launcher 原始 PID/start/cookies 与同一连接入口。PID/peer/模式、两次检查或普通锁不能证明独占/操作原子性；若可信域无法证明则继续 HOLD，评估 Engine 端原子机制，禁止重复模拟。当前执行环境 Linux UID 1000，无 docker/dockerd；现场授权及资源身份未建立。
+
+RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；P0-29=OPEN；V1=NO-GO；CI_PASS=NOT_ESTABLISHED。
