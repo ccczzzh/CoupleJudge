@@ -2,9 +2,9 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.39
+**Version:** 4.40
 
-**Created / updated:** 2026-12-19 (Europe/London)
+**Created / updated:** 2026-12-20 (Europe/London)
 
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
@@ -132,6 +132,9 @@
 | [CJ-LL-116](#cj-ll-116--p0-26-r12-check-to-dispatch-race-2026-12-1617-open--hold) | 2026-12-16–17 | P0-26 R1.2 check-to-dispatch race | OPEN / HOLD |
 | [CJ-LL-117](#cj-ll-117--p0-26-readiness-classification-and-uncertain-delivery-2026-12-17-scoped-offline-correction) | 2026-12-17 | P0-26 readiness classification and uncertain delivery | PASS_SCOPED_OFFLINE_DELTA_ONLY / EXECUTION HOLD |
 | [CJ-LL-118](#cj-ll-118--offline-engine-transcript-lease-deadline-2026-12-19) | 2026-12-19 | Offline Engine fixture / consumed lease deadline mismatch | RESOLVED_SCOPED / LIVE HOLD |
+| [CJ-LL-119](#cj-ll-119--shell-argument-limit-during-test-preparation-2026-12-20) | 2026-12-20 | Shell argument limit before tests | RESOLVED_SCOPED / NOT_VERIFIED ordering |
+| [CJ-LL-120](#cj-ll-120--helper-starttime-type-mismatch-in-offline-integration-2026-12-20) | 2026-12-20 | Helper starttime type mismatch | RESOLVED_SCOPED_OFFLINE / historical HOLD retained / NOT_VERIFIED ordering |
+| [CJ-LL-121](#cj-ll-121--omitted-dependency-during-offline-test-extraction-2026-12-20) | 2026-12-20 | Omitted pinned dependency at extraction | RESOLVED_SCOPED_OFFLINE / original loader errors retained |
 
 ## 3. Detailed records / 详细记录
 
@@ -2001,3 +2004,16 @@ Version 4.38 adds CJ-LL-118 scoped fixture error/retest record; live HOLD unchan
 - Retest of HOLD-01 missing evidence: [2/2 new tests exit 0](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_HOLD01_RESULTS.txt), no unexpected failure, no repeat of original 11/11, no runtime source change. Both invalid DELETE and non-404 verification stop, mark UNKNOWN_NO_RETRY, close transcript, retain empty confirmed-cleanup list, no later operation. Prior CJ-LL-118 timing deviation remains historical. Independent limited re-review pending; no new error/P0 or live acceptance.
 
 Version 4.39 records pre-test registration and scoped follow-up of existing CJ-LL-117; prior statuses and limits remain unchanged.
+
+### CJ-LL-119 — Shell argument limit during test preparation (2026-12-20)
+- Scope: PR148 initial setup and subsequent remediation extraction. The shell invocation exceeded the argument limit before any test started; the development record describes the same preparation limit on recurrence. Preparation was split into bounded batches. Original preparation timestamp ordering is NOT_VERIFIED.
+- The actual PR148 test run was [4/4, exit 0](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/SOURCE_STAGING_RESULTS.txt); do not count the pre-launch event as a test failure.
+
+### CJ-LL-120 — Helper starttime type mismatch in offline integration (2026-12-20)
+- Scope: first PR153 integration; existing Helper IPC provided a positive integer and the fixture SQL adapter expected a string. Preserve [original 2 PASS + 1 ERROR](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_BATCH_INITIAL_RESULTS.txt) and [corrected 3/3 + 6/6](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_BATCH_RESULTS.txt) separately. The first local record was reported before correction; independently verifiable remote ordering is NOT_VERIFIED. Do not reconstruct a timestamp.
+- Fix: match the positive integer IPC contract, preserve namespace type, and test via local Helper IPC with synthetic SQL rows. Old #152 HEAD remains historical HOLD; no real SQL or release authorization.
+
+### CJ-LL-121 — Omitted dependency during offline test extraction (2026-12-20)
+- Scope: earlier Recipe remediation. Missing pinned migration_branch.py produced two loader errors before any test method executed. Restored the pinned dependency; preserved [initial output](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/RECIPE_FIX_RESULTS.txt) and [retry](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/RECIPE_FIX_RETRY_RESULTS.txt). Distinct from the shell limit and SQL type mismatch; no historical rerun to backfill evidence.
+
+Version 4.40 separates the recorded root causes; historical CJ-LL-117 uncertain-delivery findings remain unchanged.
