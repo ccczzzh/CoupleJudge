@@ -354,3 +354,10 @@
 - 仅修改 bootstrap 计时边界：计时器提前 5 ms 设置以提供采样余量，不延长截止；先读取计时器，再读取单调时钟，按 Linux timeval 1 μs 精度保守计算剩余时间上界。授权后与消费后测得计时器不能证实受原截止约束时，不进入下一阶段。此检查不宣称隔离恶意同进程代码，也不替代外部 Job watchdog。
 - [本轮定向原始输出](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_DEADLINE_DELTA_RESULTS.txt)；4 个新增离线用例（授权后、消费后、清除或周期计时、精度边界），1 个受影响 Linux 内核终止回归，5/5、退出 0。保留初次准备拒绝、原始 10/10 和 14 个固定依赖；不累计为新的全套 PASS。
 - 限定复审待完成。保留原处于 HOLD 的审核结论，不改 GitHub Workflow，不签发授权，不合并或实跑；P0-26 OPEN、G02 BLOCKED、运行 HOLD、V1 NO-GO。
+
+## 2026-12-20｜可信启动约定与外部父进程退出门禁
+
+- P0-26 / STEP-01/02；固定基线 `9878dcb3c444bcc38e59b2d2dc2c289453646bc6`。#179 阶段内计时原样保留。复用 #174–#175 输入锁及 #178–#179 只读调用。对照 Reusable INDEX 与 B4.8A，B4 的发送 IPC、数据库练习及进程模型不适用于此入口；保留其父进程独立计时和迟到不接收原则，不搬套件。
+- [启动约定](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/p026-hosted-specialty-post-consumption.review.yml)仅供审核；父进程建立绝对期限，应在启动前计时，只接受及时的零退出，仍不是可发布证据。超时终止由父进程持有的单个进程句柄，并有界回收；无法确认终止也 HOLD。不控管后代、不证明整个 Job 停止、不接受 child 自报时间。
+- [新增自检原始输出](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_WORKER_DEADLINE_RESULTS.txt)：5/5、退出 0，Linux x86_64／Python 3.12.16，本地惰性子进程与定向模拟，未运行 #179 历史测试。预检首次文件 GET 的额外参数被接口校验拒绝，未读取或写入；按实际 schema 移除后回读成功，不计作测试失败。
+- 真实 Runner 镜像来源、解释器和加载模块的独立身份、受信任的启动者、父进程死亡/进程树控制、私有证据交付与可受审的 Job 级超时仍无验收。不存在真实 pins 时不得填占位值冒充；保持 `STEP-01/02=PARTIAL_BLOCKED`、`P0-26=OPEN`、`CI_PASS=NOT_ESTABLISHED`、`RUNTIME_AUTHORIZATION=HOLD`、`R2E=HOLD/NOT_ACCEPTED`、`FIFO=NOT_RELEASED`、`G02=BLOCKED`、`V1=NO-GO`。草稿独立审核待完成；不改真实工作流或启动 Runner。

@@ -1,0 +1,20 @@
+BASE=9878dcb3c444bcc38e59b2d2dc2c289453646bc6
+CWD=/tmp/cj-hosted-worker-supervision
+Python 3.12.16
+Linux x86_64
+AUTHORIZATION_GIT_BLOB=3be51616ed775171d4bf86f1235ef64e1ec44c3a
+ea5f4735173e841600dfc9a8287e13684fb9aad3c2e3948d747c62d862e8d867  authorization.py
+507e6ab2f5b0d2c0aefde0c4b538ae466c09013738d5e32666e5003438de2151  hosted_worker_deadline.py
+8736b06ef201fe6879560fb5509f3efe56c0f7ad0811fd8f970eecc4ac4b5a0b  test_hosted_worker_deadline.py
+COMMAND=python3 -I -S -B -c 'import os,sys,unittest; sys.path.insert(0,os.getcwd()); unittest.main(module=None)' -v test_hosted_worker_deadline
+test_nonzero_exit_is_hold (test_hosted_worker_deadline.ParentDeadlineTests.test_nonzero_exit_is_hold) ... ok
+test_timely_zero_exit_is_not_an_evidence_object (test_hosted_worker_deadline.ParentDeadlineTests.test_timely_zero_exit_is_not_an_evidence_object) ... ok
+test_timeout_kills_and_reaps_own_child (test_hosted_worker_deadline.ParentDeadlineTests.test_timeout_kills_and_reaps_own_child) ... ok
+test_unconfirmed_reap_is_terminal (test_hosted_worker_deadline.ParentDeadlineTests.test_unconfirmed_reap_is_terminal) ... ok
+test_zero_exit_observed_at_cutoff_is_hold (test_hosted_worker_deadline.ParentDeadlineTests.test_zero_exit_observed_at_cutoff_is_hold) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.644s
+
+OK
+EXIT_CODE=0

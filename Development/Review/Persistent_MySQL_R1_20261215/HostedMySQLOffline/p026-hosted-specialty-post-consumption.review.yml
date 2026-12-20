@@ -8,7 +8,7 @@ bootstrap_candidate:
   worker: dedicated single-threaded Linux process
   stage_deadline_seconds: 30
   bounds: from callable entry to evidence return; not full job acceptance
-  external_job_watchdog: still required
+  external_job_watchdog: parent_exit_gate_candidate_only
 post_consumption:
   callable: hosted_specialty_workflow_step.post_consumption_specialty_step
   same_process_as_trusted_supervisor: required
@@ -20,7 +20,36 @@ post_consumption:
     - fixed V2 dependency lock bytes and existing recipe
   output: NOT_EXECUTED read-only evidence
   failure: HOLD without retry or continuation
+external_supervision_candidate:
+  status: OFFLINE_ONLY / NOT_CONNECTED_TO_A_LAUNCHER
+  supervisor_functions:
+    - hosted_worker_deadline.start_worker_budget
+    - hosted_worker_deadline.await_worker_exit
+  start: before starting the one owned direct Linux worker
+  parent_stage_limit_seconds: 30
+  worker_internal_limit_seconds: 30
+  timeout_or_uncertain_termination: HOLD, no retry, no evidence
+  timely_zero_exit: prerequisite only, never evidence itself
+  pending_evidence_path: private one-way buffer, bounded parse, verify fixed run/pins and NOT_EXECUTED before publication
+  next_action_owner: parent only, with the same original cutoff
+  job_cap_proposal_minutes: 2
+  job_cap_status: uninstalled GitHub job backstop, not a 30-second substitute or acceptance
+trusted_launch_requirements:
+  status: HOLD / EXPECTED_AND_OBSERVED_RUNNER_PINS_NOT_ESTABLISHED
+  reviewed_input_identity:
+    - Workflow commit and Execution commit must be independently fixed and checked
+    - Hosted image release identity from trusted run provenance, not a generic label or self-assertion
+    - Absolute Python binary and SHA-256, isolated flags, pinned standard library and module closure
+    - Immutable reviewed application tree and package origin; disallow workspace shadowing
+  worker_boundary:
+    - parent holds the exact direct-child process handle; no PID taken from child output
+    - worker cannot spawn descendants, inherit publication capability, or re-arm the parent clock
+    - host containment and parent death protection must be covered by separate deployment review
+    - missing authoritative pins, ownership, protected Environment or job containment means HOLD
 deployment_blockers:
+  - trusted launcher and bounded evidence transfer are not implemented or connected
+  - actual Hosted image provenance, interpreter and loaded module identities are not established
+  - independently reviewed, installed job-level timeout and cancellation behavior are not established
   - independent bootstrap review and trusted worker launch identity
   - actual Runner image and interpreter identity evidence
   - separately reviewed workflow bytes and protected environment
