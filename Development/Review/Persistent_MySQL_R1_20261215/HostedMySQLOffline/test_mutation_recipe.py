@@ -85,3 +85,28 @@ class MutationRecipeTests(unittest.TestCase):
             r.check(io,replace(x.rows[1][0],body=b"changed"))
         with self.assertRaises(a.Hold):
             r.check(el.Transcript(GEN,x.rows,x.clock,2000,r),op)
+
+    def test_bound_transcript_keeps_enforcing_recipe_after_assignment_attempts(self):
+        x,r=fixture()
+        io=el.Transcript(GEN,x.rows,x.clock,2000,r)
+        lease=dict(consumed=True,attempt=1,grant_hash="a"*64,
+                   mutation_recipe_sha256=r.sha256,pins_hash=a.digest(a.canonical(x.pins)))
+        r.bind(io,lease,x.pins)
+        io.exchange(x.rows[0][0])
+        next_op,raw=x.rows[1]
+        changed=replace(next_op,body=b"changed")
+        replacement=(*io.rows[:1],(changed,raw),*io.rows[2:])
+        for name,value in (("mutation_recipe",None),("rows",replacement),
+                           ("_Transcript__recipe",None),("_Transcript__rows",replacement)):
+            with self.subTest(field=name):
+                with self.assertRaises(AttributeError):
+                    setattr(io,name,value)
+        self.assertIs(io.mutation_recipe,r)
+        self.assertEqual(io.rows[1][0],next_op)
+        with self.assertRaisesRegex(a.Hold,"recipe"):
+            io.connect(changed,GEN,2000)
+        self.assertTrue(io.closed)
+        self.assertEqual(io.pos,1)
+        self.assertEqual(io.log,[x.rows[0][0].name])
+        with self.assertRaises(a.Hold):
+            io.connect(next_op,GEN,2000)

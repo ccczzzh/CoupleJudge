@@ -1,0 +1,11 @@
+Python 3.12.16
+Command: python -B -m unittest -v test_mutation_recipe.MutationRecipeTests.test_bound_transcript_keeps_enforcing_recipe_after_assignment_attempts test_mutation_recipe.MutationRecipeTests.test_bound_recipe_full_fixture_sequence test_engine_lifecycle.EngineLifecycleTests.test_full_offline_path_and_reverse_cleanup
+test_bound_transcript_keeps_enforcing_recipe_after_assignment_attempts (test_mutation_recipe.MutationRecipeTests.test_bound_transcript_keeps_enforcing_recipe_after_assignment_attempts) ... ok
+test_bound_recipe_full_fixture_sequence (test_mutation_recipe.MutationRecipeTests.test_bound_recipe_full_fixture_sequence) ... ok
+test_full_offline_path_and_reverse_cleanup (test_engine_lifecycle.EngineLifecycleTests.test_full_offline_path_and_reverse_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.446s
+
+OK
+EXIT_CODE=0
