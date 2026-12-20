@@ -1,0 +1,36 @@
+Base: a3569209c51404d53592c33505674fe779ba0343
+Python 3.12.16
+6afdb979e9a69f640fba86e7c3ad413e7337610e8e0603082c6675f522c09db0  transport.py
+ffc4ab17a99866b8b6831a26fc9a28a26147954cd6ef265d0b3885bf8269f761  hosted_engine_scope.py
+2b1011738723d57f8e20fd00283a33370b1cb1334f1065aded856544b740320e  test_scoped_observation.py
+authorization.py 3be51616ed775171d4bf86f1235ef64e1ec44c3a
+trusted_helper.py 3f980da9b35dd516cd392b8031d9966bfba74afb
+controller_helper.py c4fefc361212887283b5267aec119b6fa8475bae
+targets.py 354a7ab0cd4f4a6a811b58f398f25be9286dc4c6
+engine_identity.py e2fefde338890093b0049b0f559641cc94fbdf72
+test_offline.py ac1eebe5a774df76cd27bf5b7f668f376af6175c
+migration_branch.py c7c02214f68746f270978484f3df8372ff6480d9
+transport.py -> True
+hosted_engine_scope.py -> True
+test_offline.py -> True
+Command: python3 -B -m unittest -v test_scoped_observation test_offline.TransportTests.test_exact_request_and_response test_offline.TransportTests.test_send_loss_is_terminal test_offline.TransportTests.test_framing_failure_is_terminal test_offline.TransportTests.test_plan_binding_and_expiry test_offline.TransportTests.test_grant_bound_template_and_write_once_slot test_offline.TransportTests.test_slot_run_plan_and_daemon_drift_before_send
+test_constructed_route_uses_real_adapter_seam_only_inside_step (test_scoped_observation.HostedAdapterTests.test_constructed_route_uses_real_adapter_seam_only_inside_step) ... ok
+test_lease_path_mismatch_rejects_before_marker_or_dial (test_scoped_observation.HostedAdapterTests.test_lease_path_mismatch_rejects_before_marker_or_dial) ... ok
+test_peer_scope_spans_connect_and_response (test_scoped_observation.HostedAdapterTests.test_peer_scope_spans_connect_and_response) ... ok
+test_final_scope_failure_is_terminal_no_result_or_advance (test_scoped_observation.ScopedTransportTests.test_final_scope_failure_is_terminal_no_result_or_advance) ... ok
+test_no_dual_route_or_write_route (test_scoped_observation.ScopedTransportTests.test_no_dual_route_or_write_route) ... ok
+test_ordinary_socket_close_failure_is_terminal (test_scoped_observation.ScopedTransportTests.test_ordinary_socket_close_failure_is_terminal) ... ok
+test_scope_exit_precedes_result_and_cursor (test_scoped_observation.ScopedTransportTests.test_scope_exit_precedes_result_and_cursor) ... ok
+test_suppressed_incomplete_response_still_rejects (test_scoped_observation.ScopedTransportTests.test_suppressed_incomplete_response_still_rejects) ... ok
+test_exact_request_and_response (test_offline.TransportTests.test_exact_request_and_response) ... ok
+test_send_loss_is_terminal (test_offline.TransportTests.test_send_loss_is_terminal) ... ok
+test_framing_failure_is_terminal (test_offline.TransportTests.test_framing_failure_is_terminal) ... ok
+test_plan_binding_and_expiry (test_offline.TransportTests.test_plan_binding_and_expiry) ... ok
+test_grant_bound_template_and_write_once_slot (test_offline.TransportTests.test_grant_bound_template_and_write_once_slot) ... ok
+test_slot_run_plan_and_daemon_drift_before_send (test_offline.TransportTests.test_slot_run_plan_and_daemon_drift_before_send) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.003s
+
+OK
+Exit code: 0

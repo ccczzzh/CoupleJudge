@@ -10,13 +10,15 @@ from contextlib import contextmanager
 import os
 from pathlib import Path
 import re
+import socket
 import stat
 import subprocess
 import time
 
 from authorization import Hold, STAGE, canonical, hex64, need
-from engine_identity import _pinned_linux_process
+from engine_identity import _bind_launched_peer, _pinned_linux_process, observe_endpoint
 from trusted_helper import process_start
+from transport import BoundTransport, _generation_shape, open_peer
 
 
 def _mounts(text):
@@ -151,3 +153,60 @@ def _prepare_private_endpoint(lease):
 
 def activate_live(*_args, **_kwargs):
     raise Hold("REVIEW ONLY: hosted namespace launcher and real writer acceptance not authorized")
+
+
+@contextmanager
+def _connect_hosted_peer(pin, child, deadline, scope_check):
+    """Internal fixed-path candidate, using the old transport's peer checker.
+
+    Scope/check and child are from the reviewed root supervisor; neither this
+    adapter nor the scope supplies a runtime grant. No alternate connection.
+    Keep pidfd across connect and the entire observation; check on exit.
+    """
+    need(type(child) is subprocess.Popen and _generation_shape(pin)
+         and child.pid == pin.pid and os.geteuid() == 0, "trusted launcher child required")
+    with _pinned_linux_process(pin.pid, pin.start) as live:
+        scope_check()
+        live()
+        need(child.poll() is None and time.monotonic() < deadline, "child or deadline unavailable")
+        _root_dir(Path(pin.path).parent, 0o700)
+        st = os.lstat(pin.path)
+        need(stat.S_ISSOCK(st.st_mode) and st.st_uid == 0 and stat.S_IMODE(st.st_mode) == 0o600,
+             "root-only Engine socket required")
+        observe_endpoint(pin, lstat=os.lstat, process_start=process_start)
+        con = open_peer(pin, lstat=os.lstat, process_start=process_start, socket_factory=socket.socket,
+                        deadline=deadline, clock=time.monotonic)
+        # From here the peer context owns/closes exactly this socket.
+        with _bind_launched_peer(pin, child, con, deadline=deadline) as check:
+            scope_check()
+            check()
+            live()
+            yield con
+            scope_check()
+            check()
+            live()
+
+
+def _hosted_observations(pin, child, lease, operations, slots, scope_check):
+    """Future trusted supervisor composition; no dispatch/activation here.
+
+    Reuses BoundTransport's unchanged GET allowlist and identity slots.
+    Caller must already have an independently authorized, real consumed lease,
+    private scope and allocation evidence. No real allocator or Helper wired.
+    """
+    need(os.geteuid() == 0 and callable(scope_check), "trusted supervisor required")
+    record = _lease_record(lease)
+    need(_generation_shape(pin) and pin.path == f"/run/cj-p026-{record['run_id']}/e.sock",
+         "scope/Engine endpoint mismatch")
+    _marker_check(record)
+    scope_check()
+
+    @contextmanager
+    def connection_scope(generation, deadline):
+        need(generation == pin and deadline == lease["deadline"], "observation lease or generation drift")
+        _marker_check(record)
+        with _connect_hosted_peer(pin, child, deadline, scope_check) as con:
+            yield con
+
+    return BoundTransport(pin, operations, lease, None, time.monotonic, slots,
+                          connection_scope=connection_scope)
