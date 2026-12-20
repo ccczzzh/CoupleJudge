@@ -1,8 +1,14 @@
 """Non-activating Engine trust preflight. No Engine requests or runtime defaults."""
+from contextlib import contextmanager
+import os
+from pathlib import Path
+import select
 import stat
+import sys
 
 from authorization import Hold, need
 from transport import Generation, _generation_shape, open_peer
+from trusted_helper import process_start
 
 
 def observe_endpoint(pin, *, lstat, process_start):
@@ -28,6 +34,50 @@ def observe_endpoint(pin, *, lstat, process_start):
     except OSError as exc:
         raise Hold("Engine observation unavailable") from exc
     return pin
+
+
+@contextmanager
+def _pinned_linux_process(pid, start):
+    """Hold a kernel process handle across read-only observations (no signaling)."""
+    need(type(pid) is int and pid > 0 and type(start) is int and start > 0,
+         "invalid process generation")
+    need(sys.platform == "linux" and callable(getattr(os, "pidfd_open", None))
+         and callable(getattr(select, "poll", None)), "Linux process handle unavailable")
+    fd = None
+    try:
+        need(process_start(pid) == start, "process generation drift before pidfd")
+        fd = os.pidfd_open(pid, 0)
+        need(not os.get_inheritable(fd), "inheritable process handle")
+        identity = Path(f"/proc/self/fdinfo/{fd}").read_text().splitlines()
+        need([row.split()[1:] for row in identity if row.startswith("Pid:")] == [[str(pid)]],
+             "process handle does not name the procfs PID")
+        poller = select.poll()
+        poller.register(fd, select.POLLIN)
+
+        def ensure_live():
+            need(not poller.poll(0) and process_start(pid) == start
+                 and not poller.poll(0), "process generation unavailable or exited")
+
+        ensure_live()
+        yield ensure_live
+        ensure_live()
+    except (OSError, ValueError, IndexError, OverflowError) as exc:
+        raise Hold("Linux process identity observation unavailable") from exc
+    finally:
+        if fd is not None:
+            os.close(fd)
+
+
+def observe_linux_endpoint(pin):
+    """Check a prior reviewed generation locally; never connect or derive trust."""
+    need(_generation_shape(pin), "invalid Engine pin")
+    with _pinned_linux_process(pin.pid, pin.start) as ensure_live:
+        def checked_process_start(pid):
+            need(pid == pin.pid, "unexpected Engine PID")
+            ensure_live()
+            return pin.start
+
+        return observe_endpoint(pin, lstat=os.lstat, process_start=checked_process_start)
 
 
 def bind_fixture(pin, *, lstat, process_start, socket_factory, deadline, clock):
