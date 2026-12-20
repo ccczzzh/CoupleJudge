@@ -361,3 +361,7 @@
 - [启动约定](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/p026-hosted-specialty-post-consumption.review.yml)仅供审核；父进程建立绝对期限，应在启动前计时，只接受及时的零退出，仍不是可发布证据。超时终止由父进程持有的单个进程句柄，并有界回收；无法确认终止也 HOLD。不控管后代、不证明整个 Job 停止、不接受 child 自报时间。
 - [新增自检原始输出](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_WORKER_DEADLINE_RESULTS.txt)：5/5、退出 0，Linux x86_64／Python 3.12.16，本地惰性子进程与定向模拟，未运行 #179 历史测试。预检首次文件 GET 的额外参数被接口校验拒绝，未读取或写入；按实际 schema 移除后回读成功，不计作测试失败。
 - 真实 Runner 镜像来源、解释器和加载模块的独立身份、受信任的启动者、父进程死亡/进程树控制、私有证据交付与可受审的 Job 级超时仍无验收。不存在真实 pins 时不得填占位值冒充；保持 `STEP-01/02=PARTIAL_BLOCKED`、`P0-26=OPEN`、`CI_PASS=NOT_ESTABLISHED`、`RUNTIME_AUTHORIZATION=HOLD`、`R2E=HOLD/NOT_ACCEPTED`、`FIFO=NOT_RELEASED`、`G02=BLOCKED`、`V1=NO-GO`。草稿独立审核待完成；不改真实工作流或启动 Runner。
+
+## 后续连续开发｜P0-26 固定 worker 启动
+
+2026-12-20｜固定 worker 启动候选：复用 #180 父进程期限和退出门禁。打开并校验解释器 FD，运行固定入口字节，禁止继承环境及 stdin/stderr；真 Runner、stdlib 与模块闭包、可信 pin/安装目录和进程树依然未验收。离线自检保留原 3 PASS/1 FAIL、定向修正 1/1，CLI 仅用于惰性本地夹具。 参见 CJ-LL-126 与同目录原始输出；不触发 Actions，不解除运行门禁。
