@@ -1,0 +1,9 @@
+Python 3.12.16
+Command: python -m unittest -v test_engine_lifecycle.EngineLifecycleTests.test_full_offline_path_and_reverse_cleanup
+test_full_offline_path_and_reverse_cleanup (test_engine_lifecycle.EngineLifecycleTests.test_full_offline_path_and_reverse_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.274s
+
+OK
+EXIT_CODE=0

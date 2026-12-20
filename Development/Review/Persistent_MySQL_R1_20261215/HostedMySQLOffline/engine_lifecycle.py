@@ -57,22 +57,75 @@ def _wire(op):
 
 class Transcript:
     """Exact pre-recorded fake responses, no injected network connector or dispatch callback."""
-    def __init__(self,generation,rows,clock,deadline):
+    __slots__=("g","clock","deadline","outcome","log",
+               "__recipe","__rows","__state","__weakref__")
+    _SEALED=frozenset(("_Transcript__recipe","_Transcript__rows","g"))
+    _STATE_FIELDS=frozenset(("pos","closed","_Transcript__state"))
+
+    def __setattr__(self,name,value):
+        if name in self._STATE_FIELDS:
+            self.close()
+            raise AttributeError("transcript cursor/terminal state is read-only")
+        if name in self._SEALED and hasattr(self,name):
+            raise AttributeError("transcript definition is read-only")
+        object.__setattr__(self,name,value)
+
+    def __delattr__(self,name):
+        if name in self._STATE_FIELDS:
+            self.close()
+            raise AttributeError("transcript cursor/terminal state is read-only")
+        if name in self._SEALED:
+            raise AttributeError("transcript definition is read-only")
+        object.__delattr__(self,name)
+
+    @property
+    def pos(self):
+        return self.__state[0]
+
+    @property
+    def closed(self):
+        return self.__state[1]
+
+    def close(self):
+        # Only terminal transition is public; no reset or cursor setter.
+        object.__setattr__(self,"_Transcript__state",(self.pos,True))
+
+    @property
+    def mutation_recipe(self):
+        return self.__recipe
+
+    @property
+    def rows(self):
+        return self.__rows
+
+    def __init__(self,generation,rows,clock,deadline,mutation_recipe=None):
+        need(not hasattr(self,"_Transcript__state"),"transcript already initialized")
         need(_generation_shape(generation) and type(rows) in (list,tuple),"transcript scope")
         need(all(type(o) is Operation and type(raw) is bytes for o,raw in rows),"transcript entry")
-        self.g=generation;self.rows=tuple(rows);self.clock=clock;self.deadline=deadline
-        self.pos=0;self.closed=False;self.outcome="NOT_SENT";self.log=[]
+        self.__rows=tuple((op, raw) for op,raw in rows)
+        self.__recipe=mutation_recipe
+        self.g=generation;self.clock=clock;self.deadline=deadline
+        object.__setattr__(self,"_Transcript__state",(0,False))
+        self.outcome="NOT_SENT";self.log=[]
     def connect(self,op,generation,deadline):
-        need(not self.closed and generation==self.g and deadline<=self.deadline
-             and self.clock()<deadline and self.pos<len(self.rows),"transcript scope/deadline")
-        expected,raw=self.rows[self.pos]
-        need(expected==op,"transcript operation order/body")
-        self.pos+=1
-        con=_TranscriptSocket(self.g,_wire(op),raw)
-        self.log.append(op.name)
-        return open_peer(self.g,lstat=lambda _:SimpleNamespace(st_mode=stat.S_IFSOCK,st_dev=self.g.dev,st_ino=self.g.ino),
-            process_start=lambda _:self.g.start,socket_factory=lambda *_:con,deadline=deadline,clock=self.clock)
+        try:
+            need(not self.closed and generation==self.g and deadline<=self.deadline
+                 and self.clock()<deadline and self.pos<len(self.rows),"transcript scope/deadline")
+            if self.__recipe is not None:
+                self.__recipe.check(self,op)
+            expected,raw=self.rows[self.pos]
+            need(expected==op,"transcript operation order/body")
+            con=_TranscriptSocket(self.g,_wire(op),raw)
+            peer=open_peer(self.g,lstat=lambda _:SimpleNamespace(st_mode=stat.S_IFSOCK,st_dev=self.g.dev,st_ino=self.g.ino),
+                process_start=lambda _:self.g.start,socket_factory=lambda *_:con,deadline=deadline,clock=self.clock)
+            object.__setattr__(self,"_Transcript__state",(self.pos+1,False))
+            self.log.append(op.name)
+            return peer
+        except BaseException:
+            self.close()
+            raise
     def exchange(self,op):
+        need(not self.closed,"transcript closed; no retry")
         con=None;self.outcome="NOT_SENT"
         try:
             con=self.connect(op,self.g,self.deadline)
@@ -81,7 +134,7 @@ class Transcript:
             need(self.clock()<self.deadline,"receipt after deadline")
             self.outcome="RESPONSE_RECEIVED_UNVERIFIED";return raw
         except BaseException:
-            self.closed=True;raise
+            self.close();raise
         finally:
             if con is not None:con.close()
 
@@ -103,6 +156,8 @@ class Lifecycle:
              and lease["consumed"] is True and type(lease["attempt"]) is int and lease["attempt"]==1
              and lease["pins_hash"]==digest(canonical(self.pins)) and lease["plan_sha256"]==plan_hash(PLAN)
              and self.io.clock is clock and self.io.deadline>=lease["deadline"],"lifecycle lease identity")
+        if self.io.mutation_recipe is not None:
+            self.io.mutation_recipe.bind(self.io,lease,self.pins)
         self._lease=canonical(lease);self.now=now
         self.io.deadline=lease["deadline"]
         self._alive()
@@ -230,22 +285,27 @@ class Lifecycle:
             self._request(_op("removed-"+slot,"GET",path+"/json",404))
             self.cleanup.append(slot)
         need(self.io.pos==len(self.io.rows),"unused lifecycle transcript")
-        self.io.closed=True
+        self.io.close()
         return {"container_cleanup":"SYNTHETIC_4_OF_4","volumes":"PRESERVED_PENDING_EXCLUSIVE_OWNERSHIP",
                 "runtime_authorization":"HOLD"}
 
 def run_offline_engine(*,transcript,generation,pins,env,probe,**controller_inputs):
     """Wrap PR143 Controller without touching its reviewed source. Synthetic transcript
     only. Any failure preserves resources/evidence, closes transcript and never retries."""
-    need(type(transcript) is Transcript and not transcript.closed and transcript.pos==0,"one transcript only")
-    lifecycle=Lifecycle(generation=generation,pins=pins,run_id=env["GITHUB_RUN_ID"],transcript=transcript)
     # Controller binds its exact consumed synthetic lease before allocating anything.
     try:
+        need(type(transcript) is Transcript and not transcript.closed and transcript.pos==0,"one transcript only")
+        lifecycle=Lifecycle(generation=generation,pins=pins,run_id=env["GITHUB_RUN_ID"],transcript=transcript)
+        if transcript.mutation_recipe is not None:
+            from mutation_recipe import MutationRecipe
+            need(type(transcript.mutation_recipe) is MutationRecipe,"offline recipe type")
+            transcript.mutation_recipe.check_source(controller_inputs["backend_bytes"])
         return OfflineController().run(generation=generation,pins=pins,env=env,allocator=lifecycle.allocate,
             connector=lifecycle.connect,fixtures=lambda role:lifecycle.fixtures(role,probe(role)),
             resource_lifecycle=lifecycle,**controller_inputs)
     except BaseException:
-        transcript.closed=True
+        if type(transcript) is Transcript:
+            transcript.close()
         raise
 
 def activate_live(*args,**kwargs):
