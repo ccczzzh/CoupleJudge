@@ -57,14 +57,17 @@ def _wire(op):
 
 class Transcript:
     """Exact pre-recorded fake responses, no injected network connector or dispatch callback."""
-    def __init__(self,generation,rows,clock,deadline):
+    def __init__(self,generation,rows,clock,deadline,mutation_recipe=None):
         need(_generation_shape(generation) and type(rows) in (list,tuple),"transcript scope")
         need(all(type(o) is Operation and type(raw) is bytes for o,raw in rows),"transcript entry")
         self.g=generation;self.rows=tuple(rows);self.clock=clock;self.deadline=deadline
         self.pos=0;self.closed=False;self.outcome="NOT_SENT";self.log=[]
+        self.mutation_recipe=mutation_recipe
     def connect(self,op,generation,deadline):
         need(not self.closed and generation==self.g and deadline<=self.deadline
              and self.clock()<deadline and self.pos<len(self.rows),"transcript scope/deadline")
+        if self.mutation_recipe is not None:
+            self.mutation_recipe.check(self,op)
         expected,raw=self.rows[self.pos]
         need(expected==op,"transcript operation order/body")
         self.pos+=1
@@ -103,6 +106,8 @@ class Lifecycle:
              and lease["consumed"] is True and type(lease["attempt"]) is int and lease["attempt"]==1
              and lease["pins_hash"]==digest(canonical(self.pins)) and lease["plan_sha256"]==plan_hash(PLAN)
              and self.io.clock is clock and self.io.deadline>=lease["deadline"],"lifecycle lease identity")
+        if self.io.mutation_recipe is not None:
+            self.io.mutation_recipe.bind(self.io,lease,self.pins)
         self._lease=canonical(lease);self.now=now
         self.io.deadline=lease["deadline"]
         self._alive()
@@ -241,6 +246,10 @@ def run_offline_engine(*,transcript,generation,pins,env,probe,**controller_input
     lifecycle=Lifecycle(generation=generation,pins=pins,run_id=env["GITHUB_RUN_ID"],transcript=transcript)
     # Controller binds its exact consumed synthetic lease before allocating anything.
     try:
+        if transcript.mutation_recipe is not None:
+            from mutation_recipe import MutationRecipe
+            need(type(transcript.mutation_recipe) is MutationRecipe,"offline recipe type")
+            transcript.mutation_recipe.check_source(controller_inputs["backend_bytes"])
         return OfflineController().run(generation=generation,pins=pins,env=env,allocator=lifecycle.allocate,
             connector=lifecycle.connect,fixtures=lambda role:lifecycle.fixtures(role,probe(role)),
             resource_lifecycle=lifecycle,**controller_inputs)

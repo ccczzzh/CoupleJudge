@@ -42,6 +42,8 @@ def _simulate(*, grant_bytes, env, pins, api, review_pr, generation, allocator, 
         need(type(backend_bytes) is bytes and digest(backend_bytes) == backend_sha256,
              "backend fixture identity")
         need(pins["plan_sha256"] == plan_hash(PLAN), "fixed observation plan")
+        need(("mutation_recipe_sha256" in pins)==(resource_lifecycle is not None and
+             getattr(resource_lifecycle.io,"mutation_recipe",None) is not None),"mutation contract route mismatch")
         record = authorize(grant_bytes, env, observed_pins=pins, review_pr=review_pr, api=api,
                            now=now(), monotonic_ns=int(clock()*1e9))
         with tempfile.TemporaryDirectory(prefix="cj-p026-offline-") as root:

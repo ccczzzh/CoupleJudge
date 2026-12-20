@@ -147,3 +147,16 @@ engine_lifecycle.py SHA256=a06b54e945088bcb50e3099975613c5ee86a6bd6de689686aeaca
 controller_helper.py SHA256=b7554567bbfa119e36dd87fd6b9ef1a7dda2399bb76619b68f243456fe833c34 GitBlob=13997eb8561c4dce6b5b526c6621823e1f500d59
 ENGINE_LIFECYCLE_RESULTS.txt SHA256=7b82a155d0e843ebe9a198cdc3bf8bcf044de98bb15ba9c75b5c1ae8c76c1ce0 GitBlob=c963ba595c869e55e3248308814cff97beb43e01
 Independent re-review PENDING, no new P0, no Actions or actual runtime operation, unchanged forecast 64–109 / 70–121 h, actual UNKNOWN. RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO；CI_PASS=NOT_ESTABLISHED。
+
+
+=== 2026-12-20 PR144 merged / offline mutation recipe candidate ===
+PR144 2026-12-20: [独立复审 #7877076481](https://github.com/ccczzzh/CoupleJudge/pull/144#issuecomment-7877076481) PASS_SCOPED / COMPLETE / APPROVE_SCOPED / HOLD-01 CLOSED_SCOPED，Owner 批准固定 HEAD `2047632602a0f78bfcf2c35b6312479c3fa31029`；实际 [Merge `378a18d25c24d19a137170ddab61d49f0558cb4b`](https://github.com/ccczzzh/CoupleJudge/commit/378a18d25c24d19a137170ddab61d49f0558cb4b)、双父提交 `abde81a3a4dba451d2d6c8b204b55a6a7f2828f6` / `2047632602a0f78bfcf2c35b6312479c3fa31029`、Tree `7a8f35e161dc87a13f9381df5026b6386dd7313b`、12/12 Blob+内容 MATCH，签名已验证，三类 Actions Runs=0，CI_PASS=NOT_ESTABLISHED。保护规则 API 403、rulesets=[]，未更改设置。原 11/11 与 2/2 分别复用。
+本次仅新非激活 fixture-only exact mutation recipe commitment：独立 `mutation_recipe_sha256` optional pin 纳入原 canonical pins、独立审核评论、Grant payload/核验及 consumed lease；固定四 GET plan 不改。Recipe 提交 generation、全部确定的 fixture operation method/path/body/status/phase 及 backend bytes digest；首次操作前绑定 exact lease/pins/peer/sequence，每次 fake exchange 检查位置和操作，旧路径不能接受新 pin。现有 LocalPhase、Proof/SQL/Exec 回执及生命周期清理机制复用。新测试 6/6 exit 0；受影响的原路径单一回归 1/1 exit 0，分别记录，不跨版本累计。全部 Engine/SQL/CLI/Exec/Grant 证据为合成，真实 socket.connect 被禁止。
+仍 HOLD：fixture IDs 预知，真实动态分配的符号 recipe、私有 Daemon 真实启动/可信所有权、跨进程排他及 TOCTOU、实际 source staging/volume provenance、真实凭据安全注入、生产 Helper OS 权限隔离、实际 SQL/CLI/Exec/迁移/独立恢复未实现/未验收。不能把本次合成 commitment 认定为真实 Mutation Grant。旧路径仍仅模拟，所有 activate_live 保持 HOLD。独立审核 PENDING；预测 64–109 / 70–121 h，实际 UNKNOWN，预算 TBD。RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；V1=NO-GO。
+Reuse: PR130 5/5 hosted marker only; PR105 migration source, PR136 contract, PR139/141/142/143/144, B6.3/B4 method scoped; current transport, phase, target and fixture helpers reused. CJ-LL-007/087/116/117/118 and Reusable INDEX searched for engine, MySQL, daemon, credential, TOCTOU; historical reference assets do not establish live compatibility. No new test failure; earlier errors preserved. Source/test hashes saved before execution. Merge comment connector rejected argument binding; merge evidence recorded here and candidate PR body, no claim comment was posted.
+ea5f4735173e841600dfc9a8287e13684fb9aad3c2e3948d747c62d862e8d867  authorization.py
+ae3d7c26a98a66efe719542356302266815444aa2f8160044bdb787f9c286c5e  controller_helper.py
+2bb9806f8a6c1a6e8d23f4e0484d93389d9f992650e7c04afc7d2856ff5779f1  engine_lifecycle.py
+fdf246a20ed051028e3a061171268cbbf72e45ef87fd9a7e299a7cb0dde415b4  mutation_recipe.py
+51e17bac3f1f4678ac9f4b263440d71fc22c9232b7247d4a3461bbcfe4e8b3db  test_mutation_recipe.py
+

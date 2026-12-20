@@ -160,7 +160,7 @@ PINS = {"repository","workflow_path","workflow_ref","workflow_sha","workflow_fil
         "stage","scope","environment","actor","triggering_actor"}
 
 def runtime_pins(env, *, api, business_sha, image_manifest, image_config,
-                 helper_manifest, helper_config, dependency_lock_sha256, plan_sha256):
+                 helper_manifest, helper_config, dependency_lock_sha256, plan_sha256, mutation_recipe_sha256=None):
     """Bind separately observed checkout/workflow and pre-reviewed immutable image identities.
     The trusted read-only API callback resolves workflow by workflow_sha, not execution_sha.
     Caller must independently verify checkout, dependency lock, platform manifest/config.
@@ -182,13 +182,17 @@ def runtime_pins(env, *, api, business_sha, image_manifest, image_config,
     need(all(digest_id(x) for x in (image_manifest,image_config,helper_manifest,helper_config))
          and image_config==IMAGE_CONFIG and hex64(dependency_lock_sha256) and hex64(plan_sha256),
          "image or plan pin")
-    return {"repository":REPO,"workflow_path":WORKFLOW_PATH,"workflow_ref":env["GITHUB_WORKFLOW_REF"],
+    result = {"repository":REPO,"workflow_path":WORKFLOW_PATH,"workflow_ref":env["GITHUB_WORKFLOW_REF"],
             "workflow_sha":w,"workflow_file_sha256":digest(workflow_bytes),"execution_ref":REF,
             "execution_sha":e,"source_sha":business_sha,"image_manifest":image_manifest,
             "image_config":image_config,"helper_manifest":helper_manifest,"helper_config":helper_config,
             "dependency_lock_sha256":dependency_lock_sha256,"plan_sha256":plan_sha256,
             "target":"DISPOSABLE_PRIVATE_DAEMON_DISTINCT_S_T_SYNTHETIC_ONLY",
             "stage":STAGE,"scope":SCOPE,"environment":ENVIRONMENT,"actor":OWNER,"triggering_actor":OWNER}
+    if mutation_recipe_sha256 is not None:
+        need(hex64(mutation_recipe_sha256),"mutation recipe pin")
+        result["mutation_recipe_sha256"]=mutation_recipe_sha256
+    return result
 
 def exact_comment(api, comment_id, review_pr):
     need(type(comment_id) is int and 0<comment_id<2**63 and type(review_pr) is int and review_pr>0,
@@ -212,13 +216,13 @@ def authorize(raw, env, *, observed_pins, review_pr, api, now, monotonic_ns):
         need(set(p)=={"pins","run_id","run_attempt","review_id","review_hash","review_time",
              "pending_run_url","pending_file_url","pending_attestation","pending_evidence","nonce","expires"},
              "grant fields")
-        need(type(observed_pins) is dict and set(observed_pins)==PINS,"observed pins")
+        need(type(observed_pins) is dict and set(observed_pins) in (PINS,PINS|{"mutation_recipe_sha256"}),"observed pins")
         pins=runtime_pins(env,api=api,business_sha=observed_pins["source_sha"],image_manifest=observed_pins["image_manifest"],
              image_config=observed_pins["image_config"],helper_manifest=observed_pins["helper_manifest"],
              helper_config=observed_pins["helper_config"],dependency_lock_sha256=observed_pins["dependency_lock_sha256"],
-             plan_sha256=observed_pins["plan_sha256"])
+             plan_sha256=observed_pins["plan_sha256"],mutation_recipe_sha256=observed_pins.get("mutation_recipe_sha256"))
         need(canonical(pins)==canonical(observed_pins),"observed workflow identity")
-        need(type(pins) is dict and set(pins)==PINS and pins["scope"]==SCOPE and pins["stage"]==STAGE
+        need(type(pins) is dict and set(pins)==set(observed_pins) and pins["scope"]==SCOPE and pins["stage"]==STAGE
              and pins["repository"]==REPO and pins["workflow_path"]==WORKFLOW_PATH and pins["environment"]==ENVIRONMENT
              and pins["workflow_sha"]==env.get("GITHUB_WORKFLOW_SHA") and pins["execution_sha"]==env.get("GITHUB_SHA")
              and env.get("GITHUB_RUN_ATTEMPT")=="1" and canonical(p["pins"])==canonical(pins),"pin mismatch")
@@ -247,11 +251,14 @@ def authorize(raw, env, *, observed_pins, review_pr, api, now, monotonic_ns):
         eid=verify_pending_evidence(p["pending_evidence"],rid,pins["execution_sha"],created,issued)
         verify_approval(api(endpoint+"/approvals"),eid,grant["grant_id"],gh)
         need(issued<=now and now+JOB_RESERVE<p["expires"]<=issued+1800,"grant activity window")
-        return {"run_id":rid,"attempt":1,"review_id":p["review_id"],"review_hash":p["review_hash"],
+        result = {"run_id":rid,"attempt":1,"review_id":p["review_id"],"review_hash":p["review_hash"],
                 "grant_id":grant["grant_id"],"grant_hash":gh,"nonce_hash":digest(p["nonce"].encode()),
                 "issued":issued,"expires":p["expires"],"deadline_ns":monotonic_ns+int((p["expires"]-now)*1e9),
                 "workflow_sha":pins["workflow_sha"],"execution_sha":pins["execution_sha"],
                 "pins_hash":digest(canonical(pins)),"plan_sha256":pins["plan_sha256"],"stage":STAGE}
+        if "mutation_recipe_sha256" in pins:
+            result["mutation_recipe_sha256"]=pins["mutation_recipe_sha256"]
+        return result
     except (KeyError,TypeError,ValueError,IndexError,AttributeError,OverflowError):
         raise Hold("malformed scope or evidence") from None
 

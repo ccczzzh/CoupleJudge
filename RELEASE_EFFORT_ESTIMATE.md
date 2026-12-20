@@ -5,7 +5,8 @@
 ## 1. 当前预测
 
 - 初始估算日期：2026-12-13（Europe/London）。
-- 最近核对：2026-12-19，PR144 HOLD-01 [2/2 定向负向证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_HOLD01_RESULTS.txt)，待限定独立复审；运行源码及条件未变，预测不扣减。
+- 最近核对：2026-12-20，PR144 已合并；新增离线 fixture recipe commitment 6/6 与受影响回归 1/1 分别通过，待独立审核；真实运行缺口未关闭，不机械扣减。
+- 此前核对：2026-12-19，PR144 HOLD-01 [2/2 定向负向证据](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_HOLD01_RESULTS.txt)，待限定独立复审；运行源码及条件未变，预测不扣减。
 - 此前核对：2026-12-19，PR143 已合并，新增[Engine Lifecycle 离线候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/ENGINE_LIFECYCLE_RESULTS.txt) 11/11，待独立审核；真实连接、写入授权、源准备、真实数据库及完整清理仍未完成，不机械扣减。
 - 此前核对：2026-12-19，PR142 合并后[统一离线接线候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/INTEGRATED_RESULTS.txt)，17/17 定向方法，待独立审核；真实运行缺口仍未解除，暂无可量化扣减。
 - 此前核对：2026-12-19，[本地跨进程 IPC 候选](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/EVIDENCE.txt)；PR141 已合并，新候选 11/11 待独立审核，无量化扣减。
