@@ -132,6 +132,9 @@
 | [CJ-LL-116](#cj-ll-116--p0-26-r12-check-to-dispatch-race-2026-12-1617-open--hold) | 2026-12-16–17 | P0-26 R1.2 check-to-dispatch race | OPEN / HOLD |
 | [CJ-LL-117](#cj-ll-117--p0-26-readiness-classification-and-uncertain-delivery-2026-12-17-scoped-offline-correction) | 2026-12-17 | P0-26 readiness classification and uncertain delivery | PASS_SCOPED_OFFLINE_DELTA_ONLY / EXECUTION HOLD |
 | [CJ-LL-118](#cj-ll-118--offline-engine-transcript-lease-deadline-2026-12-19) | 2026-12-19 | Offline Engine fixture / consumed lease deadline mismatch | RESOLVED_SCOPED / LIVE HOLD |
+| [CJ-LL-119](#cj-ll-119--shell-argument-limit-during-test-preparation-2026-12-20) | 2026-12-20 | Shell argument limit before tests | RESOLVED_SCOPED / NOT_VERIFIED ordering |
+| [CJ-LL-120](#cj-ll-120--helper-starttime-type-mismatch-in-offline-integration-2026-12-20) | 2026-12-20 | Helper starttime type mismatch | RESOLVED_SCOPED_OFFLINE / historical HOLD retained / NOT_VERIFIED ordering |
+| [CJ-LL-121](#cj-ll-121--omitted-dependency-during-offline-test-extraction-2026-12-20) | 2026-12-20 | Omitted pinned dependency at extraction | RESOLVED_SCOPED_OFFLINE / original loader errors retained |
 
 ## 3. Detailed records / 详细记录
 
