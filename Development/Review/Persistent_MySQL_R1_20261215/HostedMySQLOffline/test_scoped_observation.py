@@ -109,7 +109,7 @@ class HostedAdapterTests(unittest.TestCase):
             finally:
                 s.close()
 
-        guard = Mock()
+        guard = scope._HostedWriter(PIN, child, LEASE, Mock())
         with patch.object(scope.os, "geteuid", return_value=0), patch.object(scope, "_marker_check"), \
              patch.object(scope, "_connect_hosted_peer", peer), patch.object(scope.time, "monotonic", return_value=1):
             tx = scope._hosted_observations(PIN, child, LEASE, [GET], None, guard)
@@ -120,9 +120,10 @@ class HostedAdapterTests(unittest.TestCase):
 
     def test_lease_path_mismatch_rejects_before_marker_or_dial(self):
         with patch.object(scope.os, "geteuid", return_value=0), patch.object(scope, "_marker_check") as marker:
+            writer = scope._HostedWriter(PIN, object(), LEASE, Mock())
             with self.assertRaises(Hold):
                 scope._hosted_observations(tr.Generation("/run/cj-p026-8/e.sock",1,2,3,4),
-                    object(), LEASE, [GET], None, Mock())
+                    object(), LEASE, [GET], None, writer)
             marker.assert_not_called()
 
     def test_peer_scope_spans_connect_and_response(self):
