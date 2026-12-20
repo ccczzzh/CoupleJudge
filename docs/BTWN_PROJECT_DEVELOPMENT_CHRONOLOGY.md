@@ -862,3 +862,11 @@ RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEA
 恢复点：复用已真实验收的 Hosted Synthetic Transport [PR #130](https://github.com/ccczzzh/CoupleJudge/pull/130)，固定 workflow Blob `f736148c820f0e1a5af4fd5a5cc3020f7dbb9195` 内 Engine/Transport（原范围仅合成传输）。现有 `/tmp/cjp026-…/a/e.sock` 路径与 Generation `/run/cj-p026-…/*.sock` 约束不同，socket 必须满足 0600，父目录 0700；待批准可信专用 Engine 启动路径、root/host 管理域可信边界，证明无其他 API 写入主体、无默认有效 socket/备用 listener/FD 外泄，结合实际 launcher 原始 PID/start/cookies 与同一连接入口。PID/peer/模式、两次检查或普通锁不能证明独占/操作原子性；若可信域无法证明则继续 HOLD，评估 Engine 端原子机制，禁止重复模拟。当前执行环境 Linux UID 1000，无 docker/dockerd；现场授权及资源身份未建立。
 
 RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；P0-29=OPEN；V1=NO-GO；CI_PASS=NOT_ESTABLISHED。
+
+## 2026-12-20 — STEP-02 私有 API 端点边界候选
+
+2026-12-20 — Owner 确认 Hosted Linux 优先路径；在未审/未合并 PR165 固定 HEAD `3dc11882fc617902305970069764bd68f1eacc5e` 上追加 STEP-02 私有 API 端点边界非激活候选：复用 consume_verified 已消费记录、pidfd 和原 Hosted Engine 启动路径；仅在已独立建立的私有 mount namespace 内由单一可信 root supervisor 创建新 run 专用 tmpfs，核验传播、mount 标识、root 0700、外层 namespace 空目录及授权期限；不连接 Engine。10/10 定向 mock 测试，未实际 mount。STEP-01/02 分别 PARTIAL_BLOCKED / PARTIAL_BLOCKED，独占 API 写入和 TOCTOU 尚未运行验收。
+
+边界为专用 Hosted VM 的可信 root/host/kernel 与受审单一 supervisor，不防恶意 root；root 目录及 mount 隔离本身不能证明无其他特权 API 写入方，也不将私有路径等同于 Engine 端事务原子性。后续必须：在已审特定 runner 用外层可信父进程建立私有 mount namespace、既有授权从外层可验证消费、真实启动器只绑定该端点、目标 socket 0600、同连接 guard 与固定 Controller/Helper 请求序列接线；验证外部/非授权主体不可连接、default/备用 listener 无、未知状态停止。未实现自动清理，未知 mount/daemon 结果保持并等待获准处置；正式运行前明确外层 runner 清理及超时。
+
+CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT_ACCEPTED；FIFO=NOT_RELEASED；G02=BLOCKED；P0-28=OPEN；G04/G05=OPEN；P0-29=OPEN；V1=NO-GO。

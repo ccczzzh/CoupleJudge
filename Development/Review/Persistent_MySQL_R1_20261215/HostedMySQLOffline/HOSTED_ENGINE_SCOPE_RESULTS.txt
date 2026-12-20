@@ -1,0 +1,34 @@
+Base: 3dc11882fc617902305970069764bd68f1eacc5e
+Python 3.12.16
+Command: python3 -B -m unittest -v test_hosted_engine_scope
+8c3b187bccf10d953368bdb9842490c2ddfcd3ae9567db11b4211a43545028e1  hosted_engine_scope.py
+2019137ad1649c207fb0f61ac96795278e41b03d0815d75b1e45c3308e46ab96  test_hosted_engine_scope.py
+authorization.py 3be51616ed775171d4bf86f1235ef64e1ec44c3a
+transport.py 28ed3748e6a637f91c2457d323a513b5bf441f39
+trusted_helper.py 3f980da9b35dd516cd392b8031d9966bfba74afb
+controller_helper.py c4fefc361212887283b5267aec119b6fa8475bae
+targets.py 354a7ab0cd4f4a6a811b58f398f25be9286dc4c6
+engine_identity.py e2fefde338890093b0049b0f559641cc94fbdf72
+hosted_engine_scope.py -> True
+engine_identity.py -> True
+authorization.py -> True
+transport.py -> True
+trusted_helper.py -> True
+controller_helper.py -> True
+targets.py -> True
+test_exact_private_mount (test_hosted_engine_scope.MountChecks.test_exact_private_mount) ... ok
+test_lease_exact_consumed_stage_and_deadline (test_hosted_engine_scope.MountChecks.test_lease_exact_consumed_stage_and_deadline) ... ok
+test_missing_noexec_wrong_source_or_ambiguous_mount (test_hosted_engine_scope.MountChecks.test_missing_noexec_wrong_source_or_ambiguous_mount) ... ok
+test_nonroot_stops_before_any_marker_or_mount (test_hosted_engine_scope.MountChecks.test_nonroot_stops_before_any_marker_or_mount) ... ok
+test_shared_or_slave_propagation_rejected (test_hosted_engine_scope.MountChecks.test_shared_or_slave_propagation_rejected) ... ok
+test_marker_failure_rejected_before_mutation (test_hosted_engine_scope.SetupChecks.test_marker_failure_rejected_before_mutation) ... ok
+test_mount_failure_does_not_retry_or_cleanup (test_hosted_engine_scope.SetupChecks.test_mount_failure_does_not_retry_or_cleanup) ... ok
+test_one_fixed_mount_and_retired_scope (test_hosted_engine_scope.SetupChecks.test_one_fixed_mount_and_retired_scope) ... ok
+test_outside_entry_invalidates_scope (test_hosted_engine_scope.SetupChecks.test_outside_entry_invalidates_scope) ... ok
+test_same_namespace_rejected_before_mutation (test_hosted_engine_scope.SetupChecks.test_same_namespace_rejected_before_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.003s
+
+OK
+Exit code: 0
