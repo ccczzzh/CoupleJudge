@@ -5,7 +5,8 @@
 ## 1. 当前预测
 
 - 初始估算日期：2026-12-13（Europe/London）。
-- 最近核对：2026-12-20，第三轮 HOLD 后仅修正 #145/#153 入口失败关闭，[2/2](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_FIX_RESULTS.txt) 与 [3/3](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_INTEGRATION_RESULTS.txt) 新负例，待限定复审；真实运行缺口未闭合，原条件预测和预算不变。
+- 最近核对：2026-12-20，[#145–153 第四轮 PASS_SCOPED](https://github.com/ccczzzh/CoupleJudge/pull/153#issuecomment-7888097082) 后九项已按批准合并，实际源码基线 `fc885c6e8ebf002134ab0eabf092df9d49d8a8ba`；真实运行及发行门禁未解除，64–109 / 70–121 h 原条件预测不变，实际 UNKNOWN、预算 TBD，不机械扣减。
+- 此前核对：2026-12-20，第三轮 HOLD 后仅修正 #145/#153 入口失败关闭，[2/2](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_FIX_RESULTS.txt) 与 [3/3](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_ENTRY_INTEGRATION_RESULTS.txt) 新负例，待限定复审；真实运行缺口未闭合，原条件预测和预算不变。
 - 此前核对：2026-12-20，#145 Transcript 私有游标/不可逆终态修正 [8/8](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_FIX_RESULTS.txt)，#153 受影响集成 [3/3](Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/TRANSCRIPT_STATE_INTEGRATION_RESULTS.txt)，#148 索引同步；待统一限定复审；真实运行缺口仍在，原预测及预算不变。
 - 此前核对：2026-12-20，补强 Transcript 逐操作离线校验及证据记录；真实运行未验收，仍按原条件预测，实际 UNKNOWN，预算 TBD。
 - 此前核对：2026-12-20 PR145–153 scoped remediation, forecast unchanged, actual UNKNOWN. Independent re-review pending.
