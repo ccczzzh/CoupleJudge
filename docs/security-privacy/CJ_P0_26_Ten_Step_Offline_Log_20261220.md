@@ -88,3 +88,15 @@
 - **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 批准最小 UID/GID、namespace、FD 生命周期、临时 principal、撤销和失败处置方案；存在授权前不创建 Secret、账号或实际进程。
 - **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
 - **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
+
+### STEP-06 — SQL session acquisition
+
+- **P0_ID / STATUS:** P0-26/G02 / `PARTIAL_BLOCKED`。
+- **PR / 固定候选:** 当前步骤草稿 PR 正文记录固定 Base、HEAD、Tree 和各 Blob；前置 [#158](https://github.com/ccczzzh/CoupleJudge/pull/158)。
+- **REUSED_ASSETS:** 复用 #152 `ReadOnlySessionCapture`、#143 `bound_session` 以及 #105 固定目标与迁移范围。
+- **ACTUAL_CHANGES:** 固定读查询序列、有界 DB-API fixture cursor 行转换；不打开/拥有/重连连接，Cursor 来源仍未认证。
+- **TEST_EVIDENCE:** 5/5，exit 0。 [SQL_CURSOR_FIXTURE_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/SQL_CURSOR_FIXTURE_RESULTS.txt)
+- **BLOCKER / REMAINING_WORK:** 没有与经核验 Helper/容器绑定的真实 DB-API cursor；空版本表不等于表不存在。
+- **BLOCKER_DEPENDENCY / RESUME_CONDITION:** 另批后固定驱动、游标所有者、session/server/revision；单独审查 bootstrap 表缺失预期与真实错误分类。
+- **CONTINUATION_DECISION:** 记录本步缺口，不运行真实资源；继续下一步独立、允许的部分。
+- **INDEPENDENT_REVIEW / RUNTIME_AUTHORIZATION / MERGE_STATUS:** `PENDING_BATCH_REVIEW / HOLD / NOT_MERGED`。
