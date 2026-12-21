@@ -1,5 +1,7 @@
 # 之间 · BTWN / CoupleJudge — V1.0 P0 主开发 TODO 与发行路线
 
+> 2026-12-21 — P0-26 父端离线上游接线：以同一 Run/Attempt、独立 pins 及授权剩余期限做交付前一致性检查，复用 #184 密封输入、#179 真正授权检查及 #182 私有回执。远端私有交付尚无经核实的获准渠道，继续 HOLD。 [台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)
+
 > 2026-12-21 — P0-26 专项私有输入：复用 #179 授权消费、#181 启动和 #182 私有输出。离线父子进程以独立的密封匿名 stdin FD 传递合成授权字节，父端只接收原截止内完全匹配的私有证据。真实授权来源、真实 Runtime/Environment 身份、进程树清理和受控远端交付仍 HOLD。 [证据与恢复条件](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)
 
 > 2026-12-21 — P0-26 专项入口仍 HOLD：现有旧传输 Workflow 未接入。已把未注册专项约定细化到真实入口、Environment/Runner 身份、授权输入、专用进程和私有证据；受信输入通道、整进程树清理与受控交付仍阻塞。未改运行代码、未运行测试、未触发 Actions。 [停点与恢复条件](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)

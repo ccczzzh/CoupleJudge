@@ -50,6 +50,8 @@ assigned_runner_before_specialty_operation:
 
 launch_contract:
   state: OFFLINE_COMPONENTS_ONLY
+  offline_parent_admission: hosted_worker_admission.evaluate_bound_input
+  parent_admission_boundary: CONSISTENCY_ONLY_NOT_AUTHENTICATION_OR_ACQUISITION
   parent_callable: hosted_worker_evidence.evaluate_pinned_worker
   parent_reuses: hosted_worker_launcher.run_pinned_worker
   child_callable: hosted_worker_evidence.emit_specialty_evidence_from_private_input
@@ -79,6 +81,8 @@ terminal_evidence:
   evidence_binding: [workflow_sha, execution_sha, source_sha, dependency_lock_sha256, payload_sha256, tools, authoritative_assigned_runner_identity, termination_and_cleanup]
   # #182 私有父子证据已实现；远端现场结果的核验和受控交付未实现。
   approved_delivery_to_reviewer: UNIMPLEMENTED_BLOCKING
+  public_actions_artifacts_are_reviewer_only: false
+  required_delivery_evidence: [approved_destination, authorized_recipients, access_control, minimal_receipt, retention_and_cleanup]
   raw_grant_in_evidence_allowed: false
   prohibited_operations: [engine, docker, database, migration, production, real_user_data]
   acceptance_boundary: SPECIALTY_READ_ONLY_NOT_G02_OR_PRODUCTION_ACCEPTANCE
