@@ -1,58 +1,82 @@
-# 非 GitHub Actions 配置：工作流审阅用调用约定。禁止复制安装或发起运行。
-format: CJ_P026_HOSTED_SPECIALTY_POST_CONSUMPTION_DRAFT_V1
+# 审阅约定，不是可执行 Actions 配置。禁止安装、复制到 .github/workflows 或 dispatch。
+format: CJ_P026_HOSTED_SPECIALTY_POST_CONSUMPTION_DRAFT_V2
 registered: false
-workflow_path_candidate: .github/workflows/p026-hosted-mysql.yml
 runtime_authorization: HOLD
-bootstrap_candidate:
-  callable: hosted_specialty_bootstrap.run_specialty_bootstrap
-  worker: dedicated single-threaded Linux process
-  stage_deadline_seconds: 30
-  bounds: from callable entry to evidence return; not full job acceptance
-  external_job_watchdog: parent_exit_gate_candidate_only
-post_consumption:
-  callable: hosted_specialty_workflow_step.post_consumption_specialty_step
-  same_process_as_trusted_supervisor: required
-  inputs:
-    - independently reviewed immutable observed_pins
-    - current verified GitHub run environment
-    - already consumed lease and existing marker, no old marker-only grant
-    - approved directory FD and basename
-    - fixed V2 dependency lock bytes and existing recipe
-  output: NOT_EXECUTED read-only evidence
-  failure: HOLD without retry or continuation
-external_supervision_candidate:
-  status: OFFLINE_ONLY / NOT_CONNECTED_TO_A_TRUSTED_HOSTED_LAUNCHER
-  supervisor_functions:
-    - hosted_worker_deadline.start_worker_budget
-    - hosted_worker_deadline.await_worker_exit
-  start: before starting the one owned direct Linux worker
-  parent_stage_limit_seconds: 30
-  worker_internal_limit_seconds: 30
-  timeout_or_uncertain_termination: HOLD, no retry, no evidence
-  timely_zero_exit: prerequisite only, never evidence itself
-  local_evidence_candidate: hosted_worker_evidence.evaluate_pinned_worker
-  local_evidence_rule: private bounded pipe, exact canonical NOT_EXECUTED frame, same parent cutoff
-  hosted_evidence_publication: not implemented or authorized
-  next_action_owner: parent only, with the same original cutoff
-  job_cap_proposal_minutes: 2
-  job_cap_status: uninstalled GitHub job backstop, not a 30-second substitute or acceptance
-trusted_launch_requirements:
-  status: HOLD / EXPECTED_AND_OBSERVED_RUNNER_PINS_NOT_ESTABLISHED
-  reviewed_input_identity:
-    - Workflow commit and Execution commit must be independently fixed and checked
-    - Hosted image release identity from trusted run provenance, not a generic label or self-assertion
-    - Absolute Python binary and SHA-256, isolated flags, pinned standard library and module closure
-    - Immutable reviewed application tree and package origin; disallow workspace shadowing
-  worker_boundary:
-    - parent holds the exact direct-child process handle; no PID taken from child output
-    - worker cannot spawn descendants, inherit publication capability, or re-arm the parent clock
-    - host containment and parent death protection must be covered by separate deployment review
-    - missing authoritative pins, ownership, protected Environment or job containment means HOLD
-deployment_blockers:
-  - reviewed immutable Hosted installer, authorized input plumbing and publication are not connected
-  - actual Hosted image provenance, interpreter and loaded module identities are not established
-  - independently reviewed, installed job-level timeout and cancellation behavior are not established
-  - independent bootstrap review and trusted worker launch identity
-  - actual Runner image and interpreter identity evidence
-  - separately reviewed workflow bytes and protected environment
-  - Owner activation and single-run authorization are separate
+workflow_path_candidate: .github/workflows/p026-hosted-mysql.yml
+reference_main: d1e69dc1a568ee5b3d90ad2d45bae07c7d026724
+reference_tree: c834cae47b5a913cc71ae1d1f69961b246212d14
+legacy_transport:
+  blob: f736148c820f0e1a5af4fd5a5cc3020f7dbb9195
+  role: HISTORICAL_SYNTHETIC_TRANSPORT_ONLY
+  usable_as_specialty: false
+
+review_sequence:
+  - FIX_SCOPE_AND_PROTECTED_ENVIRONMENT
+  - VERIFY_PENDING_RUN_AND_SEPARATE_OWNER_APPROVAL
+  - VERIFY_ASSIGNED_RUNNER_BEFORE_SPECIALTY_OPERATION
+  - LAUNCH_ONE_PINNED_WORKER
+  - VERIFY_PRIVATE_EVIDENCE_AND_CLEANUP
+  - INDEPENDENT_EVIDENCE_ACCEPTANCE
+
+before_dispatch:
+  state: BLOCKED
+  require_reviewed_installed_workflow: true
+  require_separate_owner_activation_and_dispatch_approval: true
+  identity_fields: [repository, workflow_path, workflow_sha, workflow_blob, execution_ref, execution_sha, source_sha, source_tree, environment]
+  require_actual_environment_rule_evidence: [required_reviewers, self_review_policy, admin_bypass_policy, allowed_ref, approval_route]
+  runner_class: STANDARD_GITHUB_HOSTED_UBUNTU_24_04
+  runner_label_proves_assigned_image: false
+  maximum_new_cost_gbp: 0
+  billed_storage_allowed: false
+  proposed_platform_job_cap_minutes: 2
+
+before_environment_release:
+  state: BLOCKED
+  require_verified_pending_environment: true
+  require_exact_same_run_and_attempt: 1
+  require_owner_one_run_authorization_and_environment_approval: true
+  setup_log_of_protected_job_is_preapproval_evidence: false
+  # 不降低现行核验要求。如批准前不能证明镜像，必须另审分配后的预操作方案。
+  approved_alternative_to_preapproval_image_pin: NOT_ESTABLISHED
+
+assigned_runner_before_specialty_operation:
+  state: BLOCKED
+  require_authoritative_run_bound_image_provenance: true
+  require_reviewed_immutable_installation: true
+  require_independent_expected_pins: [interpreter_absolute_path, interpreter_sha256, entry_sha256, standard_library, resolved_imports, package_origin, immutable_source_tree]
+  require_process_boundary: [nonprivileged_worker, no_descendants, parent_death_containment, bounded_cleanup]
+  require_checks_before: [grant_consumption, worker_launch, evidence_return]
+  self_report_or_generic_os_label_is_sufficient: false
+
+launch_contract:
+  state: OFFLINE_COMPONENTS_ONLY
+  parent_callable: hosted_worker_evidence.evaluate_pinned_worker
+  parent_reuses: hosted_worker_launcher.run_pinned_worker
+  child_callable: hosted_worker_evidence.emit_specialty_evidence
+  child_authorization_owner: hosted_specialty_bootstrap.run_specialty_bootstrap
+  internal_step: hosted_specialty_workflow_step.post_consumption_specialty_step
+  owner_of_expected_evidence: trusted_parent_from_independent_reviewed_pins
+  consumes_grant: once_in_existing_child_bootstrap_after_preoperation_gates
+  inherited_lease_from_untrusted_input_allowed: false
+  trusted_child_input_transport: UNIMPLEMENTED_BLOCKING
+  # 现有 #181 仅保留输出和解释器 FD，stdin 是 DEVNULL，环境为空。
+  # 不把授权或输入塞入入口源码、argv、环境、日志、普通工作区或摘要。
+  transport_review_requirement: separately_review_minimal_private_input_channel_and_fd_ownership_without_loosening_existing_launcher_guards
+  typed_handoff_requires: [exact_run_context, trusted_observed_pins, existing_authorization_reader, private_marker_root, approved_directory_fd, direct_basename, pinned_dependency_lock, existing_recipe]
+  parent_stage_deadline_seconds: 30
+  child_internal_deadline_seconds: 30
+  platform_timeout_proves_process_tree_termination: false
+  max_attempts: 1
+  on_failure: HOLD_NO_RETRY_NO_EVIDENCE
+
+terminal_evidence:
+  state: PRIVATE_LOCAL_CANDIDATE_ONLY
+  only_execution_status: NOT_EXECUTED
+  timely_zero_exit_alone_is_success: false
+  require: [same_original_parent_deadline, bounded_private_pipe, eof, exact_canonical_receipt_match, same_run_id_and_attempt, verified_containment_and_cleanup]
+  evidence_binding: [workflow_sha, execution_sha, source_sha, dependency_lock_sha256, payload_sha256, tools, authoritative_assigned_runner_identity, termination_and_cleanup]
+  # #182 私有父子证据已实现；远端现场结果的核验和受控交付未实现。
+  approved_delivery_to_reviewer: UNIMPLEMENTED_BLOCKING
+  raw_grant_in_evidence_allowed: false
+  prohibited_operations: [engine, docker, database, migration, production, real_user_data]
+  acceptance_boundary: SPECIALTY_READ_ONLY_NOT_G02_OR_PRODUCTION_ACCEPTANCE
