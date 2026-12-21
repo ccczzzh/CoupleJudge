@@ -52,7 +52,9 @@ launch_contract:
   state: OFFLINE_COMPONENTS_ONLY
   parent_callable: hosted_worker_evidence.evaluate_pinned_worker
   parent_reuses: hosted_worker_launcher.run_pinned_worker
-  child_callable: hosted_worker_evidence.emit_specialty_evidence
+  child_callable: hosted_worker_evidence.emit_specialty_evidence_from_private_input
+  # The FD entry reads the sealed stdin and closes fd 0 before calling this internal handler.
+  child_internal_after_input_close: hosted_worker_evidence.emit_specialty_evidence
   child_authorization_owner: hosted_specialty_bootstrap.run_specialty_bootstrap
   internal_step: hosted_specialty_workflow_step.post_consumption_specialty_step
   owner_of_expected_evidence: trusted_parent_from_independent_reviewed_pins
