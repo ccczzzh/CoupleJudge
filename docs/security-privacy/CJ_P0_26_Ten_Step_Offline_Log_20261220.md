@@ -406,3 +406,12 @@
 - 真正停止点：#181 现有 stdin=DEVNULL、env={}，仅显式保留解释器 FD 和输出；#179 仍需来自可信调用方的授权数据、受信 API、私有 marker root 与已批准目录 FD。静态约定不添加模拟授权或拿 argv/环境输送这些数据。待采纳可信供给方式并完成单独审查，再开发最小输入扩展。实际 Environment 配置未核验；真实 Runner 来源、进程树终止/清理、受控远端证据交付同为独立阻塞。
 - 恢复：确定独立 Runner 信任方案和权威证据来源，核实实际 Environment 规则，补齐上述接口及清理证据，审核实际入口，再由 Owner 分别批准注册与特定单次运行。缺任何条件继续 HOLD；禁止借旧入口替代。
 - 检查：文档与固定源码接口静态对照，未执行代码、旧测试或实机。开发状态 STEP-01/02=PARTIAL_BLOCKED、RUNTIME_AUTHORIZATION=HOLD、G02=BLOCKED、CI_PASS=NOT_ESTABLISHED、V1=NO-GO。
+
+### 私有授权输入离线整改
+
+P0-26 专项私有输入：复用 #179 授权消费、#181 启动和 #182 私有输出。离线父子进程以独立的密封匿名 stdin FD 传递合成授权字节，父端只接收原截止内完全匹配的私有证据。真实授权来源、真实 Runtime/Environment 身份、进程树清理和受控远端交付仍 HOLD。
+
+- 已完成：严格大小、所有权、完整 seals、父子专用 stdin、读取后关闭、继续由原 bootstrap 核验/消费；默认无输入仍为 DEVNULL。不使用 argv/env/文件路径传递授权值。
+- 已完成：5 个不同用例分别取得有效本地证据，保留两次非零退出和定向复测。见 [原始输出](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_WORKER_PRIVATE_INPUT_RESULTS.txt) 及 CJ-LL-127/128。未测试真实或已授权 Grant。
+- 测试能力边界：系统 Python 3.13.5 支持 seal 常量，初次 PATH Python 3.12.16 缺失。未硬编码常量或做不安全降级；目标 Hosted 安装须固定并另验能力。
+- 尚未完成：可信输入的上游来源与目录 FD 的真实交付；权威 Runner/Environment 证据；完整进程树与 parent-death 清理；现场私有证据交付。需先固定运行设施、审批和证据通道才有可验对象。未新增模拟生产信任或误把本地证明扩大到现场。

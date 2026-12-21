@@ -960,3 +960,7 @@ CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT
 ### 2026-12-21｜#181/#182 合入后的 Hosted 运行前审查
 
 独立审核 HOLD。P0-26 专项入口仍 HOLD：现有旧传输 Workflow 未接入。已把未注册专项约定细化到真实入口、Environment/Runner 身份、授权输入、专用进程和私有证据；受信输入通道、整进程树清理与受控交付仍阻塞。未改运行代码、未运行测试、未触发 Actions。 [固定基线](https://github.com/ccczzzh/CoupleJudge/commit/d1e69dc1a568ee5b3d90ad2d45bae07c7d026724) · [停点及恢复条件](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
+### 2026-12-21｜私有输入最小离线整改
+
+P0-26 专项私有输入：复用 #179 授权消费、#181 启动和 #182 私有输出。离线父子进程以独立的密封匿名 stdin FD 传递合成授权字节，父端只接收原截止内完全匹配的私有证据。真实授权来源、真实 Runtime/Environment 身份、进程树清理和受控远端交付仍 HOLD。 原始错误及复测见 CJ-LL-127/128；候选未激活，未提升运行门禁。

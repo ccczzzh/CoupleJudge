@@ -8,6 +8,7 @@ from authorization import Hold, canonical, gitsha, hex64, need
 from hosted_specialty_bootstrap import run_specialty_bootstrap
 from hosted_specialty_preflight import HostedInputEvidence
 from hosted_worker_launcher import run_pinned_worker
+from hosted_worker_input import read_sealed_grant
 
 # Linux PIPE_BUF is at least 4096 bytes for this stage's anonymous pipe.
 _MAX_FRAME = 4096
@@ -44,6 +45,16 @@ def emit_specialty_evidence(raw, env, **bootstrap_kwargs):
         raise Hold("specialty child evidence unavailable") from None
 
 
+def emit_specialty_evidence_from_private_input(env, **bootstrap_kwargs):
+    """Fixed worker-side route; the trusted installation supplies all other inputs."""
+    try:
+        raw = read_sealed_grant(0)
+        os.close(0)
+    except OSError:
+        raise Hold("private grant input close unavailable") from None
+    emit_specialty_evidence(raw, env, **bootstrap_kwargs)
+
+
 def _read_private_frame(fd, deadline_ns):
     data = bytearray()
     while True:
@@ -58,7 +69,8 @@ def _read_private_frame(fd, deadline_ns):
         data.extend(chunk)
 
 
-def evaluate_pinned_worker(expected, *, interpreter, interpreter_sha256, entry, entry_sha256):
+def evaluate_pinned_worker(expected, *, interpreter, interpreter_sha256, entry, entry_sha256,
+                           private_input=None):
     """Return only the immutable expected receipt after exact private matching.
 
     Expected must come from independent parent-side pins, never worker output.
@@ -76,6 +88,7 @@ def evaluate_pinned_worker(expected, *, interpreter, interpreter_sha256, entry, 
             deadline = run_pinned_worker(
                 interpreter=interpreter, interpreter_sha256=interpreter_sha256,
                 entry=entry, entry_sha256=entry_sha256, output_fd=writer,
+                **({} if private_input is None else {"private_input": private_input}),
             )
         finally:
             os.close(writer)
