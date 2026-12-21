@@ -1,5 +1,7 @@
 # BTWN / CoupleJudge — Daily Handover 2026-12-20 EOD
 
+> 2026-12-20 — P0-26 连续离线推进：#181 固定解释器 FD/入口字节并复用 #180 父进程退出门禁；后续堆叠候选复用 #179 证据类型和授权入口，增加私有有界交接及父进程原截止核验（6/6 定向通过）。真实启动、映像、解释器安装与完整模块身份、整 Job、G02 与 V1 状态均未提升。 [本轮统一交接](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
 > 2026-12-20 — #179 已合入 `9878dcb`，阶段内计时补正在离线范围通过。下一非激活候选仅补外部父进程退出门禁及可信启动约定；5/5 定向验证，真实镜像/解释器/加载来源、启动器、整 Job 和证据交付仍 HOLD，不标记 P0 完成。 [台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)
 
 > 2026-12-20 — #179 初版 `7531afb` 独立审核 HOLD（CJ-LL-125）：仅确认计时器仍在运行，不足以约束原截止。修订仅补早置计时器和原截止上界检查；4 项新增离线检查及 1 项受影响内核终止回归通过，限定复审待完成。未改变真实运行及发行门禁。 [本轮定向原始输出](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_DEADLINE_DELTA_RESULTS.txt)。

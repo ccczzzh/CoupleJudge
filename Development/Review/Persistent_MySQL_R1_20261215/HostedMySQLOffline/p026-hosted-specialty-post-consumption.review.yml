@@ -21,7 +21,7 @@ post_consumption:
   output: NOT_EXECUTED read-only evidence
   failure: HOLD without retry or continuation
 external_supervision_candidate:
-  status: OFFLINE_ONLY / NOT_CONNECTED_TO_A_LAUNCHER
+  status: OFFLINE_ONLY / NOT_CONNECTED_TO_A_TRUSTED_HOSTED_LAUNCHER
   supervisor_functions:
     - hosted_worker_deadline.start_worker_budget
     - hosted_worker_deadline.await_worker_exit
@@ -30,7 +30,9 @@ external_supervision_candidate:
   worker_internal_limit_seconds: 30
   timeout_or_uncertain_termination: HOLD, no retry, no evidence
   timely_zero_exit: prerequisite only, never evidence itself
-  pending_evidence_path: private one-way buffer, bounded parse, verify fixed run/pins and NOT_EXECUTED before publication
+  local_evidence_candidate: hosted_worker_evidence.evaluate_pinned_worker
+  local_evidence_rule: private bounded pipe, exact canonical NOT_EXECUTED frame, same parent cutoff
+  hosted_evidence_publication: not implemented or authorized
   next_action_owner: parent only, with the same original cutoff
   job_cap_proposal_minutes: 2
   job_cap_status: uninstalled GitHub job backstop, not a 30-second substitute or acceptance
@@ -47,7 +49,7 @@ trusted_launch_requirements:
     - host containment and parent death protection must be covered by separate deployment review
     - missing authoritative pins, ownership, protected Environment or job containment means HOLD
 deployment_blockers:
-  - trusted launcher and bounded evidence transfer are not implemented or connected
+  - reviewed immutable Hosted installer, authorized input plumbing and publication are not connected
   - actual Hosted image provenance, interpreter and loaded module identities are not established
   - independently reviewed, installed job-level timeout and cancellation behavior are not established
   - independent bootstrap review and trusted worker launch identity
