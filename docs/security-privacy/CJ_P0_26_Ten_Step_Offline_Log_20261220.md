@@ -395,3 +395,14 @@
 - B 私有证据交接：在 #181 固定提交之上，检查及时零退出后是否收到一份有界、与父进程独立预期完全一致的 `NOT_EXECUTED` 帧，拒绝空证据、迟到、写端仍开、超限、额外数据及 Run/版本不匹配。[本轮原始结果](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_WORKER_EVIDENCE_RESULTS.txt) 6/6、退出 0，真实本地父子进程，内部授权入口使用合成夹具；没有真正消费授权，不是现实 Runner 或 CI 验收。
 - A → B 堆叠顺序；各 PR 正文记录 Base、HEAD、Tree、Blob 与原始证据。独立审核本批统一留到 Owner 安排，不给出 PASS、不解除草稿。真实启动、Job 级 timeout、进程树隔离和发布能力没有接通；本轮没有任何工作流变更、Actions、Grant、Secret、Docker、数据库、迁移或发布操作。
 - 继续维持 CI_PASS=NOT_ESTABLISHED、RUNTIME_AUTHORIZATION=HOLD、P0-26=OPEN、G02=BLOCKED、R2E=HOLD/NOT_ACCEPTED、FIFO=NOT_RELEASED、P0-28/P0-29=OPEN、G04/G05=OPEN、V1=NO-GO。
+
+
+## 2026-12-21｜Hosted Runner 独立审核 HOLD 与未注册入口整改
+
+- 固定 Main `d1e69dc1a568ee5b3d90ad2d45bae07c7d026724` / Tree `c834cae47b5a913cc71ae1d1f69961b246212d14`。#181/#182 已合入；只继承已审离线源码与原始证据。
+- 只读独立审核判定 HOLD；旧 active Workflow Blob `f736148c820f0e1a5af4fd5a5cc3020f7dbb9195` 是合成 Docker 传输，不能运行本专项。
+- 完成：在原审阅 YAML 明确五段关口（发起前、Environment 放行前、实际分配后、父子私有回执、独立验收）。当前只读失败关闭，不新增已注册配置。
+- 复用：#136 Run/Environment 授权机制、#175 固定 lock、#179 既有授权/消费、#180 时钟、#181 已核验 FD 启动、#182 私有管道。查阅 Reusable INDEX 和源码搜索，未发现能证明实际 Hosted 平台信任或受保护输入交付的适用资产。复用 CJ-LL-123 固定加载依赖、CJ-LL-126 区分启动传参和解释器运行环境，未发现本次新增运行错误。
+- 真正停止点：#181 现有 stdin=DEVNULL、env={}，仅显式保留解释器 FD 和输出；#179 仍需来自可信调用方的授权数据、受信 API、私有 marker root 与已批准目录 FD。静态约定不添加模拟授权或拿 argv/环境输送这些数据。待采纳可信供给方式并完成单独审查，再开发最小输入扩展。实际 Environment 配置未核验；真实 Runner 来源、进程树终止/清理、受控远端证据交付同为独立阻塞。
+- 恢复：确定独立 Runner 信任方案和权威证据来源，核实实际 Environment 规则，补齐上述接口及清理证据，审核实际入口，再由 Owner 分别批准注册与特定单次运行。缺任何条件继续 HOLD；禁止借旧入口替代。
+- 检查：文档与固定源码接口静态对照，未执行代码、旧测试或实机。开发状态 STEP-01/02=PARTIAL_BLOCKED、RUNTIME_AUTHORIZATION=HOLD、G02=BLOCKED、CI_PASS=NOT_ESTABLISHED、V1=NO-GO。

@@ -956,3 +956,7 @@ CI_PASS=NOT_ESTABLISHED；RUNTIME_AUTHORIZATION=HOLD；P0-26=OPEN；R2E=HOLD/NOT
 ### 2026-12-20｜#180 合并后离线证据交接与连续开发停止点
 
 2026-12-20 — P0-26 连续离线推进：#181 固定解释器 FD/入口字节并复用 #180 父进程退出门禁；后续堆叠候选复用 #179 证据类型和授权入口，增加私有有界交接及父进程原截止核验（6/6 定向通过）。真实启动、映像、解释器安装与完整模块身份、整 Job、G02 与 V1 状态均未提升。 [停点、复用与恢复条件](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
+### 2026-12-21｜#181/#182 合入后的 Hosted 运行前审查
+
+独立审核 HOLD。P0-26 专项入口仍 HOLD：现有旧传输 Workflow 未接入。已把未注册专项约定细化到真实入口、Environment/Runner 身份、授权输入、专用进程和私有证据；受信输入通道、整进程树清理与受控交付仍阻塞。未改运行代码、未运行测试、未触发 Actions。 [固定基线](https://github.com/ccczzzh/CoupleJudge/commit/d1e69dc1a568ee5b3d90ad2d45bae07c7d026724) · [停点及恢复条件](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
