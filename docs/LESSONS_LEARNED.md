@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.45
+**Version:** 4.46
 
 **Created / updated:** 2026-12-20 (Europe/London)
 
@@ -2046,3 +2046,9 @@ Version 4.40 separates the recorded root causes; historical CJ-LL-117 uncertain-
 - 独立审核在固定初版 `7531afbbb8022e3d0a1b0ae2e3d5e60bd2ee0f01` 确认 HOLD：初版只要求计时器剩余值为正，未确认计时器仍受原截止约束；原有 10 项测试未覆盖该差异。
 - 最小修正：读取剩余值后以单调时钟和计时器读数精度确定保守上界，不能延至原截止之后。提前设置计时器，不放宽截止；授权后或消费后的不可确认状态不继续。保留原始证据，追加[本轮定向原始输出](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_SPECIALTY_DEADLINE_DELTA_RESULTS.txt)（4 项新增、1 项受影响回归，退出 0）。
 - 状态：开发方离线修正通过、独立补正复审待完成。完整 Job 外部 watchdog 和实际 Runner 仍未验收。
+
+### CJ-LL-126｜隔离 Python 启动时创建 locale（2026-12-20）
+
+- 首次定向用例错误地将隔离解释器的运行期环境等同于 Popen 传入的空环境。原始 3 PASS/1 FAIL、exit 1 已保留。随后仅用无敏感数据的最小探针核验：Python 3.12.16 在该 Linux 环境自行生成 LC_CTYPE；调用方 sentinel 未继承，三项隔离 flags 均在。
+- 未修改 launcher 源码；仅把断言改为不允许任何父环境值，同时允许解释器本地生成的 locale 键，再只复测该用例 1/1、exit 0。不把两次记录累计为一次全量通过。
+- [原首次结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_WORKER_LAUNCHER_INITIAL_RESULTS.txt) · [定向复测原始记录](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_WORKER_LAUNCHER_RESULTS.txt)。状态：开发方证据登记、独立审核待完成。

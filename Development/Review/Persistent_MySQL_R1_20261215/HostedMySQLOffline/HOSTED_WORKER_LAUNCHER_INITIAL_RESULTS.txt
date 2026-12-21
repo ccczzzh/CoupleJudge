@@ -1,0 +1,29 @@
+FIXED_BASE=cce88be15738efd921e6521c025d24e278d143fb
+CWD=/tmp/cj-p0-continuous
+Python 3.12.16
+Linux x86_64
+AUTHORIZATION_BLOB=3be51616ed775171d4bf86f1235ef64e1ec44c3a
+WORKER_DEADLINE_BLOB=331556bdc4cd866a9d27731fb5f5aa0c8d5fa18b
+ea5f4735173e841600dfc9a8287e13684fb9aad3c2e3948d747c62d862e8d867  authorization.py
+507e6ab2f5b0d2c0aefde0c4b538ae466c09013738d5e32666e5003438de2151  hosted_worker_deadline.py
+142ce6997f00df1f458928eeae5317b2fd8ad00f65defbfb101006055ec51c4e  hosted_worker_launcher.py
+1ec70adb11e6da4be8884318d4633bd5ae6eff69de267ef5e3646937335d2ebf  test_hosted_worker_launcher.py
+COMMAND=python3 -I -S -B -c 'import os,sys,unittest; sys.path.insert(0,os.getcwd()); unittest.main(module=None)' -v test_hosted_worker_launcher
+test_digest_mismatches_never_spawn (test_hosted_worker_launcher.LauncherTests.test_digest_mismatches_never_spawn) ... ok
+test_exact_pinned_fixture_has_isolated_flags_and_no_ambient_environment (test_hosted_worker_launcher.LauncherTests.test_exact_pinned_fixture_has_isolated_flags_and_no_ambient_environment) ... FAIL
+test_nonzero_real_fixture_does_not_return_deadline (test_hosted_worker_launcher.LauncherTests.test_nonzero_real_fixture_does_not_return_deadline) ... ok
+test_uses_original_deadline_for_owned_exit_gate (test_hosted_worker_launcher.LauncherTests.test_uses_original_deadline_for_owned_exit_gate) ... ok
+
+======================================================================
+FAIL: test_exact_pinned_fixture_has_isolated_flags_and_no_ambient_environment (test_hosted_worker_launcher.LauncherTests.test_exact_pinned_fixture_has_isolated_flags_and_no_ambient_environment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cj-p0-continuous/test_hosted_worker_launcher.py", line 35, in test_exact_pinned_fixture_has_isolated_flags_and_no_ambient_environment
+    self.assertEqual(os.read(self.read, 8), b"1\n")
+AssertionError: b'0\n' != b'1\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.271s
+
+FAILED (failures=1)
+EXIT_CODE=1

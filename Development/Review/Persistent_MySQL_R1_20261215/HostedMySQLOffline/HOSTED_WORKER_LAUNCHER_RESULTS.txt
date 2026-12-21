@@ -1,0 +1,18 @@
+PREVIOUS RUN: HOSTED_WORKER_LAUNCHER_INITIAL_RESULTS.txt (3 pass, 1 fixture assertion failure, exit 1).
+Interpreter startup created LC_CTYPE with env={}; no parent values inherited. The source under test was unchanged.
+FIXED_BASE=cce88be15738efd921e6521c025d24e278d143fb
+CWD=/tmp/cj-p0-continuous
+Python 3.12.16
+Linux x86_64
+ea5f4735173e841600dfc9a8287e13684fb9aad3c2e3948d747c62d862e8d867  authorization.py
+507e6ab2f5b0d2c0aefde0c4b538ae466c09013738d5e32666e5003438de2151  hosted_worker_deadline.py
+142ce6997f00df1f458928eeae5317b2fd8ad00f65defbfb101006055ec51c4e  hosted_worker_launcher.py
+0ff81ce2cbbec88d5ef96b0dd4ed00de285d82c018ff4428c7ffb92f251e02cb  test_hosted_worker_launcher.py
+COMMAND=python3 -I -S -B -c 'import os,sys,unittest; sys.path.insert(0,os.getcwd()); unittest.main(module=None)' -v test_hosted_worker_launcher.LauncherTests.test_exact_pinned_fixture_has_isolated_flags_and_no_ambient_environment
+test_exact_pinned_fixture_has_isolated_flags_and_no_ambient_environment (test_hosted_worker_launcher.LauncherTests.test_exact_pinned_fixture_has_isolated_flags_and_no_ambient_environment) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.089s
+
+OK
+EXIT_CODE=0
