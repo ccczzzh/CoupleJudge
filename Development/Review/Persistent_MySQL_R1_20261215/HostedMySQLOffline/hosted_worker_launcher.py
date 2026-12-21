@@ -9,9 +9,11 @@ import os
 import stat
 import subprocess
 import sys
+from contextlib import nullcontext
 
 from authorization import Hold, digest, hex64, need
 from hosted_worker_deadline import await_worker_exit, start_worker_budget
+from hosted_worker_input import sealed_grant_input
 
 _MAX_EXECUTABLE = 64 * 1024 * 1024
 _MAX_ENTRY = 32 * 1024
@@ -41,7 +43,8 @@ def _checked_interpreter(path, expected):
         raise
 
 
-def run_pinned_worker(*, interpreter, interpreter_sha256, entry, entry_sha256, output_fd):
+def run_pinned_worker(*, interpreter, interpreter_sha256, entry, entry_sha256, output_fd,
+                      private_input=None):
     """Run one pinned child and return its original deadline, not evidence.
 
     Entry is an already admitted immutable byte string. It must not spawn
@@ -62,13 +65,15 @@ def run_pinned_worker(*, interpreter, interpreter_sha256, entry, entry_sha256, o
         try:
             # Actual exec uses the verified open descriptor instead of reopening
             # the incoming path. Python also receives the original absolute argv[0].
-            deadline = start_worker_budget()
-            child = subprocess.Popen(
-                [interpreter, "-I", "-S", "-B", "-c", source],
-                executable=f"/proc/self/fd/{fd}", stdin=subprocess.DEVNULL,
-                stdout=output_fd, stderr=subprocess.DEVNULL, cwd="/",
-                env={}, close_fds=True, pass_fds=(fd,),
-            )
+            with (nullcontext(subprocess.DEVNULL) if private_input is None
+                  else sealed_grant_input(private_input)) as stdin:
+                deadline = start_worker_budget()
+                child = subprocess.Popen(
+                    [interpreter, "-I", "-S", "-B", "-c", source],
+                    executable=f"/proc/self/fd/{fd}", stdin=stdin,
+                    stdout=output_fd, stderr=subprocess.DEVNULL, cwd="/",
+                    env={}, close_fds=True, pass_fds=(fd,),
+                )
         finally:
             os.close(fd)
         await_worker_exit(child, deadline_ns=deadline)

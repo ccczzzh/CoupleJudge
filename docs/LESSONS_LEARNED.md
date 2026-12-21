@@ -2,14 +2,16 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.46
+**Version:** 4.47
 
-**Created / updated:** 2026-12-20 (Europe/London)
+**Created / updated:** 2026-12-21 (Europe/London)
 
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
 
 [主 TODO](../TODOLIST.md) · [交接索引](INDEX.md) · [CJ-STD-001](standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) · [Reusable tools and code files](https://github.com/ccczzzh/Reusable-tools-and-code-files)
+
+最新增量：[CJ-LL-127](#cj-ll-127--python-test-interpreter-missing-file-seal-constants-2026-12-21) · [CJ-LL-128](#cj-ll-128--fixed-offline-child-nonzero-exit-during-integration-2026-12-21)
 
 ## 1. 用途与维护规则 / Purpose and maintenance
 
@@ -2052,3 +2054,17 @@ Version 4.40 separates the recorded root causes; historical CJ-LL-117 uncertain-
 - 首次定向用例错误地将隔离解释器的运行期环境等同于 Popen 传入的空环境。原始 3 PASS/1 FAIL、exit 1 已保留。随后仅用无敏感数据的最小探针核验：Python 3.12.16 在该 Linux 环境自行生成 LC_CTYPE；调用方 sentinel 未继承，三项隔离 flags 均在。
 - 未修改 launcher 源码；仅把断言改为不允许任何父环境值，同时允许解释器本地生成的 locale 键，再只复测该用例 1/1、exit 0。不把两次记录累计为一次全量通过。
 - [原首次结果](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_WORKER_LAUNCHER_INITIAL_RESULTS.txt) · [定向复测原始记录](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_WORKER_LAUNCHER_RESULTS.txt)。状态：开发方证据登记、独立审核待完成。
+
+
+### CJ-LL-127 — Python test interpreter missing file-seal constants (2026-12-21)
+
+- First focused attempt: Python 3.12.16 from PATH, five distinct cases, two passed and three errored, exit 1. The direct setup exception is `AttributeError: module 'fcntl' has no attribute 'F_ADD_SEALS'`; the launcher correctly denies unsupported private grant staging. Original output kept separately. Prior CJ-LL-122/123 concern candidate identity and CJ-LL-126 locale/environment, not an interpreter capability gap. Do not hard-code seal constants or weaken the fail-closed check; identify actual local interpreter capabilities before deciding whether an affected retest is possible. Actual Hosted Runner capability remains unverified.
+
+- On `/usr/bin/python3 3.13.5` the file seals and descriptor rejection cases passed. The actual child/receipt integration returned a nonzero worker status; kept as a separate exit 1 result before diagnosing. No raw input printed.
+
+### CJ-LL-128 — Fixed offline child nonzero exit during integration (2026-12-21)
+
+- Initial affected run on distro Python 3.13.5: actual worker did not return an acceptable exit, while two capability cases passed. Diagnosis must use only a synthetic fixture in an isolated environment and not loosen the production candidate stderr/no-retry boundary.
+- Synthetic isolated diagnosis found an unterminated string in the test-only child fixture (original Blob `0f5414e54f701c9a7ce9444dd526d8dcbbc99e33`); corrected only the stray quote. Runtime candidate is unchanged. Rerun only the single affected end-to-end case.
+
+- Final: one affected end-to-end case passed on distro Python 3.13.5 (exit 0). The other two affected cases passed on the prior distro run; two interface cases had already passed on the original runtime. The fixture change affects the end-to-end case only; no full-suite run on the distro Python is claimed. [Offline output](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_WORKER_PRIVATE_INPUT_RESULTS.txt). Hosted Runner Python/OS capability is still open.

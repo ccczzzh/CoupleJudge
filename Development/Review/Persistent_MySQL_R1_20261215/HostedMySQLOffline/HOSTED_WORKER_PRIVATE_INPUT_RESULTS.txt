@@ -1,0 +1,148 @@
+P0-26 PRIVATE INPUT, LOCAL SYNTHETIC ONLY
+Interpreter installation directory in the raw output is redacted; commands and version remain exact.
+Source base: 49d8ee22745afe4871e6196c25fa2a6eab0633e2 (stacked documented boundary); unchanged imported dependencies from main d1e69dc1a568ee5b3d90ad2d45bae07c7d026724.
+Execution directory: /tmp/cj-private-input-20261221; compare git hash-object on 15 unchanged files to fixed main:
+authorization.py 3be51616ed775171d4bf86f1235ef64e1ec44c3a 3be51616ed775171d4bf86f1235ef64e1ec44c3a
+controller_helper.py 7191a62b22de36cdc8232c2125ff692e03869d47 7191a62b22de36cdc8232c2125ff692e03869d47
+engine_identity.py e2fefde338890093b0049b0f559641cc94fbdf72 e2fefde338890093b0049b0f559641cc94fbdf72
+hosted_engine_scope.py ab991f998baeb24d23ac4155622f44d0fd3e39ae ab991f998baeb24d23ac4155622f44d0fd3e39ae
+hosted_specialty_bootstrap.py 9e497d480a50e0423dbb4e71c1459a048f41e176 9e497d480a50e0423dbb4e71c1459a048f41e176
+hosted_specialty_entry.py 9805e0f2effdf770aed0c2ba522006504251f76d 9805e0f2effdf770aed0c2ba522006504251f76d
+hosted_specialty_preflight.py e67f3d875e725eea159bbdf5d9861817fdc8d866 e67f3d875e725eea159bbdf5d9861817fdc8d866
+hosted_specialty_workflow_step.py 1be8ec7928089821a24a32c7597210345e1337f2 1be8ec7928089821a24a32c7597210345e1337f2
+hosted_worker_deadline.py 331556bdc4cd866a9d27731fb5f5aa0c8d5fa18b 331556bdc4cd866a9d27731fb5f5aa0c8d5fa18b
+mutation_recipe.py cae461de853c38d203c39d02f79d3c1810d6cf4e cae461de853c38d203c39d02f79d3c1810d6cf4e
+source_input.py 24892c56d0822369957dc9d806259c120f94495f 24892c56d0822369957dc9d806259c120f94495f
+source_staging.py 0e6e35a21a2b23e1e15bdc406a6d48007dd99db7 0e6e35a21a2b23e1e15bdc406a6d48007dd99db7
+targets.py 354a7ab0cd4f4a6a811b58f398f25be9286dc4c6 354a7ab0cd4f4a6a811b58f398f25be9286dc4c6
+transport.py 900452171edd9d95a54120e586d75b52570f8d73 900452171edd9d95a54120e586d75b52570f8d73
+trusted_helper.py 5bfe38f1f2738a553f3016b60d793c58c83e8754 5bfe38f1f2738a553f3016b60d793c58c83e8754
+Final candidate source SHA-256; first two runs used the same source except the fixture Blob 0f5414e54f701c9a7ce9444dd526d8dcbbc99e33:
+80d5cebc962ec86807a000dee79646b9b4ddd2bdbde7d1b39017d5b9c3820d1f  hosted_worker_input.py
+82657b6b4fd608832fa759648029943cd805398448af473369e433623b2cba22  hosted_worker_launcher.py
+3f8e381aff3a2a154446e17d256cd3c956dbd47838edf20e6b361ee57e86117b  hosted_worker_evidence.py
+f01da82657f6918526cac970d06c86d7f47c686c14c8ce97f7ae34b08e81f9b5  test_hosted_worker_input.py
+f55770d937449289f2c0f4c9af0d1c60d075831da789a3b8ea770253f440578c  hosted_worker_preflight_fixture.py
+git version 2.56.1
+Linux 6.18.64 x86_64
+
+CJ-LL-127 initial (PATH Python 3.12.16):
+python3 -B -m unittest -v test_hosted_worker_input
+test_child_rejects_pipe_regular_file_and_incomplete_seals (test_hosted_worker_input.PrivateInputTests.test_child_rejects_pipe_regular_file_and_incomplete_seals) ... ERROR
+test_parent_rejects_missing_empty_oversized_and_mutable_input (test_hosted_worker_input.PrivateInputTests.test_parent_rejects_missing_empty_oversized_and_mutable_input) ... ok
+test_real_local_fd_and_private_receipt (test_hosted_worker_input.PrivateInputTests.test_real_local_fd_and_private_receipt) ... ERROR
+test_sealed_max_input_and_descriptor_ownership (test_hosted_worker_input.PrivateInputTests.test_sealed_max_input_and_descriptor_ownership) ... ERROR
+test_worker_closes_input_before_dispatch_and_keeps_authorization_in_bootstrap (test_hosted_worker_input.PrivateInputTests.test_worker_closes_input_before_dispatch_and_keeps_authorization_in_bootstrap) ... ok
+
+======================================================================
+ERROR: test_child_rejects_pipe_regular_file_and_incomplete_seals (test_hosted_worker_input.PrivateInputTests.test_child_rejects_pipe_regular_file_and_incomplete_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cj-private-input-20261221/test_hosted_worker_input.py", line 41, in test_child_rejects_pipe_regular_file_and_incomplete_seals
+    fcntl.fcntl(fd, fcntl.F_ADD_SEALS, fcntl.F_SEAL_GROW)
+                    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'fcntl' has no attribute 'F_ADD_SEALS'
+
+======================================================================
+ERROR: test_real_local_fd_and_private_receipt (test_hosted_worker_input.PrivateInputTests.test_real_local_fd_and_private_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cj-private-input-20261221/test_hosted_worker_input.py", line 79, in test_real_local_fd_and_private_receipt
+    self.assertIs(evaluate_pinned_worker(receipt, private_input=raw, **args), receipt)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj-private-input-20261221/hosted_worker_evidence.py", line 88, in evaluate_pinned_worker
+    deadline = run_pinned_worker(
+               ^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj-private-input-20261221/hosted_worker_launcher.py", line 68, in run_pinned_worker
+    with (nullcontext(subprocess.DEVNULL) if private_input is None
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PATH_PYTHON_INSTALL>/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/cj-private-input-20261221/hosted_worker_input.py", line 30, in sealed_grant_input
+    raise Hold("sealed private grant input unavailable") from None
+authorization.Hold: sealed private grant input unavailable
+
+======================================================================
+ERROR: test_sealed_max_input_and_descriptor_ownership (test_hosted_worker_input.PrivateInputTests.test_sealed_max_input_and_descriptor_ownership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cj-private-input-20261221/test_hosted_worker_input.py", line 21, in test_sealed_max_input_and_descriptor_ownership
+    with sealed_grant_input(raw) as fd:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PATH_PYTHON_INSTALL>/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/cj-private-input-20261221/hosted_worker_input.py", line 30, in sealed_grant_input
+    raise Hold("sealed private grant input unavailable") from None
+authorization.Hold: sealed private grant input unavailable
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.415s
+
+FAILED (errors=3)
+EXIT_CODE=1
+
+Interpreter capability diagnosis:
+<PATH_PYTHON_INSTALL>/bin/python3 3.12.16 False True
+/usr/bin/python3 3.13.5 True True
+
+Affected-only run (distro Python 3.13.5):
+/usr/bin/python3 -B -m unittest -v test_hosted_worker_input.PrivateInputTests.test_child_rejects_pipe_regular_file_and_incomplete_seals test_hosted_worker_input.PrivateInputTests.test_real_local_fd_and_private_receipt test_hosted_worker_input.PrivateInputTests.test_sealed_max_input_and_descriptor_ownership
+test_child_rejects_pipe_regular_file_and_incomplete_seals (test_hosted_worker_input.PrivateInputTests.test_child_rejects_pipe_regular_file_and_incomplete_seals) ... ok
+test_real_local_fd_and_private_receipt (test_hosted_worker_input.PrivateInputTests.test_real_local_fd_and_private_receipt) ... ERROR
+test_sealed_max_input_and_descriptor_ownership (test_hosted_worker_input.PrivateInputTests.test_sealed_max_input_and_descriptor_ownership) ... ok
+
+======================================================================
+ERROR: test_real_local_fd_and_private_receipt (test_hosted_worker_input.PrivateInputTests.test_real_local_fd_and_private_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cj-private-input-20261221/test_hosted_worker_input.py", line 79, in test_real_local_fd_and_private_receipt
+    self.assertIs(evaluate_pinned_worker(receipt, private_input=raw, **args), receipt)
+                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj-private-input-20261221/hosted_worker_evidence.py", line 88, in evaluate_pinned_worker
+    deadline = run_pinned_worker(
+        interpreter=interpreter, interpreter_sha256=interpreter_sha256,
+        entry=entry, entry_sha256=entry_sha256, output_fd=writer,
+        **({} if private_input is None else {"private_input": private_input}),
+    )
+  File "/tmp/cj-private-input-20261221/hosted_worker_launcher.py", line 79, in run_pinned_worker
+    await_worker_exit(child, deadline_ns=deadline)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj-private-input-20261221/hosted_worker_deadline.py", line 51, in await_worker_exit
+    need(monotonic_ns() < deadline_ns and type(status) is int and status == 0,
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         "specialty worker did not finish successfully within budget")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj-private-input-20261221/authorization.py", line 36, in need
+    raise Hold(reason)
+authorization.Hold: specialty worker did not finish successfully within budget
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.370s
+
+FAILED (errors=1)
+EXIT_CODE=1
+
+CJ-LL-128 diagnostic: synthetic child invoked with the verified local interpreter fd, isolated flags, empty environment, sealed fixture input, and stderr captured for diagnosis only; candidate launcher still uses DEVNULL:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; sys.path.insert(0, '/tmp/cj-private-input-20261221'); from hosted_worker_preflight_fixture import run; run()
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cj-private-input-20261221/hosted_worker_preflight_fixture.py", line 21
+    dependency_lock_sha256="d"*64", payload_sha256=hashlib.sha256(raw).hexdigest(),
+                                 ^
+SyntaxError: unterminated string literal (detected at line 21)
+DIAGNOSTIC_CHILD_EXIT=1
+
+Fixture-only correction and one-case retest:
+/usr/bin/python3 -B -m unittest -v test_hosted_worker_input.PrivateInputTests.test_real_local_fd_and_private_receipt
+test_real_local_fd_and_private_receipt (test_hosted_worker_input.PrivateInputTests.test_real_local_fd_and_private_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 5.751s
+
+OK
+EXIT_CODE=0
+
+Distinct local cases satisfied: 5, split across actual runs; not an all-pass full suite run or actual Hosted Runner/CI acceptance.

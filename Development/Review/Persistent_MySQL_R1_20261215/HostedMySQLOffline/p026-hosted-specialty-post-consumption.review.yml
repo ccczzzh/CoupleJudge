@@ -52,16 +52,18 @@ launch_contract:
   state: OFFLINE_COMPONENTS_ONLY
   parent_callable: hosted_worker_evidence.evaluate_pinned_worker
   parent_reuses: hosted_worker_launcher.run_pinned_worker
-  child_callable: hosted_worker_evidence.emit_specialty_evidence
+  child_callable: hosted_worker_evidence.emit_specialty_evidence_from_private_input
+  # The FD entry reads the sealed stdin and closes fd 0 before calling this internal handler.
+  child_internal_after_input_close: hosted_worker_evidence.emit_specialty_evidence
   child_authorization_owner: hosted_specialty_bootstrap.run_specialty_bootstrap
   internal_step: hosted_specialty_workflow_step.post_consumption_specialty_step
   owner_of_expected_evidence: trusted_parent_from_independent_reviewed_pins
   consumes_grant: once_in_existing_child_bootstrap_after_preoperation_gates
   inherited_lease_from_untrusted_input_allowed: false
-  trusted_child_input_transport: UNIMPLEMENTED_BLOCKING
-  # 现有 #181 仅保留输出和解释器 FD，stdin 是 DEVNULL，环境为空。
+  trusted_child_input_transport: SEALED_ANONYMOUS_STDIN_OFFLINE_CANDIDATE_ONLY
+  # #181 默认 stdin 仍是 DEVNULL；离线增量仅以显式匿名密封 FD 作为 stdin，环境仍为空。
   # 不把授权或输入塞入入口源码、argv、环境、日志、普通工作区或摘要。
-  transport_review_requirement: separately_review_minimal_private_input_channel_and_fd_ownership_without_loosening_existing_launcher_guards
+  transport_review_requirement: review_sealed_input_and_fd_ownership_then_prove_actual_trusted_grant_supply_and_host_installation
   typed_handoff_requires: [exact_run_context, trusted_observed_pins, existing_authorization_reader, private_marker_root, approved_directory_fd, direct_basename, pinned_dependency_lock, existing_recipe]
   parent_stage_deadline_seconds: 30
   child_internal_deadline_seconds: 30
