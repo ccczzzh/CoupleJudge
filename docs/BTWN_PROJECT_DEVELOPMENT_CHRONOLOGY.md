@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN — 全项目开发历程与后续实施路线
 
+2026-12-22 — #187 固定文档候选已合入 `772dd7d25be8be9c36cc62d269e7dacbdcd4630f`。随后核查私有证据仓复用、跨仓库最小权限及同一 Job 的时间约束；实际 ACL、可信签发/交付与有界独立回执仍缺证据。未变更权限、创建凭据或运行 Workflow。 [台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
 2026-12-22 20:31 UTC — #186 合并后专项 Environment 已建立，其配置和保存后证据范围取得独立 PASS_SCOPED；真实 Runner 身份仍 BLOCKED。复用已有工具锁、源码锁及 Worker 入口，登记平台身份与实际安装证明的区别；不新增运行候选、不触发 Actions。详见[台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
 
 2026-12-22 — [#185](https://github.com/ccczzzh/CoupleJudge/pull/185) 固定 HEAD 独立 PASS_SCOPED 后合并至 [`9250a70c0239f966d198873f49d3fcf899b7adb9`](https://github.com/ccczzzh/CoupleJudge/commit/9250a70c0239f966d198873f49d3fcf899b7adb9)；八个审阅 Blob 一致，另两份 Main 文档保持。随后五项 Hosted Runner 运行前只读核验，取得旧 Environment 存在与专项 Environment 缺失证据；现有实际 Runner、授权供给、进程树、远端交付及注册入口仍阻塞。仅公开状态摘要见[台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)；不改变运行基线或门禁。
