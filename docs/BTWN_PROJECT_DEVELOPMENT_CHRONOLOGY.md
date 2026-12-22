@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN — 全项目开发历程与后续实施路线
 
+2026-12-22 — [#185](https://github.com/ccczzzh/CoupleJudge/pull/185) 固定 HEAD 独立 PASS_SCOPED 后合并至 [`9250a70c0239f966d198873f49d3fcf899b7adb9`](https://github.com/ccczzzh/CoupleJudge/commit/9250a70c0239f966d198873f49d3fcf899b7adb9)；八个审阅 Blob 一致，另两份 Main 文档保持。随后五项 Hosted Runner 运行前只读核验，取得旧 Environment 存在与专项 Environment 缺失证据；现有实际 Runner、授权供给、进程树、远端交付及注册入口仍阻塞。仅公开状态摘要见[台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)；不改变运行基线或门禁。
+
 2026-12-20 — #177 已合入 `8707d76`；本草稿新增专项工作流消费后调用约定、受限只读 GitHub API 与 #177 的实际调用。7/7 新增离线用例，无历史重跑。不安装 Workflow；实际 supervisor、固定 bootstrap 与现场授权尚未建立。 [台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
 
 2026-12-20 — #165–#176 已集成至 `18b3a5f`；本草稿仅补 P0-26 只读入口调用：以现有授权和 run 身份检查包住 #176 预检，6/6 定向自检。尚未接入任何启用工作流，`RUNTIME_AUTHORIZATION=HOLD`、`G02=BLOCKED`、`V1=NO-GO`。 [台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
