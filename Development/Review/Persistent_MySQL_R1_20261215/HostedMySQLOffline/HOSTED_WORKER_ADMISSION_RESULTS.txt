@@ -1,0 +1,39 @@
+P0-26 PARENT ADMISSION, LOCAL SYNTHETIC ONLY
+Base: 42d961b63b3e026411dff02a761fe0b4bdefd04d
+Working directory: /tmp/cj-parent-admission-20261221
+Exact command: /usr/bin/python3 -B -m unittest -v test_hosted_worker_admission
+Unchanged dependencies below were read at fixed Base and locally matched with git hash-object:
+authorization.py 3be51616ed775171d4bf86f1235ef64e1ec44c3a
+controller_helper.py 7191a62b22de36cdc8232c2125ff692e03869d47
+engine_identity.py e2fefde338890093b0049b0f559641cc94fbdf72
+hosted_engine_scope.py ab991f998baeb24d23ac4155622f44d0fd3e39ae
+hosted_specialty_bootstrap.py 9e497d480a50e0423dbb4e71c1459a048f41e176
+hosted_specialty_entry.py 9805e0f2effdf770aed0c2ba522006504251f76d
+hosted_specialty_preflight.py e67f3d875e725eea159bbdf5d9861817fdc8d866
+hosted_specialty_workflow_step.py 1be8ec7928089821a24a32c7597210345e1337f2
+hosted_worker_deadline.py 331556bdc4cd866a9d27731fb5f5aa0c8d5fa18b
+hosted_worker_evidence.py 5104e1989280a008552c9644cd15b99ec9005c21
+hosted_worker_input.py bfe7de3f8619f18f7b8ed2b4dd6eb6d35a1ac3a6
+hosted_worker_launcher.py 128c2d36e716fa211ce91a1852dadb215fb8e120
+mutation_recipe.py cae461de853c38d203c39d02f79d3c1810d6cf4e
+source_input.py 24892c56d0822369957dc9d806259c120f94495f
+source_staging.py 0e6e35a21a2b23e1e15bdc406a6d48007dd99db7
+targets.py 354a7ab0cd4f4a6a811b58f398f25be9286dc4c6
+transport.py 900452171edd9d95a54120e586d75b52570f8d73
+trusted_helper.py 5bfe38f1f2738a553f3016b60d793c58c83e8754
+Existing worker is mocked in these admission cases; no real worker, network, Grant, or authorization.
+Python 3.13.5
+x86_64
+git version 2.56.1
+test_passes_exact_bytes_and_independent_expected_evidence_to_existing_gate (test_hosted_worker_admission.WorkerAdmissionTests.test_passes_exact_bytes_and_independent_expected_evidence_to_existing_gate) ... ok
+test_rejects_different_run_attempt_and_boolean_attempt (test_hosted_worker_admission.WorkerAdmissionTests.test_rejects_different_run_attempt_and_boolean_attempt) ... ok
+test_rejects_expired_exact_reserve_and_bool_expiry (test_hosted_worker_admission.WorkerAdmissionTests.test_rejects_expired_exact_reserve_and_bool_expiry) ... ok
+test_rejects_missing_oversize_wrong_type_and_duplicate_input (test_hosted_worker_admission.WorkerAdmissionTests.test_rejects_missing_oversize_wrong_type_and_duplicate_input) ... ok
+test_rejects_workflow_execution_source_or_lock_drift_before_start (test_hosted_worker_admission.WorkerAdmissionTests.test_rejects_workflow_execution_source_or_lock_drift_before_start) ... ok
+test_worker_hold_is_not_retried_or_converted_into_receipt (test_hosted_worker_admission.WorkerAdmissionTests.test_worker_hold_is_not_retried_or_converted_into_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.036s
+
+OK
+EXIT_CODE=0

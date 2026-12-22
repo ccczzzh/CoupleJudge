@@ -415,3 +415,10 @@ P0-26 专项私有输入：复用 #179 授权消费、#181 启动和 #182 私有
 - 已完成：5 个不同用例分别取得有效本地证据，保留两次非零退出和定向复测。见 [原始输出](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_WORKER_PRIVATE_INPUT_RESULTS.txt) 及 CJ-LL-127/128。未测试真实或已授权 Grant。
 - 测试能力边界：系统 Python 3.13.5 支持 seal 常量，初次 PATH Python 3.12.16 缺失。未硬编码常量或做不安全降级；目标 Hosted 安装须固定并另验能力。
 - 尚未完成：可信输入的上游来源与目录 FD 的真实交付；权威 Runner/Environment 证据；完整进程树与 parent-death 清理；现场私有证据交付。需先固定运行设施、审批和证据通道才有可验对象。未新增模拟生产信任或误把本地证明扩大到现场。
+
+
+## 2026-12-21｜父端授权入参检查与远端私有交付停点
+
+- **步骤 1｜离线实现待审。** P0-26 父端离线上游接线：以同一 Run/Attempt、独立 pins 及授权剩余期限做交付前一致性检查，复用 #184 密封输入、#179 真正授权检查及 #182 私有回执。远端私有交付尚无经核实的获准渠道，继续 HOLD。 固定 Base `42d961b63b3e026411dff02a761fe0b4bdefd04d`；仅对已交给父端的 bytes 做拒绝式一致性检查；不发现、签发或获取授权，不替代子进程真正核验与一次性消费。 [6 项新增定向测试原始证据](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_WORKER_ADMISSION_RESULTS.txt)（被调用 Worker 使用合成替代，不重跑 #184 测试）。复用 CJ-LL-123/127 的固定依赖与解释器选择；测试无新失败。
+- **步骤 2｜BLOCKED，不新建空 PR。** #182 只解决同机私有传输；没有已获准且已核实的远端接收者、目的地及访问控制。公开仓库日志、PR 评论和 Actions artifacts 不合格；[GitHub 说明](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)显示仓库读取者可下载 artifacts。未发送、配置或上传任何材料。恢复条件：Owner 指定并批准目的地及人员，独立只读核验访问边界、最小字段、保留/删除规则，再以合成证据做最小接线。
+- **并行只读核对。** 旧传输和拟议专项 Environment 的实际审批规则不可从当前 GitHub 接口核实，不认定为已配置。真实受信来源、运行器身份、整棵进程树收口及实际运行仍 HOLD。未新增或修改已注册 Workflow。
