@@ -1,5 +1,7 @@
 # 之间 · BTWN / CoupleJudge — V1.0 P0 主开发 TODO 与发行路线
 
+> 2026-12-22 — #187 合同设计已独立通过并合入 Main。后续三步核查：既有私有证据仓可复用但完整 ACL 待 Owner 重新认证；跨仓库最小权限交付候选、同 Job 时间预算已筛选，实际私有通道与响应仍 BLOCKED，未启用任何凭据或运行。[执行台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
 > 2026-12-22 20:31 UTC — 专项 Environment 配置及保存后证据独立复审 `PASS_SCOPED`，#186 历史文档不重审。仅解除此项配置 HOLD；真实 Runner/安装身份与同一 Job 证据仍 BLOCKED，优先复用 #174–176/#181/#185，不再开发重复 Mock。现有门禁和工时预测不变。详见[既有执行台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
 
 > 2026-12-22 — #185 已按固定授权合并至 `9250a70c0239f966d198873f49d3fcf899b7adb9`，8/8 审核 Blob 匹配；P0-26 五项运行前核验候选：已只读核实旧 Environment 存在，专项 Environment 未建立（PARTIAL），其余实际 Runtime/完整进程树、真实授权供给/私有交付及专项入口均 BLOCKED。复用 #130/#136/#174–#185；不重复 Mock 或测试，不改变任何运行/发布门禁。详见[既有执行台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
