@@ -1,5 +1,7 @@
 # 之间 · BTWN / CoupleJudge — V1.0 P0 主开发 TODO 与发行路线
 
+> 2026-12-23 13:03 UTC — Owner 转交专用私有证据交付 App 配置及证据完整性独立复审 `PASS_SCOPED`：六张原始截图逐张核验，七项 SHA-256 均匹配。仅解除配置及证据审核 HOLD；实际可信签发、私有现场交付、同一 Job 的独立身份与时限仍 BLOCKED。原件及精确身份留在获准私有渠道，[现有台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。P0-26 OPEN，STEP-01/02 PARTIAL_BLOCKED，RUNTIME_AUTHORIZATION HOLD，G02 BLOCKED，CI_PASS NOT_ESTABLISHED，V1 NO-GO；条件工时不变。
+
 > 2026-12-22 — #187 合同设计已独立通过并合入 Main。后续三步核查：既有私有证据仓可复用但完整 ACL 待 Owner 重新认证；跨仓库最小权限交付候选、同 Job 时间预算已筛选，实际私有通道与响应仍 BLOCKED，未启用任何凭据或运行。[执行台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
 
 > 2026-12-22 20:31 UTC — 专项 Environment 配置及保存后证据独立复审 `PASS_SCOPED`，#186 历史文档不重审。仅解除此项配置 HOLD；真实 Runner/安装身份与同一 Job 证据仍 BLOCKED，优先复用 #174–176/#181/#185，不再开发重复 Mock。现有门禁和工时预测不变。详见[既有执行台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。

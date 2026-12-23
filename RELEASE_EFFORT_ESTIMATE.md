@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN V1.0 — 剩余开发工时估算
 
+> 2026-12-23 — 专用证据 App 配置及证据限定独立复审 PASS_SCOPED；真实交付、Runner 身份和原 Job 时限尚未验收。无新增实际工时或量化减少依据，64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD 不变。[现有台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
 > 2026-12-22 — #185 限定合并；实际 Environment 只读核验发现专项保护环境尚未建立。五项运行前核验见[现有台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。没有真实运行验收、无量化工时下降证据；64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD 不变。
 
 > 2026-12-21 — 新增父端离线一致性校验，不扣减远端交付或真实验收工时；条件预测 64–109 / 70–121 h、实际 UNKNOWN、预算 TBD 不变。
