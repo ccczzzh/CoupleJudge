@@ -1,5 +1,7 @@
 # 之间 · BTWN / CoupleJudge — V1.0 P0 主开发 TODO 与发行路线
 
+> 2026-12-23 — P0-26 STEP-01 真实 Hosted 可行性只读核验：已从历史完成 Job 核实平台 Setup 镜像版本；选择性 step 日志接口在当前连接器不可读，且官网未承诺活动 Job 证据取得时限，OIDC 无镜像摘要。当前个人账户既有证据 App 配置通过，但可信签发、同 Job 不足 90 秒的外部往返和安装/清理证据仍 BLOCKED。建议停止重复模拟，比较受控单次只读平台测量与现有硬件独立固定镜像 VM 候选（未批准、未实测）。[执行台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。P0-26 OPEN、G02 BLOCKED、RUNTIME_AUTHORIZATION HOLD、CI_PASS NOT_ESTABLISHED、V1 NO-GO。
+
 > 2026-12-23 13:03 UTC — Owner 转交专用私有证据交付 App 配置及证据完整性独立复审 `PASS_SCOPED`：六张原始截图逐张核验，七项 SHA-256 均匹配。仅解除配置及证据审核 HOLD；实际可信签发、私有现场交付、同一 Job 的独立身份与时限仍 BLOCKED。原件及精确身份留在获准私有渠道，[现有台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。P0-26 OPEN，STEP-01/02 PARTIAL_BLOCKED，RUNTIME_AUTHORIZATION HOLD，G02 BLOCKED，CI_PASS NOT_ESTABLISHED，V1 NO-GO；条件工时不变。
 
 > 2026-12-22 — #187 合同设计已独立通过并合入 Main。后续三步核查：既有私有证据仓可复用但完整 ACL 待 Owner 重新认证；跨仓库最小权限交付候选、同 Job 时间预算已筛选，实际私有通道与响应仍 BLOCKED，未启用任何凭据或运行。[执行台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
