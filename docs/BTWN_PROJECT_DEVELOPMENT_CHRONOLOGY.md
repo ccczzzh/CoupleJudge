@@ -984,3 +984,8 @@ Owner 转交限定审核 PASS_SCOPED：先前因审核工具不能目视和复�
 ### 2026-12-23｜P0-26 Hosted Runner 真实身份与同 Job 回执可行性只读核验
 
 基于 #189 合并 Main `6147b330e477658731b9d76e086e92d7f0b476ac`，回读已完成历史 Run/Job 及平台公开文档；确认历史 Setup 版本、步级接口读取限制、OIDC 身份边界及个人 App 可信签发缺口，活动 Job 及时权威证据/限时往返仍未建立。评估可固定镜像独立 Linux VM 为待 Owner 决策的备选，不改既有授权或工作流，不注册自托管 runner，不创建凭据、不实跑、不重复测试。[结果与恢复条件](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
+
+### 2026-12-23｜P0-26/G02 独立 MySQL 目标切换候选（只读评估）
+
+Owner 本机只读返回两个 Docker context 相同 Engine；旧保护资源不作演练目标。本机 Home 版无完整 Hyper-V，Oracle 免费注册网络错误；Owner 成功注册 AWS Free Plan，页面显示 London、$100 credit、`t3.small` 免费资格及 x86_64 规格。本轮只记录 AWS EC2 独立源/恢复目标方案与费用边界，主体身份、资源隔离、版本、正式等效和实际验收仍待建立；没有创建云资源或密钥。 [执行台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
