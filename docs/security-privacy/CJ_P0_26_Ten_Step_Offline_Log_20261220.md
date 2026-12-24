@@ -636,7 +636,7 @@ Owner 22:37 UTC 批准连续四步非激活 P0-26 最小必要候选。固定实
 | 1 | [#201](https://github.com/ccczzzh/CoupleJudge/pull/201) | `7caf4b6a08dadd62f16c4a98327daceb9629ab10` | `9ac75de5baf7257c74eb61439101ba648cbcbb5c` | 7/7 |
 | 2 | [#202](https://github.com/ccczzzh/CoupleJudge/pull/202) | `e499ef8016bba00988d6ef5383d98ea88461cf6f` | `5a1ec7cbf8f23d267939f6d18f3ca02fa2ef1ecf` | 6/6 |
 | 3 | [#203](https://github.com/ccczzzh/CoupleJudge/pull/203) | `c7cd1a9befd6966c3f31c18119b1ef3ddba3a829` | `edb689f8354eef83530ba7a6b8e67767588faf11` | 8/8 |
-| 4 | 本批第4个 Draft（实际 PR 固定 HEAD） | exact remote HEAD | parent `c7cd1a9befd6966c3f31c18119b1ef3ddba3a829` | 7/7 |
+| 4 | [#204](https://github.com/ccczzzh/CoupleJudge/pull/204) 历史审核对象 | `cc885fc354ead8c91475d111b92622d01c8baa37` | `a15937f11422703b3990dffe94fb9fd9e385ebc4` | 7/7（原版） |
 
 - Step 1：Root-owned literal trust directory, exact external enrollment digest, policy/ledger/expected-pins bytes, per-role evidence IDs and expiry/metadata/ancestry; reuses #192/#197 actual Ed25519. No enrollment/real signer trust or Grant.
 - Step 2：Read-only pinned single coordinator ledger inspection and external boot/challenge/expiry/high-water digest comparison; preserve torn marker and stop; reused #198/#199. No external witness authentication, real rollback exclusion or actual consumption.
@@ -662,3 +662,14 @@ Owner 22:37 UTC 批准连续四步非激活 P0-26 最小必要候选。固定实
 4. 先独立审核实际同 Guest supervisor 的进程树、固定命令/文件 ingress、原始时限、真实安装专用授权及一次性消费、全程 guard/进程/socket/journal/网络/trigger 记录。当前字节匹配只表示原始资料对应，未判定完整连续 NO-START；仅在所有实际前置、Owner 协同授权通过才可能提交独立安装申请；安装后的实际 NO-START 再由独立审核方按全部实机原件确认。禁启动 Engine、镜像加载、迁移及恢复；未知结果禁止自动清理、停止 nftables 或重跑。
 
 待审后停止离线重复开发；须另行获得真实独立签发者信任锚/密钥托管、外部可验证高水位主体及唯一持久协调器（包括克隆/崩溃/回滚排除）、实际 AWS 控制面/IID/Guest 绑定、独立批准的原始限时和执行 supervisor、实际连续区间证据与六包依赖/trigger 闭包。旧双机已退出，不重开；旧账单实际回读待完成。实际 _trusted_ingress 和 _require_trusted_filesystem_ingress 保持无条件 HOLD，不以只读采集或字节匹配替代安装 NO-START 实机验收。后续独立 EC2/预算/期限/退出申请必须重新批准；旧 Hosted/B4 不变。 P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+
+### 2026-12-24｜#203–204 原始证据限定补正
+
+Owner 转交 23:12 UTC 独立报告：#201 `7caf4b6a08dadd62f16c4a98327daceb9629ab10`、#202 `e499ef8016bba00988d6ef5383d98ea88461cf6f` PASS_SCOPED（不重审）；原 #203 `c7cd1a9befd6966c3f31c18119b1ef3ddba3a829`、原 #204 `cc885fc354ead8c91475d111b92622d01c8baa37` / Tree `a15937f11422703b3990dffe94fb9fd9e385ebc4` CHANGES_REQUIRED。最小修正：#203 `5ece8feb959555c2706f3326e1ca583e5085d750` / Tree `98b5c0dfb5a87fd328c44096c553b45f36342d3e` 保留已采集原始 stdout/stderr，inventory/Base64/命令失败或后续观察无法完成均显式 UNKNOWN_NO_RETRY，前缀保留专用状态，禁止包装为完整采集；#204 代码补正 `e1c18c9af01421dde0f9e25a75b7078ececebeb3` / Tree `2e2f2d9d2fea5a6554777ec97b085e18883e860d`，以 #203 原始 capture 字节、独立摘要、同 boot/window/原截止、完整 command receipt、inventory 原始解析及 helper/trigger/path/unit 比对绑定 preflight；两个组件仍无实际信任或执行授权。开发定向 11/11 + 10/10（原8+7中受影响回归15、新增6；Python 3.12.16 和本地3.13.5同一21方法，不累计）；#201/202 13项复用，不重跑，原记录和测试输出保留。仅改变两个候选，不修改历史固定运行 pin，不新建 P0。完整四步联合 HOLD，限定复审待定；实际 Main `ff4697e8afff275f50d7ef03678c7016b71ad15a` 不变。旧 AWS 已退出且实际账单待回读；不创建资源、签发/消费真实 Grant、安装/启动/加载镜像/执行SQL/迁移/恢复、触发Actions或发布。
+
+原 #203/#204 测试证据保持不变。代码补正 HEAD/Tree 如上；最终文档同步提交以远端 PR 实际 HEAD/Tree 为准，不自引用。新增证据：
+- [AWS_GUEST_READBACK_REMEDIATION_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_REMEDIATION_RESULTS.txt)
+- [AWS_GUEST_READBACK_REMEDIATION_RESULTS_PY313.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_REMEDIATION_RESULTS_PY313.txt)
+- [AWS_INSTALL_HANDOFF_REMEDIATION_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_INSTALL_HANDOFF_REMEDIATION_RESULTS.txt)
+- [AWS_INSTALL_HANDOFF_REMEDIATION_RESULTS_PY313.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_INSTALL_HANDOFF_REMEDIATION_RESULTS_PY313.txt)

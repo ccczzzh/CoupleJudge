@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.32",
+  "version": "2.33",
   "updated": "2026-12-24",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,8 +34,8 @@
     "counts_by_type": {
       "FILE_SHA256": 188,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 231,
-      "SCRIPT_SHA256": 253,
+      "REPORT_SHA256": 235,
+      "SCRIPT_SHA256": 257,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 66,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 827,
-    "total_records": 1021,
+    "file_sha256_count": 835,
+    "total_records": 1029,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -129,8 +129,8 @@
       "2026-12-24 Draft v2.32: 17 new public read-only precursor candidate file references and one actual prior PR197–200 merge link; preserve 1003 historical objects unchanged, no runtime pin promotion. Fourth candidate self SHA not claimed. No actual AWS resource, raw private evidence or signer material.",
       "Preserve legacy file_sha256_count arithmetic: prior 810 plus 17 = 827; separate exact SHA256-suffixed type record count 843 (previous exact 826). No reinterpretation of historical aggregate or prior object mutation."
     ],
-    "distinct_64_hex_values_records_only": 822,
-    "sha256_type_record_count": 843
+    "distinct_64_hex_values_records_only": 829,
+    "sha256_type_record_count": 851
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -14067,6 +14067,150 @@
       ],
       "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/ff4697e8afff275f50d7ef03678c7016b71ad15a",
       "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_REMEDIATION_AWS_GUEST_READBACK_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_guest_readback.py",
+      "size": 10705,
+      "value": "a742aebd15a17518f954c711c82ce149e5489c160a9d4c333e8bb325feab20c1",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation only; independent incremental review pending. Prior candidate and original evidence retained. No actual Guest or operational authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜#203–204 原始证据限定补正"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "6f5dfb0f41cb4726ec2aed7141b334b53952f43a",
+      "candidate_parent_commit": "c7cd1a9befd6966c3f31c18119b1ef3ddba3a829",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_REMEDIATION_TEST_AWS_GUEST_READBACK_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_guest_readback.py",
+      "size": 5731,
+      "value": "9ee584de7d8c0b05ffaa9afa7eb7c07b00dfba406cac2ab201a1e3c3fcb0a756",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation only; independent incremental review pending. Prior candidate and original evidence retained. No actual Guest or operational authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜#203–204 原始证据限定补正"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "834d7cb1c4f2da927d2ca8f9edc4a74b7cf2106b",
+      "candidate_parent_commit": "c7cd1a9befd6966c3f31c18119b1ef3ddba3a829",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_REMEDIATION_AWS_GUEST_READBACK_REMEDIATION_RESULTS_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_REMEDIATION_RESULTS.txt",
+      "size": 1663,
+      "value": "896352adbc7480f244ae3324a716866b218863f374439dfe4caf4d43d57cc160",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation only; independent incremental review pending. Prior candidate and original evidence retained. No actual Guest or operational authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜#203–204 原始证据限定补正"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "db60836498dab595eee7365b81ad72db543724dd",
+      "candidate_parent_commit": "c7cd1a9befd6966c3f31c18119b1ef3ddba3a829",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_REMEDIATION_AWS_GUEST_READBACK_REMEDIATION_RESULTS_PY313_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_REMEDIATION_RESULTS_PY313.txt",
+      "size": 1663,
+      "value": "896352adbc7480f244ae3324a716866b218863f374439dfe4caf4d43d57cc160",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation only; independent incremental review pending. Prior candidate and original evidence retained. No actual Guest or operational authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜#203–204 原始证据限定补正"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "db60836498dab595eee7365b81ad72db543724dd",
+      "candidate_parent_commit": "c7cd1a9befd6966c3f31c18119b1ef3ddba3a829",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_REMEDIATION_AWS_INSTALL_EVIDENCE_HANDOFF_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_install_evidence_handoff.py",
+      "size": 12401,
+      "value": "8e16e9d5068bca04b79cbbbcc540641ad161db0159cf543df3f1de0eb231b22a",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation only; independent incremental review pending. Prior candidate and original evidence retained. No actual Guest or operational authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜#203–204 原始证据限定补正"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "e2b062b6d2b204aa9f5d915b4bebe801d76d94e0",
+      "candidate_parent_commit": "cc885fc354ead8c91475d111b92622d01c8baa37",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_REMEDIATION_TEST_AWS_INSTALL_EVIDENCE_HANDOFF_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_install_evidence_handoff.py",
+      "size": 9105,
+      "value": "f8a8682ac09342ff7891504c28ace1afa702eb88ec88abe1fd3c7673e7911a3a",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation only; independent incremental review pending. Prior candidate and original evidence retained. No actual Guest or operational authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜#203–204 原始证据限定补正"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "04feae076c7f7e668565783097708c1fdd8f380f",
+      "candidate_parent_commit": "cc885fc354ead8c91475d111b92622d01c8baa37",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_REMEDIATION_AWS_INSTALL_HANDOFF_REMEDIATION_RESULTS_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_INSTALL_HANDOFF_REMEDIATION_RESULTS.txt",
+      "size": 1651,
+      "value": "97a2517b68017e83ad0df243c7957b0827d0f1990374c07914d9a487ada11f48",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation only; independent incremental review pending. Prior candidate and original evidence retained. No actual Guest or operational authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜#203–204 原始证据限定补正"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "4872ab717924dbb81e216ba4ae2a46436400b116",
+      "candidate_parent_commit": "cc885fc354ead8c91475d111b92622d01c8baa37",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_REMEDIATION_AWS_INSTALL_HANDOFF_REMEDIATION_RESULTS_PY313_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_INSTALL_HANDOFF_REMEDIATION_RESULTS_PY313.txt",
+      "size": 1651,
+      "value": "62b6a77943ad242392bf6dc5c7f9fa7b03b30a41a0a098e33492ebf05d0787a8",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation only; independent incremental review pending. Prior candidate and original evidence retained. No actual Guest or operational authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜#203–204 原始证据限定补正"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "f37ad588577d1893a92d60044acc5e966672cdc6",
+      "candidate_parent_commit": "cc885fc354ead8c91475d111b92622d01c8baa37",
+      "date": "2026-12-24"
     }
   },
   "network_baseline": {
@@ -15177,6 +15321,12 @@
       "version": "2.32",
       "change": "Reconcile actual PR197–200 scoped merge; 17 candidate artifact SHA-256 references and one historical actual merge reference, prior 1003 records unchanged. No operational pin promotion. Main ff4697e8afff275f50d7ef03678c7016b71ad15a. Legacy file_sha256_count 827; separately explicit exact SHA256-suffixed record count 843; legacy source aggregate not redefined.",
       "prior_registry_blob": "98bc7dd8c272bd345487e7b435e825767e50cf3d"
+    },
+    {
+      "date": "2026-12-24",
+      "version": "2.33",
+      "change": "Record eight exact #203/#204 remediation artifact byte references; preserve all 1021 previous records including original candidate. No operational promotion; independent incremental review pending. Main unchanged. Legacy file_sha256_count 835; explicit exact SHA256-suffixed type count 851.",
+      "prior_registry_blob": "bd2af30511faa481c623f5e6e682f338bdd52884"
     }
   ],
   "diagnostic_image_inventory": {
