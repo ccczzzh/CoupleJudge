@@ -4,7 +4,8 @@ from pathlib import Path
 import tempfile
 import time
 import unittest
-from authorization import Hold
+from authorization import Hold, json_object
+from unittest.mock import patch
 import aws_install_no_start as n
 import aws_guest_readback as g
 
@@ -61,6 +62,48 @@ class GuestReadbackTests(unittest.TestCase):
         self.assertIsNone(r["exit"])
         self.assertEqual(base64.b64decode(r["stdout"]),b"prefix")
         self.assertEqual(r["status"],"UNKNOWN_NO_RETRY_PREFIX_ONLY")
+
+    def test_capture_retains_invalid_inventory_and_stops(self):
+        import base64
+        variants = [(b"invalid inventory", 0, b""), (encode(rows()), 2, b"error"),
+                    (encode(rows()), 0, b"unexpected stderr")]
+        for raw, code, err in variants:
+            with self.subTest(code=code, err=err):
+                receipt = g._receipt("inventory",g.COMMANDS[0][1],1,2,code,
+                                     {"stdout":raw,"stderr":err},"COMPLETE_READBACK")
+                with patch.object(g, "_identity_guard"), patch.object(g,"_collect_fixed", return_value=receipt) as collect:
+                    out = json_object(g.collect_guest_preflight(expected_boot_sha256="a"*64,
+                                      window_binding_sha256="b"*64,deadline_ns=time.monotonic_ns()+10**9))
+                self.assertEqual(out["status"],"UNKNOWN_NO_RETRY")
+                self.assertIsNone(out["inventory"])
+                self.assertEqual(out["command_results"],[receipt])
+                self.assertEqual(base64.b64decode(out["command_results"][0]["stdout"]),raw)
+                self.assertEqual(collect.call_count,1)
+
+    def test_capture_preserves_malformed_base64_and_non_inventory_exit(self):
+        good = g._receipt("inventory",g.COMMANDS[0][1],1,2,0,
+                          {"stdout":encode(rows()),"stderr":b""},"COMPLETE_READBACK")
+        malformed = dict(good,stdout="!!")
+        bad_audit = g._receipt("audit",g.COMMANDS[1][1],3,4,1,
+                               {"stdout":b"audit output","stderr":b"failure"},"COMPLETE_READBACK")
+        for receipts in ([malformed],[good,bad_audit]):
+            with patch.object(g,"_identity_guard"),patch.object(g,"_collect_fixed",side_effect=receipts):
+                out = json_object(g.collect_guest_preflight(expected_boot_sha256="a"*64,
+                                  window_binding_sha256="b"*64,deadline_ns=time.monotonic_ns()+10**9))
+            self.assertEqual(out["status"],"UNKNOWN_NO_RETRY")
+            self.assertIsNone(out["inventory"])
+            self.assertEqual(out["command_results"],receipts)
+
+    def test_late_path_failure_retains_all_command_originals(self):
+        receipts = [g._receipt(label,argv,1,2,0,
+                    {"stdout":encode(rows()) if label=="inventory" else b"","stderr":b""},
+                    "COMPLETE_READBACK") for label,argv in g.COMMANDS]
+        with patch.object(g,"_identity_guard"),patch.object(g,"_collect_fixed",side_effect=receipts),patch.object(g,"_path_observation",side_effect=Hold("path drift")):
+            out = json_object(g.collect_guest_preflight(expected_boot_sha256="a"*64,
+                              window_binding_sha256="b"*64,deadline_ns=time.monotonic_ns()+10**9))
+        self.assertEqual(out["status"],"UNKNOWN_NO_RETRY")
+        self.assertEqual(out["command_results"],receipts)
+        self.assertIsNone(out["inventory"])
 
     def test_live_ingress_still_denied(self):
         with self.assertRaises(Hold):
