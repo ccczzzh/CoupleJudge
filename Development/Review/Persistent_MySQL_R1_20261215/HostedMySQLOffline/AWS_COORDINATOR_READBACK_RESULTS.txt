@@ -1,0 +1,12 @@
+Python 3.12.16
+test_exact_snapshot_returns_hold_only (test_aws_coordinator_readback.CoordinatorReadbackTests.test_exact_snapshot_returns_hold_only) ... ok
+test_marker_addition_invalidates_old_external_witness (test_aws_coordinator_readback.CoordinatorReadbackTests.test_marker_addition_invalidates_old_external_witness) ... ok
+test_rollback_to_an_earlier_snapshot_is_rejected_against_later_witness (test_aws_coordinator_readback.CoordinatorReadbackTests.test_rollback_to_an_earlier_snapshot_is_rejected_against_later_witness) ... ok
+test_stale_boot_and_challenge (test_aws_coordinator_readback.CoordinatorReadbackTests.test_stale_boot_and_challenge) ... ok
+test_unexpected_entry_and_symlink (test_aws_coordinator_readback.CoordinatorReadbackTests.test_unexpected_entry_and_symlink) ... ok
+test_unknown_empty_marker_is_terminal_readback_hold (test_aws_coordinator_readback.CoordinatorReadbackTests.test_unknown_empty_marker_is_terminal_readback_hold) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
