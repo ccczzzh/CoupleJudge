@@ -1,0 +1,50 @@
+UTC date: 2026-12-24T17:51:19Z
+Base commit: 4dcfe537b687dcaf52f2f43c95d1867864861056
+Reused authorization.py Blob (fixed upstream): 3be51616ed775171d4bf86f1235ef64e1ec44c3a
+Python 3.12.16
+708d3614afe71da5f886aeb672059f97f4e1d4c9b1a02df6ab057d38f1142cf3  aws_install_no_start.py
+0655c531f861ae0acce9cf39ab3993277b7335aadb07758b3811ea32d0d7a064  test_aws_install_no_start.py
+ea5f4735173e841600dfc9a8287e13684fb9aad3c2e3948d747c62d862e8d867  authorization.py
+Command: PYTHONDONTWRITEBYTECODE=1 python3 - [ast.parse both candidate sources]
+aws_install_no_start.py syntax OK
+test_aws_install_no_start.py syntax OK
+Syntax exit=0
+Command: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_aws_install_no_start
+test_all_five_previous_missing_source_dependencies_and_inventory (test_aws_install_no_start.AwsNoStartTests.test_all_five_previous_missing_source_dependencies_and_inventory) ... ok
+test_exact_package_pin_size_version_and_order (test_aws_install_no_start.AwsNoStartTests.test_exact_package_pin_size_version_and_order) ... ok
+test_fixed_six_manifest_bound_and_never_authorization (test_aws_install_no_start.AwsNoStartTests.test_fixed_six_manifest_bound_and_never_authorization) ... ok
+test_guard_matrix_and_all_four_unit_states_remain_hold (test_aws_install_no_start.AwsNoStartTests.test_guard_matrix_and_all_four_unit_states_remain_hold) ... ok
+test_helper_trigger_and_live_precondition_drift (test_aws_install_no_start.AwsNoStartTests.test_helper_trigger_and_live_precondition_drift) ... ok
+test_initial_fourth_unit_mask_and_policy_collision_rejected (test_aws_install_no_start.AwsNoStartTests.test_initial_fourth_unit_mask_and_policy_collision_rejected) ... ok
+test_post_drift_or_apparent_restart_cannot_be_repaired_into_pass (test_aws_install_no_start.AwsNoStartTests.test_post_drift_or_apparent_restart_cannot_be_repaired_into_pass) ... ok
+test_post_exact_package_and_guard_observation_is_not_acceptance (test_aws_install_no_start.AwsNoStartTests.test_post_exact_package_and_guard_observation_is_not_acceptance) ... ok
+test_reject_guard_drift_no_force_or_blind_cleanup (test_aws_install_no_start.AwsNoStartTests.test_reject_guard_drift_no_force_or_blind_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.005s
+
+OK
+Test exit=0
+Fixed installation manifest: e55f13a3c03cf97e7917e81a7a34e47cb0d676bd50813c0ed9e98557132e2c6c
+Fixed total bytes: 57390584
+All outputs remain HOLD/NOT_EXECUTED; synthetic tests only
+
+Target interpreter compatibility check (only new candidate; don't sum counts):
+2026-12-24T17:51:41Z
+Python 3.13.5
+Command: PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3.13 -m unittest -v test_aws_install_no_start
+test_all_five_previous_missing_source_dependencies_and_inventory (test_aws_install_no_start.AwsNoStartTests.test_all_five_previous_missing_source_dependencies_and_inventory) ... ok
+test_exact_package_pin_size_version_and_order (test_aws_install_no_start.AwsNoStartTests.test_exact_package_pin_size_version_and_order) ... ok
+test_fixed_six_manifest_bound_and_never_authorization (test_aws_install_no_start.AwsNoStartTests.test_fixed_six_manifest_bound_and_never_authorization) ... ok
+test_guard_matrix_and_all_four_unit_states_remain_hold (test_aws_install_no_start.AwsNoStartTests.test_guard_matrix_and_all_four_unit_states_remain_hold) ... ok
+test_helper_trigger_and_live_precondition_drift (test_aws_install_no_start.AwsNoStartTests.test_helper_trigger_and_live_precondition_drift) ... ok
+test_initial_fourth_unit_mask_and_policy_collision_rejected (test_aws_install_no_start.AwsNoStartTests.test_initial_fourth_unit_mask_and_policy_collision_rejected) ... ok
+test_post_drift_or_apparent_restart_cannot_be_repaired_into_pass (test_aws_install_no_start.AwsNoStartTests.test_post_drift_or_apparent_restart_cannot_be_repaired_into_pass) ... ok
+test_post_exact_package_and_guard_observation_is_not_acceptance (test_aws_install_no_start.AwsNoStartTests.test_post_exact_package_and_guard_observation_is_not_acceptance) ... ok
+test_reject_guard_drift_no_force_or_blind_cleanup (test_aws_install_no_start.AwsNoStartTests.test_reject_guard_drift_no_force_or_blind_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.005s
+
+OK
+Target test exit=0
