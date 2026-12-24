@@ -1,0 +1,14 @@
+Python 3.13.5
+cryptography 51.0.1
+test_duplicate_identity_receipt_is_rejected (test_aws_trust_ingress.TrustIngressTests.test_duplicate_identity_receipt_is_rejected) ... ok
+test_exact_files_reuse_actual_signature_verifier (test_aws_trust_ingress.TrustIngressTests.test_exact_files_reuse_actual_signature_verifier) ... ok
+test_expired_or_wrong_external_pin (test_aws_trust_ingress.TrustIngressTests.test_expired_or_wrong_external_pin) ... ok
+test_modified_policy_never_accepted (test_aws_trust_ingress.TrustIngressTests.test_modified_policy_never_accepted) ... ok
+test_no_live_activation (test_aws_trust_ingress.TrustIngressTests.test_no_live_activation) ... ok
+test_symlink_and_hardlink_denied (test_aws_trust_ingress.TrustIngressTests.test_symlink_and_hardlink_denied) ... ok
+test_writable_file_or_parent_denied (test_aws_trust_ingress.TrustIngressTests.test_writable_file_or_parent_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.009s
+
+OK
