@@ -6,6 +6,7 @@ and exact collection window separately. The captured snapshot does NOT establish
 trusted identity, complete closure, exclusive supervision or a continuous trace.
 """
 import base64
+import binascii
 import os
 import selectors
 import stat
@@ -168,50 +169,64 @@ def _collect_fixed(label, argv, deadline_ns):
                 proc.stderr.close()
 
 
-def collect_guest_preflight(*, expected_boot_sha256, window_binding_sha256, deadline_ns):
-    """Only after separate Owner approval; result is private raw evidence, not PASS.
+def decode_receipt_output(row):
+    """Decode only canonical, bounded Base64; retain the original row unchanged."""
+    decoded = []
+    for name in ("stdout", "stderr"):
+        raw = row[name]
+        need(type(raw) is str and len(raw) <= 4*((MAX_RAW+2)//3), "bounded Base64")
+        try:
+            value = base64.b64decode(raw, validate=True)
+        except (ValueError, binascii.Error):
+            raise Hold("invalid command Base64") from None
+        need(base64.b64encode(value).decode("ascii") == raw, "noncanonical Base64")
+        decoded.append(value)
+    need(sum(map(len, decoded)) <= MAX_RAW, "bounded receipt")
+    return tuple(decoded)
 
-    deadline_ns must come from the independently established original window
-    in the same monotonic domain. The collector never creates or extends it.
-    """
+
+def collect_guest_preflight(*, expected_boot_sha256, window_binding_sha256, deadline_ns):
+    """After separate Owner approval. A failed observation preserves prior originals."""
+    started = time.monotonic_ns()
+    need(hex64(window_binding_sha256) and type(deadline_ns) is int
+         and started < deadline_ns, "approved original readback window")
+    _identity_guard(expected_boot_sha256)
+    captures = []
+    paths, files = {}, {}
+    def result(status, inventory=None):
+        return canonical({"schema":CAPTURE_DOMAIN,"guest":["debian","13","amd64"],
+                          "boot_id_sha256":expected_boot_sha256,
+                          "window_binding_sha256":window_binding_sha256,"deadline_ns":deadline_ns,
+                          "capture_started_ns":started,"capture_ended_ns":time.monotonic_ns(),
+                          "command_results":captures,"inventory":inventory,"paths":paths,
+                          "helpers_and_triggers":files,"status":status,
+                          "runtime_authorization":"HOLD",
+                          "complete_dependency_closure":"NOT_ESTABLISHED",
+                          "trusted_supervisor":"NOT_ESTABLISHED"})
     try:
-        need(hex64(window_binding_sha256) and type(deadline_ns) is int
-             and time.monotonic_ns() < deadline_ns, "approved original readback window")
-        _identity_guard(expected_boot_sha256)
-        captures = []
+        inventory = None
         for label, argv in COMMANDS:
             try:
-                captures.append(_collect_fixed(label, argv, deadline_ns))
+                row = _collect_fixed(label, argv, deadline_ns)
             except CaptureHalted as stopped:
                 captures.append(stopped.receipt)
-                return canonical({"schema":CAPTURE_DOMAIN,"boot_id_sha256":expected_boot_sha256,
-                                  "window_binding_sha256":window_binding_sha256,
-                                  "deadline_ns":deadline_ns,"command_results":captures,
-                                  "status":"UNKNOWN_NO_RETRY_PREFIX_ONLY",
-                                  "runtime_authorization":"HOLD","inventory":None})
-        # Preserve original command outputs as bounded Base64. Nonzero exits
-        # and missing observations are retained, never replaced by expected values.
-        inventory = None
-        try:
-            first = captures[0]
-            if first["exit"] == 0 and not first["stderr"]:
-                inventory = _inventory(base64.b64decode(first["stdout"], validate=True))
-        except Hold:
-            pass
-        paths = {p:_path_observation(p) for p in n.ABSENT_PATHS}
-        files = {}
+                return result("UNKNOWN_NO_RETRY_PREFIX_ONLY")
+            captures.append(row)
+            stdout, stderr = decode_receipt_output(row)
+            need(row["status"] == "COMPLETE_READBACK" and type(row["exit"]) is int
+                 and row["exit"] == 0 and not stderr, "unsuccessful command observation")
+            if label == "inventory":
+                inventory = _inventory(stdout)
+        need(inventory is not None, "inventory missing")
+        for path in n.ABSENT_PATHS:
+            paths[path] = _path_observation(path)
         for path,_ in (*n.HELPERS, *n.TRIGGER_PINS):
             files[path] = _path_observation(path, hash_file=True)
         _identity_guard(expected_boot_sha256)
         need(time.monotonic_ns() < deadline_ns, "readback window ended")
-        return canonical({"schema":CAPTURE_DOMAIN,"boot_id_sha256":expected_boot_sha256,
-                          "window_binding_sha256":window_binding_sha256,"deadline_ns":deadline_ns,
-                          "command_results":captures,"inventory":inventory,"paths":paths,
-                          "helpers_and_triggers":files,"runtime_authorization":"HOLD",
-                          "complete_dependency_closure":"NOT_ESTABLISHED",
-                          "trusted_supervisor":"NOT_ESTABLISHED"})
-    except (OSError, ValueError, TypeError, subprocess.SubprocessError, OverflowError):
-        raise Hold("Guest preflight stopped; no installation ingress") from None
+        return result("COMPLETE_READBACK", inventory)
+    except (Hold, OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError, OverflowError):
+        return result("UNKNOWN_NO_RETRY")
 
 
 def activate_live(*args, **kwargs):

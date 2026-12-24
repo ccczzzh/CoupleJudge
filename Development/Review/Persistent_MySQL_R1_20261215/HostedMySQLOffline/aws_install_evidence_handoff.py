@@ -10,6 +10,7 @@ from authorization import Hold, canonical, digest, hex64, need
 from aws_authorization import _object
 from aws_install_executor import _fixed_commands
 import aws_install_no_start as n
+import aws_guest_readback as guest
 
 DOMAIN = "CJ_P026_NO_START_ORIGINAL_EVIDENCE_V1"
 # A bounded manifest with 65 commands is intentionally larger than MAX_GRANT.
@@ -20,7 +21,7 @@ TRACE_NAMES = ("dpkg_trigger_original", "systemd_journal_original", "process_soc
 HEADER_FIELDS = {"schema","plan_sha256","window_binding_sha256","boot_id_sha256",
                  "supervisor_sha256","window_start_ns","deadline_ns","interval_start_ns",
                  "interval_end_ns","preflight_sha256","guard_sha256","post_sha256",
-                 "trace_sha256","commands"}
+                 "trace_sha256","commands","guest_capture_sha256"}
 COMMAND_FIELDS = {"seq","phase","argv","environment","started_ns","ended_ns","exit",
                   "stdout_sha256","stderr_sha256","stdout_bytes","stderr_bytes"}
 
@@ -39,9 +40,89 @@ def _canonical_manifest(raw):
     return obj
 
 
+# Exact #203 receipt schema, including failure status and original window times.
+CAPTURE_FIELDS = {"schema","guest","boot_id_sha256","window_binding_sha256","deadline_ns",
+                  "capture_started_ns","capture_ended_ns","command_results","inventory","paths",
+                  "helpers_and_triggers","status","runtime_authorization",
+                  "complete_dependency_closure","trusted_supervisor"}
+RECEIPT_FIELDS = {"label","argv","started_ns","ended_ns","exit","status","stdout","stderr"}
+MAX_CAPTURE = len(guest.COMMANDS)*(4*((guest.MAX_RAW+2)//3)+4096)+MAX_MANIFEST*8
+
+
+def _bind_guest_capture(raw, expected_sha, pre, m, plan):
+    """Verify one exact #203 original, never synthesize missing observations."""
+    from authorization import json_object
+    need(type(raw) is bytes and 0 < len(raw) <= MAX_CAPTURE and hex64(expected_sha)
+         and digest(raw) == expected_sha == pre["capture_sha256"] == m["guest_capture_sha256"],
+         "independently pinned Guest capture mismatch")
+    cap = json_object(raw)
+    need(set(cap) == CAPTURE_FIELDS and canonical(cap) == raw
+         and cap["schema"] == guest.CAPTURE_DOMAIN and cap["status"] == "COMPLETE_READBACK"
+         and cap["runtime_authorization"] == "HOLD"
+         and cap["trusted_supervisor"] == cap["complete_dependency_closure"] == "NOT_ESTABLISHED"
+         and cap["guest"] == pre["guest"]
+         and cap["boot_id_sha256"] == m["boot_id_sha256"]
+         and cap["window_binding_sha256"] == pre["window_binding_sha256"] == plan.window_binding_sha256
+         and type(cap["deadline_ns"]) is int and cap["deadline_ns"] == m["deadline_ns"],
+         "capture schema/status/Guest/window drift")
+    start, end = cap["capture_started_ns"], cap["capture_ended_ns"]
+    need(type(start) is int and type(end) is int
+         and m["window_start_ns"] <= start <= end <= m["interval_start_ns"]
+         and end < cap["deadline_ns"], "capture outside original pre-install window")
+    rows = cap["command_results"]
+    need(type(rows) is list and len(rows) == len(guest.COMMANDS), "capture command coverage")
+    previous = start
+    observed = {}
+    for row,(label,argv) in zip(rows,guest.COMMANDS):
+        need(type(row) is dict and set(row) == RECEIPT_FIELDS and row["label"] == label
+             and row["argv"] == list(argv) and row["status"] == "COMPLETE_READBACK"
+             and type(row["exit"]) is int and row["exit"] == 0
+             and type(row["started_ns"]) is int and type(row["ended_ns"]) is int
+             and previous <= row["started_ns"] <= row["ended_ns"] <= end
+             and row["ended_ns"]-row["started_ns"] <= 15_000_000_000,
+             "invalid or incomplete Guest command receipt")
+        stdout, stderr = guest.decode_receipt_output(row)
+        need(not stderr, "Guest command stderr")
+        observed[label] = stdout
+        previous = row["ended_ns"]
+    need(guest._inventory(observed["inventory"]) == cap["inventory"] == pre["inventory"],
+         "inventory not derived from original command")
+    need(not observed["audit"].strip() and not observed["jobs"].strip(),
+         "audit or jobs not empty")
+    for unit in n.UNITS:
+        lines = observed[unit].decode("utf-8","strict").splitlines()
+        pairs = [line.split("=",1) for line in lines]
+        need(all(len(pair) == 2 for pair in pairs) and len({pair[0] for pair in pairs}) == len(pairs),
+             "invalid unit observation")
+        values = dict(pairs)
+        need(values.get("LoadState") == pre["units"][unit]["load"]
+             and values.get("ActiveState") == pre["units"][unit]["active"]
+             and pre["units"][unit]["pending_jobs"] == 0,
+             "unit observation not derived from capture")
+    need(type(cap["paths"]) is dict and set(cap["paths"]) == set(pre["paths"])
+         and all(cap["paths"][p] == {"kind":"absent-lstat"} and pre["paths"][p] == "ABSENT_LSTAT"
+                 for p in pre["paths"]), "path observation not derived from capture")
+    files = cap["helpers_and_triggers"]
+    need(type(files) is dict and set(files) == set(pre["helpers"]) | set(pre["trigger_hashes"]),
+         "helper/trigger coverage mismatch")
+    for path,row in files.items():
+        need(type(row) is dict and set(row) == {"kind","uid","gid","mode","nlink","sha256"}
+             and row["kind"] == "regular" and type(row["uid"]) is int and row["uid"] == 0
+             and type(row["gid"]) is int and type(row["mode"]) is int and row["mode"] & 0o022 == 0
+             and type(row["nlink"]) is int and row["nlink"] > 0 and hex64(row["sha256"]),
+             "unsafe captured helper/trigger")
+        if path in pre["helpers"]:
+            need({k:row[k] for k in pre["helpers"][path]} == pre["helpers"][path],
+                 "helper observation not derived from capture")
+        else:
+            need(row["sha256"] == pre["trigger_hashes"][path],
+                 "trigger observation not derived from capture")
+
+
 def verify_originals(*, plan, manifest_raw, expected_manifest_sha256,
                      expected_window_start_ns, expected_deadline_ns, expected_boot_sha256,
-                     expected_supervisor_sha256, preflight_raw, guard_raw, post_raw,
+                     expected_supervisor_sha256, guest_capture_raw, expected_guest_capture_sha256,
+                     preflight_raw, guard_raw, post_raw,
                      stdout_stderr, trace_originals):
     """Match actual supplied originals, leave runtime and NO-START acceptance HOLD.
 
@@ -69,7 +150,9 @@ def verify_originals(*, plan, manifest_raw, expected_manifest_sha256,
             need(type(raw) is bytes and 0 < len(raw) <= MAX_MANIFEST*8
                  and digest(raw) == m[name+"_sha256"] and canonical(json_object(raw)) == raw,
                  "observation original mismatch")
-        need(n.prepare_installation(json_object(preflight_raw)) == plan, "preflight plan drift")
+        pre = json_object(preflight_raw)
+        need(n.prepare_installation(pre) == plan, "preflight plan drift")
+        _bind_guest_capture(guest_capture_raw, expected_guest_capture_sha256, pre, m, plan)
         n.review_guard(plan,json_object(guard_raw))
         n.review_post_install(plan,json_object(post_raw))
         need(type(trace_originals) is dict and set(trace_originals) == set(TRACE_NAMES)
@@ -103,6 +186,7 @@ def verify_originals(*, plan, manifest_raw, expected_manifest_sha256,
             end = finish
         return canonical({"schema":"CJ_P026_NO_START_EVIDENCE_BYTES_ONLY_V1",
                           "manifest_sha256":expected_manifest_sha256,
+                          "guest_capture_sha256":expected_guest_capture_sha256,
                           "plan_sha256":plan.plan_sha256,"command_count":len(expected),
                           "runtime_authorization":"HOLD","installation_acceptance":"HOLD",
                           "continuous_no_start":"NOT_ESTABLISHED",
