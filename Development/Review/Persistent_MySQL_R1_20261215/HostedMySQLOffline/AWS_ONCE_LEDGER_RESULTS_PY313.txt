@@ -1,0 +1,15 @@
+test_changed_request_or_policy_cannot_reuse_exercise (test_aws_once_ledger.AwsOnceTests.test_changed_request_or_policy_cannot_reuse_exercise) ... ok
+test_concurrent_coordinator_processes_only_one_reserves (test_aws_once_ledger.AwsOnceTests.test_concurrent_coordinator_processes_only_one_reserves) ... ok
+test_durable_record_is_offline_never_grant (test_aws_once_ledger.AwsOnceTests.test_durable_record_is_offline_never_grant) ... ok
+test_fsync_failure_preserves_attempt_and_no_retry (test_aws_once_ledger.AwsOnceTests.test_fsync_failure_preserves_attempt_and_no_retry) ... ok
+test_post_attempt_readback_failure_is_unknown_no_retry (test_aws_once_ledger.AwsOnceTests.test_post_attempt_readback_failure_is_unknown_no_retry) ... ok
+test_rebinding_to_other_or_missing_root_is_rejected (test_aws_once_ledger.AwsOnceTests.test_rebinding_to_other_or_missing_root_is_rejected) ... ok
+test_signature_forgery_does_not_write (test_aws_once_ledger.AwsOnceTests.test_signature_forgery_does_not_write) ... ok
+test_symlink_or_changed_anchor_rejected_before_reservation (test_aws_once_ledger.AwsOnceTests.test_symlink_or_changed_anchor_rejected_before_reservation) ... ok
+test_torn_or_empty_marker_is_terminal (test_aws_once_ledger.AwsOnceTests.test_torn_or_empty_marker_is_terminal) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.028s
+
+OK
+EXIT_CODE=0
