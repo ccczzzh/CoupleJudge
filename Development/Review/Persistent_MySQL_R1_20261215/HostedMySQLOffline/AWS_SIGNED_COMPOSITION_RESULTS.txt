@@ -1,0 +1,13 @@
+test_bad_post_marker_binding_stops_preserves_no_retry (test_aws_signed_composition.AwsSignedCompositionTests.test_bad_post_marker_binding_stops_preserves_no_retry) ... ok
+test_bad_signature_never_reaches_ledger (test_aws_signed_composition.AwsSignedCompositionTests.test_bad_signature_never_reaches_ledger) ... ok
+test_composes_actual_existing_plans_and_local_marker_not_lease (test_aws_signed_composition.AwsSignedCompositionTests.test_composes_actual_existing_plans_and_local_marker_not_lease) ... ok
+test_same_exercise_changed_request_or_replay_is_terminal (test_aws_signed_composition.AwsSignedCompositionTests.test_same_exercise_changed_request_or_replay_is_terminal) ... ok
+test_signed_but_wrong_install_or_image_pin_never_reserves (test_aws_signed_composition.AwsSignedCompositionTests.test_signed_but_wrong_install_or_image_pin_never_reserves) ... ok
+test_swapped_install_preflight_never_reserves (test_aws_signed_composition.AwsSignedCompositionTests.test_swapped_install_preflight_never_reserves) ... ok
+test_unrecognized_reservation_status_is_not_accepted (test_aws_signed_composition.AwsSignedCompositionTests.test_unrecognized_reservation_status_is_not_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.039s
+
+OK
+EXIT_CODE=0
