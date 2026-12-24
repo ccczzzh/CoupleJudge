@@ -2,16 +2,16 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.47
+**Version:** 4.48
 
-**Created / updated:** 2026-12-21 (Europe/London)
+**Created / updated:** 2026-12-24 (Europe/London)
 
 **Status:** Active — canonical living register on main  
 **Owner instruction:** 每次出现问题及时更新本文件；修复后必须补充为什么报错、如何修复以及实际复测证据，形成可检索的 Lessons Learned Records。
 
 [主 TODO](../TODOLIST.md) · [交接索引](INDEX.md) · [CJ-STD-001](standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) · [Reusable tools and code files](https://github.com/ccczzzh/Reusable-tools-and-code-files)
 
-最新增量：[CJ-LL-127](#cj-ll-127--python-test-interpreter-missing-file-seal-constants-2026-12-21) · [CJ-LL-128](#cj-ll-128--fixed-offline-child-nonzero-exit-during-integration-2026-12-21)
+最新增量：AWS R4 与双账户退出复盘 CJ-LL-129～132；原 [CJ-LL-127](#cj-ll-127--python-test-interpreter-missing-file-seal-constants-2026-12-21) · [CJ-LL-128](#cj-ll-128--fixed-offline-child-nonzero-exit-during-integration-2026-12-21) 保留。
 
 ## 1. 用途与维护规则 / Purpose and maintenance
 
@@ -2068,3 +2068,22 @@ Version 4.40 separates the recorded root causes; historical CJ-LL-117 uncertain-
 - Synthetic isolated diagnosis found an unterminated string in the test-only child fixture (original Blob `0f5414e54f701c9a7ce9444dd526d8dcbbc99e33`); corrected only the stray quote. Runtime candidate is unchanged. Rerun only the single affected end-to-end case.
 
 - Final: one affected end-to-end case passed on distro Python 3.13.5 (exit 0). The other two affected cases passed on the prior distro run; two interface cases had already passed on the original runtime. The fixture change affects the end-to-end case only; no full-suite run on the distro Python is claimed. [Offline output](../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/HOSTED_WORKER_PRIVATE_INPUT_RESULTS.txt). Hosted Runner Python/OS capability is still open.
+
+
+### CJ-LL-129｜AWS 引导串口签名字段的唯一时间戳插入（2026-12-23）
+
+- 严格 Base64 解码首次因串口唯一时间戳插入而失败，未擅自接受。Owner 保留原始串口；仅在精确证实插入位置与长度的情况下按固定字节恢复，IID 签名和文档字节复验通过，独立接受，PASS_SCOPED。保留原件，任何无法精确识别的污染或签名不符均 HOLD；不删除任意字符，不重新获取已关闭 IMDS，不把签名视为 Owner/运行授权。限阅原件保留于获准私有证据渠道。
+
+### CJ-LL-130｜cloud-init 空 packages 触发 Debian schema WARNING（2026-12-23）
+
+- 实际 guest schema 诊断仅出现 packages 空数组 minItems=1 警告，实际引导和独立验收在已固定范围通过；不将该结果等同实际安装，修订新启动载荷须另审而非重跑已验收旧实例。状态 RESOLVED_SCOPED（历史空机验收范围），非任意 schema 警告接受。
+
+### CJ-LL-131｜R4 原件收取与缺失的 Source 包库存（2026-12-23～24）
+
+- 独立审核初次未取得大型 Debian 追加原始归档，不将公开索引或 Git Blob 元数据当原件；同一原始字节通过获准私有固定交付且独立 SHA 复算匹配，原件范围 PASS_SCOPED，不重复 R2/R3。接收受限时先验证实际文件字节及 SHA，不能用重打包替代。Source 原始完整库存仍未取得：Recovery inventory 仅比较基线，未来同一个经批准的安装前窗口捕获完整排序库存及五项明确依赖、全量闭包；不另开窗口重复历史验证。状态：原件交付 RESOLVED_SCOPED；Source actual closure OPEN。
+
+### CJ-LL-132｜AWS 退出 target/account 守卫防错（2026-12-24）
+
+- 首次恢复目标退出出现 HOLD: wrong project or target。原始 Owner 输出和实际脚本显示守卫先于写操作；确认实际目标账户后，仅改 target 与正确账户匹配，再执行一次获批精确退出。原始独立证据与三项过程补证 PASS_SCOPED；不宣称 CloudTrail 完整审计、不盲重试写操作。未来按准确目标与本次批准范围预检，明确 terminated 后核对自动附属资源及 VPC 最终清理，不从单一 NotFound 推断终止。状态 RESOLVED_SCOPED；账单仍待实际回读。
+
+2026-12-24 变更记录 4.48（Draft）：追加上述四项历史实际问题的范围与防复发；原记录不删，不改变任何运行门禁。

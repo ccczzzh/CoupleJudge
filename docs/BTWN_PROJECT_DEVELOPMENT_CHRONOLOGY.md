@@ -989,3 +989,8 @@ Owner 转交限定审核 PASS_SCOPED：先前因审核工具不能目视和复�
 ### 2026-12-23｜P0-26/G02 独立 MySQL 目标切换候选（只读评估）
 
 Owner 本机只读返回两个 Docker context 相同 Engine；旧保护资源不作演练目标。本机 Home 版无完整 Hyper-V，Oracle 免费注册网络错误；Owner 成功注册 AWS Free Plan，页面显示 London、$100 credit、`t3.small` 免费资格及 x86_64 规格。本轮只记录 AWS EC2 独立源/恢复目标方案与费用边界，主体身份、资源隔离、版本、正式等效和实际验收仍待建立；没有创建云资源或密钥。 [执行台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
+
+### 2026-12-24｜AWS 指定资源退出及 P0-26 五步离线候选
+
+2026-12-23～24：Owner 在获准的临时 AWS 双 Project 专用 Linux 空机中完成网络、镜像首启、身份与管理窗口限定实机验收；退出状态及退出三项过程证据均获独立 PASS_SCOPED。两台演练实例、根卷/ENI 和专用网络截至 2026-12-24 17:12:31 UTC 均已退出，未触碰账号默认资源；本次 48h 期限未延长。账单/额度实际回读仍待提供，不宣称零费用。R2 软件制品完整性、R3 防启动设计、R4 原件与限定实际预检已通过对应范围审查；未实际安装软件/启动服务/加载镜像/运行 DB。限阅证据及固定身份仅在获准私有审查渠道保存，不在公开仓复制。 Owner 批准继续五步非激活开发，前四个叠加 Draft #192–#195 与第五个集成/文档收尾候选均待独立固定源码复审；已有制品/Source/Recovery 限定证据复用，不重跑历史测试。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。 [精确增量与停点](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-24aws-非激活五步候选及退出登记)。
