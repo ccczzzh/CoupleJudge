@@ -1,0 +1,18 @@
+test_absent_repo_digests_never_fabricate_manifest_receipt (test_aws_mysql_identity.AwsMysqlIdentityTests.test_absent_repo_digests_never_fabricate_manifest_receipt) ... ok
+test_actual_image_id_and_container_image_field_are_distinct (test_aws_mysql_identity.AwsMysqlIdentityTests.test_actual_image_id_and_container_image_field_are_distinct) ... ok
+test_archive_pin_is_distinct_and_exact (test_aws_mysql_identity.AwsMysqlIdentityTests.test_archive_pin_is_distinct_and_exact) ... ok
+test_declared_version_alone_is_not_server_build (test_aws_mysql_identity.AwsMysqlIdentityTests.test_declared_version_alone_is_not_server_build) ... ok
+test_duplicate_build_observation_field_rejected (test_aws_mysql_identity.AwsMysqlIdentityTests.test_duplicate_build_observation_field_rejected) ... ok
+test_exact_branch_revision_plan_only (test_aws_mysql_identity.AwsMysqlIdentityTests.test_exact_branch_revision_plan_only) ... ok
+test_legacy_and_new_activation_still_hold (test_aws_mysql_identity.AwsMysqlIdentityTests.test_legacy_and_new_activation_still_hold) ... ok
+test_manifest_or_config_byte_drift_rejected (test_aws_mysql_identity.AwsMysqlIdentityTests.test_manifest_or_config_byte_drift_rejected) ... ok
+test_observation_comparison_stays_hold (test_aws_mysql_identity.AwsMysqlIdentityTests.test_observation_comparison_stays_hold) ... ok
+test_pin_original_metadata_exact_order (test_aws_mysql_identity.AwsMysqlIdentityTests.test_pin_original_metadata_exact_order) ... ok
+test_platform_and_diff_id_order_drift (test_aws_mysql_identity.AwsMysqlIdentityTests.test_platform_and_diff_id_order_drift) ... ok
+test_wrong_branch_source_or_phase_rejected (test_aws_mysql_identity.AwsMysqlIdentityTests.test_wrong_branch_source_or_phase_rejected) ... ok
+test_wrong_repo_digest_legacy_or_config_id_rejected (test_aws_mysql_identity.AwsMysqlIdentityTests.test_wrong_repo_digest_legacy_or_config_id_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.007s
+
+OK
