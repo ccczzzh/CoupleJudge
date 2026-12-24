@@ -1,0 +1,14 @@
+test_deadline_and_historical_identity_rejection (test_aws_authorization.AwsContractTests.test_deadline_and_historical_identity_rejection) ... ok
+test_observed_artifacts_must_match_exact_request (test_aws_authorization.AwsContractTests.test_observed_artifacts_must_match_exact_request) ... ok
+test_one_use_key_cannot_reset_with_nonce_or_artifact_or_reapproval (test_aws_authorization.AwsContractTests.test_one_use_key_cannot_reset_with_nonce_or_artifact_or_reapproval) ... ok
+test_receipt_binding_and_distinct_provenance (test_aws_authorization.AwsContractTests.test_receipt_binding_and_distinct_provenance) ... ok
+test_separate_host_generations_required (test_aws_authorization.AwsContractTests.test_separate_host_generations_required) ... ok
+test_size_duplicate_noncanonical_and_invalid_json (test_aws_authorization.AwsContractTests.test_size_duplicate_noncanonical_and_invalid_json) ... ok
+test_valid_shape_never_authorizes_or_consumes (test_aws_authorization.AwsContractTests.test_valid_shape_never_authorizes_or_consumes) ... ok
+test_wrong_domain_or_attempt_is_not_aws_authority (test_aws_authorization.AwsContractTests.test_wrong_domain_or_attempt_is_not_aws_authority) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.006s
+
+OK
+EXIT_CODE=0
