@@ -1,0 +1,16 @@
+test_abi_and_conflict_drift_rejected (test_aws_guest_readback.GuestReadbackTests.test_abi_and_conflict_drift_rejected) ... ok
+test_capture_preserves_malformed_base64_and_non_inventory_exit (test_aws_guest_readback.GuestReadbackTests.test_capture_preserves_malformed_base64_and_non_inventory_exit) ... ok
+test_capture_retains_invalid_inventory_and_stops (test_aws_guest_readback.GuestReadbackTests.test_capture_retains_invalid_inventory_and_stops) ... ok
+test_commands_are_exact_readonly_and_no_fallback (test_aws_guest_readback.GuestReadbackTests.test_commands_are_exact_readonly_and_no_fallback) ... ok
+test_complete_exact_inventory_sorted_from_raw (test_aws_guest_readback.GuestReadbackTests.test_complete_exact_inventory_sorted_from_raw) ... ok
+test_dangling_symlink_is_not_absent (test_aws_guest_readback.GuestReadbackTests.test_dangling_symlink_is_not_absent) ... ok
+test_expired_window_denied_before_environment (test_aws_guest_readback.GuestReadbackTests.test_expired_window_denied_before_environment) ... ok
+test_late_path_failure_retains_all_command_originals (test_aws_guest_readback.GuestReadbackTests.test_late_path_failure_retains_all_command_originals) ... ok
+test_live_ingress_still_denied (test_aws_guest_readback.GuestReadbackTests.test_live_ingress_still_denied) ... ok
+test_partial_receipt_does_not_claim_exit_or_complete (test_aws_guest_readback.GuestReadbackTests.test_partial_receipt_does_not_claim_exit_or_complete) ... ok
+test_wrong_arch_or_malformed_row (test_aws_guest_readback.GuestReadbackTests.test_wrong_arch_or_malformed_row) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.003s
+
+OK
