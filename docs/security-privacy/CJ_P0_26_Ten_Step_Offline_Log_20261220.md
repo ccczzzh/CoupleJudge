@@ -561,3 +561,28 @@ SG 无出站不意味着所有平台路径消失：AWS 明示 AmazonProvidedDNS 
 | C / SFTP（P1，P0 实际恢复依赖） | 本节 C | 专用账号/key/chroot/internal-sftp 只读及唯一只写槽、服务端限权、封存校验、定量流量 | 实际配置/权限/FD、正反例、哈希长度/结构、独立传输计量；未知 HOLD |
 
 本轮仅设计文档修订，未创建 Project/EC2 等任何资源、无云配置变更、无凭据、无运行/测试、无保留合同变更、无公开敏感材料；真实 AMI/MySQL/Region/权限/网络/成本资格等门禁仍未关闭。保留 STEP-01/02=PARTIAL_BLOCKED、P0-26=OPEN、RUNTIME_AUTHORIZATION=HOLD、G02=BLOCKED、CI_PASS=NOT_ESTABLISHED、R2E=HOLD/NOT_ACCEPTED、FIFO=NOT_RELEASED、P0-28/P0-29=OPEN、G04/G05=OPEN、V1=NO-GO；64–109 / 70–121 h，实际 UNKNOWN、预算 TBD。
+
+
+## 2026-12-24｜AWS 非激活五步候选及退出登记
+
+2026-12-23～24：Owner 在获准的临时 AWS 双 Project 专用 Linux 空机中完成网络、镜像首启、身份与管理窗口限定实机验收；退出状态及退出三项过程证据均获独立 PASS_SCOPED。两台演练实例、根卷/ENI 和专用网络截至 2026-12-24 17:12:31 UTC 均已退出，未触碰账号默认资源；本次 48h 期限未延长。账单/额度实际回读仍待提供，不宣称零费用。R2 软件制品完整性、R3 防启动设计、R4 原件与限定实际预检已通过对应范围审查；未实际安装软件/启动服务/加载镜像/运行 DB。限阅证据及固定身份仅在获准私有审查渠道保存，不在公开仓复制。
+
+当前固定 Main `4dcfe537b687dcaf52f2f43c95d1867864861056` / Tree `860044e8ac6c60024c9660b8ab76e73759e1410e`。Owner 17:43 UTC 授权五步连续离线开发、每个实际变更独立 Draft PR，沿已有 P0-26 STEP-01/02 和后续依赖，不增新 P0/P1 范围。已有 #105、#130、#136、#139、#145–185、#191 的适用源码和独立审核仅按原范围复用。预检实际回读中央入口/AGENTS、TODO、工时、最新已提交 dated Handover（2026-12-21 EOD）、Lessons Learned v4.47、Registry 2.29、CJ-STD-001、运行规程、范围及安全优先级、协作规则；读取 Reusable 现行 README/INDEX/标准/ADGF 与 RDC-STD-003，按 AWS/EC2、Docker、MySQL、迁移、到授权及源身份、恢复检索，既有 B4/MySQL/迁移守卫可作参考，未找到兼容的 AWS 专用可信授权/六包 no-start/新 OCI 实机验收可直接采用资产。26 个 R2 非测试核心模块的实际 Git Blob 与固定 Main 逐一核对一致。复用 CJ-LL-111/116/117/118/119/121–125/127–128 的交付、原子性、身份、时限、依赖及装载控制；无历史测试重跑。单一协调写入者创建叠加分支，任务候选文件不交叉修改。
+
+| 步骤 | 草稿 PR | 固定候选 HEAD | 开发方新增定向自检（非独立审查） |
+|---|---|---|---|
+| 1 | [#192](https://github.com/ccczzzh/CoupleJudge/pull/192) | `1665f936e2cbf6bc2435f2ac856c06e3ee104c06` | 8/8 exit 0 |
+| 2 | [#193](https://github.com/ccczzzh/CoupleJudge/pull/193) | `ff15d235bc23a4db305eacaf8e990456c6994f82` | 7/7 exit 0 |
+| 3 | [#194](https://github.com/ccczzzh/CoupleJudge/pull/194) | `c38ab0d4492739d1583ea840cfbbce3960fd2617` | 9/9 new methods exit 0 on 3.12.16; same 9/9 on target-compatible local 3.13.5 (not cumulative), AST 2/2 |
+| 4 | [#195](https://github.com/ccczzzh/CoupleJudge/pull/195) | `f3892a9476d34c5af0a6dde7f80b665e0a984c8d` | 13/13 exit 0 |
+| 5 | 本固定最后草稿 | 以实际 PR HEAD/Tree 与远程回读为准 | 5/5 Python 3.12.16；同一五项 Python 3.13.5 5/5，均 exit 0，不累计 |
+
+- 步骤1: AWS 独立域、两账户/实例身份与制品/预审记录 pin、期限、原一次性 exercise key。结构匹配不构成签名/真实审批或已消费能力；旧 Hosted authorization 不改变。
+- 步骤2: 复用已有 Controller GET PLAN、Generation、Helper session/query 与 revision，将两个主机的 slot 分开并绑定 backend bytes、原截止及请求；并非真实双主机 live Engine/Helper wiring，无法把旧同-daemon四 slot collector 或 GitHub Run 当 AWS 授权。
+- 步骤3: 六份固定 deb（总 57,390,584 bytes），静态 manifest SHA256 `e55f13a3c03cf97e7917e81a7a34e47cb0d676bd50813c0ed9e98557132e2c6c`；R2/R3/R4 原件与实际维护脚本设计范围复用。三层守卫及 nftables 第四 unit 的初始、守卫、安装后数据形状核对；Reference-only deb / Python 四包不在范围；不含可执行安装入口、不调用 dpkg/systemctl/nft。实际新 Guest 原件、依赖、工具/trigger、interval no-start 证据与独立批准继续阻塞。禁止把 --no-start 当 --no-enable，禁止盲目 stop/reload nftables。
+- 步骤4: R2 公开 OCI 原始 metadata 精确 bytes（manifest 与 config/Image ID 不互换、11层有序关系、archive pin、声明 build）。复用 #105 0009→0010 固定源码与旧守卫；新 branch plan 不接入业务 migrations/env.py，旧 pin 不换、旧迁移绝对 HOLD 不变；实际加载、正式 build 及 SQL 仍未知。
+- 步骤5: 纯离线总接线检查入口 `aws_offline_integration.assemble_review`；同一请求里两个独立安装 plan digest、固定 manifest、Engine 每主机身份与 source bytes、MySQL manifest/config/archive 与 role/revision 一致才输出 canonical HOLD 证据。无 fake lease、执行权限、可调用真实变更入口。验证已审 #105 source tar 精确 bytes 和公共 OCI metadata，其余为合成 fixture；[新增集成原始结果](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_OFFLINE_INTEGRATION_RESULTS.txt)。3.12 与目标兼容本地 3.13 的相同五例，不累计；不是实际 Guest 验收。
+
+**原始公开候选测试输出：** [授权](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_AUTHORIZATION_RESULTS.txt)、[Engine](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_ENGINE_ADAPTER_RESULTS.txt)、[安装计划](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_INSTALL_NO_START_RESULTS.txt)、[MySQL](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_MYSQL_IDENTITY_RESULTS.txt)、[集成](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_OFFLINE_INTEGRATION_RESULTS.txt)。初次合成结果与 pin 调整后的受影响测试分别保留，不把两轮累计；代码与运行环境均未变为现场验收。
+
+实际新 Guest 的独立身份、全量依赖闭包与四个 unit 初始状态、可信安装/全程 no-start 验收、独立审核及 Owner 实际一次性授权的真实来源与原子消费、双主机可信启动/同连接/独占写入/TOCTOU、实际镜像加载与 build、#105 固定源 staging/真实 Helper、可信 SQL/CLI/Exec、隔离 SFTP/备份恢复、迁移与 G02 均继续 HOLD。既有 Hosted Run/Environment 约束不能伪造为 AWS 身份；B4 历史镜像 pin 不换不绕过；主机均已退出，禁止未经单独批准创建新资源。 P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。 64–109 / 70–121 h 条件预测；实际 UNKNOWN、预算 TBD。新增离线候选及空机退出无可量化现场工时扣减依据，不机械扣减。 非部署、非安装、非真实运行、非合并授权；待固定完整差异独立复审，实际同源/恢复主机阶段仍须重新满足身份与经批准生命周期门禁。

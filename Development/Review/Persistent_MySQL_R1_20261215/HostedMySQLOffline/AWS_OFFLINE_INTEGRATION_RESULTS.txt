@@ -1,0 +1,29 @@
+Python:
+Python 3.12.16
+Command: CJ_P026_BACKEND_ARCHIVE=../artifacts/backend-105-source-candidate.tar python3 -B -m unittest -v test_aws_offline_integration
+test_backend_hash_and_phase_route_required (test_aws_offline_integration.AwsOfflineIntegrationTests.test_backend_hash_and_phase_route_required) ... ok
+test_fixed_bytes_and_distinct_review_plans_stay_hold (test_aws_offline_integration.AwsOfflineIntegrationTests.test_fixed_bytes_and_distinct_review_plans_stay_hold) ... ok
+test_new_oci_pins_cannot_be_substituted_by_old_or_unbound_identity (test_aws_offline_integration.AwsOfflineIntegrationTests.test_new_oci_pins_cannot_be_substituted_by_old_or_unbound_identity) ... ok
+test_reapproved_but_mismatched_static_or_host_install_plan_rejected (test_aws_offline_integration.AwsOfflineIntegrationTests.test_reapproved_but_mismatched_static_or_host_install_plan_rejected) ... ok
+test_swap_or_alias_install_observations_rejected (test_aws_offline_integration.AwsOfflineIntegrationTests.test_swap_or_alias_install_observations_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.015s
+
+OK
+EXIT_CODE=0
+
+Target-interpreter compatibility (same five new cases; not cumulative):
+Python 3.13.5
+Command: CJ_P026_BACKEND_ARCHIVE=../artifacts/backend-105-source-candidate.tar /usr/bin/python3.13 -B -m unittest -v test_aws_offline_integration
+test_backend_hash_and_phase_route_required (test_aws_offline_integration.AwsOfflineIntegrationTests.test_backend_hash_and_phase_route_required) ... ok
+test_fixed_bytes_and_distinct_review_plans_stay_hold (test_aws_offline_integration.AwsOfflineIntegrationTests.test_fixed_bytes_and_distinct_review_plans_stay_hold) ... ok
+test_new_oci_pins_cannot_be_substituted_by_old_or_unbound_identity (test_aws_offline_integration.AwsOfflineIntegrationTests.test_new_oci_pins_cannot_be_substituted_by_old_or_unbound_identity) ... ok
+test_reapproved_but_mismatched_static_or_host_install_plan_rejected (test_aws_offline_integration.AwsOfflineIntegrationTests.test_reapproved_but_mismatched_static_or_host_install_plan_rejected) ... ok
+test_swap_or_alias_install_observations_rejected (test_aws_offline_integration.AwsOfflineIntegrationTests.test_swap_or_alias_install_observations_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.016s
+
+OK
+EXIT_CODE=0
