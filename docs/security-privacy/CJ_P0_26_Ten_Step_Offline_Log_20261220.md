@@ -621,3 +621,44 @@ SG 无出站不意味着所有平台路径消失：AWS 明示 AmazonProvidedDNS 
 公开原始定向输出：[签名](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_SIGNATURE_VERIFIER_RESULTS.txt) · [签名 3.13](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_SIGNATURE_VERIFIER_RESULTS_PY313.txt) · [原子保留](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_ONCE_LEDGER_RESULTS.txt) · [原子保留 3.13](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_ONCE_LEDGER_RESULTS_PY313.txt) · [接线](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_SIGNED_COMPOSITION_RESULTS.txt) · [接线 3.13](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_SIGNED_COMPOSITION_RESULTS_PY313.txt) · [安装器](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_INSTALL_EXECUTOR_RESULTS.txt) · [原件 input preparation 实际源码](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/verify_aws_install_executor_originals.py)。初次较小成功测试集保留本地、不累计；本轮无新增实际测试失败/重大偏差，LL 4.48 保留不改。
 
 真实签名信任锚/签发方可信身份、AWS 实时控制面/IID/Guest 身份、唯一权威持久协调器（包括崩溃/回滚/克隆排除与故障隔离）、安装专项授权、同 Guest 受信命令执行/全程证据与原截止、Engine 真实生命周期/独占写入、实际 MySQL build/SQL/CLI、隔离恢复和 G02 仍 HOLD。全部旧 AWS 演练资源已退出；禁止未经独立批准启动新资源、签发真实 Grant、安装、加载镜像、运行服务/数据库、迁移或恢复。旧 Hosted 和 B4 不变；实际账单额度仍待回读。 P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。 64–109 / 70–121 h 条件预测；实际 UNKNOWN，预算 TBD。不以离线候选自检机械扣减现场工时。
+
+
+## 2026-12-24｜真实信任与执行前置读回、原始证据交接
+
+#197–200 已由独立审核限定通过（#200 R2/R4 原始归档、六包精确实际成员字节及内部版本已获补审 PASS_SCOPED），Owner 22:30 UTC 单独批准；四个实际 Merge 依次为 `1690c59345b5a946969be41d34d57215e3ee4498`、`cb1ec13db5f03ce0ec498ee539264eddbe5e213d`、`4667b09494543064606d50374c4857339590ccee`、`ff4697e8afff275f50d7ef03678c7016b71ad15a`。最终 Main Tree `6ae4286a31f9d85a87d02bcc83fd8ab79dfbeea1`，4/4 Tree 和 22/22 最终路径 Blob 与固定候选完全一致；Registry 2.31 1003 条、原986条保留。33 个历史开发自检方法复用；未重新执行，无现场安装或运行验收。
+
+Owner 22:37 UTC 批准连续四步非激活 P0-26 最小必要候选。固定实际 Main `ff4697e8afff275f50d7ef03678c7016b71ad15a`；单一写入者，四个有实际变更的独立叠加 Draft PR，独立审核及合并待定。新增 28 个定向开发自检方法（7+6+8+7），Python 3.12.16 每组 exit 0，目标兼容本地 3.13.5 相同 28 项 exit 0（不累计）；Step3 初始7例通过后补充 partial receipt 防止把前缀误判完整，最终8例；原始两份输出保留。没有新 Guest、可信运行授权、真实消费、实际安装、服务启动、SQL 或迁移/备份恢复，也未触发 Actions。
+
+实际预检复用本轮固定 main 最新中央入口/AGENTS、TODO、最新 Handover、LL、Registry、CJ-STD-001、协作规则及安全优先级；读取 Reusable 现行 README/INDEX/CONTRIBUTING/STANDARD/ADGF/RDC-STD-003，按 trust/ledger/Guest/supervisor/NO-START 查找，B4.8A G01 专用 supervisor 草稿（实际 Blob 7ed611b1457e9e20c4aae7a79c7b27a60f98b7a2）与 AWS 安装隔离、信任与实际命令合同不兼容；不假借历史 Hosted Run/Environment；复用 #192–200、R2/R3/R4、#179/#184 的相应证据与原始时限原则。
+
+| Step | Draft PR | 固定 HEAD | Tree/parent | 新方法 |
+|---|---|---|---|---|
+| 1 | [#201](https://github.com/ccczzzh/CoupleJudge/pull/201) | `7caf4b6a08dadd62f16c4a98327daceb9629ab10` | `9ac75de5baf7257c74eb61439101ba648cbcbb5c` | 7/7 |
+| 2 | [#202](https://github.com/ccczzzh/CoupleJudge/pull/202) | `e499ef8016bba00988d6ef5383d98ea88461cf6f` | `5a1ec7cbf8f23d267939f6d18f3ca02fa2ef1ecf` | 6/6 |
+| 3 | [#203](https://github.com/ccczzzh/CoupleJudge/pull/203) | `c7cd1a9befd6966c3f31c18119b1ef3ddba3a829` | `edb689f8354eef83530ba7a6b8e67767588faf11` | 8/8 |
+| 4 | 本批第4个 Draft（实际 PR 固定 HEAD） | exact remote HEAD | parent `c7cd1a9befd6966c3f31c18119b1ef3ddba3a829` | 7/7 |
+
+- Step 1：Root-owned literal trust directory, exact external enrollment digest, policy/ledger/expected-pins bytes, per-role evidence IDs and expiry/metadata/ancestry; reuses #192/#197 actual Ed25519. No enrollment/real signer trust or Grant.
+- Step 2：Read-only pinned single coordinator ledger inspection and external boot/challenge/expiry/high-water digest comparison; preserve torn marker and stop; reused #198/#199. No external witness authentication, real rollback exclusion or actual consumption.
+- Step 3：Bounded fixed read-only Guest command set, exact Debian13/PID1/boot/original time pin, raw inventory/audit/systemd results, path/trigger/helper observations and explicit partial prefix on collection failure. Actual capture not performed; no supervisor, installation or network actions.
+- Step 4：Original transcript intake using #200 fixed 65-command order, exact environment/expected exits, monotonic original deadline, original stdout/stderr lengths and SHA, six trace source originals, n.preflight/guard/post comparator; no continuity proof or live dispatch. Both ingress stops remain unchanged.
+
+原始开发证据（仅公开代码和合成输出，无私有记录）：
+- [AWS_TRUST_INGRESS_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_TRUST_INGRESS_RESULTS.txt)
+- [AWS_TRUST_INGRESS_RESULTS_PY313.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_TRUST_INGRESS_RESULTS_PY313.txt)
+- [AWS_COORDINATOR_READBACK_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_COORDINATOR_READBACK_RESULTS.txt)
+- [AWS_COORDINATOR_READBACK_RESULTS_PY313.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_COORDINATOR_READBACK_RESULTS_PY313.txt)
+- [AWS_GUEST_READBACK_INITIAL_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_INITIAL_RESULTS.txt)
+- [AWS_GUEST_READBACK_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_RESULTS.txt)
+- [AWS_GUEST_READBACK_RESULTS_PY313.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_RESULTS_PY313.txt)
+- [AWS_INSTALL_HANDOFF_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_INSTALL_HANDOFF_RESULTS.txt)
+- [AWS_INSTALL_HANDOFF_RESULTS_PY313.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_INSTALL_HANDOFF_RESULTS_PY313.txt)
+
+### 实机准备及停止门禁
+
+1. Owner 单独批准具体真实信任来源、独立签发者三角色实际身份/密钥托管，生成固定 enrolled policy/pins/anchor 和受信外部 enrollment hash；禁止在公开仓保存私钥/secret/真实 AWS 标识；未获取真实独立角色时保持 HOLD，不以 AI 内容或自签描述代替实际信任。只读代码默认不登记/签发。
+2. 外部选定唯一持久协调器、实际隔离/持久介质/高水位见证绑定、独立保全；比对新观察的同一 ledger/snapshot/boot/challenge，不能证明未来无管理员回滚或克隆。必须在消费前有外部仲裁及异常隔离实证；未知保留、禁止重试/复制/自动重建。旧离线 reservation 不作为真正授权消费。
+3. 重新评估独立 AWS 空机演练必要性，Owner 单独批准当前 Free Plan/实际余额/资源 ID 及新绝对生命周期，重新绑定新 Source/Recovery 真实 IID、Guest 身份、密钥、控制面/IMDS、Guest 当前包 inventory、helper/trigger、unit/nftables/网络/路径等全部读回。只在单独批准的时间窗运行固定只读采集；任何未知或额外权限/工具/状态漂移 HOLD，关闭窗口。不从已退出双机继承运行身份。
+4. 先独立审核实际同 Guest supervisor 的进程树、固定命令/文件 ingress、原始时限、真实安装专用授权及一次性消费、全程 guard/进程/socket/journal/网络/trigger 记录。当前字节匹配只表示原始资料对应，未判定完整连续 NO-START；仅在所有实际前置、Owner 协同授权通过才可能提交独立安装申请；安装后的实际 NO-START 再由独立审核方按全部实机原件确认。禁启动 Engine、镜像加载、迁移及恢复；未知结果禁止自动清理、停止 nftables 或重跑。
+
+待审后停止离线重复开发；须另行获得真实独立签发者信任锚/密钥托管、外部可验证高水位主体及唯一持久协调器（包括克隆/崩溃/回滚排除）、实际 AWS 控制面/IID/Guest 绑定、独立批准的原始限时和执行 supervisor、实际连续区间证据与六包依赖/trigger 闭包。旧双机已退出，不重开；旧账单实际回读待完成。实际 _trusted_ingress 和 _require_trusted_filesystem_ingress 保持无条件 HOLD，不以只读采集或字节匹配替代安装 NO-START 实机验收。后续独立 EC2/预算/期限/退出申请必须重新批准；旧 Hosted/B4 不变。 P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。

@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.31",
+  "version": "2.32",
   "updated": "2026-12-24",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,15 +34,15 @@
     "counts_by_type": {
       "FILE_SHA256": 188,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 222,
-      "SCRIPT_SHA256": 245,
+      "REPORT_SHA256": 231,
+      "SCRIPT_SHA256": 253,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 66,
       "CONTAINER_ID": 6,
       "NETWORK_ID": 26,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 75,
+      "GIT_COMMIT": 76,
       "GIT_TREE": 8,
       "GIT_BLOB": 38,
       "VOLUME_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 810,
-    "total_records": 1003,
+    "file_sha256_count": 843,
+    "total_records": 1021,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -125,9 +125,10 @@
       "2026-12-13 PR115 reconciliation: retain all 891 G02 candidate records, add two historical tracking R1 references with LL section CJ-LL-106. Delivered-source static review PASS_SCOPED; raw transcript provenance and Owner-executed copy not independently verified. Windows retest pending. No operational pin or storage approval.",
       "2026-12-19: six historical Hosted Synthetic Transport identity/log references only; independent fixed identity and runtime review reused for one Run; scan provenance and network_baseline preserved. Owner UI/pending and billing limits remain. No runtime pins, Windows, MySQL, R2E, G02 or V1 acceptance.",
       "2026-12-24 (Draft): 17 public offline candidate source/test/artifact references only; prior 969 record objects, scan provenance, source_main_commit, network baseline and runtime pins preserved. No private evidence content or AWS actual resource IDs added. Step 5 self commit not claimed; parent and exact file blob/digest recorded. All pending independent review, no runtime acceptance.",
-      "2026-12-24 (Draft v2.31): 16 new public candidate byte/Blob references and one historical actual #192–196 merge reference only; prior 986 objects unchanged including historical 17 delivery qualifications, later independent scoped acceptance documented in existing ledger. Original scan provenance, network baseline and all runtime pins retained. Final fourth candidate self hash not asserted; exact parent and Blob/digest recorded. No actual AWS IDs or private evidence contents."
+      "2026-12-24 (Draft v2.31): 16 new public candidate byte/Blob references and one historical actual #192–196 merge reference only; prior 986 objects unchanged including historical 17 delivery qualifications, later independent scoped acceptance documented in existing ledger. Original scan provenance, network baseline and all runtime pins retained. Final fourth candidate self hash not asserted; exact parent and Blob/digest recorded. No actual AWS IDs or private evidence contents.",
+      "2026-12-24 Draft v2.32: 17 new public read-only precursor candidate file references and one actual prior PR197–200 merge link; preserve 1003 historical objects unchanged, no runtime pin promotion. Fourth candidate self SHA not claimed. No actual AWS resource, raw private evidence or signer material."
     ],
-    "distinct_64_hex_values_records_only": 805
+    "distinct_64_hex_values_records_only": 822
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -13743,6 +13744,327 @@
       ],
       "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/007aaf15c36ce026733c10839a829e2f0e1954a8",
       "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_AWS_TRUST_INGRESS_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_trust_ingress.py",
+      "size": 7051,
+      "value": "71964e4349a065d6e79ba2aa36b964a9688ea30eb6c01b42decc47c203cfd9b9",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "f7d40d5ea947df35d438030f3b0da054bdb3c5e4",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/7caf4b6a08dadd62f16c4a98327daceb9629ab10/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_trust_ingress.py",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_TEST_AWS_TRUST_INGRESS_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_trust_ingress.py",
+      "size": 4337,
+      "value": "95273c1e7dcbf5dc5d802b83770c9bc81ca8f9642fdfb098485908ed43254b58",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "1a63feb2dc754ce1bd6fb3716e0df2925281e4d9",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/7caf4b6a08dadd62f16c4a98327daceb9629ab10/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_trust_ingress.py",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_AWS_TRUST_INGRESS_RESULTS_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_TRUST_INGRESS_RESULTS.txt",
+      "size": 997,
+      "value": "42ef6403536056d09f364ff847a441a423491d28dfe284ba825527f44fac4802",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "1d1c96c3848e70d93cb88d32de969442a77e27ea",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/7caf4b6a08dadd62f16c4a98327daceb9629ab10/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_TRUST_INGRESS_RESULTS.txt",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_AWS_TRUST_INGRESS_RESULTS_PY313_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_TRUST_INGRESS_RESULTS_PY313.txt",
+      "size": 996,
+      "value": "22c9c6a7cd7d5a837cf7d178e8ec5078768b4f3e8b5ee7f7139f46e6192d9606",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "55f03b6b2e765afdad64c77a347f86ae7cce92bb",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/7caf4b6a08dadd62f16c4a98327daceb9629ab10/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_TRUST_INGRESS_RESULTS_PY313.txt",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_AWS_COORDINATOR_READBACK_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_coordinator_readback.py",
+      "size": 7370,
+      "value": "e6a931c75afd7246ee16a8d90ad8b9a39253048eaf7244d12321961ba5dc5f43",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "652231cc14ea43b67dae04f35cf82ff2d61743a8",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/e499ef8016bba00988d6ef5383d98ea88461cf6f/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_coordinator_readback.py",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_TEST_AWS_COORDINATOR_READBACK_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_coordinator_readback.py",
+      "size": 3942,
+      "value": "67d65a9fcc232e6752c07be938365868127372189155457a72ea98088c353ff1",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "00ad7beeabbad210eae580efe339f0719481d6f2",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/e499ef8016bba00988d6ef5383d98ea88461cf6f/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_coordinator_readback.py",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_AWS_COORDINATOR_READBACK_RESULTS_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_COORDINATOR_READBACK_RESULTS.txt",
+      "size": 1055,
+      "value": "9703b4010d3f8deb6706b5c87f5560f64692d73357c2771b662d4ce911f703a4",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "e6d3792e604da6c4689cfe40018d1b801dd0c4b7",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/e499ef8016bba00988d6ef5383d98ea88461cf6f/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_COORDINATOR_READBACK_RESULTS.txt",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_AWS_COORDINATOR_READBACK_RESULTS_PY313_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_COORDINATOR_READBACK_RESULTS_PY313.txt",
+      "size": 1054,
+      "value": "f52d5c3870203a07df0823d4d6b7a65028b74a5307c4acd2b0ab495adf457b1f",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "2b5128ba7dc6915f1e8e0b6dab129431ebaa6104",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/e499ef8016bba00988d6ef5383d98ea88461cf6f/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_COORDINATOR_READBACK_RESULTS_PY313.txt",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_AWS_GUEST_READBACK_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_guest_readback.py",
+      "size": 10251,
+      "value": "ecc8eeb044de692cdd818995b8796875648ffbe352a28ba796734c8af6bceedd",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "82178808289f99f50f422c2860c6d46270fdeffb",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/c7cd1a9befd6966c3f31c18119b1ef3ddba3a829/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_guest_readback.py",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_TEST_AWS_GUEST_READBACK_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_guest_readback.py",
+      "size": 2790,
+      "value": "aab69ea3bbd5c0dab5bd6be49d011a89c769041d43a09326450b9acf3ee7b9c4",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "99d471ee3a8a25346addf5da838bb175d83e7e0a",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/c7cd1a9befd6966c3f31c18119b1ef3ddba3a829/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_guest_readback.py",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_AWS_GUEST_READBACK_INITIAL_RESULTS_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_INITIAL_RESULTS.txt",
+      "size": 1033,
+      "value": "74fd65cb2047d0d81e40b8f2bdbafcaffa1454e107832a56288556b078411f21",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "63eebd11e157b0d3ced03a035daba3783d0f43c5",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/c7cd1a9befd6966c3f31c18119b1ef3ddba3a829/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_INITIAL_RESULTS.txt",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_AWS_GUEST_READBACK_RESULTS_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_RESULTS.txt",
+      "size": 1191,
+      "value": "e427fbb898e453cb53b6eb4ab20693e4094051330012a0f18dda67caff52987c",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "141f7b8f3054fde1d916484b0e26716d3fd89d3c",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/c7cd1a9befd6966c3f31c18119b1ef3ddba3a829/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_RESULTS.txt",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_AWS_GUEST_READBACK_RESULTS_PY313_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_RESULTS_PY313.txt",
+      "size": 1190,
+      "value": "41d56a084f9297d56a3166052f115e9e8f0c1387cde4893fff710881c90728f5",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "6e3d11ec0964580a214d0f759190e5dd13069f9b",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/c7cd1a9befd6966c3f31c18119b1ef3ddba3a829/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_RESULTS_PY313.txt",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_AWS_INSTALL_EVIDENCE_HANDOFF_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_install_evidence_handoff.py",
+      "size": 7147,
+      "value": "819d25d11e9cfaa664cec74b939bec3be6f60a94dcda889c2eaabad2939d1641",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "481f0674f576cbb49a495f1eb86802a8725e4e7c",
+      "candidate_parent_commit": "c7cd1a9befd6966c3f31c18119b1ef3ddba3a829",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_TEST_AWS_INSTALL_EVIDENCE_HANDOFF_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_install_evidence_handoff.py",
+      "size": 4801,
+      "value": "5749ea9c46988e46584f6519ad34ef5240dd8f3e1bd0d516265daf87a1879be0",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "800343230ee11c2a161f3c47c06e90d290bc043f",
+      "candidate_parent_commit": "c7cd1a9befd6966c3f31c18119b1ef3ddba3a829",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_AWS_INSTALL_HANDOFF_RESULTS_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_INSTALL_HANDOFF_RESULTS.txt",
+      "size": 1142,
+      "value": "9fd8657346504c628df963b3a10e130619bcee010126ab911317397289f9c9fc",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "7848ac9bb54774baee2c7f4808299aeb6ac53c70",
+      "candidate_parent_commit": "c7cd1a9befd6966c3f31c18119b1ef3ddba3a829",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_ACTUAL_PREP_AWS_INSTALL_HANDOFF_RESULTS_PY313_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_INSTALL_HANDOFF_RESULTS_PY313.txt",
+      "size": 1141,
+      "value": "10fb49e39d4ea22e4bb097e4b2c0d966b602214725ebd8d38ce386d94b4444aa",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact new candidate file bytes and development-only evidence; independent review pending. No actual AWS observation, real authority or operational pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "reviewed_main_commit": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "candidate_git_blob": "8f339463490f8b0d48c50a28009f616303e5661e",
+      "candidate_parent_commit": "c7cd1a9befd6966c3f31c18119b1ef3ddba3a829",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_FOUR_OFFLINE_MERGE_20261224": {
+      "type": "GIT_COMMIT",
+      "value": "ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "object": "PR197–200 actual final merged non-activating candidate",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Four fixed candidate trees and 22 final paths matched; independent scoped review and Owner approved exact merges; no runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜真实信任与执行前置读回、原始证据交接"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/ff4697e8afff275f50d7ef03678c7016b71ad15a",
+      "date": "2026-12-24"
     }
   },
   "network_baseline": {
@@ -14847,6 +15169,12 @@
       "version": "2.31",
       "change": "Reconcile prior actual independent scoped #192–196 merge and 16 new non-activating P0 candidate source/test artifacts, 986 previous records retained, no operational pin promotion. Original main 007aaf15c36ce026733c10839a829e2f0e1954a8.",
       "prior_registry_blob": "1797a1766a482c6cecc05869d3ab44346a29509a"
+    },
+    {
+      "date": "2026-12-24",
+      "version": "2.32",
+      "change": "Reconcile actual PR197–200 scoped merge; 17 candidate artifact SHA-256 references and one historical actual merge reference, prior 1003 records unchanged. No operational pin promotion. Main ff4697e8afff275f50d7ef03678c7016b71ad15a.",
+      "prior_registry_blob": "98bc7dd8c272bd345487e7b435e825767e50cf3d"
     }
   ],
   "diagnostic_image_inventory": {
