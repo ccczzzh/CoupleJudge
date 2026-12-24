@@ -1,3 +1,36 @@
+# BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
+
+## 23:12 independent review and targeted remediation (Draft)
+
+Owner 转交 23:12 UTC 独立报告：#201 `7caf4b6a08dadd62f16c4a98327daceb9629ab10`、#202 `e499ef8016bba00988d6ef5383d98ea88461cf6f` PASS_SCOPED（不重审）；原 #203 `c7cd1a9befd6966c3f31c18119b1ef3ddba3a829`、原 #204 `cc885fc354ead8c91475d111b92622d01c8baa37` / Tree `a15937f11422703b3990dffe94fb9fd9e385ebc4` CHANGES_REQUIRED。最小修正：#203 `5ece8feb959555c2706f3326e1ca583e5085d750` / Tree `98b5c0dfb5a87fd328c44096c553b45f36342d3e` 保留已采集原始 stdout/stderr，inventory/Base64/命令失败或后续观察无法完成均显式 UNKNOWN_NO_RETRY，前缀保留专用状态，禁止包装为完整采集；#204 代码补正 `e1c18c9af01421dde0f9e25a75b7078ececebeb3` / Tree `2e2f2d9d2fea5a6554777ec97b085e18883e860d`，以 #203 原始 capture 字节、独立摘要、同 boot/window/原截止、完整 command receipt、inventory 原始解析及 helper/trigger/path/unit 比对绑定 preflight；两个组件仍无实际信任或执行授权。开发定向 11/11 + 10/10（原8+7中受影响回归15、新增6；Python 3.12.16 和本地3.13.5同一21方法，不累计）；#201/202 13项复用，不重跑，原记录和测试输出保留。仅改变两个候选，不修改历史固定运行 pin，不新建 P0。完整四步联合 HOLD，限定复审待定；实际 Main `ff4697e8afff275f50d7ef03678c7016b71ad15a` 不变。旧 AWS 已退出且实际账单待回读；不创建资源、签发/消费真实 Grant、安装/启动/加载镜像/执行SQL/迁移/恢复、触发Actions或发布。
+
+文档同步后的最终 #204 HEAD/Tree 以远端 PR 回读及独立复审申请为准（本文件不自引用 Git 对象）。日终四项继续 PENDING，E-drive 与独立恢复未核验。
+
+#197–200 已由独立审核限定通过（#200 R2/R4 原始归档、六包精确实际成员字节及内部版本已获补审 PASS_SCOPED），Owner 22:30 UTC 单独批准；四个实际 Merge 依次为 `1690c59345b5a946969be41d34d57215e3ee4498`、`cb1ec13db5f03ce0ec498ee539264eddbe5e213d`、`4667b09494543064606d50374c4857339590ccee`、`ff4697e8afff275f50d7ef03678c7016b71ad15a`。最终 Main Tree `6ae4286a31f9d85a87d02bcc83fd8ab79dfbeea1`，4/4 Tree 和 22/22 最终路径 Blob 与固定候选完全一致；Registry 2.31 1003 条、原986条保留。33 个历史开发自检方法复用；未重新执行，无现场安装或运行验收。
+
+Owner 22:37 UTC 批准连续四步非激活 P0-26 最小必要候选。固定实际 Main `ff4697e8afff275f50d7ef03678c7016b71ad15a`；单一写入者，四个有实际变更的独立叠加 Draft PR，独立审核及合并待定。新增 28 个定向开发自检方法（7+6+8+7），Python 3.12.16 每组 exit 0，目标兼容本地 3.13.5 相同 28 项 exit 0（不累计）；Step3 初始7例通过后补充 partial receipt 防止把前缀误判完整，最终8例；原始两份输出保留。没有新 Guest、可信运行授权、真实消费、实际安装、服务启动、SQL 或迁移/备份恢复，也未触发 Actions。
+
+| Step | Draft PR | 固定 HEAD | Tree/parent | 新方法 |
+|---|---|---|---|---|
+| 1 | [#201](https://github.com/ccczzzh/CoupleJudge/pull/201) | `7caf4b6a08dadd62f16c4a98327daceb9629ab10` | `9ac75de5baf7257c74eb61439101ba648cbcbb5c` | 7/7 |
+| 2 | [#202](https://github.com/ccczzzh/CoupleJudge/pull/202) | `e499ef8016bba00988d6ef5383d98ea88461cf6f` | `5a1ec7cbf8f23d267939f6d18f3ca02fa2ef1ecf` | 6/6 |
+| 3 | [#203](https://github.com/ccczzzh/CoupleJudge/pull/203) | `c7cd1a9befd6966c3f31c18119b1ef3ddba3a829` | `edb689f8354eef83530ba7a6b8e67767588faf11` | 8/8 |
+| 4 | [#204](https://github.com/ccczzzh/CoupleJudge/pull/204) 历史审核对象 | `cc885fc354ead8c91475d111b92622d01c8baa37` | `a15937f11422703b3990dffe94fb9fd9e385ebc4` | 7/7（原版） |
+
+待审后停止离线重复开发；须另行获得真实独立签发者信任锚/密钥托管、外部可验证高水位主体及唯一持久协调器（包括克隆/崩溃/回滚排除）、实际 AWS 控制面/IID/Guest 绑定、独立批准的原始限时和执行 supervisor、实际连续区间证据与六包依赖/trigger 闭包。旧双机已退出，不重开；旧账单实际回读待完成。实际 _trusted_ingress 和 _require_trusted_filesystem_ingress 保持无条件 HOLD，不以只读采集或字节匹配替代安装 NO-START 实机验收。后续独立 EC2/预算/期限/退出申请必须重新批准；旧 Hosted/B4 不变。 P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。 预测见 [唯一工时入口](../RELEASE_EFFORT_ESTIMATE.md)，实际 UNKNOWN。
+
+## Daily closeout (CJ-STD-001 §7)
+1. TODO/chronology/Registry/effort: prior actual merge reconciled in this authorized candidate; new four candidates pending independently reviewed remote integration (PENDING). Two independent findings are recorded under CJ-LL-133; all original successful outputs and remediation evidence retained.
+2. Handover: current correct approved main and limits recorded in candidate; new candidate main merge pending (PENDING).
+3. Reviewed source/checkpoint: prior four actual merged trees verified; new 4 Drafts pending independent review; Windows E-drive not inspected, PENDING.
+4. Independent recovery and E-drive asset verification: NOT EXECUTED / PENDING, no database backup/restore. Old AWS exit accepted; pending actual cost balance. Daily closeout INCOMPLETE.
+
+[Current canonical ledger](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-24真实信任与执行前置读回原始证据交接).
+
+---
+
+## Earlier same-day handover (historical only)
+
 # BTWN V1.0 — 2026-12-24 scoped development handover (later Draft update)
 
 2026-12-24 18:10 UTC：Owner 已接受五项固定离线候选的独立 PASS_SCOPED，并批准按 #192→#196 限定顺序合并。实际 Main `007aaf15c36ce026733c10839a829e2f0e1954a8` / Tree `6acde0c5aa454e86ad61d39e7f1d4eb9ced256d1`，5/5 合并 Tree、25/25 最终差异文件精确匹配；42 个新增定向开发自检（同一方法在不同 Python 的执行不累计），独立审核复用了有效输出并核对 17 项 Registry 引用，不声称独立重跑。未激活运行、未改变固定运行基线或使用历史 AWS 资源。

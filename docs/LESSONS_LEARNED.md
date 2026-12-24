@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.48
+**Version:** 4.49
 
 **Created / updated:** 2026-12-24 (Europe/London)
 
@@ -11,7 +11,7 @@
 
 [主 TODO](../TODOLIST.md) · [交接索引](INDEX.md) · [CJ-STD-001](standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) · [Reusable tools and code files](https://github.com/ccczzzh/Reusable-tools-and-code-files)
 
-最新增量：AWS R4 与双账户退出复盘 CJ-LL-129～132；原 [CJ-LL-127](#cj-ll-127--python-test-interpreter-missing-file-seal-constants-2026-12-21) · [CJ-LL-128](#cj-ll-128--fixed-offline-child-nonzero-exit-during-integration-2026-12-21) 保留。
+最新增量：CJ-LL-133（#203/#204 原始证据完整性）；AWS R4 与双账户退出复盘 CJ-LL-129～132 保留；原 [CJ-LL-127](#cj-ll-127--python-test-interpreter-missing-file-seal-constants-2026-12-21) · [CJ-LL-128](#cj-ll-128--fixed-offline-child-nonzero-exit-during-integration-2026-12-21) 保留。
 
 ## 1. 用途与维护规则 / Purpose and maintenance
 
@@ -2087,3 +2087,10 @@ Version 4.40 separates the recorded root causes; historical CJ-LL-117 uncertain-
 - 首次恢复目标退出出现 HOLD: wrong project or target。原始 Owner 输出和实际脚本显示守卫先于写操作；确认实际目标账户后，仅改 target 与正确账户匹配，再执行一次获批精确退出。原始独立证据与三项过程补证 PASS_SCOPED；不宣称 CloudTrail 完整审计、不盲重试写操作。未来按准确目标与本次批准范围预检，明确 terminated 后核对自动附属资源及 VPC 最终清理，不从单一 NotFound 推断终止。状态 RESOLVED_SCOPED；账单仍待实际回读。
 
 2026-12-24 变更记录 4.48（Draft）：追加上述四项历史实际问题的范围与防复发；原记录不删，不改变任何运行门禁。
+
+
+### CJ-LL-133｜Guest 采集失败状态及跨步骤原始字节绑定（2026-12-24）
+
+- 原始独立审查 #203/#204 CHANGES_REQUIRED：前者捕获 inventory Hold 后 pass，可能返回 inventory=None；后者只核对 capture_sha256 格式而未绑定 #203 实际原始字节。旧固定提交和原证据留存，不归因于 Guest 实际故障。
+- 防复发：失败时保留已采集原件、明确 UNKNOWN_NO_RETRY 或 PREFIX_ONLY，完整性检验从原命令 Base64 严格解码及 schema 校验开始；外部摘要及同一个 boot/window/原 deadline 绑定，实际 raw inventory、path/helper/trigger/unit 与 normalized preflight 比较；禁止分别填声明实现拼接。Owner 转交 23:12 UTC 独立报告：#201 `7caf4b6a08dadd62f16c4a98327daceb9629ab10`、#202 `e499ef8016bba00988d6ef5383d98ea88461cf6f` PASS_SCOPED（不重审）；原 #203 `c7cd1a9befd6966c3f31c18119b1ef3ddba3a829`、原 #204 `cc885fc354ead8c91475d111b92622d01c8baa37` / Tree `a15937f11422703b3990dffe94fb9fd9e385ebc4` CHANGES_REQUIRED。最小修正：#203 `5ece8feb959555c2706f3326e1ca583e5085d750` / Tree `98b5c0dfb5a87fd328c44096c553b45f36342d3e` 保留已采集原始 stdout/stderr，inventory/Base64/命令失败或后续观察无法完成均显式 UNKNOWN_NO_RETRY，前缀保留专用状态，禁止包装为完整采集；#204 代码补正 `e1c18c9af01421dde0f9e25a75b7078ececebeb3` / Tree `2e2f2d9d2fea5a6554777ec97b085e18883e860d`，以 #203 原始 capture 字节、独立摘要、同 boot/window/原截止、完整 command receipt、inventory 原始解析及 helper/trigger/path/unit 比对绑定 preflight；两个组件仍无实际信任或执行授权。开发定向 11/11 + 10/10（原8+7中受影响回归15、新增6；Python 3.12.16 和本地3.13.5同一21方法，不累计）；#201/202 13项复用，不重跑，原记录和测试输出保留。仅改变两个候选，不修改历史固定运行 pin，不新建 P0。完整四步联合 HOLD，限定复审待定；实际 Main `ff4697e8afff275f50d7ef03678c7016b71ad15a` 不变。旧 AWS 已退出且实际账单待回读；不创建资源、签发/消费真实 Grant、安装/启动/加载镜像/执行SQL/迁移/恢复、触发Actions或发布。
+- 状态：开发方限定离线修正通过，独立复审 PENDING，实际安装/授权仍 HOLD。原始输出见 [台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。

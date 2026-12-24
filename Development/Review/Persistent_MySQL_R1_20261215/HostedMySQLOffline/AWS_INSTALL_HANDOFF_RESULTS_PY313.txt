@@ -1,0 +1,13 @@
+Python 3.13.5
+test_changed_boot_and_supervisor_are_rejected (test_aws_install_evidence_handoff.InstallOriginalsTests.test_changed_boot_and_supervisor_are_rejected) ... ok
+test_deadline_does_not_reset_and_no_overlap (test_aws_install_evidence_handoff.InstallOriginalsTests.test_deadline_does_not_reset_and_no_overlap) ... ok
+test_exact_originals_validate_but_no_start_remains_hold (test_aws_install_evidence_handoff.InstallOriginalsTests.test_exact_originals_validate_but_no_start_remains_hold) ... ok
+test_live_unchanged (test_aws_install_evidence_handoff.InstallOriginalsTests.test_live_unchanged) ... ok
+test_missing_output_or_trace_rejected (test_aws_install_evidence_handoff.InstallOriginalsTests.test_missing_output_or_trace_rejected) ... ok
+test_raw_byte_tamper_and_manifest_pin (test_aws_install_evidence_handoff.InstallOriginalsTests.test_raw_byte_tamper_and_manifest_pin) ... ok
+test_reordered_or_unexpected_command_or_exit (test_aws_install_evidence_handoff.InstallOriginalsTests.test_reordered_or_unexpected_command_or_exit) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.026s
+
+OK

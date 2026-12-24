@@ -1,0 +1,15 @@
+test_capture_inventory_paths_helpers_triggers_and_raw_splicing (test_aws_install_evidence_handoff.InstallOriginalsTests.test_capture_inventory_paths_helpers_triggers_and_raw_splicing) ... ok
+test_capture_schema_status_window_and_deadline_fail_closed (test_aws_install_evidence_handoff.InstallOriginalsTests.test_capture_schema_status_window_and_deadline_fail_closed) ... ok
+test_changed_boot_and_supervisor_are_rejected (test_aws_install_evidence_handoff.InstallOriginalsTests.test_changed_boot_and_supervisor_are_rejected) ... ok
+test_deadline_does_not_reset_and_no_overlap (test_aws_install_evidence_handoff.InstallOriginalsTests.test_deadline_does_not_reset_and_no_overlap) ... ok
+test_exact_originals_validate_but_no_start_remains_hold (test_aws_install_evidence_handoff.InstallOriginalsTests.test_exact_originals_validate_but_no_start_remains_hold) ... ok
+test_guest_capture_pin_mismatch_or_absent (test_aws_install_evidence_handoff.InstallOriginalsTests.test_guest_capture_pin_mismatch_or_absent) ... ok
+test_live_unchanged (test_aws_install_evidence_handoff.InstallOriginalsTests.test_live_unchanged) ... ok
+test_missing_output_or_trace_rejected (test_aws_install_evidence_handoff.InstallOriginalsTests.test_missing_output_or_trace_rejected) ... ok
+test_raw_byte_tamper_and_manifest_pin (test_aws_install_evidence_handoff.InstallOriginalsTests.test_raw_byte_tamper_and_manifest_pin) ... ok
+test_reordered_or_unexpected_command_or_exit (test_aws_install_evidence_handoff.InstallOriginalsTests.test_reordered_or_unexpected_command_or_exit) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.075s
+
+OK
