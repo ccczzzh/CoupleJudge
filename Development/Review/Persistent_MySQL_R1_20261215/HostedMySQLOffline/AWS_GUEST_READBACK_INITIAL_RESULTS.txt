@@ -1,0 +1,13 @@
+Python 3.12.16
+test_abi_and_conflict_drift_rejected (test_aws_guest_readback.GuestReadbackTests.test_abi_and_conflict_drift_rejected) ... ok
+test_commands_are_exact_readonly_and_no_fallback (test_aws_guest_readback.GuestReadbackTests.test_commands_are_exact_readonly_and_no_fallback) ... ok
+test_complete_exact_inventory_sorted_from_raw (test_aws_guest_readback.GuestReadbackTests.test_complete_exact_inventory_sorted_from_raw) ... ok
+test_dangling_symlink_is_not_absent (test_aws_guest_readback.GuestReadbackTests.test_dangling_symlink_is_not_absent) ... ok
+test_expired_window_denied_before_environment (test_aws_guest_readback.GuestReadbackTests.test_expired_window_denied_before_environment) ... ok
+test_live_ingress_still_denied (test_aws_guest_readback.GuestReadbackTests.test_live_ingress_still_denied) ... ok
+test_wrong_arch_or_malformed_row (test_aws_guest_readback.GuestReadbackTests.test_wrong_arch_or_malformed_row) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
