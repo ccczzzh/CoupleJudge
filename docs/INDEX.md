@@ -24,6 +24,8 @@
 
 | 文档 | 用途 |
 |---|---|
+| [iPhone App Development](../iPhone%20App%20Development/README.md) | iOS 专区入口；规划候选，非当前微信发布门禁 |
+| [BTWN iPhone 原生 App 开发计划](product/BTWN_iOS_Development_Plan.md) | 唯一 iOS 规划正文：架构、身份、隐私、优先级、验收及条件性工时 |
 | [Whole-Program Scope Policy](product/BTWN_PROGRAM_SCOPE_POLICY.md) | 整个程序的必需、可选和默认不做范围 |
 | [V1.0 Release Scope](product/BTWN_V1_0_RELEASE_SCOPE.md) | V1.0 必须完成、可延后、不做及 GO/NO-GO 门槛 |
 | [Product Roadmap](product/BTWN_PRODUCT_ROADMAP%20(1).md) | 产品后续演进规划 |
