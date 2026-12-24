@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN V1.0 — 剩余开发工时估算
 
+> 2026-12-24 — #192–#196 已限定独立合并；本轮四步非激活签名/原子消费/接线/安装候选已完成开发交付，待独立复审。64–109 / 70–121 h 条件预测；实际 UNKNOWN，预算 TBD。不以离线候选自检机械扣减现场工时。 [本次固定增量及下一步](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-24可信签名一次性消费与-no-start-执行器离线增量)
+
 > 2026-12-24 — AWS 指定双空机实际退出、R2/R3/R4 限定范围验收及五步非激活代码候选（Draft，待独立复审）。未完成实际安装或 G02/恢复验收。64–109 / 70–121 h 条件预测；实际 UNKNOWN、预算 TBD。新增离线候选及空机退出无可量化现场工时扣减依据，不机械扣减。 账单待实际回读。[执行台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-24aws-非激活五步候选及退出登记)。
 
 > 2026-12-23 — Owner 已注册 AWS Free Plan，并以截图观察 $100 额度、London 和 `t3.small` 资格；独立 EC2 源/恢复目标仅离线候选。实际开通/费用及运行验收未执行，无量化开发工时下降，64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD 不变。[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
