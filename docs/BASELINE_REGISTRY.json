@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.30",
+  "version": "2.31",
   "updated": "2026-12-24",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -34,15 +34,15 @@
     "counts_by_type": {
       "FILE_SHA256": 188,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 215,
-      "SCRIPT_SHA256": 236,
+      "REPORT_SHA256": 222,
+      "SCRIPT_SHA256": 245,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 66,
       "CONTAINER_ID": 6,
       "NETWORK_ID": 26,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 74,
+      "GIT_COMMIT": 75,
       "GIT_TREE": 8,
       "GIT_BLOB": 38,
       "VOLUME_NAME": 1,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 794,
-    "total_records": 986,
+    "file_sha256_count": 810,
+    "total_records": 1003,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -124,9 +124,10 @@
       "2026-12-13 H3 observed synchronization: 7 new references; 7 remote LF report hashes differ from Windows pins, all match on explicit CRLF projection; 40 associated hashes match patch reconstruction. All original 872 records and prior 884 candidate objects preserved. Archive and ELF byte checks not approval of unreviewed run-tree inclusion; operational baseline unchanged.",
       "2026-12-13 PR115 reconciliation: retain all 891 G02 candidate records, add two historical tracking R1 references with LL section CJ-LL-106. Delivered-source static review PASS_SCOPED; raw transcript provenance and Owner-executed copy not independently verified. Windows retest pending. No operational pin or storage approval.",
       "2026-12-19: six historical Hosted Synthetic Transport identity/log references only; independent fixed identity and runtime review reused for one Run; scan provenance and network_baseline preserved. Owner UI/pending and billing limits remain. No runtime pins, Windows, MySQL, R2E, G02 or V1 acceptance.",
-      "2026-12-24 (Draft): 17 public offline candidate source/test/artifact references only; prior 969 record objects, scan provenance, source_main_commit, network baseline and runtime pins preserved. No private evidence content or AWS actual resource IDs added. Step 5 self commit not claimed; parent and exact file blob/digest recorded. All pending independent review, no runtime acceptance."
+      "2026-12-24 (Draft): 17 public offline candidate source/test/artifact references only; prior 969 record objects, scan provenance, source_main_commit, network baseline and runtime pins preserved. No private evidence content or AWS actual resource IDs added. Step 5 self commit not claimed; parent and exact file blob/digest recorded. All pending independent review, no runtime acceptance.",
+      "2026-12-24 (Draft v2.31): 16 new public candidate byte/Blob references and one historical actual #192–196 merge reference only; prior 986 objects unchanged including historical 17 delivery qualifications, later independent scoped acceptance documented in existing ledger. Original scan provenance, network baseline and all runtime pins retained. Final fourth candidate self hash not asserted; exact parent and Blob/digest recorded. No actual AWS IDs or private evidence contents."
     ],
-    "distinct_64_hex_values_records_only": 789
+    "distinct_64_hex_values_records_only": 805
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -13439,6 +13440,309 @@
       "candidate_git_blob": "6f924b219af367f039dffa038a1095a3da6bf241",
       "candidate_parent_commit": "f3892a9476d34c5af0a6dde7f80b665e0a984c8d",
       "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_AWS_SIGNATURE_VERIFIER_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_signature_verifier.py",
+      "size": 6225,
+      "value": "566ed56a10538c3fa7dd7e1f0e50e298ec67a6ea755e5f42db932b843de4c586",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "c9e9d865fd02f5f7d9434df3d37f25400736ee2c",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/ad2fe08b8baeb4c360daee01991a3d43c0f874e2/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_signature_verifier.py",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_TEST_AWS_SIGNATURE_VERIFIER_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_signature_verifier.py",
+      "size": 5910,
+      "value": "e385cb290321d8ea8d718748cf3c82aa108c6d8d069d605062c4d5f362b720fa",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "b54a60c8959afcc2c9cc7779cceeaee22625aeab",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/ad2fe08b8baeb4c360daee01991a3d43c0f874e2/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_signature_verifier.py",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_AWS_SIGNATURE_VERIFIER_RESULTS_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_SIGNATURE_VERIFIER_RESULTS.txt",
+      "size": 1320,
+      "value": "75d1e574eebf6b0ae7316e0987f4362562bafe27afb3a69e25f38aae79a724d4",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "02497f70a031992a6cb4a2647cf3ddc5b1144d5a",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/ad2fe08b8baeb4c360daee01991a3d43c0f874e2/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_SIGNATURE_VERIFIER_RESULTS.txt",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_AWS_SIGNATURE_VERIFIER_RESULTS_PY313_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_SIGNATURE_VERIFIER_RESULTS_PY313.txt",
+      "size": 1320,
+      "value": "9f2a8417ddc7fc73806b6bb9b0263c9e14c1ae6ef67e5e4759eb560ce83c9ed4",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "089a61edc0980b8116cbcd65cf4407fc911fbfa5",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/ad2fe08b8baeb4c360daee01991a3d43c0f874e2/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_SIGNATURE_VERIFIER_RESULTS_PY313.txt",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_AWS_ONCE_LEDGER_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_once_ledger.py",
+      "size": 7885,
+      "value": "ba999c430e58d98dfd6d26a16a73b67a4babe8241c79b29ddff26618f9695acf",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "f8b8da4ec8723ef4a0e09ae65c0edb66f9fdfa9a",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/e4be0d8cd093ee300b1c2e9001f76b7ec012d2fe/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_once_ledger.py",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_TEST_AWS_ONCE_LEDGER_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_once_ledger.py",
+      "size": 6557,
+      "value": "9557a1929266733718e8a312499756cd559e7e2f9325e9d2015e9a3b05b0eecd",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "1151937ccfb82704122d4cd6b4690b4d81ea30d7",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/e4be0d8cd093ee300b1c2e9001f76b7ec012d2fe/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_once_ledger.py",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_AWS_ONCE_LEDGER_RESULTS_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_ONCE_LEDGER_RESULTS.txt",
+      "size": 1385,
+      "value": "c7760eab912f56db9eef122a4a442d21ea11cd89204c29eaf17b195ff025976e",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "7c2571b48999abbd8ec34d049087098ff0c48dc5",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/e4be0d8cd093ee300b1c2e9001f76b7ec012d2fe/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_ONCE_LEDGER_RESULTS.txt",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_AWS_ONCE_LEDGER_RESULTS_PY313_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_ONCE_LEDGER_RESULTS_PY313.txt",
+      "size": 1385,
+      "value": "51bc115f61dfcdfb4767953f121ca6e56164078fd12602eaa9d38f537b0281e3",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "082b721e90cc8253d0a4a3f548349b538c5846f9",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/e4be0d8cd093ee300b1c2e9001f76b7ec012d2fe/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_ONCE_LEDGER_RESULTS_PY313.txt",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_AWS_SIGNED_COMPOSITION_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_signed_composition.py",
+      "size": 5585,
+      "value": "b8ba21c6ea132ac2ecd0d66ba25e42d6ba48c8f67ba4d63bfa254e2ac43d26aa",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "534a7f14debe841900e008ee135211f6973973bc",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/75cc94d8591e5b1c2c3df208b91d0c4226f1ff75/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_signed_composition.py",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_TEST_AWS_SIGNED_COMPOSITION_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_signed_composition.py",
+      "size": 6446,
+      "value": "4bc10d3d8d3b836457130b5c9ceab97a58aee7750d57e527bab8e9e856e21667",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "5b7fa19d8fb012319967fb7eed23dff470fd0a46",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/75cc94d8591e5b1c2c3df208b91d0c4226f1ff75/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_signed_composition.py",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_AWS_SIGNED_COMPOSITION_RESULTS_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_SIGNED_COMPOSITION_RESULTS.txt",
+      "size": 1293,
+      "value": "cf040da3e3e6c834b3905c91e40c5b2b2dfcee2488bd921808d59a611f8416e3",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "e646adb6b272b271bb578cbe134cbe8ec9ebeee3",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/75cc94d8591e5b1c2c3df208b91d0c4226f1ff75/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_SIGNED_COMPOSITION_RESULTS.txt",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_AWS_SIGNED_COMPOSITION_RESULTS_PY313_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_SIGNED_COMPOSITION_RESULTS_PY313.txt",
+      "size": 1293,
+      "value": "36ee2ced9a7837199af7ff97a66e1af9f15b975fbbe91255607cb8d54daf4e0b",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "64b4b46f9d98f2f8cb35ea6ab1d29f73f6a4e8b0",
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/blob/75cc94d8591e5b1c2c3df208b91d0c4226f1ff75/Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_SIGNED_COMPOSITION_RESULTS_PY313.txt",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_AWS_INSTALL_EXECUTOR_RESULTS_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_INSTALL_EXECUTOR_RESULTS.txt",
+      "size": 7535,
+      "value": "79172f7c06c5f39a2b2ce44d8d2ed845b84e429d407869beef35dce39f8ee07f",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "6837ee975b2e04e9e85c2baea7e7c214924b2844",
+      "candidate_parent_commit": "75cc94d8591e5b1c2c3df208b91d0c4226f1ff75",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_AWS_INSTALL_EXECUTOR_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_install_executor.py",
+      "size": 16598,
+      "value": "d5d66a7c029b87157930b31e2d9872e0e9a64b30d234fbca1ee6b51d7c41081d",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "3d05e7924e8ccab24d444bda30e470fd3174eb9e",
+      "candidate_parent_commit": "75cc94d8591e5b1c2c3df208b91d0c4226f1ff75",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_TEST_AWS_INSTALL_EXECUTOR_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_install_executor.py",
+      "size": 11030,
+      "value": "7079327dedf7f8cf80abc9c44918a3b5ff8f14131bf9b3b3e881593b9ca70b63",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "e3384a698d99d4890451599fa204ad73db19c79b",
+      "candidate_parent_commit": "75cc94d8591e5b1c2c3df208b91d0c4226f1ff75",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_TRUST_VERIFY_AWS_INSTALL_EXECUTOR_ORIGINALS_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/verify_aws_install_executor_originals.py",
+      "size": 1471,
+      "value": "f08126d06e12a219858bdc61416ddbd2b6cbcd1622d04e042f70a2ddf8c35c13",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Exact non-activating candidate source or development evidence. Pending independent review; no operational baseline or runtime authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "reviewed_main_commit": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "candidate_git_blob": "88eacbec7c137ed15657f245363ef75c4d119cf0",
+      "candidate_parent_commit": "75cc94d8591e5b1c2c3df208b91d0c4226f1ff75",
+      "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_FIVE_OFFLINE_MERGE_20261224": {
+      "type": "GIT_COMMIT",
+      "value": "007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "object": "PR192–196 final exact merged non-activating candidate",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Five fixed candidate trees and 25 final paths matched; independent scoped review, Owner approved merges, no live acceptance. Recorded history, not a forever main pin.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜可信签名、一次性消费与 NO-START 执行器离线增量"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/007aaf15c36ce026733c10839a829e2f0e1954a8",
+      "date": "2026-12-24"
     }
   },
   "network_baseline": {
@@ -14537,6 +14841,12 @@
       "version": "2.30",
       "change": "Draft non-activating P0-26 five-step candidate. 17 public source/test/artifact SHA-256 references only, 969 prior records unchanged. No operational pin promotion. Fixed original main 4dcfe537b687dcaf52f2f43c95d1867864861056.",
       "prior_registry_blob": "cdd316efd7d8b3bb7980611bbb129bc28c45f633"
+    },
+    {
+      "date": "2026-12-24",
+      "version": "2.31",
+      "change": "Reconcile prior actual independent scoped #192–196 merge and 16 new non-activating P0 candidate source/test artifacts, 986 previous records retained, no operational pin promotion. Original main 007aaf15c36ce026733c10839a829e2f0e1954a8.",
+      "prior_registry_blob": "1797a1766a482c6cecc05869d3ab44346a29509a"
     }
   ],
   "diagnostic_image_inventory": {

@@ -1,0 +1,94 @@
+AST final source/test:
+aws_install_executor.py AST_OK
+test_aws_install_executor.py AST_OK
+Final development synthetic tests (first interpreter):
+Python 3.12.16
+test_actual_bundle_reads_exact_bytes_and_denies_writable_extra (test_aws_install_executor.ExecutorTests.test_actual_bundle_reads_exact_bytes_and_denies_writable_extra) ... ok
+test_bundle_denies_symlink_and_same_size_tamper (test_aws_install_executor.ExecutorTests.test_bundle_denies_symlink_and_same_size_tamper) ... ok
+test_bundle_directory_symlink_and_hardlink_rejected (test_aws_install_executor.ExecutorTests.test_bundle_directory_symlink_and_hardlink_rejected) ... ok
+test_drift_and_existing_guard_stop_before_install (test_aws_install_executor.ExecutorTests.test_drift_and_existing_guard_stop_before_install) ... ok
+test_install_or_interval_failure_preserves_no_cleanup_or_retry (test_aws_install_executor.ExecutorTests.test_install_or_interval_failure_preserves_no_cleanup_or_retry) ... ok
+test_no_generic_command_dispatch (test_aws_install_executor.ExecutorTests.test_no_generic_command_dispatch) ... ok
+test_public_real_entry_and_direct_filesystem_always_hold (test_aws_install_executor.ExecutorTests.test_public_real_entry_and_direct_filesystem_always_hold) ... ok
+test_simulation_or_authorization_failure_no_install (test_aws_install_executor.ExecutorTests.test_simulation_or_authorization_failure_no_install) ... ok
+test_transaction_exact_guard_order_and_commands (test_aws_install_executor.ExecutorTests.test_transaction_exact_guard_order_and_commands) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.033s
+
+OK
+FIRST_TEST_EXIT=0
+Final development synthetic tests (target-compatible local interpreter, same test set):
+Python 3.13.5
+test_actual_bundle_reads_exact_bytes_and_denies_writable_extra (test_aws_install_executor.ExecutorTests.test_actual_bundle_reads_exact_bytes_and_denies_writable_extra) ... ok
+test_bundle_denies_symlink_and_same_size_tamper (test_aws_install_executor.ExecutorTests.test_bundle_denies_symlink_and_same_size_tamper) ... ok
+test_bundle_directory_symlink_and_hardlink_rejected (test_aws_install_executor.ExecutorTests.test_bundle_directory_symlink_and_hardlink_rejected) ... ok
+test_drift_and_existing_guard_stop_before_install (test_aws_install_executor.ExecutorTests.test_drift_and_existing_guard_stop_before_install) ... ok
+test_install_or_interval_failure_preserves_no_cleanup_or_retry (test_aws_install_executor.ExecutorTests.test_install_or_interval_failure_preserves_no_cleanup_or_retry) ... ok
+test_no_generic_command_dispatch (test_aws_install_executor.ExecutorTests.test_no_generic_command_dispatch) ... ok
+test_public_real_entry_and_direct_filesystem_always_hold (test_aws_install_executor.ExecutorTests.test_public_real_entry_and_direct_filesystem_always_hold) ... ok
+test_simulation_or_authorization_failure_no_install (test_aws_install_executor.ExecutorTests.test_simulation_or_authorization_failure_no_install) ... ok
+test_transaction_exact_guard_order_and_commands (test_aws_install_executor.ExecutorTests.test_transaction_exact_guard_order_and_commands) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.034s
+
+OK
+SECOND_TEST_EXIT=0
+Actual original package bytes read through new verifier, only local read-only verification:
+libjansson4: 39792 bytes SHA256=60707a62fe6c1228c3389b12a13ca4efd76defc5532473e547a29e99cf7d2a6e MATCH
+libnftables1: 332448 bytes SHA256=c7cbee3dce8452ae5c3c4269f6f52e96b896d36a46ea3c490e0e11e8ff359896 MATCH
+nftables: 75864 bytes SHA256=2ddfa61baaf3a76e2c499db9e521ba6affb226f85af0b6fef739f346ac5f0c39 MATCH
+containerd.io: 23328556 bytes SHA256=2980f0c5ed7b2f2166032c378a1f9b51ffe06a69cdfc8b4a7f3c7d4d3e2c6bed MATCH
+docker-ce-cli: 8622920 bytes SHA256=30db99b3dd3b948e9c18749307fdcaf55724c26f5b7a6a7a029dc0eb1ec95f67 MATCH
+docker-ce: 24991004 bytes SHA256=65d17c2375af8ad5279245b3aa47ffa353321d4de1c25eabe17f8b1e42519d4c MATCH
+ORIGINALS_VERIFIED=6/6 TOTAL_BYTES=57390584
+ORIGINAL_READ_EXIT=0
+
+Scope and reproduction:
+* New methods: 9; same methods on two interpreters, not 18. Earlier initial
+  eight-method development check passed; additional path-hardlink coverage
+  and root-ingress check added. Final targeted methods above only.
+* AST 2/2; new verify_bundle entry exercised with actual fixed six package
+  bytes supplied from existing R2/R4 originals, not a repeat of archival
+  signature/index review. The input preparation copied only the exact fixed
+  six ordinary TarInfo members into a new private temp directory, confirmed
+  each member size, set files 0400 and directory 0500, called verify_bundle,
+  printed package name/length/SHA, and restored only private temp directory
+  mode for temporary-file cleanup. No package content was executed.
+* Actual verifier call (given the six exact fixed files in an owner-controlled,
+  non-writeable directory): python3.13 -c 'import sys; import aws_install_executor as e; import aws_install_no_start as n; b=e.verify_bundle(sys.argv[1]); print([(p.package,len(d),n.digest(d)) for p,d in zip(n.PACKAGES,b.contents)])' <directory>
+* No actual guest capture, root guard creation, installation, dpkg simulation,
+  policy invocation, systemctl, nft, service/process/socket, Docker/MySQL,
+  network, AWS, runtime Grant or credentials. No system commands launched.
+  Root-exclusive guard/stage filesystem implementations are unconditionally
+  gated; tests patch only the private unavailable ingress to a memory-only
+  test adapter. Python private names are not a security isolation boundary.
+* Fixed command tuples and actual orchestrator sequencing exist, but actual
+  bounded supervisor transport with pinned executable/loader/config, durable
+  same-guest evidence and external original deadline is UNIMPLEMENTED.
+  Guest inventory/helper/trigger checks and exact simulation/interval
+  comparator capture are still unavailable; no subprocess fallback or live
+  adapter. No caller-supplied approval enables public entry. No changes to
+  original six-package manifest, no approval or actual acceptance.
+* On command outcome, guard or identity ambiguity, preserve original evidence
+  and hold; do not retry, overwrite unknown paths or auto-cleanup. Future
+  authorized actual supervisor must establish guard ownership/exclusion,
+  command streaming bounds and no-start interval before exact disable and
+  reassertion; no nftables stop/restart/reload (ExecStop flush risk).
+
+Original input preparation source identity (exact historical script bytes):
+* Executed basename: run_verify_originals.py. Execution cwd: the candidate's
+  private local build work directory; its second parent was the directory
+  containing the two previously acquired original candidate archives.
+* Actual command: PYTHONDONTWRITEBYTECODE=1 python3.13 run_verify_originals.py
+* The byte-identical historical source is preserved under the repository
+  basename verify_aws_install_executor_originals.py, development-only.
+  Size 1471 bytes, SHA-256 f08126d06e12a219858bdc61416ddbd2b6cbcd1622d04e042f70a2ddf8c35c13,
+  Git Blob 88eacbec7c137ed15657f245363ef75c4d119cf0.
+* The source retains its original historical comment and relative path
+  assumption verbatim. Reproduction requires separately authorized access to
+  the two original archives, without publishing them or copying private
+  evidence, and the same relative layout. Neither archives nor package
+  original bytes are supplied or exposed by this source delivery. No new test
+  run was performed when preserving the source.

@@ -1,3 +1,30 @@
+# BTWN V1.0 — 2026-12-24 scoped development handover (later Draft update)
+
+2026-12-24 18:10 UTC：Owner 已接受五项固定离线候选的独立 PASS_SCOPED，并批准按 #192→#196 限定顺序合并。实际 Main `007aaf15c36ce026733c10839a829e2f0e1954a8` / Tree `6acde0c5aa454e86ad61d39e7f1d4eb9ced256d1`，5/5 合并 Tree、25/25 最终差异文件精确匹配；42 个新增定向开发自检（同一方法在不同 Python 的执行不累计），独立审核复用了有效输出并核对 17 项 Registry 引用，不声称独立重跑。未激活运行、未改变固定运行基线或使用历史 AWS 资源。
+
+四项已授权 P0 离线增量以现有 P0-26/STEP-01–02 为范围，不新增 P0。33 个新增定向 unittest 方法通过（8+9+7+9，两种 Python 的相同方法不重复计算），安装器 AST 2/2、实际六份固定包字节经新只读入口验证 6/6。以实际 Main `007aaf15c36ce026733c10839a829e2f0e1954a8` 为固定起点，步骤依赖顺序交付；各自独立 Draft PR，统一独立复审待完成。 步骤1：Ed25519 真实密码学比较，三个不同角色的签名/外部 policy & ledger pin 与原证据 bytes 绑定，实际签发者信任及 AWS 平台验签现场未验收。步骤2：单一预指定协调器的原子目录 reservation、文件/目录 fsync、未知/重放保留 HOLD，本地候选不等于 Grant 或跨协调器防回滚保证。步骤3：复用 #196 和前两步，先验证全部计划/原始证据再单次保留离线审查记录，始终 HOLD、无执行能力。步骤4：精确六包只读原件 byte verifier、四 unit guard/固定顺序的受限安装候选，真实入口及实际根文件写入 unconditionally HOLD；仅合成 adapter 测试及本地实际原件校验，未安装或实际命令执行。
+
+| Step | Draft | Fixed HEAD | Fixed Tree/parent | Actual developer test |
+|---|---|---|---|---|
+| 1 | [#197](https://github.com/ccczzzh/CoupleJudge/pull/197) | `ad2fe08b8baeb4c360daee01991a3d43c0f874e2` | `7ce7f35037ed24bf2beb1d333bb3c7a28d55a3dc` | 8/8 exit 0; same 8/8 exit 0, not cumulative |
+| 2 | [#198](https://github.com/ccczzzh/CoupleJudge/pull/198) | `e4be0d8cd093ee300b1c2e9001f76b7ec012d2fe` | `31889992698fdc2314a0712a53d700788a7d7be2` | 9/9 exit 0; same 9/9 exit 0 not cumulative |
+| 3 | [#199](https://github.com/ccczzzh/CoupleJudge/pull/199) | `75cc94d8591e5b1c2c3df208b91d0c4226f1ff75` | `fa41560f2abacd984e85f511dad9e143b5d62aac` | 7/7 exit 0; same 7/7 exit 0 not cumulative |
+| 4 | 本批第4个 Draft | actual remote HEAD/Tree; no self-referential SHA claim | incremental parent `75cc94d8591e5b1c2c3df208b91d0c4226f1ff75` | AST 2/2, 9/9 target-specific unittest methods on Python 3.12.16 and 3.13.5 each exit 0 (same nine methods), original six actual package bytes 6/6 57,390,584 bytes exit 0 via new read-only verifier. |
+
+真实签名信任锚/签发方可信身份、AWS 实时控制面/IID/Guest 身份、唯一权威持久协调器（包括崩溃/回滚/克隆排除与故障隔离）、安装专项授权、同 Guest 受信命令执行/全程证据与原截止、Engine 真实生命周期/独占写入、实际 MySQL build/SQL/CLI、隔离恢复和 G02 仍 HOLD。全部旧 AWS 演练资源已退出；禁止未经独立批准启动新资源、签发真实 Grant、安装、加载镜像、运行服务/数据库、迁移或恢复。旧 Hosted 和 B4 不变；实际账单额度仍待回读。 P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。 Forecast: see [canonical estimate](../RELEASE_EFFORT_ESTIMATE.md); actual hours UNKNOWN.
+
+## Daily closeout (CJ-STD-001 §7)
+- 1 TODO, chronology, registry, estimate: candidate synchronization proposed; exact prior merge state reconciled; new four Drafts not independently accepted or merged. PENDING remote main synchronization.
+- 2 Latest handover: this proposed update preserves earlier dated snapshot below. PENDING independent review and authorized merge.
+- 3 Reviewed source/checkpoint: prior five merged and exact remote objects verified; four new Drafts not reviewed. Separate daily approved checkpoint/Windows E-drive inventory NOT VERIFIED, PENDING.
+- 4 E-drive asset recovery and isolated GitHub checkpoint restore: NOT VERIFIED, PENDING; no database backup/restore accepted, no synthetic tests substituted. Daily closeout INCOMPLETE; next step independent fixed candidate review only.
+
+[Canonical ledger](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-24可信签名一次性消费与-no-start-执行器离线增量).
+
+---
+
+## Earlier same-day fixed handover snapshot (historical; superseded by verified merge above)
+
 # BTWN V1.0 — 2026-12-24 scoped development handover (Draft)
 
 固定原 Main `4dcfe537b687dcaf52f2f43c95d1867864861056`。当前交接是公开摘要；私有原始证据仅保留在获准私有渠道。2026-12-23～24：Owner 在获准的临时 AWS 双 Project 专用 Linux 空机中完成网络、镜像首启、身份与管理窗口限定实机验收；退出状态及退出三项过程证据均获独立 PASS_SCOPED。两台演练实例、根卷/ENI 和专用网络截至 2026-12-24 17:12:31 UTC 均已退出，未触碰账号默认资源；本次 48h 期限未延长。账单/额度实际回读仍待提供，不宣称零费用。R2 软件制品完整性、R3 防启动设计、R4 原件与限定实际预检已通过对应范围审查；未实际安装软件/启动服务/加载镜像/运行 DB。限阅证据及固定身份仅在获准私有审查渠道保存，不在公开仓复制。
