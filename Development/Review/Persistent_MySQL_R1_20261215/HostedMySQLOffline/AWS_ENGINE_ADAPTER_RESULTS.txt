@@ -1,0 +1,13 @@
+test_controller_templates_partition_without_mutation_or_fake_run (test_aws_engine_adapter.AwsAdapterTests.test_controller_templates_partition_without_mutation_or_fake_run) ... ok
+test_generation_shape_rejected_and_local_activation_unavailable (test_aws_engine_adapter.AwsAdapterTests.test_generation_shape_rejected_and_local_activation_unavailable) ... ok
+test_original_deadline_never_extended (test_aws_engine_adapter.AwsAdapterTests.test_original_deadline_never_extended) ... ok
+test_same_local_numbers_are_not_same_remote_generation_identity (test_aws_engine_adapter.AwsAdapterTests.test_same_local_numbers_are_not_same_remote_generation_identity) ... ok
+test_source_plan_and_payload_mismatch (test_aws_engine_adapter.AwsAdapterTests.test_source_plan_and_payload_mismatch) ... ok
+test_tampered_binding_rejected_without_authority (test_aws_engine_adapter.AwsAdapterTests.test_tampered_binding_rejected_without_authority) ... ok
+test_template_drift_cannot_expand_get_allowlist (test_aws_engine_adapter.AwsAdapterTests.test_template_drift_cannot_expand_get_allowlist) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK
+EXIT_CODE=0
