@@ -51,7 +51,7 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 843,
+    "file_sha256_count": 827,
     "total_records": 1021,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
@@ -126,9 +126,11 @@
       "2026-12-19: six historical Hosted Synthetic Transport identity/log references only; independent fixed identity and runtime review reused for one Run; scan provenance and network_baseline preserved. Owner UI/pending and billing limits remain. No runtime pins, Windows, MySQL, R2E, G02 or V1 acceptance.",
       "2026-12-24 (Draft): 17 public offline candidate source/test/artifact references only; prior 969 record objects, scan provenance, source_main_commit, network baseline and runtime pins preserved. No private evidence content or AWS actual resource IDs added. Step 5 self commit not claimed; parent and exact file blob/digest recorded. All pending independent review, no runtime acceptance.",
       "2026-12-24 (Draft v2.31): 16 new public candidate byte/Blob references and one historical actual #192–196 merge reference only; prior 986 objects unchanged including historical 17 delivery qualifications, later independent scoped acceptance documented in existing ledger. Original scan provenance, network baseline and all runtime pins retained. Final fourth candidate self hash not asserted; exact parent and Blob/digest recorded. No actual AWS IDs or private evidence contents.",
-      "2026-12-24 Draft v2.32: 17 new public read-only precursor candidate file references and one actual prior PR197–200 merge link; preserve 1003 historical objects unchanged, no runtime pin promotion. Fourth candidate self SHA not claimed. No actual AWS resource, raw private evidence or signer material."
+      "2026-12-24 Draft v2.32: 17 new public read-only precursor candidate file references and one actual prior PR197–200 merge link; preserve 1003 historical objects unchanged, no runtime pin promotion. Fourth candidate self SHA not claimed. No actual AWS resource, raw private evidence or signer material.",
+      "Preserve legacy file_sha256_count arithmetic: prior 810 plus 17 = 827; separate exact SHA256-suffixed type record count 843 (previous exact 826). No reinterpretation of historical aggregate or prior object mutation."
     ],
-    "distinct_64_hex_values_records_only": 822
+    "distinct_64_hex_values_records_only": 822,
+    "sha256_type_record_count": 843
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -15173,7 +15175,7 @@
     {
       "date": "2026-12-24",
       "version": "2.32",
-      "change": "Reconcile actual PR197–200 scoped merge; 17 candidate artifact SHA-256 references and one historical actual merge reference, prior 1003 records unchanged. No operational pin promotion. Main ff4697e8afff275f50d7ef03678c7016b71ad15a.",
+      "change": "Reconcile actual PR197–200 scoped merge; 17 candidate artifact SHA-256 references and one historical actual merge reference, prior 1003 records unchanged. No operational pin promotion. Main ff4697e8afff275f50d7ef03678c7016b71ad15a. Legacy file_sha256_count 827; separately explicit exact SHA256-suffixed record count 843; legacy source aggregate not redefined.",
       "prior_registry_blob": "98bc7dd8c272bd345487e7b435e825767e50cf3d"
     }
   ],
