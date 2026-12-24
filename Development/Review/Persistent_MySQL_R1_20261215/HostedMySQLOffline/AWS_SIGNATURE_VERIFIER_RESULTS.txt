@@ -1,0 +1,14 @@
+test_authenticated_request_and_receipts_cannot_change (test_aws_signature_verifier.AwsSignatureTests.test_authenticated_request_and_receipts_cannot_change) ... ok
+test_cannot_substitute_new_signer_policy_with_old_anchor (test_aws_signature_verifier.AwsSignatureTests.test_cannot_substitute_new_signer_policy_with_old_anchor) ... ok
+test_empty_or_malformed_signatures_fail_closed (test_aws_signature_verifier.AwsSignatureTests.test_empty_or_malformed_signatures_fail_closed) ... ok
+test_evidence_bytes_cannot_be_omitted_or_changed (test_aws_signature_verifier.AwsSignatureTests.test_evidence_bytes_cannot_be_omitted_or_changed) ... ok
+test_exact_chronology_not_renewed_by_signature (test_aws_signature_verifier.AwsSignatureTests.test_exact_chronology_not_renewed_by_signature) ... ok
+test_external_policy_pin_and_distinct_keys (test_aws_signature_verifier.AwsSignatureTests.test_external_policy_pin_and_distinct_keys) ... ok
+test_signed_comparison_is_not_authorization (test_aws_signature_verifier.AwsSignatureTests.test_signed_comparison_is_not_authorization) ... ok
+test_wrong_detached_signature_and_role_swap (test_aws_signature_verifier.AwsSignatureTests.test_wrong_detached_signature_and_role_swap) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.010s
+
+OK
+EXIT_CODE=0
