@@ -1,5 +1,11 @@
 # BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
 
+## 2026-12-25 00:07 UTC 同批后续限定评估（Draft）
+
+Owner 于 2026-12-25 00:07:21 UTC 仅批准评估 B（不批准替代合同生效、源码/策略修改、实际密钥或 Grant）。此前独立复审固定 [PR #205](https://github.com/ccczzzh/CoupleJudge/pull/205) HEAD `04f73edf988989156ebee59d3aa70f8ccb6087a3` / Tree `5ba8d427bd2ed46aea1a604629b14c16e02fc5be`：方案1、3、4及六份中央文件/Registry 2.34 PASS_SCOPED；方案2 HOLD（外部实际 authority/witness 尚未建立）。保持 Draft 并复用已通过结论，只提出 B 的最小独立合同评估及外部权威选择缺口。实际 Main `a988f145cf3979b29fd6849c43645053ffb9574f` 不变。 B 仅在 Owner 明确另批接受独立 reviewer 无数字签名的差异、独立合同审查及受审最小接线后才可能用于非生产合成安装专项。保留三角色 A 和 G02 现行 verifier/入口；评估结果为 CONDITIONAL_DESIGN_ONLY，不可作为真实签名证据。DynamoDB 单表无独立 witness 仍 HOLD：官方 IAM 条件键不能直接强制 attribute_not_exists 表达式；建议下一步只评估 S3 provider-side WORM/版本化条件写作为一体化候选（不创建 bucket、不设 retention），如无法证明独立权威、权限防篡改或退出条件继续 HOLD。两项真实能力均未验收。 P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+[评估和下一决策](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-25单-owner-b-合同限定评估与外部-authority-选型停点)。日终四项仍 PENDING；E-drive 和独立恢复 NOT_EXECUTED。不得提前开机、配置云服务或签发密钥。
+
 ## 23:35 后四项真实前置准备（当前草案）
 
 #201–204 修正后联合限定独立复审 PASS_SCOPED；Owner 23:25:11 UTC 明确批准固定顺序合并。实际 Main `a988f145cf3979b29fd6849c43645053ffb9574f` / Tree `19b6e7be3df6bc99424ca58fa715511b6867ab0e`，4/4 合并 Tree 与 28/28 最终变更路径 Blob 真实回读匹配；Registry 2.33 为1029条，既有1021项逐条保留。21项受影响方法为开发方测试（同一集合两个 Python 版本，不累计），#201/202 13项历史方法复用。独立复审为固定源码与证据范围，不声称独立测试运行或 CI PASS。 Owner 23:35 UTC 批准连续完成四项 P0-26 真实运行准备（仅方案/准备，不授权实施）：(1) 三角色真实信任/单 Owner 例外决策；(2) 持久协调器与外部防重放见证；(3) 同 Guest supervisor 及安装分阶段准入合同；(4) 新双机成本、身份、限时与退出审批草案。四项准备已交付同一限定文档候选，尚未独立复审、未获实际配置或运行授权；无新源码、无新 P0、无重复测试。真实签发者/外部权威账本/实机执行 ingress 与新 AWS 前置 HOLD。 P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。

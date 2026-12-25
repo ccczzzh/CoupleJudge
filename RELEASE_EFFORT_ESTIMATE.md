@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN V1.0 — 剩余开发工时估算
 
+> 2026-12-25 — #205 方案1/3/4 PASS_SCOPED，方案2 HOLD；Owner仅批B评估，真实签发/witness/安装尚缺。64–109 / 70–121h 条件预测、实际 UNKNOWN、预算 TBD，未扣减，未产生新增 AWS 费用。 [台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
 > 2026-12-24 — #201–204 限定合并完成，四项真实运行前置准备草案完成待独立审核；未建立真实签发者、协调器、监督器或新 Guest。条件工时 64–109 / 70–121 h、实际 UNKNOWN、预算 TBD 不变；历史费率的双机48h基础情景约$2.99未扣额度、不含其他服务/数据等，非实时报价或账单；详见[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
 
 > 2026-12-24 — #201–202 限定通过，#203/204 CHANGES_REQUIRED 已提交最小离线修正待复审（21项受影响开发方法，两解释器同集合）。64–109 / 70–121 h 条件预测，实际 UNKNOWN、预算 TBD；无实机验收，不机械扣减。 [执行台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。

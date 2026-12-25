@@ -746,3 +746,46 @@ Owner 23:35 UTC 批准连续完成四项 P0-26 真实运行准备（仅方案/�
 | 4 双机申请 | 成本计算/新 T0/配置/退出草案完成 | 新账单/额度、当期价格、实际资源批准/身份均 HOLD；先不启动机器 |
 
 **本轮建议先批准评估真实授权 A/B 和外部 authority，而不是先租机器。** 联合独立只读审核此文档范围，明确是否认可可行性与最小实施路径；不签发执行门禁，不创建任何真实资源或密钥，未改变现行代码，未测试/重跑任何历史测试（只读资料/源码与此前固定证据核对）。每项必须有实际证明后才可申请下一具体操作。工时 64–109 / 70–121 h 条件预测不变（实际 UNKNOWN、预算 TBD；以上费用是独立基础双机情景非实际支出）；不以计划完成虚减现场工时。日终前置仍 PENDING，E-drive、独立恢复未实测。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+
+## 2026-12-25｜单 Owner B 合同限定评估与外部 authority 选型停点
+
+Owner 于 2026-12-25 00:07:21 UTC 仅批准评估 B（不批准替代合同生效、源码/策略修改、实际密钥或 Grant）。此前独立复审固定 [PR #205](https://github.com/ccczzzh/CoupleJudge/pull/205) HEAD `04f73edf988989156ebee59d3aa70f8ccb6087a3` / Tree `5ba8d427bd2ed46aea1a604629b14c16e02fc5be`：方案1、3、4及六份中央文件/Registry 2.34 PASS_SCOPED；方案2 HOLD（外部实际 authority/witness 尚未建立）。保持 Draft 并复用已通过结论，只提出 B 的最小独立合同评估及外部权威选择缺口。实际 Main `a988f145cf3979b29fd6849c43645053ffb9574f` 不变。
+
+### 1. 最小必要性、历史复用及不可等效之处
+
+前置核对实际 Main/AGENTS/中央入口/TODO/Registry/LL/最新 Handover/协作政策及现有 verifier、ledger、trust ingress、install executor。沿用上一固定候选的 Reusable 检索及 CJ-LL-111/116/117/118/125/133，未发现可直接复用的 AWS 单 Owner 真实签名执行合同。复用 [#136](https://github.com/ccczzzh/CoupleJudge/pull/136) 的独立 AI 会话＋Owner 一次授权理念；实际 #136 固定合并改动是 Hosted Protected Environment 取消第二个 GitHub 身份强制审批，保留可信 Workflow/Run/Environment 和平台 secret 释放，**不**构成 AWS reviewer 数字签名的替代权限。复用 #192、#197/#199/#201 的 canonical bytes、精确 pins、Ed25519 verifier、role policy、root-owned trust loader、expiry、历史一次性合同；#198/#202 local marker 与 witness 比对只作本机证据，#203/204 原始 capture 和安装 handoff 只作实际原件可验证要求。不得把 GitHub 审核评论、AI 文本、普通 SHA 或同 Owner 控制的不同密钥声明为 independently signed review。
+
+现有 A 实际 SOURCE：`aws_signature_verifier.py` Blob `c9e9d865fd02f5f7d9434df3d37f25400736ee2c`，`aws_authorization.py` Blob `965fc11d4aa405aabb9c33d61a646f91c97b29b2`、`aws_trust_ingress.py` Blob `f7d40d5ea947df35d438030f3b0da054bdb3c5e4`。A 严格三角色、公钥互异、签名及原始 evidence bytes 验证；`STAGE=G02_SYNTHETIC_0009_RESTORE_0010` 和已签 review/owner scope、原时限吻合。B 不能以生成第三个自控 key、Owner 代签 reviewer 或将 review hash 当签名的方式通过现有 A。Owner 授权此次是**评估**，不批准例外本身。
+
+### 2. B 的限定替代合同（提案，不修改 A、不激活任何入口）
+
+**风险差异与可行性结论：** B 可形成受限合成安装场景的 Owner-attested-review 方案。保留实际未参与开发/修改的独立 AI 会话审查、Owner 从实际获准渠道收到完整原件并逐项确认、进程/代码/云资源隔离、一次性外部权威、原截止和真实连续记录。机器可验证 Owner 签名及其对明确原件的确认，而**不能自行证明独立审核者真实身份、独立私钥或报告作者的密码学签名**。Owner 签名不能证明他未制作/修改报告。与 A 不技术等效；如果项目要求独立审核者的数字签名或防恶意 Owner，这个方案不可接受，继续 HOLD，不能降级。只有 Owner 单独明确接受这项差异、独立评估人确认剩余风险在隔离合成 scope 内可接受并准予最小合同整改后，才可起新的实施候选。用户真实/生产数据、发布和 G02 正式业务执行继续适用原规则，不自动推广 B。
+
+| 输入/主体 | 最小拟议要求（非实际 key 或授权） | verifier 可断言 / 不可断言 |
+|---|---|---|
+| 固定 Request 原件 | 由选定的独立协调进程构造，保留 `attempt=1`、exercise、明确 stage、固定 Source/Recovery 真实 pins、精确代码/制品/plan、host boot/challenge、绝对截止、policy/enrollment/authority anchor；request coordinator 专用签名 key，根控不外传，Owner 另外持有 final key。 | 数字签名来自复核过的 key；不证明两台设备或两个人独立，私钥泄漏/身份不明即 HOLD。 |
+| Independent AI Review 原件 | 未参与候选编写的另外会话基于实际固定对象检验；保留其从既有授权渠道获得的原始完整报告的不可替换 hash、source reference（隐私证据只入私有）、reviewed_at、精确 request_sha256 与实际 review 批准的 stage/pins/scope；报告要求明确该阶段执行边界，既有 offline PASS_SCOPED 不能当作真实执行审核。 | 可比较原件、hash、时序、字段；不声明 AI 真实签名/身份或独立控制账号。缺实际独立报告、不符、模糊或审查范围不足即 HOLD。 |
+| Owner 最终确认 | Owner 本地独占最终 signing key（非 SSH key，非代理保存、不得入 Guest/GitHub/chat；未创建）。在回读版本、真实身份、原件、剩余时间、阶段及外部 authority 后，以新隔离 domain 的规范 Ed25519 预映像签署 request hash、review 原件 hash、review receipt hash、角色+policy/enrollment/authority pin、scope/stage、challenge、expires，显式记录 `OWNER_ATTESTED_REVIEW_NOT_REVIEWER_SIGNATURE` 并准确声明审批内容。Owner 仍须独立具体批准允许的变更与风险；本次未签名。 | 证明经认证 Owner 对这些具体 bytes 签名，不证明原审核者签名或报告真实性；真实身份/custody/撤销要另审。 |
+
+**最小源码合同边界（尚未批准开发）：** 为 B 使用显式新 version/domain/policy 指定的窄 scope，明确不同于 A、不可回退、不可通过把签名角色删减使旧 A 接受 B。新物件可复用 canonical/strict duplicate-key rejection、`hex64`/签名比较/真实 evidence byte-bound、原时钟、path/ledger 检查，但保留 A 的三个 roles、原 G02 入口和两个 install ingress 的无条件 HOLD。外部 policy pin 不能来自请求方，根控独占材料、key lifecycle、正向 revoke/drift/expiry 需实证；不得向公开仓或 provider 服务传私钥、凭据、账户身份、真实报告或数据。发布新合同之前须由独立审查明确最小影响，并由 Owner 单独决定是否实施（本次只评估）。
+
+**范围与顺序：** 优先评估限定于新空 Guest 的 6包 NO-START 合成安装前置（非生产、无业务数据），把只读/传输、guard+simulation 写入、正式 install 分成三个不可互换的 scope，前两阶段验收原件齐备后才签下一阶段请求；每一阶段精确 host pair/target role、attempt、immutable plan 和一次性域需在新合同定义，不用旧 `G02_SYNTHETIC_0009_RESTORE_0010` 当安装许可。一次性 key 由独立选定 authority 与 exercise/stage/target-slot 固定绑定；同一 slot 不因任意新 nonce、重新发 request、换 host/boot、重开窗而拿到第二次资格。Source 与 Recovery 如分开安装应分别预先固定 slot、授权和身份，源通过后才提出恢复；未知时仍封存且禁止自动恢复。新原始期限不超过获准短窗口和新外部生命周期，时钟/队列/recorder 等预留超限不进入；系统启动和后置实际 NO-START 另独立审查，不能由 B 审批本身替代。
+
+**最小独立验收矩阵（计划，未执行）：** 正向仅证明 approved B contract 原件与两个真实签名匹配；拒绝缺报告或未覆盖真实 stage、来源不清或 same-developer review、review/raw/Owner/request/key/policy/enrollment/authority pin 篡改、错版本/角色/域、过期/未来或时钟倒退、scope drift、重放、改 challenge/host/plan、A/B 混用、私钥/签名来源不可确认、旧 G02 grant/sample/mock 替代及任何失败后重试。对于报告实际独立性不能自动验证的分支，记录明确证据等级，依赖真实 independent session review 及 Owner 原件确认，不设计一条永远 PASS 的布尔捷径。B 仍然依赖外部真实见证、真实安装 supervisor/最小权限和 continuous NO-START 原件、真实 Guest 身份，均未建立。
+
+### 3. 继续限定评估外部 authority（步骤2 HOLD 原因：单 Owner 不是独立控制主体）
+
+当前只读依据：[DynamoDB Write condition](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html)、[IAM supported actions/condition keys](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html)、[strongly consistent read](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html)。DynamoDB 的 PutItem 授权允许创建或替换 item，公布的 PutItem IAM condition keys 中没有强制请求具备 `attribute_not_exists` 的通用表达式键；能够调用 PutItem 的非受控程序可能不使用条件写。限制 key prefix/attributes 和删除权限还不能防 administrator 改策略、重建/restore table；独立高水位原件若也由同一个可变 authority 控制，仍可能一起回滚。此前 #205 HOLD 不能凭同 Owner 管理 GitHub/本机两个存储即解除。若 Owner 能提供不同控制主体的真实 witness、可信外部根/限制策略、有独立持久 proof，可另选单区 DynamoDB+该 witness；现无 such actual evidence。
+
+**在当前单 Owner 情况下的优先评估建议（不是选型授权）：** 考虑用 *一个* 独立于两台 Guest 及其本地磁盘的 S3 conditional-create/versioned WORM service 作为权威 marker 及高水位来源，避免 DynamoDB 再叠加一个没有独立性的见证存储。只有实际独立评审接受由 AWS provider enforcement 提供不可删除旧版本的边界、并确定符合当前 privileged rollback 威胁模型，才能继续。公开官方文档证实 [If-None-Match conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html)、[policy enforcement](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes-enforce.html)、[Lock compliance](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html)、[delete marker/retention caveats](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html)；不证明具体 Free Plan、Account、bucket 或权限已有。Compliance 保护指定 version、不可提前删改或缩短，普通 delete marker/新版本仍可能出现，不能仅检查 current HEAD。Guest 无 AWS 凭据，Owner approval key offline，真正 authority and restricted coordinator actor must be verified independently of request/Guest. 不允许自动 rollover 到新 bucket/account 或取得另一 version 替代旧记录。保留条目最小只含摘要/范围/sequence/receipt 元数据，不放用户数据、私钥、完整 review 或敏感原件；有具体隐私与费用约束后再审。
+
+**如获批准评估 S3，最小协议边界：** 预先外部固定 account/bucket/region/key namespace、versioning/lock config 和 policy bytes、principal/retention/cutoff。仅受信独占协调器单次条件创建固定 stage/slot key（要求 `If-None-Match: *`，checksum、明确 compliance retention，验证 provider response 和 version ID、全部历史版本及 delete marker、实际 retention 等），拒绝权限漂移/多 version/marker/任何历史消费；原版本在保留期内不可删除提供外部历史见证，但不能把只有本地保存的 expected bucket ID 或当前 object 存在当真权限证明。写前/写后强一致实际 readback 和独立高水位保全（来源/认证方式须另核实）、拒绝任何不完整 inventory、SDK retry=1 与未知停止。测试并发冲突、恶意缺条件写、delete marker 后条件成功的反例、版本覆盖/复用、权限改变、锁配置撤销/缩短失败、全历史不可读、coordinator reboot/clone/rollback、网络响应丢失、权威重建、clock expiry，均不准再次 dispatch。对于可任意编辑 policy 或控制 coordinator/Guest root 的敌手，云存储锁不能阻止其直接 bypass verifier/发送操作；必须明确实际权限边界及外部验证方式，不得悄悄放宽此前管理员/rollback 排除条件。若需要抗恶意 Owner、独立账号管理者未取得或 provider WORM 不足，仍 HOLD，而非通过单 Owner B 自行移除该要求。
+
+**保留/退出冲突：** 不实际开通 Object Lock 或写锁版本。需先核验当前 Free Plan 服务/价格与 IAM 能力，明确最晚 grant+receipt expiry 必须早于 retention 截止，且 retention 期满后留足独立核对/完整删除的时间；例如设计评估候选新 48h 生命周期，全部授权截止≤T0+36h，短记录不可删除保留至所有授权过期并可完成末端核验的已批准时刻，且能在新绝对退出前完成专项保留资源退出。无可行 retention 窗口、不接受不可提前解锁/费用风险或不能取得实际版本证据则不选 S3。严禁把历史已退出 AWS 的 T0 延长；新 authority/bucket 创建先于双机时须明确其自身独立生命周期，不通过先创建 coordinator 绕过整体费用/退出门禁。只有另行授权具体非生产合成 authority capability 验证后才可能实测；此次无 AWS 操作。
+
+### 4. 停止点与下一项 Owner 决策
+
+1. 按此次授权，B 已完成限定技术可行性讨论，待独立审查 B 的差异、stage 及最小合同边界；本次未批准未来实施。若独立审查坚持三数字签名/独立账号控制，B 保持 HOLD。不得将 Owner 此次选择用于 key/signing/Grant。
+2. 外部协调仍 HOLD。需 Owner **另行选择仅评估** S3 合规版本锁是否满足现有威胁模型（推荐，尚不创建），或提供 DynamoDB 的真实独立 witness/权限主体与绑定证据。若没有可独立保全的真实权威且 provider WORM 不足，停止本路线，复用上述分析，不再加 Mock。
+3. 原 #205 方案3/4 PASS_SCOPED 保留、不重审；真实 supervisor 与新 Guest 入口仍须单独授权，机器不提前启动。当前只更新现有 Draft 的必要文档范围，Registry 2.34 无技术身份变化，保留原1030项；历史独立报告固定对象保留。无新源码、无密钥、无测试、无云服务读写、无运行或合并。工时64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD 不变。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
