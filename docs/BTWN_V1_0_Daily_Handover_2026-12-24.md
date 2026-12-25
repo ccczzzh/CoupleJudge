@@ -1,5 +1,11 @@
 # BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
 
+## 2026-12-25 11:59 UTC B 最小实施合同草案（Draft）
+
+2026-12-25 11:59 UTC — #205 固定前一 HEAD `59bb0acc0b94b9020a06bc029c0d6f4479d8fd5b` B 合同设计独立 PASS_SCOPED、S3 HOLD。Owner 明确接受 B 无 reviewer 数字签名的限定差异，仅批准非生产合成安装实施合同设计供独立审核（不批准生效、写源码或运行）。新 B domain/精确对象和双签名绑定、分阶段 READBACK / GUARD_SIMULATION / INSTALL_NO_START、固定 target slot 及外部消费/时限合同草案交付；保留旧 A/G02、原 #200/203/204 及 trusted ingress HOLD，S3 外部 authority 未建立。无新源代码、测试、资源、Grant 或合并。Registry 2.34 原1030项不变。
+
+[合同和停止点](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-25-b-最小实施合同草案)。日终四项仍 PENDING；E-drive 与独立恢复 NOT_EXECUTED。
+
 ## 2026-12-25 00:37 UTC S3 限定评估（Draft）
 
 2026-12-25 00:37 UTC — Owner 仅批准 S3 方案评估。结论 CONDITIONAL_DESIGN_ONLY / ACTUAL_AUTHORITY_HOLD：单专用 versioned S3 COMPLIANCE + provider-side conditional create 优先于 DynamoDB 单表，但必须独立固定 authority anchor、显式权限约束、完整版本/marker 历史、精确锁版本与实际独占 dispatch。不能替代独立 reviewer、可信 supervisor 或防完全控制账户的恶意 Owner；不可提前解除合规保留，必须先独立审核新48h方案中操作、保留与清理截止、实际 Free Plan/费用和退出风险。旧 AWS 已退出，不重开；保持 Draft #205、Registry 2.34（1030条）、A/G02 与所有既有门禁。无新代码/测试/AWS 操作或授权。

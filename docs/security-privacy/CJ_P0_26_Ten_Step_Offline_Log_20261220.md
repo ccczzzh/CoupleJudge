@@ -830,3 +830,58 @@ Owner 2026-12-25 00:37:08 UTC 仅批准评估 S3 方案，不批准任何 AWS �
 | 外部根与时限 | 独立固定 authority anchor、真实 actor/scope/session 和 supervisor 的接线证据；不存在独立根、权限无法确认或管理员威胁无法满足均 HOLD；验证48h约束及保留截止后的 exact-version/marker/专用 bucket 退出，回读所有批准资源和费用；不扩大为运行安全验收。 |
 
 **停止点：** 本轮只交付 S3 方案与明确可行条件。独立审查仅核对 #205 B 合同增量与 S3 增量（前轮方案1/3/4 既有范围不重审），首先判断是否接受上述威胁模型以及固定 retention/限时设计；如不接受，不创建资源且不继续叠加 Mock。如接受，仍需 Owner 单独批准最小非生产合成 capability 验证、风险/实际账户/费用/绝对期限/退出协议，再进入后续真实测试；实际安装、Grant、G02 另行申请。保持原 A 或 G02 verifier、ledger 及 install ingress，未改任何代码/Workflow、未签发密钥、未执行测试、未访问 AWS 账户、未合并或修改运行授权。Registry 2.34 原1030项保留，无新技术身份。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD 不变。
+
+## 2026-12-25 B 最小实施合同草案
+
+**授权与基线：** Owner 于 11:58 UTC 转交独立审核（固定 [#205](https://github.com/ccczzzh/CoupleJudge/pull/205) HEAD `59bb0acc0b94b9020a06bc029c0d6f4479d8fd5b` / Tree `d33a1ff9cc369b405874182c805b3d52da675139`），B 设计 PASS_SCOPED、S3 外部 authority HOLD。实际 Main `a988f145cf3979b29fd6849c43645053ffb9574f`。11:59:25 UTC Owner 明确接受限定差异，并仅批准准备最小实施合同设计供独立审核：Owner 对真实独立 AI 审核原件的确认不是 reviewer 数字签名，也不证明 reviewer 密钥或独立人类控制。只考虑非生产、合成安装前置；不将该差异推广至正式 G02、生产或发布，也不接受由同一 AI 开发并自审。尚须独立审核确认风险/实施合同可接受及后续实际独立授权。不是源码、密钥、Grant、S3 或运行批准。S3 保持 HOLD。
+
+### 1. 复用边界及最小改动计划（本轮不实施）
+
+固定 Main 的有效组件均保留；不再重写旧授权或安装流程：
+
+| 已有组件（固定 Main 路径；Blob） | 复用与保留 |
+|---|---|
+| `HostedMySQLOffline/aws_authorization.py` `965fc11d4aa405aabb9c33d61a646f91c97b29b2` | 复用严格 canonical evidence、适用 AWS host identity 形状、chronology 与原时限 helper；现有 STAGE 为 G02，不能直接将其 `evaluate_candidate()` 的成功转换为 B 安装许可。 |
+| `aws_signature_verifier.py` `c9e9d865fd02f5f7d9434df3d37f25400736ee2c` | 复用已审 `cryptography` Ed25519 verify/byte digest 机制和异常拒绝，不修改三角色 ROLES、旧签名域或旧 verifier；不可用 B 角色调用旧接口。 |
+| `aws_trust_ingress.py` `f7d40d5ea947df35d438030f3b0da054bdb3c5e4`、#198/#202 | 复用 root-only O_NOFOLLOW / fstat / readback 和既有 ledger / witness 比较；旧三角色 enrollment 不替换；根控目录、当地时钟、外部 authority 未证明，本地原子 marker 不等于持久外部消费。 |
+| `aws_install_no_start.py` `170a413a4758f0265e1a05a6ed7969cd1e4bac1e`、`aws_install_executor.py` `3d05e7924e8ccab24d444bda30e470fd3174eb9e` | 复用六包实际 byte pins/计划、完整依赖/guard/simulation/NO-START 比较器和固定命令；当前 `_execute` 在 `consume_install_approval` 之前已经执行 staging/guard/simulation，不能简单把 B 检查插入该消费点便授权全部前序写入。两个 trusted-ingress 入口和 live HOLD 保留。 |
+| #203 `aws_guest_readback.py`、#204 `aws_install_evidence_handoff.py` `e2b062b6d2b204aa9f5d915b4bebe801d76d94e0` | 复用已受审原始 capture、同源绑定、partial/UNKNOWN_NO_RETRY 证据及 install 验收；不把来自调用者的哈希、prepared plan 或通过的离线比较当作真实 supervisor receipt。 |
+
+未来经另行审批实施时，仅新增显式 B 非激活合同比较与必要受影响定向测试，优先一个小模块（候选名称 `aws_owner_attested_install_authorization.py`）；已有通用严格解析、字节校验、Ed25519 验证、路径与证据检查直接复用，必要提取纯 helper 需证明 A 行为不变，不复制整个旧 verifier 或扩大依赖。后续真实受信阶段执行接线另审，本轮既不改 `_execute`、也不提供 live dispatch、key generator、签发工具、默认配置、模拟 authority 或可执行命令。以设计验收后再批准源码实施为停点。
+
+### 2. 候选 B V1 精确合同（待独立审核，不是现有代码）
+
+静态 scope `AWS_SYNTHETIC_SIX_DEB_NO_START_INSTALL_PREPARATION_ONLY`，evidence grade `OWNER_ATTESTED_REVIEW_NOT_REVIEWER_SIGNATURE`。schema 常量分别为 `CJ_P026_B_INSTALL_POLICY_V1`、`CJ_P026_B_INSTALL_ENROLLMENT_V1`、`CJ_P026_B_INSTALL_EXPECTED_PINS_V1`、`CJ_P026_B_INSTALL_REQUEST_V1`、`CJ_P026_B_INSTALL_REVIEW_RECEIPT_V1`、`CJ_P026_B_INSTALL_OWNER_ATTESTATION_V1`、`CJ_P026_B_INSTALL_ED25519_V1`、`CJ_P026_B_INSTALL_SLOT_V1`。所有结构均严格 exact-field canonical UTF-8 JSON（既有 `canonical` / `json_object` / `digest` 约定，拒绝 duplicate keys、额外/缺失字段、错误类型及非规范字节；摘要为 lowercase hex SHA256，时间整数 UTC epoch；无浮点/隐式 cast/宽松 alias）。结构化记录使用现有 MAX_GRANT/适用 enrollment 上限；原始 report/Owner 原件单份≤既有 MAX_EVIDENCE_BYTES（4 MiB）；较大的 #203/204 原始 capture/trace 使用其已审独立字节上限及固定 manifest，不套用小 Grant 限额、不截断原件。固定非空二进制签名为 64 bytes；两枚 Ed25519 公钥为不同 32 bytes，角色仅 `request_authority` / `owner`，不设置 reviewer key、假签名、伪 role 或 `reviewer_verified=true`。
+
+| 原始对象 | 精确顶层字段（候选）及约束 |
+|---|---|
+| Policy | schema, scope, evidence_grade, risk_acceptance_sha256, ledger_anchor_sha256, slot_manifest_sha256, role_keys。role_keys 仅两角色固定 key；risk acceptance 绑定经独立审核的 B 限定风险合同及 Owner 原始确认，不是本次设计通过即生效；实际批准范围不得由请求选择。 |
+| Enrollment | schema, scope, policy_sha256, ledger_anchor_sha256, slot_manifest_sha256, expected_pins_sha256, role_identity_evidence, review_channel_binding_sha256, not_before, expires。两个不同 role identity 原始摘要，review channel/source 原件另有可验证固定 pin（不等同 reviewer public key）；trusted coordinator 在 request 之外固定本 enrollment digest，不能从前置请求任意选择；根控路径复用 read-only 检查，不覆盖 A 目录内旧合同。 |
+| Expected pins | schema, scope, exercise_id, authority_epoch_sha256, slot_manifest_sha256, source_host, recovery_host, target_role, stage, boot_id_sha256, window_binding_sha256, installation_manifest_sha256, exact_stage_plan_sha256, previous_stage_evidence_sha256。host 复用既有 HOST fields，只允许两个获批的不同账户/物理 AZ/实例/根卷/ENI/独立 Host Key；真实控制面、IID、Guest/Boot 证据必须原始校验并与独立 enrollment 一致。slot_manifest 原件列出此次 exercise 预先批准的 target+stage 全部允许组合及依赖，禁止由 request 或重新开窗增加 slot。所有阶段使用同一批准的真实 host pair 和绑定 source/recovery，禁止历史退出身份。READBACK 所需身份原件是此前已验收的新空机 bootstrap/Guest 身份，不要求尚未采集的安装前 inventory；其 previous_stage_evidence_sha256 指该实际首启身份验收，而非空值/虚构 preflight。其他两阶段指经独立通过的前一阶段原始证据和固定真实性 receipt。各阶段可有单独新 enrollment/expected pins 以绑定真实 evidence/window，但 external epoch/slot_manifest/固定 host 均不得因此更换；单一 exercise 权威在本地磁盘外。 |
+| Request | schema, scope, evidence_grade, exercise_id, authority_epoch_sha256, stage, target_role, attempt, challenge_sha256, policy_sha256, enrollment_sha256, expected_pins_sha256, slot_manifest_sha256, requested_at, expires。attempt 精确整数1；nonce/challenge 仅用于同次证明，不构成新 slot；固定 stage/window/evidence/plan/host 全部通过 expected pins 摘要绑定。请求先经真实 request authority 签名，再交独立审核。 |
+| Review receipt（无 reviewer 签名） | schema, scope, evidence_grade, request_sha256, policy_sha256, enrollment_sha256, stage, target_role, decision, reviewed_at, review_evidence_sha256, review_channel_binding_sha256。decision 仅 `PASS_SCOPED_B_INSTALL_STAGE_PLAN`；真实独立 reviewer 对当前 request、固定原件、stage/target/风险和适用前置进行审核。receipt 是报告交付与范围结构化记录，不是数字签名；必须保留真实私有报告原件和经 Owner 核认的独立会话/交付证据。不能由 developer 自填 PASS 替代，也不能从聊天中猜测原文真实性。 |
+| Owner attestation | schema, scope, evidence_grade, request_sha256, review_receipt_sha256, review_evidence_sha256, owner_decision_evidence_sha256, policy_sha256, enrollment_sha256, authority_epoch_sha256, stage, target_role, challenge_sha256, decision, issued_at, expires。decision 仅 `AUTHORIZE_B_STAGE_ONCE_OWNER_ATTESTED_REVIEW`；实际 Owner 原始决策单独留存，须明确同一 request/receipt/report 原件及阶段、窗口、风险、截止，摘要匹配且 distinct from review evidence；Owner 离线 key 在该原件确认后签署 attestation。不得把本次选择“批准实施合同设计”或此前一般管理窗口授权当作真实 stage approval。 |
+
+签名 preimage（候选）：canonical JSON 精确字段 `schema=CJ_P026_B_INSTALL_ED25519_V1, role, document_schema, document_sha256, policy_sha256, enrollment_sha256`。request role 只签 request schema、owner role 只签 owner-attestation schema；各自原始文档 SHA256 与被核验 raw bytes、外部 policy/enrollment pin 对齐。receipt 与 report 由 Owner attestation hash 同时绑定，不产生第三签名。B schema 不被 A 接受，A 不被 B 接受；不存在自动 fallback、版本转换或 common role omission。校验先进行外部材料与实际字节读取、exact schema/fields、固定 scope、role/key/enrollment/authority distinctness、完整实际 evidence 比对、严格前后顺序，再进行两个签名验证及同一阶段资格比较；任何异常、缺原件、权限不明、来源不明即 HOLD。只返回不可执行 immutable comparison，`runtime_authorization=HOLD, grant_consumed=false, installation_acceptance=HOLD`，没有真实消费或 lease 属性。
+
+### 3. 阶段、时钟及防重复
+
+| 固定 stage | 仅允许的未来范围 | 前置和明确禁止 |
+|---|---|---|
+| `READBACK` | 新空机、同 Guest 的既有 #203 只读前置检查/原始 evidence 采集；SFTP 另有独立 transfer-only 服务端验收和专项批准 | 已批准实际 bootstrap 身份/window，原始 host/boot identity，独立审核与 Owner 单次授权；无 guard 写入、无 dpkg/安装、无软件启动、无任意 shell 扩权。 |
+| `GUARD_SIMULATION` | 六包已验证的专用 staging、四个 unit 的 policy/marker/mask/condition、限定检查和固定 package-manager simulation | 同一真实 host 与完整 READBACK PASS_SCOPED、准确包库存/依赖闭包、SFTP 单独验收、原始 evidence/new current readback；在第一个 staging/guard 写入之前消费独立阶段授权；外部 recorder 必须早于首写启动。明确不调用实际安装命令、不加载镜像或启动服务。 |
+| `INSTALL_NO_START` | 单个固定 target 的六包限定离线 NO-START 安装及已批准必要 post-readback；不含 Python 四包 | 前一阶段完整 guard/simulation 原件独立验收通过，复核实际状态、staged bytes、guard、helper/trigger 及原始 supervisor/时限连续性；在实际安装前单次消费本阶段授权。仅使用受信同 Guest 执行 ingress。不得重复前一阶段写入或通过重建 guard/重试恢复未知安装；不得启动 Docker/containerd/MySQL 或 G02。 |
+
+每次只能使用当时批准的一项 stage 和一个 target slot；Source 先于 Recovery，Recovery 安装阶段须取得 Source 安装实机限定通过原件。两组不因重新登录、启动、修改 boot/nonce/challenge、重新签发或换 scope 获得第二次资格。当前 #200 的 _execute 把 guard 与安装同一函数内连续执行；真正实施必须先设计一个受审的窄阶段 checkpoint（已有 command/guard/post comparator 优先复用），不能在第二阶段重新调用从 pristine 状态开始的整个 _execute。任何跨窗口转换需同实际 Boot、保留现有 guard/continuous capture 原件、重新核验 live state 和独立授权；不能通过重开窗口重置截止。若固定计划与已装 guard 状态无法复用，则 HOLD，不清理/重装。
+
+`slot key = SHA256(canonical({schema: CJ_P026_B_INSTALL_SLOT_V1, authority_epoch_sha256, exercise_id, stage, target_role}))`，由独立固定 authority / slot_manifest 限制；不得加入可变的 nonce/boot/enrollment/window 改变同一 slot。外部 authority 未成立时仅能离线比较，不能仅凭 #198 本地 marker 推进真实操作。未来唯一协调器在全部 stage 前置验证后、首个对应副作用前，仅进行一次受信 reservation，并绑定实际 receipt/host/window/exact plan/authority version；已消费、冲突、响应未知、超时、崩溃、部分结果、所有权/身份漂移一律 HOLD/UNKNOWN_NO_RETRY。S3 方案2仍 HOLD，不能由 B 通过替代其信任或实际并发验收；真实 execution ingress 必须拒绝无有效原始 reservation 的调用，原始 receipt 丢失不恢复 dispatch。日志只保存最小摘要与状态，私有证据留获准渠道。
+
+时间要求：外部 exercise 以最早批准新 authority/资源变更为原始 T0；新 T0 尚未生成，本次历史48h不复用。请求起始、独立 reviewer 报告时间、Owner 原始确认/签署按严格顺序，`T0 <= enrollment.not_before <= requested_at <= reviewed_at < issued_at <= now < expires <= min(issued_at+1800, enrollment.expires, approved stage/window deadline, exercise operation cutoff)`；request 与 Owner expiry 必须精确一致，并预留既有 JOB_RESERVE，禁止未来 timestamp/过期、clock rollback、modification 或以本地时间漂移放宽边界。以可信原始 wall-clock 与单调 deadline 同时限界，重读 enrollment/authority/actual Guest/window；不能把 per-command 60s 当作重新计时，外层总 deadline（含 recorder、证据读回与撤离余量）不足即拒绝。原 #205 候选 +36h 操作截止/+40h retention/+48h full exit 仅方案，不是已批准实际时限。任一早期限优先。
+
+### 4. 最小实施验收计划（仅设计，未运行）
+
+独立 reviewer 优先复用 #197–204 已通过的严格解析/原件/签名/ledger/NO-START 设计与历史证据，不做全量重跑。未来经批准的最小新测试：单个 valid synthetic B comparison（不同两角色公钥/签名及 unsigned authentic-report-shaped fixture 只作形状，不证明独立实际来源）；role/key/域/版本/旧 A↔B 拒绝；非规范/dup/错 shape/长度/bytes；原件或 policy/enrollment/authority/receipt/expected pins/签名替换；无 report/Owner approval、错 review grade/decision、两角色证据相同、错 stage/target/window/slot/attempt/host/boot/prior proof；future/expired/drift/deadline reserve；stage scope 与 mutation ordering（guard 首写前授权、真实安装前不同授权）；same slot 改 nonce/重开窗/重新签发/未知结果不得重复；返回结构始终 HOLD 且无 live ingress；仅受影响旧 A verifier regression（若纯 helper 有实质改动）。先由独立审核确认这个小范围足够，再决定具体源码与测试清单，未运行或改变任何当前测试。
+
+**S3 独立事项不关闭：** [AWS Projects 账户模式](https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html) 区分 Builder ID Owner/实际 administrator role 与通常所述 bucket-account root；AWS 管理的组织策略及两个 project 不证明独立人类控制或具体 S3 权限。[AWS Settings Spend Limit](https://docs.aws.amazon.com/accounts/latest/reference/create-spend-limit.html) 需要 Paid Plan；[Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/bcm-lite-use-budget.html) 数据通常有8–12h滞后，不是8h清理窗口的强制成本上限。未来单独评估时须实际核查 account/role/policy/feature/Free Plan，固定资源、请求/字节数量及外部计时、实际费率；RetainUntil 仅代表版本可以删除，须指定 exit actor 在获准窗口实际删除 exact versions、markers、bucket 并原始回读；不依赖 Lifecycle 到点完成。不启用 Advanced Features 或 Paid Plan。当前不创建连接或资源，不批准进一步 S3 实施，也不把 Owner 接受 B 的签名差异当作接受恶意管理员威胁。
+
+**停止点：** 将本次 B 最小合同草案提交独立审核，判断 schema/角色/原件/阶段消费、与既有 A/G02/执行器隔离及风险接受是否合适；只有独立设计 PASS_SCOPED 后 Owner 再决定是否批准最小非激活源码实施。实际 trust enrollment、独立报告来源、S3 external authority、真实 supervisor 和 Guest 安装前置保持 HOLD，不开启新资源。旧审核及 #192–204 等复用。无新源码/Workflow、无测试、无 AWS 或运行操作、无密钥/Grant、无合并。Registry 2.34 原1030项保留。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD。
