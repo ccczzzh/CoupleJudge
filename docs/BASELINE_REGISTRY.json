@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.33",
+  "version": "2.34",
   "updated": "2026-12-24",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -42,7 +42,7 @@
       "CONTAINER_ID": 6,
       "NETWORK_ID": 26,
       "IMAGE_ID": 5,
-      "GIT_COMMIT": 76,
+      "GIT_COMMIT": 77,
       "GIT_TREE": 8,
       "GIT_BLOB": 38,
       "VOLUME_NAME": 1,
@@ -52,7 +52,7 @@
       "LOCAL_PATH": 2
     },
     "file_sha256_count": 835,
-    "total_records": 1029,
+    "total_records": 1030,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -14211,6 +14211,21 @@
       "candidate_git_blob": "f37ad588577d1893a92d60044acc5e966672cdc6",
       "candidate_parent_commit": "cc885fc354ead8c91475d111b92622d01c8baa37",
       "date": "2026-12-24"
+    },
+    "CJ_P026_AWS_REAL_PREP_FOUR_MERGE_20261224": {
+      "type": "GIT_COMMIT",
+      "value": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "object": "PR201–204 actual final scoped merge",
+      "status": "HISTORICAL_REFERENCE",
+      "verification": "Owner approved four exact candidates; actual merge parent order, 4/4 tree and 28/28 changed paths matched; Registry 2.33 prior 1021 retained. No operational authority.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-24｜P0-26 四项真实运行前置准备与最小决策"
+        }
+      ],
+      "source_url": "https://github.com/ccczzzh/CoupleJudge/commit/a988f145cf3979b29fd6849c43645053ffb9574f",
+      "date": "2026-12-24"
     }
   },
   "network_baseline": {
@@ -15327,6 +15342,12 @@
       "version": "2.33",
       "change": "Record eight exact #203/#204 remediation artifact byte references; preserve all 1021 previous records including original candidate. No operational promotion; independent incremental review pending. Main unchanged. Legacy file_sha256_count 835; explicit exact SHA256-suffixed type count 851.",
       "prior_registry_blob": "bd2af30511faa481c623f5e6e682f338bdd52884"
+    },
+    {
+      "date": "2026-12-24",
+      "version": "2.34",
+      "change": "Reconcile actual PR201–204 authorized scoped merge with one historical commit reference; all 1029 existing records retained; no artifact bytes/runtime/operational pins changed. Four preparations are design only.",
+      "prior_registry_blob": "625e01731836c08e2bfc9b3ccc31a3120cbd73ed"
     }
   ],
   "diagnostic_image_inventory": {

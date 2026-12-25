@@ -1,5 +1,13 @@
 # CoupleJudge / BTWN V1.0 — 剩余开发工时估算
 
+> 2026-12-25 11:59 UTC — B 限定差异已获 Owner 接受，仅最小合同设计待独立审查；真实外部 authority、签名信任、Guest、运行仍 HOLD。64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD，无可量化现场工时扣减。[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-25-b-最小实施合同草案)。
+
+> 2026-12-25 00:37 UTC — S3 外部协调器仅限定评估；实际能力、信任根和锁期退出仍 HOLD，费用/Free Plan 未回读，无新增 AWS 费用承诺或实际使用。64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD 不变。[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-25-s3-外部协调器限定可行性评估)。
+
+> 2026-12-25 — #205 方案1/3/4 PASS_SCOPED，方案2 HOLD；Owner仅批B评估，真实签发/witness/安装尚缺。64–109 / 70–121h 条件预测、实际 UNKNOWN、预算 TBD，未扣减，未产生新增 AWS 费用。 [台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
+> 2026-12-24 — #201–204 限定合并完成，四项真实运行前置准备草案完成待独立审核；未建立真实签发者、协调器、监督器或新 Guest。条件工时 64–109 / 70–121 h、实际 UNKNOWN、预算 TBD 不变；历史费率的双机48h基础情景约$2.99未扣额度、不含其他服务/数据等，非实时报价或账单；详见[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
+
 > 2026-12-24 — #201–202 限定通过，#203/204 CHANGES_REQUIRED 已提交最小离线修正待复审（21项受影响开发方法，两解释器同集合）。64–109 / 70–121 h 条件预测，实际 UNKNOWN、预算 TBD；无实机验收，不机械扣减。 [执行台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md)。
 
 > 2026-12-24 22:43 UTC — #197–200 已限定合并，后续四步只读信任/协调器/Guest/安装原件交接候选完成开发交付，28 个新定向方法通过（不同解释器不重复计数），待独立复审。64–109 / 70–121 h 条件预测，实际 UNKNOWN、预算 TBD。真实授权、Guest、持续 NO-START、MySQL/G02 验收尚缺，不机械扣减。 [本期台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-24真实信任与执行前置读回原始证据交接)。

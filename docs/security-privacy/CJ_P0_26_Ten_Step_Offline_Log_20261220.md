@@ -673,3 +673,215 @@ Owner 转交 23:12 UTC 独立报告：#201 `7caf4b6a08dadd62f16c4a98327daceb9629
 - [AWS_GUEST_READBACK_REMEDIATION_RESULTS_PY313.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_GUEST_READBACK_REMEDIATION_RESULTS_PY313.txt)
 - [AWS_INSTALL_HANDOFF_REMEDIATION_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_INSTALL_HANDOFF_REMEDIATION_RESULTS.txt)
 - [AWS_INSTALL_HANDOFF_REMEDIATION_RESULTS_PY313.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/AWS_INSTALL_HANDOFF_REMEDIATION_RESULTS_PY313.txt)
+
+
+## 2026-12-24｜P0-26 四项真实运行前置准备与最小决策
+
+#201–204 修正后联合限定独立复审 PASS_SCOPED；Owner 23:25:11 UTC 明确批准固定顺序合并。实际 Main `a988f145cf3979b29fd6849c43645053ffb9574f` / Tree `19b6e7be3df6bc99424ca58fa715511b6867ab0e`，4/4 合并 Tree 与 28/28 最终变更路径 Blob 真实回读匹配；Registry 2.33 为1029条，既有1021项逐条保留。21项受影响方法为开发方测试（同一集合两个 Python 版本，不累计），#201/202 13项历史方法复用。独立复审为固定源码与证据范围，不声称独立测试运行或 CI PASS。
+
+| 已合并 PR | 固定审查 HEAD | 实际 Merge SHA | 实际 Tree |
+|---|---|---|---|
+| [#201](https://github.com/ccczzzh/CoupleJudge/pull/201) | `7caf4b6a08dadd62f16c4a98327daceb9629ab10` | `54e542b0e6edf09c3754be4cd935da2b93d2786e` | `9ac75de5baf7257c74eb61439101ba648cbcbb5c` |
+| [#202](https://github.com/ccczzzh/CoupleJudge/pull/202) | `e499ef8016bba00988d6ef5383d98ea88461cf6f` | `40498527731da371fedbc66979cf38a4c4022910` | `5a1ec7cbf8f23d267939f6d18f3ca02fa2ef1ecf` |
+| [#203](https://github.com/ccczzzh/CoupleJudge/pull/203) | `5ece8feb959555c2706f3326e1ca583e5085d750` | `c26a2d1a2bfb15db0c9c266b675a81eade51923c` | `98b5c0dfb5a87fd328c44096c553b45f36342d3e` |
+| [#204](https://github.com/ccczzzh/CoupleJudge/pull/204) | `0a5a1f2acd24660d45368163f13e55bcb37ca6fe` | `a988f145cf3979b29fd6849c43645053ffb9574f` | `19b6e7be3df6bc99424ca58fa715511b6867ab0e` |
+
+Owner 23:35 UTC 批准连续完成四项 P0-26 真实运行准备（仅方案/准备，不授权实施）：(1) 三角色真实信任/单 Owner 例外决策；(2) 持久协调器与外部防重放见证；(3) 同 Guest supervisor 及安装分阶段准入合同；(4) 新双机成本、身份、限时与退出审批草案。四项准备已交付同一限定文档候选，尚未独立复审、未获实际配置或运行授权；无新源码、无新 P0、无重复测试。真实签发者/外部权威账本/实机执行 ingress 与新 AWS 前置 HOLD。
+
+### 0. 准备范围与复用决定
+
+固定基线 Main `a988f145cf3979b29fd6849c43645053ffb9574f`。按中央入口、AGENTS、TODO、最新 2026-12-24 Handover、LL 4.49、Registry 2.33、CJ-STD-001 v1.10、协作政策、Windows/Docker 规程、安全优先级和发行范围执行只读预检。公共资产库 README/INDEX/CONTRIBUTING/STANDARD、ADGF v1.0、RDC-STD-003 已读取；INDEX 按 supervisor、ledger、witness、signature、NO-START 等检索。历史 B4.8A supervisor 草稿（Blob `7ed611b1457e9e20c4aae7a79c7b27a60f98b7a2`）是 G01/应用业务 worker，不能充当 Debian 安装 supervisor；复用原始时限、父子进程、失败保留原则（#179/#184、CJ-LL-116/117/118/125），不改旧逻辑。现有签名、ledger、NO-START、镜像及证据 intake 直接复用；仅登记现有不能由模拟通过解决的实际依赖。无需重跑 R2/R3/R4、旧空机、#192–204。当前开放 Draft #105、#134 等不修改。单一协调写入者，四项准备相互依赖，合成一份实质方案增量和中央同步，非四个空 PR。无凭据、私有证据链接、AWS 真实账号/资源/网络值、私钥、实际 Grant 内容进入公开仓。
+
+### 1. 真实签名信任与单 Owner 身份决策（P0，准备完成／真实信任 HOLD）
+
+**复用：** #136（适用的既有 Hosted 单账号独立 AI 审核例外，仅其原范围）、#192、#197、#199、#201。现行 `aws_signature_verifier.py` 要求 role=request_authority/independent_reviewer/owner 三个互异 Ed25519 公钥及三个精确文档签名；`aws_trust_ingress.py` 要求外部选定的 enrollment SHA，身份引用各自不同、policy/ledger/expected-pins 实际 bytes 绑定、绝对根控路径 `/etc/couplejudge/p026-authority` 0700、四份文件0400、到期约束及前后回读。互异公钥或摘要并不能证明互异人或独立权限。现行单 Owner 协作安排未建立可独立签名的第二实际权威；未证明真实 Reviewer 签名能力，不能生成或假造该角色，不能用同一个人的三套密钥宣称独立。
+
+**决策 A（原合同不变，优先安全）：** Owner 提供真实可独立持有 reviewer 签名密钥的审核者/可信签发服务及身份确认渠道；request 由指定协调者独立构造规范请求、Owner 独立最终批准，实际 key custody/角色重叠必须披露并符合现行政策。任何角色无法独立认证则 HOLD。分别生成适用 signing keys（不复用 SSH host/Owner SSH keys），秘密不交给 AI/GitHub/Guest；只记录 public key、fingerprint、challenge 签名原件、身份绑定记录及证据 SHA，交独立审核；外部 coordinator 自可靠来源取得 enrollment pin。任一角色替换、撤销、expiry、错误 key、同 key/同证据、请求或 review 修改均拒绝；真实 custody 未验收前不创建 policy、不签发 Grant。
+
+**决策 B（单 Owner 现实备选，建议先让独立审查评估其可行性）：** 若确无可签名的独立审核主体，提出 *另行* 审核的 AWS 专项单 Owner 例外：独立 AI 会话真实核对固定 candidate 与原始证据，Owner 从本人已认证的交付渠道接收独立 review 原件并亲自对精确请求+review SHA+受限 scope 一次性签名。可保留 request coordinator 单独身份/机器密钥；Owner 确认 review 原件只证明 Owner 收取/确认事实，**不能假称 independent_reviewer 的真实独立数字签名**。与现行三签名合同不兼容，在原 guard 下仍必须 HOLD；需要 Owner 明确风险取舍、独立审查确认替代控制满足已有释放条件并批准最小合同/源码增量后才可实施。若独立签发是不可放弃的要求，B 不可用，不降级；不得直接绕过 verifier 或把 #136 例外扩展到 AWS。此方案不改变任何门禁、不生成真实 key。现阶段只要求 Owner 选择 A，或允许 B 进入限定合同评估（不等于批准 B 激活）。
+
+**真实交付条目：** 固定信任材料与原始签名/角色身份、外部 enrollment hash、同一 exercise/challenge/expiry、签发权撤销与可信 verifier 的实际来源；独立审核覆盖复用 #197/#201 拒绝路径，而非重复已通过本地测试。严格私有证据渠道。
+
+### 2. 唯一持久协调器、原子保留与外部 witness（P0，技术选型准备完成／真实外部权威 HOLD）
+
+**复用：** #198/#199/#202、CJ-LL-116/117/118。现有 `aws_once_ledger.py` 原子独占 marker/record、fsync；#202 root-owned ledger snapshot、外部锚 SHA 与 boot/challenge、snapshot、observed_at/expiry（最长300秒）比对。只证明本机受限 fence 和同一外部输入，不排除快照回滚、克隆或被管理员重置。历史私有 GitHub 审计仓保存独立证据，**不**作为实际 Grant 原子消费数据库，不从当前分支不存在推断从未消费。
+
+**选择：** 不新增常驻协调 EC2。推荐 Owner 控制面的一台明确指定的独占协调进程/设备（非 Source/Recovery），以外部条件写入证据存储作为唯一消费 authority 候选，Guest 无 AWS/私有仓凭据、IMDS 仍关闭；精确 authority account/region/资源 ID/权限/外部证据私有登记，尚未选定可用账户，不默认组织管理账户可写。比较：
+- **DynamoDB 单区单表**：按唯一 `exercise_id/stage/scope`（hash 由固定 once 合同导出）原子条件创建；`attribute_not_exists` 只能为第一次成功，使用表主键强一致回读，不以 GSI、缓存或流代替。此为最小事务候选，但可以被无条件 Put/管理权限覆盖、删除/重建，此条件并非 IAM 自动强制；必须只有受审 coordinator 能发请求，拒绝其他写入者，外部独立保全实际 table/ARN/创建身份、挑战、记录 hash 和历史高水位，验证不可用/删表/恢复克隆/rollback 均 fail-closed；销毁原 table 不使旧授权重新可用。管理权限隔离和见证独立性无法证明则不选。官方：[条件写](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [强一致回读](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html) · [PutItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)。
+- **S3 版本化条件写+Object Lock compliance**：若必须排除管理员直接删除已消费记录，评估只写一次的原始短记录版本，`If-None-Match: *` 及 bucket policy 强制条件写、拒绝删除及 delete marker，锁定版本、独立 pin bucket/account/version-id，检查全部相关版本和 retention；不是只用 current object（删除标记可令条件再成功），不是治理模式或普通版本控制。Compliance 模式不可提前删除/缩短，可能与48h全退出冲突，且账户删除或权限问题仍可能致不可访问。仅在 Owner 单独接受精确保留期限、费用、审批、验证及退出安排后可选；不得创建锁对象后才发现无法及时退出。官方：[条件写](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html) · [强制策略](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes-enforce.html) · [Object Lock 与删除标记](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html) · [Compliance 模式](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html)。
+- 推荐优先**评估 DynamoDB**与独立外部见证是否可满足已批准威胁模型；若做不到管理员隔离/高水位防回滚，则 S3 stronger candidate 需另立确切保留/退出授权，或者 HOLD。不在本轮创建任何新服务，不将服务提供商能力文档当成当前账号已验证功能；不因为已有 AWS 就降低安全要求。
+
+**最小一次性协议（设计，非上线代码）：** 前置签名及完整 pin 全部通过，绑定原始绝对时限、独占 coordinator 身份及同 Guest boot/会话挑战；在任何被授权 mutation dispatch 前，以服务端条件操作写不可复用的消费 marker，绑定原请求、review、Owner、计划、stage、资源、nonce、证据哈希、明确 expiry；同 exercise/stage 不能换 nonce/host 或另建表重新获得一次机会。独立 witness 从不同受信通道接收实际权威记录及高水位；核验后才允许同一不可克隆会话的单次发送；Guest 端还须在同一 generation 上原子拒绝重复，并绑定实际 command sequence、PID/cgroup 和原截止。不得从本地文件/旧 witness 重新获得执行资格。两台安装如分 Source/Recovery 授权需新独立 installation scope/once-domain 明确定义并审查；旧 G02 once-key 不可用作安装或替代切换 host 重新消费。历史 marker 保留为本地限定证据。
+- 响应成功必须直接回读对应记录、验证独立 witness 而非仅凭 HTTP；条件冲突、timeout、断连、未知应答、权限漂移、读回与原件不符、clock/boot/identity 变化均立刻 `UNKNOWN_NO_RETRY`；读回只作证据，不重新 dispatch，包括成功写入但尚未发送的失败状态。选择 SDK 时核实 *实际* retry 配置（单次尝试，禁隐式重试；官方[SDK retries](https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html)）。独立读回失败保留，不能自动 cleanup/重置，账户/表/证据版本不可自动替换。
+- 真实验收：两个并发请求至多一个保留有效；抢占/重复/替代 nonce/跨主机 clone、重启、磁盘回滚、服务端记录不可读/删除/改名/版本 drift、网络 response lost、落盘后不可达、coordinator Crash 后 resume 等最小增量负向案例均无第二次写/dispatch。外部 witness/账本自身完整性必须被独立核实；无可信 witness 或 root 可静默回滚时仍 HOLD。测试仅用新精确获准 synthetic challenge 和不发生写业务的专用 ledger，另批；本次不执行任何一项。
+
+### 3. 实际同 Guest supervisor 与 NO-START 阶段准入（P0，最小接线合同准备完成／代码和实际执行 HOLD）
+
+**复用：** #194 R3/R4 guards、#200 `aws_install_executor.py`、#203 `aws_guest_readback.py`、#204 `aws_install_evidence_handoff.py`；#179/#184 原期限与私有有界传递，#105 固定源码、#195 OCI 及 R2/R4 实际字节 6包57,390,584B 证据。#200 的两处 `_trusted_ingress` 与 `_require_trusted_filesystem_ingress` 当前均 unconditional HOLD，不允许任意 host callback、uid=0、Python fixture、env flag 或开一个 SSH shell 当作 live authority；#203 只读收集本身不是 supervisor，#204 原始字节绑定不是连续无启动证明。
+
+**真实实现前最小设计选择：** 采用独立的、实际新 Debian Guest 上由 Owner 另行批准的单一 root-controlled supervisor，利用现有 native systemd/cgroup 与固定进程/FD 边界（不得先起长期 Docker/额外 daemon）；外部 coordinator 仅给一次有明确角色和窗口的密封受限请求，通过经核实的固定传输入口送达，不能让 Guest 使用 IAM 密钥。必须有受信 root-only 入口、同一 root-only 文件写 ingress、独占所有权、无任意调用者、进程树/运行组及 PID starttime/boot/clock 绑定、命令 argv/executable/loader/interpreter/config/path ancestry pin、固定 env、cap、流式原始 stdout/stderr/exit（异常也保留）、绝对截止外部 watchdog；同一次 supervisor 上下文所有入口共用已验证授权、不能靠标志或 patch 私有函数解锁。系统服务由 PID1 启动可能不在 installer cgroup 内，故只核对 installer 进程树不等于系统无启动。确认原生完整事件来源可用且受信、预先测 recorder 不漏失/overflow、不被安装维护脚本控制；无法证明完整则 HOLD，不能只用轮询或最终状态替代事件。无原始事件来源、可信 supervisor 或合适工具时不为通过而临时安装未审依赖。
+- **授权分层（必要缺口）：** 当前 #192 `STAGE=G02_SYNTHETIC_0009_RESTORE_0010`，`evaluate_candidate` 绑定签发后 ≤1800秒且≤新 T0+48h，仅是非激活 G02 计划，不是安装批准。实际准备只读窗口/固定软件交付须有 Owner 授权；创建 staging、policy、marker、drop-in、mask 及模拟也会改变 Guest，须另有精确 guard+simulation 专项批准和一次性边界；看到实际 guard+simulation 完全符合后才允许提交单独的安装 authority。#200 现有流程在 `consume_install_approval` 前先准备 guards/模拟；不可将一个晚到的 install 批准追认为前面所有 mutation 的授权。需在独立审核后仅做必要的专用 ingress、前后分段和时限接线；真实 install 及后续 workload 的 scope/consume 不互换，不能提前签发可能依赖安装结果的完整 G02 Grant。上层完整 deadline 不因子步骤/窗口/重试重置。
+- **连续记录覆盖：** 外层监督/原始 interval 必须从 *第一项 staging/guard 写入之前* 开始，覆盖 #200 全部65条固定命令及写入前后观察，到最后 mask/回读、完整 transcript 密封止；现有 `begin_interval_capture` 位于实际 dpkg install 前，不能覆盖早期 guard 写入，故必须由真实外层 recorder 提供完整证据，#204 manifest 验证整个真实 interval。60秒单命令 cap ×65 只是各自上限，并非总时限预算（3900秒 > 原30分钟级别），实际批准前须明确按剩余单调时钟扣除真实采集/传输/停止预留，不能逐命令增加窗口；可用时间不足则不开始，未知停止不自动重跑。批准前离线完成 supervisor 代码最小增量的独立审核，再在有独立授权的新空机做只读 capability 与故障隔离验证。
+- **预检与制品：** 新两台完整 #203 capture，Source 历史缺失的 libgmp10/libmnl0/libnftnl11/libxtables12/libedit2 及全库存闭包要现场实核，Recovery 337项历史库存只参考。确认六包、四 unit、helpers、全部 maintainer/trigger、libc-bin/man-db reference-only 不安装、Python 四候选独立授权。SFTP transfer-only server-side restriction、无 shell/跨目录写、专用上传目录与短时 Owner /32 管理通道须另审；实际交付文件逐字节读回，不能仅信任 SHA 文本。禁止从公网拉包或启用宽 egress。
+- **guard+simulation 审核：** policy-rc.d 返回101，四 unit 持久/运行时 mask+独立 ConditionPathExists marker/drop-in；安装脚本可能尝试 unmask/enable/start，预先证明 helper 路径、masked-state、触发器、维护脚本、原始网络/nftables ruleset 和所有四 unit/pending jobs/process/socket/alias 初始状态。#200 精确六包装载/顺序，模拟输出实际变更集合（无额外升级/移除/包、无自动依赖下载安装）与固定 plan 完全对应。模拟/guard 只在自身审批内；任何异常保留原件和 guards、退出隔离，不 blind stop/restart/reload nftables（ExecStop 会 flush ruleset）、不删路径或重试。
+- **实际安装验收：** 与 #204 原始 capture 的外部摘要及同 boot/window/deadline 一致；实际六 trace originals（dpkg trigger、systemd journal、process/socket、guard path、network rule/route、supervisor）完整、无遗漏/截断/接收失序，原始 stdout/stderr/hash、实际 argv/exec receipt、空 job/无 daemon/no socket/no default Engine，整个区间 guard+marker 无禁区启动，结束后重施精确 masks/disable，读取实际 package inventory、工具 bytes、Group/GID、triggers、网络未漂移；独立审核原件后只签 installation NO-START PASS_SCOPED。任意丢失/超时/进程逃逸/不可确认均 HOLD，保留现场，禁止自动停止其他服务或清理。未验收实际 supervisor、守卫、最小安装入口；本次不执行命令，不安装任何软件。
+- NO-START 后还须 separate Engine generation/独占写入/TOCTOU、OCI manifest/config/Image ID/layers 实际 build、B4 历史 pin 不换不绕过、Helper/SQL/0009→0010、H3/G02、备份恢复授权；不提前跨门禁。旧 Hosted Run 不冒充 AWS。
+
+### 4. 新 Source / Recovery AWS 空机与费用/期限/退出申请草案（P0，申请准备完成／尚未授权创建）
+
+**复用：** #191 设计，已经通过的历史独立 Source/Recovery 首启和隔离管理窗口及退出证明。历史 T0 2026-12-23 16:05:44 UTC / 原截止2026-12-25 16:05:44 UTC 已关闭，指定实例/卷/ENI/VPC 退出 PASS_SCOPED，默认 VPC 保留；实际计费/credit 尚待回读。旧资源、IID、boot ID、地址和授权不能复用，旧截止不可重置。
+- **先于任何创建**：Owner 重新回读两个 Project Account、Billing/Free Plan 未启用 Advanced/Paid，余额建议≥$10，当前 SKU/region prices、Free Plan eligibility、剩余期限、只读 quota/现存资源/路由冲突。当前没有实际新账单、可用 quota、第三服务或可用性证据；若 Free Plan 受限不可升级绕过。官方 [AWS Free Tier plans](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) · [FAQ](https://aws.amazon.com/free/free-tier-faqs/)。若 coordinator 采用新增服务，必须先分别核对其 Free Plan、实际费率、限制、保留/退出及具体授权；不在基础双机费用内默认免费。先完成1–3项架构、真实信任可行性和实际 supervisor 候选独立审核，避免机器启动后继续耗费等待开发。
+- **候选资源上限：** 仅两 Project 各一台 t3.small Debian 13 amd64（官方 Debian AMI Owner、FreeTierEligible、product code、当前可用及独立历史审查仍须按实际 AMI 和 SKU 重新读回），London eu-west-2 两不同 physical AZ ID；每台20GiB encrypted gp3、baseline 3000 IOPS/125 MiB/s、CPU standard、DeleteOnTermination 及主 ENI DeleteOnTermination、IMDSv2 first boot only 后按已验收设计关闭 IPv4/IPv6 与 tags，SSM auto-management disabled 需新读回。专用不重叠 CIDR/VPC、SG 初始 inbound/egress empty、route local-only；默认 VPC/IAM/KMS 不修改，无 NAT/EIP/公网 DB/广域 egress。管理窗口仅 Owner 当时 /32、短时临时 IGW/route/SSH、严格 pin host key，结束退出会话→撤销 ingress→删除精确 /32 route→释放公网 IPv4→核对 VPC 无公网 IPv4/EIP→detach/delete IGW；不得保留开放窗口。新 AMI 若仍为旧精确固定 candidate 可复用旧设计与 MIME 结构审核，实际 MIME、signed IID、签名证书、boot/host key、EBS/ENI/AZ/SG/SSM/IMDS 仍须按新实例验证；[AWS IID 验签说明](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/verify-iid.html) · [区域证书](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/regions-certs.html)。仅审批必要变化，不盲重跑历史已关闭资源。Guest 两次不得同时开启管理窗口。
+- **预算计算（仅历史12-23 Owner price观察，非实时报价）：** EC2 $0.0236/台小时×2×48=$2.2656；gp3 $0.0928/GiB-month×40×48/720≈$0.2475（30日估计）；公开 IPv4 定价 [AWS VPC pricing](https://aws.amazon.com/vpc/pricing/) $0.005/IP-hour，保守双台48h 上界 $0.48，实际只在短窗可能更低。基础保守合计约 **$2.99**（未扣 credits 未含实际流量、税或其他服务；[EBS pricing](https://aws.amazon.com/ebs/pricing/) 仅支持按 provisioned capacity 计价方式，地域具体单价必须重新回读）。建议本次双机 credits 消耗预算≤$5，证实余额≥$10，不是自动费用硬限；账号/流量/新服务预计超过批准额、较快消耗、价格未知均不开始，预算提醒不是强制关机。实际最终账单单独读回，绝不宣称零费用。
+- **新时间界限（仅建议）：** 所有前置通过且 Owner 明确批准才定新 exercise T0=第一笔实际新专用资源创建的时间（从含网络资源的最早时间保守计）；绝对 ≤T0+48h，不继承/延长历史截止。新资源阶段设置 T0+24h 继续/退出评估、T0+36h 不再开启新的变更阶段，预留最多12h完整退出证据；如不能按时完成则停止新工作并取得/执行精确退出授权，不运行工作负载。外部协调账本保留不得与批准的退出期限冲突，若确需独立持久证据资源须提前单独批准精确保留/退出策略和成本；无授权不保留计费资源。每次批准管理窗口 ≤30分钟（读回窗口建议20分钟），真实 guard/安装/测量分别有原始时限及单次批准，不把新开窗当作全局时限重置。
+- **提交新资源批准时必须给 Owner**：账单 readback/eligibility/报价、目标账户与 physical AZ、精确资源配置与上限、拟采集的证据和拟写 API 授权清单、开始/停止/退出时间、管理公网 & no egress、Owner-only key custody、IAM 部分不可确认时 HOLD、异常处理和终止风险（空机、永久删除根盘须明确）。实际创建后先 exact resource IDs / tags 绑定、两账户分开 CloudShell、只创建批准范围；安装/Grant/SQL/数据库/迁移不包含于此空机批准。退出先签具体 instance/volume/ENI/VPC 等精确删除和不保留盘数据许可；错误 target/account 在写 API 前 fail-close；最终回读 terminated、卷/ENI gone、专用资源0，默认 VPC 保留；归档原始 stdout/CloudShell transcript、IDs、hash与账单分开跟踪。不得自动触发资源、创建付费项目或延长旧期限。
+
+### 5. 本轮结束与 Owner / 独立审查决策
+
+| 准备步骤 | 准备状态 | 真实验收状态 / 下一门禁 |
+|---|---|---|
+| 1 角色信任 | 方案A/B、证据清单完成 | 真实独立签发者 HOLD；Owner 决定维持A或仅评估B，独立合同审查 |
+| 2 外部协调 | 条件写/外部 witness 最小方案及反例矩阵完成 | 权威主体/实际服务可用性、独占/anti-rollback HOLD；选型及授权另批 |
+| 3 supervisor | 最小接线、命令阶段与原始覆盖要求完成 | 受信双 ingress、stage 专用授权合同、实际 watcher/capability HOLD，先做必要真实接线审查，不重复 Mock |
+| 4 双机申请 | 成本计算/新 T0/配置/退出草案完成 | 新账单/额度、当期价格、实际资源批准/身份均 HOLD；先不启动机器 |
+
+**本轮建议先批准评估真实授权 A/B 和外部 authority，而不是先租机器。** 联合独立只读审核此文档范围，明确是否认可可行性与最小实施路径；不签发执行门禁，不创建任何真实资源或密钥，未改变现行代码，未测试/重跑任何历史测试（只读资料/源码与此前固定证据核对）。每项必须有实际证明后才可申请下一具体操作。工时 64–109 / 70–121 h 条件预测不变（实际 UNKNOWN、预算 TBD；以上费用是独立基础双机情景非实际支出）；不以计划完成虚减现场工时。日终前置仍 PENDING，E-drive、独立恢复未实测。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+
+## 2026-12-25｜单 Owner B 合同限定评估与外部 authority 选型停点
+
+Owner 于 2026-12-25 00:07:21 UTC 仅批准评估 B（不批准替代合同生效、源码/策略修改、实际密钥或 Grant）。此前独立复审固定 [PR #205](https://github.com/ccczzzh/CoupleJudge/pull/205) HEAD `04f73edf988989156ebee59d3aa70f8ccb6087a3` / Tree `5ba8d427bd2ed46aea1a604629b14c16e02fc5be`：方案1、3、4及六份中央文件/Registry 2.34 PASS_SCOPED；方案2 HOLD（外部实际 authority/witness 尚未建立）。保持 Draft 并复用已通过结论，只提出 B 的最小独立合同评估及外部权威选择缺口。实际 Main `a988f145cf3979b29fd6849c43645053ffb9574f` 不变。
+
+### 1. 最小必要性、历史复用及不可等效之处
+
+前置核对实际 Main/AGENTS/中央入口/TODO/Registry/LL/最新 Handover/协作政策及现有 verifier、ledger、trust ingress、install executor。沿用上一固定候选的 Reusable 检索及 CJ-LL-111/116/117/118/125/133，未发现可直接复用的 AWS 单 Owner 真实签名执行合同。复用 [#136](https://github.com/ccczzzh/CoupleJudge/pull/136) 的独立 AI 会话＋Owner 一次授权理念；实际 #136 固定合并改动是 Hosted Protected Environment 取消第二个 GitHub 身份强制审批，保留可信 Workflow/Run/Environment 和平台 secret 释放，**不**构成 AWS reviewer 数字签名的替代权限。复用 #192、#197/#199/#201 的 canonical bytes、精确 pins、Ed25519 verifier、role policy、root-owned trust loader、expiry、历史一次性合同；#198/#202 local marker 与 witness 比对只作本机证据，#203/204 原始 capture 和安装 handoff 只作实际原件可验证要求。不得把 GitHub 审核评论、AI 文本、普通 SHA 或同 Owner 控制的不同密钥声明为 independently signed review。
+
+现有 A 实际 SOURCE：`aws_signature_verifier.py` Blob `c9e9d865fd02f5f7d9434df3d37f25400736ee2c`，`aws_authorization.py` Blob `965fc11d4aa405aabb9c33d61a646f91c97b29b2`、`aws_trust_ingress.py` Blob `f7d40d5ea947df35d438030f3b0da054bdb3c5e4`。A 严格三角色、公钥互异、签名及原始 evidence bytes 验证；`STAGE=G02_SYNTHETIC_0009_RESTORE_0010` 和已签 review/owner scope、原时限吻合。B 不能以生成第三个自控 key、Owner 代签 reviewer 或将 review hash 当签名的方式通过现有 A。Owner 授权此次是**评估**，不批准例外本身。
+
+### 2. B 的限定替代合同（提案，不修改 A、不激活任何入口）
+
+**风险差异与可行性结论：** B 可形成受限合成安装场景的 Owner-attested-review 方案。保留实际未参与开发/修改的独立 AI 会话审查、Owner 从实际获准渠道收到完整原件并逐项确认、进程/代码/云资源隔离、一次性外部权威、原截止和真实连续记录。机器可验证 Owner 签名及其对明确原件的确认，而**不能自行证明独立审核者真实身份、独立私钥或报告作者的密码学签名**。Owner 签名不能证明他未制作/修改报告。与 A 不技术等效；如果项目要求独立审核者的数字签名或防恶意 Owner，这个方案不可接受，继续 HOLD，不能降级。只有 Owner 单独明确接受这项差异、独立评估人确认剩余风险在隔离合成 scope 内可接受并准予最小合同整改后，才可起新的实施候选。用户真实/生产数据、发布和 G02 正式业务执行继续适用原规则，不自动推广 B。
+
+| 输入/主体 | 最小拟议要求（非实际 key 或授权） | verifier 可断言 / 不可断言 |
+|---|---|---|
+| 固定 Request 原件 | 由选定的独立协调进程构造，保留 `attempt=1`、exercise、明确 stage、固定 Source/Recovery 真实 pins、精确代码/制品/plan、host boot/challenge、绝对截止、policy/enrollment/authority anchor；request coordinator 专用签名 key，根控不外传，Owner 另外持有 final key。 | 数字签名来自复核过的 key；不证明两台设备或两个人独立，私钥泄漏/身份不明即 HOLD。 |
+| Independent AI Review 原件 | 未参与候选编写的另外会话基于实际固定对象检验；保留其从既有授权渠道获得的原始完整报告的不可替换 hash、source reference（隐私证据只入私有）、reviewed_at、精确 request_sha256 与实际 review 批准的 stage/pins/scope；报告要求明确该阶段执行边界，既有 offline PASS_SCOPED 不能当作真实执行审核。 | 可比较原件、hash、时序、字段；不声明 AI 真实签名/身份或独立控制账号。缺实际独立报告、不符、模糊或审查范围不足即 HOLD。 |
+| Owner 最终确认 | Owner 本地独占最终 signing key（非 SSH key，非代理保存、不得入 Guest/GitHub/chat；未创建）。在回读版本、真实身份、原件、剩余时间、阶段及外部 authority 后，以新隔离 domain 的规范 Ed25519 预映像签署 request hash、review 原件 hash、review receipt hash、角色+policy/enrollment/authority pin、scope/stage、challenge、expires，显式记录 `OWNER_ATTESTED_REVIEW_NOT_REVIEWER_SIGNATURE` 并准确声明审批内容。Owner 仍须独立具体批准允许的变更与风险；本次未签名。 | 证明经认证 Owner 对这些具体 bytes 签名，不证明原审核者签名或报告真实性；真实身份/custody/撤销要另审。 |
+
+**最小源码合同边界（尚未批准开发）：** 为 B 使用显式新 version/domain/policy 指定的窄 scope，明确不同于 A、不可回退、不可通过把签名角色删减使旧 A 接受 B。新物件可复用 canonical/strict duplicate-key rejection、`hex64`/签名比较/真实 evidence byte-bound、原时钟、path/ledger 检查，但保留 A 的三个 roles、原 G02 入口和两个 install ingress 的无条件 HOLD。外部 policy pin 不能来自请求方，根控独占材料、key lifecycle、正向 revoke/drift/expiry 需实证；不得向公开仓或 provider 服务传私钥、凭据、账户身份、真实报告或数据。发布新合同之前须由独立审查明确最小影响，并由 Owner 单独决定是否实施（本次只评估）。
+
+**范围与顺序：** 优先评估限定于新空 Guest 的 6包 NO-START 合成安装前置（非生产、无业务数据），把只读/传输、guard+simulation 写入、正式 install 分成三个不可互换的 scope，前两阶段验收原件齐备后才签下一阶段请求；每一阶段精确 host pair/target role、attempt、immutable plan 和一次性域需在新合同定义，不用旧 `G02_SYNTHETIC_0009_RESTORE_0010` 当安装许可。一次性 key 由独立选定 authority 与 exercise/stage/target-slot 固定绑定；同一 slot 不因任意新 nonce、重新发 request、换 host/boot、重开窗而拿到第二次资格。Source 与 Recovery 如分开安装应分别预先固定 slot、授权和身份，源通过后才提出恢复；未知时仍封存且禁止自动恢复。新原始期限不超过获准短窗口和新外部生命周期，时钟/队列/recorder 等预留超限不进入；系统启动和后置实际 NO-START 另独立审查，不能由 B 审批本身替代。
+
+**最小独立验收矩阵（计划，未执行）：** 正向仅证明 approved B contract 原件与两个真实签名匹配；拒绝缺报告或未覆盖真实 stage、来源不清或 same-developer review、review/raw/Owner/request/key/policy/enrollment/authority pin 篡改、错版本/角色/域、过期/未来或时钟倒退、scope drift、重放、改 challenge/host/plan、A/B 混用、私钥/签名来源不可确认、旧 G02 grant/sample/mock 替代及任何失败后重试。对于报告实际独立性不能自动验证的分支，记录明确证据等级，依赖真实 independent session review 及 Owner 原件确认，不设计一条永远 PASS 的布尔捷径。B 仍然依赖外部真实见证、真实安装 supervisor/最小权限和 continuous NO-START 原件、真实 Guest 身份，均未建立。
+
+### 3. 继续限定评估外部 authority（步骤2 HOLD 原因：单 Owner 不是独立控制主体）
+
+当前只读依据：[DynamoDB Write condition](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html)、[IAM supported actions/condition keys](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html)、[strongly consistent read](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html)。DynamoDB 的 PutItem 授权允许创建或替换 item，公布的 PutItem IAM condition keys 中没有强制请求具备 `attribute_not_exists` 的通用表达式键；能够调用 PutItem 的非受控程序可能不使用条件写。限制 key prefix/attributes 和删除权限还不能防 administrator 改策略、重建/restore table；独立高水位原件若也由同一个可变 authority 控制，仍可能一起回滚。此前 #205 HOLD 不能凭同 Owner 管理 GitHub/本机两个存储即解除。若 Owner 能提供不同控制主体的真实 witness、可信外部根/限制策略、有独立持久 proof，可另选单区 DynamoDB+该 witness；现无 such actual evidence。
+
+**在当前单 Owner 情况下的优先评估建议（不是选型授权）：** 考虑用 *一个* 独立于两台 Guest 及其本地磁盘的 S3 conditional-create/versioned WORM service 作为权威 marker 及高水位来源，避免 DynamoDB 再叠加一个没有独立性的见证存储。只有实际独立评审接受由 AWS provider enforcement 提供不可删除旧版本的边界、并确定符合当前 privileged rollback 威胁模型，才能继续。公开官方文档证实 [If-None-Match conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html)、[policy enforcement](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes-enforce.html)、[Lock compliance](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html)、[delete marker/retention caveats](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html)；不证明具体 Free Plan、Account、bucket 或权限已有。Compliance 保护指定 version、不可提前删改或缩短，普通 delete marker/新版本仍可能出现，不能仅检查 current HEAD。Guest 无 AWS 凭据，Owner approval key offline，真正 authority and restricted coordinator actor must be verified independently of request/Guest. 不允许自动 rollover 到新 bucket/account 或取得另一 version 替代旧记录。保留条目最小只含摘要/范围/sequence/receipt 元数据，不放用户数据、私钥、完整 review 或敏感原件；有具体隐私与费用约束后再审。
+
+**如获批准评估 S3，最小协议边界：** 预先外部固定 account/bucket/region/key namespace、versioning/lock config 和 policy bytes、principal/retention/cutoff。仅受信独占协调器单次条件创建固定 stage/slot key（要求 `If-None-Match: *`，checksum、明确 compliance retention，验证 provider response 和 version ID、全部历史版本及 delete marker、实际 retention 等），拒绝权限漂移/多 version/marker/任何历史消费；原版本在保留期内不可删除提供外部历史见证，但不能把只有本地保存的 expected bucket ID 或当前 object 存在当真权限证明。写前/写后强一致实际 readback 和独立高水位保全（来源/认证方式须另核实）、拒绝任何不完整 inventory、SDK retry=1 与未知停止。测试并发冲突、恶意缺条件写、delete marker 后条件成功的反例、版本覆盖/复用、权限改变、锁配置撤销/缩短失败、全历史不可读、coordinator reboot/clone/rollback、网络响应丢失、权威重建、clock expiry，均不准再次 dispatch。对于可任意编辑 policy 或控制 coordinator/Guest root 的敌手，云存储锁不能阻止其直接 bypass verifier/发送操作；必须明确实际权限边界及外部验证方式，不得悄悄放宽此前管理员/rollback 排除条件。若需要抗恶意 Owner、独立账号管理者未取得或 provider WORM 不足，仍 HOLD，而非通过单 Owner B 自行移除该要求。
+
+**保留/退出冲突：** 不实际开通 Object Lock 或写锁版本。需先核验当前 Free Plan 服务/价格与 IAM 能力，明确最晚 grant+receipt expiry 必须早于 retention 截止，且 retention 期满后留足独立核对/完整删除的时间；例如设计评估候选新 48h 生命周期，全部授权截止≤T0+36h，短记录不可删除保留至所有授权过期并可完成末端核验的已批准时刻，且能在新绝对退出前完成专项保留资源退出。无可行 retention 窗口、不接受不可提前解锁/费用风险或不能取得实际版本证据则不选 S3。严禁把历史已退出 AWS 的 T0 延长；新 authority/bucket 创建先于双机时须明确其自身独立生命周期，不通过先创建 coordinator 绕过整体费用/退出门禁。只有另行授权具体非生产合成 authority capability 验证后才可能实测；此次无 AWS 操作。
+
+### 4. 停止点与下一项 Owner 决策
+
+1. 按此次授权，B 已完成限定技术可行性讨论，待独立审查 B 的差异、stage 及最小合同边界；本次未批准未来实施。若独立审查坚持三数字签名/独立账号控制，B 保持 HOLD。不得将 Owner 此次选择用于 key/signing/Grant。
+2. 外部协调仍 HOLD。需 Owner **另行选择仅评估** S3 合规版本锁是否满足现有威胁模型（推荐，尚不创建），或提供 DynamoDB 的真实独立 witness/权限主体与绑定证据。若没有可独立保全的真实权威且 provider WORM 不足，停止本路线，复用上述分析，不再加 Mock。
+3. 原 #205 方案3/4 PASS_SCOPED 保留、不重审；真实 supervisor 与新 Guest 入口仍须单独授权，机器不提前启动。当前只更新现有 Draft 的必要文档范围，Registry 2.34 无技术身份变化，保留原1030项；历史独立报告固定对象保留。无新源码、无密钥、无测试、无云服务读写、无运行或合并。工时64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD 不变。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+## 2026-12-25 S3 外部协调器限定可行性评估
+
+Owner 2026-12-25 00:37:08 UTC 仅批准评估 S3 方案，不批准任何 AWS 读取、资源创建、Object Lock 启用、写入/锁定对象、权限或密钥配置、费用承诺及真实运行。固定前一 Draft HEAD `ec653a1bd128b7bc4bcd9f1d5a50e3653a208fc0` / Tree `841cf1f84760fdaf89a932e0a69e2856332f6cd2`；实际 Main `a988f145cf3979b29fd6849c43645053ffb9574f`。本轮仅针对 #205 方案2 的外部权威选择及前轮 B 的依赖边界，不重复方案1/3/4 PASS_SCOPED、#192–204、R2/R3/R4 或 AWS 退出审查。
+
+### 1. 技术选择及威胁边界
+
+**结论：CONDITIONAL_DESIGN_ONLY / ACTUAL_AUTHORITY_HOLD。** 推荐将单个专用 S3 general-purpose bucket（versioning enabled、Object Lock COMPLIANCE）作为优先候选，替代独立 DynamoDB + 第二 witness 的组合，而非再引入两个服务。AWS 有条件写、版本锁和服务端保留日期策略使该设计优于只有条件表达式的 DynamoDB 单表。但 S3 不是独立 reviewer、授权签发者或可信执行器，也不是万能分布式锁。
+
+- [条件写与并发](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html)：同 key 当前存在时条件创建失败；当前若是 delete marker 可再创建。故只保护 current key 不够。
+- [Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html) / [配置](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html)：COMPLIANCE 保护已锁的具体 version，保留期结束前不可删除或缩短（AWS 说明删除关联账户是例外）；新版本及 delete marker 仍能出现。启用后该 bucket 无法关闭 Object Lock/暂停 versioning；严禁在默认或已有业务 bucket 上试验。
+- [Bucket policy root 例外](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html)：bucket owner root 可对 policy 执行 Get/Put/Delete，即使本 bucket policy 明示拒绝；AWS Organizations 或 VPC endpoint policy 的额外真实控制边界需另证。历史组织 SCP 查询 AccessDenied，不能假定 SCP 存在或保护已实施。S3 WORM 提供实际服务端历史保全边界，不能替代外部信任锚或排除完全控制 authority 与执行器的恶意 Owner。
+- 需独立审查确认适用的威胁模型：防 Guest / 本地账本克隆、崩溃、重启、回滚与受限协调器重复请求；受信顶层账户/控制面、外部授权来源及可信 supervisor 尚需实际核验。若原合同要求防恶意共同 Owner/账号管理员或拒绝非独立信任根，则没有足够依据选择 B+S3 激活，维持 HOLD。不得把“Owner 同意”替代该安全论证。
+
+### 2. 最小 authority/protocol 合同（非执行稿）
+
+| 边界 | 候选要求 / 待证 |
+|---|---|
+| Authority enrollment | 外部固定 account/region/bucket owner/名称、唯一 exercise ID 和预先批准 slot 集合、authority epoch、固定 anchor 原始摘要、version ID、retention 与绝对时限、策略/role/SDK identity hash；真实 enrollment 必须由被审请求及两台 Guest 之外的可信来源保全。anchor 未建立前禁止消费；anchor 不存在/换桶/换账户/换角色、无法回读时不从空状态自动初始化。不能由同一份被回滚的磁盘或用户输入证明 epoch。 |
+| 单次 reservation | canonical domain-separated slot key = SHA-256(canonical authority epoch + exercise + stage + target slot)，独立预订而非调用方随意生成。原始 request/review/Owner、policy/plan/Guest/window/expiry 摘要放入最小 canonical receipt，改变 nonce/boot/request 不获得第二个 slot。禁止向云存储写入私钥、凭据、报告正文或用户数据。 |
+| 读前检查 | 使用真实受信 coordinator 的短时凭据，明确区域和 ExpectedBucketOwner，验证固定 anchor/version 及配置/权限、时间、完整历史。ListObjectVersions 遍历 Version 与 DeleteMarker，使用两个 continuation marker 直至 IsTruncated=false，精确匹配 key（Prefix 不作等值判断）；空历史仅表示当前观察到未消费，仍须固定 enrollment。发现任何版本/marker、权限漂移、页不全或无法证明身份，一律停止；多个分页不是跨请求事务快照。 |
+| 原子操作 | 只允许一次单体小 PutObject（SigV4、If-None-Match: *、显式 COMPLIANCE、固定 UTC RetainUntilDate、SSE-S3、SHA256 校验）。[PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html) 对锁对象还要求 Content-MD5 或 SDK checksum algorithm header；候选采用 SHA256 算法+对应 checksum，不能只用 ETag。禁止 multipart/copy/无条件覆盖/自动重试。所有前置先于 reservation；409、412、403、404、网络断开、超时、结果不完整均退出 HOLD/UNKNOWN_NO_RETRY，不重发、不换 key、不自动回滚。 |
+| 读后检查 | 只有该次成功响应、非空非 null version ID、原始 response/request IDs、exact-version GET 原件 SHA256 和字段、GetObjectRetention 的 COMPLIANCE 与固定时间、完整历史唯一版本且无 marker、配置/anchor 仍一致，及原始时限余量均成立才可能产生当次限定 dispatch 资格。不是 S3 服务签署的业务 Grant。进程崩溃、ack 丢失或此前已有成功记录，不得 resume dispatch；标记保留到 expiry 且人工只读复核，不删除。 |
+| 权限 & TOCTOU | [Enforce conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes-enforce.html) / [S3 IAM keys](https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html) 提供 s3:if-none-match（String）、s3:object-lock-mode（String）、s3:object-lock-retain-until-date（Date）、remaining-retention-days（Numeric），候选必须用显式 Deny 拒绝缺条件、非 *、非 COMPLIANCE、缺失或不等于固定绝对 retention；注意 PutObjectRetention 授权也涉及单独 retention 操作，实际 policy 需同时限制其日期/模式并证明不能延长或改写出窗。只允许固定 key/role，禁止 DeleteObject/DeleteObjectVersion、合法/事件 hold、ACL/标签/配置/复制/生命周期/多部分上传、任意 S3 其他写入给 coordinator；无 multipart exemption，不把 allow 示例误当全局 deny。管理角色和最终退出角色分离、只在另批窗口；Guest 与 Owner offline signer 均不获存储写权限。政策不能防拥有策略管理权限的对手，检查前后配置也非原子 fencing。真实执行 ingress 必须只接受受信 coordinator 的适用阶段授权并绑定同一实际 Guest/window；否则不能宣称抗 TOCTOU 或 exactly-once effect。 |
+| 生命周期 | [AWS S3 consistency](https://docs.aws.amazon.com/AmazonS3/latest/userguide/) 说明对象 PUT/DELETE 读后强一致，初次启用 versioning 有传播建议等待；[ListObjectVersions](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectVersions.html) 给出 owner 检查与分页；真实相同配置上的能力测试是必要条件。短时凭据、配置和 anchor 失效、clock drift、provider/网络不可用即 HOLD。过期前不允许同 slot 重发，过期后所有入口绝对拒绝旧 exercise，即使锁后删除或 bucket 同名重建也不能恢复资格。 |
+
+### 3. 时间、隐私与费用可行性
+
+历史 Source/Recovery 已退出，旧 T0/期限不得重置；本轮没有新 T0。若日后单独批准新整体48h试验，必须把包括 authority 创建的最早已授权资源变更定为新 T0（不为 EC2/新 window 滚动重置）。仅供评审的上限示例：T0+24h 检查、T0+36h 全部操作及 Grant/receipt dispatch 资格最迟到期、T0+40h 固定 retention 截止（非滚动按天保留），T0+48h 精确退出绝对期限，保留至少4h核查和8h解锁后退出空间。任何更早的阶段/Guest deadline 优先；新操作不得挤占退出时间。候选必须实际确认短至小时的 timestamp 及 Date 条件生效（不依赖按天取整的 remaining-days），避免默认 retention、legal/event hold 或无上限 PutObjectRetention。若只能选超过退出期限的锁期、费用边界不能接受、lock 后无法按时退出或未知是否成功，必须保持 HOLD。提前退出不能提前删除仍在锁期内的版本，停止写入并保全证据；不可承诺云服务故障下保证准时删除，另设 Owner 决策与异常残留跟踪，不自动延长原时限。
+
+只有合成目录及少量短摘要对象，专用 bucket 不含业务数据，不跨区域复制，不启用付费附加功能、KMS 自有密钥、NAT、额外账号或其他服务；优先 SSE-S3 以避免自有 KMS key 丢失导致不可读（[AWS Object Lock 注意事项](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html)）。实际 Free Plan、London 对应服务权限、S3 Standard 每 GB-month/请求/传输费率和剩余额度未核实；[官方价格](https://aws.amazon.com/s3/pricing/) / [Free Tier](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html) 仅供评估，不能证明具体账户可用或无费用。按预先确切 slot 数、对象上限、最大分页/请求数与最长保留计算独立成本上限，含失败请求及超期残留风险；不满足已批准整体预算时不实施。无费用承诺。
+
+### 4. 仅待限定独立审核与后续真实验证（未运行测试）
+
+| 风险 | 最小实际验收（须后续具体授权） |
+|---|---|
+| 单次/重放 | 同一个固定新 slot 并行条件请求只获一个成功、读取可见该唯一锁定版本；复用旧 epoch、改 nonce/boot、丢 ACK、重启/克隆/回滚后不再 dispatch。负向测试使用专用合成测试 slot，不能消费正式 Grant。 |
+| 政策与锁 | 实际受限 role 无条件写、wrong mode/date、缺日期、multipart/copy、DeleteObject/Version、配置变更、hold/延长应被拒；固定 COMPLIANCE version 在锁期中不可删/缩短。用单独经核准的测试对象验证，不对实际 ledger 造成 marker 或不可退出状态。核对配置原件、实际权限、权限漂移、完整版本历史、checksum/retention/readback，拒绝额外 version/marker 与分页不全。 |
+| 外部根与时限 | 独立固定 authority anchor、真实 actor/scope/session 和 supervisor 的接线证据；不存在独立根、权限无法确认或管理员威胁无法满足均 HOLD；验证48h约束及保留截止后的 exact-version/marker/专用 bucket 退出，回读所有批准资源和费用；不扩大为运行安全验收。 |
+
+**停止点：** 本轮只交付 S3 方案与明确可行条件。独立审查仅核对 #205 B 合同增量与 S3 增量（前轮方案1/3/4 既有范围不重审），首先判断是否接受上述威胁模型以及固定 retention/限时设计；如不接受，不创建资源且不继续叠加 Mock。如接受，仍需 Owner 单独批准最小非生产合成 capability 验证、风险/实际账户/费用/绝对期限/退出协议，再进入后续真实测试；实际安装、Grant、G02 另行申请。保持原 A 或 G02 verifier、ledger 及 install ingress，未改任何代码/Workflow、未签发密钥、未执行测试、未访问 AWS 账户、未合并或修改运行授权。Registry 2.34 原1030项保留，无新技术身份。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD 不变。
+
+## 2026-12-25 B 最小实施合同草案
+
+**授权与基线：** Owner 于 11:58 UTC 转交独立审核（固定 [#205](https://github.com/ccczzzh/CoupleJudge/pull/205) HEAD `59bb0acc0b94b9020a06bc029c0d6f4479d8fd5b` / Tree `d33a1ff9cc369b405874182c805b3d52da675139`），B 设计 PASS_SCOPED、S3 外部 authority HOLD。实际 Main `a988f145cf3979b29fd6849c43645053ffb9574f`。11:59:25 UTC Owner 明确接受限定差异，并仅批准准备最小实施合同设计供独立审核：Owner 对真实独立 AI 审核原件的确认不是 reviewer 数字签名，也不证明 reviewer 密钥或独立人类控制。只考虑非生产、合成安装前置；不将该差异推广至正式 G02、生产或发布，也不接受由同一 AI 开发并自审。尚须独立审核确认风险/实施合同可接受及后续实际独立授权。不是源码、密钥、Grant、S3 或运行批准。S3 保持 HOLD。
+
+### 1. 复用边界及最小改动计划（本轮不实施）
+
+固定 Main 的有效组件均保留；不再重写旧授权或安装流程：
+
+| 已有组件（固定 Main 路径；Blob） | 复用与保留 |
+|---|---|
+| `HostedMySQLOffline/aws_authorization.py` `965fc11d4aa405aabb9c33d61a646f91c97b29b2` | 复用严格 canonical evidence、适用 AWS host identity 形状、chronology 与原时限 helper；现有 STAGE 为 G02，不能直接将其 `evaluate_candidate()` 的成功转换为 B 安装许可。 |
+| `aws_signature_verifier.py` `c9e9d865fd02f5f7d9434df3d37f25400736ee2c` | 复用已审 `cryptography` Ed25519 verify/byte digest 机制和异常拒绝，不修改三角色 ROLES、旧签名域或旧 verifier；不可用 B 角色调用旧接口。 |
+| `aws_trust_ingress.py` `f7d40d5ea947df35d438030f3b0da054bdb3c5e4`、#198/#202 | 复用 root-only O_NOFOLLOW / fstat / readback 和既有 ledger / witness 比较；旧三角色 enrollment 不替换；根控目录、当地时钟、外部 authority 未证明，本地原子 marker 不等于持久外部消费。 |
+| `aws_install_no_start.py` `170a413a4758f0265e1a05a6ed7969cd1e4bac1e`、`aws_install_executor.py` `3d05e7924e8ccab24d444bda30e470fd3174eb9e` | 复用六包实际 byte pins/计划、完整依赖/guard/simulation/NO-START 比较器和固定命令；当前 `_execute` 在 `consume_install_approval` 之前已经执行 staging/guard/simulation，不能简单把 B 检查插入该消费点便授权全部前序写入。两个 trusted-ingress 入口和 live HOLD 保留。 |
+| #203 `aws_guest_readback.py`、#204 `aws_install_evidence_handoff.py` `e2b062b6d2b204aa9f5d915b4bebe801d76d94e0` | 复用已受审原始 capture、同源绑定、partial/UNKNOWN_NO_RETRY 证据及 install 验收；不把来自调用者的哈希、prepared plan 或通过的离线比较当作真实 supervisor receipt。 |
+
+未来经另行审批实施时，仅新增显式 B 非激活合同比较与必要受影响定向测试，优先一个小模块（候选名称 `aws_owner_attested_install_authorization.py`）；已有通用严格解析、字节校验、Ed25519 验证、路径与证据检查直接复用，必要提取纯 helper 需证明 A 行为不变，不复制整个旧 verifier 或扩大依赖。后续真实受信阶段执行接线另审，本轮既不改 `_execute`、也不提供 live dispatch、key generator、签发工具、默认配置、模拟 authority 或可执行命令。以设计验收后再批准源码实施为停点。
+
+### 2. 候选 B V1 精确合同（待独立审核，不是现有代码）
+
+静态 scope `AWS_SYNTHETIC_SIX_DEB_NO_START_INSTALL_PREPARATION_ONLY`，evidence grade `OWNER_ATTESTED_REVIEW_NOT_REVIEWER_SIGNATURE`。schema 常量分别为 `CJ_P026_B_INSTALL_POLICY_V1`、`CJ_P026_B_INSTALL_ENROLLMENT_V1`、`CJ_P026_B_INSTALL_EXPECTED_PINS_V1`、`CJ_P026_B_INSTALL_REQUEST_V1`、`CJ_P026_B_INSTALL_REVIEW_RECEIPT_V1`、`CJ_P026_B_INSTALL_OWNER_ATTESTATION_V1`、`CJ_P026_B_INSTALL_ED25519_V1`、`CJ_P026_B_INSTALL_SLOT_V1`。所有结构均严格 exact-field canonical UTF-8 JSON（既有 `canonical` / `json_object` / `digest` 约定，拒绝 duplicate keys、额外/缺失字段、错误类型及非规范字节；摘要为 lowercase hex SHA256，时间整数 UTC epoch；无浮点/隐式 cast/宽松 alias）。结构化记录使用现有 MAX_GRANT/适用 enrollment 上限；原始 report/Owner 原件单份≤既有 MAX_EVIDENCE_BYTES（4 MiB）；较大的 #203/204 原始 capture/trace 使用其已审独立字节上限及固定 manifest，不套用小 Grant 限额、不截断原件。固定非空二进制签名为 64 bytes；两枚 Ed25519 公钥为不同 32 bytes，角色仅 `request_authority` / `owner`，不设置 reviewer key、假签名、伪 role 或 `reviewer_verified=true`。
+
+| 原始对象 | 精确顶层字段（候选）及约束 |
+|---|---|
+| Policy | schema, scope, evidence_grade, risk_acceptance_sha256, ledger_anchor_sha256, slot_manifest_sha256, role_keys。role_keys 仅两角色固定 key；risk acceptance 绑定经独立审核的 B 限定风险合同及 Owner 原始确认，不是本次设计通过即生效；实际批准范围不得由请求选择。 |
+| Enrollment | schema, scope, policy_sha256, ledger_anchor_sha256, slot_manifest_sha256, expected_pins_sha256, role_identity_evidence, review_channel_binding_sha256, not_before, expires。两个不同 role identity 原始摘要，review channel/source 原件另有可验证固定 pin（不等同 reviewer public key）；trusted coordinator 在 request 之外固定本 enrollment digest，不能从前置请求任意选择；根控路径复用 read-only 检查，不覆盖 A 目录内旧合同。 |
+| Expected pins | schema, scope, exercise_id, authority_epoch_sha256, slot_manifest_sha256, source_host, recovery_host, target_role, stage, boot_id_sha256, window_binding_sha256, installation_manifest_sha256, exact_stage_plan_sha256, previous_stage_evidence_sha256。host 复用既有 HOST fields，只允许两个获批的不同账户/物理 AZ/实例/根卷/ENI/独立 Host Key；真实控制面、IID、Guest/Boot 证据必须原始校验并与独立 enrollment 一致。slot_manifest 原件列出此次 exercise 预先批准的 target+stage 全部允许组合及依赖，禁止由 request 或重新开窗增加 slot。所有阶段使用同一批准的真实 host pair 和绑定 source/recovery，禁止历史退出身份。READBACK 所需身份原件是此前已验收的新空机 bootstrap/Guest 身份，不要求尚未采集的安装前 inventory；其 previous_stage_evidence_sha256 指该实际首启身份验收，而非空值/虚构 preflight。其他两阶段指经独立通过的前一阶段原始证据和固定真实性 receipt。各阶段可有单独新 enrollment/expected pins 以绑定真实 evidence/window，但 external epoch/slot_manifest/固定 host 均不得因此更换；单一 exercise 权威在本地磁盘外。 |
+| Request | schema, scope, evidence_grade, exercise_id, authority_epoch_sha256, stage, target_role, attempt, challenge_sha256, policy_sha256, enrollment_sha256, expected_pins_sha256, slot_manifest_sha256, requested_at, expires。attempt 精确整数1；nonce/challenge 仅用于同次证明，不构成新 slot；固定 stage/window/evidence/plan/host 全部通过 expected pins 摘要绑定。请求先经真实 request authority 签名，再交独立审核。 |
+| Review receipt（无 reviewer 签名） | schema, scope, evidence_grade, request_sha256, policy_sha256, enrollment_sha256, stage, target_role, decision, reviewed_at, review_evidence_sha256, review_channel_binding_sha256。decision 仅 `PASS_SCOPED_B_INSTALL_STAGE_PLAN`；真实独立 reviewer 对当前 request、固定原件、stage/target/风险和适用前置进行审核。receipt 是报告交付与范围结构化记录，不是数字签名；必须保留真实私有报告原件和经 Owner 核认的独立会话/交付证据。不能由 developer 自填 PASS 替代，也不能从聊天中猜测原文真实性。 |
+| Owner attestation | schema, scope, evidence_grade, request_sha256, review_receipt_sha256, review_evidence_sha256, owner_decision_evidence_sha256, policy_sha256, enrollment_sha256, authority_epoch_sha256, stage, target_role, challenge_sha256, decision, issued_at, expires。decision 仅 `AUTHORIZE_B_STAGE_ONCE_OWNER_ATTESTED_REVIEW`；实际 Owner 原始决策单独留存，须明确同一 request/receipt/report 原件及阶段、窗口、风险、截止，摘要匹配且 distinct from review evidence；Owner 离线 key 在该原件确认后签署 attestation。不得把本次选择“批准实施合同设计”或此前一般管理窗口授权当作真实 stage approval。 |
+
+签名 preimage（候选）：canonical JSON 精确字段 `schema=CJ_P026_B_INSTALL_ED25519_V1, role, document_schema, document_sha256, policy_sha256, enrollment_sha256`。request role 只签 request schema、owner role 只签 owner-attestation schema；各自原始文档 SHA256 与被核验 raw bytes、外部 policy/enrollment pin 对齐。receipt 与 report 由 Owner attestation hash 同时绑定，不产生第三签名。B schema 不被 A 接受，A 不被 B 接受；不存在自动 fallback、版本转换或 common role omission。校验先进行外部材料与实际字节读取、exact schema/fields、固定 scope、role/key/enrollment/authority distinctness、完整实际 evidence 比对、严格前后顺序，再进行两个签名验证及同一阶段资格比较；任何异常、缺原件、权限不明、来源不明即 HOLD。只返回不可执行 immutable comparison，`runtime_authorization=HOLD, grant_consumed=false, installation_acceptance=HOLD`，没有真实消费或 lease 属性。
+
+### 3. 阶段、时钟及防重复
+
+| 固定 stage | 仅允许的未来范围 | 前置和明确禁止 |
+|---|---|---|
+| `READBACK` | 新空机、同 Guest 的既有 #203 只读前置检查/原始 evidence 采集；SFTP 另有独立 transfer-only 服务端验收和专项批准 | 已批准实际 bootstrap 身份/window，原始 host/boot identity，独立审核与 Owner 单次授权；无 guard 写入、无 dpkg/安装、无软件启动、无任意 shell 扩权。 |
+| `GUARD_SIMULATION` | 六包已验证的专用 staging、四个 unit 的 policy/marker/mask/condition、限定检查和固定 package-manager simulation | 同一真实 host 与完整 READBACK PASS_SCOPED、准确包库存/依赖闭包、SFTP 单独验收、原始 evidence/new current readback；在第一个 staging/guard 写入之前消费独立阶段授权；外部 recorder 必须早于首写启动。明确不调用实际安装命令、不加载镜像或启动服务。 |
+| `INSTALL_NO_START` | 单个固定 target 的六包限定离线 NO-START 安装及已批准必要 post-readback；不含 Python 四包 | 前一阶段完整 guard/simulation 原件独立验收通过，复核实际状态、staged bytes、guard、helper/trigger 及原始 supervisor/时限连续性；在实际安装前单次消费本阶段授权。仅使用受信同 Guest 执行 ingress。不得重复前一阶段写入或通过重建 guard/重试恢复未知安装；不得启动 Docker/containerd/MySQL 或 G02。 |
+
+每次只能使用当时批准的一项 stage 和一个 target slot；Source 先于 Recovery，Recovery 安装阶段须取得 Source 安装实机限定通过原件。两组不因重新登录、启动、修改 boot/nonce/challenge、重新签发或换 scope 获得第二次资格。当前 #200 的 _execute 把 guard 与安装同一函数内连续执行；真正实施必须先设计一个受审的窄阶段 checkpoint（已有 command/guard/post comparator 优先复用），不能在第二阶段重新调用从 pristine 状态开始的整个 _execute。任何跨窗口转换需同实际 Boot、保留现有 guard/continuous capture 原件、重新核验 live state 和独立授权；不能通过重开窗口重置截止。若固定计划与已装 guard 状态无法复用，则 HOLD，不清理/重装。
+
+`slot key = SHA256(canonical({schema: CJ_P026_B_INSTALL_SLOT_V1, authority_epoch_sha256, exercise_id, stage, target_role}))`，由独立固定 authority / slot_manifest 限制；不得加入可变的 nonce/boot/enrollment/window 改变同一 slot。外部 authority 未成立时仅能离线比较，不能仅凭 #198 本地 marker 推进真实操作。未来唯一协调器在全部 stage 前置验证后、首个对应副作用前，仅进行一次受信 reservation，并绑定实际 receipt/host/window/exact plan/authority version；已消费、冲突、响应未知、超时、崩溃、部分结果、所有权/身份漂移一律 HOLD/UNKNOWN_NO_RETRY。S3 方案2仍 HOLD，不能由 B 通过替代其信任或实际并发验收；真实 execution ingress 必须拒绝无有效原始 reservation 的调用，原始 receipt 丢失不恢复 dispatch。日志只保存最小摘要与状态，私有证据留获准渠道。
+
+时间要求：外部 exercise 以最早批准新 authority/资源变更为原始 T0；新 T0 尚未生成，本次历史48h不复用。请求起始、独立 reviewer 报告时间、Owner 原始确认/签署按严格顺序，`T0 <= enrollment.not_before <= requested_at <= reviewed_at < issued_at <= now < expires <= min(issued_at+1800, enrollment.expires, approved stage/window deadline, exercise operation cutoff)`；request 与 Owner expiry 必须精确一致，并预留既有 JOB_RESERVE，禁止未来 timestamp/过期、clock rollback、modification 或以本地时间漂移放宽边界。以可信原始 wall-clock 与单调 deadline 同时限界，重读 enrollment/authority/actual Guest/window；不能把 per-command 60s 当作重新计时，外层总 deadline（含 recorder、证据读回与撤离余量）不足即拒绝。原 #205 候选 +36h 操作截止/+40h retention/+48h full exit 仅方案，不是已批准实际时限。任一早期限优先。
+
+### 4. 最小实施验收计划（仅设计，未运行）
+
+独立 reviewer 优先复用 #197–204 已通过的严格解析/原件/签名/ledger/NO-START 设计与历史证据，不做全量重跑。未来经批准的最小新测试：单个 valid synthetic B comparison（不同两角色公钥/签名及 unsigned authentic-report-shaped fixture 只作形状，不证明独立实际来源）；role/key/域/版本/旧 A↔B 拒绝；非规范/dup/错 shape/长度/bytes；原件或 policy/enrollment/authority/receipt/expected pins/签名替换；无 report/Owner approval、错 review grade/decision、两角色证据相同、错 stage/target/window/slot/attempt/host/boot/prior proof；future/expired/drift/deadline reserve；stage scope 与 mutation ordering（guard 首写前授权、真实安装前不同授权）；same slot 改 nonce/重开窗/重新签发/未知结果不得重复；返回结构始终 HOLD 且无 live ingress；仅受影响旧 A verifier regression（若纯 helper 有实质改动）。先由独立审核确认这个小范围足够，再决定具体源码与测试清单，未运行或改变任何当前测试。
+
+**S3 独立事项不关闭：** [AWS Projects 账户模式](https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html) 区分 Builder ID Owner/实际 administrator role 与通常所述 bucket-account root；AWS 管理的组织策略及两个 project 不证明独立人类控制或具体 S3 权限。[AWS Settings Spend Limit](https://docs.aws.amazon.com/accounts/latest/reference/create-spend-limit.html) 需要 Paid Plan；[Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/bcm-lite-use-budget.html) 数据通常有8–12h滞后，不是8h清理窗口的强制成本上限。未来单独评估时须实际核查 account/role/policy/feature/Free Plan，固定资源、请求/字节数量及外部计时、实际费率；RetainUntil 仅代表版本可以删除，须指定 exit actor 在获准窗口实际删除 exact versions、markers、bucket 并原始回读；不依赖 Lifecycle 到点完成。不启用 Advanced Features 或 Paid Plan。当前不创建连接或资源，不批准进一步 S3 实施，也不把 Owner 接受 B 的签名差异当作接受恶意管理员威胁。
+
+**停止点：** 将本次 B 最小合同草案提交独立审核，判断 schema/角色/原件/阶段消费、与既有 A/G02/执行器隔离及风险接受是否合适；只有独立设计 PASS_SCOPED 后 Owner 再决定是否批准最小非激活源码实施。实际 trust enrollment、独立报告来源、S3 external authority、真实 supervisor 和 Guest 安装前置保持 HOLD，不开启新资源。旧审核及 #192–204 等复用。无新源码/Workflow、无测试、无 AWS 或运行操作、无密钥/Grant、无合并。Registry 2.34 原1030项保留。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD。
