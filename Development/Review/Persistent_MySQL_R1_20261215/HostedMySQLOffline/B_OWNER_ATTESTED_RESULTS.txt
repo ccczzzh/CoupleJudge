@@ -1,0 +1,23 @@
+Python 3.12.16
+cryptography 50.0.0
+test_all_six_stage_targets_remain_nonactivating (test_aws_owner_attested_install_authorization.BContractTests.test_all_six_stage_targets_remain_nonactivating) ... ok
+test_bad_signature_or_duplicate_keys (test_aws_owner_attested_install_authorization.BContractTests.test_bad_signature_or_duplicate_keys) ... ok
+test_chronology_deadline_and_reserved_time (test_aws_owner_attested_install_authorization.BContractTests.test_chronology_deadline_and_reserved_time) ... ok
+test_external_enrollment_and_raw_byte_pins (test_aws_owner_attested_install_authorization.BContractTests.test_external_enrollment_and_raw_byte_pins) ... ok
+test_host_originals_and_boot_cannot_be_substituted (test_aws_owner_attested_install_authorization.BContractTests.test_host_originals_and_boot_cannot_be_substituted) ... ok
+test_invalid_stage_and_live_entry_have_no_effect_calls (test_aws_owner_attested_install_authorization.BContractTests.test_invalid_stage_and_live_entry_have_no_effect_calls) ... ok
+test_noncanonical_duplicate_keys_wrong_types (test_aws_owner_attested_install_authorization.BContractTests.test_noncanonical_duplicate_keys_wrong_types) ... ok
+test_real_review_and_distinct_owner_originals_required (test_aws_owner_attested_install_authorization.BContractTests.test_real_review_and_distinct_owner_originals_required) ... ok
+test_recovery_install_requires_exact_source_reference (test_aws_owner_attested_install_authorization.BContractTests.test_recovery_install_requires_exact_source_reference) ... ok
+test_reservation_reference_every_single_field_bound (test_aws_owner_attested_install_authorization.BContractTests.test_reservation_reference_every_single_field_bound) ... ok
+test_reservation_reference_reverifies_originals (test_aws_owner_attested_install_authorization.BContractTests.test_reservation_reference_reverifies_originals) ... ok
+test_role_evidence_and_review_receipt_identity (test_aws_owner_attested_install_authorization.BContractTests.test_role_evidence_and_review_receipt_identity) ... ok
+test_same_slot_despite_new_challenge_signature (test_aws_owner_attested_install_authorization.BContractTests.test_same_slot_despite_new_challenge_signature) ... ok
+test_schema_grade_role_and_domain_refuse_fallback (test_aws_owner_attested_install_authorization.BContractTests.test_schema_grade_role_and_domain_refuse_fallback) ... ok
+test_signed_wrong_role_stage_slot_and_previous_reference (test_aws_owner_attested_install_authorization.BContractTests.test_signed_wrong_role_stage_slot_and_previous_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.113s
+
+OK
+TEST_EXIT=0

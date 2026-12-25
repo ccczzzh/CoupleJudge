@@ -885,3 +885,29 @@ Owner 2026-12-25 00:37:08 UTC 仅批准评估 S3 方案，不批准任何 AWS �
 **S3 独立事项不关闭：** [AWS Projects 账户模式](https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html) 区分 Builder ID Owner/实际 administrator role 与通常所述 bucket-account root；AWS 管理的组织策略及两个 project 不证明独立人类控制或具体 S3 权限。[AWS Settings Spend Limit](https://docs.aws.amazon.com/accounts/latest/reference/create-spend-limit.html) 需要 Paid Plan；[Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/bcm-lite-use-budget.html) 数据通常有8–12h滞后，不是8h清理窗口的强制成本上限。未来单独评估时须实际核查 account/role/policy/feature/Free Plan，固定资源、请求/字节数量及外部计时、实际费率；RetainUntil 仅代表版本可以删除，须指定 exit actor 在获准窗口实际删除 exact versions、markers、bucket 并原始回读；不依赖 Lifecycle 到点完成。不启用 Advanced Features 或 Paid Plan。当前不创建连接或资源，不批准进一步 S3 实施，也不把 Owner 接受 B 的签名差异当作接受恶意管理员威胁。
 
 **停止点：** 将本次 B 最小合同草案提交独立审核，判断 schema/角色/原件/阶段消费、与既有 A/G02/执行器隔离及风险接受是否合适；只有独立设计 PASS_SCOPED 后 Owner 再决定是否批准最小非激活源码实施。实际 trust enrollment、独立报告来源、S3 external authority、真实 supervisor 和 Guest 安装前置保持 HOLD，不开启新资源。旧审核及 #192–204 等复用。无新源码/Workflow、无测试、无 AWS 或运行操作、无密钥/Grant、无合并。Registry 2.34 原1030项保留。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD。
+
+## 2026-12-25 B 非激活比较候选
+
+Owner 于 12:24 UTC 转交 #205 固定 HEAD `fc75fcf975f9ee238d13e9f45d1f3dd31a589203` / Tree `67f0d0cabe49805b284fa27e8dac74a1e5259a49` 的独立报告：PASS_SCOPED — B MINIMAL IMPLEMENTATION CONTRACT DESIGN ONLY；追加三项实施验收要求（同 slot 并发/响应丢失不重复；缺失/无效/过期/已消费阶段授权零相应副作用；完整原始 reservation 绑定）。S3 外部权威仍 HOLD，#205 保持 Draft。12:31:12 UTC Owner 单独批准仅 B 最小非激活比较模块及必要定向测试，不实施真实 reservation/dispatch、安装或 AWS。实际 Main `a988f145cf3979b29fd6849c43645053ffb9574f` 不变。本候选单独叠加 Draft（基于 #205 固定设计 HEAD，而不是提升 #205 状态），保留旧 A/G02、trusted ingress、旧执行器、Workflow 和历史证据。
+
+### 实际交付
+
+仅新增一个非激活比较模块、一份测试、三份原始测试输出；复用固定 Main 的 `authorization.py`、`aws_authorization.py`、`aws_signature_verifier.py`、`aws_install_no_start.py` 实际源码，固定 Blob 独立回算一致。未编辑这些源文件。新增 B 独立 schema、scope/grade、两角色 Ed25519 验证、精确原始证据及 enrollment/policy/slot/window/host/plan/previous proof pin、Recovery 所需 Source acceptance reference、original deadline/chronology 与固定 slot key、完整 reservation reference 字节比较（重新验证原始 inputs，不信任伪造 dataclass）、不可执行冻结 comparison；`activate_live()` 无条件 HOLD。未配置任何真实密钥或信任源，测试使用公开的固定合成种子仅在进程内生成 fixture 签名；不含真实账户、凭据、私钥或真实审核原件。附加 anchor、window、slot manifest、prior reference、Source acceptance reference 和 reservation reference 的 exact-field 子结构明确为离线参考，不证明其外部来源/真实内容；本轮不实现 actual authority/provider 或 consume。
+
+| 文件 | 实际长度 (B) | SHA-256 | Git Blob |
+|---|---:|---|---|
+| [`aws_owner_attested_install_authorization.py`](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/aws_owner_attested_install_authorization.py) | 18428 | `f72082df2404831e45427aaac7f249d07125f316b1e1097f955ac367b74d593d` | `1b204b9123a167f5f10490eb8d3307385f0e675d` |
+| [`test_aws_owner_attested_install_authorization.py`](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_aws_owner_attested_install_authorization.py) | 16975 | `fa2e86a9e3e634d8caea22d0cb7c25d78dd747f466f7a1b60cdabd567bad2665` | `1b3b2b33e8c0aca4c055d7e7637cbc20842be61d` |
+| [`B_OWNER_ATTESTED_INITIAL_RESULTS.txt`](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/B_OWNER_ATTESTED_INITIAL_RESULTS.txt) | 2449 | `069a0e188af8f0fe661f0e01876b1ac5c8d82113ac728a91d517086f742df879` | `cd1f4a9b379997abb65db98b6fbbc57266c732f1` |
+| [`B_OWNER_ATTESTED_RESULTS.txt`](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/B_OWNER_ATTESTED_RESULTS.txt) | 2660 | `1c95089ae3f64d002db80a09b972c20e23d5c1f79ec87f1b47e64cc71d2398c0` | `60754e73cc4e14d204aa51c02602f9847fb1f08b` |
+| [`B_OWNER_ATTESTED_RESULTS_PY313.txt`](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/B_OWNER_ATTESTED_RESULTS_PY313.txt) | 2659 | `ce3276aad7aadc7e2592bb00edf8042d208c6d7bc23311b25555fe561d6afea8` | `05c650e27a3a0de33ff922365c2e2341a6ca2e72` |
+
+Python 3.12.16 / cryptography 50.0.0、Python 3.13.5 / cryptography 43.0.0：最终相同 15/15 个定向 unittest 方法均 exit 0，不累计为30；新增模块和测试 AST 2/2。保留首轮14/14原始结果（开发方本地 3.12.16），后续新增 role evidence/review receipt 拒绝方法、扩充缺失、过期授权及 live-effect call 断言再执行最终15项。无 GitHub CI 运行、无重新执行历史已审测试、无真实环境/安装操作。
+
+### 三项未来验收的真实边界
+
+1. 离线固定 slot 证明同一 exercise/stage/target 更换 challenge 与签名得到相同 slot；不实现原子写入，不证明并发双消费、响应丢失、崩溃/回滚后 exactly-once。复用 #198 已审本地单协调器证据；真实 S3 同 slot 并发及故障需要独立 authority 和实际授权，不为此添加新的假账本或重写旧 A ledger。
+2. 纯比较模块无 staging/file/command/dispatch 实现；测试在 DENY、缺原件、过期、缺签名等情况下确认观察到零 open/mkdir/subprocess.run，并证明即使给 `activate_live` 匹配 reference 也拒绝。实际旧执行器副作用未测，已消费需要真实 authority；未来 guard 首写前和实际安装前的两个独立 checkpoint 不可跳过。
+3. reservation reference 比较精确绑定 request、Owner attestation、review receipt、review 原件、host/window/exact plan/previous proof、policy/enrollment、authority anchor/epoch/version、两个签名及 expiry。测试逐字段替换并以攻击者重新计算的 reference SHA 仍拒绝，且重核原始 Owner 原件。仅是离线原件/字段绑定；不能验证 S3 真实 version/写入、history 或 consumption。
+
+所有返回仅 HOLD、grant_consumed=false，不提供可执行 lease。实际主体身份、独立 reviewer 原件来源、真实外部 Enrollment、S3 外部 authority/原子 reservation、受信 supervisor 与 Guest ingress、SFTP 服务端、实际依赖/trigger/四 guard/NO-START 全程证据仍未成立。不得激活或以局部通过替代正式 G02。Registry 2.35 仅追加5个 OBSERVED_UNAPPROVED 文件引用，原1030逐条保留；日终与 E-drive 恢复仍 PENDING，实际工时 UNKNOWN、64–109 / 70–121 h 条件预测、预算 TBD。下一步仅独立固定源码及测试增量审查；#205/本候选均未合并，未改变既有门禁：P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。

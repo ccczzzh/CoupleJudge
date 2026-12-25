@@ -1036,3 +1036,9 @@ Owner 于 2026-12-25 00:07:21 UTC 仅批准评估 B（不批准替代合同生�
 2026-12-25 11:59 UTC — #205 固定前一 HEAD `59bb0acc0b94b9020a06bc029c0d6f4479d8fd5b` B 合同设计独立 PASS_SCOPED、S3 HOLD。Owner 明确接受 B 无 reviewer 数字签名的限定差异，仅批准非生产合成安装实施合同设计供独立审核（不批准生效、写源码或运行）。新 B domain/精确对象和双签名绑定、分阶段 READBACK / GUARD_SIMULATION / INSTALL_NO_START、固定 target slot 及外部消费/时限合同草案交付；保留旧 A/G02、原 #200/203/204 及 trusted ingress HOLD，S3 外部 authority 未建立。无新源代码、测试、资源、Grant 或合并。Registry 2.34 原1030项不变。
 
 [实际草案及限定审核](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-25-b-最小实施合同草案)。固定实际 Main 未改变，既有历史证据保留。
+
+### 2026-12-25 B 非激活比较候选
+
+2026-12-25 12:31 UTC — #205 B 最小实施合同设计独立 PASS_SCOPED，Owner 批准仅非激活比较。已新增 B 双角色/原件/阶段/固定 slot/完整 reservation reference 绑定纯比较模块和定向测试；Python 3.12.16/3.13.5 相同15项 exit0（不累计），首轮14项证据保留。旧 A/G02、trusted ingress、旧执行器、Workflow 未修改。真实 S3、并发消费、实际 guard/安装零副作用及 supervisor/Guest 仍 HOLD；没有执行 AWS、安装或软件、签发真实密钥/Grant。叠加独立 Draft，#205 保持 Draft；Registry 2.35 新5项 OBSERVED_UNAPPROVED，原1030项保留。
+
+[固定交付及最小剩余](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-25-b-非激活比较候选)。
