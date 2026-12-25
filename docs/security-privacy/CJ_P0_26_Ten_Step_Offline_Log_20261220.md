@@ -789,3 +789,44 @@ Owner 于 2026-12-25 00:07:21 UTC 仅批准评估 B（不批准替代合同生�
 1. 按此次授权，B 已完成限定技术可行性讨论，待独立审查 B 的差异、stage 及最小合同边界；本次未批准未来实施。若独立审查坚持三数字签名/独立账号控制，B 保持 HOLD。不得将 Owner 此次选择用于 key/signing/Grant。
 2. 外部协调仍 HOLD。需 Owner **另行选择仅评估** S3 合规版本锁是否满足现有威胁模型（推荐，尚不创建），或提供 DynamoDB 的真实独立 witness/权限主体与绑定证据。若没有可独立保全的真实权威且 provider WORM 不足，停止本路线，复用上述分析，不再加 Mock。
 3. 原 #205 方案3/4 PASS_SCOPED 保留、不重审；真实 supervisor 与新 Guest 入口仍须单独授权，机器不提前启动。当前只更新现有 Draft 的必要文档范围，Registry 2.34 无技术身份变化，保留原1030项；历史独立报告固定对象保留。无新源码、无密钥、无测试、无云服务读写、无运行或合并。工时64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD 不变。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+## 2026-12-25 S3 外部协调器限定可行性评估
+
+Owner 2026-12-25 00:37:08 UTC 仅批准评估 S3 方案，不批准任何 AWS 读取、资源创建、Object Lock 启用、写入/锁定对象、权限或密钥配置、费用承诺及真实运行。固定前一 Draft HEAD `ec653a1bd128b7bc4bcd9f1d5a50e3653a208fc0` / Tree `841cf1f84760fdaf89a932e0a69e2856332f6cd2`；实际 Main `a988f145cf3979b29fd6849c43645053ffb9574f`。本轮仅针对 #205 方案2 的外部权威选择及前轮 B 的依赖边界，不重复方案1/3/4 PASS_SCOPED、#192–204、R2/R3/R4 或 AWS 退出审查。
+
+### 1. 技术选择及威胁边界
+
+**结论：CONDITIONAL_DESIGN_ONLY / ACTUAL_AUTHORITY_HOLD。** 推荐将单个专用 S3 general-purpose bucket（versioning enabled、Object Lock COMPLIANCE）作为优先候选，替代独立 DynamoDB + 第二 witness 的组合，而非再引入两个服务。AWS 有条件写、版本锁和服务端保留日期策略使该设计优于只有条件表达式的 DynamoDB 单表。但 S3 不是独立 reviewer、授权签发者或可信执行器，也不是万能分布式锁。
+
+- [条件写与并发](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html)：同 key 当前存在时条件创建失败；当前若是 delete marker 可再创建。故只保护 current key 不够。
+- [Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html) / [配置](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html)：COMPLIANCE 保护已锁的具体 version，保留期结束前不可删除或缩短（AWS 说明删除关联账户是例外）；新版本及 delete marker 仍能出现。启用后该 bucket 无法关闭 Object Lock/暂停 versioning；严禁在默认或已有业务 bucket 上试验。
+- [Bucket policy root 例外](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html)：bucket owner root 可对 policy 执行 Get/Put/Delete，即使本 bucket policy 明示拒绝；AWS Organizations 或 VPC endpoint policy 的额外真实控制边界需另证。历史组织 SCP 查询 AccessDenied，不能假定 SCP 存在或保护已实施。S3 WORM 提供实际服务端历史保全边界，不能替代外部信任锚或排除完全控制 authority 与执行器的恶意 Owner。
+- 需独立审查确认适用的威胁模型：防 Guest / 本地账本克隆、崩溃、重启、回滚与受限协调器重复请求；受信顶层账户/控制面、外部授权来源及可信 supervisor 尚需实际核验。若原合同要求防恶意共同 Owner/账号管理员或拒绝非独立信任根，则没有足够依据选择 B+S3 激活，维持 HOLD。不得把“Owner 同意”替代该安全论证。
+
+### 2. 最小 authority/protocol 合同（非执行稿）
+
+| 边界 | 候选要求 / 待证 |
+|---|---|
+| Authority enrollment | 外部固定 account/region/bucket owner/名称、唯一 exercise ID 和预先批准 slot 集合、authority epoch、固定 anchor 原始摘要、version ID、retention 与绝对时限、策略/role/SDK identity hash；真实 enrollment 必须由被审请求及两台 Guest 之外的可信来源保全。anchor 未建立前禁止消费；anchor 不存在/换桶/换账户/换角色、无法回读时不从空状态自动初始化。不能由同一份被回滚的磁盘或用户输入证明 epoch。 |
+| 单次 reservation | canonical domain-separated slot key = SHA-256(canonical authority epoch + exercise + stage + target slot)，独立预订而非调用方随意生成。原始 request/review/Owner、policy/plan/Guest/window/expiry 摘要放入最小 canonical receipt，改变 nonce/boot/request 不获得第二个 slot。禁止向云存储写入私钥、凭据、报告正文或用户数据。 |
+| 读前检查 | 使用真实受信 coordinator 的短时凭据，明确区域和 ExpectedBucketOwner，验证固定 anchor/version 及配置/权限、时间、完整历史。ListObjectVersions 遍历 Version 与 DeleteMarker，使用两个 continuation marker 直至 IsTruncated=false，精确匹配 key（Prefix 不作等值判断）；空历史仅表示当前观察到未消费，仍须固定 enrollment。发现任何版本/marker、权限漂移、页不全或无法证明身份，一律停止；多个分页不是跨请求事务快照。 |
+| 原子操作 | 只允许一次单体小 PutObject（SigV4、If-None-Match: *、显式 COMPLIANCE、固定 UTC RetainUntilDate、SSE-S3、SHA256 校验）。[PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html) 对锁对象还要求 Content-MD5 或 SDK checksum algorithm header；候选采用 SHA256 算法+对应 checksum，不能只用 ETag。禁止 multipart/copy/无条件覆盖/自动重试。所有前置先于 reservation；409、412、403、404、网络断开、超时、结果不完整均退出 HOLD/UNKNOWN_NO_RETRY，不重发、不换 key、不自动回滚。 |
+| 读后检查 | 只有该次成功响应、非空非 null version ID、原始 response/request IDs、exact-version GET 原件 SHA256 和字段、GetObjectRetention 的 COMPLIANCE 与固定时间、完整历史唯一版本且无 marker、配置/anchor 仍一致，及原始时限余量均成立才可能产生当次限定 dispatch 资格。不是 S3 服务签署的业务 Grant。进程崩溃、ack 丢失或此前已有成功记录，不得 resume dispatch；标记保留到 expiry 且人工只读复核，不删除。 |
+| 权限 & TOCTOU | [Enforce conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes-enforce.html) / [S3 IAM keys](https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html) 提供 s3:if-none-match（String）、s3:object-lock-mode（String）、s3:object-lock-retain-until-date（Date）、remaining-retention-days（Numeric），候选必须用显式 Deny 拒绝缺条件、非 *、非 COMPLIANCE、缺失或不等于固定绝对 retention；注意 PutObjectRetention 授权也涉及单独 retention 操作，实际 policy 需同时限制其日期/模式并证明不能延长或改写出窗。只允许固定 key/role，禁止 DeleteObject/DeleteObjectVersion、合法/事件 hold、ACL/标签/配置/复制/生命周期/多部分上传、任意 S3 其他写入给 coordinator；无 multipart exemption，不把 allow 示例误当全局 deny。管理角色和最终退出角色分离、只在另批窗口；Guest 与 Owner offline signer 均不获存储写权限。政策不能防拥有策略管理权限的对手，检查前后配置也非原子 fencing。真实执行 ingress 必须只接受受信 coordinator 的适用阶段授权并绑定同一实际 Guest/window；否则不能宣称抗 TOCTOU 或 exactly-once effect。 |
+| 生命周期 | [AWS S3 consistency](https://docs.aws.amazon.com/AmazonS3/latest/userguide/) 说明对象 PUT/DELETE 读后强一致，初次启用 versioning 有传播建议等待；[ListObjectVersions](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectVersions.html) 给出 owner 检查与分页；真实相同配置上的能力测试是必要条件。短时凭据、配置和 anchor 失效、clock drift、provider/网络不可用即 HOLD。过期前不允许同 slot 重发，过期后所有入口绝对拒绝旧 exercise，即使锁后删除或 bucket 同名重建也不能恢复资格。 |
+
+### 3. 时间、隐私与费用可行性
+
+历史 Source/Recovery 已退出，旧 T0/期限不得重置；本轮没有新 T0。若日后单独批准新整体48h试验，必须把包括 authority 创建的最早已授权资源变更定为新 T0（不为 EC2/新 window 滚动重置）。仅供评审的上限示例：T0+24h 检查、T0+36h 全部操作及 Grant/receipt dispatch 资格最迟到期、T0+40h 固定 retention 截止（非滚动按天保留），T0+48h 精确退出绝对期限，保留至少4h核查和8h解锁后退出空间。任何更早的阶段/Guest deadline 优先；新操作不得挤占退出时间。候选必须实际确认短至小时的 timestamp 及 Date 条件生效（不依赖按天取整的 remaining-days），避免默认 retention、legal/event hold 或无上限 PutObjectRetention。若只能选超过退出期限的锁期、费用边界不能接受、lock 后无法按时退出或未知是否成功，必须保持 HOLD。提前退出不能提前删除仍在锁期内的版本，停止写入并保全证据；不可承诺云服务故障下保证准时删除，另设 Owner 决策与异常残留跟踪，不自动延长原时限。
+
+只有合成目录及少量短摘要对象，专用 bucket 不含业务数据，不跨区域复制，不启用付费附加功能、KMS 自有密钥、NAT、额外账号或其他服务；优先 SSE-S3 以避免自有 KMS key 丢失导致不可读（[AWS Object Lock 注意事项](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html)）。实际 Free Plan、London 对应服务权限、S3 Standard 每 GB-month/请求/传输费率和剩余额度未核实；[官方价格](https://aws.amazon.com/s3/pricing/) / [Free Tier](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html) 仅供评估，不能证明具体账户可用或无费用。按预先确切 slot 数、对象上限、最大分页/请求数与最长保留计算独立成本上限，含失败请求及超期残留风险；不满足已批准整体预算时不实施。无费用承诺。
+
+### 4. 仅待限定独立审核与后续真实验证（未运行测试）
+
+| 风险 | 最小实际验收（须后续具体授权） |
+|---|---|
+| 单次/重放 | 同一个固定新 slot 并行条件请求只获一个成功、读取可见该唯一锁定版本；复用旧 epoch、改 nonce/boot、丢 ACK、重启/克隆/回滚后不再 dispatch。负向测试使用专用合成测试 slot，不能消费正式 Grant。 |
+| 政策与锁 | 实际受限 role 无条件写、wrong mode/date、缺日期、multipart/copy、DeleteObject/Version、配置变更、hold/延长应被拒；固定 COMPLIANCE version 在锁期中不可删/缩短。用单独经核准的测试对象验证，不对实际 ledger 造成 marker 或不可退出状态。核对配置原件、实际权限、权限漂移、完整版本历史、checksum/retention/readback，拒绝额外 version/marker 与分页不全。 |
+| 外部根与时限 | 独立固定 authority anchor、真实 actor/scope/session 和 supervisor 的接线证据；不存在独立根、权限无法确认或管理员威胁无法满足均 HOLD；验证48h约束及保留截止后的 exact-version/marker/专用 bucket 退出，回读所有批准资源和费用；不扩大为运行安全验收。 |
+
+**停止点：** 本轮只交付 S3 方案与明确可行条件。独立审查仅核对 #205 B 合同增量与 S3 增量（前轮方案1/3/4 既有范围不重审），首先判断是否接受上述威胁模型以及固定 retention/限时设计；如不接受，不创建资源且不继续叠加 Mock。如接受，仍需 Owner 单独批准最小非生产合成 capability 验证、风险/实际账户/费用/绝对期限/退出协议，再进入后续真实测试；实际安装、Grant、G02 另行申请。保持原 A 或 G02 verifier、ledger 及 install ingress，未改任何代码/Workflow、未签发密钥、未执行测试、未访问 AWS 账户、未合并或修改运行授权。Registry 2.34 原1030项保留，无新技术身份。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD 不变。
