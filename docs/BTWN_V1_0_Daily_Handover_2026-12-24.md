@@ -1,5 +1,9 @@
 # BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
 
+## Owner AWS 选型及组织链只读阻断（Draft）
+
+> 2026-12-26 19:55 UTC — Owner 选择优先 AWS 作为未来隔离 Guest 路径，不许因选型直接开机。19:58 UTC Owner 在指定 Recovery CloudShell 执行一次受账户守卫限制的 Organizations ListParents 只读调用，实际返回 AccessDeniedException、最大重试0；不推定完整 Organizations 权限或特定 SCP/RCP，未取得 #211/#213 所需组织链。保留历史 IAM 模拟的限定证据，不重复测试、扩大权限或升级 Free Plan；按 [AWS API 权限说明](https://docs.aws.amazon.com/organizations/latest/APIReference/API_ListParents.html) 只有管理账户或具委派管理权限成员账户等适用主体可调用，当前会话不能提供该原件。S3-A 继续 HOLD/NO-START，换用 DynamoDB 等服务不解决共同的实际可信授权链。AWS 新 EC2 仍只是未来候选，不能绕过前置。 [组织链实际只读阻断](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#4-owner-选择-aws-与组织链实际只读阻断1958-utc)。
+
 ## 新专用隔离目标限定比较（Draft）
 
 > 2026-12-26 19:50 UTC — #214 全部五份文档及环境筛选限定独立 PASS_SCOPED，Owner 确认没有现成独立主机，仅批准评估新隔离目标。比较 VMware Workstation（免费，厂商支持 WHP 共存机制但实际版本/主机未认证）、VirtualBox（Hyper-V 共存有已知限制）、新增 WSL（共享 utility VM，不作独立 VM）、历史 AWS 双 EC2（可复用已审空机证据，但不解除权限与退出）。建议优先 VMware/WHP 在不关闭现有 WSL/安全功能、不重启或影响受保护资源的条件下仅做兼容性前置评估；若无法保证共存，停止本机路线。新虚拟机本身不是外部 authority；不得以同一宿主管理员、可回滚 VM 或共享文件替代一次性真实授权、独立记录或安全退出。原 S3-A NO-START，未批准安装、创建、费用、合同修改、授权或合并。 [候选比较](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-新专用隔离目标限定比较)。
