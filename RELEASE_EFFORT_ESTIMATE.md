@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN V1.0 — 剩余开发工时估算
 
+> 2026-12-26 19:13 UTC — Owner 转交 [#212](https://github.com/ccczzzh/CoupleJudge/pull/212) 限定评估 PASS_SCOPED（固定 HEAD `987d55523034284773f72073eb2d2a56e697df87`），明确接受仅限非生产合成范围的逐版本服务端权限差异，仅批准必要证明准备；未批准合同/权限/预算/代码接线/运行或合并。基于 #211 原件比较器与退出算法补算：38 IAM/STS 既有退出基础 + 5 授权链 list/simulation = 43；若将最短组织链的5项 Organizations 读取纳入同一控制面预算为48/50；仅一份单版本 managed policy 再需3项即51/50（条件情景，非实际权限或请求次数）。CloudTrail、政策文档、分页、完整身份及记录器尚未证明。实际控制面计量范围亦未批准；不得移出总账。可信签名/独立实际 HTTP 记录/完整退出证明未建立，S3-A 继续 NO-START；无新增 Mock 或历史重跑。 [完整证明准备](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-方案-d-证明准备与停止点).
+
 > 2026-12-26 — PR #211 离线独立 PASS_SCOPED，原 S3-A NO-START。本轮仅评估更简化的精确退出合同；候选对象容量/退出预算有条件可行，但每版本IAM服务端约束差异、完整预算、实际信任/记录器和新Owner审批未闭合。64–109 / 70–121h仍是条件预测、实际UNKNOWN、预算TBD；不机械扣减，不增加预算。 [限定评估](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-a-简化退出方案限定评估)。
 
 > 2026-12-26 — #210 审核 HOLD 后交付三项限定离线补正。实际 S3-A 在原批准限制内无法预先证明全部可退出（78>60；拆分下限74>50；opaque VersionId / STS 尺寸仍阻塞），禁止启动；并非完成真实运行验收。19项方法仅离线开发自检。64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD；不机械扣减、不额外申请费用。若选择新合同/替代外部协调器，需先独立判断必要性和 Owner 另批。[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-a-三项离线整改与预写入-hold)。
