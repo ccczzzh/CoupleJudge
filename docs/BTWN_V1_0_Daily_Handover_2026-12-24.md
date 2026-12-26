@@ -1,5 +1,11 @@
 # BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
 
+## 2026-12-26 S3-A 简化退出方案限定评估（Draft）
+
+2026-12-26 — Owner 12:31 UTC转交 #211 A/B/C 与6/6原件限定独立 PASS_SCOPED，旧固定 S3-A NO-START；12:32 UTC仅批准评估更简化的安全退出方案。评估固定七普通版本+一marker容量（非实际变更），原39次S3退出路径加审批后同源配置/历史复核及明确缓冲，仍须实证完整预算；静态固定八key session policy 最长32字符exercise合成1626 ASCII字节，仍不得推定PackedPolicySize或实际STS。动态单版本保留原策略的保守尺寸超过两类配额。推荐仅另审由已要求的受信独占签名/记录边界校验Owner精确版本清单、Exit role服务端固定bucket/key/时间/动作限制的替代设计；区别：服务端不再每VersionId实施IAM白名单，若Exit凭据泄漏其受允许时窗内风险增大，必须Owner另批风险且独立审查。没有可信边界或等效保障不能证明则停止该路线并评估其他独立P0。不更改现有申请、预算、程序、策略、Registry或实际授权，未访问AWS，未生成新T0。 [限定评估及风险](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-a-简化退出方案限定评估)。
+
+下一步：仅独立审查评估与风险选择，既有#205–211均保留固定Draft，绝不自行变更原合同、创建新资源或恢复原运行时授权。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
 ## 2026-12-26 S3-A 三项离线整改（Draft）
 
 2026-12-26 — Owner 转交 [#210](https://github.com/ccczzzh/CoupleJudge/pull/210) 的限定独立复审：固定 HEAD/Tree、12/12 原始字节、Policy/Witness、7份中央文件 PASS_SCOPED；Preflight CHANGES_REQUIRED，Wire/Exit/联合 HOLD；#209 Tree 独立补核一致。Owner 11:58 UTC 仅批准三项离线最小整改。交付 A 结构化来源及权限链原件校验、Exit 复用身份及会话证据；B UTF-8 字节/策略尺寸/预算预写入检查（原合同最坏 S3 78>60、逐版本拆分 IAM/STS 下限74>50，未知 opaque VersionId 不保证单项可装入2048字符），因此不启动 S3-A，生成的 Setup 材料仅提案，公开会话/退出请求路径拒绝。C 固定供应器/SDK/独立 HTTP 原件合同，仅文档补正，Wire 不变且 HOLD。两解释器相同19项受影响方法 exit0，AST4/4，原41项证据按适用范围复用，不重新执行未改变 Policy/Witness/Wire。候选 Registry 2.37 新6条 OBSERVED_UNAPPROVED、原1047条保留；真实身份/证据保全/有效权限、S3 SDK/HTTP、全部退出可行性仍 HOLD；不存在实际新 T0、未访问 AWS/签发Grant/安装/启动/迁移/恢复/Actions/合并。 [限定台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-a-三项离线整改与预写入-hold)。
