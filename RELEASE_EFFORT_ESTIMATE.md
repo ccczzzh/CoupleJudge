@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN V1.0 — 剩余开发工时估算
 
+> 2026-12-26 — #208 申请层两项澄清待独立复审，费用与资源范围不变、真实 S3/身份/消费/费用/退出未验收。64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD。拟$0.10操作上限未批准。[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-单跳-sts-与删除证据补正)。
+
 > 2026-12-26 — #207 两项设计 PASS_SCOPED，Owner 接受限定风险，仅准备精确 S3-A 能力验收申请；实际 S3/身份/消费/安装未验收，64–109 / 70–121 h 条件预测，实际 UNKNOWN，不机械扣减。拟 S3 总操作费用 USD0.10 待审批。[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-最小能力验收申请)。
 
 > 2026-12-26 — 限定可信 Owner 设计初审 CHANGES_REQUIRED；两项合同补正待复审，真实 S3/权限/身份/消费/NO-START 未验收，无可量化工时扣减，64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD。[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-单次消费与-supervisor-绑定合同补正)。

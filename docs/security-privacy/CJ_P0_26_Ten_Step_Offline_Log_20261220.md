@@ -1022,3 +1022,49 @@ Owner 2026-12-26 只读 AWS Pricing API 对 London 的 S3 Standard 三个 usage 
 ### 6. 后续独立证据、审批及停止点
 
 现仅申请与风险限定，实际代码/脚本、IAM/bucket policy/identity/harness/runtime exact source/hash+测试计划及实际 STS/role trust/权限必须由独立审核确认；需 Owner 批准精确资源计划及保留/费用/退出，之后方可在受信真实角色会话中开展 S3-A。独立审核核对原始 IAM/STS/实际 S3 请求/响应 ID、版本/hash/retention、完整 list/actor/权限、正负向原始结果和 UTC、锁后退出与相关费用；Owner 实际只读转录应私有交付，不假称独立登录；未经批准禁止公开原件、账户 ID 或凭据。缺任一必要来源、脚本、安全凭据寿命、原始身份或时限，保持 HOLD。真实 Supervisor 进程及真实 Guest ingress/真实 plan/phase 先决证据未建，不发实际 B Grant、不调用 `activate_live()`、不声称 S3-A 等于实际安装 at-most-once 或完全真实身份。后续只复用通过范围，不重复 #205–207/R2–R4 等证据或重写 Mock。正式 G02/生产/发行信任要求保持不变。实际 UNKNOWN，64–109 / 70–121 h 条件预测不变，拟申请 USD0.10 不视为已经批准预算。Registry 2.35 原1035项保持。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+## 2026-12-26 S3 单跳 STS 与删除证据补正
+
+2026-12-26 — Owner 转交 #208 限定申请独立审核：资源、数学预算、并发、ACK/未知及生命周期 PASS_SCOPED；身份链及删除拒绝证据 CHANGES_REQUIRED。Owner 10:57 UTC 仅批准两项申请合同澄清。保留资源及原预算，选既有管理角色允许向三个专用角色单跳，禁止三个角色继续链式切换；P 探针分别验证简单 DELETE 拒绝及锁版本服务端拒绝，IAM 证据使用精确有效策略和完整授权链，不加未锁控制对象。只改现有文档、待独立复审；不改 AWS/IAM/源码/Workflow/Registry，不执行测试或合并。
+
+固定 [实际 Main](https://github.com/ccczzzh/CoupleJudge/commit/a988f145cf3979b29fd6849c43645053ffb9574f)、[#208](https://github.com/ccczzzh/CoupleJudge/pull/208) HEAD `7994bd092b65fc84322f0138946f028693b9d96c` / Tree `18c87ba1c4cc36d9d4814fd672349ff04e9d6ee8`。本增量只澄清 #208 的 STS 和 P 删除证明条款，取代其相关歧义，不修改固定 #208 或 #205–207，复用已审资源、B #206、R/C #207、价格、预算、退出及其他 #208 通过项。旧 A/G02、实际 Supervisor 认证、运行/安装及发行无变化。Owner 已接受仅非生产无真实数据 S3-A 可信管理面风险；不宣称独立人类控制、恶意管理员或被完全控制的目标 root/supervisor 抵抗能力。本轮没有实际 IAM、账户、S3 调用或代码操作。
+
+### 1. 选定方案 A：仅允许固定管理主体单跳至三种专用角色
+
+明确修正 #208 “禁止 role chaining 到其他角色”措辞：Recovery CloudShell 当前管理身份已经是 `AccountFullAccessRole` 的临时 assumed-role session，从这个 session 取得下列三种专用 role session **本身就是 role chaining**，只允许这一跳；不选择额外 IdP、IAM user、长期 access key 或新增管理角色的方案 B。源身份以实际 AWS 控制面及 IAM GetRole 原件确认的 Recovery 既有 `role/managed/AccountFullAccessRole`（完整实际 account/role ARN、RoleId 及实际 STS caller/session 原件留私有渠道）为唯一可接受的初始角色，不用 session ARN、账号 root 或通配 principal 作为 trust。实际 IAM 资源使用 #208 固定 `/cj-p026-s3cap/` 路径，不改管理角色本身。
+
+| 单跳目标（原 #208） | 固定 proposed RoleSessionName | SourceIdentity | 可使用期间 |
+|---|---|---|---|
+| cj-p026-s3cap-coordinator-20261226 | cj-p026-cap-coordinator | cj-p026-s3cap-20261226-owner | 活动窗口，早于 T0+36h |
+| cj-p026-s3cap-supervisor-20261226 | cj-p026-cap-supervisor | cj-p026-s3cap-20261226-owner | 活动窗口，早于 T0+36h |
+| cj-p026-s3cap-exit-20261226 | cj-p026-cap-exit | cj-p026-s3cap-20261226-owner | T0+40h 到 T0+48h 之前 |
+
+以上会话名是固定的一跳测试标签，不是进程身份证明，也不证明新会话等于旧会话。禁止专用角色自我 AssumeRole、各角色横向切换、再次链式假设/颁发会话、`iam:PassRole` 或提升权限。三种角色的实际身份策略必须无条件显式拒绝向任意 Resource 的 `sts:AssumeRole` / `sts:AssumeRoleWithSAML` / `sts:AssumeRoleWithWebIdentity` / `sts:SetSourceIdentity` / `sts:TagSession` 和 `iam:*`；不得发放持久凭据或通过其他操作绕行。只保留必要 `GetCallerIdentity` 和原 #208 对应 R/C/Exit 范围；目标角色 trust 不允许这些专用 role 作为 principal。上述限制不修改 AWS 既有管理角色的全局能力，可信管理面仅在本次获批资源范围内发放；管理面仍不能宣称被技术上禁止越权。
+
+**SourceIdentity 两端授权合同（实际 policy 待生成/复审）：**
+
+- 调用方既有管理角色的实际 identity-based permissions、boundary/session policy 和适用 SCP/RCP 必须允许对**各自精确目标 ARN**的 `sts:AssumeRole` 与权限型 `sts:SetSourceIdentity`。逐项以正确请求上下文及真实原件核验（模拟不覆盖 RCP，模拟允许也不证明实机）。现有账号角色 historically 有 AdministratorAccess 不等于本次实际双动作确认；未获批准不修改其策略、解除边界或升级权限。若缺任一 permission/原件，HOLD。
+- 每个目标 trust policy 仅信任固定 Recovery 管理 role ARN / RoleId；实际语义允许该 principal 的 `sts:AssumeRole` 和 `sts:SetSourceIdentity` 两项，`StringEquals sts:SourceIdentity` 为表中相同固定值，`sts:RoleSessionName` 为该角色固定名，施加相应原 UTC 时间区间（Exit 仅在锁截止之后）。禁止账号 root、`Principal:*`、其他 role、替代 IdP、会话 tags/fallback；角色内数据面 permission 另核实际 `aws:PrincipalArn` 与 `aws:SourceIdentity`、阶段 UTC 截止，缺失/不一致应显式拒绝。实际准确的 IAM condition 运算和受限 API 支持需在固定 policy 及实际负向验收复核。
+- 当前管理 session 的 SourceIdentity 可能已由上游设置且不可改变。必须先从可信外部签发/实际 STS/可用 CloudTrail 原始会话资料核实它**未设置或已精确等于固定值**；只有未设置时才按本合同指定该值，若已设置同值则验证保留（不尝试重写）。不能仅由 GetCallerIdentity 中未出现 SourceIdentity 推断其为空。若已设置为不同值、不能核实、目标 trust 无法在真实请求上下文强制同一 pin 或 AssumeRole 拒绝，HOLD，不能尝试猜测、重命名、替换身份或放松信任策略。
+- `SourceIdentity` 是可信管理面发放并被 STS 保留的关联字符串，不等于真实进程/人类或独立第三方认证；`GetCallerIdentity`/role session name 也不足。真实角色会话须核实实际 ARN、RoleId、AssumedRoleId、Expiration、发放请求/响应的非敏感摘要与实际 SourceIdentity（可取得的原始认证及 CloudTrail 记录），并与固定 Owner 外置 enrollment/可信 witness 启动原件、同一实际进程/会话绑定。拒绝无法验证、过期、凭据来源或 actor 漂移。原 #208 显式短时 credential provider、不 fallback/refresh/日志泄漏、可信测试 harness 的限制保留；不得运行不可信代码于管理 CloudShell。实际 S3-B / Guest supervisor 来源尚未验收。
+
+**STS 期限（含签发延迟）：** 三个新角色的 MaxSessionDuration 均固定3600秒；role chaining 本身最多3600秒，STS AssumeRole 的 DurationSeconds 最低900秒。实际签发前在可信 UTC 计算 `floor(min(3600, stage_deadline - now - conservative issuance/skew reserve, absolute_exit - now - same reserve))`，余量不足900秒不签发、不补发；任何未知/失败不重试。活动角色的 stage_deadline 不得晚于 T0+36h；Exit role 的签发不得早于 T0+40h、stage_deadline 不得晚于 T0+48h。实际 STS 响应 Expiration 必须回读验证不越过任何适用截止且有执行/处置余量，否则不交付/使用 session、记录并停止；在 role 身份权限及 bucket policy 上独立时间条件确保服务端截止后无法访问，不能靠客户端 clock 或只限制 trust 创建时间。外层绝对时限、原 +24/+36/+40/+48 不变；无活跃角色会话可跨越 T0+48h，不在最后阶段盲目发行一小时会话。若实际管理 session 自身有效期/必要身份资料不足，HOLD，不用切换身份来绕过旧 pin；不在已有 R/C slot 后重新发放以恢复执行资格。
+
+官方依据：[STS Role / SourceIdentity](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_monitor.html)、[AssumeRole 参数/角色链时限](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html)、[IAM/STS condition keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html)。下一阶段为 exact policy/harness 实际原件复审，非在本轮部署 IAM。
+
+### 2. P 探针矩阵补正：区分 IAM 拒绝与 Object Lock 服务端拒绝
+
+选择审核给出的 **精确有效权限策略回读 + 完整授权链分析** 路径，不新增未锁定控制对象、bucket、key、角色、PUT 或预算。仅限 #208 已预登记 P 合成 key，实际 R/A、C/A 等非 P 对象不作删除探针。P 正向 probe 仍在错前缀、错误头及其他负向全部拒绝且 R/P C/P 都无历史后，才对 R/P 进行一个固定 COMPLIANCE 正向 PUT；使用真实指定版本和实际 retention 检查，保留 P 直到原 T0+40h 固定期限。两类删除是独立证据项：
+
+| 检查 | 操作和判定 |
+|---|---|
+| IAM_DENY_REQUIRED（两 action、两个活动角色） | 在实施前固定，配置完成后、P probe 前、probe 后及退出前，以真实管理主体只读回读 Coordinator/Supervisor 各自完整 inline/attached policies（每个实际版本）、role/RoleId/trust、permissions boundary、确切签发的 session policy、有无额外 provider/ACL/access point、bucket policy/owner、网络 endpoint/适用 SCP/RCP 等授权链上下文；版本/原始 SHA 和 principal/session/资源 ARN/fixed key/UTC 一一绑定。实际两个角色身份策略对 `s3:DeleteObject`、`s3:DeleteObjectVersion` 设置无条件显式 Deny（Resource: "*", 不给白名单例外）；bucket policy 同时对实际这两个角色 principal（精确 role ARN / aws:PrincipalArn，涵盖其合法 role sessions）在整个专用 bucket object ARN 明示拒绝这两个动作，不影响独立 Exit 在截止后的获批删除。确认有效请求上下文的 Deny 真实匹配两 action、两身份、固定资源；IAM 的有效 explicit Deny 优先于 Allow，另一路 role/resource policy 无权覆盖。保留 policy 原件及分析矩阵，缺完整必要回读、固定身份、policy 漂移或无法实证适用 Deny 时标记 IAM_DENY HOLD；仅凭 Simulator（不评估 RCP）、摘要或 403 不通过。既有受管 RCP 不另修改；若服务阻止某层直接列表，明确源/限制并交独立审核判断是否已有充分适用显式拒绝及实际身份链，不能虚称完整回读。 |
+| DeleteObject 单独拒绝探针 | 在 P 正向锁版本读回且无 marker 后，从各实际受限角色分别只进行一次预定不带 VersionId 的简单 DELETE 请求，保留原始 HTTP/请求 ID/actual role 与当前历史前后完整读回。预期服务拒绝且无新 version/marker；若实际 200 或存在新 marker，即停止整个活动测试、保留证据，不自动清理/重试。Object Lock 本身并不阻挡 marker，故该探针是实际有效删除拒绝证据；具体 IAM 拒绝成因还以匹配的明示 Deny 原件及可用 AWS enhanced error（有就记录，不强求格式）归因。 |
+| DeleteObjectVersion 独立探针 | 从各实际受限角色仅一次针对 R/P 实际锁定 VersionId 的精确请求，原始 403、前后同一指定版本/retention/唯一历史无变化仅能证明实际受保护对象拒绝（Object Lock 与 IAM 均可造成拒绝），标为 `LOCKED_VERSION_DELETE_REJECTED`。**不得单独认定 IAM_DENY PASS。** IAM Deny 结论须由第一行有效策略原件/权限链证明，enhanced error 明确显示对应 policy 时只作额外归因佐证。若 policy 链不满足则 IAM_DELETE_VERSION_HOLD，哪怕锁定版本返回403也不通过权限项。实际意外删除或漂移立即 HOLD，不重试或尝试恢复。 |
+| Exit | P 与其他批准的 exact versions/意外 marker 在固定 +40h 后由唯一 Exit role 依批准清单精确删除及完整回读。禁止活动角色清理、提前移除锁版本或在测试后延长期限。实际退出验收独立，不把 P 的负向拒绝视为 Exit 能力。 |
+
+两角色、两 action 至多4个预定 P 删除请求，已计入 #208 原活动 S3≤140 的预算及其余 S3 读回，不增加4096B/20 PUT/20普通版本/200 S3/100 IAM-STS 或退出60/50的既定上限（单对象4096B、总81920B；最多一个意外 marker 且异常立即停止）。所有负向请求实际计数，完整权限/版本链多页读取也计数；实施前固定 worst-case 请求矩阵及强制外部计数，预留退出，若无法在原限额内取得完整必要证据则 HOLD，不增资源、不静默扩预算或删减证据。无未锁控制对象方案；若 reviewer 要求直接隔离服务端保护的未锁实际探针，则回到 Owner 新决策，本轮不创建或增加例组。参考 [AWS IAM policy evaluation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html) 及 [S3 403 / Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html#troubleshoot-403-object-lock)。两种 403 来源不得混为一谈；AWS enhanced denial 信息并非所有环境可见，不可据空缺推定 IAM 或 lock 层通过。
+
+### 停止点
+
+本次仅两项申请合同澄清待独立增量复审，资源数、名前缀、数据/请求限制、London 费率估算约 USD0.001062、拟 USD0.10（非硬封顶）及退出时间不变；实际预算、原件价格及角色权限独立验收仍待。后续才固定精确策略/脚本和证据原件受信实施申请；任何 AWS 写操作、测试、角色创建、Grant、执行器、安装、Docker/MySQL、SQL/迁移/恢复、Actions、合并均未执行/未批准。Registry 2.35 原1035条保留；64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD，不机械扣减。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
