@@ -1,5 +1,9 @@
 # BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
 
+## AWS Guest 与本机独立授权限定复用评估（Draft）
+
+> 2026-12-26 20:07 UTC — Owner 仅批准评估 AWS 双独立 Guest + Windows 处于 Guest 之外 的受信授权/证据保管组合（非运行批准）。实际固定源码回读：PR75 WindowsGrantSession/GrantIssuer/ProtectedStore 等仍 Draft、Native NOT_EXECUTED，依赖本机 SID/PID/Job Object/命名管道和 ECDSA，不能认证远程 AWS Linux、替代 #206 Ed25519 B 合同或现成充当真实权威；#198 POSIX 账本亦非 Windows 即插即用，#94 Linux 边界仅局部 scoped。可复用受审协议语义、原件/崩溃停止规则、Guest 观察/安装证据，不重复旧测试。替代模型只有在经批准的 Windows 独占签发/实际记录、远程 Guest 同源身份、持久外部锚点、防回滚/重放及全生命周期退出证明成立后才可能与新限定合同匹配；目前真实主体和跨机传输均未建立，AWS 控制面完整组织链仍缺；不可绕过原 S3-A、假定新合同或使用本机会话代替。原 Free Plan 不升级、S3-A NO-START、P0-26 OPEN、实际运行 HOLD。 [限定复用评估](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-aws-guest-与本机独立授权限定复用评估)。
+
 ## Owner AWS 选型及组织链只读阻断（Draft）
 
 > 2026-12-26 19:55 UTC — Owner 选择优先 AWS 作为未来隔离 Guest 路径，不许因选型直接开机。19:58 UTC Owner 在指定 Recovery CloudShell 执行一次受账户守卫限制的 Organizations ListParents 只读调用，实际返回 AccessDeniedException、最大重试0；不推定完整 Organizations 权限或特定 SCP/RCP，未取得 #211/#213 所需组织链。保留历史 IAM 模拟的限定证据，不重复测试、扩大权限或升级 Free Plan；按 [AWS API 权限说明](https://docs.aws.amazon.com/organizations/latest/APIReference/API_ListParents.html) 只有管理账户或具委派管理权限成员账户等适用主体可调用，当前会话不能提供该原件。S3-A 继续 HOLD/NO-START，换用 DynamoDB 等服务不解决共同的实际可信授权链。AWS 新 EC2 仍只是未来候选，不能绕过前置。 [组织链实际只读阻断](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#4-owner-选择-aws-与组织链实际只读阻断1958-utc)。
