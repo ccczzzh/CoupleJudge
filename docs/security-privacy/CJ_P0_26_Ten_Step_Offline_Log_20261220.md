@@ -1289,3 +1289,30 @@ Owner 提供四组已完成的 PowerShell 只读命令及输出：Win32_Operatin
 2026-12-26 19:43 UTC — Owner 只读 `wsl --list --verbose` 回读仅 `docker-desktop / Running / 2`（当前账户发行版清单）。原转录已在授权私有证据仓固定并回读一致；不存在已列出的独立 Linux 发行版，不能把同一受保护 Docker Desktop 当第二独立 Engine，也不能据此推断其他用户/Hypervisor 的完整资源。将本机现有 WSL 路线标记 BLOCKED，不再重复询问历史基线，不启动/停止/安装/创建 VM。第三步执行预算仍不可建立；继续 P0-26 OPEN / S3-A NO-START / G02 BLOCKED / V1 NO-GO。
 
 Owner 原始聊天转录归档于私有证据仓固定提交 `b8ae343bdd43ea1a9cd756f607ddbc5af790ab43`，`P026_Windows_Host_Inventory_20261226/Owner_WSL_Inventory.md`，只读复验 Git Blob `d4e565be7a15340b9e70d77aa30570565d05697f`。本轮不再区分重复的主机配置，只补这一项动态观察，独立审核仍限 #214 固定候选文档与证据边界。在现有已知候选中，没有已证实可复用的独立运行设施；不得在原 Docker Desktop 中继续 P0-26 实机操作。若 Owner 选择新测试环境，只允许首次另审独立环境及安全退出、实际费用约束，禁止现有路径自动升级、安装或创建资源。历史独立空机、#198 #201–204 #206 #200 R2–R4 等有效成果按范围复用，不重复验证已有实际退出。Registry 2.37/1053 保持、Main 不变，64–109 /70–121h 仅条件预测不变。
+
+## 2026-12-26 新专用隔离目标限定比较
+
+2026-12-26 19:50 UTC — #214 全部五份文档及环境筛选限定独立 PASS_SCOPED，Owner 确认没有现成独立主机，仅批准评估新隔离目标。比较 VMware Workstation（免费，厂商支持 WHP 共存机制但实际版本/主机未认证）、VirtualBox（Hyper-V 共存有已知限制）、新增 WSL（共享 utility VM，不作独立 VM）、历史 AWS 双 EC2（可复用已审空机证据，但不解除权限与退出）。建议优先 VMware/WHP 在不关闭现有 WSL/安全功能、不重启或影响受保护资源的条件下仅做兼容性前置评估；若无法保证共存，停止本机路线。新虚拟机本身不是外部 authority；不得以同一宿主管理员、可回滚 VM 或共享文件替代一次性真实授权、独立记录或安全退出。原 S3-A NO-START，未批准安装、创建、费用、合同修改、授权或合并。
+
+### 1. 事实与复用
+
+[固定 #214](https://github.com/ccczzzh/CoupleJudge/pull/214) HEAD `d4c1569a8d21731a7528b94e053ead44b53ab099` / Tree `bddc95adeecc0f3dbe78cc80b59cebbc6f04b599`，Owner 19:50 UTC 转交独立限定 PASS_SCOPED，随后明确无现成独立主机，仅批准评估。旧 Main `a988f145cf3979b29fd6849c43645053ffb9574f`、Registry候选2.37/1053不变。复用已保存 Owner Windows 11 Home 64-bit/~16GiB、HypervisorPresent=True、唯一 docker-desktop WSL2 的观察；磁盘剩余容量按私有已存历史看足以讨论小型候选，不披露精确容量/路径或声称实时足够。无现场可访问独立主机、不重复索取已保存静态配置、不读取现有 Docker 或启动任何发行版。实际空闲 RAM、CPU 支持、WHP feature 当前状态、稳定版本兼容性仍未知。原来的完整虚拟化角色/版本问题按微软当前官方资料补核，不通过修改系统策略来解决。
+
+### 2. 比较（只读官方文档，未下载或安装）
+
+| 路线 | 依据与取舍 | 结论 |
+|---|---|---|
+| **VMware Workstation Pro** | [官方免费许可](https://blogs.vmware.com/cloud-foundation/2024/11/11/vmware-fusion-and-workstation-are-now-free-for-all-users/) 及 [26H1发布说明](https://blogs.vmware.com/cloud-foundation/2026/05/14/announcing-vmware-workstation-and-fusion-26h1/) 确认个人/商业/教育免费；[厂商 Hyper-V 共存说明](https://blogs.vmware.com/cloud-foundation/2020/05/28/vmware-workstation-now-supports-hyper-v-mode/) 解释 WHP 路径，[25H2发布说明](https://blogs.vmware.com/cloud-foundation/2025/10/14/vmware-workstation-fusion-25h2-embracing-calendar-versioning-and-new-features/) 提供运行模式可见性。不是对当前 OS build 或实际 WHP 状态的兼容保证；仍需固定当前受支持版本、完整安装原件和许可、签名 SHA、设备/驱动及现有 Docker 保护/退出预案。 | 首选条件候选；不选择过时版本规避检查，不关闭 WSL/Hyper-V/VBS/Memory Integrity 或重启。若安装需要主机功能变更或威胁原资源，停止并单独决策。 |
+| Oracle VirtualBox | [7.2 Hyper-V/WHP 文档](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/AdvancedTopics.html)、[故障说明](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/Troubleshooting.html) 明示共存与性能/冲突限制；实际驱动和当前主机未验证。 | 不作为优先路径，不采用关闭 Hyper-V 或安全功能的 workaround；不安装扩展包。 |
+| Windows 完整 Hyper-V | [微软官方安装要求](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/Install-Hyper-V) 明确 Home 不支持完整 Hyper-V 角色。 | 不绕过版本限制、不升级或启用角色。 |
+| 新 WSL2 发行版 | [微软 WSL 架构](https://learn.microsoft.com/en-us/windows/wsl/about) 与[版本比较](https://learn.microsoft.com/en-us/windows/wsl/compare-versions) 说明共享 utility VM/kernel 等边界；新增 distro/daemon 并不自动提供完全独立 VM/host 网络边界，且现有受保护 Docker 正运行。 | 不推荐替代独立 VM；不安装、导入、启动或更改 WSL。 |
+| AWS 双专用 Debian EC2 | 复用 #191、实际首启/空机与资源退出证据，原 AWS Free Plan/额度为 Owner 观察；[官方 EC2 Free Tier](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html) 说明实例资格不等于无限免费的资源。历史40GiB存储和两台t3.small/48h基础情景约USD2.99（抵扣前，非当前报价、账单或新增预算）；须另批核对当日价格及资格、资源与期限。 | 备用候选只用于实际 Linux Guest；S3-A 控制方案不变且 NO-START，重新建空机无助于未解决的授权/退出，先不创建。 |
+
+### 3. VMware 路径最小前置与真实边界（非实施方案）
+
+1. 先以现存主机观察和官方兼容材料，若 Owner 另批准，仅只读补足之前未取得的 WHP feature、实际 CPU/空闲 RAM、虚拟化及现有受保护工作状态。16GiB 总量不是可分配 RAM；可讨论两台隔离 Debian 13 amd64 空机、每台2vCPU、2GiB 初始 RAM、20GiB独立根盘的历史等量**候选**；实际需求/余量及存储位置待验证，不承诺可同时运行。可先在有效条件下评审单台空机兼容性，再评审第二台与隔离，禁止为满足数目牺牲宿主/原 Docker。当前不要求重报已存配置。
+2. 虚拟化产品及两台 Guest 仍须严格分阶段：官方原件版本/签名兼容、不扰动原环境及安装回退/退出保障；取得安装专项授权后才可准备安装，若需要禁用既有安全、修改系统网络、重启、接触原 Docker 或不能安全回退则 STOP/另批。启动前固定每台唯一身份、独立磁盘/Engine、无共享 host filesystem/clipboard/拖拽/USB/公网桥接/默认外网；只允许另批的独立短窗口和精确传输，目标不得读取既有卷、私钥或生产文件。不把 VMware VMID/可变标签或虚拟网卡代替真实身份。Debian 官方新镜像须验证签名/字节，不把旧 AWS AMI 当作本地 ISO；R2/R4 固定制品只复用已核验字节，实际 dependency/maintainer script/NO-START 继续实测门禁。
+3. **关键未解决项：权威与退出不随 VM 产生。** #198 原子账本、#201–204 真实源绑定、#206 限定 B 合同、#200/R2–R4 原件继续复用；它们不能提供同一宿主快照/克隆/回滚之后的真正一次性权威。两个本地 VM 虽可隔离 Guest，仍共享宿主和受信高权限管理边界。不能将本机单账本、VM快照、可变日志、GitHub证据仓（即使固定 commit）或可信 Owner 替代独立真实 signer、不可绕过实际 recorder、旧外部 S3 防重放/精确权限合同；若评估非 S3 路径，需先独立审查明确定义其新威胁模型、外部权威（至少在 Guest/VM rollback scope 之外受认证及保全）、实际唯一写入、失败断电/回滚/未知结果不自动重试、实际证据 custody、退出逐资源精确可证明能力，再由 Owner 另批。若必须抵御宿主完全控制、不能证明外部锚点或恢复安全，则本机方案仍 HOLD。仅接受 D 的逐版本风险差异不代表接受上述不同信任风险。
+4. 退出先证明新专用 Guest/磁盘/网络/虚拟化运行边界可全部独立关闭、精确回读且不会删除原 Docker 或共享数据；安装器本身的系统级改动、包卸载、重启/网络驱动回退须分别审查。无已批准生命周期、实际费用或新 T0；不借用历史 AWS 截止，不减现行请求与安全门禁。任何无法保证退出或未知状态不启动。运行方案/合同、安装、实际创建、数据变更和真实授权必须分别批准。
+
+**决策：** VMware 条件性首选，只允许先补充未获得的兼容性前置和实际外部权威差异评估；AWS 历史空机路径备用且不得沿原 S3-A 开启。若独立审查认为现有边界无法实现、没有可行无扰动主机条件，则停止该候选；不增加 Mock/重复已有证据/绕过安全要求。当前仅五份中央文档评估，不修改源码、Registry、合同、预算、系统、AWS、VM、凭据或 Main，不运行测试和 Actions。64–109 /70–121h 条件预测、实际UNKNOWN、预算TBD；P0-26 OPEN、STEP-01/02 PARTIAL_BLOCKED、S3-A NO-START、RUNTIME_AUTHORIZATION HOLD、G02 BLOCKED、CI_PASS NOT_ESTABLISHED、R2E HOLD/NOT_ACCEPTED、FIFO NOT_RELEASED、P0-28/P0-29 OPEN、G04/G05 OPEN、V1 NO-GO。
