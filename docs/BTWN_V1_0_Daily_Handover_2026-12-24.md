@@ -1,5 +1,9 @@
 # BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
 
+## Owner 本机只读补充观察（Draft）
+
+> 2026-12-26 19:33 UTC — Owner 提交 Windows 本机只读实机观察：现为 Windows 11 Home 64-bit（更新早前 Windows 10 Home 历史观察，不将历史记录改写），约16 GiB RAM，HypervisorPresent=True；wsl.exe 可通过当前命令解析，VBoxManage.exe、vmrun.exe、Get-VM 未解析到，不能推定绝对未安装。当前未确认任何独立 VM 或第二 Engine；Owner 未连接给开发现场，未执行 WSL/Docker/VM。原始含版本/容量/路径的 Owner 转录按授权留私有证据仓，按观察日期复用；避免重复询问未变化基线，不能将历史可变观察当永久现场验证或运行授权。候选 S3-A NO-START，实际执行路线仍 HOLD。 [本机补充观察](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#4-owner-本机只读补充观察1933-utc)。
+
 ## 真实执行环境三步只读筛选（Draft）
 
 > 2026-12-26 19:30 UTC — Owner 批准连续三步只读环境筛选；#213 限定补正 PASS_SCOPED，仍 Draft。实际可用云执行环境只读观察 Debian 13 amd64、UID/GID 1000、CapEff/CapBnd=0、NoNewPrivs=1、Seccomp=2、container-other、PID1 非 systemd，未发现 KVM或Docker/containerd socket，Docker/containerd/Podman/AWS CLI及 boto3/botocore 不存在；不能作为已认证独占 Engine/Supervisor/真实 recorder 或独立 VM。Owner Windows 当前未连接；历史两 Docker context 同 Engine。历史 AWS 双空机已退出，Hosted 实际身份与同 Job 时限 HOLD；CloudShell 管理凭据不等于独立信任。当前无已证实可行的真实现场路线，第三步无法形成获准完整执行预算，优先仅核对现有 Owner 本机独立虚拟化环境（不创建、不安装、不启动）。不重复候选、不开 AWS、不扩大权限。 [三步筛选](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-真实执行环境三步只读筛选)。

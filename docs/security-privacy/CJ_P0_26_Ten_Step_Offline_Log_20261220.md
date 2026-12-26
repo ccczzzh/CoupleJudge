@@ -1275,3 +1275,11 @@ Conservative worst-case cleanup from existing permitted maximum 20 ordinary vers
 本轮可完成的是筛选与能力缺口登记，**无已证明可执行的路线，不能编造完整请求预算或提交运行申请**。优先零新增云费用的候选只限已有 Owner 控制的独立虚拟化环境：先确认本机是否有现存可用独立 VM/hypervisor、实际 OS/CPU/RAM及虚拟化支持；不要启动、安装、启用虚拟化功能或更改现有 Docker。若存在且可访问，再独立核对实际隔离、既有受保护资源与可信管理路径，审是否可在获准的独立环境里复用原组件和独立恢复；若要放弃 S3 权威模型，须另行 Owner 决定容许的信任及故障边界、真实退出保障，未经批准不得改变。若没有现有可用独立环境，停止当前三步，无新预算、临时服务或付费产品；交 Owner 决定是否授权评估新的专用隔离目标，而非继续无止境的离线 Mock。
 
 S3-A 条件性预算38/43/48/51仍按 #213、原上限不扩大；未获得实际新权限/源/独立退出原件，不能重算为全通过。工时64–109 /70–121 h仅条件预测、实际 UNKNOWN、预算 TBD；没有门禁关闭，不机械扣减。仅同步五份既有中央文档，不修改 Registry 候选2.37/1053、源码、SDK、测试、权限、合同、AWS、Grant、Actions、Docker、SQL、迁移、备份恢复或 Main。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；S3-A HOLD/NO-START；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+### 4. Owner 本机只读补充观察（19:33 UTC）
+
+2026-12-26 19:33 UTC — Owner 提交 Windows 本机只读实机观察：现为 Windows 11 Home 64-bit（更新早前 Windows 10 Home 历史观察，不将历史记录改写），约16 GiB RAM，HypervisorPresent=True；wsl.exe 可通过当前命令解析，VBoxManage.exe、vmrun.exe、Get-VM 未解析到，不能推定绝对未安装。当前未确认任何独立 VM 或第二 Engine；Owner 未连接给开发现场，未执行 WSL/Docker/VM。原始含版本/容量/路径的 Owner 转录按授权留私有证据仓，按观察日期复用；避免重复询问未变化基线，不能将历史可变观察当永久现场验证或运行授权。候选 S3-A NO-START，实际执行路线仍 HOLD。
+
+Owner 提供四组已完成的 PowerShell 只读命令及输出：Win32_OperatingSystem、Win32_ComputerSystem、Get-Command 四个工具及 Get-PSDrive 文件系统容量。原转录经聊天显示格式规范化后在私有证据仓保存、固定提交读回一致；私有固定引用：`a9617a90725c18df8dede3ed71a14063387a6973` / `P026_Windows_Host_Inventory_20261226/Owner_Windows_Host_Inventory.md`（仅授权私有仓读取）；与旧 Owner 报告区分来源及时间，未经本轮独立直连核验。原记录仅供已批准私有审核渠道，公开仓不复制机器用户名、精确磁盘容量/版本、原始终端内容。用户要求既有机器配置保存并复用，不重复索取；静态配置以最新观察为参考，动态剩余空间、实际运行身份、资源及隔离必须在必要时检查变化。暂不提升正式 Registry pin，既有候选 2.37/1053 不变。
+
+当前筛选：仅确认 WSL CLI 可见；不能单凭 `wsl.exe`、HypervisorPresent 或命令搜索结果推定 WSL2 发行版、独立硬件 VM、可用独立 Engine，或真实 Supervisor/独立退出能力。后续若需继续筛选，首先只读列出现有发行版和版本（`wsl --list --verbose`，不启动指定发行版、不创建/安装），但不把 Docker Desktop 的已受保护环境当新目标。若未证实已有实际可用独立环境，维持第三步 BLOCKED，另由 Owner 决定是否评估新增隔离目标。无任何运行、虚拟化启用、策略、费用、合同、AWS 或资源改变。
