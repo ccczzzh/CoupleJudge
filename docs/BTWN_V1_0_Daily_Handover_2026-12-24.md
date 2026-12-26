@@ -1,5 +1,11 @@
 # BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
 
+## 2026-12-26 S3-A 三项离线整改（Draft）
+
+2026-12-26 — Owner 转交 [#210](https://github.com/ccczzzh/CoupleJudge/pull/210) 的限定独立复审：固定 HEAD/Tree、12/12 原始字节、Policy/Witness、7份中央文件 PASS_SCOPED；Preflight CHANGES_REQUIRED，Wire/Exit/联合 HOLD；#209 Tree 独立补核一致。Owner 11:58 UTC 仅批准三项离线最小整改。交付 A 结构化来源及权限链原件校验、Exit 复用身份及会话证据；B UTF-8 字节/策略尺寸/预算预写入检查（原合同最坏 S3 78>60、逐版本拆分 IAM/STS 下限74>50，未知 opaque VersionId 不保证单项可装入2048字符），因此不启动 S3-A，生成的 Setup 材料仅提案，公开会话/退出请求路径拒绝。C 固定供应器/SDK/独立 HTTP 原件合同，仅文档补正，Wire 不变且 HOLD。两解释器相同19项受影响方法 exit0，AST4/4，原41项证据按适用范围复用，不重新执行未改变 Policy/Witness/Wire。候选 Registry 2.37 新6条 OBSERVED_UNAPPROVED、原1047条保留；真实身份/证据保全/有效权限、S3 SDK/HTTP、全部退出可行性仍 HOLD；不存在实际新 T0、未访问 AWS/签发Grant/安装/启动/迁移/恢复/Actions/合并。 [限定台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-a-三项离线整改与预写入-hold)。
+
+下一步仅独立增量复审；未证明原范围全部安全退出时停止 S3-A。原实际 Main 固定，既有 #205–210 仍 Draft，未批准合并或替换现有合同。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
 ## 2026-12-26 S3-A 精确离线验收材料（Draft）
 
 2026-12-26 — Owner 转交 #209 联合申请层 PASS_SCOPED（独立报告的 Tree 单独回读仍待；开发方已回读一致），11:08 UTC 批准仅精确材料编写和离线检查。交付参数化 IAM/Trust/Bucket policy、身份前置/配置/STS 请求材料、合成 R/C/P witness、禁用实际 ingress 的 SDK wire 候选及精确退出序列。两解释器相同41项定向方法 exit0（不累计），AST10/10；5份源码、5份测试、2份原始输出，Registry 2.36 新12条 OBSERVED_UNAPPROVED；用户回传的真实 Recovery 管理角色身份部分核对，Boundary/SourceIdentity 原始链待核，私有身份不提交公开仓。实际 SDK、HTTP、授权、策略服务端支持、真实退出与阶段执行均 HOLD。

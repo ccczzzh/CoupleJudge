@@ -1,6 +1,6 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.36",
+  "version": "2.37",
   "updated": "2026-12-26",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
@@ -138,6 +138,114 @@
     "use_status": "REFERENCE_CURRENT_RECHECK_REQUIRED means recorded expected value for its stated scope only, not current verification or permission to act. HISTORICAL_REFERENCE is historical only. OBSERVED_UNAPPROVED and BLOCKED_* cannot be substituted into active execution baselines."
   },
   "records": {
+    "CJ_P026_S3CAP_211_CAP_PREFLIGHT_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/cap_preflight.py",
+      "size": 41676,
+      "value": "00c8d9eb991dcf910874690638e63efece9aff7f7659271573ee3f074267b720",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation evidence; actual S3-A prewrite feasibility HOLD, actual AWS identity/authority/recorder/runtime not established; independent review pending.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 三项离线整改与预写入 HOLD"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "34a014ff6484a7e0ab31774e4eb28295091ad769",
+      "candidate_parent_commit": "913cb28070f6f02310bf790f2ef151e1972abd13",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_211_TEST_CAP_PREFLIGHT_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_cap_preflight.py",
+      "size": 18221,
+      "value": "7ee2f2213cbb5f1433e05b3bfee8530bf85392552604d0da4f603965762afdaf",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation evidence; actual S3-A prewrite feasibility HOLD, actual AWS identity/authority/recorder/runtime not established; independent review pending.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 三项离线整改与预写入 HOLD"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "ec49a7d57920914f1329b583f2c43acc76fecc5b",
+      "candidate_parent_commit": "913cb28070f6f02310bf790f2ef151e1972abd13",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_211_CAP_EXIT_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/cap_exit.py",
+      "size": 39743,
+      "value": "15ef622d18808b174e6675de9dc2c764d9d153403250246c25e18ccaa521dfe8",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation evidence; actual S3-A prewrite feasibility HOLD, actual AWS identity/authority/recorder/runtime not established; independent review pending.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 三项离线整改与预写入 HOLD"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "689bc5c36cde01fbfae1e6eddd3f21ba01336f6d",
+      "candidate_parent_commit": "913cb28070f6f02310bf790f2ef151e1972abd13",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_211_TEST_CAP_EXIT_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_cap_exit.py",
+      "size": 17264,
+      "value": "c5beb3d1cb0ddddd2464aa85485dccdaeb474bbaa0bab0192f907d32c9434a26",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation evidence; actual S3-A prewrite feasibility HOLD, actual AWS identity/authority/recorder/runtime not established; independent review pending.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 三项离线整改与预写入 HOLD"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "cae61d6e8be3214528583cca17bc77493655a401",
+      "candidate_parent_commit": "913cb28070f6f02310bf790f2ef151e1972abd13",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_211_S3CAP_REMEDIATION_RESULTS_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/S3CAP_REMEDIATION_RESULTS.txt",
+      "size": 3383,
+      "value": "ea74bc60d116ef435bc2e0f1b66b26bf80b6d97bdc0710eead5b327a42979ed4",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation evidence; actual S3-A prewrite feasibility HOLD, actual AWS identity/authority/recorder/runtime not established; independent review pending.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 三项离线整改与预写入 HOLD"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "b15171a44b6ffc7b101f8da56ce0c8b82bdb0554",
+      "candidate_parent_commit": "913cb28070f6f02310bf790f2ef151e1972abd13",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_211_S3CAP_REMEDIATION_RESULTS_PY313_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/S3CAP_REMEDIATION_RESULTS_PY313.txt",
+      "size": 3386,
+      "value": "cf48ec4a12a37f8f8fff79f455b09c3a55334615421d491bf9ef9c3d145d8509",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline remediation evidence; actual S3-A prewrite feasibility HOLD, actual AWS identity/authority/recorder/runtime not established; independent review pending.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 三项离线整改与预写入 HOLD"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "9a0d1d3638e79d8c82f7594cd67fb3a98367f6ea",
+      "candidate_parent_commit": "913cb28070f6f02310bf790f2ef151e1972abd13",
+      "date": "2026-12-26"
+    },
     "CJ_P026_S3CAP_CAP_EXIT_PY": {
       "type": "SCRIPT_SHA256",
       "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/cap_exit.py",
@@ -15666,6 +15774,12 @@
       "version": "2.36",
       "change": "Append twelve exact offline S3-A code/test/report candidate byte references, preserve all 1035 old records and runtime pins. No actual account or resource identifiers or authority established. Independent review pending.",
       "prior_registry_blob": "f7607fb5e6f56ca720e5a377b280774f132515d8"
+    },
+    {
+      "date": "2026-12-26",
+      "version": "2.37",
+      "change": "Add six immutable candidate byte references for #210 three-item scoped offline remediation, retain all 1047 original records (including previous versions). No actual runtime promotion or real account pins. Fixed S3-A prewrite exit infeasible under original contract.",
+      "prior_registry_blob": "5845363112a85e418d8b2a28b343fbe21f228113"
     }
   ],
   "diagnostic_image_inventory": {
