@@ -1,0 +1,36 @@
+Fixed authorization.py Git Blob: 3be51616ed775171d4bf86f1235ef64e1ec44c3a
+Python 3.12.16
+COMMAND: PYTHONPATH=<fixed authorization.py> PYTHONDONTWRITEBYTECODE=1 python -m unittest -v test_cap_preflight.Preflight.test_assume_session_requires_source_attestation_and_bounds test_cap_preflight.Preflight.test_offline_setup_and_policies test_cap_preflight.Preflight.test_offline_cli_private_output_no_overwrite test_cap_preflight.Preflight.test_preflight_only_read_descriptions test_cap_preflight.Preflight.test_source_evidence_outer_pin_and_bound_origins test_cap_preflight.Preflight.test_auth_chain_complete_and_negative_context test_cap_exit
+test_assume_session_requires_source_attestation_and_bounds (test_cap_preflight.Preflight.test_assume_session_requires_source_attestation_and_bounds) ... ok
+test_offline_setup_and_policies (test_cap_preflight.Preflight.test_offline_setup_and_policies) ... ok
+test_offline_cli_private_output_no_overwrite (test_cap_preflight.Preflight.test_offline_cli_private_output_no_overwrite) ... ok
+test_preflight_only_read_descriptions (test_cap_preflight.Preflight.test_preflight_only_read_descriptions) ... ok
+test_source_evidence_outer_pin_and_bound_origins (test_cap_preflight.Preflight.test_source_evidence_outer_pin_and_bound_origins) ... ok
+test_auth_chain_complete_and_negative_context (test_cap_preflight.Preflight.test_auth_chain_complete_and_negative_context) ... ok
+test_exact_session (test_cap_exit.ExitMaterial.test_exact_session) ... ok
+test_exact_version_and_ack (test_cap_exit.ExitMaterial.test_exact_version_and_ack) ... ok
+test_exit_issuance_cloudtrail_and_actual_role_bound (test_cap_exit.ExitMaterial.test_exit_issuance_cloudtrail_and_actual_role_bound) ... ok
+test_exit_reserved_budget (test_cap_exit.ExitMaterial.test_exit_reserved_budget) ... ok
+test_inert_and_digest_mismatch (test_cap_exit.ExitMaterial.test_inert_and_digest_mismatch) ... ok
+test_lock_legalhold_and_unknown_status_stop (test_cap_exit.ExitMaterial.test_lock_legalhold_and_unknown_status_stop) ... ok
+test_missing_head_hold_requires_explicit_readback (test_cap_exit.ExitMaterial.test_missing_head_hold_requires_explicit_readback) ... ok
+test_no_writes_before_full_approved_list (test_cap_exit.ExitMaterial.test_no_writes_before_full_approved_list) ... ok
+test_opaque_utf8_literal_policy_bounds (test_cap_exit.ExitMaterial.test_opaque_utf8_literal_policy_bounds) ... ok
+test_partial_list_and_wrong_token (test_cap_exit.ExitMaterial.test_partial_list_and_wrong_token) ... ok
+test_prewrite_fixed_contract_fails_independent_of_typical_ids (test_cap_exit.ExitMaterial.test_prewrite_fixed_contract_fails_independent_of_typical_ids) ... ok
+test_staged_bucket_then_role_cleanup (test_cap_exit.ExitMaterial.test_staged_bucket_then_role_cleanup) ... ok
+test_typical_six_versions_fit_exact_policy_and_long_holds (test_cap_exit.ExitMaterial.test_typical_six_versions_fit_exact_policy_and_long_holds) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.391s
+
+OK
+UNITTEST_EXIT=0
+AST PASS cap_preflight.py
+AST PASS test_cap_preflight.py
+AST PASS cap_exit.py
+AST PASS test_cap_exit.py
+PREWRITE_HOLD S3_WORST=78 RESERVE=60; SPLIT_IAM_STS_FLOOR=74 RESERVE=50
+HYPOTHETICAL_SERIALIZATION_EXAMPLE 3548 chars; STS_LIMIT=2048; NOT_OBSERVED_S3_ID
+SETUP_PROPOSED_REQUESTS_ONLY; SDK_INVOCATION=NONE; ACTUAL_AWS=NONE
+AST_AND_PREWRITE_CHECK_EXIT=0

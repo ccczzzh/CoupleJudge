@@ -2,7 +2,7 @@
 # 开发报错、修复及经验教训台账
 
 **Record ID:** CJ-LL-REGISTER  
-**Version:** 4.50
+**Version:** 4.51
 
 **Created / updated:** 2026-12-26 (Europe/London)
 
@@ -2100,3 +2100,10 @@ Version 4.40 separates the recorded root causes; historical CJ-LL-117 uncertain-
 - 初版合成 latch 为全局单向标志：B/C 的拒绝可能被 A 已消费状态遮蔽。改为按固定 slot 独立 admission 与 latch，B 回读其审计 ACK 和 C 的 R ACK 均不赋予准入。
 - 初版精确退出 STS inline policy 在六个32字符合成 VersionId 夹具上超过2048字符，实际离线错误：`Hold exact STS session policy does not fit; HOLD`。未发生 AWS 请求。最小压缩只读 session permission 部分，依赖经核验的精确 role identity policy 交集和 bucket denies-only，保留每 key + exact VersionId 的独立条件，绝不为适配长度扩大删除权限。短 ID 合成场景通过（典型六版本），超长仍失败关闭；实际未知 opaque VersionId/退出预算必须在锁定前建立可退出证据，不凭合成长度保证现场，不盲重试或换宽策略。
 - 受影响的定向离线测试均通过，实际 AWS 未访问；41个唯一方法、两解释器同集合。仅候选修正待独立复审，实际权限、SourceIdentity、Supervisor、HTTP 和退出仍 HOLD。[台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-a-精确离线验收材料)。
+
+### CJ-LL-135 S3-A 原件状态绑定与预写入退出证明（2026-12-26）
+
+- Owner 转交 #210 独立复审 HOLD：SourceIdentity 可由自由字符串声明、权限原件链未闭合；退出策略在实际 PUT 后才发现不够长，原最大清单与60 S3/50 IAM-STS预算不相容；Wire 无真实独立 recorder。保留原固定 #210、CJ-LL-134 和原始测试。没有 AWS 运行故障或现场副作用。
+- 修正：以同一管理发行+caller+CloudTrail+安全投影原件摘要及原出处/保全引用重推导身份状态与到期，补齐 authorization chain 结构/分页/版本和精确模拟请求校验，Exit 以同一校验和实际 session 绑定原件；原件字节比较不是实际真实性或有效 IAM 判定。
+- 防复发：AWS S3 VersionId 为 UTF-8 opaque ≤1024 bytes，STS inline/session policy plaintext 上限2048字符，另有 PackedPolicySize 限制；不能字符数当作字节数或以少量合成短样本推断现场。原最大20普通版本+1 marker 退出保守78>60、逐版本会话 IAM/STS调查下限74>50；假设更少分页亦无法保证60。把 `assess_exit_feasibility` / `require_prewrite_exit_feasible` 放在首次写入计划及会话准入前；原限制不可满足则 HOLD，禁止先锁对象/临时放宽、重试、扩大预算或改变截止。C contract 保留独立 recorder 真实认证、真实发送/ACK 等前置，未增 Mock。
+- 19/19 受影响离线方法，两个解释器同集合，AST4/4。仅开发方定向证据，独立复审 PENDING；真实 S3-A 安全退出、受信身份、运行仍 HOLD。[专项台账](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-a-三项离线整改与预写入-hold)。
