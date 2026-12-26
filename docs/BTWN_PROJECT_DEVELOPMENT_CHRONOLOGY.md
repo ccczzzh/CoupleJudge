@@ -1050,3 +1050,7 @@ Owner 于 2026-12-25 00:07:21 UTC 仅批准评估 B（不批准替代合同生�
 ### 2026-12-26 S3 最小能力验收申请
 
 2026-12-26 — Owner 转交 #207 固定 HEAD 的独立报告：P0-01/P0-02 合同设计 PASS_SCOPED；10:41 UTC 正式接受仅非生产合成演练的可信 Owner 管理面风险，批准准备而非执行 S3 最小能力验收申请。实际 IAM/RCP、可信 Supervisor/真实阶段准入、S3 能力与退出未验收。Owner 只读回读当前 Free Plan 有效和伦敦 S3 价格；拟预算抵扣前不超过 $0.10（操作限额，不是 AWS 硬性封顶）。仅文档候选，保留 #205–207 固定 Draft；不修改源码/Workflow/Registry/实际运行门禁。 [精确资源及申请](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-最小能力验收申请)。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+### 2026-12-26 S3 单跳 STS 与删除证据补正
+
+2026-12-26 — Owner 转交 #208 限定申请独立审核：资源、数学预算、并发、ACK/未知及生命周期 PASS_SCOPED；身份链及删除拒绝证据 CHANGES_REQUIRED。Owner 10:57 UTC 仅批准两项申请合同澄清。保留资源及原预算，选既有管理角色允许向三个专用角色单跳，禁止三个角色继续链式切换；P 探针分别验证简单 DELETE 拒绝及锁版本服务端拒绝，IAM 证据使用精确有效策略和完整授权链，不加未锁控制对象。只改现有文档、待独立复审；不改 AWS/IAM/源码/Workflow/Registry，不执行测试或合并。 [申请合同补正](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-单跳-sts-与删除证据补正)。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
