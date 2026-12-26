@@ -1228,9 +1228,20 @@ Conservative worst-case cleanup from existing permitted maximum 20 ordinary vers
 | 缺口 | Reuse First 与所需新原件 | 当前结论 |
 |---|---|---|
 | 独占可信执行及不可绕过记录 | #184 密封输入/#198 原子保留/#201–204 锚点与同源 capture/#206 限定身份及阶段绑定；#211 wire 层仍硬停，仅 Active adapter，before-send 非独立 egress。须选已批准的可信宿主并固定实际进程/UID、身份与凭据 custody、受限实际网络出口、锁定 SDK/transport、独立 reader 的 request↔response/attempt 原件，三个阶段同一路径；实际普通调用方不能直接联网、读取凭据、修改或伪造记录；以获准的现场负向检查证实，不添加新 Mock。 | MISSING_REAL_TRUST_BOUNDARY；现有 CloudShell 转录或同一管理员账号不足以证明；无已认证执行+记录环境。 |
-| Canonical policy | #210–211 固定 role/bucket policy 原件，#212 合成 1626 ASCII 字节仅为尺寸估算；须在正式改案经批准后固定最终 canonical policy bytes + SHA-256、精确实际 role/权限/会话和 PackedPolicySize 原件；目前不生成可用政策或 AssumeRole descriptor，不用合成摘要冒充最终政策。 | HOLD；最终策略不存在，无法给真实字节/哈希。 |
+| Canonical policy | #210–211 固定 role/bucket policy 原件，#212 合成 1626 ASCII 字节仅为尺寸估算；须在正式改案经批准后固定最终 canonical policy bytes + SHA-256、精确实际 role/权限/会话及当前 SessionTokenUtilization、SessionTokenSize 原件（旧 PackedPolicySize 仅历史）；目前不生成可用政策或 AssumeRole descriptor，不用合成摘要冒充最终政策。 | HOLD；最终策略不存在，无法给真实字节/哈希。 |
 | 请求、容量与安全退出 | #211 已有 exact receipts、history、role/bucket 精确删除及最终回读。D 的7普通+1marker与39 S3基础、4审批复核、7 Legal Hold复查、10余量仅合成路径。必须把首次构造 Owner 清单所须历史和锁状态读取、失败/未知/真实分页、会话和计量都纳入完整表；尚未证明全部落入60且不与角色授权链重叠漏计。验证并发前原子预留2个槽，P异常成功即停并保留证据，只有明确合法实际状态、已到期、无 hold、精确批准才考虑退出；无法覆盖的允许状态/不可预知锁期限或不明版本必须预写入停止。不提前解除 COMPLIANCE/LegalHold、不重试未知结果。 | HOLD；没有真实完整费用、退出权限、会话时间或活性保障。 |
 
 ### 4. 停止与后续决定
 
 必要证明准备到此停止，不追加模拟、重复历史19/41项测试、不制造真实通过结论。只有现有可独立认证的受信环境和完整当前权限/请求原件（包括依法取得的组织链与 CloudTrail 非秘密投影和可信原件保全），并且完整原预算及所有允许状态退出保障能证明时，才可另交独立审核、提出 Owner 单独合同/运行审批；否则停止此路线，由 Owner 选择其他既有可行 P0。不得将本轮风险接受扩大为部署/生产、G02、真实 STS、S3、AWS 读写、资源创建、Grant、Docker/MySQL、SQL、迁移、恢复或合并。五份既有中央文档同步，不修改 Registry 候选 2.37/1053 或正式 Main，不改变原硬 HOLD。条件估算 64–109 / 70–121 h、实际 UNKNOWN、预算 TBD；P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；S3-A HOLD/NO-START；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+### 5. STS 当前利用率字段限定补正（19:23 UTC）
+
+2026-12-26 19:23 UTC — Owner 转交 #213 复审反馈：证明准备与预算复算基本成立，仅补正 STS 利用率字段。按 [AWS AssumeRole 当前 API](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html)，`SessionTokenUtilization` 是当前返回的 token 容量百分比（0–100），`SessionTokenSize` 是实际 token 字节数；`PackedPolicySize` 已弃用，仅保留历史审阅语义。真实签发原件与锁定 SDK 解析仍需未来获准核验，当前值 UNKNOWN；不为取字段重新 AssumeRole，既有源码/测试/预算、合同及 NO-START 均不变。
+
+依据 [AWS STS AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html) Response Elements 与 [GetCallerIdentity](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html)：
+- 未来获准的实际 STS 签发应从同次直接服务端原始响应及锁定 SDK 的实际 Service Model 取得 `SessionTokenUtilization`（0–100 整数百分比）和 `SessionTokenSize`（非负整数，字节）；分别绑定该次签发请求 ID、精确输入、会话身份/期限和凭据安全投影。两者不能由1626 ASCII字节的 session policy 明文长度、token 字符串长度估测或 SDK 本地计算代替。明文2048字符限制仍独立适用；百分比在范围内也不单独证明未来签发或完整退出可行。
+- `PackedPolicySize` 在当前 AWS API 标为 deprecated，历史 #211 固定 `verify_exit_session_evidence` 的 `packed_policy_size` 及已审核旧合成证据原样保存；不把旧字段强制重命名或冒充新字段，不以旧字段替代新现场证据。若锁定 SDK 不识别新字段、原件缺失、值异常或来源不能绑定，保持 UNKNOWN/HOLD；未来获批实施时只需最小版本化证据适配与受影响检查，不能绕过原 hard HOLD。
+- `GetCallerIdentity` 只能回读身份（Account/Arn/UserId），不返回上述利用率或尺寸；现有 CloudShell 会话未取得签发原件，不能据此推导其利用率、补写0或声称留有空间。不得为取得数值而申请/刷新真实凭据或调用 STS。实际原件中秘密只在获准受信边界内处理，公开/对话不得包含 token、密钥或原始凭据；只保全必要非秘密字段及可信出处。
+
+仅更正第三节 Canonical policy 行与本补正说明（并同步既有中央文件）。不修改旧源码、测试、Registry、预算、策略、阶段、截止或原授权；实际可信环境/完整退出仍 HOLD。#213 此增量待独立复核，不重复前面的算术及已审内容。未访问 AWS 或执行真实操作。Owner 接受安全差异仅限非生产合成比较，不接受执行风险或授予运行权限。

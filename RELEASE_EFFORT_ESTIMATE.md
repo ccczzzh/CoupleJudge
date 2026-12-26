@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN V1.0 — 剩余开发工时估算
 
+> 2026-12-26 19:23 UTC — Owner 转交 #213 复审反馈：证明准备与预算复算基本成立，仅补正 STS 利用率字段。按 [AWS AssumeRole 当前 API](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html)，`SessionTokenUtilization` 是当前返回的 token 容量百分比（0–100），`SessionTokenSize` 是实际 token 字节数；`PackedPolicySize` 已弃用，仅保留历史审阅语义。真实签发原件与锁定 SDK 解析仍需未来获准核验，当前值 UNKNOWN；不为取字段重新 AssumeRole，既有源码/测试/预算、合同及 NO-START 均不变。 [限定补正](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#5-sts-当前利用率字段限定补正1923-utc)。
+
 > 2026-12-26 19:13 UTC — Owner 转交 [#212](https://github.com/ccczzzh/CoupleJudge/pull/212) 限定评估 PASS_SCOPED（固定 HEAD `987d55523034284773f72073eb2d2a56e697df87`），明确接受仅限非生产合成范围的逐版本服务端权限差异，仅批准必要证明准备；未批准合同/权限/预算/代码接线/运行或合并。基于 #211 原件比较器与退出算法补算：38 IAM/STS 既有退出基础 + 5 授权链 list/simulation = 43；若将最短组织链的5项 Organizations 读取纳入同一控制面预算为48/50；仅一份单版本 managed policy 再需3项即51/50（条件情景，非实际权限或请求次数）。CloudTrail、政策文档、分页、完整身份及记录器尚未证明。实际控制面计量范围亦未批准；不得移出总账。可信签名/独立实际 HTTP 记录/完整退出证明未建立，S3-A 继续 NO-START；无新增 Mock 或历史重跑。 [完整证明准备](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-方案-d-证明准备与停止点).
 
 > 2026-12-26 — PR #211 离线独立 PASS_SCOPED，原 S3-A NO-START。本轮仅评估更简化的精确退出合同；候选对象容量/退出预算有条件可行，但每版本IAM服务端约束差异、完整预算、实际信任/记录器和新Owner审批未闭合。64–109 / 70–121h仍是条件预测、实际UNKNOWN、预算TBD；不机械扣减，不增加预算。 [限定评估](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-a-简化退出方案限定评估)。
