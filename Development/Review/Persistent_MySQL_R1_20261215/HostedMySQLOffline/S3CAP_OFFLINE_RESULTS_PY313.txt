@@ -1,0 +1,49 @@
+Compatibility check: same 41 unique offline methods, not added to cumulative test count.
+Python 3.13.5
+test_deterministic_fixed_distinct_slot_keys_and_times (test_cap_policy.PolicyMaterialTest.test_deterministic_fixed_distinct_slot_keys_and_times) ... ok
+test_exact_single_hop_and_source_time_guards (test_cap_policy.PolicyMaterialTest.test_exact_single_hop_and_source_time_guards) ... ok
+test_exit_no_simple_delete_no_writes_and_explicit_hold (test_cap_policy.PolicyMaterialTest.test_exit_no_simple_delete_no_writes_and_explicit_hold) ... ok
+test_fixed_lock_date_conditions_no_multipart_exemption (test_cap_policy.PolicyMaterialTest.test_fixed_lock_date_conditions_no_multipart_exemption) ... ok
+test_policy_sizes_at_worst_valid_exercise (test_cap_policy.PolicyMaterialTest.test_policy_sizes_at_worst_valid_exercise) ... ok
+test_rejects_unknown_or_unsafe_inputs (test_cap_policy.PolicyMaterialTest.test_rejects_unknown_or_unsafe_inputs) ... ok
+test_write_role_exact_keys_and_deletion_denial (test_cap_policy.PolicyMaterialTest.test_write_role_exact_keys_and_deletion_denial) ... ok
+test_assume_session_requires_source_attestation_and_bounds (test_cap_preflight.Preflight.test_assume_session_requires_source_attestation_and_bounds) ... ok
+test_different_inherited_source_holds (test_cap_preflight.Preflight.test_different_inherited_source_holds) ... ok
+test_duration_bounds (test_cap_preflight.Preflight.test_duration_bounds) ... ok
+test_missing_boundary_wrong_account_and_roleid (test_cap_preflight.Preflight.test_missing_boundary_wrong_account_and_roleid) ... ok
+test_offline_cli_private_output_no_overwrite (test_cap_preflight.Preflight.test_offline_cli_private_output_no_overwrite) ... ok
+test_offline_setup_and_policies (test_cap_preflight.Preflight.test_offline_setup_and_policies) ... ok
+test_pinned_source_is_shape_only (test_cap_preflight.Preflight.test_pinned_source_is_shape_only) ... ok
+test_preflight_only_read_descriptions (test_cap_preflight.Preflight.test_preflight_only_read_descriptions) ... ok
+test_readback_comparison_never_authenticates (test_cap_preflight.Preflight.test_readback_comparison_never_authenticates) ... ok
+test_same_request_missing_source_is_not_proof (test_cap_preflight.Preflight.test_same_request_missing_source_is_not_proof) ... ok
+test_a_b_c_counts_and_p_matrix (test_cap_witness.WitnessTests.test_a_b_c_counts_and_p_matrix) ... ok
+test_budget_separate_reserve (test_cap_witness.WitnessTests.test_budget_separate_reserve) ... ok
+test_bundle_drift_is_terminal (test_cap_witness.WitnessTests.test_bundle_drift_is_terminal) ... ok
+test_c_and_r_reject_wrong_status (test_cap_witness.WitnessTests.test_c_and_r_reject_wrong_status) ... ok
+test_exact_version_mismatch (test_cap_witness.WitnessTests.test_exact_version_mismatch) ... ok
+test_identity_change_is_terminal (test_cap_witness.WitnessTests.test_identity_change_is_terminal) ... ok
+test_incomplete_or_duplicate_history (test_cap_witness.WitnessTests.test_incomplete_or_duplicate_history) ... ok
+test_latch_forgery_rejection_and_live_entry (test_cap_witness.WitnessTests.test_latch_forgery_rejection_and_live_entry) ... ok
+test_transport_attempt_observation_missing (test_cap_witness.WitnessTests.test_transport_attempt_observation_missing) ... ok
+test_unknown_is_terminal_no_retry (test_cap_witness.WitnessTests.test_unknown_is_terminal_no_retry) ... ok
+test_endpoint_guard (test_cap_wire.WireTests.test_endpoint_guard) ... ok
+test_exact_put_and_delete_boundary (test_cap_wire.WireTests.test_exact_put_and_delete_boundary) ... ok
+test_no_live_ingress (test_cap_wire.WireTests.test_no_live_ingress) ... ok
+test_single_attempt_config (test_cap_wire.WireTests.test_single_attempt_config) ... ok
+test_exact_session (test_cap_exit.ExitMaterial.test_exact_session) ... ok
+test_exact_version_and_ack (test_cap_exit.ExitMaterial.test_exact_version_and_ack) ... ok
+test_exit_reserved_budget (test_cap_exit.ExitMaterial.test_exit_reserved_budget) ... ok
+test_inert_and_digest_mismatch (test_cap_exit.ExitMaterial.test_inert_and_digest_mismatch) ... ok
+test_lock_legalhold_and_unknown_status_stop (test_cap_exit.ExitMaterial.test_lock_legalhold_and_unknown_status_stop) ... ok
+test_missing_head_hold_requires_explicit_readback (test_cap_exit.ExitMaterial.test_missing_head_hold_requires_explicit_readback) ... ok
+test_no_writes_before_full_approved_list (test_cap_exit.ExitMaterial.test_no_writes_before_full_approved_list) ... ok
+test_partial_list_and_wrong_token (test_cap_exit.ExitMaterial.test_partial_list_and_wrong_token) ... ok
+test_staged_bucket_then_role_cleanup (test_cap_exit.ExitMaterial.test_staged_bucket_then_role_cleanup) ... ok
+test_typical_six_versions_fit_exact_policy_and_long_holds (test_cap_exit.ExitMaterial.test_typical_six_versions_fit_exact_policy_and_long_holds) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.258s
+
+OK
+SAME_TARGETED_METHODS_EXIT=0

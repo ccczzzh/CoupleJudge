@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.35",
-  "updated": "2026-12-25",
+  "version": "2.36",
+  "updated": "2026-12-26",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -34,8 +34,8 @@
     "counts_by_type": {
       "FILE_SHA256": 188,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 238,
-      "SCRIPT_SHA256": 259,
+      "REPORT_SHA256": 240,
+      "SCRIPT_SHA256": 269,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 66,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 835,
-    "total_records": 1035,
+    "file_sha256_count": 847,
+    "total_records": 1047,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -129,8 +129,8 @@
       "2026-12-24 Draft v2.32: 17 new public read-only precursor candidate file references and one actual prior PR197–200 merge link; preserve 1003 historical objects unchanged, no runtime pin promotion. Fourth candidate self SHA not claimed. No actual AWS resource, raw private evidence or signer material.",
       "Preserve legacy file_sha256_count arithmetic: prior 810 plus 17 = 827; separate exact SHA256-suffixed type record count 843 (previous exact 826). No reinterpretation of historical aggregate or prior object mutation."
     ],
-    "distinct_64_hex_values_records_only": 834,
-    "sha256_type_record_count": 856
+    "distinct_64_hex_values_records_only": 846,
+    "sha256_type_record_count": 868
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -138,6 +138,222 @@
     "use_status": "REFERENCE_CURRENT_RECHECK_REQUIRED means recorded expected value for its stated scope only, not current verification or permission to act. HISTORICAL_REFERENCE is historical only. OBSERVED_UNAPPROVED and BLOCKED_* cannot be substituted into active execution baselines."
   },
   "records": {
+    "CJ_P026_S3CAP_CAP_EXIT_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/cap_exit.py",
+      "size": 21946,
+      "value": "d51f25e8833c912bb2615ca9c0c35cd3fbf67d61fe7acb5f7cfdec041f114da9",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline capability material and targeted test evidence candidate; actual AWS identity, policy enforcement, HTTP observer, role/session issuance, S3/exit and runtime HOLD.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 精确离线验收材料"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "fa0049e593a288d013e4138a32463370b2055c64",
+      "candidate_parent_commit": "c027d8b47b834f7a9e5cae0ffe6bb058a9fdbf78",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_CAP_POLICY_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/cap_policy.py",
+      "size": 18336,
+      "value": "d334eeb978380e05b596336d34ef3259a8a03ee4b7514b834dccfa3bd3acb116",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline capability material and targeted test evidence candidate; actual AWS identity, policy enforcement, HTTP observer, role/session issuance, S3/exit and runtime HOLD.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 精确离线验收材料"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "c95ad9a1b93443422a3a561e8be052ddc90d0bfa",
+      "candidate_parent_commit": "c027d8b47b834f7a9e5cae0ffe6bb058a9fdbf78",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_CAP_PREFLIGHT_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/cap_preflight.py",
+      "size": 15258,
+      "value": "fddee8165105a357c6c9757371bb3b95b9def20e62f3b3041e367225ef640d5c",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline capability material and targeted test evidence candidate; actual AWS identity, policy enforcement, HTTP observer, role/session issuance, S3/exit and runtime HOLD.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 精确离线验收材料"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "c0713da42a35b5c145d5f09ea9b20b1245af0f1f",
+      "candidate_parent_commit": "c027d8b47b834f7a9e5cae0ffe6bb058a9fdbf78",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_CAP_WIRE_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/cap_wire.py",
+      "size": 10253,
+      "value": "d6ed6204443b4a9aa275641aa9a8b037a09dbd1f7bb07aaa1599c9c505efd35d",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline capability material and targeted test evidence candidate; actual AWS identity, policy enforcement, HTTP observer, role/session issuance, S3/exit and runtime HOLD.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 精确离线验收材料"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "1c0d6ebef2272615c98fdf7e5c292d309a05dbda",
+      "candidate_parent_commit": "c027d8b47b834f7a9e5cae0ffe6bb058a9fdbf78",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_CAP_WITNESS_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/cap_witness.py",
+      "size": 20831,
+      "value": "22d2c1b0fe8e491d613a59dfc158ac7eb1695d81760acf7862817b331c195bd6",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline capability material and targeted test evidence candidate; actual AWS identity, policy enforcement, HTTP observer, role/session issuance, S3/exit and runtime HOLD.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 精确离线验收材料"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "ed1d0ef733d457de8d924d5fd5538209af65b557",
+      "candidate_parent_commit": "c027d8b47b834f7a9e5cae0ffe6bb058a9fdbf78",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_TEST_CAP_EXIT_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_cap_exit.py",
+      "size": 10006,
+      "value": "fde833434ee8c1ab4a1bf58d29215e005309dd1aeb454146a30d2a374b7e478b",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline capability material and targeted test evidence candidate; actual AWS identity, policy enforcement, HTTP observer, role/session issuance, S3/exit and runtime HOLD.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 精确离线验收材料"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "7f534bfc84303c50b1fe07b7842dc621bbb78736",
+      "candidate_parent_commit": "c027d8b47b834f7a9e5cae0ffe6bb058a9fdbf78",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_TEST_CAP_POLICY_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_cap_policy.py",
+      "size": 6329,
+      "value": "b065ee1f22762f75b3b6c47dc970789b305bf93a1a4d54bd1e939ff40b4ca36c",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline capability material and targeted test evidence candidate; actual AWS identity, policy enforcement, HTTP observer, role/session issuance, S3/exit and runtime HOLD.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 精确离线验收材料"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "e012dd66733a215ee3af75e96cb46333f3653867",
+      "candidate_parent_commit": "c027d8b47b834f7a9e5cae0ffe6bb058a9fdbf78",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_TEST_CAP_PREFLIGHT_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_cap_preflight.py",
+      "size": 6704,
+      "value": "1182e8cf131fb4177d8e771b3cb4a7b7982f990c621b9aa44e6f90c85be5dd3e",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline capability material and targeted test evidence candidate; actual AWS identity, policy enforcement, HTTP observer, role/session issuance, S3/exit and runtime HOLD.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 精确离线验收材料"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "08aedc1a22b998841501642b57454ef641ca8328",
+      "candidate_parent_commit": "c027d8b47b834f7a9e5cae0ffe6bb058a9fdbf78",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_TEST_CAP_WIRE_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_cap_wire.py",
+      "size": 2254,
+      "value": "3204e04785686d74c4da0870672e685f4e415ba6427aef2cc2589e780f4c7ce5",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline capability material and targeted test evidence candidate; actual AWS identity, policy enforcement, HTTP observer, role/session issuance, S3/exit and runtime HOLD.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 精确离线验收材料"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "1a71c229e5fb9636d24341cbd1740fb9b597c613",
+      "candidate_parent_commit": "c027d8b47b834f7a9e5cae0ffe6bb058a9fdbf78",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_TEST_CAP_WITNESS_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_cap_witness.py",
+      "size": 7970,
+      "value": "0d3123a4278a7e40ce7f468f241a3b064fecf7acf22008a430a0850f3d086397",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline capability material and targeted test evidence candidate; actual AWS identity, policy enforcement, HTTP observer, role/session issuance, S3/exit and runtime HOLD.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 精确离线验收材料"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "8c9735caf07d3dc64e44f730498086cd2b481e07",
+      "candidate_parent_commit": "c027d8b47b834f7a9e5cae0ffe6bb058a9fdbf78",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_S3CAP_OFFLINE_RESULTS_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/S3CAP_OFFLINE_RESULTS.txt",
+      "size": 5608,
+      "value": "edb6c813ca7a936ef0e0a370f95dda0a732610410378e7fa80fcb44e388e2fbd",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline capability material and targeted test evidence candidate; actual AWS identity, policy enforcement, HTTP observer, role/session issuance, S3/exit and runtime HOLD.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 精确离线验收材料"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "94a25cd009ce6fcb83a24ed98ee13a7eb6ca62b5",
+      "candidate_parent_commit": "c027d8b47b834f7a9e5cae0ffe6bb058a9fdbf78",
+      "date": "2026-12-26"
+    },
+    "CJ_P026_S3CAP_S3CAP_OFFLINE_RESULTS_PY313_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/S3CAP_OFFLINE_RESULTS_PY313.txt",
+      "size": 4905,
+      "value": "c5b666ba930b26267ac22b9266a390ce0691e5c20617a3642cc5fc4d35104f99",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer offline capability material and targeted test evidence candidate; actual AWS identity, policy enforcement, HTTP observer, role/session issuance, S3/exit and runtime HOLD.",
+      "source_refs": [
+        {
+          "path": "docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md",
+          "section": "2026-12-26 S3-A 精确离线验收材料"
+        }
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "103cc20fd421a60226a6b13de9277be805a6a962",
+      "candidate_parent_commit": "c027d8b47b834f7a9e5cae0ffe6bb058a9fdbf78",
+      "date": "2026-12-26"
+    },
     "CJ_L3_P2_R2A1_R3_SOURCE": {
       "type": "SCRIPT_SHA256",
       "object": "Testing/Scripts/CJ_L3P2_R2A1_R3_20261204_152657_e981ce9a284d/r2a1_r3.ps1",
@@ -15444,6 +15660,12 @@
       "version": "2.35",
       "change": "Append five exact B non-activating source/test/report byte references, all 1030 prior records retained. No runtime promotion. Independent review pending; actual external authority HOLD.",
       "prior_registry_blob": "1cd31638180b79099b0ca3191aa3e689d52dfcbd"
+    },
+    {
+      "date": "2026-12-26",
+      "version": "2.36",
+      "change": "Append twelve exact offline S3-A code/test/report candidate byte references, preserve all 1035 old records and runtime pins. No actual account or resource identifiers or authority established. Independent review pending.",
+      "prior_registry_blob": "f7607fb5e6f56ca720e5a377b280774f132515d8"
     }
   ],
   "diagnostic_image_inventory": {

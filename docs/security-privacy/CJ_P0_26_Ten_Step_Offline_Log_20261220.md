@@ -1068,3 +1068,44 @@ Owner 2026-12-26 只读 AWS Pricing API 对 London 的 S3 Standard 三个 usage 
 ### 停止点
 
 本次仅两项申请合同澄清待独立增量复审，资源数、名前缀、数据/请求限制、London 费率估算约 USD0.001062、拟 USD0.10（非硬封顶）及退出时间不变；实际预算、原件价格及角色权限独立验收仍待。后续才固定精确策略/脚本和证据原件受信实施申请；任何 AWS 写操作、测试、角色创建、Grant、执行器、安装、Docker/MySQL、SQL/迁移/恢复、Actions、合并均未执行/未批准。Registry 2.35 原1035条保留；64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD，不机械扣减。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+## 2026-12-26 S3-A 精确离线验收材料
+
+2026-12-26 — Owner 转交 #209 联合申请层 PASS_SCOPED（独立报告的 Tree 单独回读仍待；开发方已回读一致），11:08 UTC 批准仅精确材料编写和离线检查。交付参数化 IAM/Trust/Bucket policy、身份前置/配置/STS 请求材料、合成 R/C/P witness、禁用实际 ingress 的 SDK wire 候选及精确退出序列。两解释器相同41项定向方法 exit0（不累计），AST10/10；5份源码、5份测试、2份原始输出，Registry 2.36 新12条 OBSERVED_UNAPPROVED；用户回传的真实 Recovery 管理角色身份部分核对，Boundary/SourceIdentity 原始链待核，私有身份不提交公开仓。实际 SDK、HTTP、授权、策略服务端支持、真实退出与阶段执行均 HOLD。
+
+### 1. 审批、范围与复用
+
+固定实际 [Main](https://github.com/ccczzzh/CoupleJudge/commit/a988f145cf3979b29fd6849c43645053ffb9574f)、[#209](https://github.com/ccczzzh/CoupleJudge/pull/209) HEAD `c027d8b47b834f7a9e5cae0ffe6bb058a9fdbf78` / Tree `43f2c564b3cb5cc077045b606d44373b08b5df6a`，前序 #205–208 仍固定 Draft。#209 原独立报告联合申请层 PASS_SCOPED，Git Tree 项由报告明确要求独立另核；开发方实际 Git 对象回读只能证明该交付一致，不冒称独立 Tree 复审。Owner 只批准材料/必要离线检查；不批准任何 AWS 写操作、资源、正式执行器激活或合并。仅 S3-A 非生产、合成 witness，非真实 Guest supervisor 或 NO-START 实机验证。复用 #198/#201–204、#205–209、R2–R4 和既有 AWS 退出成果；复用既有 `authorization.py` canonical/digest/Hold/strict JSON 中适用的纯函数，通过远端固定 Blob `3be51616ed775171d4bf86f1235ef64e1ec44c3a` 回读与本地实际 Git blob 对齐。不重跑历史15项或其他已通过测试；不改 A/B/G02、旧执行器、历史代码或 Workflow。不增加实际数据库/EC2/额外 S3 资源或角色。所有 fixture 使用假账号/假角色，不含实际账户识别信息或秘密。
+
+### 2. 固定候选与原始输出
+
+| 文件 | B | SHA-256 | Git Blob |
+|---|---:|---|---|
+| [cap_exit.py](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/cap_exit.py) | 21946 | `d51f25e8833c912bb2615ca9c0c35cd3fbf67d61fe7acb5f7cfdec041f114da9` | `fa0049e593a288d013e4138a32463370b2055c64` |
+| [cap_policy.py](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/cap_policy.py) | 18336 | `d334eeb978380e05b596336d34ef3259a8a03ee4b7514b834dccfa3bd3acb116` | `c95ad9a1b93443422a3a561e8be052ddc90d0bfa` |
+| [cap_preflight.py](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/cap_preflight.py) | 15258 | `fddee8165105a357c6c9757371bb3b95b9def20e62f3b3041e367225ef640d5c` | `c0713da42a35b5c145d5f09ea9b20b1245af0f1f` |
+| [cap_wire.py](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/cap_wire.py) | 10253 | `d6ed6204443b4a9aa275641aa9a8b037a09dbd1f7bb07aaa1599c9c505efd35d` | `1c0d6ebef2272615c98fdf7e5c292d309a05dbda` |
+| [cap_witness.py](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/cap_witness.py) | 20831 | `22d2c1b0fe8e491d613a59dfc158ac7eb1695d81760acf7862817b331c195bd6` | `ed1d0ef733d457de8d924d5fd5538209af65b557` |
+| [test_cap_exit.py](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_cap_exit.py) | 10006 | `fde833434ee8c1ab4a1bf58d29215e005309dd1aeb454146a30d2a374b7e478b` | `7f534bfc84303c50b1fe07b7842dc621bbb78736` |
+| [test_cap_policy.py](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_cap_policy.py) | 6329 | `b065ee1f22762f75b3b6c47dc970789b305bf93a1a4d54bd1e939ff40b4ca36c` | `e012dd66733a215ee3af75e96cb46333f3653867` |
+| [test_cap_preflight.py](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_cap_preflight.py) | 6704 | `1182e8cf131fb4177d8e771b3cb4a7b7982f990c621b9aa44e6f90c85be5dd3e` | `08aedc1a22b998841501642b57454ef641ca8328` |
+| [test_cap_wire.py](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_cap_wire.py) | 2254 | `3204e04785686d74c4da0870672e685f4e415ba6427aef2cc2589e780f4c7ce5` | `1a71c229e5fb9636d24341cbd1740fb9b597c613` |
+| [test_cap_witness.py](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/test_cap_witness.py) | 7970 | `0d3123a4278a7e40ce7f468f241a3b064fecf7acf22008a430a0850f3d086397` | `8c9735caf07d3dc64e44f730498086cd2b481e07` |
+| [S3CAP_OFFLINE_RESULTS.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/S3CAP_OFFLINE_RESULTS.txt) | 5608 | `edb6c813ca7a936ef0e0a370f95dda0a732610410378e7fa80fcb44e388e2fbd` | `94a25cd009ce6fcb83a24ed98ee13a7eb6ca62b5` |
+| [S3CAP_OFFLINE_RESULTS_PY313.txt](../../Development/Review/Persistent_MySQL_R1_20261215/HostedMySQLOffline/S3CAP_OFFLINE_RESULTS_PY313.txt) | 4905 | `c5b666ba930b26267ac22b9266a390ce0691e5c20617a3642cc5fc4d35104f99` | `103cc20fd421a60226a6b13de9277be805a6a962` |
+
+- `cap_policy.py`：根据外置私有实际账号/管理角色 ARN、RoleId、固定 exercise、epoch 和**拟定** T0（实际开始仍由获批首写前外部记录固定）生成三角色精确身份/信任和 bucket policy、固定8把 key、原窗口与锁期。固定单跳、SourceIdentity、固定 ARN/RoleId、两类删除显式 Deny、时间/region/TLS/条件写/COMPLIANCE 控制。管理角色所需既有权限仅列验证需求，不是修改管理角色指令。真实策略接受、RCP、有条件同值 PutObjectRetention 及外部身份真实性尚未实测。真实参数输入及实际渲染输出只在获准私有位置保全；公布的是参数化源码及假 fixture，不在公开仓填真实账户。
+- `cap_preflight.py`：实际管理角色/STS original bytes 与独立提供 digest 对齐、严格 ARN/RoleId/session 比对；可选精确成功 GetCallerIdentity CloudTrail request ID+原始事件验证，缺 source identity 字段不是“已证实未设置”。单跳身份/SourceIdentity 必须来自获准可信原件；未验证即 HOLD。固定实际 API 请求材料（读取账户、角色、计划、精确 sts 仿真，以及创建 bucket/三 role/policy 的待审参数及有界 AssumeRole；Exit 由专用脚本构造）。`--render-offline` 仅读取明确指定的私有 input + SHA256、独占新建0600本地输出，不执行 AWS，不打印账户/策略。任何 live 入口无条件 HOLD。
+- `cap_wire.py`：具体 SDK 客户端候选仅在无条件 HOLD 守卫**之后**定义路径；固定 London HTTPS path endpoint、显式临时三字段凭据（仅未来获授权可信 supplier，不从聊天/默认链/日志取得）、单总尝试、拒绝第二 before-send/endpoint 漂移、严格 witness 操作/固定 key、指定版本与安全保留。实际 network observer 必须提供同一次真实 HTTP send、transfer、直接 ACK、原始响应摘要及身份；本地 SDK hook 不能单独证明 wire。当前未安装 boto3/botocore，未实例化 SDK client，未对真实 AWS 模型/服务调用验证此候选。真实 ingress/adapter 认证、provider版本固定、真实 SDK HTTP 计数仍 HOLD，不能直接使用 private 函数绕过守卫。Setup/Exit 目前仅固定请求序列与原件比较，真实受信管理/Exit adapter 同样未建立。
+- `cap_witness.py`：固定 A/B/C/P 请求材料、R/C 并发、直接 ACK/指定版本/SHA及完整历史校验，活动请求预留140/退出60、IAM/STS活动50/退出50、20 PUT/4096 B/1MiB。每次实际候选必须经身份及原件验证并预留请求；合成计数不是实际 wire count。A/B/C 按 slot 独立 latch，B/C 受控屏蔽 ACK，仅用于验证分支而非实际丢包；A=1,B=0,C=0；P 简单删除和受锁版本拒绝区分，IAM policy proof 仍 HOLD；未知/漂移/超限不重试。单页合成 fixture 90个活动 S3 request reservations、17个 PUT attempts（不含实际配置、身份/退出、分页与失败原件），与总活动140上限对照，但不是实际 HTTP 成本/能力证明。
+- `cap_exit.py`：固定外置获批 version/marker 清单与原件 digest，完整版本历史、bucket policy/ownership/BlockPublicAccess、无 multipart、指定版本 COMPLIANCE/合法 hold OFF（Head 字段缺则需独立 GetObjectLegalHold 明确 OFF）、退出 role 及管理 RoleId 的实际原件绑定；只提供下一条确定请求材料，读取已记录的规范化 JSON 原件与真实来源的摘要应由受信 recorder 保全。预留 exit S3≤60/IAM-STS≤50，先全范围历史确认，后精确版本、bucket、三个角色及唯一 inline policy 逐项获批清理和读回；未知不得缩短原始证据前缀恢复资格。退出需要实际身份及独立真实录制/manifest 接线，未调用 API。
+
+### 3. 新增离线检查与发现（非现场）
+
+Python 3.12.16 41/41，Python 3.13.5 相同41/41，均 exit 0（唯一41方法，7 policy +10 preflight +4 wire +10 witness +10 exit），原始日志固定于上表。AST 10/10；同一候选本地 synthetic budget 路径 A/B/C/P 仅计算 request reservations。整合时发现若全局 latch 已锁，B/C 的拒绝测试可能由 A 的 latch 遮蔽；最小修正为 per-slot latch/admission、B 审计 ACK 重新读取/尝试仍无法准入、C 的 R ACK 不能消费。实际退出 inline session policy 2048 字符限制：初版用逐项 read permissions 时六个典型32字符合成 version ID 的精确策略超过上限，报 `Hold exact STS session policy does not fit; HOLD`（离线构造非 AWS 服务错误）；改为精确 role policy 交集下紧凑的只读 allow 部分，保留每个 key + 版本独立 DeleteObjectVersion 条件。六个典型32字符 fixture 已测可装入、超长版本明确拒绝。**实际 provider 的 opaque VersionId 未知，仍可能超过 2048 或退出60请求预算；不得先锁定对象赌实际 ID 足够短。** 实机前独立确定有界、已批准的完整安全退出可行性；若实际 exact policy 无法容纳或预验证无法确保可退出，保持 HOLD，不临时改宽策略、增加资源预算或反复签发。真实 SDK 版本/条件键/服务端语义、SourceIdentity/actor custody 和实际受信 request observer 仍未验收，不得把41项离线检查替代实际能力。见 [CJ-LL-134](../LESSONS_LEARNED.md#cj-ll-134-s3-a-离线材料的-slot-latch-与退出策略尺寸-2026-12-26)。
+
+### 4. 下一步只审固定材料，实际门禁不动
+
+1. 独立复审本轮全部新增材料及41项定向方法原始输出、policy 语义/条件键与角色交集、退出预算/未知VersionId安全性、真实入口/记录器仍 HOLD；复用已审设计，不扩大 Mock，不宣称实际 API 模型通过。
+2. 在获准私有证据渠道补齐实际 Recovery 管理角色 Boundary、签发源/当前 SourceIdentity（缺字段不可推定未设置）、实际完整会话/策略权限原件；已有双账户额度/价格/36项模拟复用范围明确。实际 T0 未产生、实际私有渲染 policy/harness 的字节与 SHA、角色/会话/SDK 版本及最小权限需独立审查，不能仅用模板替代现场。
+3. 真实 AWS 写操作/锁定/角色创建必须另行获批；需要经独立审核明确安全的执行入口及 HTTP recorder 和可退出证明。本轮只有非激活候选，不直接运行 setup、witness、exit。正式 G02 不使用 B 打开；既有 1 bucket/3 role/200 S3 +100 IAM/STS/20 PUT/4096B、拟 USD0.10 操作预算及新 T0+24h/+36h/+40h/+48h 不变，不算已批费用。无新 AWS 写、真实 Grant 消费/签发、安装/启动、SQL/迁移/恢复、Actions 或合并。64–109 / 70–121h 条件预测、实际 UNKNOWN、预算 TBD。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
