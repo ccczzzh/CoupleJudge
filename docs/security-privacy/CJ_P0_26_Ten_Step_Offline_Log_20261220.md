@@ -1245,3 +1245,47 @@ Conservative worst-case cleanup from existing permitted maximum 20 ordinary vers
 - `GetCallerIdentity` 只能回读身份（Account/Arn/UserId），不返回上述利用率或尺寸；现有 CloudShell 会话未取得签发原件，不能据此推导其利用率、补写0或声称留有空间。不得为取得数值而申请/刷新真实凭据或调用 STS。实际原件中秘密只在获准受信边界内处理，公开/对话不得包含 token、密钥或原始凭据；只保全必要非秘密字段及可信出处。
 
 仅更正第三节 Canonical policy 行与本补正说明（并同步既有中央文件）。不修改旧源码、测试、Registry、预算、策略、阶段、截止或原授权；实际可信环境/完整退出仍 HOLD。#213 此增量待独立复核，不重复前面的算术及已审内容。未访问 AWS 或执行真实操作。Owner 接受安全差异仅限非生产合成比较，不接受执行风险或授予运行权限。
+
+## 2026-12-26 真实执行环境三步只读筛选
+
+2026-12-26 19:30 UTC — Owner 批准连续三步只读环境筛选；#213 限定补正 PASS_SCOPED，仍 Draft。实际可用云执行环境只读观察 Debian 13 amd64、UID/GID 1000、CapEff/CapBnd=0、NoNewPrivs=1、Seccomp=2、container-other、PID1 非 systemd，未发现 KVM或Docker/containerd socket，Docker/containerd/Podman/AWS CLI及 boto3/botocore 不存在；不能作为已认证独占 Engine/Supervisor/真实 recorder 或独立 VM。Owner Windows 当前未连接；历史两 Docker context 同 Engine。历史 AWS 双空机已退出，Hosted 实际身份与同 Job 时限 HOLD；CloudShell 管理凭据不等于独立信任。当前无已证实可行的真实现场路线，第三步无法形成获准完整执行预算，优先仅核对现有 Owner 本机独立虚拟化环境（不创建、不安装、不启动）。不重复候选、不开 AWS、不扩大权限。
+
+### 1. 现有真实环境与复用筛选
+
+固定 Main `a988f145cf3979b29fd6849c43645053ffb9574f`，候选 [#213](https://github.com/ccczzzh/CoupleJudge/pull/213) HEAD `cc2923389d493ecc9299fa4b039f359a219e654e` / Tree `a4256f799c1dc939702ad73629264a34b34a609b`，Owner 19:27 UTC转交唯一字段增量 PASS_SCOPED，Draft 保留，不是正式 GitHub Review 或运行许可；19:29 UTC批准仅三步只读可行性核对。依据本台账历史已审事实、[Reusable INDEX](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md) 回读 Blob `6b7fb835f5aaee37946a221ad36ea98d35616f54`、实际当前可用环境只读观察，不运行已审业务、安装器或 Engine，不建立新资源。
+
+| 候选 | 当前依据 | 筛选 |
+|---|---|---|
+| AI 云执行环境 | 本轮实际只读观察如下；只提供开发侧非特权容器，并无可信实际目标的独立管理接口。 | 不作为真实 P0-26 Guest/Engine/Coordinator；可继续仅用于原件读取、离线开发。 |
+| Owner Windows / Docker Desktop | 历史 Owner 只读两个 Docker context 均指向同一 Engine；Windows 10 Home、16GB、HyperVisorPresent 曾观察。当前连接列表没有 Owner 本机，不能断言现有 VM/隔离状态。完整 Hyper-V role 在 Home 不受支持的历史判断不重做。 | 不接原 Engine；仅核对现存独立 VM/硬件是否存在，未知不视为可用。 |
+| Hosted Runner | #190 现有实际 Job 权威身份、固定 runtime、可信外部供给和原时限未证。旧 transport/Environment 专项证据可复用，无当期活动 Job 授权或运行。 | HOLD；不重新触发或以普通 Hosted Job 代替。 |
+| AWS Recovery CloudShell / S3-A | 既有管理会话与权限模拟仅证明限定观察；无独立 signer/custodian/真实 recorder，#211/#213 预算与安全退出阻断。 | NO-START，不继续开发 S3-A；不把同一管理 Shell/profile 当独占。 |
+| AWS EC2 Source/Recovery 历史双专用空机 | #191、12月24日原始证据限定退出 PASS；实例与专用资源删除，旧授权和截止已结束。原官方 AMI、bootstrap、空机身份与退出证据及 R2/R4可复用为历史参考。 | 当前不是可用目标；再创建需新批准，且创建空机不能解决协调器、真实授权/记录或数据库恢复。 |
+
+本轮真实环境读回（只保留公共、非秘密最小摘录；不展示私有路径/环境ID、设备/会话ID、凭据或内部服务）。命令只读取 `/etc/os-release`、`uname -m`、`id -u/-g`、`/proc/self/status`（指定 capability 与隔离字段）、`systemd-detect-virt`、`/proc/1/comm`、标准设备和 socket 是否存在（仅 stat/test，不连接）、`command -v` 检查工具、Python `importlib.util.find_spec` 检查 SDK 存在（不 import SDK、不读取任何凭据），exit 0。输出事实：Debian 13 x86_64；UID/GID=1000；CapInh/CapPrm/CapEff/CapBnd 全零；NoNewPrivs=1；Seccomp=2；虚拟化类型 container-other；PID1 非 systemd；/dev/kvm、/dev/vhost-net、Docker/containerd socket、/run/systemd/system 不存在；docker/containerd/podman/aws/nft/systemd/tcpdump/virsh/qemu-system-x86_64 未找到；python3/openssl/unshare/bwrap/ip 存在；boto3/botocore 未找到。self 与 PID1 的 user/mount/net/pid namespace 读回一致（不是测量宿主机边界）。这些观察仅说明当前受限开发容器没有已建立的真实 Engine、独立可信控制面或 VM 设备；不试图逃逸沙箱、提升权限、创建 namespace、打开 socket、安装组件或接入宿主网络。绝不宣称物理宿主绝对不能提供虚拟化或平台能力。
+
+### 2. 最小真实能力与现有代码复用
+
+- 先证明独立目标（不是两个指向同一 Engine 的 context；读回启动源、独立实例/Generation、地址与身份、Owner 控制及唯一 Writer），源/恢复隔离；复用 #139/#147/#198/#201–204/R2E/B4，但单机 ledger 不是抗外部克隆/回滚或独立外部授权。
+- 证明可信执行及独占：明确实际 Supervisor 与普通调用方身份、不可绕过的凭据/执行/网络/证据通道；#184/#198/#201–204/#206 只是现成部件，不能推出真实签名器或独立 HTTP 记录器。若路径不采用 S3，必须单独审查替代权威与旧威胁模型兼容性，不用本机锁冒充原 S3 防回滚合同。
+- 证明退出：复用 #200/R2–R4 已审原件与 NO-START、#191 空机退出历史、#211/213 exact receipt 和计数检查；新的环境、实例、角色和出口必须重新识别，当前所有可选路径均缺至少一项必要实证。没有路径可直接打开旧 cap_exit/activate_live/G02。
+
+### 3. 最小可行路线及停止条件
+
+本轮可完成的是筛选与能力缺口登记，**无已证明可执行的路线，不能编造完整请求预算或提交运行申请**。优先零新增云费用的候选只限已有 Owner 控制的独立虚拟化环境：先确认本机是否有现存可用独立 VM/hypervisor、实际 OS/CPU/RAM及虚拟化支持；不要启动、安装、启用虚拟化功能或更改现有 Docker。若存在且可访问，再独立核对实际隔离、既有受保护资源与可信管理路径，审是否可在获准的独立环境里复用原组件和独立恢复；若要放弃 S3 权威模型，须另行 Owner 决定容许的信任及故障边界、真实退出保障，未经批准不得改变。若没有现有可用独立环境，停止当前三步，无新预算、临时服务或付费产品；交 Owner 决定是否授权评估新的专用隔离目标，而非继续无止境的离线 Mock。
+
+S3-A 条件性预算38/43/48/51仍按 #213、原上限不扩大；未获得实际新权限/源/独立退出原件，不能重算为全通过。工时64–109 /70–121 h仅条件预测、实际 UNKNOWN、预算 TBD；没有门禁关闭，不机械扣减。仅同步五份既有中央文档，不修改 Registry 候选2.37/1053、源码、SDK、测试、权限、合同、AWS、Grant、Actions、Docker、SQL、迁移、备份恢复或 Main。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；S3-A HOLD/NO-START；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+### 4. Owner 本机只读补充观察（19:33 UTC）
+
+2026-12-26 19:33 UTC — Owner 提交 Windows 本机只读实机观察：现为 Windows 11 Home 64-bit（更新早前 Windows 10 Home 历史观察，不将历史记录改写），约16 GiB RAM，HypervisorPresent=True；wsl.exe 可通过当前命令解析，VBoxManage.exe、vmrun.exe、Get-VM 未解析到，不能推定绝对未安装。当前未确认任何独立 VM 或第二 Engine；Owner 未连接给开发现场，未执行 WSL/Docker/VM。原始含版本/容量/路径的 Owner 转录按授权留私有证据仓，按观察日期复用；避免重复询问未变化基线，不能将历史可变观察当永久现场验证或运行授权。候选 S3-A NO-START，实际执行路线仍 HOLD。
+
+Owner 提供四组已完成的 PowerShell 只读命令及输出：Win32_OperatingSystem、Win32_ComputerSystem、Get-Command 四个工具及 Get-PSDrive 文件系统容量。原转录经聊天显示格式规范化后在私有证据仓保存、固定提交读回一致；私有固定引用：`a9617a90725c18df8dede3ed71a14063387a6973` / `P026_Windows_Host_Inventory_20261226/Owner_Windows_Host_Inventory.md`（仅授权私有仓读取）；与旧 Owner 报告区分来源及时间，未经本轮独立直连核验。原记录仅供已批准私有审核渠道，公开仓不复制机器用户名、精确磁盘容量/版本、原始终端内容。用户要求既有机器配置保存并复用，不重复索取；静态配置以最新观察为参考，动态剩余空间、实际运行身份、资源及隔离必须在必要时检查变化。暂不提升正式 Registry pin，既有候选 2.37/1053 不变。
+
+当前筛选：仅确认 WSL CLI 可见；不能单凭 `wsl.exe`、HypervisorPresent 或命令搜索结果推定 WSL2 发行版、独立硬件 VM、可用独立 Engine，或真实 Supervisor/独立退出能力。后续若需继续筛选，首先只读列出现有发行版和版本（`wsl --list --verbose`，不启动指定发行版、不创建/安装），但不把 Docker Desktop 的已受保护环境当新目标。若未证实已有实际可用独立环境，维持第三步 BLOCKED，另由 Owner 决定是否评估新增隔离目标。无任何运行、虚拟化启用、策略、费用、合同、AWS 或资源改变。
+
+### 5. Owner WSL 发行版清单补充观察（19:43 UTC）
+
+2026-12-26 19:43 UTC — Owner 只读 `wsl --list --verbose` 回读仅 `docker-desktop / Running / 2`（当前账户发行版清单）。原转录已在授权私有证据仓固定并回读一致；不存在已列出的独立 Linux 发行版，不能把同一受保护 Docker Desktop 当第二独立 Engine，也不能据此推断其他用户/Hypervisor 的完整资源。将本机现有 WSL 路线标记 BLOCKED，不再重复询问历史基线，不启动/停止/安装/创建 VM。第三步执行预算仍不可建立；继续 P0-26 OPEN / S3-A NO-START / G02 BLOCKED / V1 NO-GO。
+
+Owner 原始聊天转录归档于私有证据仓固定提交 `b8ae343bdd43ea1a9cd756f607ddbc5af790ab43`，`P026_Windows_Host_Inventory_20261226/Owner_WSL_Inventory.md`，只读复验 Git Blob `d4e565be7a15340b9e70d77aa30570565d05697f`。本轮不再区分重复的主机配置，只补这一项动态观察，独立审核仍限 #214 固定候选文档与证据边界。在现有已知候选中，没有已证实可复用的独立运行设施；不得在原 Docker Desktop 中继续 P0-26 实机操作。若 Owner 选择新测试环境，只允许首次另审独立环境及安全退出、实际费用约束，禁止现有路径自动升级、安装或创建资源。历史独立空机、#198 #201–204 #206 #200 R2–R4 等有效成果按范围复用，不重复验证已有实际退出。Registry 2.37/1053 保持、Main 不变，64–109 /70–121h 仅条件预测不变。
