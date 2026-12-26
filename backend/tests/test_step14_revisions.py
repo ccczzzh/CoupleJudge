@@ -94,7 +94,7 @@ class TestStep14OutcomeRevisions(unittest.TestCase):
         result = self.client.get(self.url + "/reviews").json()
         self.assertEqual(result["confirmation_count"], 0)
         self.assertEqual(result["disputed_count"], 0)
-        self.assertEqual(result["feedback_count"], 0)
+        self.assertNotIn("feedback_count", result)
         self.assertIsNone(result["my_feedback"])
         with Session(self.engine) as db:
             decision = db.get(Decision, self.case)

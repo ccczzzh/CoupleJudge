@@ -176,7 +176,6 @@ def summary(db: Session, *, decision: Decision, couple: Couple, actor: UUID) -> 
     mine = valid.get(actor)
     n_confirmed = sum(r.confirmation == "confirmed" for r in valid.values())
     n_disputed = sum(r.confirmation == "disputed" for r in valid.values())
-    n_feedback = sum(r.feedback_at is not None for r in valid.values())
     my_feedback = None
     if mine is not None and mine.feedback_at is not None:
         my_feedback = MyFeedback(
@@ -193,6 +192,5 @@ def summary(db: Session, *, decision: Decision, couple: Couple, actor: UUID) -> 
         my_feedback=my_feedback,
         confirmation_count=n_confirmed,
         disputed_count=n_disputed,
-        feedback_count=n_feedback,
         mutually_confirmed=(n_confirmed == 2 and n_disputed == 0),
     )

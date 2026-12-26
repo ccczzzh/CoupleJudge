@@ -218,7 +218,7 @@ class TestStep28CTwoPartnerConfirmationRace(unittest.TestCase):
 
             self.assertEqual(review_data["confirmation_count"], 2)
             self.assertEqual(review_data["disputed_count"], 0)
-            self.assertEqual(review_data["feedback_count"], 0)
+            self.assertNotIn("feedback_count", review_data)
             self.assertTrue(review_data["mutually_confirmed"])
             self.assertEqual(
                 review_data["my_confirmation"],

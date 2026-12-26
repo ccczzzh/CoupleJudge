@@ -36,6 +36,5 @@ class ReviewSummary(BaseModel):
     my_feedback: MyFeedback | None
     confirmation_count: int
     disputed_count: int
-    feedback_count: int
     mutually_confirmed: bool
-    # Partner's private rating is deliberately NOT included.
+    # Partner's private feedback and submission status are deliberately NOT included.

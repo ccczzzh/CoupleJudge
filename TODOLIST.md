@@ -1,5 +1,9 @@
 # 之间 · BTWN / CoupleJudge — V1.0 P0 主开发 TODO 与发行路线
 
+## 2026-12-26 P0-24 私人反馈提交状态最小修正
+
+2026-12-26 20:26:45 UTC — Owner 明确批准隐藏伴侣私人反馈提交状态及最小源码修正（#217 后续）。P0-24/PRI-01.4：共用 outcome summary 删除 `feedback_count`（GET、POST 确认、POST 反馈），保留本人 `my_feedback`、共同确认与争议计数、原评分逻辑及数据库结构；既有五份测试的响应契约断言和 DTO/前端类型/数据字典同步。复用实际固定源码及已核验 R2 依赖，新增 3 项唯一方法（隔离内存 SQLite 合成数据，实际 handler/DTO；基线两项双向隐私断言失败、路由映射通过；修正后 3/3 通过），8/8 Python AST 通过；非真实 HTTP、MySQL、CI 或完整 P0-24 验收。既有五份测试不重跑，未修改迁移/Workflow/权限，未启动 Docker/MySQL、AWS 或部署。独立复审待定，P0-24 不关闭；P0-22、P0-25 及全部门禁不变。 [定向证据](Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt)。条件工时预测不机械扣减，实际 UNKNOWN、预算 TBD。
+
 
 ## 2026-12-26 非 G02 三项 P0 最小离线核对
 

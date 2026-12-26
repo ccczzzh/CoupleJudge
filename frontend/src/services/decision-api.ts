@@ -297,7 +297,6 @@ export interface OutcomeReviewSummary {
   my_feedback: MyOutcomeFeedback | null
   confirmation_count: number
   disputed_count: number
-  feedback_count: number
   mutually_confirmed: boolean
 }
 

@@ -68,7 +68,7 @@ class TestOutcomeReviews(unittest.TestCase):
         data = self.client.get(self.base + "/reviews").json()
         self.assertFalse(data["mutually_confirmed"])
         self.assertEqual(data["confirmation_count"], 0)
-        self.assertEqual(data["feedback_count"], 0)
+        self.assertNotIn("feedback_count", data)
         self.assertIsNone(data["my_feedback"])
         with Session(self.engine) as db:
             self.assertEqual(db.query(CompromiseRecord).count(), 0)
@@ -108,11 +108,12 @@ class TestOutcomeReviews(unittest.TestCase):
         second = self.post_feedback(5)
         self.assertEqual(second.status_code, 201, second.text)
         self.assertEqual(second.json()["my_feedback"]["satisfaction_score"], 5)
-        self.assertEqual(second.json()["feedback_count"], 2)
+        self.assertNotIn("feedback_count", second.json())
         self.actor = self.a
         summary = self.client.get(self.base + "/reviews").json()
         self.assertEqual(summary["my_feedback"]["satisfaction_score"], 1)
         self.assertNotIn("partner_feedback", summary)
+        self.assertNotIn("feedback_count", summary)
         with Session(self.engine) as db:
             self.assertEqual(db.query(OutcomeReview).count(), 2)
             self.assertEqual(db.get(OutcomeReview, (self.case, self.b)).satisfaction_score, 5)
@@ -125,7 +126,8 @@ class TestOutcomeReviews(unittest.TestCase):
         self.assertEqual(self.post_confirmation().status_code, 201)
         data = self.client.get(self.base + "/reviews").json()
         self.assertEqual(data["confirmation_count"], 1)
-        self.assertEqual(data["feedback_count"], 1)
+        self.assertNotIn("feedback_count", data)
+        self.assertIsNotNone(data["my_feedback"])
 
     def test_no_duplicate_confirmation_or_feedback(self):
         self.report()
@@ -142,7 +144,9 @@ class TestOutcomeReviews(unittest.TestCase):
             self.assertEqual(self.client.post(self.base + "/confirmation", json=payload).status_code, 422)
         for payload in ({"satisfaction_score": 0}, {"satisfaction_score": 6}, {"satisfaction_score": 4, "resolved": "xyz"}, {"satisfaction_score": 4, "actor": str(self.b)}):
             self.assertEqual(self.client.post(self.base + "/feedback", json=payload).status_code, 422)
-        self.assertEqual(self.client.get(self.base + "/reviews").json()["feedback_count"], 0)
+        data = self.client.get(self.base + "/reviews").json()
+        self.assertNotIn("feedback_count", data)
+        self.assertIsNone(data["my_feedback"])
 
     def test_requires_existing_report_and_active_couple(self):
         self.assertEqual(self.post_confirmation().status_code, 409)
