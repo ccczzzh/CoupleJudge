@@ -911,3 +911,55 @@ Python 3.12.16 / cryptography 50.0.0、Python 3.13.5 / cryptography 43.0.0：最
 3. reservation reference 比较精确绑定 request、Owner attestation、review receipt、review 原件、host/window/exact plan/previous proof、policy/enrollment、authority anchor/epoch/version、两个签名及 expiry。测试逐字段替换并以攻击者重新计算的 reference SHA 仍拒绝，且重核原始 Owner 原件。仅是离线原件/字段绑定；不能验证 S3 真实 version/写入、history 或 consumption。
 
 所有返回仅 HOLD、grant_consumed=false，不提供可执行 lease。实际主体身份、独立 reviewer 原件来源、真实外部 Enrollment、S3 外部 authority/原子 reservation、受信 supervisor 与 Guest ingress、SFTP 服务端、实际依赖/trigger/四 guard/NO-START 全程证据仍未成立。不得激活或以局部通过替代正式 G02。Registry 2.35 仅追加5个 OBSERVED_UNAPPROVED 文件引用，原1030逐条保留；日终与 E-drive 恢复仍 PENDING，实际工时 UNKNOWN、64–109 / 70–121 h 条件预测、预算 TBD。下一步仅独立固定源码及测试增量审查；#205/本候选均未合并，未改变既有门禁：P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+## 2026-12-26 S3 单次消费与 Supervisor 绑定合同补正
+
+### 范围与证据等级
+
+2026-12-26 — Owner 转交限定可信 Owner / S3 设计独立审核 CHANGES_REQUIRED（仅设计）：限定非生产可信 Owner 方向获认可，但 reservation 单次创建不等于单次消费、真实 Supervisor 身份绑定未闭合。Owner 10:32 UTC 仅批准两项最小合同补正。双 Project 先前 Owner 只读回读 FREE ACTIVE、36/36 模拟 allowed，额度原值及账户身份仅留私有渠道，未独立复算原件；模拟不覆盖 RCP，不证明实际最小权限或账单结清。现仅提交叠加 Draft 文档增量供独立复审，#205/#206 固定候选保持；不修改源码、测试、Workflow、Registry 或运行门禁，不执行 AWS、Grant、安装/启动、SQL、迁移、恢复。
+
+固定基线 [实际 Main](https://github.com/ccczzzh/CoupleJudge/commit/a988f145cf3979b29fd6849c43645053ffb9574f)、[#205](https://github.com/ccczzzh/CoupleJudge/pull/205) HEAD `fc75fcf975f9ee238d13e9f45d1f3dd31a589203` / Tree `67f0d0cabe49805b284fa27e8dac74a1e5259a49`、[#206](https://github.com/ccczzzh/CoupleJudge/pull/206) HEAD `026a3a0fe269e3c32b2526395799d7212bebe3fb` / Tree `4792829a62c9fdd595dfe73ed606be252f62642a`。前轮 B 的设计及非激活比较 PASS_SCOPED 继续有效；本轮仅处理审核的 P0-01、P0-02，编号是既有 P0-26 内审核检查点，不新增全局 P0。P0-03 权限/marker 和 P0-04 退出/未知状态是既定现场验收，不重复设计。
+
+仅适用无真实用户数据、非生产六包 NO-START 前置合成演练；可信 Owner/管理面、可信实际 supervisor 是待独立复审的假设，而非已批准执行条件。外置 anchor 由 Owner 在 Guest、协调器和可回滚磁盘之外保全；不冒充独立第三方信任锚或 reviewer 数字签名；保留 `OWNER_ATTESTED_REVIEW_NOT_REVIEWER_SIGNATURE`。不防恶意 Owner / 顶层管理面被攻陷、目标 Guest root 或可信 supervisor 被完全控制而直接造成任意本机效果。风险正式接受、实际认证机制、权限与现场能力仍须单独通过；不变更旧 A 或正式 G02 合同。
+
+复用 [#198](https://github.com/ccczzzh/CoupleJudge/pull/198) `aws_once_ledger.py`（本地独占与未知后不可重试，不作为真实外部消费），[#201/202](https://github.com/ccczzzh/CoupleJudge/pull/202) `aws_trust_ingress.py` / `aws_coordinator_readback.py`（固定外置 pin、路径身份/只读快照），[#203](https://github.com/ccczzzh/CoupleJudge/pull/203) `aws_guest_readback.py`（固定 Guest/boot 与原始 command receipts，拒绝 partial），[#204](https://github.com/ccczzzh/CoupleJudge/pull/204) `aws_install_evidence_handoff.py`（capture 同源原件、`expected_supervisor_sha256` / trace / deadline），#205 固定 slot 与 S3 条件写，#206 `compare_candidate` / `compare_reservation_reference`（重新验证 B 原件后精确比较，仍 HOLD）。已检查这些实际接口；#204 的 expected supervisor digest 不是身份认证，#206 binding_raw 不是 S3 写入或消费凭证。R2–R4、旧空机/退出证据仅复用固定范围；无新源码、测试、数据库、Mock 或运行。公开资产索引未发现可代替本合同的已验收 S3 authority/supervisor。
+
+### P0-01：同固定 slot 的不可重复创建、认领及准入
+
+本节仅作为设计增量取代 #205 中 R 写入即可产生 dispatch 资格的表述，其他固定约束继续有效；#205/#206 原文及源码不修改。
+
+只用原单一专用 versioned general-purpose bucket。原 B slot_key 不改：`SHA256(canonical({schema:CJ_P026_B_INSTALL_SLOT_V1, authority_epoch_sha256, exercise_id, stage, target_role}))`。在预登记 manifest 的固定前缀内为每个 slot 确定且仅能使用两把 key：`reservation/<slot_key>` (R)、`consumption/<slot_key>` (C)。不得把 attempt、nonce、Boot、window、supervisor 或 request/change ID 加到 key；不得选择备用 key 或重新初始化。两类记录各自有新 domain/版本、严格 canonical JSON、字段集合/类型及固定上限；旧 B comparison 原件/域/输出保持不变。字段的原始字节与外部 pin 必须可重新核验；设计不提供可执行 lease。
+
+| 转换 | 唯一授权主体与实际边界 |
+|---|---|
+| 无记录 → R | 受限 coordinator 只可在 R 前缀创建。全部 stage 前置及实际 identity enrollment、B 原件、scope/expiry/host、supervisor pin/decision 原件、exact stage plan/manifest 均核验通过后，单次 PutObject；不能写 C、执行阶段、改策略或删除。R 绑定原 #206 binding 原件摘要、固定 slot/authority、已审核 supervisor enrollment + 身份证据摘要、原始窗口/绝对 deadline；不虚构 S3 尚未返回的 version ID。 |
+| R → C | 指定的单一可信 supervisor（不是 coordinator、Guest 或 workload）以其经过真实外置认证绑定的专用短时会话核对 R 的 actual bucket/owner、key、version ID、bytes/hash、固定保留时间、不可变完整历史、同一 stage 批准与真实身份/原件；C 固定 key 只允许该 supervisor 角色条件创建。认领前验证没有任何既存 C、额外 version 或 marker，所有配置和 pins 有效、原始总时限含退出余量充足。必须通过受信交接获得并核实由该次 coordinator 直接取得的 R 成功 ACK 原件；只发现 R 存在或收到重建的 ACK 不足以进入认领，丢失/未知时终止。C 原件绑定 R 完整 actual readback、B 原件摘要、同一 supervisor identity/session、Guest/Boot/Window、stage/target/plan/manifest、previous evidence/expiry；先成功认领和实际完整回读，再允许任何对应阶段副作用。 |
+| C → 本次 dispatch | 仅本次发出 C 请求、**直接得到唯一成功 ACK**、在同一仍存活且未替换的已认证进程/会话中完成 C 指定版本 SHA、retention、唯一历史及期限/身份读回的 supervisor 可以走一次本地不可复制、原子单向 dispatch latch。latch 先标记不可再次 dispatch，再调用唯一固定执行入口；无通用 bearer token、无可重放 API、禁止外部读取 C 后恢复资格；接收端如跨进程，必须实现与同一活的 supervisor/会话绑定的原生一次性 ingress，且在其首副作用前拒绝重复/越权；若该边界无法证明则 HOLD，不允许通过可复制的 receipt 直接调用旧执行器。直接执行路径亦不得有自动 retry 或 fallback。 |
+| 任一不确定/拒绝/已存在 | `HOLD/UNKNOWN_NO_RETRY`，保留 R/C、原始输出、实际已有副作用，终止该 slot；不得重新消费、修改记录、覆盖、重启后 dispatch、回滚、重开窗、换 key 或清理后重来。只读调查不恢复资格。 |
+
+精确 R/C 每次写入均须单一 PutObject、`If-None-Match: *`、显式 COMPLIANCE、固定绝对 RetainUntilDate（不给滚动保留/hold）、SSE-S3、SHA256 算法及 checksum；禁止 SDK 自动重试、multipart/copy、无条件覆盖及任何阶段相关动作重试。取得实际 version ID（非空、非 null），指定版本 GET 原件精确 bytes/hash、GetObjectRetention、原始响应/请求 ID、完整 ListObjectVersions 到 IsTruncated=false 并检查该 key 唯一版本、无 DeleteMarker。C 的直接 ACK 不能由后来 GET 或别人签名替代；ACK 丢失即消耗资格并 HOLD（可能零效果）。真实迟到/未知 R 或 C 写入不得自动重开 slot；R 成功但 C 未认领或原始证据/时间无法满足时也停止，不补发或恢复已抛弃的阶段。
+
+两角色分别仅可触达固定前缀/获批 keys；coordinator 不可 C、supervisor 不可 R 写入；活动阶段禁止删除/marker/额外版本、retention 改写、变更 Versioning/Policy/Lifecycle/Legal Hold、角色升级和绕过条件写，禁止 Guest 取得任何 coordinator/supervisor 权威存储写凭据。管理/退出权限不与活动 actor 混用，管理面在活动期间固定且可信，policy/hash/role/anchor/IAM 证据漂移停止；完整多页读取不是原子全局快照，依赖固定同 key 不可改写的实际权限/条件写及前后读回；实机并发/TOCTOU 证据未通过不激活。若受限角色无法强制、RCP/权限/退出不可证实，退回 HOLD；不以全权限角色临时代替。
+
+**保证边界：** 这是 at-most-once admission 候选；R 条件创建与 C 条件认领分别一次，读取 R/C 不授予消费权，进程内 latch/唯一真实入口单射约束一次 dispatch 和阶段首次效果准入。可能零次、部分成功或不可知，S3 与目标操作没有跨系统原子事务；不宣称 exactly-once effect。即使协调器遭滥用，supervisor 必须独立验证真实原件而非信任其自报 R；错误抢占只导致拒绝或拒绝服务，不能授予额外效果。Supervisor/可信管理面假设受损不在已限定安全声明内。
+
+### P0-02：Supervisor 外部认证与完整 R/C/dispatch 绑定
+
+使用既有 B compare/reference 原件作为输入，不变更 #206。另设独立域的 supervisor enrollment/实际身份原件、R/C 扩展封套及非可重放 dispatch 证据；全部使用 canonical exact-field、固定上限、SHA256 及受信来源，拒绝任何调用方自报、宽松字段、跨证据拼接。
+
+| 记录 | 最小必要绑定和验证来源 |
+|---|---|
+| 外置 Supervisor enrollment + 真实 identity original | Owner 保全的独立于执行 Guest/协调器的固定 policy/epoch/slot manifest、实际 supervisor role/principal/经认证短时 session ID 及批准的运行位置/不可替换进程身份（启动来源/二进制或配置 pin、boot/generation、会话/通道与截止）。必须通过真实控制面、可信外部保全的原始 enrollment 和运行时身份/会话证据认证该主体；本地 PID、用户名、调用者参数或仅 hash 一致不证明实际认证。会话凭据只在指定 supervisor 的受信边界可用；不交给 Guest/协调器；既有 request_authority 和 owner 签名角色仍按 B 严格分离。实际认证方法/受信凭据发放及通道尚待独立证明，缺一即 HOLD。 |
+| 预 R：B original binding + 外部 supervisor pin | 复用 #206 rederive 原始 request、review/receipt、Owner attestation、签名、policy/enrollment、authority/slot manifest、target/host pair、Boot/window、prior evidence 与 exact plan/expiry。额外的 supervisor enrollment 和实际认证 evidence、Guest/Boot/window/plan/manifest 原件 digest 必须由该次独立 review 的明确原始范围及 Owner 签署的原件 attestation 一并批准；不得使用仅附加未签封套偷换 supervisor。候选接入需证明真实 review/Owner 签名所绑定的原始 report/decision 明确固定此 pin、阶段和原件（且重新验证原件摘要）；如当前 B 无法表达或强制该精确批准，拒绝，不改旧 B 以放宽验证。 |
+| 实际 R locator/readback | 精确 bucket owner/account、region、bucket、object key、实际 VersionId、原始 bytes SHA256/checksum、COMPLIANCE RetainUntilDate 与实际 request/response 证据；完成直接成功及完整历史检查后获得，VersionId 不预猜、不作为 R 自身循环输入。 |
+| C 原件及实际 readback | 固定 consumption key、原 #206 binding bytes digest、R locator/actual readback 原件 SHA256、外部 supervisor enrollment/identity/session 原件 digest、真实 AWS control-plane/IID/Guest与 Boot/Window、stage/target、exact plan/manifest、prior originals、authority policy/epoch、expiry。实际 C 成功 ACK 与读回再追加 C VersionId/bytes SHA256/retention/完整历史到 dispatch 证据。 |
+| Dispatch / 原始执行回执 | 同一活 supervisor 的直接 C ACK、实际 R 和 C readback、全部上述绑定、原始单调 deadline/外置 UTC 限界、同一认证 process/session/通道、唯一入口本地 latch 消费结果、固定 plan 和前置阶段证据。只在对应活会话使用，回执是事后审计证据，不是可复制的授权令牌。#204 expected_supervisor_sha256 必须来自上述独立固定并认证的实际 supervisor 原件而非调用者任意输入，和其 supervisor_original trace、捕集同源 manifest、完整时序共同比较；旧 #204 纯字节核验仍 HOLD。 |
+
+所有必须一致的绑定在 R 前、C 前、C 成功后至 first effect 前核验；到期、身份/role/session/进程/Guest/boot/window/version/manifest 更替、输入或回执不全、不可建立实际来源，立即 HOLD，无任何首副作用。阶段 READBACK / GUARD_SIMULATION / INSTALL_NO_START 各自独立 slot/真实批准与前阶段实际验收；特别是 guard 首次 staging/mask/marker 等写入前、安装首命令前需要各自新阶段的 C 准入；真实安装 #200 既有 ingress 不得直接开放或提前写入。保留 #206 A/B domain separation、原始 cutoff 及更早 stage deadline、可信时间和完整过程覆盖；不以盘内状态、固定 step 预算或重连恢复原时限。
+
+### 后续专项验收与停止点（均未执行）
+
+- 同一 slot 的多个并发 R 及多个实际 supervisor 消费请求，证明 R 唯一、C 至多一个直接 ACK、dispatch/首效果准入至多一次；负向含重复 GET、重复 dispatch、ACK 丢失、超时、进程退出、克隆/回滚与过期后重试。未知/部分结果保留，零恢复资格；只使用经另行批准的合成 capability witness，不执行安装。
+- 同源、实测 supervisor role/session + Guest/Boot/Window、stage/plan/manifest/ref 与 actual VersionId/retention/originals 替换、伪造 caller、错误/未知 R/C 应拒绝；无有效消费或身份绑定时对目标阶段副作用为零；同一真实入口的 latch/命令传输/进程树与 continuous NO-START 另行真实验收。
+- 复用 #205 原 S3 IAM 权限/marker、原 R2–R4、#198/#202/203/204、#206 历史自检证据；真实 least privilege、完整 version pagination/TOCTOU、固定小时级保留、成本上限与退出必须由 Owner 另行批准、独立验收。实际可用 RCP/权限不能用模拟替代。新 T0 尚未产生，若未来批准新48h演练，最早获批资源变更为 T0，+24h 检查，+36h 所有操作/dispatch截止，+40h 固定保留截止，+48h 真实退出，较早期限优先。保留到期许可删除而非自动删除，退出者精确版本/marker/bucket 回读；不可滚动延期；旧历史 T0/资源不恢复。
+- 本次仅设计，需独立限定复审两项补正；风险正式接受及精确 capability 申请、实际身份/角色/费用与权益、实施/运行各自单独授权。没有新 Registry 技术身份，2.35 原1035条保持。无源代码、Workflow、测试、实机/云资源、真实签发/消费、合并或发行变更。实际 UNKNOWN、64–109 / 70–121 h 条件预测、预算 TBD，不机械扣减。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。

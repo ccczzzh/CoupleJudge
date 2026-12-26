@@ -1,5 +1,11 @@
 # BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
 
+## 2026-12-26 S3 单次消费与 Supervisor 绑定合同补正（Draft）
+
+2026-12-26 — Owner 转交限定可信 Owner / S3 设计独立审核 CHANGES_REQUIRED（仅设计）：限定非生产可信 Owner 方向获认可，但 reservation 单次创建不等于单次消费、真实 Supervisor 身份绑定未闭合。Owner 10:32 UTC 仅批准两项最小合同补正。双 Project 先前 Owner 只读回读 FREE ACTIVE、36/36 模拟 allowed，额度原值及账户身份仅留私有渠道，未独立复算原件；模拟不覆盖 RCP，不证明实际最小权限或账单结清。现仅提交叠加 Draft 文档增量供独立复审，#205/#206 固定候选保持；不修改源码、测试、Workflow、Registry 或运行门禁，不执行 AWS、Grant、安装/启动、SQL、迁移、恢复。
+
+[限定设计及停止点](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-单次消费与-supervisor-绑定合同补正)。本地日终/E-drive/独立恢复未执行，Registry 2.35/1035 保持。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
 ## 2026-12-25 12:31 UTC B 非激活比较候选（Draft）
 
 2026-12-25 12:31 UTC — #205 B 最小实施合同设计独立 PASS_SCOPED，Owner 批准仅非激活比较。已新增 B 双角色/原件/阶段/固定 slot/完整 reservation reference 绑定纯比较模块和定向测试；Python 3.12.16/3.13.5 相同15项 exit0（不累计），首轮14项证据保留。旧 A/G02、trusted ingress、旧执行器、Workflow 未修改。真实 S3、并发消费、实际 guard/安装零副作用及 supervisor/Guest 仍 HOLD；没有执行 AWS、安装或软件、签发真实密钥/Grant。叠加独立 Draft，#205 保持 Draft；Registry 2.35 新5项 OBSERVED_UNAPPROVED，原1030项保留。

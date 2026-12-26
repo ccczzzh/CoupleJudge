@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN V1.0 — 剩余开发工时估算
 
+> 2026-12-26 — 限定可信 Owner 设计初审 CHANGES_REQUIRED；两项合同补正待复审，真实 S3/权限/身份/消费/NO-START 未验收，无可量化工时扣减，64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD。[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-单次消费与-supervisor-绑定合同补正)。
+
 > 2026-12-25 12:31 UTC — B 非激活比较15项定向自检通过，实际外部 authority/安装/Guest 未验收，不扣减实际现场工时；64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD。[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-25-b-非激活比较候选)。
 
 > 2026-12-25 11:59 UTC — B 限定差异已获 Owner 接受，仅最小合同设计待独立审查；真实外部 authority、签名信任、Guest、运行仍 HOLD。64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD，无可量化现场工时扣减。[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-25-b-最小实施合同草案)。
