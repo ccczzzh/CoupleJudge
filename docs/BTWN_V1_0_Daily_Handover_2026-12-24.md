@@ -1,5 +1,13 @@
 # BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
 
+## STS 当前利用率字段限定补正（Draft）
+
+> 2026-12-26 19:23 UTC — Owner 转交 #213 复审反馈：证明准备与预算复算基本成立，仅补正 STS 利用率字段。按 [AWS AssumeRole 当前 API](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html)，`SessionTokenUtilization` 是当前返回的 token 容量百分比（0–100），`SessionTokenSize` 是实际 token 字节数；`PackedPolicySize` 已弃用，仅保留历史审阅语义。真实签发原件与锁定 SDK 解析仍需未来获准核验，当前值 UNKNOWN；不为取字段重新 AssumeRole，既有源码/测试/预算、合同及 NO-START 均不变。 [限定补正](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#5-sts-当前利用率字段限定补正1923-utc)。
+
+## 2026-12-26 方案 D 证明准备与停止点（Draft）
+
+> 2026-12-26 19:13 UTC — Owner 转交 [#212](https://github.com/ccczzzh/CoupleJudge/pull/212) 限定评估 PASS_SCOPED（固定 HEAD `987d55523034284773f72073eb2d2a56e697df87`），明确接受仅限非生产合成范围的逐版本服务端权限差异，仅批准必要证明准备；未批准合同/权限/预算/代码接线/运行或合并。基于 #211 原件比较器与退出算法补算：38 IAM/STS 既有退出基础 + 5 授权链 list/simulation = 43；若将最短组织链的5项 Organizations 读取纳入同一控制面预算为48/50；仅一份单版本 managed policy 再需3项即51/50（条件情景，非实际权限或请求次数）。CloudTrail、政策文档、分页、完整身份及记录器尚未证明。实际控制面计量范围亦未批准；不得移出总账。可信签名/独立实际 HTTP 记录/完整退出证明未建立，S3-A 继续 NO-START；无新增 Mock 或历史重跑。 [完整证明准备](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-方案-d-证明准备与停止点).
+
 ## 2026-12-26 S3-A 简化退出方案限定评估（Draft）
 
 2026-12-26 — Owner 12:31 UTC转交 #211 A/B/C 与6/6原件限定独立 PASS_SCOPED，旧固定 S3-A NO-START；12:32 UTC仅批准评估更简化的安全退出方案。评估固定七普通版本+一marker容量（非实际变更），原39次S3退出路径加审批后同源配置/历史复核及明确缓冲，仍须实证完整预算；静态固定八key session policy 最长32字符exercise合成1626 ASCII字节，仍不得推定PackedPolicySize或实际STS。动态单版本保留原策略的保守尺寸超过两类配额。推荐仅另审由已要求的受信独占签名/记录边界校验Owner精确版本清单、Exit role服务端固定bucket/key/时间/动作限制的替代设计；区别：服务端不再每VersionId实施IAM白名单，若Exit凭据泄漏其受允许时窗内风险增大，必须Owner另批风险且独立审查。没有可信边界或等效保障不能证明则停止该路线并评估其他独立P0。不更改现有申请、预算、程序、策略、Registry或实际授权，未访问AWS，未生成新T0。 [限定评估及风险](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-a-简化退出方案限定评估)。
