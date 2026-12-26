@@ -1,5 +1,7 @@
 # CoupleJudge / BTWN V1.0 — 剩余开发工时估算
 
+> 2026-12-26 — #209 申请层通过后交付12份 S3-A 离线材料（41个唯一方法），真实身份/SDK/HTTP/权限与退出尚未验收，64–109 / 70–121h 条件预测、实际 UNKNOWN、预算 TBD，无机械扣减。[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-a-精确离线验收材料)。
+
 > 2026-12-26 — #208 申请层两项澄清待独立复审，费用与资源范围不变、真实 S3/身份/消费/费用/退出未验收。64–109 / 70–121 h 条件预测、实际 UNKNOWN、预算 TBD。拟$0.10操作上限未批准。[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-单跳-sts-与删除证据补正)。
 
 > 2026-12-26 — #207 两项设计 PASS_SCOPED，Owner 接受限定风险，仅准备精确 S3-A 能力验收申请；实际 S3/身份/消费/安装未验收，64–109 / 70–121 h 条件预测，实际 UNKNOWN，不机械扣减。拟 S3 总操作费用 USD0.10 待审批。[台账](docs/security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-最小能力验收申请)。

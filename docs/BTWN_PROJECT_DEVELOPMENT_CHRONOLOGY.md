@@ -1054,3 +1054,7 @@ Owner 于 2026-12-25 00:07:21 UTC 仅批准评估 B（不批准替代合同生�
 ### 2026-12-26 S3 单跳 STS 与删除证据补正
 
 2026-12-26 — Owner 转交 #208 限定申请独立审核：资源、数学预算、并发、ACK/未知及生命周期 PASS_SCOPED；身份链及删除拒绝证据 CHANGES_REQUIRED。Owner 10:57 UTC 仅批准两项申请合同澄清。保留资源及原预算，选既有管理角色允许向三个专用角色单跳，禁止三个角色继续链式切换；P 探针分别验证简单 DELETE 拒绝及锁版本服务端拒绝，IAM 证据使用精确有效策略和完整授权链，不加未锁控制对象。只改现有文档、待独立复审；不改 AWS/IAM/源码/Workflow/Registry，不执行测试或合并。 [申请合同补正](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-单跳-sts-与删除证据补正)。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+### 2026-12-26 S3-A 精确离线验收材料
+
+2026-12-26 — Owner 转交 #209 联合申请层 PASS_SCOPED（独立报告的 Tree 单独回读仍待；开发方已回读一致），11:08 UTC 批准仅精确材料编写和离线检查。交付参数化 IAM/Trust/Bucket policy、身份前置/配置/STS 请求材料、合成 R/C/P witness、禁用实际 ingress 的 SDK wire 候选及精确退出序列。两解释器相同41项定向方法 exit0（不累计），AST10/10；5份源码、5份测试、2份原始输出，Registry 2.36 新12条 OBSERVED_UNAPPROVED；用户回传的真实 Recovery 管理角色身份部分核对，Boundary/SourceIdentity 原始链待核，私有身份不提交公开仓。实际 SDK、HTTP、授权、策略服务端支持、真实退出与阶段执行均 HOLD。 [固定源码、证据及限制](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-a-精确离线验收材料)。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
