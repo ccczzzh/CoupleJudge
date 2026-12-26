@@ -161,8 +161,8 @@ class TestStep28CMixedOperationRace(unittest.TestCase):
         self.assertIsNone(data_b["my_confirmation"])
         self.assertIsNone(data_b["my_feedback"])
 
-        self.assertEqual(data_a["feedback_count"], 1)
-        self.assertEqual(data_b["feedback_count"], 1)
+        self.assertNotIn("feedback_count", data_a)
+        self.assertNotIn("feedback_count", data_b)
 
         expected_confirmations = (
             1 if confirmation_value == "confirmed" else 0

@@ -295,12 +295,12 @@ class TestHttpIdor(unittest.TestCase):
         allowed_keys = {
             "outcome_revision", "case_id", "final_choice", "reported_by",
             "my_confirmation", "my_feedback", "confirmation_count",
-            "disputed_count", "feedback_count", "mutually_confirmed",
+            "disputed_count", "mutually_confirmed",
         }
         self.assertEqual(set(a.json()), allowed_keys)
         self.assertEqual(set(b.json()), allowed_keys)
-        self.assertEqual(a.json()["feedback_count"], 2)
-        self.assertEqual(b.json()["feedback_count"], 2)
+        self.assertNotIn("feedback_count", a.json())
+        self.assertNotIn("feedback_count", b.json())
         self.assert_status(self.get_as("C", path), 404)
 
     def test_anonymous_requests_to_private_endpoints_are_401(self):

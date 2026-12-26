@@ -1,5 +1,9 @@
 # BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
 
+## 2026-12-26 P0-24 私人反馈提交状态候选
+
+2026-12-26 20:26:45 UTC — Owner 明确批准隐藏伴侣私人反馈提交状态及最小源码修正（#217 后续）。P0-24/PRI-01.4：共用 outcome summary 删除 `feedback_count`（GET、POST 确认、POST 反馈），保留本人 `my_feedback`、共同确认与争议计数、原评分逻辑及数据库结构；既有五份测试的响应契约断言和 DTO/前端类型/数据字典同步。复用实际固定源码及已核验 R2 依赖，新增 3 项唯一方法（隔离内存 SQLite 合成数据，实际 handler/DTO；基线两项双向隐私断言失败、路由映射通过；修正后 3/3 通过），8/8 Python AST 通过；非真实 HTTP、MySQL、CI 或完整 P0-24 验收。既有五份测试不重跑，未修改迁移/Workflow/权限，未启动 Docker/MySQL、AWS 或部署。独立复审待定，P0-24 不关闭；P0-22、P0-25 及全部门禁不变。 [定向证据](../Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt)。条件工时预测不机械扣减，实际 UNKNOWN、预算 TBD。
+
 ## 2026-12-26 三项非 G02 P0（独立 Draft）
 
 > 2026-12-26 — Owner 批准三项现有非 G02 依赖 P0 离线核对。#216 文档限定接受，真实权威硬 HOLD；不重复模拟。P0-22/SEC-06.9：#101 依赖锁及构建配置精确复用，lodash-es 4.17.21 实际 V1 WeApp 模块图未取得；可达性未证，不强制改 pin。P0-24：feedback_count 与 my_feedback 可推断伴侣提交状态，既有政策待 Owner 决策（建议隐藏），不擅改契约。P0-25/PRI-01.5：复用 #104/#102 和153字段/30业务接口盘点，处理依据取决于真实首发、运营/托管、目的及专业核验；不增加统一同意框、不发布正式告知。三项核对完成，不关闭父 P0。 [核对详情](../TODOLIST.md#2026-12-26-非-g02-三项-p0-最小离线核对)。

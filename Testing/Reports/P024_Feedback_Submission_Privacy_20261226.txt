@@ -1,0 +1,101 @@
+P0-24 / PRI-01.4 — Owner-approved private feedback submission state
+Date: 2026-12-26 UTC
+Actual fixed source baseline: a988f145cf3979b29fd6849c43645053ffb9574f
+Document parent: e4e1f0a34f721aed988f220e6ed7033ba8fae11a
+Scope: isolated direct handler + DTO tests using SQLite in-memory synthetic fixture,
+with existing restricted route selection verification only. No actual MySQL, network
+dispatch, Docker, AWS, migration, registered HTTP fixture or real supervisor.
+Backend current app/tests 114 Python files exact Git Blob verified (74 app + 40 tests);
+all active source matches checked. Frontend src 24 JS/TS/TSX files downloaded at exact Git Blobs.
+Only affected legacy test expectations adapted (5 files); not rerun old suites.
+Test environment: Python 3.13.5; 25 previously audited R2 wheels unpacked into a
+temporary fixture-only path after 25/25 lock SHA-256 match (not system installation);
+SQLAlchemy 2.1.10, FastAPI 0.168.4, Pydantic 2.14.4.
+Command in each isolated backend checkout (environment database URL absent):
+  PYTHONPATH=<verified-wheel-site> python3.13 -B -m unittest discover -s tests -p test_p024_feedback_submission_privacy.py -v
+The new targeted test first reproduced on predecessor (2 expected failures).
+Controlled receipt capture ran the same new test on baseline then corrected source;
+this is not a repeat of historical acceptance tests.
+BEFORE_EXIT=1, AFTER_EXIT=0; 3 unique methods, 2 expected failures before,
+3/3 passed after. AST 8/8 changed Python files. No remaining feedback_count references
+in all current backend app Python or 24 frontend source files (test negatives remain).
+No TypeScript compiler/WeApp build executed. No production transport, actual auth,
+full G01/G02, schema, MySQL concurrency, CI or release acceptance.
+Before raw output SHA-256 cf4af8e008351cd8825883e7e044c18ebb7e16410870857ce660ccc32840e15c
+Before public projection SHA-256 c25f11eee6d5f47161e805a97f097e6ff64baf0c0334fd9554eda62621d53081
+After raw output SHA-256 718acac9629b7b5bf1fd9a4ba16e55053a181ee5e5f1da6ca77b5912a52f99
+Only the temporary local fixture root is replaced in the displayed before log;
+case/user UUIDs are entirely synthetic. No personal user data.
+=== BEFORE (expected failures) ===
+test_a_submission_hidden_from_b (test_p024_feedback_submission_privacy.TestPrivateFeedbackSubmissionDTO.test_a_submission_hidden_from_b) ... FAIL
+test_b_submission_hidden_from_a (test_p024_feedback_submission_privacy.TestPrivateFeedbackSubmissionDTO.test_b_submission_hidden_from_a) ... FAIL
+test_restricted_route_selection_points_to_same_handlers (test_p024_feedback_submission_privacy.TestPrivateFeedbackSubmissionDTO.test_restricted_route_selection_points_to_same_handlers) ... ok
+
+======================================================================
+FAIL: test_a_submission_hidden_from_b (test_p024_feedback_submission_privacy.TestPrivateFeedbackSubmissionDTO.test_a_submission_hidden_from_b)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<ISOLATED_FIXTURE>/base/backend/tests/test_p024_feedback_submission_privacy.py", line 124, in test_a_submission_hidden_from_b
+    self._assert_noninterference(self.a, self.b)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<ISOLATED_FIXTURE>/base/backend/tests/test_p024_feedback_submission_privacy.py", line 83, in _assert_noninterference
+    self.assertEqual(before, after)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'out[231 chars]ed_count': 0, 'feedback_count': 0, 'mutually_confirmed': False} != {'out[231 chars]ed_count': 0, 'feedback_count': 1, 'mutually_confirmed': False}
+  {'case_id': '6c555c7f-3c86-46b2-9574-e381f6dfa042',
+   'confirmation_count': 0,
+   'disputed_count': 0,
+-  'feedback_count': 0,
+?                    ^
+
++  'feedback_count': 1,
+?                    ^
+
+   'final_choice': 'option_a',
+   'mutually_confirmed': False,
+   'my_confirmation': None,
+   'my_feedback': None,
+   'outcome_revision': 1,
+   'reported_by': 'cf03dbc9-fa98-4816-9a83-9065fb826ecf'}
+
+======================================================================
+FAIL: test_b_submission_hidden_from_a (test_p024_feedback_submission_privacy.TestPrivateFeedbackSubmissionDTO.test_b_submission_hidden_from_a)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<ISOLATED_FIXTURE>/base/backend/tests/test_p024_feedback_submission_privacy.py", line 127, in test_b_submission_hidden_from_a
+    self._assert_noninterference(self.b, self.a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<ISOLATED_FIXTURE>/base/backend/tests/test_p024_feedback_submission_privacy.py", line 83, in _assert_noninterference
+    self.assertEqual(before, after)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: {'out[231 chars]ed_count': 0, 'feedback_count': 0, 'mutually_confirmed': False} != {'out[231 chars]ed_count': 0, 'feedback_count': 1, 'mutually_confirmed': False}
+  {'case_id': '85a7fd15-5cf4-4b1f-8f5d-78174cb779ea',
+   'confirmation_count': 0,
+   'disputed_count': 0,
+-  'feedback_count': 0,
+?                    ^
+
++  'feedback_count': 1,
+?                    ^
+
+   'final_choice': 'option_a',
+   'mutually_confirmed': False,
+   'my_confirmation': None,
+   'my_feedback': None,
+   'outcome_revision': 1,
+   'reported_by': '96bff003-0634-4c89-aba8-9fc94d73ed88'}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.058s
+
+FAILED (failures=2)
+
+=== AFTER ===
+test_a_submission_hidden_from_b (test_p024_feedback_submission_privacy.TestPrivateFeedbackSubmissionDTO.test_a_submission_hidden_from_b) ... ok
+test_b_submission_hidden_from_a (test_p024_feedback_submission_privacy.TestPrivateFeedbackSubmissionDTO.test_b_submission_hidden_from_a) ... ok
+test_restricted_route_selection_points_to_same_handlers (test_p024_feedback_submission_privacy.TestPrivateFeedbackSubmissionDTO.test_restricted_route_selection_points_to_same_handlers) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.085s
+
+OK

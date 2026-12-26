@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.33",
-  "updated": "2026-12-24",
+  "version": "2.34",
+  "updated": "2026-12-26",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -32,10 +32,10 @@
     ],
     "distinct_64_hex_values": 215,
     "counts_by_type": {
-      "FILE_SHA256": 188,
+      "FILE_SHA256": 189,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 235,
-      "SCRIPT_SHA256": 257,
+      "REPORT_SHA256": 236,
+      "SCRIPT_SHA256": 266,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
       "ARCHIVE_SHA256": 66,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 835,
-    "total_records": 1029,
+    "file_sha256_count": 846,
+    "total_records": 1040,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -127,10 +127,11 @@
       "2026-12-24 (Draft): 17 public offline candidate source/test/artifact references only; prior 969 record objects, scan provenance, source_main_commit, network baseline and runtime pins preserved. No private evidence content or AWS actual resource IDs added. Step 5 self commit not claimed; parent and exact file blob/digest recorded. All pending independent review, no runtime acceptance.",
       "2026-12-24 (Draft v2.31): 16 new public candidate byte/Blob references and one historical actual #192–196 merge reference only; prior 986 objects unchanged including historical 17 delivery qualifications, later independent scoped acceptance documented in existing ledger. Original scan provenance, network baseline and all runtime pins retained. Final fourth candidate self hash not asserted; exact parent and Blob/digest recorded. No actual AWS IDs or private evidence contents.",
       "2026-12-24 Draft v2.32: 17 new public read-only precursor candidate file references and one actual prior PR197–200 merge link; preserve 1003 historical objects unchanged, no runtime pin promotion. Fourth candidate self SHA not claimed. No actual AWS resource, raw private evidence or signer material.",
-      "Preserve legacy file_sha256_count arithmetic: prior 810 plus 17 = 827; separate exact SHA256-suffixed type record count 843 (previous exact 826). No reinterpretation of historical aggregate or prior object mutation."
+      "Preserve legacy file_sha256_count arithmetic: prior 810 plus 17 = 827; separate exact SHA256-suffixed type record count 843 (previous exact 826). No reinterpretation of historical aggregate or prior object mutation.",
+      "P0-24 branch only: prior main Registry 2.33; no promotion of separately stacked P0-26 Draft Registry. Preserve legacy aggregate arithmetic; all prior records untouched."
     ],
-    "distinct_64_hex_values_records_only": 829,
-    "sha256_type_record_count": 851
+    "distinct_64_hex_values_records_only": 840,
+    "sha256_type_record_count": 862
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -14211,6 +14212,182 @@
       "candidate_git_blob": "f37ad588577d1893a92d60044acc5e966672cdc6",
       "candidate_parent_commit": "cc885fc354ead8c91475d111b92622d01c8baa37",
       "date": "2026-12-24"
+    },
+    "CJ_P024_FEEDBACK_PRIVACY_BACKEND_APP_SERVICES_OUTCOME_REVIEWS_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "backend/app/services/outcome_reviews.py",
+      "size": 7787,
+      "value": "9188cf94fa1c36d443310e4b0dfb489558ecbf38b3bb6dbe5de5acb2353b2fef",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer fixed source and byte readback; isolated synthetic handler/DTO regression only; independent review pending; no runtime approval.",
+      "source_refs": [
+        "TODOLIST.md#2026-12-26-p0-24-私人反馈提交状态最小修正",
+        "Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt"
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "ac8e17d2d283e4f4e25e7d98fc105f53579f3a8b",
+      "candidate_parent_commit": "e4e1f0a34f721aed988f220e6ed7033ba8fae11a",
+      "date": "2026-12-26"
+    },
+    "CJ_P024_FEEDBACK_PRIVACY_BACKEND_APP_SCHEMAS_OUTCOME_REVIEWS_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "backend/app/schemas/outcome_reviews.py",
+      "size": 1365,
+      "value": "d05be5ccdc24bfb02bdfc140f5f3b8ab44519499868d5bbbbaf2b64df5f70147",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer fixed source and byte readback; isolated synthetic handler/DTO regression only; independent review pending; no runtime approval.",
+      "source_refs": [
+        "TODOLIST.md#2026-12-26-p0-24-私人反馈提交状态最小修正",
+        "Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt"
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "7d816457b47c7d89ac04ffafd1dc4b3e2913a201",
+      "candidate_parent_commit": "e4e1f0a34f721aed988f220e6ed7033ba8fae11a",
+      "date": "2026-12-26"
+    },
+    "CJ_P024_FEEDBACK_PRIVACY_FRONTEND_SRC_SERVICES_DECISION_API_TS": {
+      "type": "SCRIPT_SHA256",
+      "object": "frontend/src/services/decision-api.ts",
+      "size": 11652,
+      "value": "2cce7cf3bc7242be914e7b0c4fc8f3d9f7189efb5238493dbc8d3112cacd2f70",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer fixed source and byte readback; isolated synthetic handler/DTO regression only; independent review pending; no runtime approval.",
+      "source_refs": [
+        "TODOLIST.md#2026-12-26-p0-24-私人反馈提交状态最小修正",
+        "Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt"
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "f03ff0144d496e800e9a44cabf25afbae92bd500",
+      "candidate_parent_commit": "e4e1f0a34f721aed988f220e6ed7033ba8fae11a",
+      "date": "2026-12-26"
+    },
+    "CJ_P024_FEEDBACK_PRIVACY_BACKEND_TESTS_TEST_STEP13_OUTCOME_REVIEWS_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "backend/tests/test_step13_outcome_reviews.py",
+      "size": 12052,
+      "value": "de2b795d65209eff5567ba398eee6f0793d75b4f80acffb9808ab22b1622f6a1",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer fixed source and byte readback; isolated synthetic handler/DTO regression only; independent review pending; no runtime approval.",
+      "source_refs": [
+        "TODOLIST.md#2026-12-26-p0-24-私人反馈提交状态最小修正",
+        "Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt"
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "dfe77da72306cee5d0b3c23fd806f4df12242086",
+      "candidate_parent_commit": "e4e1f0a34f721aed988f220e6ed7033ba8fae11a",
+      "date": "2026-12-26"
+    },
+    "CJ_P024_FEEDBACK_PRIVACY_BACKEND_TESTS_TEST_HTTP_IDOR_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "backend/tests/test_http_idor.py",
+      "size": 26621,
+      "value": "71380c09ee2fd58e65fb578d4d8938f746c3f00d5cf6bffb48294ea03d0e0fdc",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer fixed source and byte readback; isolated synthetic handler/DTO regression only; independent review pending; no runtime approval.",
+      "source_refs": [
+        "TODOLIST.md#2026-12-26-p0-24-私人反馈提交状态最小修正",
+        "Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt"
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "7a5846d0889ec3df314b3bd16f93bdb13cceb9d9",
+      "candidate_parent_commit": "e4e1f0a34f721aed988f220e6ed7033ba8fae11a",
+      "date": "2026-12-26"
+    },
+    "CJ_P024_FEEDBACK_PRIVACY_BACKEND_TESTS_TEST_STEP14_REVISIONS_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "backend/tests/test_step14_revisions.py",
+      "size": 11330,
+      "value": "767b5911c208a887f1b42852143ff97c506f1c155a5f209951aa3e78db04a543",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer fixed source and byte readback; isolated synthetic handler/DTO regression only; independent review pending; no runtime approval.",
+      "source_refs": [
+        "TODOLIST.md#2026-12-26-p0-24-私人反馈提交状态最小修正",
+        "Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt"
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "2400926e80a140e95cec36b1e7f62148118cff11",
+      "candidate_parent_commit": "e4e1f0a34f721aed988f220e6ed7033ba8fae11a",
+      "date": "2026-12-26"
+    },
+    "CJ_P024_FEEDBACK_PRIVACY_BACKEND_TESTS_TEST_STEP28C_MIXED_OPERATION_RACE_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "backend/tests/test_step28c_mixed_operation_race.py",
+      "size": 6427,
+      "value": "a2b5e40c327551d862fe39662786c4b7e57ed94b8bdba2c958ed92cfbc91bd57",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer fixed source and byte readback; isolated synthetic handler/DTO regression only; independent review pending; no runtime approval.",
+      "source_refs": [
+        "TODOLIST.md#2026-12-26-p0-24-私人反馈提交状态最小修正",
+        "Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt"
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "e71dd4200db977ecdb97435fea16ec5aaacfc472",
+      "candidate_parent_commit": "e4e1f0a34f721aed988f220e6ed7033ba8fae11a",
+      "date": "2026-12-26"
+    },
+    "CJ_P024_FEEDBACK_PRIVACY_BACKEND_TESTS_TEST_STEP28C_TWO_PARTNER_CONFIRMATION_RACE_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "backend/tests/test_step28c_two_partner_confirmation_race.py",
+      "size": 6819,
+      "value": "15c5efd0e4eb9260251c73644447ea990dec4d15c7bac77cb8f1e6632d1f0972",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer fixed source and byte readback; isolated synthetic handler/DTO regression only; independent review pending; no runtime approval.",
+      "source_refs": [
+        "TODOLIST.md#2026-12-26-p0-24-私人反馈提交状态最小修正",
+        "Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt"
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "cc246e4f7e5d3bd8453f9715a24db4c31ab21167",
+      "candidate_parent_commit": "e4e1f0a34f721aed988f220e6ed7033ba8fae11a",
+      "date": "2026-12-26"
+    },
+    "CJ_P024_FEEDBACK_PRIVACY_BACKEND_TESTS_TEST_P024_FEEDBACK_SUBMISSION_PRIVACY_PY": {
+      "type": "SCRIPT_SHA256",
+      "object": "backend/tests/test_p024_feedback_submission_privacy.py",
+      "size": 6489,
+      "value": "0d352882e0318374c5077cf971246f0d777ab8848db03e2eca653044031178cb",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer fixed source and byte readback; isolated synthetic handler/DTO regression only; independent review pending; no runtime approval.",
+      "source_refs": [
+        "TODOLIST.md#2026-12-26-p0-24-私人反馈提交状态最小修正",
+        "Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt"
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "4ae8fdf16a4a81e555c557f7524ab48285ceb336",
+      "candidate_parent_commit": "e4e1f0a34f721aed988f220e6ed7033ba8fae11a",
+      "date": "2026-12-26"
+    },
+    "CJ_P024_FEEDBACK_PRIVACY_DOCS_DATABASE_DATA_DICTIONARY_MD": {
+      "type": "FILE_SHA256",
+      "object": "docs/database/DATA_DICTIONARY.md",
+      "size": 9782,
+      "value": "9caad58a0fb13dbaf1a9aa0e7d683d2b522df2a7cf73e44248e09223917d343d",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer fixed source and byte readback; isolated synthetic handler/DTO regression only; independent review pending; no runtime approval.",
+      "source_refs": [
+        "TODOLIST.md#2026-12-26-p0-24-私人反馈提交状态最小修正",
+        "Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt"
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "ab090dab4ad98c8530d61098cac9f32eade1cddf",
+      "candidate_parent_commit": "e4e1f0a34f721aed988f220e6ed7033ba8fae11a",
+      "date": "2026-12-26"
+    },
+    "CJ_P024_FEEDBACK_PRIVACY_TESTING_REPORTS_P024_FEEDBACK_SUBMISSION_PRIVACY_20261226_TXT": {
+      "type": "REPORT_SHA256",
+      "object": "Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt",
+      "size": 6076,
+      "value": "2443b952c399e1141f34d57c2949bbab0108f765f0fc517d23a94ec95284248c",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer fixed source and byte readback; isolated synthetic handler/DTO regression only; independent review pending; no runtime approval.",
+      "source_refs": [
+        "TODOLIST.md#2026-12-26-p0-24-私人反馈提交状态最小修正",
+        "Testing/Reports/P024_Feedback_Submission_Privacy_20261226.txt"
+      ],
+      "reviewed_main_commit": "a988f145cf3979b29fd6849c43645053ffb9574f",
+      "candidate_git_blob": "2bd70f976140af1696d6f4288df2544fc981430f",
+      "candidate_parent_commit": "e4e1f0a34f721aed988f220e6ed7033ba8fae11a",
+      "date": "2026-12-26"
     }
   },
   "network_baseline": {
@@ -15327,6 +15504,12 @@
       "version": "2.33",
       "change": "Record eight exact #203/#204 remediation artifact byte references; preserve all 1021 previous records including original candidate. No operational promotion; independent incremental review pending. Main unchanged. Legacy file_sha256_count 835; explicit exact SHA256-suffixed type count 851.",
       "prior_registry_blob": "bd2af30511faa481c623f5e6e682f338bdd52884"
+    },
+    {
+      "date": "2026-12-26",
+      "version": "2.34",
+      "change": "Record 11 P0-24 candidate artifact byte references; all 1029 previous records preserved; no operational promotion; independent review pending. Legacy file_sha256_count 846; explicit SHA256-suffixed count 862. Candidate based on #217, not P0-26 Draft chain.",
+      "prior_registry_blob": "625e01731836c08e2bfc9b3ccc31a3120cbd73ed"
     }
   ],
   "diagnostic_image_inventory": {
