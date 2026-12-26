@@ -1283,3 +1283,9 @@ S3-A 条件性预算38/43/48/51仍按 #213、原上限不扩大；未获得实�
 Owner 提供四组已完成的 PowerShell 只读命令及输出：Win32_OperatingSystem、Win32_ComputerSystem、Get-Command 四个工具及 Get-PSDrive 文件系统容量。原转录经聊天显示格式规范化后在私有证据仓保存、固定提交读回一致；私有固定引用：`a9617a90725c18df8dede3ed71a14063387a6973` / `P026_Windows_Host_Inventory_20261226/Owner_Windows_Host_Inventory.md`（仅授权私有仓读取）；与旧 Owner 报告区分来源及时间，未经本轮独立直连核验。原记录仅供已批准私有审核渠道，公开仓不复制机器用户名、精确磁盘容量/版本、原始终端内容。用户要求既有机器配置保存并复用，不重复索取；静态配置以最新观察为参考，动态剩余空间、实际运行身份、资源及隔离必须在必要时检查变化。暂不提升正式 Registry pin，既有候选 2.37/1053 不变。
 
 当前筛选：仅确认 WSL CLI 可见；不能单凭 `wsl.exe`、HypervisorPresent 或命令搜索结果推定 WSL2 发行版、独立硬件 VM、可用独立 Engine，或真实 Supervisor/独立退出能力。后续若需继续筛选，首先只读列出现有发行版和版本（`wsl --list --verbose`，不启动指定发行版、不创建/安装），但不把 Docker Desktop 的已受保护环境当新目标。若未证实已有实际可用独立环境，维持第三步 BLOCKED，另由 Owner 决定是否评估新增隔离目标。无任何运行、虚拟化启用、策略、费用、合同、AWS 或资源改变。
+
+### 5. Owner WSL 发行版清单补充观察（19:43 UTC）
+
+2026-12-26 19:43 UTC — Owner 只读 `wsl --list --verbose` 回读仅 `docker-desktop / Running / 2`（当前账户发行版清单）。原转录已在授权私有证据仓固定并回读一致；不存在已列出的独立 Linux 发行版，不能把同一受保护 Docker Desktop 当第二独立 Engine，也不能据此推断其他用户/Hypervisor 的完整资源。将本机现有 WSL 路线标记 BLOCKED，不再重复询问历史基线，不启动/停止/安装/创建 VM。第三步执行预算仍不可建立；继续 P0-26 OPEN / S3-A NO-START / G02 BLOCKED / V1 NO-GO。
+
+Owner 原始聊天转录归档于私有证据仓固定提交 `b8ae343bdd43ea1a9cd756f607ddbc5af790ab43`，`P026_Windows_Host_Inventory_20261226/Owner_WSL_Inventory.md`，只读复验 Git Blob `d4e565be7a15340b9e70d77aa30570565d05697f`。本轮不再区分重复的主机配置，只补这一项动态观察，独立审核仍限 #214 固定候选文档与证据边界。在现有已知候选中，没有已证实可复用的独立运行设施；不得在原 Docker Desktop 中继续 P0-26 实机操作。若 Owner 选择新测试环境，只允许首次另审独立环境及安全退出、实际费用约束，禁止现有路径自动升级、安装或创建资源。历史独立空机、#198 #201–204 #206 #200 R2–R4 等有效成果按范围复用，不重复验证已有实际退出。Registry 2.37/1053 保持、Main 不变，64–109 /70–121h 仅条件预测不变。
