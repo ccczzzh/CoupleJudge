@@ -1,5 +1,11 @@
 # BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
 
+## 2026-12-26 S3 最小能力验收申请（Draft）
+
+2026-12-26 — Owner 转交 #207 固定 HEAD 的独立报告：P0-01/P0-02 合同设计 PASS_SCOPED；10:41 UTC 正式接受仅非生产合成演练的可信 Owner 管理面风险，批准准备而非执行 S3 最小能力验收申请。实际 IAM/RCP、可信 Supervisor/真实阶段准入、S3 能力与退出未验收。Owner 只读回读当前 Free Plan 有效和伦敦 S3 价格；拟预算抵扣前不超过 $0.10（操作限额，不是 AWS 硬性封顶）。仅文档候选，保留 #205–207 固定 Draft；不修改源码/Workflow/Registry/实际运行门禁。
+
+[资源/预算/身份及退出申请](security-privacy/CJ_P0_26_Ten_Step_Offline_Log_20261220.md#2026-12-26-s3-最小能力验收申请)。尚未执行本地日终/E-drive/独立恢复；新 T0 未产生。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
 ## 2026-12-26 S3 单次消费与 Supervisor 绑定合同补正（Draft）
 
 2026-12-26 — Owner 转交限定可信 Owner / S3 设计独立审核 CHANGES_REQUIRED（仅设计）：限定非生产可信 Owner 方向获认可，但 reservation 单次创建不等于单次消费、真实 Supervisor 身份绑定未闭合。Owner 10:32 UTC 仅批准两项最小合同补正。双 Project 先前 Owner 只读回读 FREE ACTIVE、36/36 模拟 allowed，额度原值及账户身份仅留私有渠道，未独立复算原件；模拟不覆盖 RCP，不证明实际最小权限或账单结清。现仅提交叠加 Draft 文档增量供独立复审，#205/#206 固定候选保持；不修改源码、测试、Workflow、Registry 或运行门禁，不执行 AWS、Grant、安装/启动、SQL、迁移、恢复。

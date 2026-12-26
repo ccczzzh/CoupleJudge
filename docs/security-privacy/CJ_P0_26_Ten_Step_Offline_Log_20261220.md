@@ -963,3 +963,62 @@ Python 3.12.16 / cryptography 50.0.0、Python 3.13.5 / cryptography 43.0.0：最
 - 同源、实测 supervisor role/session + Guest/Boot/Window、stage/plan/manifest/ref 与 actual VersionId/retention/originals 替换、伪造 caller、错误/未知 R/C 应拒绝；无有效消费或身份绑定时对目标阶段副作用为零；同一真实入口的 latch/命令传输/进程树与 continuous NO-START 另行真实验收。
 - 复用 #205 原 S3 IAM 权限/marker、原 R2–R4、#198/#202/203/204、#206 历史自检证据；真实 least privilege、完整 version pagination/TOCTOU、固定小时级保留、成本上限与退出必须由 Owner 另行批准、独立验收。实际可用 RCP/权限不能用模拟替代。新 T0 尚未产生，若未来批准新48h演练，最早获批资源变更为 T0，+24h 检查，+36h 所有操作/dispatch截止，+40h 固定保留截止，+48h 真实退出，较早期限优先。保留到期许可删除而非自动删除，退出者精确版本/marker/bucket 回读；不可滚动延期；旧历史 T0/资源不恢复。
 - 本次仅设计，需独立限定复审两项补正；风险正式接受及精确 capability 申请、实际身份/角色/费用与权益、实施/运行各自单独授权。没有新 Registry 技术身份，2.35 原1035条保持。无源代码、Workflow、测试、实机/云资源、真实签发/消费、合并或发行变更。实际 UNKNOWN、64–109 / 70–121 h 条件预测、预算 TBD，不机械扣减。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
+
+## 2026-12-26 S3 最小能力验收申请
+
+2026-12-26 — Owner 转交 #207 固定 HEAD 的独立报告：P0-01/P0-02 合同设计 PASS_SCOPED；10:41 UTC 正式接受仅非生产合成演练的可信 Owner 管理面风险，批准准备而非执行 S3 最小能力验收申请。实际 IAM/RCP、可信 Supervisor/真实阶段准入、S3 能力与退出未验收。Owner 只读回读当前 Free Plan 有效和伦敦 S3 价格；拟预算抵扣前不超过 $0.10（操作限额，不是 AWS 硬性封顶）。仅文档候选，保留 #205–207 固定 Draft；不修改源码/Workflow/Registry/实际运行门禁。
+
+### 1. 固定依据、授权与能力范围
+
+固定实际 Main [`a988f145cf3979b29fd6849c43645053ffb9574f`](https://github.com/ccczzzh/CoupleJudge/commit/a988f145cf3979b29fd6849c43645053ffb9574f)；[#207](https://github.com/ccczzzh/CoupleJudge/pull/207) HEAD `0ef8306c059fe555b9ca39a69952e52c953a6c94` / Tree `4b30f6c6f1a582ad874fd86df8730680aee1af2c`：Owner 转交联合 `PASS_SCOPED — P0-01 + P0-02 CONTRACT DESIGN ONLY`，原 #205/#206 固定通过范围继续复用。10:41 UTC Owner 正式确认风险假设：仅非生产、无真实用户数据的合成演练，可信 Owner/顶层账户管理面、经认证可信 supervisor；不抵御恶意/被攻陷的管理员、完全控制目标 root/supervisor 者；第三方 reviewer 数字签名和独立于 Owner 人类控制并未成立。Owner 只批准准备申请，不批准创建或修改任何资源、真实消费或实际执行。不合并 #205–207、不改变旧 A/B/G02 入口。
+
+本轮只拟定 **S3-A 受控 capability witness**：最小真实 AWS 数据面（S3 + 专用 IAM/STS），验证条件创建、固定锁定、实际身份和角色授权、读回及退出，包括可信测试进程内一次性合成 latch；不创建 EC2，不使用历史已退出 Guest，不运行真实安装步骤或业务数据。实际 Supervisor 与目标 Guest/Boot/window/真实安装入口是另一层 S3-B / stage ingress 验收，尚 HOLD；不能以同一 Owner 受控的合成 witness 证明真正 Guest 上的零副作用、完全隔离的独立 Supervisor 或正式 G02。若 Reviewer 要求实际受信部署主体后才允许 S3-A，先停并处理该 blocker，不以模拟/低范围通过替代。实际脚本、policy 全部固定字节与原始证据保全/交付，须在写操作审批之前提交限定复审；本申请不包含可执行资源创建命令。
+
+### 2. 申请资源与角色清单（拟固定名，尚未创建）
+
+| 项目 | 唯一范围 |
+|---|---|
+| AWS 项目 / 区域 | 仅既有 Recovery Project，London `eu-west-2`，不对 Source 做 AWS 写入；实际 Account ID、Owner 角色 ARN、会话原件、额度及测试原件只留获准私有渠道。 |
+| Bucket | `cj-p026-s3cap-20261226-7d83b6a1`，全球名称如非确认为新建/冲突或归属不明，一律 HOLD，不复用、不换名重试。仅一个 general-purpose bucket，创建时 Object Lock、Versioning、Block Public Access 全开、BucketOwnerEnforced、S3 Standard、SSE-S3，拒绝非 TLS；无默认保留（只每个版本固定 UTC COMPLIANCE timestamp），无 ACL/公开访问/跨区域复制/生命周期/事件或 legal hold/自有 KMS/访问加速/付费日志或监控。仅在实际验收短时保留可用且权限/预算成立后写入对象。 |
+| 既有可信管理面 | Recovery `AccountFullAccessRole`，仅最初创建/固定配置、签发受限短会话以及最后删除本次精确角色；不作为 R/C 执行身份，不改变现有 role 或权限/高级功能。活动期不变更 policy、role 或 anchor；不能声称防止可信管理面恶意改权限，Owner 已明确接受该限定风险。 |
+| Coordinator role | `/cj-p026-s3cap/cj-p026-s3cap-coordinator-20261226`；限定 R keys 条件创建、R 指定版本/retention 与有界历史读回。不能 C 写、DeleteObject/Version、配置/role 变更、持有 Supervisor 凭据或进行 stage dispatch。 |
+| Supervisor witness role | `/cj-p026-s3cap/cj-p026-s3cap-supervisor-20261226`；仅对固定 C keys 条件创建，R/C 指定版本与 retention/完整历史 readback；不能写 R、删除、修改配置或获得 Coordinator/Owner 身份。仅证明实际 STS 角色及可信 witness 会话，未证明未来生产/真实 Guest Supervisor。 |
+| Exit role | `/cj-p026-s3cap/cj-p026-s3cap-exit-20261226`；只在保留截止后的授权退出窗口读取精确版本/marker/配置并删除获批 exact version IDs 和本 bucket，不能创建对象、修改 retention/role 或作 R/C。管理面最后删除三份本次新增 inline policy 及 role，禁止删其他资源。 |
+| 身份 / 外置锚 | 独立于两个 Guest/可回滚磁盘/协调器的 Owner 保全固定 SHA-256 manifest + exercise epoch、上述实际 role trust/policy/身份和原始时间，真实阶段 supervisor 未建立。三种 role trust 分别固定实际既有管理 principal、对应 `sts:SourceIdentity` 与短时会话、允许的时间条件，禁止 role chaining 到其他角色、禁止任意新身份/长期 access key；管理面可因可信假设发放，SourceIdentity 不独立证明进程身份。 |
+
+受控 witness 拟在既有 Recovery CloudShell + 经审核的固定小型 harness 执行。AWS CloudShell 将控制面凭据转发到环境，因此共享管理员 Shell/简单切换环境变量不是隔离认证边界。管理程序仅发放三个明确短时 STS session（每次最长 1h / 本阶段更早期限优先），不把 admin credential 交给测试 actor、Guest 或聊天，不保存或输出 session token、密码、私钥；每个操作采用固定显式 credential provider、禁止 fallback/自动刷新/自动 retry，固定实际 STS `GetCallerIdentity`、SourceIdentity/trust policy 原件、请求/响应 ID、启动/进程/会话和原始时间回执。所有程序由 Owner 信任且仅运行固定无业务数据操作；不在拥有管理凭据的 Shell 中运行不可信 guest/攻方代码。若无法建立实际不同角色受限会话及安全凭据保全则 HOLD；用全权限身份代替测试不合格，角色 ARN/可变 session name 也不是实际 Supervisor 认证。实际独立运行主体、凭据发放、one-shot ingress 需要独立另行验证。
+
+依据：[CloudShell 凭据](https://docs.aws.amazon.com/cloudshell/latest/userguide/working-with-aws-cli.html)、[STS SourceIdentity](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_monitor.html)。未来角色和策略材料必须证明三者不同权限及实际身份，不仅是命名；同 Owner 并不等于独立人类控制。
+
+### 3. 固定 witness 数据与请求预算
+
+一份外置、Owner 固定的合成 manifest，域 `CJ_P026_S3_CAPABILITY_WITNESS_V1`（禁止用于旧 B/A/正式 Grant）；四个固定 probe slots A/B/C/P，键 `capability/<exercise>/reservation/<slot_sha256>` 与 `capability/<exercise>/consumption/<slot_sha256>`，每个 slot 的 hash 由 canonical {domain,exercise,authority_epoch,stage,synthetic_target} 固定且无 nonce/Boot 等动态字段。固定八把 key，仅 A/B/C 为一次性创建/认领场景，P 为受限负向探针；C 的 consumption key 预登记但应始终不存在。实际 exercise ID、authority epoch、slot 八把 key、测试输入原件和 SHA、policy/harness SHA、UTC 截止在实施前固定、外置保全并独立复审。不得写任何其他 key 或真实证据/Grant/用户数据，版本内容每份≤4096 B，最多20次 PUT 尝试（每次最多产生一个版本，含失败意外成功；若任意未预期写成功即停止，不再写）、最坏20个普通版本/81920 B；无 multipart，异常 marker 仅可能来自规定的 P probe 一次 DeleteObject 且若成功马上停止。总 S3 请求≤200（含所有配置、失败、list/get、退出：活动≤140，专留退出≤60）；IAM/STS≤100（活动≤50，退出≤50），STS 最短实用会话逐次用完即弃；测试数据传输≤1 MiB，S3 仅在同一 London AWS 环境端点访问，不使用外部 S3 下载或跨区域传输。统计以实际请求（非命令数）计算；无自动 SDK/CLI 重试、分页循环上限及停止。固定单次总尝试（含初次）：CLI `AWS_MAX_ATTEMPTS=1`，若使用 Botocore 则实际 `total_max_attempts=1`；固定 endpoint/SDK/CLI 版本及生效配置，确认无 wrapper、redirect 或自动再发送，按真实 HTTP 请求/响应原件计数，不能把单次顶层调用当作一次请求。不得记录包含认证 header 或 session token 的 debug 原件；使用经审核的有界不含凭据的请求计数/回执。参见 [AWS CLI retry](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html) / [Botocore 配置](https://docs.aws.amazon.com/botocore/latest/reference/config.html)。若固定计划+退出预留超限或时限不足，拒绝开始；调用次数或大小不是 AWS 服务端绝对硬限额，必须有受信外部计数/原件和人工停止。
+
+**固定计划矩阵（实际尚未执行）：**
+
+| 场景 | 定向准入 / 拒绝，最多请求说明 |
+|---|---|
+| 基线与权限 | 先只读确认 Recovery、Free Plan ACTIVE、同一 London pricing、桶名空闲与三角色不存在、STS/IAM/S3 权限精确模拟（不证明 RCP）。批准后只建立本表资源，实际配置读回，从首次启用 Versioning 的实际 UTC 起等待至少15分钟再进行对象 PUT/DELETE，等待计入原 T0 时钟、不延长截止（[AWS PutBucketVersioning](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html)），固定 anchor、policy 及 role trust SHA。完整 manifest、对已创建 bucket 的所有支持该参数的 S3 操作以 expected-bucket-owner 核验；不支持的调用先直接核实受信账号身份（CreateBucket 后立即归属回读），不得以缺参数为由放弃身份约束。IAM 实际 ARN/role ID 私有记录。配置漂移、读回不足/未知 即 HOLD。 |
+| A — R/C 真实同 key 竞争 | 2 个同步 contender 对 R/A 相同条件 PUT，各只1次；只准1个直接 200/ACK、另一个 412（409/未知即 HOLD，不追求机械“正向”）；读回唯一版本、checksum、COMPLIANCE、固定 expiry、无 marker。C/A 用指定 supervisor role 两次并发条件认领（测试同一信任边界内），只准1个直接 ACK；由唯一拥有 ACK 的活测试程序进行原子 latch 后增加一个**合成 witness 计数**（不是安装）；重复读取和重复 dispatch 尝试应拒绝/计数仍1。R/C 各自原始请求/响应、指定版本/retention 完整回读。 |
+| B — C ACK 被抑制 | R/B 和 C/B 各发1次；以受控故障注入隔离输出 ACK，不将成功响应交给 dispatch gate，保留测试原件唯用于审核。禁止第二次 C 请求、读后恢复、退出/重启后重放；实际合成效果=0；仅证明受控丢 ACK 分支，不声称网络层真实故障或 crash 已验收。 |
+| C — R ACK 被抑制 | R/C 发1次，受控屏蔽直接 ACK，完整保留原始外部证据；后续只读调查发现 R 也不得创建 consumption/C，实际合成效果=0。B/C 明确预先隔离的故障 witness slots，不改变 A 资格；若实际请求超时或事故不确定，整轮活动写停止，不以计划故障注入下一个 slot 继续。 |
+| P — 有界负向 | 仅在预定探针 key 范围，先保证 R/P 与 C/P 均无历史，再对未占用 P keys 检验错误角色跨前缀（Coordinator 写 C/P、Supervisor 写 R/P）及其他负向；最多12次负向 PutObject 尝试：错误角色跨前缀、缺/非星号条件（非覆盖已有 R/C）、缺 mode/date、错误 mode、错保留时间（**只用早于固定 T0+40h 的安全时间**，禁止试探超期或 legal hold）、SSE/身份不符合等按实际策略/服务支持固定例组。不得改真实 R/C；任一预期拒绝实际成功即全轮活动停止，保留该精确版本至获批期限，禁止盲删。全部负向 PUT 按预期拒绝且 P keys 仍无历史后，才在 R/P 进行一次与固定政策一致的正向 probe PUT。用该已存在获批版本测试角色 DeleteObject/Version 拒绝，区分实际 IAM 拒绝和仅受 Object Lock 保护的服务端拒绝；若意外 marker/删除则立即 HOLD 并记录，绝不对 R/C 进行删除攻击。没有安全探针时不进行该写测试，保留该验收门禁。禁止设置 legal hold ON、延长保留至截止之后、删除/放宽 bucket policy、暂停 versioning、制造可能不可退出资源；管理路径拒绝以实际冻结策略/信任读取和安全无副作用等价测试为据，不能用未做的破坏性调用当作 PASS。 |
+| 退出复核 | T0+40h 后在固定退出窗口专用 Exit role 核对归属、完整历史与 lock 已到期，逐个精确 version ID / marker 删除获批范围，非版本删除禁止；列表必须完全分页到 `IsTruncated=false` 且余量允许、无未识别资源；bucket 精确删除与读回。管理面核验并删除仅3个本轮角色及 inline policies，相关 STS 资格到期，最终记录 plan/credit/账单（未结算须说明），保全私有原件。 |
+
+此矩阵最多 20 次 PUT 尝试（A4+B2+C1+P正向1+P负向≤12）。任何实际 R/C 未知、额外版本/marker、策略/身份漂移、分页不全、超预算/期限均停止对应操作及按合同要求停止活动；未知只读核查不复用资格。预留退出不等于保证可删或在服务故障下必然准时，若出现未知锁期或出口关闭，通知 Owner，保留实际剩余资源证据，不改变截止、不盲目重试、不承诺零费用。跨页列表不是原子快照，依赖实际可验证前缀隔离、固定策略及相应写保护；真实 TOCTOU/抗回滚必须严格限定实际验证范围。
+
+### 4. 策略最小合同与现场拒绝语义
+
+桶级固定拒绝非 TLS、非固定 actor/前缀/keys、无条件或非 `*` 条件写、缺失或不等于固定 COMPLIANCE mode/date 的对象写，拒绝 multipart/copy/ACL/标签/LegalHold/复制/lifecycle/额外版本路径、活动角色 DeleteObject 和 DeleteObjectVersion；实际权限必须检查全套 policy、role、trust 与条件键支持，不以 IAM Simulator 代替 AWS 数据面（特别是 RCP 未评估）。R/C 创建都采用单次 PUT、显式 `ChecksumAlgorithm=SHA256` 与对应校验、预期 owner、确定原件上限、直接 ACK 及 exact-version GET、GetObjectRetention、完整 ListObjectVersions。S3 写入附 retention 可能需要 `s3:PutObjectRetention`；策略必须约束实际可用日期/mode，排除额外延长期限的独立调用；若初始写所需权限无法和危险改写有效分隔，应证明任何有效调用仅同一固定 mode/date、不可能延长/改写，独立评审同日同模式幂等例外后才可继续；缺少该证明 HOLD。锁期限之外、可改变策略的管理主体防护不在可信 Owner 威胁模型内。Object Lock 不能阻止 DeleteMarker 或不同版本；条件创建可能在当前为 marker 时成功，因此活动中禁止 marker 并检查整个历史，而非 current/ETag-only。
+
+依据：[S3 条件写与并发](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html)、[条件写策略](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes-enforce.html)、[PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)、[Object Lock 配置](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html)、[IAM Policy Simulator](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html)、[Projects SCP/RCP](https://docs.aws.amazon.com/accounts/latest/reference/scps-and-rcps-for-projects.html)。实际生成的 exact policy、bucket names/object keys 白名单、实际角色 ID 与哈希/信任和 SDK 配置在实施前需固定另审，当前没有现成 live trusted ingress。
+
+### 5. 费率、成本约束及绝对时间
+
+Owner 2026-12-26 只读 AWS Pricing API 对 London 的 S3 Standard 三个 usage type 回读（原始终端保留在私有渠道，未独立核原件）：first 50TB 存储 USD 0.024/GB-month；Tier1 PUT/COPY/POST/LIST USD 0.0053/1000（0.0000053/request），Tier2 GET/other USD 0.0042/10000（0.00000042/request）。使用首档保守计算：最多81920 B 存储即使按整月、十进制 GB 计 ≤USD 0.000001967；200 次全部按较高 Tier1 计 ≤USD 0.00106，合计约 USD 0.001062（抵扣前、仅明确 S3 基础用量）；实际48h会更低，但费用结算以服务为准。同一区域内、不跨境传输且不新增计费附加服务；计费项目或实际 fee/transfer 不明确时 HOLD。[AWS S3 官方定价](https://aws.amazon.com/s3/pricing/)；精确价格仅来自 Owner 实际只读回读。先核当前 Free Plan ACTIVE、余额仍≥USD10，价格无漂移、S3与角色实际支持；不得升级 Paid Plan 或启用 Advanced Features。拟总操作费用预算 USD0.10（抵扣前、包含保守余量，不承诺零费用、不是 AWS 硬性实时扣费封顶）；不创建 Budget/收费服务，任何不在上述价格覆盖范围的服务或未知费用不得启动。未知残留/异常账单必须另报 Owner，不滚动延长、不擅自购买。
+
+新 exercise T0 = 最早获批资源变更（发出首个写请求前即固定 UTC 起点并保全请求/响应；若结果未知从该时间开始计时），未启动，旧 T0 和已退出资源不恢复。T0+24h 实际检查；T0+36h 停止全部活动操作/dispatch 及资格（拒绝续期/重放）；T0+40h 精确固定锁截止，之前不尝试退出删除锁版本；T0+48h 绝对退出。每个 slot、role session、实际阶段提前截止优先；若无足够余量不开始；所有时刻在批准 exact policy/harness 前计算并固定相同 timestamp/epoch，禁止滚动。管理/Exit 只在批准退出窗口执行指定清理，保留原始 readback；不得用 Object Lock 到期替代退出执行。另行授权实际新演练时须安排 T0+24/T0+36/T0+40/T0+48 定时核查和 Owner 可用的退出处理，不依赖自动清理。
+
+### 6. 后续独立证据、审批及停止点
+
+现仅申请与风险限定，实际代码/脚本、IAM/bucket policy/identity/harness/runtime exact source/hash+测试计划及实际 STS/role trust/权限必须由独立审核确认；需 Owner 批准精确资源计划及保留/费用/退出，之后方可在受信真实角色会话中开展 S3-A。独立审核核对原始 IAM/STS/实际 S3 请求/响应 ID、版本/hash/retention、完整 list/actor/权限、正负向原始结果和 UTC、锁后退出与相关费用；Owner 实际只读转录应私有交付，不假称独立登录；未经批准禁止公开原件、账户 ID 或凭据。缺任一必要来源、脚本、安全凭据寿命、原始身份或时限，保持 HOLD。真实 Supervisor 进程及真实 Guest ingress/真实 plan/phase 先决证据未建，不发实际 B Grant、不调用 `activate_live()`、不声称 S3-A 等于实际安装 at-most-once 或完全真实身份。后续只复用通过范围，不重复 #205–207/R2–R4 等证据或重写 Mock。正式 G02/生产/发行信任要求保持不变。实际 UNKNOWN，64–109 / 70–121 h 条件预测不变，拟申请 USD0.10 不视为已经批准预算。Registry 2.35 原1035项保持。P0-26 OPEN；STEP-01/02 PARTIAL_BLOCKED；RUNTIME_AUTHORIZATION HOLD；G02 BLOCKED；CI_PASS NOT_ESTABLISHED；R2E HOLD/NOT_ACCEPTED；FIFO NOT_RELEASED；P0-28/P0-29 OPEN；G04/G05 OPEN；V1 NO-GO。
