@@ -1,5 +1,9 @@
 # BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
 
+## 2026-12-26 三项非 G02 P0（独立 Draft）
+
+> 2026-12-26 — Owner 批准三项现有非 G02 依赖 P0 离线核对。#216 文档限定接受，真实权威硬 HOLD；不重复模拟。P0-22/SEC-06.9：#101 依赖锁及构建配置精确复用，lodash-es 4.17.21 实际 V1 WeApp 模块图未取得；可达性未证，不强制改 pin。P0-24：feedback_count 与 my_feedback 可推断伴侣提交状态，既有政策待 Owner 决策（建议隐藏），不擅改契约。P0-25/PRI-01.5：复用 #104/#102 和153字段/30业务接口盘点，处理依据取决于真实首发、运营/托管、目的及专业核验；不增加统一同意框、不发布正式告知。三项核对完成，不关闭父 P0。 [核对详情](../TODOLIST.md#2026-12-26-非-g02-三项-p0-最小离线核对)。
+
 ## 23:12 independent review and targeted remediation (Draft)
 
 Owner 转交 23:12 UTC 独立报告：#201 `7caf4b6a08dadd62f16c4a98327daceb9629ab10`、#202 `e499ef8016bba00988d6ef5383d98ea88461cf6f` PASS_SCOPED（不重审）；原 #203 `c7cd1a9befd6966c3f31c18119b1ef3ddba3a829`、原 #204 `cc885fc354ead8c91475d111b92622d01c8baa37` / Tree `a15937f11422703b3990dffe94fb9fd9e385ebc4` CHANGES_REQUIRED。最小修正：#203 `5ece8feb959555c2706f3326e1ca583e5085d750` / Tree `98b5c0dfb5a87fd328c44096c553b45f36342d3e` 保留已采集原始 stdout/stderr，inventory/Base64/命令失败或后续观察无法完成均显式 UNKNOWN_NO_RETRY，前缀保留专用状态，禁止包装为完整采集；#204 代码补正 `e1c18c9af01421dde0f9e25a75b7078ececebeb3` / Tree `2e2f2d9d2fea5a6554777ec97b085e18883e860d`，以 #203 原始 capture 字节、独立摘要、同 boot/window/原截止、完整 command receipt、inventory 原始解析及 helper/trigger/path/unit 比对绑定 preflight；两个组件仍无实际信任或执行授权。开发定向 11/11 + 10/10（原8+7中受影响回归15、新增6；Python 3.12.16 和本地3.13.5同一21方法，不累计）；#201/202 13项复用，不重跑，原记录和测试输出保留。仅改变两个候选，不修改历史固定运行 pin，不新建 P0。完整四步联合 HOLD，限定复审待定；实际 Main `ff4697e8afff275f50d7ef03678c7016b71ad15a` 不变。旧 AWS 已退出且实际账单待回读；不创建资源、签发/消费真实 Grant、安装/启动/加载镜像/执行SQL/迁移/恢复、触发Actions或发布。
