@@ -61,3 +61,18 @@
 5. 腾讯云 CloudBase 工具资料—个人主体虚拟支付与 iOS 条件：https://github.com/TencentCloudBase/skills/blob/main/skills/cloudbase-wechat-integration/references/virtual-payment.md
 6. 国家网信办—促进和规范数据跨境流动规定：https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm
 7. 微信支付商户文档—普通小程序支付接入主体：https://pay.wechatpay.cn/doc/v3/merchant/4015459512
+
+## 2026-12-27 限定补充：大陆首发与个人主体候选（待独立审核）
+
+Owner 本轮确认以中国大陆用户为主，暂不主动拓展海外，拟采用大陆个人主体；后端、数据库、备份位置均未确定（此前跨地区选项已澄清）。此为计划事实，不证明注册、备案或实际部署，也不排除境外访问者。上述 10 月跨境优先及 PostgreSQL 是历史候选，保留原文；当前 [发行范围](../product/BTWN_V1_0_RELEASE_SCOPE.md) 与实际受监督 MySQL 候选为准，不改变数据库或运行合同。
+
+| 评估路径 | 当前结论与边界 |
+|---|---|
+| 中国大陆单地域、FastAPI + 私网持久 MySQL | 优先可行性评估；例如腾讯云 CVM 与 MySQL 同地域同 VPC，或原微信云托管候选。官方 [CVM 地域](https://cloud.tencent.com/document/product/213/6091)、[MySQL 地域](https://cloud.tencent.com/document/product/236/8458)、[内网连接](https://cloud.tencent.com/document/product/236/11278)、[备份说明](https://cloud.tencent.com/document/product/236/35172)、[微信云托管说明](https://cloud.tencent.com/document/product/876/113602) 支持对应服务方向，不证明个人账号、本 AppID、具体版本、资源、费用或恢复符合。微信云托管免费额有期限及超额计费，不能当作永久免费生产承诺。 |
+| AWS 中国（北京/宁夏） | 不适用当前个人主体直接注册；[AWS China Gateway](https://aws.amazon.com/china-gateway/) 及 [中国区 FAQ](https://www.amazonaws.cn/about-aws/china/faqs/) 明确与全球区区分、独立账户且中国区需商业主体。历史全球 Free Plan 只是实验候选，不可抵扣或视为中国区生产资格。 |
+| 中国香港 / 其他境外单地域 | 条件备选，不优先选；大陆用户延迟、微信 request 域名准入、APP备案、真实数据出境及远程管理访问全部待核验。不声称香港自动满足备案或个人信息义务。 |
+| 两地双活 | 保留原 V1 排除决定：必要性未证、增加双写一致性、跨境与运维负担。 |
+
+先由 Owner 回读真实微信后台服务类目、主体资格、适用 APP 备案状态及域名准入，实际功能如私密邀请绑定、决策/反馈必须如实申报；本轮未取得现行完整类目表或 AppID 后台原件，不推定工具类目可用。以 [工信部 APP备案通知](https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2023/art_920db564162e4312916a01bed6540ad8.html) 和候选服务商 [个人备案材料／流程](https://cloud.tencent.com/document/product/243/37402) 核对实际适用；不上传身份材料或完整备案号。确认合格后才选择具体大陆地域/服务商并核算稳定服务、MySQL、备份存储、流量、域名/TLS 和告警费用，分别验证私网、最小凭据、受监督入口、恢复和安全退出。生产跨境/运维访问、处理者与日志/备份流向按 [PIPL](https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm)、[数据跨境规定](https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm) 及适用法律另作专业核验；同地域并不自动排除境外访问。RPO≤24h/RTO≤4h 仍须实际隔离恢复验收。
+
+本增量仅更新候选评估，未批准服务商或地点、未创建/采购资源、未登录平台、未安装/运行任何服务，未改变正式发布和 P0-26/G02 门禁。当前任务/缺口唯一状态见 [TODOLIST](../../TODOLIST.md#2026-12-27-三项独立现有-p0-限定准备及核验)。
