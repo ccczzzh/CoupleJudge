@@ -1,7 +1,7 @@
 {
   "registry_id": "CJ-BASELINE-001",
-  "version": "2.34",
-  "updated": "2026-12-26",
+  "version": "2.35",
+  "updated": "2026-12-27",
   "source_main_commit": "12028bea7d8a8617ff1912a8bc69c58e17cb8d55",
   "scope": {
     "scanned_documents": [
@@ -34,11 +34,11 @@
     "counts_by_type": {
       "FILE_SHA256": 189,
       "GATE_SHA256": 4,
-      "REPORT_SHA256": 236,
+      "REPORT_SHA256": 237,
       "SCRIPT_SHA256": 266,
       "MANIFEST_SHA256": 93,
       "TOOL_SHA256": 8,
-      "ARCHIVE_SHA256": 66,
+      "ARCHIVE_SHA256": 67,
       "CONTAINER_ID": 6,
       "NETWORK_ID": 26,
       "IMAGE_ID": 5,
@@ -51,8 +51,8 @@
       "GIT_BRANCH": 14,
       "LOCAL_PATH": 2
     },
-    "file_sha256_count": 846,
-    "total_records": 1040,
+    "file_sha256_count": 848,
+    "total_records": 1042,
     "excluded_unverified_extra_keys": [
       "DOCKER_CONTEXT"
     ],
@@ -128,10 +128,11 @@
       "2026-12-24 (Draft v2.31): 16 new public candidate byte/Blob references and one historical actual #192–196 merge reference only; prior 986 objects unchanged including historical 17 delivery qualifications, later independent scoped acceptance documented in existing ledger. Original scan provenance, network baseline and all runtime pins retained. Final fourth candidate self hash not asserted; exact parent and Blob/digest recorded. No actual AWS IDs or private evidence contents.",
       "2026-12-24 Draft v2.32: 17 new public read-only precursor candidate file references and one actual prior PR197–200 merge link; preserve 1003 historical objects unchanged, no runtime pin promotion. Fourth candidate self SHA not claimed. No actual AWS resource, raw private evidence or signer material.",
       "Preserve legacy file_sha256_count arithmetic: prior 810 plus 17 = 827; separate exact SHA256-suffixed type record count 843 (previous exact 826). No reinterpretation of historical aggregate or prior object mutation.",
-      "P0-24 branch only: prior main Registry 2.33; no promotion of separately stacked P0-26 Draft Registry. Preserve legacy aggregate arithmetic; all prior records untouched."
+      "P0-24 branch only: prior main Registry 2.33; no promotion of separately stacked P0-26 Draft Registry. Preserve legacy aggregate arithmetic; all prior records untouched.",
+      "P0-22 private owner archive and public sanitized report only; no final WeChat packaging, package byte provenance or operational promotion. Preserve all prior 1040 records, branch-specific P0-26 Draft Registry distinct."
     ],
-    "distinct_64_hex_values_records_only": 840,
-    "sha256_type_record_count": 862
+    "distinct_64_hex_values_records_only": 842,
+    "sha256_type_record_count": 864
   },
   "rules": {
     "read": "Read latest main registry + standards + TODO + Lessons Learned before every task; pin its commit, resolve named keys by type, status and evidence, recheck against actual object before side effects. Missing/ambiguous/stale/blocked values stop normal implementation. A moving Git main head is discovered live, never stored as a perpetual expected pin.",
@@ -14388,6 +14389,40 @@
       "candidate_git_blob": "2bd70f976140af1696d6f4288df2544fc981430f",
       "candidate_parent_commit": "e4e1f0a34f721aed988f220e6ed7033ba8fae11a",
       "date": "2026-12-26"
+    },
+    "CJ_P022_WEAPP_REACHABILITY_20261227_PRIVATE_ARCHIVE": {
+      "type": "ARCHIVE_SHA256",
+      "object": "Private evidence custody: P022-WeApp-Private-Evidence.tar.gz",
+      "size": 653690,
+      "value": "ad6f60a205176ad63e45a432966cd7bdf1c0f2055ef04e0117a27a909536487a",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer archive byte readback and scoped production-mode isolated WeApp graph/asset observation; Owner run, independent review pending, not final RC or runtime approval.",
+      "source_refs": [
+        "TODOLIST.md#2026-12-27-p0-22-weapp-实际构建可达性限定证据",
+        "Testing/Reports/P022_WeApp_Dependency_Reachability_20261227.md"
+      ],
+      "reviewed_main_commit": "b8d53c68c9a45194a1c4c27ed77fbf124dceca8f",
+      "candidate_git_blob": "1f10b546586997d1e5259cfdbf92e31bd3ddde4d",
+      "candidate_parent_commit": "b8d53c68c9a45194a1c4c27ed77fbf124dceca8f",
+      "date": "2026-12-27",
+      "private_evidence_commit": "a161598e7d9140baef4ebc4b68a17b288e2d606d",
+      "private_evidence_tree": "f5a941f460f39a8c021fccb3524ec2996adfd616"
+    },
+    "CJ_P022_WEAPP_REACHABILITY_20261227_PUBLIC_REPORT": {
+      "type": "REPORT_SHA256",
+      "object": "Testing/Reports/P022_WeApp_Dependency_Reachability_20261227.md",
+      "size": 6325,
+      "value": "ece75aab01b3ecd1f6adb41aa479b487fecab5520e98cd1de538f1aafdc8b544",
+      "status": "OBSERVED_UNAPPROVED",
+      "verification": "Developer archive byte readback and scoped production-mode isolated WeApp graph/asset observation; Owner run, independent review pending, not final RC or runtime approval.",
+      "source_refs": [
+        "TODOLIST.md#2026-12-27-p0-22-weapp-实际构建可达性限定证据",
+        "Testing/Reports/P022_WeApp_Dependency_Reachability_20261227.md"
+      ],
+      "reviewed_main_commit": "b8d53c68c9a45194a1c4c27ed77fbf124dceca8f",
+      "candidate_git_blob": "cc0c2dc7e2d432c08db5f62f192c05c34334c58c",
+      "candidate_parent_commit": "b8d53c68c9a45194a1c4c27ed77fbf124dceca8f",
+      "date": "2026-12-27"
     }
   },
   "network_baseline": {
@@ -15510,6 +15545,12 @@
       "version": "2.34",
       "change": "Record 11 P0-24 candidate artifact byte references; all 1029 previous records preserved; no operational promotion; independent review pending. Legacy file_sha256_count 846; explicit SHA256-suffixed count 862. Candidate based on #217, not P0-26 Draft chain.",
       "prior_registry_blob": "625e01731836c08e2bfc9b3ccc31a3120cbd73ed"
+    },
+    {
+      "date": "2026-12-27",
+      "version": "2.35",
+      "change": "Record two P0-22 evidence byte references; previous 1040 records untouched. Private archive and sanitized report, scoped isolated build only; independent review pending. Legacy file_sha256_count 848; explicit SHA256-suffixed count 864.",
+      "prior_registry_blob": "548aaf6a2ff305525499c1bb726e1023ee86956e"
     }
   ],
   "diagnostic_image_inventory": {
