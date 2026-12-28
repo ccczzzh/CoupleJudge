@@ -15,6 +15,8 @@
 
 > **11 月 30 日恢复开发更新：** 所有现有容器已停止；当前为 RESUME-04A.1-D2 标签读取只读诊断，逻辑备份仍阻塞。最新任务以 [主 TODO](./TODOLIST.md) 和 [Lessons Learned 报错与经验台账](./docs/LESSONS_LEARNED.md) 为准；下方 11 月 28 日快照为历史记录。
 
+> **iPhone App Development（未来原生 iOS 规划）：** [开发文档专区](iPhone%20App%20Development/README.md) · 尚未授权正式实施，不改变微信 V1 发布门禁。
+
 ## 1. 项目是什么
 
 > **剩余发行工时及实时更新：** [RELEASE_EFFORT_ESTIMATE.md](RELEASE_EFFORT_ESTIMATE.md)。该文件维护预测，不替代主 TODO 或发布验收。
