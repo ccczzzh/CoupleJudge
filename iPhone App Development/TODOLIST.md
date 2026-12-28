@@ -14,5 +14,21 @@
 | IOS-8 | 审核、GO 签核、监控及回滚 | 全部适用 P0 关闭；另行批准发布 |
 | IOS-9 | 商业化 | 首发之外；单独批准 |
 
-当前下一步：#222 独立审核及 Owner 正式平台范围决定；IOS-0/3 合成数据单页原型已获准，真机构建待验证。设备库存已确认，实际构建未执行。G02 BLOCKED、RUNTIME_AUTHORIZATION HOLD、CI_PASS NOT_ESTABLISHED、V1 NO-GO 不变。微信专属发行工作仅在正式范围变更后退出关键路径。工时以 [中央估算](../RELEASE_EFFORT_ESTIMATE.md) 为准；iOS 原型后重估，不把历史预测当实测。
+## 模拟器验收
+
+IOS-0 部分完成，见[环境记录](DEVELOPMENT_ENVIRONMENT.md)及[复用核查](CODE_REUSE.md)。IOS-3 仅交付[离线单页源码](../ios/BTWNPreview.swift)。SwiftUI 和 iOS 17 是原型选择。仅同机切换角色，无法证明账户隔离或服务端保密。
+
+- [ ] 在 Mac 上打开当前候选的 `ios/BTWNPreview.xcodeproj`，选择 BTWNPreview 和 iOS 17 或更高版本的 iPhone 模拟器，运行并记录 Xcode、系统版本与结果。工程使用占位 Bundle ID。
+- [ ] 空选时无法提交。小晴选择散步并提交，交接页和小舟选择页均不得显示小晴选中了哪项。
+- [ ] 小舟选电影提交后同时显示双方各自的选择。重置后两人选相同选项，确认一致提示。
+- [ ] 在交接、选择和结果页分别切到后台，检查任务切换器快照是否暴露内容，返回后需主动继续。任何泄露都记录为失败。
+- [ ] 中途清空后回到小晴，旧选项和结果消失。真机签名、安装与复测另记。
+
+可在仓库根目录单独核验无签名编译。
+
+```sh
+xcodebuild -project ios/BTWNPreview.xcodeproj -target BTWNPreview -configuration Debug -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build
+```
+
+下一步为模拟器验收及整合候选独立审核。Owner 正式平台范围决定待定。G02 BLOCKED、RUNTIME_AUTHORIZATION HOLD、CI_PASS NOT_ESTABLISHED、V1 NO-GO 不变。微信专属发行工作仅在正式范围变更后退出关键路径。工时以 [中央估算](../RELEASE_EFFORT_ESTIMATE.md) 为准；iOS 原型后重估，不把历史预测当实测。
 [返回专区](README.md)
