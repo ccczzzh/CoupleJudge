@@ -7,52 +7,6 @@ struct BTWNPreviewApp: App {
     }
 }
 
-private enum Person: String {
-    case first = "小晴"
-    case second = "小舟"
-
-    var other: Person { self == .first ? .second : .first }
-}
-
-private enum Idea: String, CaseIterable {
-    case park = "去公园散步"
-    case movie = "在家看电影"
-    case cook = "一起做晚饭"
-
-    var icon: String {
-        switch self {
-        case .park: "leaf"
-        case .movie: "film"
-        case .cook: "fork.knife"
-        }
-    }
-}
-
-private struct Round {
-    private(set) var person = Person.first
-    private(set) var handoff = false
-    private var submissions: [Person: Idea] = [:]
-    var draft: Idea?
-
-    var shared: (Idea, Idea)? {
-        guard let a = submissions[.first], let b = submissions[.second] else { return nil }
-        return (a, b)
-    }
-
-    mutating func submit() {
-        guard !handoff, submissions[person] == nil, let choice = draft else { return }
-        submissions[person] = choice
-        draft = nil
-        handoff = shared == nil
-    }
-
-    mutating func takeOver() {
-        guard handoff else { return }
-        person = person.other
-        handoff = false
-    }
-}
-
 private struct DecisionDemo: View {
     @Environment(\.scenePhase) private var phase
     @State private var round = Round()
@@ -90,7 +44,7 @@ private struct DecisionDemo: View {
                             Text(round.person.rawValue + "，选一个你喜欢的方案")
                                 .font(.headline)
                             ForEach(Idea.allCases, id: \.self) { idea in
-                                Button { round.draft = idea } label: {
+                                Button { round.select(idea) } label: {
                                     HStack {
                                         Label(idea.rawValue, systemImage: idea.icon)
                                         Spacer()
@@ -111,7 +65,7 @@ private struct DecisionDemo: View {
                         Divider()
                         Text("同机模拟两位参与者，仅用预设选项。切换角色无需认证，内容仅保留在本次演示内。")
                             .font(.footnote).foregroundStyle(.secondary)
-                        Button("清空并重新开始") { round = Round() }
+                        Button("清空并重新开始") { round.reset() }
                             .accessibilityIdentifier("reset")
                     }
                     .padding(24)
