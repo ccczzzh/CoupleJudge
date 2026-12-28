@@ -11,6 +11,17 @@ struct DecisionScreen {
     private(set) var handoff = false
     private(set) var message: String?
 
+    var reads: Int { server.reads }
+    var writes: Int { server.writes }
+    private(set) var confirming = false
+
+    mutating func checkStatus(simulateOffline: Bool = false) {
+        guard !covered, message != nil else { return }
+        server.failNextRead = simulateOffline
+        message = nil
+        connect()
+    }
+
     private(set) var covered = false
 
     mutating func hide() {
@@ -36,7 +47,7 @@ struct DecisionScreen {
             try session.activate(session.beginRefresh(), user: user, expires: Date().addingTimeInterval(3600),
                                  couple: pair, version: 1)
             try exchange(.detail(server.id))
-        } catch { fail() }
+        } catch { fail(error) }
     }
 
     private mutating func exchange(_ request: DecisionRequest) throws {
@@ -45,6 +56,7 @@ struct DecisionScreen {
         let delivery = server.send(request, lease: lease)
         try client.finish(attempt, delivery)
         guard let view = client.visible() else { throw ClientFailure.stale }
+        if confirming && !view.submitted { throw ClientFailure.writeUnconfirmed }
         guard lease.side == (person == .first ? .A : .B),
               person == .first ? !view.partnerSubmitted : view.partnerSubmitted else {
             throw ClientFailure.invalidResponse
@@ -56,6 +68,7 @@ struct DecisionScreen {
             }
             shared = (a, b)
         }
+        confirming = false
         handoff = view.submitted && !view.partnerSubmitted
         if handoff { clearPrivateState() }
     }
@@ -66,9 +79,17 @@ struct DecisionScreen {
         client.hide()
     }
 
-    private mutating func fail() {
+    private mutating func fail(_ error: Error) {
         clearPrivateState()
-        message = "无法确认当前状态，请重置演示。"
+        switch error as? ClientFailure {
+        case .writeUnconfirmed:
+            confirming = true
+            message = "提交结果未确认，请查询状态。不会重复提交。"
+        case .offline, .timedOut:
+            message = "暂时无法查询，请稍后再试。"
+        default:
+            message = "状态已变化，请重新查询。"
+        }
     }
 
     mutating func select(_ idea: Idea) {
@@ -76,12 +97,13 @@ struct DecisionScreen {
         draft = idea
     }
 
-    mutating func submit() {
+    mutating func submit(simulateTimeout: Bool = false) {
         guard !covered, let choice = draft, !handoff, shared == nil, message == nil else { return }
         draft = nil
+        server.loseNextReceipt = simulateTimeout
         do {
             try exchange(.proposal(server.id, option: choice.rawValue, reason: "演示选择"))
-        } catch { fail() }
+        } catch { fail(error) }
     }
 
     mutating func takeOver() {
@@ -97,6 +119,7 @@ struct DecisionScreen {
         guard !covered else { return }
         clearPrivateState()
         client = DecisionClient(session: session)
+        confirming = false
         server = DecisionMock()
         person = .first
         handoff = false
