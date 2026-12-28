@@ -32,6 +32,10 @@ struct DecisionScreen {
         let delivery = server.send(request, lease: lease)
         try client.finish(attempt, delivery)
         guard let view = client.visible() else { throw ClientFailure.stale }
+        guard lease.side == (person == .first ? .A : .B),
+              person == .first ? !view.partnerSubmitted : view.partnerSubmitted else {
+            throw ClientFailure.invalidResponse
+        }
         if view.submitted && view.partnerSubmitted {
             guard let a = view.optionA.flatMap(Idea.init(rawValue:)),
                   let b = view.optionB.flatMap(Idea.init(rawValue:)) else {
@@ -40,12 +44,17 @@ struct DecisionScreen {
             shared = (a, b)
         }
         handoff = view.submitted && !view.partnerSubmitted
+        if handoff { clearPrivateState() }
     }
 
-    private mutating func fail() {
+    private mutating func clearPrivateState() {
         draft = nil
         shared = nil
         client.hide()
+    }
+
+    private mutating func fail() {
+        clearPrivateState()
         message = "无法确认当前状态，请重置演示。"
     }
 
@@ -63,19 +72,19 @@ struct DecisionScreen {
     }
 
     mutating func takeOver() {
-        guard handoff else { return }
+        guard handoff, person == .first, message == nil else { return }
         handoff = false
         person = .second
         connect()
     }
 
+    var activeSide: PartnerSide? { try? session.current().side }
+
     mutating func reset() {
-        client.hide()
+        clearPrivateState()
         client = DecisionClient(session: session)
         server = DecisionMock()
         person = .first
-        draft = nil
-        shared = nil
         handoff = false
         message = nil
         connect()
