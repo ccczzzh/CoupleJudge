@@ -2,7 +2,7 @@
 
 ## 2026-12-28 iPhone 首发候选限定评估
 
-2026-12-28 — Owner 批准 iPhone 首发仅可行性评估，确认已有 MacBook Air/iPhone。固定 Main 9155c859557a5180ac4e9383446d1c9aeab0b6fe；#221 独立 Draft 不替代主基线。30/30 frontend TS/TSX/SCSS Git Blob 身份静态核对、9页面/10服务/17 Taro import；Taro RN runner旧 peer 已知维护风险，优先评估现代 RN/Expo 及既有服务逻辑复用；Mac兼容性/Apple身份和市场/范围待决定。无测试、原生项目、运行或发行授权，原门禁与既有工时口径不变。[限定评估](../TODOLIST.md#2026-12-28-iphone-首发候选限定可行性评估)。
+2026-12-28 — Owner 批准 iPhone 首发仅可行性评估，复用11月26日既有 iOS 计划：MacBook Air/Xcode 已报告具备，本次确认 iPhone；仅实际版本待核验。固定 Main 9155c859557a5180ac4e9383446d1c9aeab0b6fe；#221 独立 Draft 不替代主基线。30/30 frontend TS/TSX/SCSS Git Blob 身份静态核对、9页面/10服务/17 Taro import；Taro RN runner旧 peer 已知维护风险，既有 SwiftUI 候选保留，增量比较现代 RN/Expo 及已有服务逻辑复用；Mac兼容性/Apple身份和市场/范围待决定。无测试、原生项目、运行或发行授权，原门禁与既有工时口径不变。[限定评估](../TODOLIST.md#2026-12-28-iphone-首发候选限定可行性评估)。
 
 ## 2026-12-28 #220 两项限定整改交接
 

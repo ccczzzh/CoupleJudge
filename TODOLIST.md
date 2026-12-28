@@ -2,7 +2,7 @@
 
 ## 2026-12-28 iPhone 首发候选限定可行性评估
 
-Owner 已批准仅评估 iPhone 首发，并报告已有 MacBook Air+iPhone。不可据此直接变更 V1 范围/市场或取消微信工作；#221 生产与数据流 Draft 保留。固定 Main `9155c859557a5180ac4e9383446d1c9aeab0b6fe` 已合并 #220，Registry 2.35 / 1042 保持。Frontend 固定 Tree 65 个 Blob，实际读取30个 TS/TSX/SCSS 30/30身份匹配；9页面、2组件、10服务，17文件直接导入 Taro 模块。Taro 4.3 RN runner 的 Expo 50 / RN 0.73 peer 为原始绑定，RN 0.73 已失官方支持，且 app.ts WEAPP 限制直接影响登录/隐私生命周期；推荐评估现代受支持 RN+Expo 独立原生客户端，不升级/覆盖原微信依赖。4个模块逻辑候选复用、6个适配，不宣称复用率或 iOS 编译通过。真实后端 UUID/AuthSession、31分派与 G02/G03–05 等现有 P0 保留；Apple身份入口、近期认证、token撤销、iOS Keychain/生命周期、签名和发行包需新证据。先只读 Mac/Xcode与市场/范围决定，再单项授权最小合成原型。详见 [iPhone 首发候选评估](docs/deployment/BTWN_Step6_80_58_Personal_Subject_Architecture_Review_2026-10-26.md#2026-12-28-iphone-首发可行性评估候选未批准平台范围变更)。本轮未安装/运行/测试/开户/采购；旧工时估算不得当作 iOS 预测，所有运行门禁及 V1 NO-GO 不变。
+Owner 已批准仅评估 iPhone 首发。复用11月26日既有 iOS 计划中 MacBook Air/Xcode 已确认记录，本次确认已有 iPhone，版本兼容性待实际构建前最小核验。不可据此直接变更 V1 范围/市场或取消微信工作；#221 生产与数据流 Draft 保留。固定 Main `9155c859557a5180ac4e9383446d1c9aeab0b6fe` 已合并 #220，Registry 2.35 / 1042 保持。Frontend 固定 Tree 65 个 Blob，实际读取30个 TS/TSX/SCSS 30/30身份匹配；9页面、2组件、10服务，17文件直接导入 Taro 模块。Taro 4.3 RN runner 的 Expo 50 / RN 0.73 peer 为原始绑定，RN 0.73 已失官方支持，且 app.ts WEAPP 限制直接影响登录/隐私生命周期；原 SwiftUI 方案保留；推荐评估现代受支持 RN+Expo 独立原生客户端与单页复用，实际取舍待批准，不升级/覆盖原微信依赖。4个模块逻辑候选复用、6个适配，不宣称复用率或 iOS 编译通过。真实后端 UUID/AuthSession、31分派与 G02/G03–05 等现有 P0 保留；Apple身份入口、近期认证、token撤销、iOS Keychain/生命周期、签名和发行包需新证据。先只读 Mac/Xcode与市场/范围决定，再单项授权最小合成原型。详见 [iPhone 首发候选评估](docs/product/BTWN_iOS_Development_Plan.md#11-2026-12-28-首发候选限定增量评估待独立审核)。本轮未安装/运行/测试/开户/采购；旧工时估算不得当作 iOS 预测，所有运行门禁及 V1 NO-GO 不变。
 
 
 ## 2026-12-27 三项独立现有 P0 限定准备及核验
