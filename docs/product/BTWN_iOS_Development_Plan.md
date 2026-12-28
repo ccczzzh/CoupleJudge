@@ -1,10 +1,16 @@
 # 之间 · BTWN / CoupleJudge — iPhone 原生 App 开发计划
 
+[iPhone 专区](../../iPhone%20App%20Development/README.md) · [专项清单](../../iPhone%20App%20Development/TODOLIST.md)
+
+2026-12-28 更新。§1–10 保留 11 月原始方案，设备、进度和先后顺序按历史快照阅读。§11 保留 #222 评估。Owner 已同意推进文档、环境核对、复用核查和单页原型。SwiftUI 仅用于这次验证，正式产品架构和首发范围仍待决定。
+
 - 版本：v0.1（规划草案），2026-11-26，Europe/London
 - 范围：独立 iPhone 客户端，复用同一受控 Backend；未来平台扩展，不是现有微信 V1 的新增发布门禁。
 - 状态：PLANNED / iOS 实现尚未启动、未验收；MacBook Air 与 Xcode 已由项目所有者确认具备，版本/配置尚待核验。
-- 当前微信 V1：截至 2026-11-25 B4.9B6B-R1 PASS，B4.9B6C-R1 PENDING，整体约 86%（主观工程估算），G02_S2_P0_OPEN / V1_NO_GO。此计划不修改该进度、不改变当前优先级。
-- 相关文档：[当前 TODO](../../TODOLIST.md) · [最新交接](../BTWN_V1_0_Daily_Handover_2026-11-25.md) · [文件管理规范](../standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) · [产品路线图](./BTWN_PRODUCT_ROADMAP%20%281%29.md)
+- 微信 V1 历史快照：截至 2026-11-25 B4.9B6B-R1 PASS，B4.9B6C-R1 PENDING，整体约 86%（主观工程估算），G02_S2_P0_OPEN / V1_NO_GO。此计划不修改该进度、不改变当前优先级。
+- 相关文档：[当前 TODO](../../TODOLIST.md) · [历史交接](../BTWN_V1_0_Daily_Handover_2026-11-25.md) · [文件管理规范](../standards/DEVELOPMENT_FILE_STORAGE_STANDARD.md) · [产品路线图](./BTWN_PRODUCT_ROADMAP%20%281%29.md)
+
+[12 月 15 日移植评估原文](https://github.com/ccczzzh/CoupleJudge/blob/0f4373c2558c1746ac4ed30c221859af2a0c0612/docs/product/BTWN_iOS_Development_Plan.md) 保留在 #122，历史工时与候选分级不作为当前承诺。
 
 ## 1. 产品目标与范围
 
@@ -136,3 +142,31 @@ P0：不让已有微信用户在 Apple 登录后意外新建无法关联的孤�
 - [EU DSA trader status](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements)；[China mainland App information](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/)；[UK ICO fee assessment](https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee-self-assessment/)。
 
 **仅规划提交：未创建 iOS 源码、未注册 Apple 账号、未支付、未迁移数据库、未部署、未改变现有微信 TODO/进度。原生架构、地区、最低系统及商业策略均为待批准建议。**
+
+## 11. 2026-12-28 首发候选限定增量评估（待独立审核）
+
+Owner 提议 iPhone 优先并批准仅可行性评估，未批准正式替代微信 V1 或改变既有目标市场。**复用本文件 2026-11-26 规划、IOS-0–9 及设备记录**：Owner 当时已确认 MacBook Air 和 Xcode，本次又确认有 iPhone。硬件库存无需重问；原记录未包含具体芯片、macOS、Xcode、SDK版本原件，只有真正构建前需要必要的当前兼容性核验。未安装或升级系统，不租云 Mac。同仓库独立 iOS 客户端、单一 Backend/DB、跨端身份与安全要求、Apple 会员及商店清单沿用 §1–10；勿从零制定另一套计划。固定 Main `9155c859557a5180ac4e9383446d1c9aeab0b6fe` / Tree `b5a523876c01378ef3861d525ab15df3c4e6ca05`（#220已合并），#221仍是独立 Draft，不继承其未合并身份。当前 V1 仍 NO-GO，旧微信开发与证据保留。
+
+### 11.1 新的实际客户端核对与技术取舍
+
+固定 frontend Tree `65ff2de56d46dd21b9c2632560766f702f8c1cf2`（65 tracked Blob）与 #219 已验 WeApp 源树一致。实际读取30个 src TS/TSX/SCSS 文件，30/30 Git Blob 身份匹配；9个页面、2个组件、10个服务模块，17个文件直接 import @tarojs；词法命中 Taro/wx 13 个成员（含常量/注释，不等于真实调用计数）。[package.json](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/frontend/package.json) Blob `e49bfa3c40d2e86cad038db7a3d451c4a7d87ed2` 仍仅 WeApp/H5、Taro4.3、React18、TS；无受验 RN/iOS 工程或构建。原 [app.ts](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/frontend/src/app.ts) Blob `a7e0f907f21d626dab80320c18135d54c0141684` launch/show 限定 WEAPP，因此直接改 Taro 编译目标可能失去登录/前台监控，不视为可发行移植。
+
+| 候选 | 当前增量判断 |
+|---|---|
+| 原 §2 Swift + SwiftUI | 保留已规划的 iOS 原生路线，不否定其原生生命周期、安全存储、Xcode/SwiftPM 优势；需重实现 TS 前端逻辑，后端和数据不重做。 |
+| Taro 4.3 直接编译 RN | [官方 v4.3.0 RN runner package](https://github.com/NervJS/taro/blob/v4.3.0/packages/taro-rn-runner/package.json) peer 明确 React ^18、Expo ~50.0.0、RN ^0.73.1。[RN官方0.76公告](https://reactnative.dev/blog/2024/10/23/release-0.76-new-architecture) 记录 0.73 已失支持。虽然[跨端流程](https://docs.taro.zone/docs/react-native)存在，不证明当前旧依赖可满足 Xcode26/27、安全维护与设备兼容性；不盲降级、不直接发行该旧壳。 |
+| 现代 RN + Expo 独立原生客户端 | 新候选，优先做受支持稳定版本的最小复用验证（JS/TS 逻辑可复用，未来 Android 选择保留），而非强行升级现有微信锁。Mac本地 Xcode 优先，兼容性不足才另审云端 macOS。具体 SDK/RN 版本须与实际 Mac、Xcode 和 iPhone 对齐，在 IOS-0/3 最小单页验证后与 SwiftUI 取舍，仅选择一条实施。 [Expo SDK](https://docs.expo.dev/versions/latest/) / [FAQ](https://docs.expo.dev/faq/)。 |
+
+可优先复用的4个服务逻辑候选（无直接 Taro import，传递依赖待验）：[couple-api](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/frontend/src/services/couple-api.ts)、[decision-api](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/frontend/src/services/decision-api.ts)、[relationship-privacy](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/frontend/src/services/relationship-privacy.ts)、[page-privacy](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/frontend/src/services/page-privacy.ts)。6个需适配模块：api-client、api-config、auth-session、foreground-privacy、unlink-api、wechat-login。原9页面和2组件需 RN UI/生命周期或 SwiftUI 最小重建；不把资产、路由/状态机移植候选数当可复用百分比。实际 [api-client](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/frontend/src/services/api-client.ts) 保留 Bearer、Idempotency-Key、X-CJ响应头及旧会话/关系拒绝；[profile](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/frontend/src/pages/profile/index.tsx) 有直接 Taro.request 登出路径，必须同时适配，防误删新 session。iOS 安全存储采用经审核 Keychain 等价实现，异步初始化、退出、应用卸载后残留、前后台及系统切换快照、缓存/迟到响应均须验收。#219 WeApp 模块图不代表 iOS 依赖/包。
+
+### 11.2 真实后端差异与新增必须核验的边界
+
+复用 #220 31 method/path 映射、已有 MySQL 和 server UUID/AuthSession、#218 私人反馈、#105 账户注销候选，不修改原业务服务或迁移。固定 [User](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/backend/app/models/user.py) UUID 内部身份，现有 `wechat_openid` 唯一；[AuthSession](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/backend/app/models/auth_session.py) 使用 token digest 与撤销；[auth.py](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/backend/app/api/auth.py) 登录仍直接 WeChat OpenID。尤其 [g01_recent_auth](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/backend/app/services/g01_recent_auth.py) Blob `06a5982d1bfb98f0f8eee894d0d9246be852f855` 锁内比较 WeChat OpenID，四种 [unlink POST](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/backend/app/api/g01_unlink_candidate.py) 要求 wechat_code；#105 尚未达到实际 G02 运行批准。因此替换登录按钮或只新增 FastAPI decorator 不够：沿用 §5 provider identity映射、服务端签名/issuer/audience/expiry/nonce校验、一次性 code、在同 actor/session/action 与锁内验证近期证明、失败关闭；实际新入口须通过 RestrictedSafeSendBoundary 白名单及负向测试审查。使用 Apple subject 不覆盖 OpenID，不按 email 自动合并。Apple-only 默认首选候选，是否需要旧账号关联或微信登录由 Owner 决定；无证据不得假设现存数据可丢弃。沿用 [Apple token 验证](https://developer.apple.com/documentation/signinwithapple/verifying-a-user) / [账户删除及撤销](https://developer.apple.com/documentation/technotes/tn3194-handling-account-deletions-and-revoking-tokens-for-sign-in-with-apple)、#133 独立处置 ledger，现有 G02/G03/G04/G05 完整验收、数据留存/恢复防复活均不可取消。
+
+### 11.3 原 IOS-0–9 的最小推进条件
+
+- IOS-0：保留11月26日确认的 MacBook Air+Xcode 事实及本次已有 iPhone；不重复问库存。当前上传最低要求 [Xcode26 / iOS26 SDK](https://developer.apple.com/support/upcoming-requirements/requirement-20260428a/)，已公告[2027年4月 iOS27 SDK](https://developer.apple.com/app-store/submitting/)及最低目标 iOS15；[Xcode系统要求](https://developer.apple.com/xcode/system-requirements/) Xcode27 需要 macOS Tahoe 26.6 或更新。开发前仅核验先前未记录或已变化的版本，待正式提交再复核。Apple会员99美元/年或当地币种、个人卖家姓名、App Store地域、TestFlight 签名等 §4/8/9 复用；未注册或付费。
+- IOS-1/2：既有真实后端/DB安全门禁与 provider identity/近期证明方案不绕过，只有 Owner 明确改变先发平台及市场后，才能重新评估“先微信V1”的旧顺序并更新权威范围。IOS-3：经批准后用独立分支/工作树、合成数据选择一个原生单页小样本，固定实际支持版本和 iPhone 安装、网络模拟/前后台，比较 SwiftUI 和现代 RN/Expo 的最小实现风险，不同时开发两套。IOS-4–8：复用原功能及双账号、双真机、弱网、真实安全/RPO/RTO 门禁；验证当前包、Apple 登录/注销、隐私标签/required-reason API、签名、年龄分级和 App Review 演示；付费和 APNs 等原可选边界不提前扩张。
+- 市场：原大陆为主的选择未撤回；仅换 iPhone 不免除 [工信部 APP 备案](https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2023/art_920db564162e4312916a01bed6540ad8.html) / [Apple 中国大陆合规](https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-compliance-information)、真实部署/数据流及隐私专业核验；微信类目与备案记录不代替 iOS 准入。若改其它市场再经 Owner 具体批准，不能默认全球发布。Apple [审核规则](https://developer.apple.com/app-store/review/guidelines/) 4.8、5.1.1(v)、[隐私标签](https://developer.apple.com/app-store/app-privacy-details/) 继续按照实际功能核验。
+
+当前只修改文档评估，不创建 iOS 工程、不安装工具、不执行测试、Apple登录、签名、迁移、AWS或运行。旧发行 64–109 /70–121h 与26项编号保持历史基线，iOS首发正式选择后按实际原型重估，不伪造复用率、新任务编号或 P0 计数；所有现有门禁保持（P0-26 OPEN、RUNTIME_AUTHORIZATION HOLD、G02 BLOCKED、S3-A NO-START、CI_PASS NOT_ESTABLISHED、R2E HOLD/NOT_ACCEPTED、FIFO NOT_RELEASED、G04/G05 OPEN、V1 NO-GO）。
