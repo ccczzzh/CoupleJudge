@@ -1,5 +1,5 @@
 # iPhone 专项执行清单（规划视图）
-2026-12-28；非独立 P0 状态台账。实时状态以 [中央 TODO](../TODOLIST.md) 为准；规划以 [原计划](../docs/product/BTWN_iOS_Development_Plan.md) §7 和 [#222 固定候选](https://github.com/ccczzzh/CoupleJudge/blob/1854c149d48f29cdc4c649d869009c15a50ad7fb/docs/product/BTWN_iOS_Development_Plan.md) 为准。本轮仅覆盖环境、复用和最小原型，其余为待批准执行项，不新增正式 P0 编号。
+2026-12-28；非独立 P0 状态台账。实时状态以 [中央 TODO](../TODOLIST.md) 为准；规划以 [原计划](../docs/product/BTWN_iOS_Development_Plan.md) §7 和 [#222 固定候选](https://github.com/ccczzzh/CoupleJudge/blob/1854c149d48f29cdc4c649d869009c15a50ad7fb/docs/product/BTWN_iOS_Development_Plan.md) 为准。本轮覆盖环境、复用、最小原型和决策客户端离线验证，其余为待批准执行项，不新增正式 P0 编号。
 
 | 里程碑 | 最小执行内容 | 验收 / 依赖 |
 |---|---|---|
@@ -13,6 +13,29 @@
 | IOS-7 | 签名、TestFlight、商店材料 | [发行清单](RELEASE_CHECKLIST.md) |
 | IOS-8 | 审核、GO 签核、监控及回滚 | 全部适用 P0 关闭；另行批准发布 |
 | IOS-9 | 商业化 | 首发之外；单独批准 |
+
+## 决策客户端离线验证
+
+2026-12-28 · IOS-1 / IOS-3 的客户端子集，以下勾选仅代表离线范围。
+
+- [x] #229 [字段和请求](../ios/DecisionWire.swift)复用决策详情 GET 与提案 PATCH，提交体不含身份。
+- [x] #230 [会话](../ios/DecisionSession.swift)核对 A/B 成员、刷新代次与有效期。
+- [x] #231 [隐私](../ios/DecisionPrivacy.swift)核对三项关系响应头、决策归属及四种提交状态。
+- [x] #232 [请求处理](../ios/DecisionClient.swift)拒绝迟到回调和重复提交，超时写入需先回查。
+- [x] [7 组自动化检查](../Testing/Scripts/iOS/DecisionClientChecks.swift)在 Linux x86_64、Swift 6.0.3 通过。测试入口独立于应用。
+- [ ] 下一步用合成传输层接入页面，覆盖会话切换、后台清空、超时回查与错误提示。当前页面仍运行同机演示。
+- [ ] 后续验证真实鉴权、服务端可见性及跨进程去重。真机继续暂缓。
+
+在仓库根目录用 Bash 执行。
+
+```bash
+set -e
+out=$(mktemp -d)
+swiftc -frontend -parse ios/*.swift
+swiftc -swift-version 5 -warnings-as-errors -typecheck ios/Decision*.swift
+swiftc -swift-version 5 -warnings-as-errors ios/Decision{Wire,Session,Privacy,Client}.swift Testing/Scripts/iOS/DecisionClientChecks.swift -o "$out/check"
+"$out/check"
+```
 
 ## 离线提案验证
 
@@ -45,5 +68,5 @@ IOS-0 部分完成，见[环境记录](DEVELOPMENT_ENVIRONMENT.md)及[复用核�
 xcodebuild -project ios/BTWNPreview.xcodeproj -target BTWNPreview -configuration Debug -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build
 ```
 
-下一步为模拟器验收及整合候选独立审核。Owner 正式平台范围决定待定。G02 BLOCKED、RUNTIME_AUTHORIZATION HOLD、CI_PASS NOT_ESTABLISHED、V1 NO-GO 不变。微信专属发行工作仅在正式范围变更后退出关键路径。工时以 [中央估算](../RELEASE_EFFORT_ESTIMATE.md) 为准；iOS 原型后重估，不把历史预测当实测。
+模拟器验收及整合候选独立审核待办。Owner 正式平台范围决定待定。G02 BLOCKED、RUNTIME_AUTHORIZATION HOLD、CI_PASS NOT_ESTABLISHED、V1 NO-GO 不变。微信专属发行工作仅在正式范围变更后退出关键路径。工时以 [中央估算](../RELEASE_EFFORT_ESTIMATE.md) 为准；iOS 原型后重估，不把历史预测当实测。
 [返回专区](README.md)
