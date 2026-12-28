@@ -2,6 +2,14 @@
 
 > 状态：未来 iOS 版本规划 / PROPOSED / NOT AUTHORIZED FOR IMPLEMENTATION。2026-12-15 整理。不是当前微信 V1 发布门禁，也不表示 iOS 已实现或已测试。
 
+## 专项执行入口（2026-12-28）
+- [TODOLIST — IOS-0–9](TODOLIST.md)
+- [代码复用](CODE_REUSE.md)
+- [开发环境](DEVELOPMENT_ENVIRONMENT.md)
+- [发行验收](RELEASE_CHECKLIST.md)
+
+上述为规划视图，不是第二套权威状态。最新首发评估见 [#222](https://github.com/ccczzzh/CoupleJudge/pull/222)，仍待独立审核；本分支历史规划不覆盖该候选或 main。正式首发范围尚待 Owner 批准。
+
 ## 1. 唯一开发计划 / Single planning source
 
 [**BTWN iPhone 原生 App 开发计划（完整正文）**](../docs/product/BTWN_iOS_Development_Plan.md)
@@ -28,7 +36,7 @@
 
 ## 3. 文档维护规则
 
-- 本目录只做导航，正文优先更新现有计划，保持旧链接有效。
+- 本目录提供导航及专项执行视图，正文优先更新现有计划，保持旧链接有效。
 - 未来 iOS 范围、架构及优先级须获 Owner 明确批准；不把建议直接写入当前 P0 TODO。已授权任务、延后任务及证据按现有权威记录管理。
 - 若开始正式开发，按当前 ADGF、AGENTS、CJ-STD-001 完成预检、去重、认领、最小实施及独立验收；未经批准不得启动共享后端、数据库、运行时或发布。
 - 本整理不产生技术验收结果，不影响当前微信 V1 NO-GO 或其他任务的授权。
