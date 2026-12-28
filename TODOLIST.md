@@ -1,5 +1,14 @@
 # 之间 · BTWN / CoupleJudge — V1.0 P0 主开发 TODO 与发行路线
 
+## 2026-12-28 大陆托管与数据流两项限定评估
+
+Owner 批准两项离线评估。#220 实际合并至 Main `9155c859557a5180ac4e9383446d1c9aeab0b6fe`，经 A/B 限定独立复审、Tree 一致、Registry 2.35 / 1042 不变。复用 [私有微信账号事实记录](https://github.com/ccczzzh/CoupleJudge-Audit-Evidence/blob/b9b57125f007944dd2110101d2ae55962ee38c68/P023_P025_WeChat_Platform_Baseline_20261228.md)，不重复索要基础信息；类目状态与实际版本审核/认证/备案/合法域名分开。
+
+- **P0-23 / P0-35**：优先评估大陆普通 CVM + 同地域同 VPC 私网持久化 MySQL，复用既有 Taro.request、FastAPI 受监督入口和恢复设计。腾讯云合格 CVM 备案须预付累计 ≥3个月且备案期剩 ≥1个月；具体 SKU、账号资格、实际报价待回读。微信云托管保留条件备选：新增域名备案限制，callContainer 不等同于现有 request；真实托管能力和现有合同适配待证。官方云托管 720小时示例核心资源 ¥366.84/月（1核2GiB容器、1CCU DB、10GB计费存储），并非实际负载、账单或预算上限。未选定服务商/区域、采购或开户。
+- **P0-25**：采用候选数据流核对表，标明实际供应商/凭据、处理依据、自由文本敏感风险、远程运维／数据出境、备案及正式告知待核，既有登录、私人反馈、日志和恢复边界复用。未改变任何源码和权限，不新增统一同意机制，不签发法律结论。
+- [完整限定比较及接线清单](docs/deployment/BTWN_Step6_80_58_Personal_Subject_Architecture_Review_2026-10-26.md#2026-12-28-限定生产候选比较与数据流接线评估待独立审核)。仅文档候选，待独立审核；实际选型、预算、备案、生产/运行审批仍需 Owner 决定。P0-22/26 OPEN、STEP-01/02 PARTIAL_BLOCKED、RUNTIME_AUTHORIZATION HOLD、G02 BLOCKED、S3-A NO-START、CI_PASS NOT_ESTABLISHED、R2E HOLD/NOT_ACCEPTED、FIFO NOT_RELEASED、P0-28/29 OPEN、G04/G05 OPEN、V1 NO-GO。STEP-20 PARTIAL、21–23 原阻塞不变；不重复历史测试，不机械扣减64–109 / 70–121h 条件预测。
+
+
 ## 2026-12-27 三项独立现有 P0 限定准备及核验
 
 2026-12-27 13:03 UTC — Owner 批准连续三项现有 P0，仅修正实际缺陷。固定 Main `d71910bf9d4958b07d39d53a4603db1fc6850c2a` / Tree `ed94911f511c10952f21d159ddfbd32b103b4d50`，独立于未合并 #205–216。#219 已于 10:45 UTC 按 Owner 精确授权及独立 PASS_SCOPED 合并（固定候选 `bec7c3d5da7640477a0fb7a3fe3983b3e9e76335`，实际 Main 如上，Tree 一致）；Registry 2.35、1042 项保持，P0-22 最终 RC 与实际发行包验收仍 OPEN，不重建本次 WeApp。

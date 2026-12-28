@@ -76,3 +76,35 @@ Owner 本轮确认以中国大陆用户为主，暂不主动拓展海外，拟�
 先由 Owner 回读真实微信后台服务类目、主体资格、适用 APP 备案状态及域名准入，实际功能如私密邀请绑定、决策/反馈必须如实申报；本轮未取得现行完整类目表或 AppID 后台原件，不推定工具类目可用。以 [工信部 APP备案通知](https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2023/art_920db564162e4312916a01bed6540ad8.html) 和候选服务商 [个人备案材料／流程](https://cloud.tencent.com/document/product/243/37402) 核对实际适用；不上传身份材料或完整备案号。确认合格后才选择具体大陆地域/服务商并核算稳定服务、MySQL、备份存储、流量、域名/TLS 和告警费用，分别验证私网、最小凭据、受监督入口、恢复和安全退出。生产跨境/运维访问、处理者与日志/备份流向按 [PIPL](https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm)、[数据跨境规定](https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm) 及适用法律另作专业核验；同地域并不自动排除境外访问。RPO≤24h/RTO≤4h 仍须实际隔离恢复验收。
 
 本增量仅更新候选评估，未批准服务商或地点、未创建/采购资源、未登录平台、未安装/运行任何服务，未改变正式发布和 P0-26/G02 门禁。当前任务/缺口唯一状态见 [TODOLIST](../../TODOLIST.md#2026-12-27-三项独立现有-p0-限定准备及核验)。
+
+## 2026-12-28 限定生产候选比较与数据流接线评估（待独立审核）
+
+本轮 Owner 批准两项限定评估，未授权采购、注册、备案提交、生产运行或开发新功能。固定 Main `9155c859557a5180ac4e9383446d1c9aeab0b6fe` / Tree `b5a523876c01378ef3861d525ab15df3c4e6ca05` 已合并 #220；其 AWS 中国主体资格与 31 项静态分派映射整改独立 PASS_SCOPED，远端 Tree 与候选一致。Owner 本轮后台观察已保存于[私有账号基础记录](https://github.com/ccczzzh/CoupleJudge-Audit-Evidence/blob/b9b57125f007944dd2110101d2ae55962ee38c68/P023_P025_WeChat_Platform_Baseline_20261228.md)，不得重复询问已记录事实或公开截图/身份。主营类目已通过只证明类目状态，认证、备案及实际版本/网络准入仍未验收；不再盲目改类目。
+
+### A. 两条实际候选的可行性与成本
+
+| 考察项 | 腾讯云大陆 CVM + 私网 TencentDB MySQL（优先评估） | 微信云托管（条件备选） |
+|---|---|---|
+| 账号 / 备案 | [腾讯云备案云资源规则](https://cloud.tencent.com/document/product/243/18908)（2026-10-16 更新）：大陆合格 CVM 须预付费累计至少3个月、备案时至少剩1个月，使用合格公网 IP（该路径不支持 EIP）、非零带宽。个人实名认证主体需与备案条件匹配，个人账号不能自行生成备案授权码；具体账号、地域、SKU、实名与住所地管局要求仍须核验。 | 同一规则明确云托管自2021-08-05停止新增域名备案功能；不能把云托管免费额度或内置域名当作生产备案资格。若走平台内置 callContainer 无公网自定义域名路径，仍须核实实际小程序主体/开通、接入和 APP 备案要求；若走自有 HTTPS 域名，需另证合法备案与接入，不能靠云托管新增域名备案。 |
+| 前端 / 入口复用 | 固定 [api-client.ts](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/frontend/src/services/api-client.ts#L36-L40) 与 [wechat-login.ts](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/frontend/src/services/wechat-login.ts#L32-L47) 走 Taro.request，`TARO_APP_API_BASE_URL` 生产配置指向经批准的 HTTPS request 域名；原则上无需改协议，保留 Bearer、Idempotency-Key、X-CJ 关系响应头、拒绝状态码、弱网／迟到响应边界。仅配置和代理实机验收。 | 平台内置 callContainer 可减少公网流量，但当前两条 Taro.request 路径未接入。若改用，须另审 method/body、Bearer、幂等 header、X-CJ 返回头、状态码、取消/超时/旧关系隔离与负向拒绝；不能用平台转发的 OpenID 代替既有身份验证。最新 WeChat cloudrun 完整官方接口原文未取得，当前不宣称适配或可直接切换。 |
+| 运行与数据库 | 评估 Linux 2 vCPU/4 GiB 应用主机（容量待真实测量），复用 [Dockerfile.supervised-candidate](../../backend/Dockerfile.supervised-candidate) 与 [supervised_entry](../../backend/app/supervised_entry.py) 单 Worker、非 root、无 reload、不信任代理头和专用受监督入口。反向代理只公开 HTTPS；同地域同专用 VPC DB，仅应用到私网端口、最小账号、TLS与访问策略另验。CDB [购买说明](https://cloud.tencent.com/document/product/236/88734/) 支持8.4/8.0等候选，评估双节点经济型入口 [适用规格](https://cloud.tencent.com/document/product/236/117359)（如2核4GB、100GB，实际销售页/版本待核）；目标精确 MySQL build、InnoDB READ COMMITTED、锁顺序、Alembic 0009→0010 兼容性不能由版本系列或主备功能代替。 | 官方 [刊例](https://cloud.tencent.com/document/product/876/113602) 支持容器与 MySQL 按量。必须另证真实容器 PID/监督、终止、单实例/单工作者与独占写入、DB 版本/事务能力、私网与凭证、日志和备份恢复，不接受默认弹性副本或平台自动重启作为现有安全合同的替代。不得仅凭容器 API 可用进行接线。 |
+| 恢复 / 退出 | [备份](https://cloud.tencent.com/document/product/236/35172)、[备份FAQ](https://cloud.tencent.com/document/product/236/11271) 表明产品类型的下载/回档能力不同；双节点/三节点的备份可择适用方式另库恢复，单节点云盘快照不能直接视为可下载或独立回档能力；按实际 SKU 核对备份加密、保留、异实例恢复权限/费用/数据地域。主备或原实例内回档不等于独立隔离恢复。 | 实际托管 MySQL 完整备份导出、异实例恢复、独立 disposition ledger 以及资源删除/残留和账单退出能力尚未得到证明。不能将托管免运维当作 #133 恢复或 G02 实机验收。 |
+| Cost | [CVM 计费概述](https://cloud.tencent.com/document/product/213/2179)、[CVM 定价](https://buy.cloud.tencent.com/price/cvm/overview?devPayMode=monthly&imageType=linux)、[CDB 定价](https://buy.cloud.tencent.com/price/cdb) 已核验费用构成，价格表实时 SKU 行未取得（动态页面/账号实际价格待回读）。三个月首期总额 = CVM计算+盘+公网带宽/流量的合格预付3月价 + CDB 3月实际价/按量预计额 + 域名/TLS、备份、恢复目标、日志、监控与异常余量；固定SKU未定，真实总价/续费预算 TBD。 | 见下方刊例情景，非服务承诺、非账单上限。首环境赠送有限额度，有效3个月，超额或到期按量收费；不按每月重置、不假定可获赠，不认为存储空闲就不计费。 |
+
+**可比价格情景（2026-12-28 官方公开刊例，RMB，按720小时／30日，不代表实测负载）**：云托管 1核、2GiB 全天运行的容器为 ¥85.68；1 CCU 全天运行 MySQL 为 ¥246.24；假设实际计费数据库存储10GB全天为 ¥34.92；合计 ¥366.84/月（2核4GiB 容器改为 ¥171.36，合计 ¥452.52/月）。使用 5GB 公网流量另 ¥4，实际构建分钟、备份、对象存储、日志和监控等另计。首次额度 720核时、1440GB时、720 CCU时、720GB存储时；10GB持续30日为7200 GB时，不能视为免费。公式：720×(核数×0.055+内存×0.032+CCU×0.342+存储GB×0.00485)。均未扣优惠、无硬性预算，真实账户资格与最新控制台价格需复核。轻量应用服务器官方[大陆套餐刊例](https://cloud.tencent.com/document/product/1207/73452) 2核4GB 入门型60GB盘/5Mbps/500GB为¥65/月（3月¥195）仅提供计算资源价格量级参照，不是 CVM 报价或第四条已批准路径；[内网互联](https://cloud.tencent.com/document/product/1207/56847) 说明 Lighthouse 默认与 CDB/CVM 不同 VPC，需要额外云联网，不能凭较低售价替代原同VPC隔离方案。
+
+**当前建议**：优先评估普通大陆 CVM + 私网持久化 MySQL 以复用 HTTPS API、现有受监督入口、单写入权威及恢复路线；微信云托管仅次选，不自建新协议或部署。选择地域须同时支持适用 CVM/CDB 规格、个人备案与数据驻留；实际主体实名、域名是否已有/是否可备案、地域和最终预算均未获得批准。此判断不建立 P0-26 的外部可信执行权威，也不许可重新创建 AWS 资源；旧 R2/R4、#192–204 固定原件和 Source/Recovery 退出范围照旧复用，不将生产托管评估替代 G02。
+
+### B. P0-25 / STEP-19–23 实际接线与数据流前置清单（不是已部署拓扑）
+
+复用 #220 固定31项 dispatch、既有15 ORM/153字段、#102/#104/#103/#218、#97/#99/#164、#132/#133；不重复统计或测试。拟议最小流向为：境内微信终端 → 微信授权的 HTTPS 入口 → 同地域反向代理／受监督 FastAPI → 私网单写 MySQL → 同地域独立权限的加密备份与独立处置记录；服务端微信一次性 code 交换另一路，运维和日志单独边界。域名、实例、实际云供应商、访问者位置、远程管理员/支持链路、日志/备份落点均须证据，不能以架构图为真实处理证明。
+
+| 流向 / 数据 | 已有代码和可复用控制 | 实际前置或接线缺口 |
+|---|---|---|
+| 微信登录 / 本地 token | [wechat-login](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/frontend/src/services/wechat-login.ts)、[auth-session](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/frontend/src/services/auth-session.ts) 与 [wechat_auth](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/backend/app/services/wechat_auth.py)：一次性 code 后端交换、OpenID、服务端 AppSecret、token 本地保存并受会话失效约束，#104 18+自我声明。 | 实际 AppID/凭据授权、密钥托管/轮换（不入包/日志）、微信 API 受控 egress、登录目的与数据项/接收方告知、终端存储及撤销验收；不增加 DOB/ID。 |
+| 绑定、决策、个人反馈、共同记录 | #220 31项静态 dispatch；#103盲提交、#218不泄露伴侣反馈提交状态，字段可见性及关系/权限边界复用。 | 明确处理目的、自由文本敏感风险和最小必要性，不默认将所有自愿输入视为必填或同意；真实双账号/双设备、注销、解绑/重绑、导出及删除权利仍按 G02–G05 验收。 |
+| MySQL及备份 | [database.py](https://github.com/ccczzzh/CoupleJudge/blob/9155c859557a5180ac4e9383446d1c9aeab0b6fe/backend/app/database.py) 明确凭据 URL、`hide_parameters`、MySQL READ COMMITTED；#132 条件保留、#133独立处置 ledger，RPO≤24h/RTO≤4h目标。 | 真实 DB 网络及TLS、角色、实际构建和准入迁移、独立恢复目标、备份位置/加密/容量/期限与删除防复活；供应商主备不等于隔离恢复；不下载真实数据至境外或本地未授权位置。 |
+| 安全日志、访问和告警 | #97 HTTPX URL filter、#99 SQL 参数隐藏、#164最小事件；受监督入口关闭 access log。 | 固定可信 sink 及日志/RBAC/留存备份；代理/诊断/异常不得泄露敏感参数；STEP-20 PARTIAL，STEP-21/22/23 保持阻塞；健康、就绪、故障告警须真实验证。 |
+| 运营/处理者及跨境 | Owner 主体与计划市场、私有后台观察已取得；[PIPL](https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm)、[跨境规定](https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm) 沿用 #220 分用途口径。 | 实际个人信息处理者及联系/投诉渠道、受托服务方和访问范围、数据种类/目的/保存期，专业核验第13、17、19、21、28–29、38–39、55条等；同地域不能证明不存在境外运维访问或跨境，阈值豁免非全部法律义务豁免。无实际访问链时不宣称无跨境或签发正式隐私政策。 |
+
+下一步仅 Owner 确认首选候选后获取**同一具体 SKU** 的只读报价及备案/恢复能力、实际开户资格与域名状态，确定预算上限和真实地域，再单独审核授权；无需重复提供账号基础信息，不注册、不付款、不提交备案、不发放真实凭证。技术评估完成，生产及隐私、G02/真实运行均未验收。
