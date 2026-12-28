@@ -1,5 +1,13 @@
 # BTWN V1.0 — 2026-12-24 scoped development handover (latest candidate)
 
+## 2026-12-28 #220 两项限定整改交接
+
+2026-12-28 — Owner 交付 #220 原 HEAD `882dd49b1c136f3e35574183a55a3d4c583a180b` 独立报告 CHANGES_REQUIRED；保留其余适用 PASS_SCOPED，A 按 AWS 中国新账户官方注册 FAQ 修正法律实体资格表述，B 补齐固定 Main 的 31 个分派 method/path 至实际访问控制/handler 逐项映射（29 认证、2 例外）。仅文档补证，未改变源代码、Registry、测试、运行、工时预测或门禁；#220 维持 Draft 待两项限定增量复审。 [逐项映射](../TODOLIST.md#2026-12-28-220-整改-b--p0-050621-固定分派逐项证据)。
+
+## 2026-12-27 三项现有 P0 限定交接
+
+2026-12-27 13:03 UTC — Owner 批准连续三项现有 P0。固定 Main d71910bf9d4958b07d39d53a4603db1fc6850c2a 已合并 #219（独立限定通过，Tree 与候选一致）；P0-22 RC 待验。P0-25：大陆首发、个人主体，托管/备案/类目与实际处理依据待定；P0-23/35：大陆同地域优先评估，AWS 中国区个人注册不可行，国内云商尚未批准；P0-29/30：复用 #97/#99/#164/#132/#133，STEP-20 PARTIAL、21–23 BLOCKED，无新必须立即修复源码缺陷。此前 P0-05/06/21 31 项受限分派静态核验无新缺口。仅必要既有文档增量待审，不新增运行、源码、Registry 或测试。64–109 / 70–121h 条件预测、实际 UNKNOWN、预算 TBD；所有门禁不变。 [详情](../TODOLIST.md#2026-12-27-三项独立现有-p0-限定准备及核验)。
+
 ## 2026-12-27 P0-22 WeApp 证据和前轮合并回读
 
 2026-12-27 — P0-22/SEC-06.9 复用 #101 和既有隔离 WeApp 构建方法。Owner 只读回查未取得当前 Main 同源 graph；R1 在源码字节守卫停止（core.autocrlf 将 LF 转 CRLF），R2 仅命令级 LF 归档修正，复用已取得 Git 对象。Owner 实际一次 production-mode WeApp 构建 exit 0；65/65 source manifest 对应固定 Git tree、1502/1502 installed lock/version/integrity metadata、56/56 dist 资产字节 SHA-256 复算一致；53 stats 资产、16 chunks、181 root module entries（177 个去重标识），16 个 JS/WXS 均有 stats asset，lodash-es 4.17.21 位于已安装依赖但此构建 graph/实际产物未发现，H5 相关标识亦未见。原始归档私有、固定身份及原件回读见报告；独立审核待定。保留 P0-22 OPEN：最终生产配置/微信发行包未验收，空 custom-wrapper chunk 未发出、关联资产过滤和未分块 WXS 有明确范围；不强改依赖、不重跑历史构建。不修改业务源码、不部署及触发 Actions，所有 G02/运行/发行门禁保持不变。 [限定证据](../Testing/Reports/P022_WeApp_Dependency_Reachability_20261227.md)。条件工时预测维持 64–109 / 70–121 h，实际 UNKNOWN、预算 TBD；不以限定构建证据机械扣减。
