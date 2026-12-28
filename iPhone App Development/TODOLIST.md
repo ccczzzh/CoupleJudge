@@ -14,6 +14,28 @@
 | IOS-8 | 审核、GO 签核、监控及回滚 | 全部适用 P0 关闭；另行批准发布 |
 | IOS-9 | 商业化 | 首发之外；单独批准 |
 
+## 页面与模拟服务集成
+
+2026-12-28 · 同机模拟两个身份，无真实账户、网络或持久化。以下为开发自测。
+
+- [x] [模拟 API](../ios/DecisionMock.swift) 复用 Round 规则，双方提交前响应不含选项或理由。
+- [x] [页面状态](../ios/DecisionScreen.swift) 将 SwiftUI 操作接入 DecisionClient 和模拟服务。
+- [x] 交接立即清空第一人的会话，第二人主动接手后重新读取。
+- [x] 进入非活跃状态清除草稿、展示内容与会话，保留模拟服务已收到的提交。恢复时需要主动继续。
+- [x] 模拟写入成功但回执丢失，提供查询入口。首次查询离线后仍只回查，不重复写入。
+- [x] [集成检查](../Testing/Scripts/iOS/DecisionScreenChecks.swift) 在 Linux x86_64 Swift 6.0.3 通过 13 组。含 9 种组合、2 次不同角色的超时恢复、未确认时重置、模拟服务拒绝错误提交与隐藏正文。复用此前独立模块结果，本批执行新增集成测试。
+
+初版 Observation 链接失败，改为 SwiftUI @State 管理结构体，最终非 UI 源码已经编译运行。SwiftUI 仅做语法解析，未验证系统后台快照。复现命令如下。
+
+```bash
+set -e
+swiftc -frontend -parse ios/*.swift
+swiftc -swift-version 5 -warnings-as-errors -typecheck ios/Decision*.swift
+out=$(mktemp -d)
+swiftc -swift-version 5 -warnings-as-errors ios/Decision*.swift Testing/Scripts/iOS/DecisionScreenChecks.swift -o "$out/screen"
+"$out/screen"
+```
+
 ## 决策客户端离线验证
 
 2026-12-28 · IOS-1 / IOS-3 的客户端子集，以下勾选仅代表离线范围。
@@ -23,7 +45,7 @@
 - [x] #231 [隐私](../ios/DecisionPrivacy.swift)核对三项关系响应头、决策归属及四种提交状态。
 - [x] #232 [请求处理](../ios/DecisionClient.swift)拒绝迟到回调和重复提交，超时写入需先回查。
 - [x] [7 组自动化检查](../Testing/Scripts/iOS/DecisionClientChecks.swift)在 Linux x86_64、Swift 6.0.3 通过。测试入口独立于应用。
-- [ ] 下一步用合成传输层接入页面，覆盖会话切换、后台清空、超时回查与错误提示。当前页面仍运行同机演示。
+- [x] 已接入[同机模拟服务](#页面与模拟服务集成)。
 - [ ] 后续验证真实鉴权、服务端可见性及跨进程去重。真机继续暂缓。
 
 在仓库根目录用 Bash 执行。
@@ -59,6 +81,7 @@ IOS-0 部分完成，见[环境记录](DEVELOPMENT_ENVIRONMENT.md)及[复用核�
 - [ ] 在 Mac 上打开当前候选的 `ios/BTWNPreview.xcodeproj`，选择 BTWNPreview 和 iOS 17 或更高版本的 iPhone 模拟器，运行并记录 Xcode、系统版本与结果。工程使用占位 Bundle ID。
 - [ ] 空选时无法提交。小晴选择散步并提交，交接页和小舟选择页均不得显示小晴选中了哪项。
 - [ ] 小舟选电影提交后同时显示双方各自的选择。重置后两人选相同选项，确认一致提示。
+- [ ] 两个角色分别点击「模拟提交后超时」及「查询当前状态」，确认首次进入交接、第二次显示结果。检查遮挡后未提交的选择已清空。
 - [ ] 在交接、选择和结果页分别切到后台，检查任务切换器快照是否暴露内容，返回后需主动继续。任何泄露都记录为失败。
 - [ ] 中途清空后回到小晴，旧选项和结果消失。按 Owner 要求暂缓真机签名、安装与复测。
 
