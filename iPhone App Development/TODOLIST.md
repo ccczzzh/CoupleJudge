@@ -14,15 +14,30 @@
 | IOS-8 | 审核、GO 签核、监控及回滚 | 全部适用 P0 关闭；另行批准发布 |
 | IOS-9 | 商业化 | 首发之外；单独批准 |
 
+## 离线提案验证
+
+- [x] 2026-12-28 在 Linux x86_64 用 Swift 6.0.3 编译并执行[提案逻辑](../ios/DecisionRound.swift)和[独立测试](../Testing/Scripts/iOS/DecisionRoundChecks.swift)。14 组通过，覆盖空提交与提前交接、9 种双人组合、4 个阶段的重置再提交。每组组合还检查交接时不可选、重复提交、双方提交前读取结果为空和提交后结果不变。
+- [x] SwiftUI 源码语法解析及工程文件引用检查。未做 Apple SDK 类型检查。测试程序不加入 App target。
+
+复现命令（仓库根目录，Swift 已在 PATH 中）
+
+```sh
+set -e
+out=$(mktemp -d)
+swiftc -frontend -parse ios/BTWNPreview.swift ios/DecisionRound.swift
+swiftc -swift-version 5 -warnings-as-errors ios/DecisionRound.swift Testing/Scripts/iOS/DecisionRoundChecks.swift -o "$out/check"
+"$out/check"
+```
+
 ## 模拟器验收
 
-IOS-0 部分完成，见[环境记录](DEVELOPMENT_ENVIRONMENT.md)及[复用核查](CODE_REUSE.md)。IOS-3 仅交付[离线单页源码](../ios/BTWNPreview.swift)。SwiftUI 和 iOS 17 是原型选择。仅同机切换角色，无法证明账户隔离或服务端保密。
+IOS-0 部分完成，见[环境记录](DEVELOPMENT_ENVIRONMENT.md)及[复用核查](CODE_REUSE.md)。IOS-3 已交付提案逻辑和[离线单页源码](../ios/BTWNPreview.swift)。SwiftUI 和 iOS 17 是原型选择。仅同机切换角色，无法证明账户隔离或服务端保密。
 
 - [ ] 在 Mac 上打开当前候选的 `ios/BTWNPreview.xcodeproj`，选择 BTWNPreview 和 iOS 17 或更高版本的 iPhone 模拟器，运行并记录 Xcode、系统版本与结果。工程使用占位 Bundle ID。
 - [ ] 空选时无法提交。小晴选择散步并提交，交接页和小舟选择页均不得显示小晴选中了哪项。
 - [ ] 小舟选电影提交后同时显示双方各自的选择。重置后两人选相同选项，确认一致提示。
 - [ ] 在交接、选择和结果页分别切到后台，检查任务切换器快照是否暴露内容，返回后需主动继续。任何泄露都记录为失败。
-- [ ] 中途清空后回到小晴，旧选项和结果消失。真机签名、安装与复测另记。
+- [ ] 中途清空后回到小晴，旧选项和结果消失。按 Owner 要求暂缓真机签名、安装与复测。
 
 可在仓库根目录单独核验无签名编译。
 
