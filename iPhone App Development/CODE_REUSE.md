@@ -33,6 +33,6 @@
 
 沿用 [decision-api](../frontend/src/services/decision-api.ts) 和 [couple-api](../frontend/src/services/couple-api.ts) 字段。参考 [会话](../frontend/src/services/auth-session.ts) 的 60 秒余量及[关系版本](../frontend/src/services/relationship-privacy.ts)。未移植 Taro。受信上游仍需验证登录和当前关系，提供有效身份、到期时间与版本。
 
-应用应共用一个 DecisionClient。发送前调用 start，传输层保留原始响应头的重复项并用本地请求 ID 调用 finish，在 15 秒时报告超时。只向页面提供 visible 返回值，后台或退出时调用 hide 并清空页面副本。当前没有自动计时器或真实传输。写入结果未知时只回查，未确认前保持阻止。进程重启后记录丢失，服务端仍须独立控制重复写入。
+[同机页面](../ios/DecisionScreen.swift)每轮共用一个 DecisionClient，重置时更换模拟服务和决策 ID。同步模拟回执丢失只用于验证回查逻辑。正式接入时，发送前调用 start，传输层保留原始响应头的重复项并用本地请求 ID 调用 finish，在 15 秒时报告超时。只向页面提供 visible 返回值，后台或退出时调用 hide 并清空页面副本。当前没有自动计时器或真实传输。写入结果未知时只回查，未确认前保持阻止。进程重启后记录丢失，服务端仍须独立控制重复写入。
 
 [专项清单](TODOLIST.md) · [专区](README.md)
