@@ -1,0 +1,60 @@
+P0-32 / P0-07 / P0-09 / P0-24 | 2026-12-28 | development evidence only
+Base 9155c859557a5180ac4e9383446d1c9aeab0b6fe. No production changes.
+Local run directory Testing/Runs/P032_20261228_1526_8db1 (not published).
+Raw A0 stderr SHA256 5b22f7b2cd8b17be983dfeb7c575744da3b270dfdbd0e0d14e0fbd0e33509822
+A0 exit 1, one error in test_new_record_precedes_null_date_history_in_insertion_order.
+create_decision -> require_g01_business_write -> current_couple_for_write:
+G01RelationshipUnavailable -> HTTPException 404. Missing current membership.
+Separate static mismatch: _titles lacks required locked_couple_id. Not reached in A0.
+Apply CJ-LL-062 fixture discipline: model both current sides as in #218 and
+pass the server-side relation as in G01 private GET registry. Do not weaken guards.
+
+Scoped results and reproduction
+Python 3.13.15, SQLite 3.50.4 in memory, SQLAlchemy 2.1.4, FastAPI 0.143.1,
+Pydantic 2.14.1, HTTPX 0.28.1, Alembic 1.20.0, Uvicorn 0.54.0.
+Loaded installed certifi 2026.10.19 separately from the old venv copy.
+No installation. Local launcher blocks non-memory SQLite, socket connect/bind
+and DNS lookup. Raw logs stay local. Each ID has result.json, stdout.txt and
+stderr.txt. Launcher SHA256 21c89d206fc3905745b7ef8b1186f7638b856229b43b1c2e8f8df650d25324e6
+Run from the worktree root with Python -I -B -S -X utf8 followed by
+Testing/Runs/P032_20261228_1526_8db1/run.py and the arguments below.
+For portable unittest selection use backend and backend/tests on the import
+path and the names after each run ID. A0 only applies to the unmodified base.
+
+A0 test_decisions_dates.TestDecisionCreationDates.test_new_record_precedes_null_date_history_in_insertion_order
+A1 test_decisions_dates
+B1 test_p024_feedback_submission_privacy.TestPrivateFeedbackSubmissionDTO.test_revised_a_feedback_hidden_from_b test_p024_feedback_submission_privacy.TestPrivateFeedbackSubmissionDTO.test_revised_b_feedback_hidden_from_a
+C1 test_decision_proposals.TestPartnerProposals.test_invitee_detail_and_history_agree_across_invitation_states
+
+A1 exit 0, 4/4. UTC, NULL history ordering, stable offsets and exact DTOs for
+both sides. The extra active legacy row is an intentional out-of-scope read
+fixture, not a claim that creating two current relationships is supported.
+B1 exit 0, 2/2. #218, Step13/14 and Step28C already cover V1, archive/reset
+and race cases. Only compare V2 unilateral feedback in both directions after
+an actual dispute/revision and check old archived values after the new write.
+C1 exit 0, 1/1. Compare pending invitations, history flags and detail on the
+same legacy record for either inviter. Synthetic read snapshots, not transitions
+through a live invitation API. Reuse #103 and CJ-LL-084 condition/recommendation
+evidence without rerunning. No separate grant to reveal conditions.
+No skipped methods in A1/B1/C1. Direct handler/DTO only. No real authentication,
+HTTP delivery, MySQL, migration, network integration, concurrency or release claim.
+
+Git blobs A1, B1, C1 in order (repository LF)
+243445ce86e582010564bd796df923e1c646d7a7
+0733b92255a364d595818201290027bf407a148c
+2d932dc2f7aca5efab7abd259450a716bd6320d7
+Local result.json SHA256 A0, A1, B1, C1 in order
+de485d3e04ff7f79daadc30f9e846b663c1bf5d9a5fc80f9f2660db06b10c0b1
+e8086166c0fe3f22d5748e7fd9e89daaaedf6631d8568e6e492d5806af054731
+ff8204a40a94d6cb85bf60203671eafa424ccc42009acf786fbc506ab3416148
+7c5b02b7c8de89366bf164be5ab1424e5937eba8b0c760baee249b5dc4324c50
+
+Single-writer handoff (overlap with #221 and #222)
+Codex Windows branch ai/windows/p032-decision-history-isolation owns only
+the three test deltas and this report. Reusable 0fc3aaccfcbb502398257014559a8f62551f0d30
+ADGF v1.0 and G01 registry candidate consulted. Use project code, no asset import.
+Sync PR and final identities to TODOLIST.md, latest Daily Handover,
+docs/BTWN_PROJECT_DEVELOPMENT_CHRONOLOGY.md, docs/BASELINE_REGISTRY.json and
+RELEASE_EFFORT_ESTIMATE.md. Record A0 cause and fixture prevention in
+docs/LESSONS_LEARNED.md. Index this report as applicable. No parent closure,
+forecast adjustment, runtime approval, platform change or independent acceptance.

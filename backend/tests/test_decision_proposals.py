@@ -14,7 +14,7 @@ from app.models.current_couple_membership import CurrentCoupleMembership
 from app.models.compromise_record import CompromiseRecord  # noqa: F401
 from app.models.notification import Notification  # noqa: F401
 from app.services.decision_proposals import submit_partner_proposal, proposals_revealed
-from app.api.decisions import read_decision
+from app.api.decisions import list_my_decisions, read_decision
 from app.api.decision_invitations import get_pending_invitations
 from app.api.decision_constraints import get_constraints
 from app.api.recommendations import create_recommendation, get_recommendation
@@ -158,6 +158,40 @@ class TestPartnerProposals(unittest.TestCase):
             self.assertIsNone(read_decision(d.case_id, b.user_id, s).option_a)
             self.assertEqual(read_decision(d.case_id, a.user_id, s).option_a, "private")
             self.assertFalse(read_decision(d.case_id, a.user_id, s).partner_proposal_submitted)
+
+    def test_invitee_detail_and_history_agree_across_invitation_states(self):
+        for side in ("a", "b"):
+            with self.subTest(inviter=side), Session(self.engine) as s:
+                a, b, _, couple, decision = self.new_case(s)
+                inviter, invitee = (a, b) if side == "a" else (b, a)
+                decision.created_by = inviter.user_id
+                # Legacy rows may already contain text while the invitation is pending.
+                setattr(decision, "option_" + side, "private option")
+                setattr(decision, "reason_" + side, "private reason")
+                other = "b" if side == "a" else "a"
+                setattr(decision, "option_" + other, "own option")
+                for state, complete in (("pending", True), ("declined", True),
+                                        ("accepted", False), ("accepted", True)):
+                    decision.invitation_status = state
+                    setattr(decision, "reason_" + other, "own reason" if complete else " ")
+                    s.flush()
+                    detail = read_decision(decision.case_id, invitee.user_id, s)
+                    pending = get_pending_invitations(invitee.user_id, s, locked_couple_id=couple.couple_id)
+                    self.assertEqual(pending.invitations, [detail] if state == "pending" else [])
+                    visible = state == "accepted" and complete
+                    self.assertEqual(getattr(detail, "option_" + side), "private option" if visible else None)
+                    self.assertEqual(getattr(detail, "reason_" + side), "private reason" if visible else None)
+                    page = list_my_decisions(limit=1, offset=0, actor=invitee.user_id,
+                                             db=s, locked_couple_id=couple.couple_id)
+                    item, = page.decisions
+                    self.assertEqual(item.case_id, detail.case_id)
+                    self.assertEqual(item.invitation_status, state)
+                    self.assertEqual(item.my_proposal_submitted, complete)
+                    self.assertEqual(item.my_proposal_submitted, detail.my_proposal_submitted)
+                    self.assertTrue(item.partner_proposal_submitted)
+                    self.assertEqual(item.partner_proposal_submitted, detail.partner_proposal_submitted)
+                    self.assertNotIn("private option", item.model_dump_json())
+                    self.assertNotIn("private reason", item.model_dump_json())
 
     def test_conditions_reveal_only_after_both_condition_saves(self):
         for first_side in ("A", "B"):
