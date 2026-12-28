@@ -69,7 +69,7 @@ Owner 本轮确认以中国大陆用户为主，暂不主动拓展海外，拟�
 | 评估路径 | 当前结论与边界 |
 |---|---|
 | 中国大陆单地域、FastAPI + 私网持久 MySQL | 优先可行性评估；例如腾讯云 CVM 与 MySQL 同地域同 VPC，或原微信云托管候选。官方 [CVM 地域](https://cloud.tencent.com/document/product/213/6091)、[MySQL 地域](https://cloud.tencent.com/document/product/236/8458)、[内网连接](https://cloud.tencent.com/document/product/236/11278)、[备份说明](https://cloud.tencent.com/document/product/236/35172)、[微信云托管说明](https://cloud.tencent.com/document/product/876/113602) 支持对应服务方向，不证明个人账号、本 AppID、具体版本、资源、费用或恢复符合。微信云托管免费额有期限及超额计费，不能当作永久免费生产承诺。 |
-| AWS 中国（北京/宁夏） | 不适用当前个人主体直接注册；[AWS China Gateway](https://aws.amazon.com/china-gateway/) 及 [中国区 FAQ](https://www.amazonaws.cn/about-aws/china/faqs/) 明确与全球区区分、独立账户且中国区需商业主体。历史全球 Free Plan 只是实验候选，不可抵扣或视为中国区生产资格。 |
+| AWS 中国（北京/宁夏） | 不适用当前个人主体直接注册；[AWS China Gateway](https://aws.amazon.com/china-gateway/) 及 [中国区 FAQ](https://www.amazonaws.cn/about-aws/china/faqs/) 说明中国区与全球区使用独立账户凭据。[中国区新账户注册 FAQ（问题 3–5、12）](https://www.amazonaws.cn/about-aws/china/faqs/signup/) 说明当前中国区账户须由符合要求的中国大陆法律实体申请，提交 AWS 接受的主体登记证明（不限于商业公司）；自然人个人账户不能据此直接取得中国区注册资格。项目拟采用大陆个人主体，尚未获得 AWS 官方主体资格确认；实际注册资格以 AWS 审核为准，主体资格、注册、服务开通与项目部署分别核验。历史全球 Free Plan 只是实验候选，不可抵扣或视为中国区生产资格；最终服务商及部署区域仍待定。 |
 | 中国香港 / 其他境外单地域 | 条件备选，不优先选；大陆用户延迟、微信 request 域名准入、APP备案、真实数据出境及远程管理访问全部待核验。不声称香港自动满足备案或个人信息义务。 |
 | 两地双活 | 保留原 V1 排除决定：必要性未证、增加双写一致性、跨境与运维负担。 |
 
