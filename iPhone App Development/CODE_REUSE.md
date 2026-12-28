@@ -1,15 +1,32 @@
-# iPhone 代码复用导航
-依据 [#222 固定评估](https://github.com/ccczzzh/CoupleJudge/blob/1854c149d48f29cdc4c649d869009c15a50ad7fb/docs/product/BTWN_iOS_Development_Plan.md) §11（待独立审核），不宣称已移植。
+# iPhone 代码复用核查
 
-| 资产 | 复用决策 |
+2026-12-28 · 静态源码检查。选择 SwiftUI 验证单页，保留 RN/Expo 作为产品技术路线候选。目标是让两位参与者分别提交合成提案，双方提交前互不可见。
+
+## CoupleJudge
+
+检查 [10 个服务模块](https://github.com/ccczzzh/CoupleJudge/tree/dbd3c1ccde12c245a7a15bcac2b90c6951915a5f/frontend/src/services) 的导入关系。
+
+| 模块 | 实际依赖和处理 |
 |---|---|
-| backend/ FastAPI、MySQL、UUID、AuthSession | 共用，不另建数据库；Apple provider identity、近期证明及受限入口需适配 |
-| 决策、邀请、绑定、结果、反馈、爱情银行 | 复用业务服务及 API 合同；#218 私人反馈边界保留 |
-| #105 注销、G02–G05 | 复用候选和适用证据，不替代真实验收 |
-| couple-api.ts、decision-api.ts、relationship-privacy.ts、page-privacy.ts | RN 优先复用候选，验证传递依赖；SwiftUI 复用合同/状态机 |
-| api-client.ts、api-config.ts、auth-session.ts、foreground-privacy.ts、unlink-api.ts、wechat-login.ts | 适配平台、Keychain、生命周期、Apple 认证 |
-| 9 页面、2 组件 | 复用设计、文案和资产，重建原生 UI |
-| RunTerry 公共资产 | AppColors、AppSpacing、AppTypography、AppComponents、AppTab、AppRootView、AppMetadata、Localizable.xcstrings、LaunchTests；参考候选，先核验来源、许可、依赖和适用测试，不引入地图/GPS |
+| relationship-privacy、page-privacy | 前者无模块导入，后者仅导入前者。可参考过期响应与关系失效规则，Swift 端重新实现 |
+| couple-api、decision-api | 都调用 api-client，间接依赖 Taro。复用字段合同和可见性用例，不能直接移入原生工程 |
+| api-client、auth-session、wechat-login、foreground-privacy、unlink-api | 直接导入 Taro。登录、存储、传输、前台检查和近期认证需逐项适配 |
+| api-config | 读取 TARO_APP_API_BASE_URL。隔离原型不用真实服务地址 |
 
-公共来源：[Reusable INDEX](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/main/INDEX.md) RunTerry Phase 2A/2B；本轮仅索引核对，未验收资产。现有 65 Blob、30 源文件、10 服务、17 直接 Taro import 为 #222 评估口径，不是复用率。Taro 4.3 旧 RN runner 不直接发行。SwiftUI 与现代 RN/Expo 最小验证后择一。
-[返回专区](README.md)
+原 9 页和 2 个组件作为交互参考。保留 FastAPI、MySQL、UUID、AuthSession 和业务规则。正式 Apple 身份映射和近期证明需接入受限入口。复用 [#218](https://github.com/ccczzzh/CoupleJudge/pull/218) 私人反馈边界及 [#223](https://github.com/ccczzzh/CoupleJudge/pull/223) 历史列表、修订反馈和邀请场景。#105 注销候选与 G02–G05 仍待真实验收。
+
+## RunTerry
+
+已读取 [Reusable 固定版本](https://github.com/ccczzzh/Reusable-tools-and-code-files/blob/0fc3aaccfcbb502398257014559a8f62551f0d30/INDEX.md) 中 Phase 2A/2B 的非归档参考源码。
+
+| 来源 | 结论 |
+|---|---|
+| AppSpacing、AppTypography | 沿用 16 点卡片内边距、24 点分区间距和动态字体设计 |
+| AppColors、AppComponents | 组件依赖配色、间距和字体。单页采用系统控件，避免带入完整主题 |
+| AppTab、AppRootView | 含跑步、地图标签和 LocationManager、MapView。舍弃导航实现，不引入定位能力 |
+| AppMetadata、AppMetadataTests | 参考 Bundle 检查，排除定位权限断言 |
+| Localizable.xcstrings、LaunchTests | 参考本地化结构和控件标识，重新写双人操作断言 |
+
+本轮复用设计和验收场景，未复制外部源码或引入依赖。直接移植前仍需核对许可与兼容性。静态检查无法证明 iOS 构建通过。
+
+[专项清单](TODOLIST.md) · [专区](README.md)
