@@ -11,6 +11,19 @@ struct DecisionScreen {
     private(set) var handoff = false
     private(set) var message: String?
 
+    private(set) var covered = false
+
+    mutating func hide() {
+        covered = true
+        clearPrivateState()
+    }
+
+    mutating func resume() {
+        guard covered else { return }
+        covered = false
+        if !handoff && message == nil { connect() }
+    }
+
     init() {
         client = DecisionClient(session: session)
         connect()
@@ -59,12 +72,12 @@ struct DecisionScreen {
     }
 
     mutating func select(_ idea: Idea) {
-        guard !handoff, shared == nil, message == nil else { return }
+        guard !covered, !handoff, shared == nil, message == nil else { return }
         draft = idea
     }
 
     mutating func submit() {
-        guard let choice = draft, !handoff, shared == nil, message == nil else { return }
+        guard !covered, let choice = draft, !handoff, shared == nil, message == nil else { return }
         draft = nil
         do {
             try exchange(.proposal(server.id, option: choice.rawValue, reason: "演示选择"))
@@ -72,7 +85,7 @@ struct DecisionScreen {
     }
 
     mutating func takeOver() {
-        guard handoff, person == .first, message == nil else { return }
+        guard !covered, handoff, person == .first, message == nil else { return }
         handoff = false
         person = .second
         connect()
@@ -81,6 +94,7 @@ struct DecisionScreen {
     var activeSide: PartnerSide? { try? session.current().side }
 
     mutating func reset() {
+        guard !covered else { return }
         clearPrivateState()
         client = DecisionClient(session: session)
         server = DecisionMock()

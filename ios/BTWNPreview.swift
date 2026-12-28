@@ -12,15 +12,14 @@ struct BTWNPreviewApp: App {
 private struct DecisionDemo: View {
     @Environment(\.scenePhase) private var phase
     @State private var round = DecisionScreen()
-    @State private var covered = false
 
     var body: some View {
         Group {
-            if phase != .active || covered {
+            if phase != .active || round.covered {
                 VStack(spacing: 24) {
                     Image(systemName: "lock.fill").font(.largeTitle)
                     Text("页面已遮挡")
-                    Button("继续演示") { covered = false }
+                    Button("继续演示") { round.resume() }
                         .buttonStyle(.borderedProminent)
                         .disabled(phase != .active)
                 }
@@ -77,8 +76,8 @@ private struct DecisionDemo: View {
             }
         }
         .tint(.indigo)
-        .onChange(of: phase) { _, next in
-            if next != .active { covered = true }
+        .onChange(of: phase, initial: true) { _, next in
+            if next != .active { round.hide() }
         }
     }
 
