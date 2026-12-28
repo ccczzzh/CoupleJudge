@@ -1,15 +1,17 @@
 import SwiftUI
 
 @main
+@MainActor
 struct BTWNPreviewApp: App {
     var body: some Scene {
         WindowGroup { DecisionDemo() }
     }
 }
 
+@MainActor
 private struct DecisionDemo: View {
     @Environment(\.scenePhase) private var phase
-    @State private var round = Round()
+    @State private var round = DecisionScreen()
     @State private var covered = false
 
     var body: some View {
@@ -28,7 +30,9 @@ private struct DecisionDemo: View {
                         Text("之间   /   BTWN     ·     离线演示")
                             .font(.subheadline.bold()).foregroundStyle(.secondary)
                         Text("周末一起做什么？").font(.largeTitle.bold())
-                        if let (a, b) = round.shared {
+                        if let message = round.message {
+                            Label(message, systemImage: "exclamationmark.triangle")
+                        } else if let (a, b) = round.shared {
                             Text(a == b ? "我们想到一起了" : "两份想法，一起商量")
                                 .font(.title2.bold())
                             result(.first, a)
