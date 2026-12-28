@@ -47,6 +47,8 @@ _OPERATIONS = frozenset({
     "unlink_request_reject",
     "unlink_request_cancel",
     "unlink_safety_exit",
+    "account_closure_target",
+    "account_close",
 })
 
 

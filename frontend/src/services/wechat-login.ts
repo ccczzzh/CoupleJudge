@@ -29,24 +29,33 @@ async function performWechatLogin(): Promise<void> {
     throw new Error('未确认已满18周岁，未登录')
   }
   adultDeclarationDeclined = false
-  const loginResult = await Taro.login()
-  if (generation !== authGeneration()) throw new Error('登录状态已变化')
-
-  if (!loginResult.code) {
-    throw new Error('未能获取微信登录凭证')
+  const requestLogin = async (registerNew = false) => {
+    const loginResult = await Taro.login()
+    if (generation !== authGeneration()) throw new Error('登录状态已变化')
+    if (!loginResult.code) throw new Error('未能获取微信登录凭证')
+    return Taro.request<LoginResponse>({
+      url: `${API_BASE_URL}/api/v1/auth/wechat/login`,
+      method: 'POST',
+      header: { 'content-type': 'application/json' },
+      data: { code: loginResult.code, adult_confirmed: true, ...(registerNew ? { register_new: true } : {}) }
+    })
   }
-
-  const response = await Taro.request<LoginResponse>({
-    url: `${API_BASE_URL}/api/v1/auth/wechat/login`,
-    method: 'POST',
-    header: {
-      'content-type': 'application/json'
-    },
-    data: {
-      code: loginResult.code,
-      adult_confirmed: true
+  let response = await requestLogin()
+  if (generation !== authGeneration()) throw new Error('登录状态已变化')
+  if (response.statusCode === 409) {
+    const choice = await Taro.showModal({
+      title: '原账户不可用',
+      content: '如果原账户已注销，可明确选择注册全新账户。不会恢复旧会话、伴侣关系或旧记录访问权。',
+      confirmText: '新注册',
+      cancelText: '取消'
+    })
+    if (generation !== authGeneration()) throw new Error('登录状态已变化')
+    if (choice.confirm !== true) {
+      adultDeclarationDeclined = true
+      throw new Error('未注册新账户')
     }
-  })
+    response = await requestLogin(true)
+  }
 
   const data = response.data
 
