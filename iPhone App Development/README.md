@@ -4,6 +4,7 @@
 
 | 需要了解 | 入口 |
 |---|---|
+| [SwiftUI 源码](../ios/BTWNPreview.swift) · [工程配置](../ios/BTWNPreview.xcodeproj/project.pbxproj) | [模拟器验收](TODOLIST.md#模拟器验收) |
 | 已有设备和构建前缺口 | [开发环境](DEVELOPMENT_ENVIRONMENT.md) |
 | 可以保留的业务逻辑和需要改造的依赖 | [代码复用](CODE_REUSE.md) |
 | 双设备、数据权利、签名与商店准备 | [发行验收](RELEASE_CHECKLIST.md) |
