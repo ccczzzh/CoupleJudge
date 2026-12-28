@@ -9,6 +9,9 @@ final class DecisionMock {
     private(set) var reads = 0
     private(set) var writes = 0
 
+    var loseNextReceipt = false
+    var failNextRead = false
+
     func send(_ request: DecisionRequest, lease: DecisionLease) -> Delivery {
         func reject(_ status: Int) -> Delivery {
             .response(DecisionResponse(status: status, headers: [], data: Data()))
@@ -27,8 +30,10 @@ final class DecisionMock {
             round.select(idea)
             round.submit()
             writes += 1
+            if loseNextReceipt { loseNextReceipt = false; return .timeout }
         } else {
             reads += 1
+            if failNextRead { failNextRead = false; return .offline }
         }
         let both = round.shared != nil
         let a = round.handoff || both

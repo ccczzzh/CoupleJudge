@@ -31,6 +31,9 @@ private struct DecisionDemo: View {
                         Text("周末一起做什么？").font(.largeTitle.bold())
                         if let message = round.message {
                             Label(message, systemImage: "exclamationmark.triangle")
+                            Button("查询当前状态") { round.checkStatus() }
+                                .buttonStyle(.borderedProminent)
+                                .accessibilityIdentifier("reconcile")
                         } else if let (a, b) = round.shared {
                             Text(a == b ? "我们想到一起了" : "两份想法，一起商量")
                                 .font(.title2.bold())
@@ -64,6 +67,10 @@ private struct DecisionDemo: View {
                                 .controlSize(.large)
                                 .disabled(round.draft == nil)
                                 .accessibilityIdentifier("submit")
+                            Button("模拟提交后超时") { round.submit(simulateTimeout: true) }
+                                .font(.footnote)
+                                .disabled(round.draft == nil)
+                                .accessibilityIdentifier("simulateTimeout")
                         }
                         Divider()
                         Text("同机模拟两位参与者，仅用预设选项。切换角色无需认证，内容仅保留在本次演示内。")
