@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from app.api.decisions import create_decision, list_my_decisions
-from app.models import Base, Couple, Decision, User
+from app.models import Base, Couple, CurrentCoupleMembership, Decision, User
 from app.schemas.decisions import DecisionCreate
 
 
@@ -36,8 +36,8 @@ class TestDecisionCreationDates(unittest.TestCase):
 
         Base.metadata.create_all(self.engine)
         self.db = Session(bind=self.engine, expire_on_commit=False)
-        user_a = User(user_name="isolated-test-user-A")
-        user_b = User(user_name="isolated-test-user-B")
+        user_a = User(user_name="isolated-test-user-A", is_couple_linked=True)
+        user_b = User(user_name="isolated-test-user-B", is_couple_linked=True)
         self.db.add_all((user_a, user_b))
         self.db.flush()
         self.actor_id = user_a.user_id
@@ -47,6 +47,12 @@ class TestDecisionCreationDates(unittest.TestCase):
             status="active",
         )
         self.db.add(self.couple)
+        self.db.flush()
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        for side, user in (("A", user_a), ("B", user_b)):
+            self.db.add(CurrentCoupleMembership(
+                user_id=user.user_id, couple_id=self.couple.couple_id, side=side, created_at=now,
+            ))
         self.db.commit()
 
     def tearDown(self):
@@ -76,9 +82,46 @@ class TestDecisionCreationDates(unittest.TestCase):
 
     def _titles(self, limit=20, offset=0):
         page = list_my_decisions(
-            limit=limit, offset=offset, actor=self.actor_id, db=self.db
+            limit=limit, offset=offset, actor=self.actor_id, db=self.db,
+            locked_couple_id=self.couple.couple_id,
         )
         return [item.title for item in page.decisions], page
+
+    def test_current_history_filters_before_pagination_and_only_shares_flags(self):
+        a, b = self.actor_id, self.couple.partner_b_id
+        first = self._legacy("first")
+        first.option_a, first.reason_a = "private A", "reason A"
+        outsider = User(user_name="other")
+        self.db.add(outsider)
+        self.db.flush()
+        # Even an active legacy row sharing one actor is outside the locked relation.
+        other = Couple(partner_a_id=a, partner_b_id=outsider.user_id, status="active")
+        self.db.add(other)
+        self.db.flush()
+        self.db.add(Decision(couple_id=other.couple_id, created_by=a, title="excluded"))
+        self.db.flush()
+        second = self._legacy("second")
+        second.option_b, second.reason_b = "private B", "reason B"
+        self.db.flush()
+
+        def page(actor, offset):
+            return list_my_decisions(limit=1, offset=offset, actor=actor, db=self.db,
+                                     locked_couple_id=self.couple.couple_id)
+
+        self.assertEqual(page(outsider.user_id, 0).decisions, [])
+        for actor in (a, b):
+            for offset, (record, author) in enumerate(((second, b), (first, a))):
+                with self.subTest(actor=actor, offset=offset):
+                    result = page(actor, offset)
+                    self.assertEqual(result.has_more, offset == 0)
+                    self.assertEqual(result.next_offset, 1 if offset == 0 else None)
+                    self.assertEqual(result.model_dump()["decisions"], [{
+                        "case_id": record.case_id, "title": record.title, "created_at": None,
+                        "status": "created", "invitation_status": "accepted",
+                        "created_by_me": actor == a, "my_proposal_submitted": actor == author,
+                        "partner_proposal_submitted": actor != author,
+                    }])
+            self.assertEqual(page(actor, 2).decisions, [])
 
     def test_new_decision_has_actual_utc_creation_time(self):
         before = datetime.now(timezone.utc).replace(tzinfo=None)

@@ -15,8 +15,13 @@ from app.api.outcome_reviews import (
     get_review_summary,
     submit_personal_feedback,
 )
-from app.models import Base, CompromiseRecord, Couple, CurrentCoupleMembership, Decision, OutcomeReview, User
+from app.api.outcome_revisions import revise_outcome
+from app.models import (
+    Base, CompromiseRecord, Couple, CurrentCoupleMembership, Decision,
+    OutcomeReview, OutcomeReviewArchive, User,
+)
 from app.schemas.outcome_reviews import ConfirmationInput, FeedbackInput
+from app.schemas.outcome_revisions import RevisionInput
 from app.services.g01_private_get_registry_candidate import route_for
 from app.services.g01_business_write_safe_send_candidate import write_route
 
@@ -125,6 +130,54 @@ class TestPrivateFeedbackSubmissionDTO(unittest.TestCase):
 
     def test_b_submission_hidden_from_a(self):
         self._assert_noninterference(self.b, self.a)
+
+    def _assert_revised_feedback_private(self, author, observer):
+        old_scores = {self.a: 1, self.b: 2}
+        for actor, score in old_scores.items():
+            self._serialize(
+                submit_personal_feedback, actor,
+                payload=FeedbackInput(expected_revision=1, satisfaction_score=score,
+                                      would_repeat="no", resolved=False),
+            )
+        self._serialize(
+            confirm_reported_outcome, self.b,
+            payload=ConfirmationInput(expected_revision=1, confirmation="disputed"),
+        )
+        self._serialize(
+            revise_outcome, self.a,
+            payload=RevisionInput(expected_revision=1, final_choice="other",
+                                  other_detail="revised choice", reason="correction"),
+        )
+        for actor in (author, observer):
+            current = self._serialize(get_review_summary, actor)
+            self._assert_private_shape(current)
+            self.assertEqual(current["outcome_revision"], 2)
+            self.assertIsNone(current["my_feedback"])
+
+        before = self._serialize(get_review_summary, observer)
+        submitted = self._serialize(
+            submit_personal_feedback, author,
+            payload=FeedbackInput(expected_revision=2, satisfaction_score=5,
+                                  would_repeat="yes", resolved=True),
+        )
+        self._assert_private_shape(submitted)
+        self.assertEqual(submitted["outcome_revision"], 2)
+        self.assertEqual(submitted["my_feedback"]["satisfaction_score"], 5)
+        self.assertEqual(submitted["my_feedback"]["would_repeat"], "yes")
+        self.assertIs(submitted["my_feedback"]["resolved"], True)
+        self.assertEqual(self._serialize(get_review_summary, author), submitted)
+        self.assertEqual(self._serialize(get_review_summary, observer), before)
+        with Session(self.engine) as db:
+            for actor, score in old_scores.items():
+                saved = db.get(OutcomeReviewArchive, (self.case, 1, actor))
+                self.assertEqual((saved.satisfaction_score, saved.would_repeat, saved.resolved),
+                                 (score, "no", False))
+
+    def test_revised_a_feedback_hidden_from_b(self):
+        self._assert_revised_feedback_private(self.a, self.b)
+
+    def test_revised_b_feedback_hidden_from_a(self):
+        self._assert_revised_feedback_private(self.b, self.a)
 
     def test_restricted_route_selection_points_to_same_handlers(self):
         prefix = f"/api/v1/decisions/{self.case}/outcome"
